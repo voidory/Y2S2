@@ -7,7 +7,7 @@ import json, re, pathlib
 
 APP = pathlib.Path(__file__).resolve().parent.parent / "app"
 SRC = APP / "src"
-ORDER = ["model", "gen", "store", "main"]
+ORDER = ["model", "gen", "store", "plates", "main"]
 PACKS = ["cm2041.json"]
 
 def wrap(name, text):

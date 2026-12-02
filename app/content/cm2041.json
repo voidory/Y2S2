@@ -11,103 +11,120 @@
      "id": "T1",
      "name": "First-law bookkeeping",
      "marks": 88,
-     "kind": "computation"
+     "kind": "computation",
+     "blurb": "Work, heat, ΔU and ΔH for each leg of a process: reversible and irreversible, isothermal and adiabatic. The heaviest CM2041 chunk. CA1 reused a first-law tutorial exercise word for word in two of the audited years."
     },
     {
      "id": "T2",
      "name": "Entropy of processes",
      "marks": 43,
-     "kind": "computation"
+     "kind": "computation",
+     "blurb": "ΔS for heating, isothermal expansion, phase transitions, heat transfer between bodies, and two-chamber systems. The finals add versions not taught directly."
     },
     {
      "id": "T3",
      "name": "Real gases: van der Waals to virial",
      "marks": 55,
-     "kind": "derivation"
+     "kind": "derivation",
+     "blurb": "From the van der Waals equation to the virial series: Z, B = b − a/RT, and the Boyle temperature. In the CAs these are tutorial items with the numbers changed."
     },
     {
      "id": "T4",
      "name": "Kirchhoff's law",
      "marks": 35,
-     "kind": "computation"
+     "kind": "computation",
+     "blurb": "ΔrH° at a new temperature from ΔrCp°. Tutorial items with the numbers changed. The usual slip is J against kJ."
     },
     {
      "id": "T5",
      "name": "Cycle efficiency",
      "marks": 14,
-     "kind": "transfer"
+     "kind": "transfer",
+     "blurb": "Efficiency of a heat-engine cycle, built from its legs. Seen only in a final, applied to a cycle that wasn't taught."
     },
     {
      "id": "T6",
      "name": "Thermodynamics explanations",
      "marks": 65,
-     "kind": "explanation"
+     "kind": "explanation",
+     "blurb": "Short explanations: state against path functions, what a and b mean, why real-gas pressure differs, internal energy and molecular structure. The expected answers are short and textbook-shaped."
     },
     {
      "id": "K1",
      "name": "Integrated rate laws and half-lives",
      "marks": 46,
-     "kind": "computation"
+     "kind": "computation",
+     "blurb": "Integrated rate laws and half-lives for zero, first and second order. These formulas are not printed on the paper."
     },
     {
      "id": "K2",
      "name": "Reaction order from data",
      "marks": 48,
-     "kind": "data"
+     "kind": "data",
+     "blurb": "Order and rate constant from data: initial rates, half-life trends, linear plots. A fixed CA2 slot."
     },
     {
      "id": "K3",
      "name": "Pressure stoichiometry at constant V",
      "marks": 20,
-     "kind": "computation"
+     "kind": "computation",
+     "blurb": "Partial and total pressures as a gas-phase reaction runs at constant volume."
     },
     {
      "id": "K4",
      "name": "Single-intermediate steady state",
      "marks": 43,
-     "kind": "derivation"
+     "kind": "derivation",
+     "blurb": "The steady-state approximation for one intermediate, then its limiting cases."
     },
     {
      "id": "K5",
      "name": "Radical chains by steady state",
      "marks": 67,
-     "kind": "derivation"
+     "kind": "derivation",
+     "blurb": "Radical chain mechanisms by the steady-state approximation, the largest kinetics chunk and a CA2 slot every audited year. Adding the radical steady-state equations gives initiation rate = termination rate."
     },
     {
      "id": "K6",
      "name": "Enzyme kinetics",
      "marks": 50,
-     "kind": "derivation"
+     "kind": "derivation",
+     "blurb": "Michaelis–Menten kinetics and competitive inhibition, including Lineweaver–Burk plots. A fixed CA2 slot."
     },
     {
      "id": "K7",
      "name": "Consecutive reactions: maximum [B]",
      "marks": 16,
-     "kind": "derivation"
+     "kind": "derivation",
+     "blurb": "A → B → C: concentration profiles and the time at which [B] peaks."
     },
     {
      "id": "S1",
      "name": "Young's equation and surface tension",
      "marks": 20,
-     "kind": "computation"
+     "kind": "computation",
+     "blurb": "Young's equation and surface-tension force balances. Young's equation is not printed on the paper."
     },
     {
      "id": "S2",
      "name": "Charge–dipole and dipole–dipole derivations",
      "marks": 10,
-     "kind": "derivation"
+     "kind": "derivation",
+     "blurb": "Charge–dipole and dipole–dipole interaction energies: the only Chapter 3 derivations the lecturer says may be examined."
     },
     {
      "id": "S3",
      "name": "Interaction power laws",
      "marks": 15,
-     "kind": "explanation"
+     "kind": "explanation",
+     "blurb": "Power laws of intermolecular interactions, read off a graph, and where London forces come from."
     },
     {
      "id": "S4",
      "name": "Surfaces recall",
      "marks": 15,
-     "kind": "recall"
+     "kind": "recall",
+     "blurb": "Recall: the Stern and diffuse layers, the Langmuir isotherm sketch, why droplets are spherical."
     }
    ]
   }

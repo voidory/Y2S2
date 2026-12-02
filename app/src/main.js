@@ -1,12 +1,13 @@
 import { STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, rank, pickNext, replay, view, targetSecs } from './model.js';
 import { generate, fill, markNumeric } from './gen.js';
 import { store, mergePacks, readFile, BUNDLED_PACKS } from './store.js';
+import { plate } from './plates.js';
 
 const $view = document.getElementById('view');
 let bundled = [];
 let content = { modules: [], items: [] };
-const ui = { mode: 'mastery', selected: null, hover: null, logFilter: null, lastBonds: {} };
-const session = { cur: null, forceChunk: null, forceStage: null, lastChunk: null, timer: null };
+const ui = { sort: 'priority', mode: 'mastery', selected: null, hover: null, logFilter: null, lastBonds: {} };
+const session = { cur: null, forceItem: null, forceChunk: null, forceStage: null, lastChunk: null, timer: null };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
@@ -197,7 +198,8 @@ function renderStrip() {
     <div><dt>evidence</dt><dd>${v.seen ? `${plural(v.n, 'try')}`.replace('trys', 'tries') : 'none'}</dd></div>
     <div><dt>last</dt><dd>${v.seen ? (v.elapsed < 1 ? 'today' : `${Math.round(v.elapsed)} d ago`) : '–'}</dd></div>
     ${v.lastErr ? `<div><dt>last error</dt><dd>${esc(v.lastErr)}${v.repeat ? ' (twice)' : ''}</dd></div>` : ''}</dl>
-    ${r.hasItems ? `<button class="pill go" data-act="practise-chunk" data-key="${esc(r.key)}">Practise ${esc(r.chunk.id)}</button>` : `<span class="hint" style="margin-left:auto">No items yet</span>`}`;
+    <a class="pill" style="margin-left:auto" href="#/chunk/${esc(r.key)}">Open ${esc(r.chunk.id)}</a>
+    ${r.hasItems ? `<button class="pill go" style="margin-left:0" data-act="practise-chunk" data-key="${esc(r.key)}">Practise ${esc(r.chunk.id)}</button>` : ''}`;
 }
 
 /* ---------------- Practice ---------------- */
@@ -210,8 +212,9 @@ function newRound() {
     const items = content.items.filter(i => i.chunk === session.forceChunk);
     const seen = state[session.forceChunk]?.lastItem || {};
     items.sort((x, y) => (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
-    pick = r && items.length ? { ...r, item: items[0], stage: r.v.stage } : null;
-    session.forceChunk = null;
+    const chosen = items.find(i => i.id === session.forceItem) || items[0];
+    pick = r && items.length ? { ...r, item: chosen, stage: r.v.stage } : null;
+    session.forceChunk = null; session.forceItem = null;
   } else {
     pick = pickNext(content, attempts, { moduleCode: currentModule()?.code, avoid: session.lastChunk });
   }
@@ -231,12 +234,18 @@ function score(c) {
   return c.ticks.size / (c.it.rubric || [1]).length;
 }
 
+const meta = rows => `<dl class="meta">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const KIND = { computation: 'Computation', data: 'Data to model', derivation: 'Derivation', explanation: 'Explanation', transfer: 'Transfer', recall: 'Recall' };
+const AREA_NAME = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
+const band = id => `<div class="band" aria-hidden="true">${plate(id, window.innerWidth, Math.max(90, Math.min(150, window.innerHeight * 0.16)))}</div>`;
+const heroSize = () => [window.innerWidth, window.innerWidth <= 900 ? window.innerHeight * 0.52 : Math.min(window.innerHeight * 0.76, 700)];
+
 function renderPractice() {
   clearInterval(session.timer);
   if (!session.cur || session.cur.phase === 'done' || session.forceChunk) newRound();
   const c = session.cur;
   if (!c) {
-    $view.innerHTML = stage({ body: `<div class="sheet"><h1 class="title">Nothing to practise</h1><p class="lead">No chunk has items yet. Load a content pack on the Files page.</p></div>`, right: `<a class="pill" href="#/files">Open files</a>` });
+    $view.innerHTML = `<div class="detail"><div><h1 class="big">Nothing to practise</h1></div><div><p class="lede">No chunk has items yet. Load a content pack on the Files page.</p><div class="pill-row"><a class="pill go" href="#/files">Open files</a></div></div></div>`;
     return;
   }
   const { it, pick, g, wg, stage: st } = c;
@@ -245,27 +254,24 @@ function renderPractice() {
   const Wk = tpl => fill(tpl, wg.values, wg.params, it.sf);
   const secs = Math.round(((c.end || Date.now()) - c.start) / 1000);
 
-  const left = `<p class="cap">Stage for this item</p>
-    ${STAGE_LABEL.map((l, i) => `<button class="pill" data-act="stage" data-stage="${i}" aria-pressed="${i === st}" ${c.phase === 'ask' ? '' : 'disabled'}>${l}</button>`).join('')}`;
-
   let support = '';
   if (st === 0 && it.type === 'numeric') support = `<div class="box"><h3>Worked example, other numbers</h3><p>${Wk(it.prompt)}</p><p>${Wk(it.worked)}</p></div>`;
   if (st === 1 && it.hint) support = `<div class="box"><h3>Hint</h3><p>${T(it.hint)}</p></div>`;
 
-  let work = '', right = '';
+  let work = '', acts = '';
   if (c.phase === 'ask') {
     if (it.type === 'numeric') {
-      work = `<form class="answer" data-form="numeric"><label for="v" class="who" style="margin:0">Answer</label><input id="v" inputmode="decimal" autocomplete="off" required aria-describedby="sfnote"><span class="unit">${T(it.unit || '')}</span></form>
+      work = `<form class="answer" data-form="numeric"><label for="v" class="sr">Answer</label><input id="v" inputmode="decimal" autocomplete="off" placeholder="answer" aria-describedby="sfnote"><span class="unit">${T(it.unit || '')}</span></form>
         <p class="note" id="sfnote">${it.sf ? `Give ${it.sf} significant figures: a wrong number costs 1 mark.` : 'A whole number.'} Press Enter to check. E-notation works, e.g. 1.23e-4.</p>`;
-      right = `<button class="pill go" data-act="check">Check</button>`;
+      acts = `<button class="pill go" data-act="check">Check</button>`;
     } else if (c.showModel) {
       work = `<div class="box"><h3>Model answer: study it, then hide it and write your own</h3><p>${it.answer}</p></div>`;
-      right = `<button class="pill go" data-act="hide-model">Hide and answer</button>`;
+      acts = `<button class="pill go" data-act="hide-model">Hide and answer</button>`;
     } else {
       work = `<p class="note">Write or draw your answer on paper. Then show the model answer and tick each point you made.</p>`;
-      right = `<button class="pill go" data-act="reveal">Show answer</button>`;
+      acts = `<button class="pill go" data-act="reveal">Show answer</button>`;
     }
-    right += `<button class="pill" data-act="skip">Skip item</button><a class="pill" href="#/lattice">Back to lattice</a>`;
+    acts += `<button class="pill" data-act="skip">Skip item</button>`;
   } else {
     const full = score(c) >= 1;
     const slow = st === 3 && secs > target;
@@ -277,25 +283,29 @@ function renderPractice() {
         <fieldset><legend>Tick each point your answer made</legend>
         ${(it.rubric || ['Matches the model answer']).map((r, i) => `<label class="tick"><input type="checkbox" data-tick="${i}" ${c.ticks.has(i) ? 'checked' : ''}><span>${r}</span></label>`).join('')}</fieldset>`;
     }
-    const showErr = !full || slow;
     work += `<p class="note">Time ${fmtTime(secs)} against a CA pace of ${fmtTime(target)}.</p>
-      <fieldset id="errset" ${showErr ? '' : 'hidden'}><legend>${full ? 'Right but slow: confirm' : 'What went wrong?'}</legend><div class="errs">
+      <fieldset id="errset" ${!full || slow ? '' : 'hidden'}><legend>${full ? 'Right but slow: confirm' : 'What went wrong?'}</legend><div class="errs">
       ${ERRORS.map(e => `<label><input type="radio" name="err" value="${e}" ${c.err === e ? 'checked' : ''}><b>${e}</b><small>${ERROR_HINT[e]}</small></label>`).join('')}</div></fieldset>
       <p class="note" id="lognote" role="alert"></p>`;
-    right = `<button class="pill go" data-act="log">Log and next</button><button class="pill" data-act="log-stop">Log and stop</button>`;
+    acts = `<button class="pill go" data-act="log">Log and next</button><button class="pill" data-act="log-stop">Log and stop</button>`;
   }
 
-  const panel = `<div class="readout"><span id="timer">${lcd(timerText(secs), 'elapsed time')}</span><small>${st === 3 ? `target ${fmtTime(target)}` : 'elapsed'}</small></div>
-    <span class="id" style="font-family:var(--mono);font-weight:700;font-size:var(--s2);text-align:center">${esc(pick.chunk.id)}</span>
-    <div class="readout right"><small>marks</small>${lcd(pad3(marks), `${marks} marks`)}</div>`;
-  const body = `<div class="sheet">
-    <p class="who">${esc(pick.chunk.name)}. ${it.author === 'claude' ? 'Claude-written item' : esc(it.source)}.</p>
-    <p class="q">${T(it.prompt)}</p>
-    ${c.phase === 'ask' ? support : ''}${work}</div>`;
-  $view.innerHTML = stage({ left, panel, body, right });
+  $view.innerHTML = `${band(pick.chunk.id)}<div class="detail">
+    <div class="side">
+      <h1 class="big">${esc(pick.chunk.name)}</h1>
+      <div class="clock"><span id="timer">${lcd(timerText(secs), 'elapsed time')}</span><small>${st === 3 ? `target ${fmtTime(target)}` : 'elapsed'}</small></div>
+      ${meta([['Chunk', `<a href="#/chunk/${esc(pick.key)}">${esc(pick.chunk.id)}</a>`], ['Marks', marks], ['CA pace', fmtTime(target)], ['Source', it.author === 'claude' ? 'Claude-written' : esc(it.source)]])}
+      <p class="cap">Stage for this item</p>
+      <div class="pill-row">${STAGE_LABEL.map((l, i) => `<button class="pill" data-act="stage" data-stage="${i}" aria-pressed="${i === st}" ${c.phase === 'ask' ? '' : 'disabled'}>${l}</button>`).join('')}</div>
+    </div>
+    <div class="main">
+      <p class="q">${T(it.prompt)}</p>
+      ${c.phase === 'ask' ? support : ''}${work}
+      <div class="pill-row acts">${acts}</div>
+    </div></div>`;
 
   const inp = document.getElementById('v');
-  if (inp) inp.focus();
+  if (inp) inp.focus({ preventScroll: true });
   if (c.phase === 'ask' && !c.showModel) {
     session.timer = setInterval(() => {
       const el = document.getElementById('timer');
@@ -330,42 +340,140 @@ function logAttempt(stop) {
   if (stop) location.hash = '#/lattice'; else renderPractice();
 }
 
+/* ---------------- Chunk gallery ---------------- */
+function chunkStatus(r) {
+  if (!r.hasItems) return 'no items yet';
+  if (!r.v.seen) return 'untried';
+  return `${Math.round(r.v.m * 100)}% at ${STAGE_LABEL[r.v.stage].toLowerCase()}`;
+}
+
+function renderChunks() {
+  const mod = currentModule();
+  if (!mod) { location.hash = '#/files'; return; }
+  const now = Date.now();
+  const { list } = rank(content, store.progress.attempts, now, mod.code);
+  const pn = pickNext(content, store.progress.attempts, { now, moduleCode: mod.code, avoid: session.lastChunk });
+  const by = ui.sort || 'priority';
+  const rows = [...list];
+  if (by === 'marks') rows.sort((a, b) => b.chunk.marks - a.chunk.marks);
+  if (by === 'area') { const order = mod.chunks.map(c => c.id); rows.sort((a, b) => order.indexOf(a.chunk.id) - order.indexOf(b.chunk.id)); }
+  if (by === 'priority' && pn) { const i = rows.findIndex(r => r.key === pn.key); rows.unshift(...rows.splice(i, 1)); }
+
+  let html = '', i = 0, k = 0;
+  while (i < rows.length) {
+    const n = k++ % 2 === 0 ? 3 : 4;
+    const part = rows.slice(i, i + n); i += n;
+    html += `<div class="row r${n}">${part.map(r => {
+      const [w, h] = n === 3 ? [600, 470] : [450, 450];
+      const sat = r.v.seen ? r.v.m : 0;
+      const isNext = pn && pn.key === r.key;
+      return `<a class="tile${r.hasItems ? '' : ' empty'}" href="#/chunk/${esc(r.key)}" style="--sat:${sat.toFixed(2)}">
+        <span class="img">${plate(r.chunk.id, w, h)}</span>
+        <span class="t1">${esc(r.chunk.name)}</span>
+        <span class="t2">${isNext ? '<b>Next up</b>/ ' : ''}${KIND[r.chunk.kind] || ''}/ ${r.chunk.marks} marks/ ${chunkStatus(r)}</span>
+      </a>`;
+    }).join('')}</div>`;
+  }
+  const sorts = [['priority', 'Priority'], ['marks', 'Marks'], ['area', 'Area']];
+  $view.innerHTML = `<div class="galleryhead">
+      <p class="note">Plates come into colour as a chunk is mastered. Grey means untried or weak.</p>
+      <div class="pill-row" role="group" aria-label="Order chunks by">${sorts.map(([k2, l]) => `<button class="pill" data-act="sort" data-sort="${k2}" aria-pressed="${by === k2}">${l}</button>`).join('')}</div>
+    </div><div class="gallery">${html}</div>`;
+}
+
+/* ---------------- Chunk page ---------------- */
+function renderChunk(key) {
+  const [code, id] = key.split('/');
+  const mod = content.modules.find(m => m.code === code);
+  const chunk = mod?.chunks.find(c => c.id === id);
+  if (!chunk) { $view.innerHTML = `<div class="detail"><div><h1 class="big">Chunk not found</h1></div><div><p class="lede">There is no chunk called ${esc(key)} in the loaded content.</p><div class="pill-row"><a class="pill" href="#/chunks">See all chunks</a></div></div></div>`; return; }
+  const now = Date.now();
+  const { list } = rank(content, store.progress.attempts, now, code);
+  const r = list.find(x => x.key === key);
+  const v = r.v;
+  const items = content.items.filter(i => i.chunk === key);
+  const atts = store.progress.attempts.filter(a => a.chunk === key).sort((a, b) => b.t - a.t);
+  const idx = mod.chunks.indexOf(chunk), nxt = mod.chunks[(idx + 1) % mod.chunks.length];
+  document.body.classList.add('on-hero');
+  $view.innerHTML = `<div class="hero">${plate(id, ...heroSize(), { top: 110 })}</div>
+    <div class="detail">
+      <div class="side">
+        <h1 class="big">${esc(chunk.name)}</h1>
+        ${meta([
+          ['Chunk', `${esc(code)} ${esc(id)}`], ['Area', AREA_NAME[id[0]] || ''], ['Kind', KIND[chunk.kind] || ''], ['Audited marks', chunk.marks],
+          ['Stage', v.seen ? STAGE_LABEL[v.stage] : 'Not started'], ['Mastery', v.seen ? `${Math.round(v.m * 100)}% (target ${Math.round(PARAMS.target * 100)}%)` : 'Untried'],
+          ['Evidence', v.seen ? `${v.n} ${v.n === 1 ? 'attempt' : 'attempts'}` : 'None'], v.seen && ['Memory half-life', `${v.h.toFixed(1)} days`],
+          v.seen && ['Last tried', v.elapsed < 1 ? 'Today' : `${Math.round(v.elapsed)} days ago`], v.lastErr && ['Last error', `${esc(v.lastErr)}${v.repeat ? ', twice running' : ''}`],
+        ])}
+        ${items.length ? `<div class="pill-row"><button class="pill go" data-act="practise-chunk" data-key="${esc(key)}">Practise this chunk</button></div>` : ''}
+      </div>
+      <div class="main">
+        <p class="lede">${esc(chunk.blurb || '')}</p>
+        <h2 class="h2">Items</h2>
+        ${items.length ? `<ol class="items">${items.map(it => `<li><span><span class="it-text">${it.prompt.replace(/\{(\w+)\}/g, '…')}</span>
+          <small>${it.type === 'numeric' ? 'Numeric, fresh numbers each time' : 'Self-marked against a rubric'}/ ${it.marks} marks/ ${it.author === 'claude' ? 'Claude-written' : esc(it.source)}</small></span>
+          <button class="pill" data-act="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Practise</button></li>`).join('')}</ol>`
+          : `<p class="note">No items yet. They come from the tutorial and worked-example packs still to be built.</p>`}
+        <h2 class="h2">Attempts</h2>
+        ${atts.length ? `<ol class="cv">${atts.slice(0, 30).map(a => `<li><span class="cv-when">${new Date(a.t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span><span>${Math.round(a.score * a.marks * 10) / 10}/${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span><span>${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}</ol>`
+          : `<p class="note">No attempts yet.</p>`}
+      </div>
+    </div>
+    <a class="nextchunk" href="#/chunk/${esc(code)}/${esc(nxt.id)}"><span class="img">${plate(nxt.id, 900, 260)}</span><span><small>Next chunk</small><b>${esc(nxt.id)} ${esc(nxt.name)}</b></span></a>`;
+}
+
 /* ---------------- Log ---------------- */
 function renderLog() {
   const all = [...store.progress.attempts].sort((a, b) => b.t - a.t);
   const at = ui.logFilter ? all.filter(a => a.err === ui.logFilter) : all;
-  const st = replay(store.progress.attempts);
-  const now = Date.now();
   const name = key => { const [code, id] = key.split('/'); return content.modules.find(m => m.code === code)?.chunks.find(c => c.id === id)?.name || key; };
-  const left = `<p class="cap">Show errors of type</p>
-    <button class="pill" data-act="log-filter" data-err="" aria-pressed="${!ui.logFilter}">All (${all.length})</button>
-    ${ERRORS.map(e => `<button class="pill" data-act="log-filter" data-err="${e}" aria-pressed="${ui.logFilter === e}">${e} (${all.filter(a => a.err === e).length})</button>`).join('')}`;
-  const body = `<div class="sheet"><h1 class="title">Log</h1>
-    <p class="lead">${all.length ? 'Every attempt, newest first. Mastery is the chunk\'s estimate now, not at the time.' : 'No attempts yet. Each attempt you log appears here.'}</p>
-    ${at.length ? `<div class="tablewrap"><table><thead><tr><th>When</th><th>Chunk</th><th>Stage</th><th>Marks</th><th>Error</th><th>Time</th><th>Mastery now</th></tr></thead><tbody>
-    ${at.slice(0, 400).map(a => `<tr><td>${new Date(a.t).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })}</td><td>${esc(name(a.chunk))}</td><td>${STAGE_LABEL[a.stage] ?? ''}</td>
-      <td class="num">${Math.round(a.score * a.marks * 10) / 10}/${a.marks}</td><td>${esc(a.err || '')}</td><td class="num">${fmtTime(a.secs || 0)}</td><td class="num">${Math.round(view(st[a.chunk], now).m * 100)}%</td></tr>`).join('')}
-    </tbody></table></div>` : (all.length ? '<p class="note">No attempts with this error type.</p>' : '<a class="pill go" style="width:auto;display:inline-block" href="#/practice">Start practising</a>')}</div>`;
-  $view.innerHTML = stage({ left, body, right: saveRail() });
+  const days = [];
+  for (const a of at) {
+    const d = new Date(a.t).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    (days.at(-1)?.d === d ? days.at(-1) : (days.push({ d, rows: [] }), days.at(-1))).rows.push(a);
+  }
+  const full = all.filter(a => a.score >= 1).length;
+  $view.innerHTML = `<div class="detail">
+    <div class="side">
+      <h1 class="big">Log</h1>
+      ${meta([['Attempts', all.length], ['Full marks', all.length ? `${full} (${Math.round(100 * full / all.length)}%)` : '–'], ...ERRORS.map(e => [e[0].toUpperCase() + e.slice(1) + ' errors', all.filter(a => a.err === e).length])])}
+      <p class="cap">Show</p>
+      <div class="pill-row"><button class="pill" data-act="log-filter" data-err="" aria-pressed="${!ui.logFilter}">All</button>
+      ${ERRORS.map(e => `<button class="pill" data-act="log-filter" data-err="${e}" aria-pressed="${ui.logFilter === e}">${e}</button>`).join('')}</div>
+    </div>
+    <div class="main">
+      ${!all.length ? `<p class="lede">No attempts yet. Each attempt you log appears here, newest first.</p><div class="pill-row"><a class="pill go" href="#/practice">Start practising</a></div>`
+        : !at.length ? `<p class="lede">No attempts with ${esc(ui.logFilter)} errors.</p>`
+        : days.map(day => `<section class="day"><h2 class="h2">${esc(day.d)}</h2><ol class="cv">${day.rows.map(a => `<li>
+          <span class="cv-when">${new Date(a.t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</span>
+          <a href="#/chunk/${esc(a.chunk)}">${esc(a.chunk.split('/')[1])} ${esc(name(a.chunk))}</a>
+          <span>${Math.round(a.score * a.marks * 10) / 10}/${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span>
+          <span>${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}</ol></section>`).join('')}
+    </div></div>`;
 }
 
 /* ---------------- Files ---------------- */
 function renderFiles() {
   const p = store.progress;
-  const saved = p.savedAt ? new Date(p.savedAt).toLocaleString() : 'never';
-  const body = `<div class="sheet"><h1 class="title">Files</h1>
-    <p class="lead">Progress is kept in this browser${store.persistent ? '' : ', but storage is blocked here, so it lasts only until this tab closes'}. Save a progress file to keep a copy or move to another device. Loading one merges it with what is here, so nothing is overwritten.</p>
-    <div class="files">
-      <section><h2>Progress</h2><p>${plural(p.attempts.length, 'attempt')} stored. Last saved to a file: ${esc(saved)}.</p>
-        <div class="pill-row"><button class="pill go" data-act="save">Save progress</button><button class="pill" data-act="load-progress">Load progress</button></div></section>
-      <section><h2>Content packs</h2><p>Packs you load stay in this browser only, so past-paper items never have to be published with the site.</p>
-        <ul>${bundled.map(b => `<li><span>${esc(b.name)}</span><span class="note">built in, ${plural(b.items.length, 'item')}</span></li>`).join('')}
-        ${store.packs.map(b => `<li><span>${esc(b.name)}</span><button class="pill" data-act="remove-pack" data-name="${esc(b.name)}">Remove</button></li>`).join('')}</ul>
-        <div class="pill-row"><button class="pill" data-act="load-pack">Load content pack</button></div></section>
-      <section><h2>Start over</h2><p>Deletes every attempt stored in this browser. Save your progress first if you might want it back.</p>
-        <div class="pill-row"><button class="pill" data-act="reset">Delete stored progress</button></div></section>
+  const saved = p.savedAt ? new Date(p.savedAt).toLocaleString() : 'Never';
+  $view.innerHTML = `<div class="detail">
+    <div class="side">
+      <h1 class="big">Files</h1>
+      ${meta([['Attempts stored', p.attempts.length], ['Not yet in a file', store.unsaved()], ['Last saved', esc(saved)], ['Browser storage', store.persistent ? 'Working' : 'Blocked: progress lasts until this tab closes'], ['Content packs', bundled.length + store.packs.length]])}
+    </div>
+    <div class="main">
+      <p class="lede">Progress is kept in this browser. Save a progress file to keep a copy or to move to another device. Loading one merges it with what is here, so nothing is overwritten.</p>
+      <h2 class="h2">Progress</h2>
+      <div class="pill-row"><button class="pill go" data-act="save">Save progress</button><button class="pill" data-act="load-progress">Load progress</button></div>
+      <h2 class="h2">Content packs</h2>
+      <p>Packs you load stay in this browser only, so past-paper items never have to be published with the site.</p>
+      <ol class="cv">${bundled.map(b => `<li><span>${esc(b.name)}</span><span class="note">Built in, ${plural(b.items.length, 'item')}</span></li>`).join('')}
+        ${store.packs.map(b => `<li><span>${esc(b.name)}</span><span class="note">${plural(b.items.length, 'item')}</span><button class="pill" data-act="remove-pack" data-name="${esc(b.name)}">Remove</button></li>`).join('')}</ol>
+      <div class="pill-row"><button class="pill" data-act="load-pack">Load content pack</button></div>
+      <h2 class="h2">Start over</h2>
+      <p>Deletes every attempt stored in this browser. Save your progress first if you might want it back.</p>
+      <div class="pill-row"><button class="pill" data-act="reset">Delete stored progress</button></div>
     </div></div>`;
-  $view.innerHTML = stage({ body });
 }
 
 /* ---------------- One set of listeners for everything ---------------- */
@@ -383,6 +491,8 @@ const actions = {
   select: el => { ui.selected = ui.selected === el.dataset.key ? null : el.dataset.key; renderLattice(); },
   'practise-next': (el, e) => { e.preventDefault(); session.forceChunk = null; if (session.cur?.phase !== 'ask') session.cur = null; go('practice'); },
   'practise-chunk': el => { session.forceChunk = el.dataset.key; go('practice'); },
+  'practise-item': el => { session.forceChunk = el.dataset.key; session.forceItem = el.dataset.item; go('practice'); },
+  sort: el => { ui.sort = el.dataset.sort; renderChunks(); },
   save: () => { store.exportProgress(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); route(); },
   'load-progress': () => pickFile((f, obj) => { const n = store.importProgress(obj); toast(`Loaded ${f.name}: ${plural(n, 'new attempt')} merged.`); route(); }),
   'load-pack': () => pickFile(async (f, obj) => { store.addPack(obj); await loadContent(); toast(`Loaded ${obj.name || f.name}.`); route(); }),
@@ -433,11 +543,16 @@ let lastWide = window.innerWidth >= 700;
 window.addEventListener('resize', () => { const w = window.innerWidth >= 700; if (w !== lastWide && /lattice|^$/.test(location.hash.replace('#/', ''))) { lastWide = w; renderLattice(); } });
 
 function route() {
-  const r = (location.hash.replace('#/', '') || 'lattice').split('/')[0];
-  document.querySelectorAll('[data-route]').forEach(a => a.dataset.route === r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const parts = (location.hash.replace('#/', '') || 'lattice').split('/');
+  const r = parts[0];
+  const navKey = r === 'chunk' ? 'chunks' : r;
+  document.querySelectorAll('[data-route]').forEach(a => a.dataset.route === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   clearInterval(session.timer);
   ui.hover = null;
-  ({ lattice: renderLattice, practice: renderPractice, log: renderLog, files: renderFiles }[r] || renderLattice)();
+  document.body.classList.remove('on-hero');
+  document.body.dataset.page = r;
+  if (r === 'chunk') return renderChunk(parts.slice(1).map(decodeURIComponent).join('/'));
+  ({ lattice: renderLattice, chunks: renderChunks, practice: renderPractice, log: renderLog, files: renderFiles }[r] || renderLattice)();
 }
 
 window.addEventListener('hashchange', () => { route(); $view.focus({ preventScroll: true }); window.scrollTo(0, 0); });

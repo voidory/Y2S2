@@ -186,6 +186,78 @@ h1.title { font-size: var(--s3); margin: 0 0 6px; font-weight: 700; font-variati
   background: var(--ink); color: var(--bench); font-family: var(--mono); font-size: 0.85rem; padding: 10px 18px; border-radius: 999px; transition: opacity 200ms, transform 200ms; max-width: calc(100% - 32px); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+
+/* ---------- Pages after the lattice: gallery, chunk page, practice, log, files ---------- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.galleryhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: -10px 0 16px; }
+.galleryhead .note { margin: 0; }
+.galleryhead .pill, .pill-row .pill { width: auto; padding: 7px 16px; }
+.gallery { display: flex; flex-direction: column; gap: 44px; }
+.row { display: grid; gap: 8px; align-items: start; }
+.row.r3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.row.r4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tile { display: block; text-decoration: none; color: var(--ink); }
+.tile .img { display: block; overflow: hidden; filter: grayscale(calc((1 - var(--sat)) * 0.8)); transition: filter 350ms ease; }
+.row.r3 .img { aspect-ratio: 600 / 470; }
+.row.r4 .img { aspect-ratio: 1; }
+.tile .img svg, .hero svg, .band svg, .nextchunk .img svg { display: block; width: 100%; height: 100%; }
+.tile:hover .img, .tile:focus-visible .img { filter: grayscale(0); }
+.tile:focus-visible { outline: none; }
+.tile:focus-visible .img { outline: 3px solid var(--pink); outline-offset: 3px; }
+.tile .t1 { display: block; margin-top: 10px; font-size: var(--s0); line-height: 1.25; }
+.tile .t2 { display: block; font-size: var(--s-1); line-height: 1.35; }
+.tile .t2 b { color: var(--pink); font-weight: 600; }
+.tile:hover .t1, .tile:hover .t2 { color: var(--ink-soft); }
+.tile.empty .img { opacity: 0.5; }
+
+body.on-hero .top { position: absolute; left: 0; right: 0; top: 0; z-index: 5; color: #fff; mix-blend-mode: difference; }
+body.on-hero .top nav a[aria-current="page"] { border-bottom-color: currentColor; }
+.hero { margin: -36px -18px 44px; height: min(76vh, 700px); overflow: hidden; }
+.band { margin: -36px -18px 36px; height: clamp(90px, 16vh, 150px); overflow: hidden; }
+
+.detail { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(28px, 5vw, 80px); max-width: 1400px; margin: 0 auto; }
+.detail .side { position: sticky; top: 20px; align-self: start; }
+.big { font-size: clamp(2rem, 4.4vw, 3.8rem); line-height: 0.98; text-transform: uppercase; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 26px; overflow-wrap: anywhere; }
+.meta { margin: 0 0 22px; }
+.meta div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--faint); }
+.meta dt { color: var(--ink-soft); font-size: var(--s-1); padding-top: 2px; }
+.meta dd { margin: 0; }
+.side .cap { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); margin: 20px 0 8px; }
+.clock { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; }
+.clock small { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); }
+.lede { font-size: var(--s1); line-height: 1.55; max-width: 60ch; margin: 0 0 28px; }
+.h2 { font-size: var(--s0); text-transform: uppercase; font-weight: 700; letter-spacing: 0.02em; margin: 36px 0 10px; }
+.main > .h2:first-child, .day:first-child .h2 { margin-top: 0; }
+.main p { max-width: 64ch; }
+.acts { margin-top: 26px; }
+.items, .cv { list-style: none; padding: 0; margin: 0 0 14px; }
+.items li { display: flex; gap: 16px; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid var(--faint); }
+.items small { display: block; color: var(--ink-soft); font-size: var(--s-1); margin-top: 3px; }
+.items .pill, .cv .pill { width: auto; flex: none; padding: 6px 14px; }
+.cv li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; padding: 9px 0; border-top: 1px solid var(--faint); font-size: var(--s-1); }
+.cv li a { text-decoration: none; font-weight: 600; }
+.cv li a:hover { text-decoration: underline; }
+.cv-when { flex: none; width: 5.5rem; color: var(--ink-soft); }
+.cv-num { margin-left: auto; font-family: var(--mono); }
+.day { margin-bottom: 28px; }
+.nextchunk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 90px -18px -64px; text-decoration: none; border-top: 3px solid var(--ink); }
+.nextchunk .img { display: block; height: 210px; overflow: hidden; }
+.nextchunk > span:last-child { display: flex; flex-direction: column; justify-content: center; padding: 20px clamp(16px, 4vw, 48px); gap: 4px; }
+.nextchunk small { font-family: var(--mono); color: var(--ink-soft); }
+.nextchunk b { font-size: clamp(1.3rem, 2.6vw, 2.2rem); text-transform: uppercase; line-height: 1; }
+.nextchunk:hover b { color: var(--pink); }
+
+@media (max-width: 900px) {
+  .detail { grid-template-columns: 1fr; }
+  .detail .side { position: static; }
+  .row.r3 { grid-template-columns: 1fr; }
+  .row.r4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .meta div { grid-template-columns: 8.5rem minmax(0, 1fr); }
+  .nextchunk { grid-template-columns: 1fr; }
+  .nextchunk .img { height: 130px; }
+  .hero { height: 52vh; }
+}
+
 /* ---------- Small screens: rails become rows ---------- */
 @media (max-width: 900px) {
   .stage { grid-template-columns: 1fr; gap: 14px; }
@@ -215,6 +287,7 @@ h1.title { font-size: var(--s3); margin: 0 0 6px; font-weight: 700; font-variati
   <a class="mark" href="#/lattice" id="wordmark">Y2S2<br><span id="wm-module">CM2041</span></a>
   <nav aria-label="Main">
     <a href="#/lattice" data-route="lattice">Lattice</a>
+    <a href="#/chunks" data-route="chunks">Chunks</a>
     <a href="#/practice" data-route="practice">Practise</a>
     <a href="#/log" data-route="log">Log</a>
     <a href="#/files" data-route="files">Files</a>
@@ -224,7 +297,7 @@ h1.title { font-size: var(--s3); margin: 0 0 6px; font-weight: 700; font-variati
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 <script>(() => {
 'use strict';
-window.__Y2S2_PACKS__ = [{"format": "y2s2-content/1", "name": "CM2041 starter pack", "note": "Chunk list and marks from the CM2041 audit (6 papers, 650 marks). All items are Claude-written, no past-paper text.", "modules": [{"code": "CM2041", "name": "Physical chemistry: thermodynamics, kinetics, surfaces", "chunks": [{"id": "T1", "name": "First-law bookkeeping", "marks": 88, "kind": "computation"}, {"id": "T2", "name": "Entropy of processes", "marks": 43, "kind": "computation"}, {"id": "T3", "name": "Real gases: van der Waals to virial", "marks": 55, "kind": "derivation"}, {"id": "T4", "name": "Kirchhoff's law", "marks": 35, "kind": "computation"}, {"id": "T5", "name": "Cycle efficiency", "marks": 14, "kind": "transfer"}, {"id": "T6", "name": "Thermodynamics explanations", "marks": 65, "kind": "explanation"}, {"id": "K1", "name": "Integrated rate laws and half-lives", "marks": 46, "kind": "computation"}, {"id": "K2", "name": "Reaction order from data", "marks": 48, "kind": "data"}, {"id": "K3", "name": "Pressure stoichiometry at constant V", "marks": 20, "kind": "computation"}, {"id": "K4", "name": "Single-intermediate steady state", "marks": 43, "kind": "derivation"}, {"id": "K5", "name": "Radical chains by steady state", "marks": 67, "kind": "derivation"}, {"id": "K6", "name": "Enzyme kinetics", "marks": 50, "kind": "derivation"}, {"id": "K7", "name": "Consecutive reactions: maximum [B]", "marks": 16, "kind": "derivation"}, {"id": "S1", "name": "Young's equation and surface tension", "marks": 20, "kind": "computation"}, {"id": "S2", "name": "Charge–dipole and dipole–dipole derivations", "marks": 10, "kind": "derivation"}, {"id": "S3", "name": "Interaction power laws", "marks": 15, "kind": "explanation"}, {"id": "S4", "name": "Surfaces recall", "marks": 15, "kind": "recall"}]}], "items": [{"id": "k1-first-order-time", "chunk": "CM2041/K1", "type": "numeric", "gen": "firstOrderTime", "marks": 3, "sf": 3, "unit": "s", "prompt": "A reaction is first order in A, with <i>k<\/i> = {k} s<sup>−1<\/sup>. How long does [A] take to fall to {pct}% of its initial value?", "hint": "Integrated first-order law: ln([A]<sub>0<\/sub>/[A]) = <i>kt<\/i>.", "worked": "ln([A]<sub>0<\/sub>/[A]) = <i>kt<\/i>, so <i>t<\/i> = ln({ratio}) / <i>k<\/i> = {ln} / {k} s<sup>−1<\/sup> = <b>{ans} s<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k1-second-order-conc", "chunk": "CM2041/K1", "type": "numeric", "gen": "secondOrderConc", "marks": 3, "sf": 3, "unit": "mol dm<sup>−3<\/sup>", "prompt": "For −d[A]/d<i>t<\/i> = <i>k<\/i>[A]<sup>2<\/sup> with <i>k<\/i> = {k} dm<sup>3<\/sup> mol<sup>−1<\/sup> s<sup>−1<\/sup> and [A]<sub>0<\/sub> = {A0} mol dm<sup>−3<\/sup>, find [A] after {t} s.", "hint": "Second-order integrated law: 1/[A] = 1/[A]<sub>0<\/sub> + <i>kt<\/i>.", "worked": "1/[A] = 1/[A]<sub>0<\/sub> + <i>kt<\/i> = {inv0} + {k} × {t} = {inv} dm<sup>3<\/sup> mol<sup>−1<\/sup>, so [A] = <b>{ans} mol dm<sup>−3<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k1-half-lives", "chunk": "CM2041/K1", "type": "self", "marks": 3, "prompt": "For −d[A]/d<i>t<\/i> = <i>k<\/i>[A]<sup><i>n<\/i><\/sup>, write the half-life for <i>n<\/i> = 0, 1 and 2. Which one doesn't depend on [A]<sub>0<\/sub>?", "hint": "Set [A] = [A]<sub>0<\/sub>/2 in each integrated law.", "answer": "<i>n<\/i> = 0: <i>t<\/i><sub>½<\/sub> = [A]<sub>0<\/sub>/(2<i>k<\/i>). <i>n<\/i> = 1: <i>t<\/i><sub>½<\/sub> = ln 2/<i>k<\/i>, independent of [A]<sub>0<\/sub>. <i>n<\/i> = 2: <i>t<\/i><sub>½<\/sub> = 1/(<i>k<\/i>[A]<sub>0<\/sub>).", "rubric": ["Zero order", "First order, and that it is independent of [A]<sub>0<\/sub>", "Second order"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k2-order-from-rates", "chunk": "CM2041/K2", "type": "numeric", "gen": "orderFromRates", "marks": 2, "unit": "", "prompt": "With every other concentration held fixed, raising [A] from {c1} to {c2} mol dm<sup>−3<\/sup> changes the initial rate from {v1} to {v2} (× 10<sup>−5<\/sup> mol dm<sup>−3<\/sup> s<sup>−1<\/sup>). What is the order in A?", "hint": "<i>v<\/i><sub>2<\/sub>/<i>v<\/i><sub>1<\/sub> = ([A]<sub>2<\/sub>/[A]<sub>1<\/sub>)<sup><i>n<\/i><\/sup>; take logs.", "worked": "<i>n<\/i> = ln(<i>v<\/i><sub>2<\/sub>/<i>v<\/i><sub>1<\/sub>) / ln([A]<sub>2<\/sub>/[A]<sub>1<\/sub>) = ln({v2}/{v1}) / ln({c2}/{c1}) = <b>{ans}<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k4-ssa-preequilibrium", "chunk": "CM2041/K4", "type": "self", "marks": 6, "prompt": "For A ⇌ I (<i>k<\/i><sub>1<\/sub>, <i>k<\/i><sub>−1<\/sub>), then I → P (<i>k<\/i><sub>2<\/sub>): apply the steady-state approximation to I, derive d[P]/d<i>t<\/i>, and give its form when <i>k<\/i><sub>2<\/sub> ≫ <i>k<\/i><sub>−1<\/sub> and when <i>k<\/i><sub>2<\/sub> ≪ <i>k<\/i><sub>−1<\/sub>.", "hint": "Write d[I]/d<i>t<\/i> with every term that makes or uses I, then set it to zero.", "answer": "d[I]/d<i>t<\/i> = <i>k<\/i><sub>1<\/sub>[A] − <i>k<\/i><sub>−1<\/sub>[I] − <i>k<\/i><sub>2<\/sub>[I] = 0, so [I] = <i>k<\/i><sub>1<\/sub>[A]/(<i>k<\/i><sub>−1<\/sub> + <i>k<\/i><sub>2<\/sub>). Then d[P]/d<i>t<\/i> = <i>k<\/i><sub>2<\/sub>[I] = <i>k<\/i><sub>1<\/sub><i>k<\/i><sub>2<\/sub>[A]/(<i>k<\/i><sub>−1<\/sub> + <i>k<\/i><sub>2<\/sub>).<br><i>k<\/i><sub>2<\/sub> ≫ <i>k<\/i><sub>−1<\/sub>: rate = <i>k<\/i><sub>1<\/sub>[A] (formation of I limits). <i>k<\/i><sub>2<\/sub> ≪ <i>k<\/i><sub>−1<\/sub>: rate = (<i>k<\/i><sub>1<\/sub>/<i>k<\/i><sub>−1<\/sub>)<i>k<\/i><sub>2<\/sub>[A] = <i>K<\/i><i>k<\/i><sub>2<\/sub>[A] (pre-equilibrium).", "rubric": ["d[I]/dt with all three terms, set to zero", "[I] solved", "Rate law", "Both limiting cases, each interpreted"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k6-mm-competitive", "chunk": "CM2041/K6", "type": "numeric", "gen": "mmInhibited", "marks": 3, "sf": 3, "unit": "μmol dm<sup>−3<\/sup> s<sup>−1<\/sup>", "prompt": "An enzyme has <i>V<\/i><sub>max<\/sub> = {Vmax} μmol dm<sup>−3<\/sup> s<sup>−1<\/sup> and <i>K<\/i><sub>M<\/sub> = {Km} mmol dm<sup>−3<\/sup>. A competitive inhibitor is present at [I] = {I} mmol dm<sup>−3<\/sup> with <i>K<\/i><sub>I<\/sub> = {Ki} mmol dm<sup>−3<\/sup>. Find the initial rate at [S] = {S} mmol dm<sup>−3<\/sup>.", "hint": "A competitive inhibitor scales <i>K<\/i><sub>M<\/sub> by (1 + [I]/<i>K<\/i><sub>I<\/sub>) and leaves <i>V<\/i><sub>max<\/sub> alone.", "worked": "<i>K<\/i><sub>M<\/sub><sup>app<\/sup> = {Km}(1 + {I}/{Ki}) = {Kapp} mmol dm<sup>−3<\/sup>. <i>v<\/i> = <i>V<\/i><sub>max<\/sub>[S]/(<i>K<\/i><sub>M<\/sub><sup>app<\/sup> + [S]) = <b>{ans} μmol dm<sup>−3<\/sup> s<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k6-lineweaver-competitive", "chunk": "CM2041/K6", "type": "self", "marks": 2, "prompt": "On a Lineweaver–Burk plot, what does a competitive inhibitor change, and what does it leave unchanged?", "answer": "The intercept 1/<i>V<\/i><sub>max<\/sub> is unchanged. The slope <i>K<\/i><sub>M<\/sub>/<i>V<\/i><sub>max<\/sub> is multiplied by (1 + [I]/<i>K<\/i><sub>I<\/sub>), so the lines meet on the 1/<i>v<\/i> axis.", "rubric": ["Intercept unchanged", "Slope increased by (1 + [I]/K<sub>I<\/sub>)"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k7-consecutive-tmax", "chunk": "CM2041/K7", "type": "numeric", "gen": "consecutiveTmax", "marks": 3, "sf": 3, "unit": "s", "prompt": "For A → B → C with first-order constants <i>k<\/i><sub>1<\/sub> = {k1} s<sup>−1<\/sup> and <i>k<\/i><sub>2<\/sub> = {k2} s<sup>−1<\/sup>, when is [B] at its maximum?", "hint": "Differentiate [B](<i>t<\/i>) and set it to zero.", "worked": "<i>t<\/i><sub>max<\/sub> = ln(<i>k<\/i><sub>1<\/sub>/<i>k<\/i><sub>2<\/sub>)/(<i>k<\/i><sub>1<\/sub> − <i>k<\/i><sub>2<\/sub>) = {lnr}/({k1} − {k2}) = <b>{ans} s<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t1-rev-adiabatic-work", "chunk": "CM2041/T1", "type": "numeric", "gen": "revAdiabaticWork", "marks": 4, "sf": 3, "unit": "kJ", "prompt": "{n} mol of a monatomic perfect gas (<i>C<\/i><sub>V,m<\/sub> = 3<i>R<\/i>/2) at {T1} K is compressed reversibly and adiabatically from {V1} dm<sup>3<\/sup> to {V2} dm<sup>3<\/sup>. Find the work done on the gas.", "hint": "<i>T<\/i><sub>2<\/sub> = <i>T<\/i><sub>1<\/sub>(<i>V<\/i><sub>1<\/sub>/<i>V<\/i><sub>2<\/sub>)<sup><i>R<\/i>/<i>C<\/i><sub>V,m<\/sub><\/sup>; with <i>q<\/i> = 0, <i>w<\/i> = Δ<i>U<\/i>.", "worked": "<i>T<\/i><sub>2<\/sub> = {T1} × ({V1}/{V2})<sup>2/3<\/sup> = {T2} K. With <i>q<\/i> = 0, <i>w<\/i> = Δ<i>U<\/i> = <i>nC<\/i><sub>V,m<\/sub>(<i>T<\/i><sub>2<\/sub> − <i>T<\/i><sub>1<\/sub>) = {n} × {Cv} × ({T2} − {T1}) J = <b>{ans} kJ<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t2-isothermal-entropy", "chunk": "CM2041/T2", "type": "numeric", "gen": "isothermalEntropy", "marks": 2, "sf": 3, "unit": "J K<sup>−1<\/sup>", "prompt": "{n} mol of a perfect gas expands isothermally and reversibly from {V1} dm<sup>3<\/sup> to {f} times that volume. Find Δ<i>S<\/i> of the gas.", "hint": "Δ<i>S<\/i> = <i>nR<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>).", "worked": "Δ<i>S<\/i> = <i>nR<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>) = {n} × 8.314 × ln {f} = <b>{ans} J K<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t3-vdw-virial", "chunk": "CM2041/T3", "type": "self", "marks": 6, "prompt": "Starting from the van der Waals equation, show that the second virial coefficient is <i>B<\/i> = <i>b<\/i> − <i>a<\/i>/<i>RT<\/i>, and derive the Boyle temperature.", "hint": "Write <i>Z<\/i> = <i>pV<\/i><sub>m<\/sub>/<i>RT<\/i>, then expand 1/(1 − <i>b<\/i>/<i>V<\/i><sub>m<\/sub>) for large <i>V<\/i><sub>m<\/sub>.", "answer": "<i>p<\/i> = <i>RT<\/i>/(<i>V<\/i><sub>m<\/sub> − <i>b<\/i>) − <i>a<\/i>/<i>V<\/i><sub>m<\/sub><sup>2<\/sup>, so <i>Z<\/i> = 1/(1 − <i>b<\/i>/<i>V<\/i><sub>m<\/sub>) − <i>a<\/i>/(<i>RTV<\/i><sub>m<\/sub>). For large <i>V<\/i><sub>m<\/sub>, 1/(1 − <i>x<\/i>) ≈ 1 + <i>x<\/i> + <i>x<\/i><sup>2<\/sup> + …, so <i>Z<\/i> ≈ 1 + (<i>b<\/i> − <i>a<\/i>/<i>RT<\/i>)/<i>V<\/i><sub>m<\/sub> + <i>b<\/i><sup>2<\/sup>/<i>V<\/i><sub>m<\/sub><sup>2<\/sup> + …. Comparing with <i>Z<\/i> = 1 + <i>B<\/i>/<i>V<\/i><sub>m<\/sub> + … gives <i>B<\/i> = <i>b<\/i> − <i>a<\/i>/<i>RT<\/i>. Boyle temperature: <i>B<\/i> = 0, so <i>T<\/i><sub>B<\/sub> = <i>a<\/i>/(<i>Rb<\/i>).", "rubric": ["Z written from the vdW equation", "Series expansion stated", "B identified", "B = 0 gives T<sub>B<\/sub> = a/(Rb)"], "source": "Claude-written practice item", "author": "claude"}, {"id": "t4-kirchhoff", "chunk": "CM2041/T4", "type": "numeric", "gen": "kirchhoff", "marks": 3, "sf": 4, "unit": "kJ mol<sup>−1<\/sup>", "prompt": "Δ<sub>r<\/sub><i>H<\/i>°(298.15 K) = {dH} kJ mol<sup>−1<\/sup>, and Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>° = {dCp} J K<sup>−1<\/sup> mol<sup>−1<\/sup>, taken as constant. Find Δ<sub>r<\/sub><i>H<\/i>° at {T2} K.", "hint": "Kirchhoff: Δ<sub>r<\/sub><i>H<\/i>°(<i>T<\/i><sub>2<\/sub>) = Δ<sub>r<\/sub><i>H<\/i>°(<i>T<\/i><sub>1<\/sub>) + Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>°(<i>T<\/i><sub>2<\/sub> − <i>T<\/i><sub>1<\/sub>). Watch J against kJ.", "worked": "Δ<i>T<\/i> = {dT} K, and Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>°Δ<i>T<\/i> = {corr} kJ mol<sup>−1<\/sup>. So Δ<sub>r<\/sub><i>H<\/i>° = {dH} + ({corr}) = <b>{ans} kJ mol<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t6-state-path", "chunk": "CM2041/T6", "type": "self", "marks": 3, "prompt": "Explain why internal energy is a state function while work is not. Give one example that shows the difference.", "answer": "<i>U<\/i> depends only on the state of the system, so Δ<i>U<\/i> between two states is the same whatever route connects them. <i>w<\/i> (and <i>q<\/i>) depend on the route. Example: a perfect gas expanding isothermally between the same two volumes has Δ<i>U<\/i> = 0 both reversibly and into a vacuum, but <i>w<\/i> = −<i>nRT<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>) for the first and <i>w<\/i> = 0 for the second.", "rubric": ["State function defined", "Work depends on path", "A concrete example with two routes"], "source": "Claude-written practice item", "author": "claude"}, {"id": "s1-young-angle", "chunk": "CM2041/S1", "type": "numeric", "gen": "young", "marks": 3, "sf": 3, "unit": "°", "prompt": "A liquid sits on a solid with γ<sub>SV<\/sub> = {gsv} mN m<sup>−1<\/sup>, γ<sub>SL<\/sub> = {gsl} mN m<sup>−1<\/sup> and γ<sub>LV<\/sub> = {glv} mN m<sup>−1<\/sup>. Find the contact angle.", "hint": "Young: γ<sub>SV<\/sub> = γ<sub>SL<\/sub> + γ<sub>LV<\/sub> cos θ. The paper doesn't print it.", "worked": "cos θ = (γ<sub>SV<\/sub> − γ<sub>SL<\/sub>)/γ<sub>LV<\/sub> = ({gsv} − {gsl})/{glv} = {cos}, so θ = <b>{ans}°<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "s4-spherical-droplets", "chunk": "CM2041/S4", "type": "self", "marks": 2, "prompt": "Why are small liquid droplets spherical?", "answer": "Surface tension makes surface area cost free energy, so the droplet minimises its area at fixed volume. A sphere has the smallest area for a given volume. For small droplets, surface forces outweigh gravity.", "rubric": ["Surface energy is minimised", "A sphere has minimum area for its volume"], "source": "Claude-written practice item", "author": "claude"}]}];
+window.__Y2S2_PACKS__ = [{"format": "y2s2-content/1", "name": "CM2041 starter pack", "note": "Chunk list and marks from the CM2041 audit (6 papers, 650 marks). All items are Claude-written, no past-paper text.", "modules": [{"code": "CM2041", "name": "Physical chemistry: thermodynamics, kinetics, surfaces", "chunks": [{"id": "T1", "name": "First-law bookkeeping", "marks": 88, "kind": "computation", "blurb": "Work, heat, ΔU and ΔH for each leg of a process: reversible and irreversible, isothermal and adiabatic. The heaviest CM2041 chunk. CA1 reused a first-law tutorial exercise word for word in two of the audited years."}, {"id": "T2", "name": "Entropy of processes", "marks": 43, "kind": "computation", "blurb": "ΔS for heating, isothermal expansion, phase transitions, heat transfer between bodies, and two-chamber systems. The finals add versions not taught directly."}, {"id": "T3", "name": "Real gases: van der Waals to virial", "marks": 55, "kind": "derivation", "blurb": "From the van der Waals equation to the virial series: Z, B = b − a/RT, and the Boyle temperature. In the CAs these are tutorial items with the numbers changed."}, {"id": "T4", "name": "Kirchhoff's law", "marks": 35, "kind": "computation", "blurb": "ΔrH° at a new temperature from ΔrCp°. Tutorial items with the numbers changed. The usual slip is J against kJ."}, {"id": "T5", "name": "Cycle efficiency", "marks": 14, "kind": "transfer", "blurb": "Efficiency of a heat-engine cycle, built from its legs. Seen only in a final, applied to a cycle that wasn't taught."}, {"id": "T6", "name": "Thermodynamics explanations", "marks": 65, "kind": "explanation", "blurb": "Short explanations: state against path functions, what a and b mean, why real-gas pressure differs, internal energy and molecular structure. The expected answers are short and textbook-shaped."}, {"id": "K1", "name": "Integrated rate laws and half-lives", "marks": 46, "kind": "computation", "blurb": "Integrated rate laws and half-lives for zero, first and second order. These formulas are not printed on the paper."}, {"id": "K2", "name": "Reaction order from data", "marks": 48, "kind": "data", "blurb": "Order and rate constant from data: initial rates, half-life trends, linear plots. A fixed CA2 slot."}, {"id": "K3", "name": "Pressure stoichiometry at constant V", "marks": 20, "kind": "computation", "blurb": "Partial and total pressures as a gas-phase reaction runs at constant volume."}, {"id": "K4", "name": "Single-intermediate steady state", "marks": 43, "kind": "derivation", "blurb": "The steady-state approximation for one intermediate, then its limiting cases."}, {"id": "K5", "name": "Radical chains by steady state", "marks": 67, "kind": "derivation", "blurb": "Radical chain mechanisms by the steady-state approximation, the largest kinetics chunk and a CA2 slot every audited year. Adding the radical steady-state equations gives initiation rate = termination rate."}, {"id": "K6", "name": "Enzyme kinetics", "marks": 50, "kind": "derivation", "blurb": "Michaelis–Menten kinetics and competitive inhibition, including Lineweaver–Burk plots. A fixed CA2 slot."}, {"id": "K7", "name": "Consecutive reactions: maximum [B]", "marks": 16, "kind": "derivation", "blurb": "A → B → C: concentration profiles and the time at which [B] peaks."}, {"id": "S1", "name": "Young's equation and surface tension", "marks": 20, "kind": "computation", "blurb": "Young's equation and surface-tension force balances. Young's equation is not printed on the paper."}, {"id": "S2", "name": "Charge–dipole and dipole–dipole derivations", "marks": 10, "kind": "derivation", "blurb": "Charge–dipole and dipole–dipole interaction energies: the only Chapter 3 derivations the lecturer says may be examined."}, {"id": "S3", "name": "Interaction power laws", "marks": 15, "kind": "explanation", "blurb": "Power laws of intermolecular interactions, read off a graph, and where London forces come from."}, {"id": "S4", "name": "Surfaces recall", "marks": 15, "kind": "recall", "blurb": "Recall: the Stern and diffuse layers, the Langmuir isotherm sketch, why droplets are spherical."}]}], "items": [{"id": "k1-first-order-time", "chunk": "CM2041/K1", "type": "numeric", "gen": "firstOrderTime", "marks": 3, "sf": 3, "unit": "s", "prompt": "A reaction is first order in A, with <i>k<\/i> = {k} s<sup>−1<\/sup>. How long does [A] take to fall to {pct}% of its initial value?", "hint": "Integrated first-order law: ln([A]<sub>0<\/sub>/[A]) = <i>kt<\/i>.", "worked": "ln([A]<sub>0<\/sub>/[A]) = <i>kt<\/i>, so <i>t<\/i> = ln({ratio}) / <i>k<\/i> = {ln} / {k} s<sup>−1<\/sup> = <b>{ans} s<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k1-second-order-conc", "chunk": "CM2041/K1", "type": "numeric", "gen": "secondOrderConc", "marks": 3, "sf": 3, "unit": "mol dm<sup>−3<\/sup>", "prompt": "For −d[A]/d<i>t<\/i> = <i>k<\/i>[A]<sup>2<\/sup> with <i>k<\/i> = {k} dm<sup>3<\/sup> mol<sup>−1<\/sup> s<sup>−1<\/sup> and [A]<sub>0<\/sub> = {A0} mol dm<sup>−3<\/sup>, find [A] after {t} s.", "hint": "Second-order integrated law: 1/[A] = 1/[A]<sub>0<\/sub> + <i>kt<\/i>.", "worked": "1/[A] = 1/[A]<sub>0<\/sub> + <i>kt<\/i> = {inv0} + {k} × {t} = {inv} dm<sup>3<\/sup> mol<sup>−1<\/sup>, so [A] = <b>{ans} mol dm<sup>−3<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k1-half-lives", "chunk": "CM2041/K1", "type": "self", "marks": 3, "prompt": "For −d[A]/d<i>t<\/i> = <i>k<\/i>[A]<sup><i>n<\/i><\/sup>, write the half-life for <i>n<\/i> = 0, 1 and 2. Which one doesn't depend on [A]<sub>0<\/sub>?", "hint": "Set [A] = [A]<sub>0<\/sub>/2 in each integrated law.", "answer": "<i>n<\/i> = 0: <i>t<\/i><sub>½<\/sub> = [A]<sub>0<\/sub>/(2<i>k<\/i>). <i>n<\/i> = 1: <i>t<\/i><sub>½<\/sub> = ln 2/<i>k<\/i>, independent of [A]<sub>0<\/sub>. <i>n<\/i> = 2: <i>t<\/i><sub>½<\/sub> = 1/(<i>k<\/i>[A]<sub>0<\/sub>).", "rubric": ["Zero order", "First order, and that it is independent of [A]<sub>0<\/sub>", "Second order"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k2-order-from-rates", "chunk": "CM2041/K2", "type": "numeric", "gen": "orderFromRates", "marks": 2, "unit": "", "prompt": "With every other concentration held fixed, raising [A] from {c1} to {c2} mol dm<sup>−3<\/sup> changes the initial rate from {v1} to {v2} (× 10<sup>−5<\/sup> mol dm<sup>−3<\/sup> s<sup>−1<\/sup>). What is the order in A?", "hint": "<i>v<\/i><sub>2<\/sub>/<i>v<\/i><sub>1<\/sub> = ([A]<sub>2<\/sub>/[A]<sub>1<\/sub>)<sup><i>n<\/i><\/sup>; take logs.", "worked": "<i>n<\/i> = ln(<i>v<\/i><sub>2<\/sub>/<i>v<\/i><sub>1<\/sub>) / ln([A]<sub>2<\/sub>/[A]<sub>1<\/sub>) = ln({v2}/{v1}) / ln({c2}/{c1}) = <b>{ans}<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k4-ssa-preequilibrium", "chunk": "CM2041/K4", "type": "self", "marks": 6, "prompt": "For A ⇌ I (<i>k<\/i><sub>1<\/sub>, <i>k<\/i><sub>−1<\/sub>), then I → P (<i>k<\/i><sub>2<\/sub>): apply the steady-state approximation to I, derive d[P]/d<i>t<\/i>, and give its form when <i>k<\/i><sub>2<\/sub> ≫ <i>k<\/i><sub>−1<\/sub> and when <i>k<\/i><sub>2<\/sub> ≪ <i>k<\/i><sub>−1<\/sub>.", "hint": "Write d[I]/d<i>t<\/i> with every term that makes or uses I, then set it to zero.", "answer": "d[I]/d<i>t<\/i> = <i>k<\/i><sub>1<\/sub>[A] − <i>k<\/i><sub>−1<\/sub>[I] − <i>k<\/i><sub>2<\/sub>[I] = 0, so [I] = <i>k<\/i><sub>1<\/sub>[A]/(<i>k<\/i><sub>−1<\/sub> + <i>k<\/i><sub>2<\/sub>). Then d[P]/d<i>t<\/i> = <i>k<\/i><sub>2<\/sub>[I] = <i>k<\/i><sub>1<\/sub><i>k<\/i><sub>2<\/sub>[A]/(<i>k<\/i><sub>−1<\/sub> + <i>k<\/i><sub>2<\/sub>).<br><i>k<\/i><sub>2<\/sub> ≫ <i>k<\/i><sub>−1<\/sub>: rate = <i>k<\/i><sub>1<\/sub>[A] (formation of I limits). <i>k<\/i><sub>2<\/sub> ≪ <i>k<\/i><sub>−1<\/sub>: rate = (<i>k<\/i><sub>1<\/sub>/<i>k<\/i><sub>−1<\/sub>)<i>k<\/i><sub>2<\/sub>[A] = <i>K<\/i><i>k<\/i><sub>2<\/sub>[A] (pre-equilibrium).", "rubric": ["d[I]/dt with all three terms, set to zero", "[I] solved", "Rate law", "Both limiting cases, each interpreted"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k6-mm-competitive", "chunk": "CM2041/K6", "type": "numeric", "gen": "mmInhibited", "marks": 3, "sf": 3, "unit": "μmol dm<sup>−3<\/sup> s<sup>−1<\/sup>", "prompt": "An enzyme has <i>V<\/i><sub>max<\/sub> = {Vmax} μmol dm<sup>−3<\/sup> s<sup>−1<\/sup> and <i>K<\/i><sub>M<\/sub> = {Km} mmol dm<sup>−3<\/sup>. A competitive inhibitor is present at [I] = {I} mmol dm<sup>−3<\/sup> with <i>K<\/i><sub>I<\/sub> = {Ki} mmol dm<sup>−3<\/sup>. Find the initial rate at [S] = {S} mmol dm<sup>−3<\/sup>.", "hint": "A competitive inhibitor scales <i>K<\/i><sub>M<\/sub> by (1 + [I]/<i>K<\/i><sub>I<\/sub>) and leaves <i>V<\/i><sub>max<\/sub> alone.", "worked": "<i>K<\/i><sub>M<\/sub><sup>app<\/sup> = {Km}(1 + {I}/{Ki}) = {Kapp} mmol dm<sup>−3<\/sup>. <i>v<\/i> = <i>V<\/i><sub>max<\/sub>[S]/(<i>K<\/i><sub>M<\/sub><sup>app<\/sup> + [S]) = <b>{ans} μmol dm<sup>−3<\/sup> s<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k6-lineweaver-competitive", "chunk": "CM2041/K6", "type": "self", "marks": 2, "prompt": "On a Lineweaver–Burk plot, what does a competitive inhibitor change, and what does it leave unchanged?", "answer": "The intercept 1/<i>V<\/i><sub>max<\/sub> is unchanged. The slope <i>K<\/i><sub>M<\/sub>/<i>V<\/i><sub>max<\/sub> is multiplied by (1 + [I]/<i>K<\/i><sub>I<\/sub>), so the lines meet on the 1/<i>v<\/i> axis.", "rubric": ["Intercept unchanged", "Slope increased by (1 + [I]/K<sub>I<\/sub>)"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k7-consecutive-tmax", "chunk": "CM2041/K7", "type": "numeric", "gen": "consecutiveTmax", "marks": 3, "sf": 3, "unit": "s", "prompt": "For A → B → C with first-order constants <i>k<\/i><sub>1<\/sub> = {k1} s<sup>−1<\/sup> and <i>k<\/i><sub>2<\/sub> = {k2} s<sup>−1<\/sup>, when is [B] at its maximum?", "hint": "Differentiate [B](<i>t<\/i>) and set it to zero.", "worked": "<i>t<\/i><sub>max<\/sub> = ln(<i>k<\/i><sub>1<\/sub>/<i>k<\/i><sub>2<\/sub>)/(<i>k<\/i><sub>1<\/sub> − <i>k<\/i><sub>2<\/sub>) = {lnr}/({k1} − {k2}) = <b>{ans} s<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t1-rev-adiabatic-work", "chunk": "CM2041/T1", "type": "numeric", "gen": "revAdiabaticWork", "marks": 4, "sf": 3, "unit": "kJ", "prompt": "{n} mol of a monatomic perfect gas (<i>C<\/i><sub>V,m<\/sub> = 3<i>R<\/i>/2) at {T1} K is compressed reversibly and adiabatically from {V1} dm<sup>3<\/sup> to {V2} dm<sup>3<\/sup>. Find the work done on the gas.", "hint": "<i>T<\/i><sub>2<\/sub> = <i>T<\/i><sub>1<\/sub>(<i>V<\/i><sub>1<\/sub>/<i>V<\/i><sub>2<\/sub>)<sup><i>R<\/i>/<i>C<\/i><sub>V,m<\/sub><\/sup>; with <i>q<\/i> = 0, <i>w<\/i> = Δ<i>U<\/i>.", "worked": "<i>T<\/i><sub>2<\/sub> = {T1} × ({V1}/{V2})<sup>2/3<\/sup> = {T2} K. With <i>q<\/i> = 0, <i>w<\/i> = Δ<i>U<\/i> = <i>nC<\/i><sub>V,m<\/sub>(<i>T<\/i><sub>2<\/sub> − <i>T<\/i><sub>1<\/sub>) = {n} × {Cv} × ({T2} − {T1}) J = <b>{ans} kJ<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t2-isothermal-entropy", "chunk": "CM2041/T2", "type": "numeric", "gen": "isothermalEntropy", "marks": 2, "sf": 3, "unit": "J K<sup>−1<\/sup>", "prompt": "{n} mol of a perfect gas expands isothermally and reversibly from {V1} dm<sup>3<\/sup> to {f} times that volume. Find Δ<i>S<\/i> of the gas.", "hint": "Δ<i>S<\/i> = <i>nR<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>).", "worked": "Δ<i>S<\/i> = <i>nR<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>) = {n} × 8.314 × ln {f} = <b>{ans} J K<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t3-vdw-virial", "chunk": "CM2041/T3", "type": "self", "marks": 6, "prompt": "Starting from the van der Waals equation, show that the second virial coefficient is <i>B<\/i> = <i>b<\/i> − <i>a<\/i>/<i>RT<\/i>, and derive the Boyle temperature.", "hint": "Write <i>Z<\/i> = <i>pV<\/i><sub>m<\/sub>/<i>RT<\/i>, then expand 1/(1 − <i>b<\/i>/<i>V<\/i><sub>m<\/sub>) for large <i>V<\/i><sub>m<\/sub>.", "answer": "<i>p<\/i> = <i>RT<\/i>/(<i>V<\/i><sub>m<\/sub> − <i>b<\/i>) − <i>a<\/i>/<i>V<\/i><sub>m<\/sub><sup>2<\/sup>, so <i>Z<\/i> = 1/(1 − <i>b<\/i>/<i>V<\/i><sub>m<\/sub>) − <i>a<\/i>/(<i>RTV<\/i><sub>m<\/sub>). For large <i>V<\/i><sub>m<\/sub>, 1/(1 − <i>x<\/i>) ≈ 1 + <i>x<\/i> + <i>x<\/i><sup>2<\/sup> + …, so <i>Z<\/i> ≈ 1 + (<i>b<\/i> − <i>a<\/i>/<i>RT<\/i>)/<i>V<\/i><sub>m<\/sub> + <i>b<\/i><sup>2<\/sup>/<i>V<\/i><sub>m<\/sub><sup>2<\/sup> + …. Comparing with <i>Z<\/i> = 1 + <i>B<\/i>/<i>V<\/i><sub>m<\/sub> + … gives <i>B<\/i> = <i>b<\/i> − <i>a<\/i>/<i>RT<\/i>. Boyle temperature: <i>B<\/i> = 0, so <i>T<\/i><sub>B<\/sub> = <i>a<\/i>/(<i>Rb<\/i>).", "rubric": ["Z written from the vdW equation", "Series expansion stated", "B identified", "B = 0 gives T<sub>B<\/sub> = a/(Rb)"], "source": "Claude-written practice item", "author": "claude"}, {"id": "t4-kirchhoff", "chunk": "CM2041/T4", "type": "numeric", "gen": "kirchhoff", "marks": 3, "sf": 4, "unit": "kJ mol<sup>−1<\/sup>", "prompt": "Δ<sub>r<\/sub><i>H<\/i>°(298.15 K) = {dH} kJ mol<sup>−1<\/sup>, and Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>° = {dCp} J K<sup>−1<\/sup> mol<sup>−1<\/sup>, taken as constant. Find Δ<sub>r<\/sub><i>H<\/i>° at {T2} K.", "hint": "Kirchhoff: Δ<sub>r<\/sub><i>H<\/i>°(<i>T<\/i><sub>2<\/sub>) = Δ<sub>r<\/sub><i>H<\/i>°(<i>T<\/i><sub>1<\/sub>) + Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>°(<i>T<\/i><sub>2<\/sub> − <i>T<\/i><sub>1<\/sub>). Watch J against kJ.", "worked": "Δ<i>T<\/i> = {dT} K, and Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>°Δ<i>T<\/i> = {corr} kJ mol<sup>−1<\/sup>. So Δ<sub>r<\/sub><i>H<\/i>° = {dH} + ({corr}) = <b>{ans} kJ mol<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t6-state-path", "chunk": "CM2041/T6", "type": "self", "marks": 3, "prompt": "Explain why internal energy is a state function while work is not. Give one example that shows the difference.", "answer": "<i>U<\/i> depends only on the state of the system, so Δ<i>U<\/i> between two states is the same whatever route connects them. <i>w<\/i> (and <i>q<\/i>) depend on the route. Example: a perfect gas expanding isothermally between the same two volumes has Δ<i>U<\/i> = 0 both reversibly and into a vacuum, but <i>w<\/i> = −<i>nRT<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>) for the first and <i>w<\/i> = 0 for the second.", "rubric": ["State function defined", "Work depends on path", "A concrete example with two routes"], "source": "Claude-written practice item", "author": "claude"}, {"id": "s1-young-angle", "chunk": "CM2041/S1", "type": "numeric", "gen": "young", "marks": 3, "sf": 3, "unit": "°", "prompt": "A liquid sits on a solid with γ<sub>SV<\/sub> = {gsv} mN m<sup>−1<\/sup>, γ<sub>SL<\/sub> = {gsl} mN m<sup>−1<\/sup> and γ<sub>LV<\/sub> = {glv} mN m<sup>−1<\/sup>. Find the contact angle.", "hint": "Young: γ<sub>SV<\/sub> = γ<sub>SL<\/sub> + γ<sub>LV<\/sub> cos θ. The paper doesn't print it.", "worked": "cos θ = (γ<sub>SV<\/sub> − γ<sub>SL<\/sub>)/γ<sub>LV<\/sub> = ({gsv} − {gsl})/{glv} = {cos}, so θ = <b>{ans}°<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "s4-spherical-droplets", "chunk": "CM2041/S4", "type": "self", "marks": 2, "prompt": "Why are small liquid droplets spherical?", "answer": "Surface tension makes surface area cost free energy, so the droplet minimises its area at fixed volume. A sphere has the smallest area for a given volume. For small droplets, surface forces outweigh gravity.", "rubric": ["Surface energy is minimised", "A sphere has minimum area for its volume"], "source": "Claude-written practice item", "author": "claude"}]}];
 const __m = {};
 __m.model = (() => {
 // Skill model and scheduler. Pure functions, no DOM: tested in app/test/model.test.mjs.
@@ -606,16 +679,239 @@ function mergePacks(packs) {
 
 return { BUNDLED_PACKS, store, download, readFile, mergePacks };
 })();
+__m.plates = (() => {
+// Plates: one generated scientific image per chunk, drawn from the real equations of that chunk.
+// plate(module, chunk, w, h) returns an SVG string. Colours come from the chunk's area:
+// thermodynamics = bromothymol blue, kinetics = methyl orange, surfaces = chlorophyll green.
+
+const AREA_INK = {
+  T: { ink: '#1d4f9c', wash: '#dbe6f3', mid: '#7ea3d6' },
+  K: { ink: '#c4470f', wash: '#f8e2d3', mid: '#eba47c' },
+  S: { ink: '#24774a', wash: '#dcede1', mid: '#86c29c' },
+  X: { ink: '#3b3f3e', wash: '#e7e9e7', mid: '#a5aba8' },
+};
+
+function frame(w, h, top = 0) {
+  const m = { l: Math.max(w * 0.08, 40), r: w * 0.07, t: Math.max(h * 0.12, top), b: Math.max(h * 0.16, 34) };
+  return { x0: m.l, x1: w - m.r, y0: h - m.b, y1: m.t };
+}
+// Path through f(t) sampled on [a, b]; X and Y map data to pixels.
+function curve(f, a, b, X, Y, n = 120) {
+  let d = '';
+  for (let i = 0; i <= n; i++) {
+    const t = a + (b - a) * i / n;
+    const v = f(t);
+    if (!Number.isFinite(v)) continue;
+    d += `${d ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(v).toFixed(1)}`;
+  }
+  return d;
+}
+const lin = (d0, d1, p0, p1) => v => p0 + (v - d0) / (d1 - d0) * (p1 - p0);
+
+function axes(F, c, xl, yl, w, h) {
+  const fs = Math.max(11, Math.min(w, h) * 0.045);
+  return `<path d="M${F.x0} ${F.y1 - 6} V${F.y0} H${F.x1 + 6}" fill="none" stroke="${c.ink}" stroke-width="1.6"/>
+    <text x="${F.x1}" y="${F.y0 + fs * 1.5}" text-anchor="end" font-size="${fs}" fill="${c.ink}" font-family="Courier Prime, monospace">${xl}</text>
+    <text x="${F.x0 + fs * 0.5}" y="${F.y1 - fs * 0.2}" text-anchor="start" font-size="${fs}" fill="${c.ink}" font-family="Courier Prime, monospace">${yl}</text>`;
+}
+const P = (d, c, sw = 3, extra = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+const label = (x, y, t, c, fs, anchor = 'start') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs}" fill="${c}" text-anchor="${anchor}" font-family="Courier Prime, monospace">${t}</text>`;
+
+const DRAW = {
+  // p–V: isotherm family and one bold adiabat, work shaded
+  T1(w, h, c, F) {
+    const X = lin(0.5, 5, F.x0, F.x1), Y = lin(0, 5, F.y0, F.y1);
+    let s = '';
+    for (const T of [1, 1.6, 2.4, 3.4]) s += P(curve(V => T / V, 0.55, 5, X, Y), c.mid, 1.6);
+    const ad = V => 3.4 * Math.pow(1 / V, 5 / 3) * 1.0;
+    const area = curve(ad, 1, 4, X, Y) + `L${X(4)} ${F.y0} L${X(1)} ${F.y0} Z`;
+    s += `<path d="${area}" fill="${c.ink}" fill-opacity="0.14"/>`;
+    s += P(curve(ad, 0.8, 5, X, Y), c.ink, 4);
+    return s + label(X(1.2), Y(3.6), 'pV<tspan baseline-shift="super" font-size="70%">γ</tspan> = const', c.ink, Math.min(w, h) * 0.05);
+  },
+  // S against T, with a jump at the phase transition
+  T2(w, h, c, F) {
+    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 10, F.y0, F.y1);
+    const s1 = T => 1.2 * Math.log(T + 1);
+    const s2 = T => s1(5) + 3 + 1.6 * Math.log((T + 1) / 6);
+    return P(curve(s1, 0, 5, X, Y), c.ink, 4) + P(`M${X(5)} ${Y(s1(5))} V${Y(s2(5))}`, c.ink, 4, 'stroke-dasharray="2 8"') +
+      P(curve(s2, 5, 10, X, Y), c.ink, 4) + label(X(5.25), Y((s1(5) + s2(5)) / 2), 'ΔH/T', c.ink, Math.min(w, h) * 0.055);
+  },
+  // Z against p for a vdW gas at several T; Boyle temperature flat
+  T3(w, h, c, F) {
+    const X = lin(0, 10, F.x0, F.x1), Y = lin(0.4, 1.6, F.y0, F.y1);
+    let s = P(`M${F.x0} ${Y(1)} H${F.x1}`, c.mid, 1.4, 'stroke-dasharray="5 6"');
+    for (const [k, sw] of [[-0.09, 3], [-0.05, 2.4], [0, 4], [0.04, 2.4]]) s += P(curve(p => 1 + k * p + 0.0075 * p * p, 0, 10, X, Y), k === 0 ? c.ink : c.mid, sw);
+    return s + label(X(9.6), Y(1.06), 'T = T<tspan baseline-shift="sub" font-size="70%">B</tspan>', c.ink, Math.min(w, h) * 0.05, 'end');
+  },
+  // ΔrH against T: straight lines fanning out from 298 K
+  T4(w, h, c, F) {
+    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 10, F.y0, F.y1);
+    let s = '';
+    [-0.45, -0.2, 0.1, 0.35].forEach((k, i) => { s += P(curve(t => 5 + k * (t - 2), 0.5, 10, X, Y, 2), i === 2 ? c.ink : c.mid, i === 2 ? 4 : 2); });
+    return s + `<circle cx="${X(2)}" cy="${Y(5)}" r="6" fill="${c.ink}"/>` + label(X(2.4), Y(6.6), 'slope = ΔC<tspan baseline-shift="sub" font-size="70%">p</tspan>', c.ink, Math.min(w, h) * 0.05);
+  },
+  // A heat-engine cycle on p–V
+  T5(w, h, c, F) {
+    const X = lin(0.5, 5, F.x0, F.x1), Y = lin(0, 5, F.y0, F.y1);
+    // Carnot cycle for a monatomic perfect gas (nR = 1): two isotherms joined by two adiabats.
+    const Th = 3, Tc = 1.5, g = 5 / 3, f = Math.pow(Th / Tc, 1 / (g - 1));
+    const Va = 0.8, Vb = 1.6, Vc = Vb * f, Vd = Va * f;
+    const iso = (T, a, b) => curve(V => T / V, a, b, X, Y, 40).replace(/^M/, 'L');
+    const ad = (k, a, b) => curve(V => k * Math.pow(V, -g), a, b, X, Y, 40).replace(/^M/, 'L');
+    const kb = Th / Vb * Math.pow(Vb, g), kd = Th / Va * Math.pow(Va, g);
+    const d = `M${X(Va)} ${Y(Th / Va)}` + iso(Th, Va, Vb) + ad(kb, Vb, Vc) + iso(Tc, Vc, Vd).replace(/L/g, 'L') + ad(kd, Vd, Va) + 'Z';
+    return `<path d="${d}" fill="${c.ink}" fill-opacity="0.16" stroke="${c.ink}" stroke-width="4" stroke-linejoin="round"/>` +
+      label(X(2.2), Y(4.2), 'η = 1 − T<tspan baseline-shift="sub" font-size="70%">c</tspan>/T<tspan baseline-shift="sub" font-size="70%">h</tspan>', c.ink, Math.min(w, h) * 0.05);
+  },
+  // Two paths between the same states
+  T6(w, h, c, F) {
+    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 10, F.y0, F.y1);
+    const A = [1.5, 8], B = [8.5, 2];
+    const s = P(curve(t => 8 / (1 + 0.42 * (t - 1.5)), 1.5, 8.5, X, Y), c.ink, 4) +
+      P(`M${X(A[0])} ${Y(A[1])} H${X(B[0])} V${Y(B[1])}`, c.mid, 3, 'stroke-dasharray="10 7"');
+    const fs = Math.min(w, h) * 0.065;
+    return s + `<circle cx="${X(A[0])}" cy="${Y(A[1])}" r="7" fill="${c.ink}"/><circle cx="${X(B[0])}" cy="${Y(B[1])}" r="7" fill="${c.ink}"/>` +
+      label(X(A[0]) - 12, Y(A[1]) + 6, 'A', c.ink, fs, 'end') + label(X(B[0]) + 4, Y(B[1]) + fs * 1.1, 'B', c.ink, fs);
+  },
+  // [A] against t for orders 0, 1, 2
+  K1(w, h, c, F) {
+    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 1, F.y0, F.y1);
+    return P(curve(t => Math.max(0, 1 - 0.12 * t), 0, 10, X, Y), c.mid, 2.4) +
+      P(curve(t => Math.exp(-0.35 * t), 0, 10, X, Y), c.ink, 4) +
+      P(curve(t => 1 / (1 + 0.9 * t), 0, 10, X, Y), c.mid, 2.4, 'stroke-dasharray="9 6"') +
+      label(X(2.6), Y(Math.exp(-0.35 * 2.6)) - 14, 'first order', c.ink, Math.min(w, h) * 0.05);
+  },
+  // ln[A] against t: data and a fitted line
+  K2(w, h, c, F) {
+    const X = lin(0, 10, F.x0, F.x1), Y = lin(-4, 0.4, F.y0, F.y1);
+    const jit = [0.08, -0.1, 0.05, -0.04, 0.11, -0.07, 0.02, -0.12, 0.06];
+    let s = P(curve(t => -0.35 * t, 0, 10, X, Y, 2), c.mid, 2.4);
+    jit.forEach((j, i) => { const t = 0.6 + i * 1.1; s += `<circle cx="${X(t)}" cy="${Y(-0.35 * t + j)}" r="${Math.min(w, h) * 0.017}" fill="${c.ink}"/>`; });
+    return s + label(X(5.5), Y(-0.6), 'slope = −k', c.ink, Math.min(w, h) * 0.05);
+  },
+  // Total pressure rising to a plateau, A(g) → 2B(g)
+  K3(w, h, c, F) {
+    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 2.2, F.y0, F.y1);
+    return P(`M${F.x0} ${Y(2)} H${F.x1}`, c.mid, 1.4, 'stroke-dasharray="5 6"') +
+      P(curve(t => 2 - Math.exp(-0.45 * t), 0, 10, X, Y), c.ink, 4) +
+      P(curve(t => Math.exp(-0.45 * t), 0, 10, X, Y), c.mid, 2.4) +
+      label(X(9.6), Y(2) - 10, '2p<tspan baseline-shift="sub" font-size="70%">0</tspan>', c.ink, Math.min(w, h) * 0.05, 'end');
+  },
+  // A, I, P with a small, flat intermediate
+  K4(w, h, c, F) {
+    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 1, F.y0, F.y1);
+    const k = 0.35;
+    return P(curve(t => Math.exp(-k * t), 0, 10, X, Y), c.mid, 2.4) + P(curve(t => 1 - Math.exp(-k * t) - 0.06 * (1 - Math.exp(-6 * t)) * Math.exp(-k * t), 0, 10, X, Y), c.mid, 2.4) +
+      P(curve(t => 0.06 * (1 - Math.exp(-6 * t)) * Math.exp(-k * t) + 0.004, 0, 10, X, Y), c.ink, 4) +
+      label(X(3.2), Y(0.12), 'd[I]/dt ≈ 0', c.ink, Math.min(w, h) * 0.05);
+  },
+  // A radical chain: two propagation steps closing a cycle
+  K5(w, h, c) {
+    const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.27, fs = Math.min(w, h) * 0.06;
+    const arc = (a0, a1) => { const p = a => [cx + r * Math.cos(a), cy + r * Math.sin(a)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}`; };
+    const head = a => { const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); const t = a + Math.PI / 2; return `M${x - 14 * Math.cos(t - 0.45)} ${y - 14 * Math.sin(t - 0.45)} L${x} ${y} L${x - 14 * Math.cos(t + 0.45)} ${y - 14 * Math.sin(t + 0.45)}`; };
+    return P(arc(-2.6, -0.55), c.ink, 4) + P(head(-0.55), c.ink, 4) + P(arc(0.55, 2.6), c.ink, 4) + P(head(2.6), c.ink, 4) +
+      `<circle cx="${cx - r}" cy="${cy}" r="${fs * 1.3}" fill="${c.wash}" stroke="${c.ink}" stroke-width="3"/><circle cx="${cx + r}" cy="${cy}" r="${fs * 1.3}" fill="${c.wash}" stroke="${c.ink}" stroke-width="3"/>` +
+      label(cx - r, cy + fs * 0.35, 'X•', c.ink, fs, 'middle') + label(cx + r, cy + fs * 0.35, 'H•', c.ink, fs, 'middle') +
+      label(cx, cy - r - fs * 0.6, '+ H₂', c.ink, fs * 0.8, 'middle') + label(cx, cy + r + fs * 1.4, '+ X₂', c.ink, fs * 0.8, 'middle');
+  },
+  // Michaelis–Menten, with and without a competitive inhibitor
+  K6(w, h, c, F) {
+    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 1.15, F.y0, F.y1);
+    return P(`M${F.x0} ${Y(1)} H${F.x1}`, c.mid, 1.4, 'stroke-dasharray="5 6"') +
+      P(curve(s => s / (1 + s), 0, 10, X, Y), c.ink, 4) + P(curve(s => s / (4 + s), 0, 10, X, Y), c.mid, 2.6, 'stroke-dasharray="9 6"') +
+      label(X(9.6), Y(1) - 10, 'V<tspan baseline-shift="sub" font-size="70%">max</tspan>', c.ink, Math.min(w, h) * 0.05, 'end');
+  },
+  // A → B → C, with the time of maximum [B]
+  K7(w, h, c, F) {
+    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 1, F.y0, F.y1);
+    const k1 = 0.9, k2 = 0.3, B = t => k1 / (k2 - k1) * (Math.exp(-k1 * t) - Math.exp(-k2 * t));
+    const tm = Math.log(k1 / k2) / (k1 - k2);
+    return P(curve(t => Math.exp(-k1 * t), 0, 10, X, Y), c.mid, 2.4) + P(curve(t => 1 - Math.exp(-k1 * t) - B(t), 0, 10, X, Y), c.mid, 2.4) +
+      P(curve(B, 0, 10, X, Y), c.ink, 4) + P(`M${X(tm)} ${F.y0} V${Y(B(tm)) - 10}`, c.ink, 1.6, 'stroke-dasharray="4 5"') +
+      label(X(tm) + 8, F.y0 - 10, 't<tspan baseline-shift="sub" font-size="70%">max</tspan>', c.ink, Math.min(w, h) * 0.05);
+  },
+  // A droplet with its contact angle
+  S1(w, h, c) {
+    const base = h * 0.72, R = Math.min(w * 0.3, h * 0.42), cx = w / 2, th = 1.15;
+    const half = R * Math.sin(th), cy = base + R * Math.cos(th);
+    const fs = Math.min(w, h) * 0.06;
+    const x0 = cx - half;
+    return `<path d="M${x0} ${base} A${R} ${R} 0 1 1 ${cx + half} ${base} Z" fill="${c.mid}" fill-opacity="0.55" stroke="${c.ink}" stroke-width="4"/>` +
+      P(`M${w * 0.06} ${base} H${w * 0.94}`, c.ink, 3) +
+      P(`M${x0} ${base} L${x0 + 90 * Math.cos(-th)} ${base + 90 * Math.sin(-th)}`, c.ink, 2, 'stroke-dasharray="5 5"') +
+      P(`M${x0 + 38} ${base} A38 38 0 0 0 ${x0 + 38 * Math.cos(-th)} ${base + 38 * Math.sin(-th)}`, c.ink, 2.4) +
+      label(x0 + 46, base - 12, 'θ', c.ink, fs);
+  },
+  // A dipole and its field lines
+  S2(w, h, c) {
+    const cx = w / 2, cy = h / 2, a = Math.min(w, h) * 0.07;
+    let s = '';
+    for (const k of [0.6, 1, 1.5, 2.2]) {
+      const R = Math.min(w, h) * 0.2 * k;
+      s += P(`M${cx - a} ${cy} C${cx - a - R * 0.3} ${cy - R * 1.1} ${cx + a + R * 0.3} ${cy - R * 1.1} ${cx + a} ${cy}`, k === 1 ? c.ink : c.mid, k === 1 ? 3.6 : 2);
+      s += P(`M${cx - a} ${cy} C${cx - a - R * 0.3} ${cy + R * 1.1} ${cx + a + R * 0.3} ${cy + R * 1.1} ${cx + a} ${cy}`, k === 1 ? c.ink : c.mid, k === 1 ? 3.6 : 2);
+    }
+    const fs = Math.min(w, h) * 0.07;
+    return s + `<circle cx="${cx - a}" cy="${cy}" r="${fs * 0.75}" fill="${c.ink}"/><circle cx="${cx + a}" cy="${cy}" r="${fs * 0.75}" fill="${c.wash}" stroke="${c.ink}" stroke-width="3"/>` +
+      label(cx - a, cy + fs * 0.35, '+', c.wash, fs, 'middle') + label(cx + a, cy + fs * 0.35, '−', c.ink, fs, 'middle');
+  },
+  // Pair potential: repulsive and attractive power laws and their sum
+  S3(w, h, c, F) {
+    const X = lin(0.85, 3, F.x0, F.x1), Y = lin(-1.3, 1.6, F.y0, F.y1);
+    const cut = f => r => { const v = f(r); return v > 1.6 ? NaN : v; };
+    return P(`M${F.x0} ${Y(0)} H${F.x1}`, c.mid, 1.2) +
+      P(curve(cut(r => 4 * Math.pow(r, -12)), 0.85, 3, X, Y, 200), c.mid, 2.2, 'stroke-dasharray="8 6"') +
+      P(curve(r => -4 * Math.pow(r, -6), 1.0, 3, X, Y), c.mid, 2.2, 'stroke-dasharray="8 6"') +
+      P(curve(cut(r => 4 * (Math.pow(r, -12) - Math.pow(r, -6))), 0.95, 3, X, Y, 200), c.ink, 4) +
+      label(X(2.2), Y(-0.55), '−r<tspan baseline-shift="super" font-size="70%">−6</tspan>', c.ink, Math.min(w, h) * 0.05);
+  },
+  // A charged surface, the Stern layer and the diffuse layer
+  S4(w, h, c, F) {
+    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 1, F.y0, F.y1);
+    let s = `<rect x="${F.x0 - 14}" y="${F.y1}" width="14" height="${F.y0 - F.y1}" fill="${c.ink}"/>`;
+    for (let i = 0; i < 6; i++) s += `<circle cx="${X(0.55)}" cy="${Y(0.08 + i * 0.165)}" r="${Math.min(w, h) * 0.025}" fill="${c.wash}" stroke="${c.ink}" stroke-width="2.4"/>`;
+    s += P(`M${X(1.1)} ${F.y0} V${F.y1}`, c.mid, 1.4, 'stroke-dasharray="4 5"');
+    s += P(`M${X(0)} ${Y(1)} L${X(1.1)} ${Y(0.62)}`, c.ink, 4) + P(curve(x => 0.62 * Math.exp(-(x - 1.1) / 1.6), 1.1, 10, X, Y), c.ink, 4);
+    return s + label(X(2.2), Y(0.55), 'ψ(x)', c.ink, Math.min(w, h) * 0.055);
+  },
+};
+
+// Fallback for chunks with no dedicated plate: a ring and a chain, coloured by kind.
+function generic(w, h, c, id) {
+  const r = Math.min(w, h) * 0.2, cx = w * 0.42, cy = h * 0.5;
+  const v = [0, 1, 2, 3, 4, 5].map(i => [cx + r * Math.cos(Math.PI / 3 * i - Math.PI / 2), cy + r * Math.sin(Math.PI / 3 * i - Math.PI / 2)]);
+  return P(`M${v.map(p => p.join(' ')).join(' L')} Z`, c.ink, 4) + `<circle cx="${cx}" cy="${cy}" r="${r * 0.55}" fill="none" stroke="${c.ink}" stroke-width="3"/>` +
+    P(`M${v[2][0]} ${v[2][1]} l${r * 0.87} ${r * 0.5} l${r * 0.87} ${-r * 0.5} l${r * 0.87} ${r * 0.5}`, c.ink, 4) +
+    label(w * 0.94, h * 0.9, id, c.ink, Math.min(w, h) * 0.07, 'end');
+}
+
+function plate(chunkId, w, h, { area, top = 0 } = {}) {
+  w = Math.max(200, Math.round(w)); h = Math.max(120, Math.round(h));
+  const c = AREA_INK[area || chunkId[0]] || AREA_INK.X;
+  const F = frame(w, h, top);
+  const draw = DRAW[chunkId];
+  const hasAxes = draw && !['K5', 'S1', 'S2'].includes(chunkId);
+  const AX = { T1: ['V', 'p'], T2: ['T', 'S'], T3: ['p', 'Z'], T4: ['T', 'ΔH'], T5: ['V', 'p'], T6: ['V', 'p'], K1: ['t', '[A]'], K2: ['t', 'ln[A]'], K3: ['t', 'p'], K4: ['t', 'c'], K6: ['[S]', 'v'], K7: ['t', 'c'], S3: ['r', 'V'], S4: ['x', 'ψ'] };
+  const body = draw ? draw(w, h, c, F) : generic(w, h, c, chunkId);
+  return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <rect width="${w}" height="${h}" fill="${c.wash}"/>${hasAxes ? axes(F, c, AX[chunkId][0], AX[chunkId][1], w, h) : ''}${body}</svg>`;
+}
+
+return { AREA_INK, plate };
+})();
 __m.main = (() => {
 const { STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, rank, pickNext, replay, view, targetSecs } = __m.model;
 const { generate, fill, markNumeric } = __m.gen;
 const { store, mergePacks, readFile, BUNDLED_PACKS } = __m.store;
+const { plate } = __m.plates;
 
 const $view = document.getElementById('view');
 let bundled = [];
 let content = { modules: [], items: [] };
-const ui = { mode: 'mastery', selected: null, hover: null, logFilter: null, lastBonds: {} };
-const session = { cur: null, forceChunk: null, forceStage: null, lastChunk: null, timer: null };
+const ui = { sort: 'priority', mode: 'mastery', selected: null, hover: null, logFilter: null, lastBonds: {} };
+const session = { cur: null, forceItem: null, forceChunk: null, forceStage: null, lastChunk: null, timer: null };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
@@ -806,7 +1102,8 @@ function renderStrip() {
     <div><dt>evidence</dt><dd>${v.seen ? `${plural(v.n, 'try')}`.replace('trys', 'tries') : 'none'}</dd></div>
     <div><dt>last</dt><dd>${v.seen ? (v.elapsed < 1 ? 'today' : `${Math.round(v.elapsed)} d ago`) : '–'}</dd></div>
     ${v.lastErr ? `<div><dt>last error</dt><dd>${esc(v.lastErr)}${v.repeat ? ' (twice)' : ''}</dd></div>` : ''}</dl>
-    ${r.hasItems ? `<button class="pill go" data-act="practise-chunk" data-key="${esc(r.key)}">Practise ${esc(r.chunk.id)}</button>` : `<span class="hint" style="margin-left:auto">No items yet</span>`}`;
+    <a class="pill" style="margin-left:auto" href="#/chunk/${esc(r.key)}">Open ${esc(r.chunk.id)}</a>
+    ${r.hasItems ? `<button class="pill go" style="margin-left:0" data-act="practise-chunk" data-key="${esc(r.key)}">Practise ${esc(r.chunk.id)}</button>` : ''}`;
 }
 
 /* ---------------- Practice ---------------- */
@@ -819,8 +1116,9 @@ function newRound() {
     const items = content.items.filter(i => i.chunk === session.forceChunk);
     const seen = state[session.forceChunk]?.lastItem || {};
     items.sort((x, y) => (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
-    pick = r && items.length ? { ...r, item: items[0], stage: r.v.stage } : null;
-    session.forceChunk = null;
+    const chosen = items.find(i => i.id === session.forceItem) || items[0];
+    pick = r && items.length ? { ...r, item: chosen, stage: r.v.stage } : null;
+    session.forceChunk = null; session.forceItem = null;
   } else {
     pick = pickNext(content, attempts, { moduleCode: currentModule()?.code, avoid: session.lastChunk });
   }
@@ -840,12 +1138,18 @@ function score(c) {
   return c.ticks.size / (c.it.rubric || [1]).length;
 }
 
+const meta = rows => `<dl class="meta">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const KIND = { computation: 'Computation', data: 'Data to model', derivation: 'Derivation', explanation: 'Explanation', transfer: 'Transfer', recall: 'Recall' };
+const AREA_NAME = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
+const band = id => `<div class="band" aria-hidden="true">${plate(id, window.innerWidth, Math.max(90, Math.min(150, window.innerHeight * 0.16)))}</div>`;
+const heroSize = () => [window.innerWidth, window.innerWidth <= 900 ? window.innerHeight * 0.52 : Math.min(window.innerHeight * 0.76, 700)];
+
 function renderPractice() {
   clearInterval(session.timer);
   if (!session.cur || session.cur.phase === 'done' || session.forceChunk) newRound();
   const c = session.cur;
   if (!c) {
-    $view.innerHTML = stage({ body: `<div class="sheet"><h1 class="title">Nothing to practise</h1><p class="lead">No chunk has items yet. Load a content pack on the Files page.</p></div>`, right: `<a class="pill" href="#/files">Open files</a>` });
+    $view.innerHTML = `<div class="detail"><div><h1 class="big">Nothing to practise</h1></div><div><p class="lede">No chunk has items yet. Load a content pack on the Files page.</p><div class="pill-row"><a class="pill go" href="#/files">Open files</a></div></div></div>`;
     return;
   }
   const { it, pick, g, wg, stage: st } = c;
@@ -854,27 +1158,24 @@ function renderPractice() {
   const Wk = tpl => fill(tpl, wg.values, wg.params, it.sf);
   const secs = Math.round(((c.end || Date.now()) - c.start) / 1000);
 
-  const left = `<p class="cap">Stage for this item</p>
-    ${STAGE_LABEL.map((l, i) => `<button class="pill" data-act="stage" data-stage="${i}" aria-pressed="${i === st}" ${c.phase === 'ask' ? '' : 'disabled'}>${l}</button>`).join('')}`;
-
   let support = '';
   if (st === 0 && it.type === 'numeric') support = `<div class="box"><h3>Worked example, other numbers</h3><p>${Wk(it.prompt)}</p><p>${Wk(it.worked)}</p></div>`;
   if (st === 1 && it.hint) support = `<div class="box"><h3>Hint</h3><p>${T(it.hint)}</p></div>`;
 
-  let work = '', right = '';
+  let work = '', acts = '';
   if (c.phase === 'ask') {
     if (it.type === 'numeric') {
-      work = `<form class="answer" data-form="numeric"><label for="v" class="who" style="margin:0">Answer</label><input id="v" inputmode="decimal" autocomplete="off" required aria-describedby="sfnote"><span class="unit">${T(it.unit || '')}</span></form>
+      work = `<form class="answer" data-form="numeric"><label for="v" class="sr">Answer</label><input id="v" inputmode="decimal" autocomplete="off" placeholder="answer" aria-describedby="sfnote"><span class="unit">${T(it.unit || '')}</span></form>
         <p class="note" id="sfnote">${it.sf ? `Give ${it.sf} significant figures: a wrong number costs 1 mark.` : 'A whole number.'} Press Enter to check. E-notation works, e.g. 1.23e-4.</p>`;
-      right = `<button class="pill go" data-act="check">Check</button>`;
+      acts = `<button class="pill go" data-act="check">Check</button>`;
     } else if (c.showModel) {
       work = `<div class="box"><h3>Model answer: study it, then hide it and write your own</h3><p>${it.answer}</p></div>`;
-      right = `<button class="pill go" data-act="hide-model">Hide and answer</button>`;
+      acts = `<button class="pill go" data-act="hide-model">Hide and answer</button>`;
     } else {
       work = `<p class="note">Write or draw your answer on paper. Then show the model answer and tick each point you made.</p>`;
-      right = `<button class="pill go" data-act="reveal">Show answer</button>`;
+      acts = `<button class="pill go" data-act="reveal">Show answer</button>`;
     }
-    right += `<button class="pill" data-act="skip">Skip item</button><a class="pill" href="#/lattice">Back to lattice</a>`;
+    acts += `<button class="pill" data-act="skip">Skip item</button>`;
   } else {
     const full = score(c) >= 1;
     const slow = st === 3 && secs > target;
@@ -886,25 +1187,29 @@ function renderPractice() {
         <fieldset><legend>Tick each point your answer made</legend>
         ${(it.rubric || ['Matches the model answer']).map((r, i) => `<label class="tick"><input type="checkbox" data-tick="${i}" ${c.ticks.has(i) ? 'checked' : ''}><span>${r}</span></label>`).join('')}</fieldset>`;
     }
-    const showErr = !full || slow;
     work += `<p class="note">Time ${fmtTime(secs)} against a CA pace of ${fmtTime(target)}.</p>
-      <fieldset id="errset" ${showErr ? '' : 'hidden'}><legend>${full ? 'Right but slow: confirm' : 'What went wrong?'}</legend><div class="errs">
+      <fieldset id="errset" ${!full || slow ? '' : 'hidden'}><legend>${full ? 'Right but slow: confirm' : 'What went wrong?'}</legend><div class="errs">
       ${ERRORS.map(e => `<label><input type="radio" name="err" value="${e}" ${c.err === e ? 'checked' : ''}><b>${e}</b><small>${ERROR_HINT[e]}</small></label>`).join('')}</div></fieldset>
       <p class="note" id="lognote" role="alert"></p>`;
-    right = `<button class="pill go" data-act="log">Log and next</button><button class="pill" data-act="log-stop">Log and stop</button>`;
+    acts = `<button class="pill go" data-act="log">Log and next</button><button class="pill" data-act="log-stop">Log and stop</button>`;
   }
 
-  const panel = `<div class="readout"><span id="timer">${lcd(timerText(secs), 'elapsed time')}</span><small>${st === 3 ? `target ${fmtTime(target)}` : 'elapsed'}</small></div>
-    <span class="id" style="font-family:var(--mono);font-weight:700;font-size:var(--s2);text-align:center">${esc(pick.chunk.id)}</span>
-    <div class="readout right"><small>marks</small>${lcd(pad3(marks), `${marks} marks`)}</div>`;
-  const body = `<div class="sheet">
-    <p class="who">${esc(pick.chunk.name)}. ${it.author === 'claude' ? 'Claude-written item' : esc(it.source)}.</p>
-    <p class="q">${T(it.prompt)}</p>
-    ${c.phase === 'ask' ? support : ''}${work}</div>`;
-  $view.innerHTML = stage({ left, panel, body, right });
+  $view.innerHTML = `${band(pick.chunk.id)}<div class="detail">
+    <div class="side">
+      <h1 class="big">${esc(pick.chunk.name)}</h1>
+      <div class="clock"><span id="timer">${lcd(timerText(secs), 'elapsed time')}</span><small>${st === 3 ? `target ${fmtTime(target)}` : 'elapsed'}</small></div>
+      ${meta([['Chunk', `<a href="#/chunk/${esc(pick.key)}">${esc(pick.chunk.id)}</a>`], ['Marks', marks], ['CA pace', fmtTime(target)], ['Source', it.author === 'claude' ? 'Claude-written' : esc(it.source)]])}
+      <p class="cap">Stage for this item</p>
+      <div class="pill-row">${STAGE_LABEL.map((l, i) => `<button class="pill" data-act="stage" data-stage="${i}" aria-pressed="${i === st}" ${c.phase === 'ask' ? '' : 'disabled'}>${l}</button>`).join('')}</div>
+    </div>
+    <div class="main">
+      <p class="q">${T(it.prompt)}</p>
+      ${c.phase === 'ask' ? support : ''}${work}
+      <div class="pill-row acts">${acts}</div>
+    </div></div>`;
 
   const inp = document.getElementById('v');
-  if (inp) inp.focus();
+  if (inp) inp.focus({ preventScroll: true });
   if (c.phase === 'ask' && !c.showModel) {
     session.timer = setInterval(() => {
       const el = document.getElementById('timer');
@@ -939,42 +1244,140 @@ function logAttempt(stop) {
   if (stop) location.hash = '#/lattice'; else renderPractice();
 }
 
+/* ---------------- Chunk gallery ---------------- */
+function chunkStatus(r) {
+  if (!r.hasItems) return 'no items yet';
+  if (!r.v.seen) return 'untried';
+  return `${Math.round(r.v.m * 100)}% at ${STAGE_LABEL[r.v.stage].toLowerCase()}`;
+}
+
+function renderChunks() {
+  const mod = currentModule();
+  if (!mod) { location.hash = '#/files'; return; }
+  const now = Date.now();
+  const { list } = rank(content, store.progress.attempts, now, mod.code);
+  const pn = pickNext(content, store.progress.attempts, { now, moduleCode: mod.code, avoid: session.lastChunk });
+  const by = ui.sort || 'priority';
+  const rows = [...list];
+  if (by === 'marks') rows.sort((a, b) => b.chunk.marks - a.chunk.marks);
+  if (by === 'area') { const order = mod.chunks.map(c => c.id); rows.sort((a, b) => order.indexOf(a.chunk.id) - order.indexOf(b.chunk.id)); }
+  if (by === 'priority' && pn) { const i = rows.findIndex(r => r.key === pn.key); rows.unshift(...rows.splice(i, 1)); }
+
+  let html = '', i = 0, k = 0;
+  while (i < rows.length) {
+    const n = k++ % 2 === 0 ? 3 : 4;
+    const part = rows.slice(i, i + n); i += n;
+    html += `<div class="row r${n}">${part.map(r => {
+      const [w, h] = n === 3 ? [600, 470] : [450, 450];
+      const sat = r.v.seen ? r.v.m : 0;
+      const isNext = pn && pn.key === r.key;
+      return `<a class="tile${r.hasItems ? '' : ' empty'}" href="#/chunk/${esc(r.key)}" style="--sat:${sat.toFixed(2)}">
+        <span class="img">${plate(r.chunk.id, w, h)}</span>
+        <span class="t1">${esc(r.chunk.name)}</span>
+        <span class="t2">${isNext ? '<b>Next up</b>/ ' : ''}${KIND[r.chunk.kind] || ''}/ ${r.chunk.marks} marks/ ${chunkStatus(r)}</span>
+      </a>`;
+    }).join('')}</div>`;
+  }
+  const sorts = [['priority', 'Priority'], ['marks', 'Marks'], ['area', 'Area']];
+  $view.innerHTML = `<div class="galleryhead">
+      <p class="note">Plates come into colour as a chunk is mastered. Grey means untried or weak.</p>
+      <div class="pill-row" role="group" aria-label="Order chunks by">${sorts.map(([k2, l]) => `<button class="pill" data-act="sort" data-sort="${k2}" aria-pressed="${by === k2}">${l}</button>`).join('')}</div>
+    </div><div class="gallery">${html}</div>`;
+}
+
+/* ---------------- Chunk page ---------------- */
+function renderChunk(key) {
+  const [code, id] = key.split('/');
+  const mod = content.modules.find(m => m.code === code);
+  const chunk = mod?.chunks.find(c => c.id === id);
+  if (!chunk) { $view.innerHTML = `<div class="detail"><div><h1 class="big">Chunk not found</h1></div><div><p class="lede">There is no chunk called ${esc(key)} in the loaded content.</p><div class="pill-row"><a class="pill" href="#/chunks">See all chunks</a></div></div></div>`; return; }
+  const now = Date.now();
+  const { list } = rank(content, store.progress.attempts, now, code);
+  const r = list.find(x => x.key === key);
+  const v = r.v;
+  const items = content.items.filter(i => i.chunk === key);
+  const atts = store.progress.attempts.filter(a => a.chunk === key).sort((a, b) => b.t - a.t);
+  const idx = mod.chunks.indexOf(chunk), nxt = mod.chunks[(idx + 1) % mod.chunks.length];
+  document.body.classList.add('on-hero');
+  $view.innerHTML = `<div class="hero">${plate(id, ...heroSize(), { top: 110 })}</div>
+    <div class="detail">
+      <div class="side">
+        <h1 class="big">${esc(chunk.name)}</h1>
+        ${meta([
+          ['Chunk', `${esc(code)} ${esc(id)}`], ['Area', AREA_NAME[id[0]] || ''], ['Kind', KIND[chunk.kind] || ''], ['Audited marks', chunk.marks],
+          ['Stage', v.seen ? STAGE_LABEL[v.stage] : 'Not started'], ['Mastery', v.seen ? `${Math.round(v.m * 100)}% (target ${Math.round(PARAMS.target * 100)}%)` : 'Untried'],
+          ['Evidence', v.seen ? `${v.n} ${v.n === 1 ? 'attempt' : 'attempts'}` : 'None'], v.seen && ['Memory half-life', `${v.h.toFixed(1)} days`],
+          v.seen && ['Last tried', v.elapsed < 1 ? 'Today' : `${Math.round(v.elapsed)} days ago`], v.lastErr && ['Last error', `${esc(v.lastErr)}${v.repeat ? ', twice running' : ''}`],
+        ])}
+        ${items.length ? `<div class="pill-row"><button class="pill go" data-act="practise-chunk" data-key="${esc(key)}">Practise this chunk</button></div>` : ''}
+      </div>
+      <div class="main">
+        <p class="lede">${esc(chunk.blurb || '')}</p>
+        <h2 class="h2">Items</h2>
+        ${items.length ? `<ol class="items">${items.map(it => `<li><span><span class="it-text">${it.prompt.replace(/\{(\w+)\}/g, '…')}</span>
+          <small>${it.type === 'numeric' ? 'Numeric, fresh numbers each time' : 'Self-marked against a rubric'}/ ${it.marks} marks/ ${it.author === 'claude' ? 'Claude-written' : esc(it.source)}</small></span>
+          <button class="pill" data-act="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Practise</button></li>`).join('')}</ol>`
+          : `<p class="note">No items yet. They come from the tutorial and worked-example packs still to be built.</p>`}
+        <h2 class="h2">Attempts</h2>
+        ${atts.length ? `<ol class="cv">${atts.slice(0, 30).map(a => `<li><span class="cv-when">${new Date(a.t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span><span>${Math.round(a.score * a.marks * 10) / 10}/${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span><span>${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}</ol>`
+          : `<p class="note">No attempts yet.</p>`}
+      </div>
+    </div>
+    <a class="nextchunk" href="#/chunk/${esc(code)}/${esc(nxt.id)}"><span class="img">${plate(nxt.id, 900, 260)}</span><span><small>Next chunk</small><b>${esc(nxt.id)} ${esc(nxt.name)}</b></span></a>`;
+}
+
 /* ---------------- Log ---------------- */
 function renderLog() {
   const all = [...store.progress.attempts].sort((a, b) => b.t - a.t);
   const at = ui.logFilter ? all.filter(a => a.err === ui.logFilter) : all;
-  const st = replay(store.progress.attempts);
-  const now = Date.now();
   const name = key => { const [code, id] = key.split('/'); return content.modules.find(m => m.code === code)?.chunks.find(c => c.id === id)?.name || key; };
-  const left = `<p class="cap">Show errors of type</p>
-    <button class="pill" data-act="log-filter" data-err="" aria-pressed="${!ui.logFilter}">All (${all.length})</button>
-    ${ERRORS.map(e => `<button class="pill" data-act="log-filter" data-err="${e}" aria-pressed="${ui.logFilter === e}">${e} (${all.filter(a => a.err === e).length})</button>`).join('')}`;
-  const body = `<div class="sheet"><h1 class="title">Log</h1>
-    <p class="lead">${all.length ? 'Every attempt, newest first. Mastery is the chunk\'s estimate now, not at the time.' : 'No attempts yet. Each attempt you log appears here.'}</p>
-    ${at.length ? `<div class="tablewrap"><table><thead><tr><th>When</th><th>Chunk</th><th>Stage</th><th>Marks</th><th>Error</th><th>Time</th><th>Mastery now</th></tr></thead><tbody>
-    ${at.slice(0, 400).map(a => `<tr><td>${new Date(a.t).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })}</td><td>${esc(name(a.chunk))}</td><td>${STAGE_LABEL[a.stage] ?? ''}</td>
-      <td class="num">${Math.round(a.score * a.marks * 10) / 10}/${a.marks}</td><td>${esc(a.err || '')}</td><td class="num">${fmtTime(a.secs || 0)}</td><td class="num">${Math.round(view(st[a.chunk], now).m * 100)}%</td></tr>`).join('')}
-    </tbody></table></div>` : (all.length ? '<p class="note">No attempts with this error type.</p>' : '<a class="pill go" style="width:auto;display:inline-block" href="#/practice">Start practising</a>')}</div>`;
-  $view.innerHTML = stage({ left, body, right: saveRail() });
+  const days = [];
+  for (const a of at) {
+    const d = new Date(a.t).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    (days.at(-1)?.d === d ? days.at(-1) : (days.push({ d, rows: [] }), days.at(-1))).rows.push(a);
+  }
+  const full = all.filter(a => a.score >= 1).length;
+  $view.innerHTML = `<div class="detail">
+    <div class="side">
+      <h1 class="big">Log</h1>
+      ${meta([['Attempts', all.length], ['Full marks', all.length ? `${full} (${Math.round(100 * full / all.length)}%)` : '–'], ...ERRORS.map(e => [e[0].toUpperCase() + e.slice(1) + ' errors', all.filter(a => a.err === e).length])])}
+      <p class="cap">Show</p>
+      <div class="pill-row"><button class="pill" data-act="log-filter" data-err="" aria-pressed="${!ui.logFilter}">All</button>
+      ${ERRORS.map(e => `<button class="pill" data-act="log-filter" data-err="${e}" aria-pressed="${ui.logFilter === e}">${e}</button>`).join('')}</div>
+    </div>
+    <div class="main">
+      ${!all.length ? `<p class="lede">No attempts yet. Each attempt you log appears here, newest first.</p><div class="pill-row"><a class="pill go" href="#/practice">Start practising</a></div>`
+        : !at.length ? `<p class="lede">No attempts with ${esc(ui.logFilter)} errors.</p>`
+        : days.map(day => `<section class="day"><h2 class="h2">${esc(day.d)}</h2><ol class="cv">${day.rows.map(a => `<li>
+          <span class="cv-when">${new Date(a.t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</span>
+          <a href="#/chunk/${esc(a.chunk)}">${esc(a.chunk.split('/')[1])} ${esc(name(a.chunk))}</a>
+          <span>${Math.round(a.score * a.marks * 10) / 10}/${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span>
+          <span>${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}</ol></section>`).join('')}
+    </div></div>`;
 }
 
 /* ---------------- Files ---------------- */
 function renderFiles() {
   const p = store.progress;
-  const saved = p.savedAt ? new Date(p.savedAt).toLocaleString() : 'never';
-  const body = `<div class="sheet"><h1 class="title">Files</h1>
-    <p class="lead">Progress is kept in this browser${store.persistent ? '' : ', but storage is blocked here, so it lasts only until this tab closes'}. Save a progress file to keep a copy or move to another device. Loading one merges it with what is here, so nothing is overwritten.</p>
-    <div class="files">
-      <section><h2>Progress</h2><p>${plural(p.attempts.length, 'attempt')} stored. Last saved to a file: ${esc(saved)}.</p>
-        <div class="pill-row"><button class="pill go" data-act="save">Save progress</button><button class="pill" data-act="load-progress">Load progress</button></div></section>
-      <section><h2>Content packs</h2><p>Packs you load stay in this browser only, so past-paper items never have to be published with the site.</p>
-        <ul>${bundled.map(b => `<li><span>${esc(b.name)}</span><span class="note">built in, ${plural(b.items.length, 'item')}</span></li>`).join('')}
-        ${store.packs.map(b => `<li><span>${esc(b.name)}</span><button class="pill" data-act="remove-pack" data-name="${esc(b.name)}">Remove</button></li>`).join('')}</ul>
-        <div class="pill-row"><button class="pill" data-act="load-pack">Load content pack</button></div></section>
-      <section><h2>Start over</h2><p>Deletes every attempt stored in this browser. Save your progress first if you might want it back.</p>
-        <div class="pill-row"><button class="pill" data-act="reset">Delete stored progress</button></div></section>
+  const saved = p.savedAt ? new Date(p.savedAt).toLocaleString() : 'Never';
+  $view.innerHTML = `<div class="detail">
+    <div class="side">
+      <h1 class="big">Files</h1>
+      ${meta([['Attempts stored', p.attempts.length], ['Not yet in a file', store.unsaved()], ['Last saved', esc(saved)], ['Browser storage', store.persistent ? 'Working' : 'Blocked: progress lasts until this tab closes'], ['Content packs', bundled.length + store.packs.length]])}
+    </div>
+    <div class="main">
+      <p class="lede">Progress is kept in this browser. Save a progress file to keep a copy or to move to another device. Loading one merges it with what is here, so nothing is overwritten.</p>
+      <h2 class="h2">Progress</h2>
+      <div class="pill-row"><button class="pill go" data-act="save">Save progress</button><button class="pill" data-act="load-progress">Load progress</button></div>
+      <h2 class="h2">Content packs</h2>
+      <p>Packs you load stay in this browser only, so past-paper items never have to be published with the site.</p>
+      <ol class="cv">${bundled.map(b => `<li><span>${esc(b.name)}</span><span class="note">Built in, ${plural(b.items.length, 'item')}</span></li>`).join('')}
+        ${store.packs.map(b => `<li><span>${esc(b.name)}</span><span class="note">${plural(b.items.length, 'item')}</span><button class="pill" data-act="remove-pack" data-name="${esc(b.name)}">Remove</button></li>`).join('')}</ol>
+      <div class="pill-row"><button class="pill" data-act="load-pack">Load content pack</button></div>
+      <h2 class="h2">Start over</h2>
+      <p>Deletes every attempt stored in this browser. Save your progress first if you might want it back.</p>
+      <div class="pill-row"><button class="pill" data-act="reset">Delete stored progress</button></div>
     </div></div>`;
-  $view.innerHTML = stage({ body });
 }
 
 /* ---------------- One set of listeners for everything ---------------- */
@@ -992,6 +1395,8 @@ const actions = {
   select: el => { ui.selected = ui.selected === el.dataset.key ? null : el.dataset.key; renderLattice(); },
   'practise-next': (el, e) => { e.preventDefault(); session.forceChunk = null; if (session.cur?.phase !== 'ask') session.cur = null; go('practice'); },
   'practise-chunk': el => { session.forceChunk = el.dataset.key; go('practice'); },
+  'practise-item': el => { session.forceChunk = el.dataset.key; session.forceItem = el.dataset.item; go('practice'); },
+  sort: el => { ui.sort = el.dataset.sort; renderChunks(); },
   save: () => { store.exportProgress(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); route(); },
   'load-progress': () => pickFile((f, obj) => { const n = store.importProgress(obj); toast(`Loaded ${f.name}: ${plural(n, 'new attempt')} merged.`); route(); }),
   'load-pack': () => pickFile(async (f, obj) => { store.addPack(obj); await loadContent(); toast(`Loaded ${obj.name || f.name}.`); route(); }),
@@ -1042,11 +1447,16 @@ let lastWide = window.innerWidth >= 700;
 window.addEventListener('resize', () => { const w = window.innerWidth >= 700; if (w !== lastWide && /lattice|^$/.test(location.hash.replace('#/', ''))) { lastWide = w; renderLattice(); } });
 
 function route() {
-  const r = (location.hash.replace('#/', '') || 'lattice').split('/')[0];
-  document.querySelectorAll('[data-route]').forEach(a => a.dataset.route === r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const parts = (location.hash.replace('#/', '') || 'lattice').split('/');
+  const r = parts[0];
+  const navKey = r === 'chunk' ? 'chunks' : r;
+  document.querySelectorAll('[data-route]').forEach(a => a.dataset.route === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   clearInterval(session.timer);
   ui.hover = null;
-  ({ lattice: renderLattice, practice: renderPractice, log: renderLog, files: renderFiles }[r] || renderLattice)();
+  document.body.classList.remove('on-hero');
+  document.body.dataset.page = r;
+  if (r === 'chunk') return renderChunk(parts.slice(1).map(decodeURIComponent).join('/'));
+  ({ lattice: renderLattice, chunks: renderChunks, practice: renderPractice, log: renderLog, files: renderFiles }[r] || renderLattice)();
 }
 
 window.addEventListener('hashchange', () => { route(); $view.focus({ preventScroll: true }); window.scrollTo(0, 0); });
