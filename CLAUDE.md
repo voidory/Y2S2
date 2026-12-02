@@ -1,0 +1,46 @@
+# Y2S2 finals programme — operating instructions
+
+Source of truth for intent: `Y2S2_finals_programme_handoff.pdf` on branch `Updates-and-Instructions`.
+This file condenses it and records decisions made since. Where they differ, this file is newer.
+
+## Branches
+- `Sources` — raw course files, uploaded by the user. Never edit; read with `git show origin/Sources:<path>`.
+- `Updates-and-Instructions` — handoff + reference papers (Flynn & Ogilvie 2015; Galloway, Leung & Flynn 2019).
+- `main` — the programme itself (this repo layout). Nothing on `main` should duplicate `Sources`.
+
+## Layout
+- `manifest.csv` — every CM2031/CM2041 source file: module, kind, part, year, pages, text layer, held-out. Rebuild with `python3 tools/build_manifest.py`.
+- `modules/<code>/audit.csv` — one row per question part (schema below).
+- `modules/<code>/notes.md` — module facts, scope statements from lecturers, solution errors found, open questions.
+- `parking-lot.md` — shared one-line tangents. Re-enter fluency time only if an audit shows they earn marks.
+- Later, per module: `chunks.md` (chunk library), `errors.csv` (error log). Code does bookkeeping; Claude does judgement.
+
+## Programme principles (from the handoff)
+- The module defines what counts. That is a claim about the assessment, not about chemistry.
+- Questions lead; notes are only for lookup. Minimal-theory test: theory is in iff some question's solution or expected explanation uses it.
+- Rank theory by exam leverage: compressing principles > conditions of applicability > whatever explanation questions ask for. Drop unexamined derivations and unrewarded caveats.
+- Firewall: fluency mode by default; tangents go to `parking-lot.md`. Criticising the method is in scope.
+- Mark-scheme honesty: teach the version that scores, label it as such, at most one line on what's off.
+- Training: worked → guided → independent → timed; interleave once stable; triage drills (name the chunk without solving). Prefer real problems; label Claude-written ones.
+- Testing: full timed papers; classify errors as selection / execution / recall / explanation / time. No repeat errors.
+- Accuracy: never invent exam content or mark-scheme wording; say what each "examiner wants" claim rests on; compute numbers rather than trusting solutions; flag uncertain chemistry (mechanisms, spectra).
+
+## Held-out papers (mock exams)
+Rows with `held_out=yes` in `manifest.csv`. Do not open them for study, auditing, or examples.
+They may be audited blind later (report only tags and marks). The `CA1/CA1_*_Merged.pdf`
+compilations probably contain the held-out CM2031 AY25/26 CA1, so treat them as held-out too.
+
+## Audit schema (`audit.csv`)
+`paper, q, marks, type, skill, form, given, taught_at, solution_check, notes`
+- `type`: compute | derive | explain | recall | propose. (`derive` added to the handoff's four: CM2041 has 10–14-mark derivations.)
+- `skill`: chunk candidate slug, `area.name` (e.g. `kin.ssa`). Same slug = same chunk; keep the list small.
+- `form`: `variant` (a taught example/tutorial with numbers or parameters changed) | `routine` (standard application of a taught method) | `twisted` (needs transfer to a case not taught).
+- `given`: what the paper supplies (appendix formula, hint, none) — decides whether recall is tested.
+- `taught_at`: where the closest worked example lives (file + example number/page).
+- `solution_check`: ok | error (say what) | not checked. Solutions are tutor/student-made, not official.
+
+## Reading files
+Many PDFs are scans or structure images (`text` column). Render pages with `pdftoppm -r 70 -png` and tile 4 per image to read them. CM2031 papers must always be read as images: the text layer omits all structures.
+
+## Parked
+- CM2062: exam format unresolved (AY24/25 paper is 70% MCQ on the nine experiments; AY25/26 outline describes article critique). Revisit when the format is known.

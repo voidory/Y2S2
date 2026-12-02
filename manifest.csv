@@ -1,0 +1,109 @@
+module,kind,part,year,pages,text,held_out,path
+CM2031,ca1,Ito,AY20/21,4,text,,CA1/CM2031_AY2021_Sem2_CA1_Question.pdf
+CM2031,ca1,Ito,AY21/22,5,text,,CA1/CM2031_AY2122_Sem2_CA1_Question.pdf
+CM2031,ca1,Ito,AY22/23,4,text,,CA1/CM2031_AY2223_Sem2_CA1_Question.pdf
+CM2031,ca1,Ito,AY23/24,4,text,,CA1/CM2031_AY2324_Sem2_CA1_Question.pdf
+CM2031,ca1,Ito,AY24/25,4,text,,CA1/CM2031_AY2425_Sem2_CA1_Question.pdf
+CM2031,ca1,Ito,AY25/26,5,text,yes,CA1/CM2031_AY2526_Sem2_CA1_Question.pdf
+CM2031,ca1-soln,Ito,AY20/21,3,text,,CA1/CM2031_AY2021_Sem2_CA1_Answer.pdf
+CM2031,ca1-soln,Ito,AY21/22,5,text,,CA1/CM2031_AY2122_Sem2_CA1_Answer.pdf
+CM2031,ca1-soln,Ito,AY22/23,3,text,,CA1/CM2031_AY2223_Sem2_CA1_Answer.pdf
+CM2031,ca1-soln,Ito,AY23/24,3,text,,CA1/CM2031_AY2324_Sem2_CA1_Answer.pdf
+CM2031,ca1-soln,Ito,AY24/25,4,text,,CA1/CM2031_AY2425_Sem2_CA1_Answer.pdf
+CM2031,ca1-soln,Ito,AY25/26,4,text,yes,CA1/CM2031_AY2526_Sem2_CA1_Answer.pdf
+CM2031,ca2,Qiao,AY22/23,5,text,,CA2/2023-CA2_Qns.pdf
+CM2031,ca2,Qiao,AY23/24,5,text,,CA2/2024-CA2-Qns.pdf
+CM2031,ca2,Qiao,AY24/25,4,text,yes,CA2/2025-CA2-Qns.pdf
+CM2031,ca2-soln,Qiao,AY21/22,5,text,,CA2/2022-CA2-Ans.pdf
+CM2031,ca2-soln,Qiao,AY22/23,4,text,,CA2/2023-CA2_Ans.pdf
+CM2031,ca2-soln,Qiao,AY23/24,4,scan,,CA2/2024-CA2-Ans.pdf
+CM2031,ca2-soln,Qiao,AY24/25,4,text,yes,CA2/2025-CA2-Ans.pdf
+CM2031,compilation,Ito (contains held-out AY25/26?),,19,text,,CA1/CA1_Answers_Merged.pdf
+CM2031,compilation,Ito (contains held-out AY25/26?),,19,text,,CA1/CA1_Questions_Merged.pdf
+CM2031,final,both,AY20/21,7,text,,Exam/CM2031_AY2021_Sem2_Final_Question [Hard].pdf
+CM2031,final,both,AY21/22,7,text,,Exam/CM2031_AY2122_Sem2_Final_Question [Hard].pdf
+CM2031,final,both,AY22/23,6,text,,Exam/CM2031_AY2223_Sem2_Final_Question [Hard].pdf
+CM2031,final,both,AY23/24,6,text,,Exam/CM2031_AY2324_Sem2_Final_Question [Easy].pdf
+CM2031,final,both,AY24/25,9,text,yes,Exam/CM2031_AY2425_Sem2_Final_Question [Easy].pdf
+CM2031,final-soln,both,AY20/21,11,text,,Exam/CM2031_AY2021_Sem2_Final_Answer.pdf
+CM2031,final-soln,both,AY21/22,4,text,,Exam/CM2031_AY2122_Sem2_Final_Answer.pdf
+CM2031,final-soln,both,AY22/23,4,text,,Exam/CM2031_AY2223_Sem2_Final_Answer.pdf
+CM2031,final-soln,both,AY23/24,4,text,,Exam/CM2031_AY2324_Sem2_Final_Answer.pdf
+CM2031,final-soln,both,AY24/25,5,text,yes,Exam/CM2031_AY2425_Sem2_Final_Answer.pdf
+CM2031,notes,Ito,,31,text,,4_Cycloalkane_Stereochmeistry.pdf
+CM2031,notes,Ito,,8,mostly-images,,CM2031_Cyclohexane.pdf
+CM2031,notes,Ito,,13,text,,CM2031_Introduction.pdf
+CM2031,notes,Ito,,48,mostly-images,,CM2031_Topic1_Note.pdf
+CM2031,notes,Ito,,20,mostly-images,,CM2031_Topic2.5_Note.pdf
+CM2031,notes,Ito,,18,text,,CM2031_Topic2_Note.pdf
+CM2031,notes,Ito,,13,text,,CM2031_Topic2_Note_Revised.pdf
+CM2031,notes,Ito,,20,text,,CM2031_Topic3_Note.pdf
+CM2031,notes,Ito,,11,mostly-images,,CM2031_Topic4_Note.pdf
+CM2031,notes,Ito,,39,text,,CM2031_Topic5_Note_Revised.pdf
+CM2031,notes,Ito,,19,text,,CM2031_Topic6_Note.pdf
+CM2031,notes,Qiao,,32,text,,Qiao Yuan Materials/Lecture 2-Complete notes.pdf
+CM2031,notes,Qiao,,39,text,,Qiao Yuan Materials/Lecture 3-Complete notes.pdf
+CM2031,notes,Qiao,,29,text,,Qiao Yuan Materials/Lecture 4-complete note.pdf
+CM2031,notes,Qiao,,42,text,,Qiao Yuan Materials/Lecture 5-completed notes.pdf
+CM2031,notes,Qiao,,16,text,,Qiao Yuan Materials/Lecture 6-with completed notes.pdf
+CM2031,notes,Qiao,,43,text,,Qiao Yuan Materials/Lecture 7-complete with handnote.pdf
+CM2031,notes,Qiao,,37,text,,Qiao Yuan Materials/Lecture 8-complete notes.pdf
+CM2031,notes,Qiao,,54,text,,Qiao Yuan Materials/Lecture 9-with scripts.pdf
+CM2031,notes,Qiao,,49,text,,Qiao Yuan Materials/Lecture1-complete notes-2026.pdf
+CM2031,notes,Qiao,,5,text,,Qiao Yuan Materials/Protecting alcohols-sumamry.pdf
+CM2031,notes-ans,Ito,,49,text,,CM2031_Topic1_Note_Answer.pdf
+CM2031,notes-ans,Ito,,13,text,,CM2031_Topic2_Note_Revised_Answer.pdf
+CM2031,notes-ans,Ito,,22,text,,CM2031_Topic3_Note_Answer.pdf
+CM2031,notes-ans,Ito,,11,text,,CM2031_Topic4_Note_Answer.pdf
+CM2031,notes-ans,Ito,,43,text,,CM2031_Topic5_Note_Answer.pdf
+CM2031,notes-ans,Ito,,21,text,,CM2031_Topic6_Note_Answer.pdf
+CM2031,practice,unknown author,,,,,Exam/CM2031 Exam Practice Questions [Hard].docx
+CM2031,revision,Qiao (assumed),,,,,CA2/All Reactions.docx
+CM2031,revision,Qiao (assumed),,31,mostly-images,,CA2/Review 1-answer key.pdf
+CM2031,revision,Qiao (assumed),,31,mostly-images,,CA2/Review 1.pdf
+CM2031,revision,Qiao,,36,mostly-images,,Qiao Yuan Materials/revision 2-with handnote.pdf
+CM2031,summary-sheet,unknown author,,1,text,,HSAB.pdf
+CM2031,summary-sheet,unknown author,,2,text,,Product_Flow.pdf
+CM2031,summary-sheet,unknown author,,1,scan,,SN_or_E.pdf
+CM2031,summary-sheet,unknown author,,3,mostly-images,,S_P_B_Name.pdf
+CM2031,tutorial,both,,,,,Tutorial/CM2031 Tutorial Week 12.sk2
+CM2031,tutorial,both,,7,mostly-images,,Tutorial/Week10_Tutorial4_TeamD&G.pdf
+CM2031,tutorial,both,,5,mostly-images,,Tutorial/Week12_Tutorial5_TeamE&F.pdf
+CM2031,tutorial,both,,5,mostly-images,,Tutorial/Week3_Tutorial1_TeamA&J.pdf
+CM2031,tutorial,both,,5,mostly-images,,Tutorial/Week5_Tutorial2_TeamB&I.pdf
+CM2031,tutorial,both,,5,mostly-images,,Tutorial/Week8_Tutorial3_TeamC&H.pdf
+CM2041,appendix,kinetics/interactions (Goto),,1,text,,25S2 CM2041 Chapter 3 Appendix.pdf
+CM2041,appendix,thermo (printed in paper),,3,text,,Formula.pdf
+CM2041,ca1,thermo,AY21/22,5,scan,,CA1/CM2041 AY20212022 CA1.pdf
+CM2041,ca1+soln,thermo,AY22/23,8,text,,CA1/CM2041 AY20222023 CA1 with answers.pdf
+CM2041,ca1+soln,thermo,AY23/24,8,text,,CA1/CM2041 AY20232024 CA1 with answers.pdf
+CM2041,ca1+soln,thermo,AY24/25,8,text,yes,CA1/CM2041 AY20242025 CA1 with answers.pdf
+CM2041,ca2,kinetics (Goto),AY21/22,6,text,,CA2/Past year CA2 (AY21 22).pdf
+CM2041,ca2,kinetics (Goto),AY22/23,12,text,,CA2/Past year CA2 (AY22 23).pdf
+CM2041,ca2,kinetics (Goto),AY23/24,12,text,,CA2/Past year CA2 (AY23 24).pdf
+CM2041,ca2,kinetics (Goto),AY24/25,12,text,yes,CA2/Past year CA2 (AY24 25).pdf
+CM2041,ca2-soln,kinetics (Goto),AY21/22,6,scan,,CA2/Past year CA2 solution (AY21 22).pdf
+CM2041,ca2-soln,kinetics (Goto),AY22/23,5,scan,,CA2/Past year CA2 solution (AY22 23).pdf
+CM2041,ca2-soln,kinetics (Goto),AY23/24,7,scan,,CA2/Past year CA2 solution (AY23 24).pdf
+CM2041,ca2-soln,kinetics (Goto),AY24/25,7,scan,yes,CA2/Past year CA2 solution (AY24 25).pdf
+CM2041,final+soln,both halves,AY22/23,18,text,,AY22 23 Soln.pdf
+CM2041,final+soln,both halves,AY23/24,18,text,,AY23 24 Soln.pdf
+CM2041,final+soln,both halves,AY24/25,18,text,yes,AY24 25 Soln.pdf
+CM2041,notes,kinetics/interactions (Goto),,87,text,,25S2 CM2041 Chapter 1 Rates of Chemical Reactions.pdf
+CM2041,notes,kinetics/interactions (Goto),,71,text,,25S2 CM2041 Chapter 2 Kinetics of Complex Reactions.pdf
+CM2041,notes,kinetics/interactions (Goto),,85,text,,25S2 CM2041 Chapter 3 Molecular Interactions and Surfaces.pdf
+CM2041,notes,kinetics/interactions (Goto),,40,text,,25S2 CM2041 Chapter 4 Self-Assemblies.pdf
+CM2041,notes,thermo,,56,text,,I. Gas Properties and Basic Mathematics in Thermodynamics.pdf
+CM2041,notes,thermo,,9,text,,I. General Introduction.pdf
+CM2041,notes,thermo,,102,text,,II. The First Law of Thermodynamics.pdf
+CM2041,notes,thermo,,54,text,,III. The Second and Third Laws of Thermodynamics.pdf
+CM2041,notes,thermo,,34,text,,"IV. Gibbs Energy, Chemical Potential and Chemical Equilibrium.pdf"
+CM2041,revision,kinetics/interactions (Goto),,20,text,,25S2 CM2041 Revision for Chapters 1 and 2.pdf
+CM2041,tutorial,thermo,,2,text,,Tutorial/1st-Law-exercise.pdf
+CM2041,tutorial,thermo,,1,text,,Tutorial/2nd-Law-exercise.pdf
+CM2041,tutorial,thermo,,2,text,,Tutorial/Tutorial I - Gases.pdf
+CM2041,tutorial,thermo,,1,text,,Tutorial/Tutorial II - 1st Law.pdf
+CM2041,tutorial,thermo,,2,text,,Tutorial/Tutorial III - 2nd Law.pdf
+CM2041,tutorial-soln,kinetics (Goto),,20,scan,,CA2/Solution 8 (30 Mar) (Revision Chapters 1 and 2).pdf
+CM2041,tutorial-soln,thermo,,5,text,,Tutorial/1st-Law-exercise with solutions.pdf
+CM2041,tutorial-soln,thermo,,15,text,,Tutorial/Tutorial I - Gases Answers.pdf

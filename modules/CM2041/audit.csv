@@ -1,0 +1,14 @@
+paper,q,marks,type,skill,form,given,taught_at,solution_check,notes
+final AY22/23,1a,8,compute,thermo.first-law-by-leg,routine,appendix (w=-∫p dV; adiabatic relations),III (Carnot cycle legs),ok (per-leg w given; never summed),Reversible ideal-gas cycle; w per leg: adiabatic w=CvΔT; isobaric w=-nRΔT; isochoric w=0
+final AY22/23,1b,8,compute,thermo.entropy-by-leg,routine,appendix (ΔS=Cp ln; Cv ln),III,ok,Reversible adiabatic ΔS=0; isobaric Cp ln(T3/T2); isochoric Cv ln(T1/T4)
+final AY22/23,1c,14,derive,thermo.cycle-efficiency,twisted,target expression given,III (Carnot only; no Diesel/Otto in notes text),error: final line drops the 1/γ factor,"Diesel cycle not taught; transfer of the Carnot method: η=1+Qc/Qh, then eliminate T with PV=nRT and PV^γ=const. Largest single item on the paper"
+final AY22/23,2,20,compute,thermo.irreversible-adiabatic,variant,appendix,Tutorial 2nd-Law-exercise 3.6(a) (Atkins 9e) — same CO2 problem with new numbers,"error: ΔH asked for but never computed (correct ≈ −294 J); w uses 1.01e5 Pa/atm (−227 vs −228 J, harmless)","Also uses thermo.entropy-via-reversible-path (ΔS by constant-V cooling + isothermal expansion). Checked: ΔT=−5.28 K, ΔS=+3.22 J/K"
+final AY22/23,3a,4,derive,kin.ssa,routine,none,Ch2 (Lindemann mechanism),ok,SSA on A* for Lindemann-type scheme
+final AY22/23,3b,3,derive,kin.ssa,routine,none,Ch2,ok,Rate of P from [A*]
+final AY22/23,3c,3,derive,kin.limiting-case,routine,none,Ch2 (Lindemann high/low-pressure limits),ok,k2 ≪ k−1[A] gives first order in A
+final AY22/23,3d,5,derive,kin.ssa,twisted,given: d[P]/dt = k2[A*]+k3[A*][P],none found in notes text (autocatalysis),ok,Extra autocatalytic step; the paper hands over the rate expression
+final AY22/23,3e,5,derive,kin.limiting-case,twisted,hint: [A]0=[A]+[P],none found,ok,"With k−1=k3 and k2 small: rate=k1[A]²[P]/[A]0, i.e. order 2 in A, 1 in P"
+final AY22/23,4,10,derive,int.multipole-sum,variant,"appendix (μ=ql; charge-charge V); series 1/(1±ax) given",Ch3 Example 3 (dipole-dipole derivation); Ch3 appendix lists it as examinable,ok (checked by hand),"Unequal dipole lengths (l and 2l): four charge-charge terms, expand in x=l/r to second order. Whether Example 3 has equal lengths not yet checked"
+final AY22/23,5a,9,compute,surf.young,variant,none (Young's equation not in appendix),Ch3 Example 7 — same two-liquid structure with new numbers,ok (γsg=0.0607 N/m; θ=45.0°),Young's equation must be recalled
+final AY22/23,5b,6,recall,surf.double-layer,routine,word limit 15–30 each,Ch4 (Stern/diffuse layer),ok,Definition recall
+final AY22/23,5c,5,explain,surf.tension-minimal-area,routine,word limit 35–50,Ch3 (surface tension),ok,Explain via interface molecules being less stable → minimise area → sphere
