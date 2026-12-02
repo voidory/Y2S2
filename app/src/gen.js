@@ -63,6 +63,65 @@ export const GENS = {
     valid: p => { const c = (p.gsv - p.gsl) / p.glv; return c > -0.95 && c < 0.95; },
     solve: p => { const c = (p.gsv - p.gsl) / p.glv; return { cos: c, ans: Math.acos(c) * 180 / Math.PI }; },
   },
+
+  // Never change an existing generator's params or their order: stored attempts regenerate their numbers from the seed.
+
+  // K3: A(g) -> 2B(g), first order at constant V. The total pressure rises by dp; find k.
+  pressureA2B: {
+    params: { p0: [20, 100, 1], dp: [2, 60, 0.5], t: [100, 2000, 50] },
+    valid: p => p.dp < 0.92 * p.p0,
+    solve: p => { const pA = p.p0 - p.dp; return { pt: p.p0 + p.dp, pA, ratio: p.p0 / pA, ans: Math.log(p.p0 / pA) / p.t }; },
+  },
+  // K3: di-tert-butyl peroxide -> 2 acetone + ethane (one gas molecule becomes three), first order: total pressure at t.
+  pressurePeroxide: {
+    params: { p0: [10, 60, 1], k: [1.0e-4, 9.9e-4, 1e-5], t: [300, 6000, 100] },
+    solve: p => { const pA = p.p0 * Math.exp(-p.k * p.t); return { pA, ans: 3 * p.p0 - 2 * pA }; },
+  },
+  // K5: halogenation chain RH + Br2 (lecture mechanism): rate = k2 (k1/k4)^1/2 [Br2]^1/2 [RH]
+  chainHalogenation: {
+    params: { k1: [1.0e-4, 9.9e-4, 1e-5], k2: [1000, 9900, 100], k4: [1.0e9, 9.9e9, 1e8], Br2: [0.01, 0.2, 0.01], RH: [0.1, 1.0, 0.05] },
+    solve: p => { const Br = Math.sqrt(p.k1 * p.Br2 / p.k4); return { Br, ans: p.k2 * Br * p.RH }; },
+  },
+  // K5: Rice-Herzfeld acetaldehyde (lecture Example 4): rate = k2 (k1/(2k4))^1/2 [CH3CHO]^3/2
+  chainRiceHerzfeld: {
+    params: { k1: [1.0e-6, 9.9e-6, 1e-7], k2: [1.0e4, 9.9e4, 1e3], k4: [1.0e9, 9.9e9, 1e8], A: [0.01, 0.2, 0.01] },
+    solve: p => { const CH3 = Math.sqrt(p.k1 * p.A / (2 * p.k4)); return { CH3, ans: p.k2 * CH3 * p.A }; },
+  },
+  // T5: maximum work from a reversible (Carnot) engine
+  carnotWork: {
+    params: { Th: [400, 900, 10], Tc: [250, 400, 5], qh: [200, 5000, 50] },
+    valid: p => p.Tc < p.Th - 50,
+    solve: p => { const eta = 1 - p.Tc / p.Th; return { eta, ans: eta * p.qh }; },
+  },
+  // T5: Carnot cycle whose isothermal expansion is irreversible, against p_ex = final pressure (lecture's variant)
+  carnotIrreversible: {
+    params: { n: [0.5, 2, 0.5], Th: [450, 800, 10], Tc: [250, 400, 10], VA: [5, 20, 1], rho: [1.2, 2.5, 0.1] },
+    valid: p => 1 - p.Tc * Math.log(p.rho) / (p.Th * (1 - 1 / p.rho)) > 0.05,
+    solve: p => {
+      const qh = p.n * R * p.Th * (1 - 1 / p.rho), wc = p.n * R * p.Tc * Math.log(p.rho);
+      return { VB: p.VA * p.rho, qh, wc, wnet: qh - wc, etaRev: 1 - p.Tc / p.Th, ans: (qh - wc) / qh };
+    },
+  },
+  // T5 (transfer): Otto cycle efficiency for air, gamma = 1.40
+  ottoEfficiency: {
+    params: { r: [5, 12, 0.5] },
+    solve: p => ({ ans: 1 - Math.pow(p.r, -0.4) }),
+  },
+  // S2: point charge on the axis of a point dipole, negative end nearer: V = -mu q / (4 pi eps0 r^2), per mole
+  chargeDipole: {
+    params: { mu: [1.0, 3.0, 0.05], r: [0.3, 1.0, 0.05], z: [1, 2, 1] },
+    solve: p => {
+      const muSI = p.mu * 3.33564e-30, q = p.z * 1.602176634e-19, rm = p.r * 1e-9;
+      const V = -muSI * q / (4 * Math.PI * 8.8541878128e-12 * rm * rm);
+      return { muSI, q, Vj: V, ans: V * 6.02214076e23 / 1000 };
+    },
+  },
+  // S3: identify n in V ∝ -1/r^n from two points
+  powerLaw: {
+    params: { n: [1, 6, 1], r1: [0.3, 0.5, 0.01], f: [1.2, 2.0, 0.1], V1: [1.0, 40, 0.5] },
+    valid: p => [1, 2, 3, 6].includes(p.n),
+    solve: p => { const r2 = p.r1 * p.f, V2 = p.V1 * Math.pow(p.r1 / r2, p.n); return { r2, V2, lnV: Math.log(p.V1 / V2), lnr: Math.log(r2 / p.r1), ans: p.n }; },
+  },
 };
 
 // A small seeded PRNG so a logged attempt can be regenerated from its seed.

@@ -10,7 +10,7 @@ const $view = document.getElementById('view');
 let bundled = [];
 let content = { modules: [], items: [] };
 const ui = { sort: 'priority', mode: 'mastery', selected: null, hover: null, logFilter: null, lastBonds: {}, developed: new Set(), byKey: {}, game: null, lastRound: null, lcd: {} };
-const session = { cur: null, forceItem: null, forceChunk: null, lastChunk: null, timer: null };
+const session = { cur: null, forceItem: null, forceChunk: null, lastChunk: null, timer: null, skipped: new Set() };
 const TRIAGE = { n: 10, secs: 20 };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -365,11 +365,11 @@ function newRound() {
     const items = content.items.filter(i => i.chunk === session.forceChunk);
     const seen = state[session.forceChunk]?.lastItem || {};
     items.sort((x, y) => (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
-    const chosen = items.find(i => i.id === session.forceItem) || items[0];
+    const chosen = items.find(i => i.id === session.forceItem) || items.find(i => !session.skipped.has(i.id)) || items[0];
     pick = r && items.length ? { ...r, item: chosen, stage: r.v.stage } : null;
     session.forceChunk = null; session.forceItem = null;
   } else {
-    pick = pickNext(content, attempts, { moduleCode: currentModule()?.code, avoid: session.lastChunk });
+    pick = pickNext(content, attempts, { moduleCode: currentModule()?.code, avoid: session.lastChunk, skipped: session.skipped });
   }
   if (!pick) { session.cur = null; return; }
   const it = pick.item;
@@ -691,7 +691,7 @@ const actions = {
   check: () => checkNumeric(),
   reveal: () => { session.cur.end = Date.now(); session.cur.phase = 'mark'; renderPractice(); },
   'hide-model': () => { session.cur.showModel = false; session.cur.start = Date.now(); renderPractice(); },
-  skip: () => { session.lastChunk = session.cur.pick.key; session.cur = null; renderPractice(); },
+  skip: () => { session.skipped.add(session.cur.it.id); session.lastChunk = session.cur.pick.key; session.cur = null; renderPractice(); },
   log: () => logAttempt(false),
   'log-stop': () => logAttempt(true),
   'log-filter': el => { ui.logFilter = el.dataset.err || null; renderLog(); },

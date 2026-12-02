@@ -1,7 +1,7 @@
 {
  "format": "y2s2-content/1",
  "name": "CM2041 starter pack",
- "note": "Chunk list and marks from the CM2041 audit (6 papers, 650 marks). All items are Claude-written, no past-paper text.",
+ "note": "Chunk list and marks from the CM2041 audit (6 papers, 650 marks). Items are Claude-written; two follow lecture examples from the Chapter 2 notes, with Claude-written solutions. No past-paper text.",
  "modules": [
   {
    "code": "CM2041",
@@ -364,6 +364,349 @@
    ],
    "source": "Claude-written practice item",
    "author": "claude"
+  },
+  {
+   "id": "k3-a2b-rate-constant",
+   "chunk": "CM2041/K3",
+   "type": "numeric",
+   "gen": "pressureA2B",
+   "marks": 4,
+   "sf": 3,
+   "unit": "s<sup>−1</sup>",
+   "prompt": "A(g) → 2B(g) is first order and runs in a sealed vessel of fixed volume. The vessel starts with pure A at {p0} kPa; after {t} s the total pressure is {pt} kPa. Find the rate constant.",
+   "hint": "Each A that reacts adds one molecule, so p<sub>total</sub> = p<sub>0</sub> + (p<sub>0</sub> − p<sub>A</sub>). Then ln(p<sub>0</sub>/p<sub>A</sub>) = <i>kt</i>.",
+   "worked": "p<sub>A</sub> = 2p<sub>0</sub> − p<sub>total</sub> = {pA} kPa. <i>k</i> = ln(p<sub>0</sub>/p<sub>A</sub>)/<i>t</i> = ln({ratio})/{t} s = <b>{ans} s<sup>−1</sup></b>.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k3-peroxide-total",
+   "chunk": "CM2041/K3",
+   "type": "numeric",
+   "gen": "pressurePeroxide",
+   "marks": 3,
+   "sf": 3,
+   "unit": "kPa",
+   "prompt": "Di-tert-butyl peroxide decomposes by first-order kinetics in a vessel of fixed volume: (CH<sub>3</sub>)<sub>3</sub>COOC(CH<sub>3</sub>)<sub>3</sub>(g) → 2(CH<sub>3</sub>)<sub>2</sub>CO(g) + C<sub>2</sub>H<sub>6</sub>(g), with <i>k</i> = {k} s<sup>−1</sup>. The vessel starts with the pure peroxide at {p0} kPa. What is the total pressure after {t} s?",
+   "hint": "Each peroxide molecule that reacts is replaced by three, so p<sub>total</sub> = p<sub>A</sub> + 3(p<sub>0</sub> − p<sub>A</sub>) = 3p<sub>0</sub> − 2p<sub>A</sub>.",
+   "worked": "p<sub>A</sub> = p<sub>0</sub>e<sup>−<i>kt</i></sup> = {pA} kPa, so p<sub>total</sub> = 3p<sub>0</sub> − 2p<sub>A</sub> = <b>{ans} kPa</b>.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k3-total-pressure-law",
+   "chunk": "CM2041/K3",
+   "type": "self",
+   "marks": 3,
+   "prompt": "For the first-order gas reaction A(g) → 3B(g) at constant volume, starting from pure A at p<sub>0</sub>, express the total pressure as a function of time.",
+   "hint": "Write p_A from the integrated law, then p_B from the stoichiometry, and add.",
+   "answer": "p<sub>A</sub> = p<sub>0</sub>e<sup>−<i>kt</i></sup>. Each A that reacts makes three B, so p<sub>B</sub> = 3(p<sub>0</sub> − p<sub>A</sub>). Then p<sub>total</sub> = p<sub>A</sub> + p<sub>B</sub> = 3p<sub>0</sub> − 2p<sub>A</sub> = p<sub>0</sub>(3 − 2e<sup>−<i>kt</i></sup>).",
+   "rubric": [
+    "p<sub>A</sub> from the integrated first-order law",
+    "p<sub>B</sub> from the stoichiometry",
+    "Sum simplified to p<sub>0</sub>(3 − 2e<sup>−<i>kt</i></sup>)"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k5-halogenation-rate",
+   "chunk": "CM2041/K5",
+   "type": "numeric",
+   "gen": "chainHalogenation",
+   "marks": 3,
+   "sf": 3,
+   "unit": "mol dm<sup>−3</sup> s<sup>−1</sup>",
+   "prompt": "For the bromination chain from lectures (Br<sub>2</sub> → 2Br•, <i>k</i><sub>1</sub>; Br• + RH → R• + HBr, <i>k</i><sub>2</sub>; R• + Br<sub>2</sub> → RBr + Br•, <i>k</i><sub>3</sub>; 2Br• → Br<sub>2</sub>, <i>k</i><sub>4</sub>), <i>k</i><sub>1</sub> = {k1} s<sup>−1</sup>, <i>k</i><sub>2</sub> = {k2} dm<sup>3</sup> mol<sup>−1</sup> s<sup>−1</sup> and <i>k</i><sub>4</sub> = {k4} dm<sup>3</sup> mol<sup>−1</sup> s<sup>−1</sup>. Find the rate of consumption of RH when [Br<sub>2</sub>] = {Br2} mol dm<sup>−3</sup> and [RH] = {RH} mol dm<sup>−3</sup>.",
+   "hint": "Adding the steady-state equations for Br• and R• gives 2<i>k</i><sub>1</sub>[Br<sub>2</sub>] = 2<i>k</i><sub>4</sub>[Br•]<sup>2</sup>.",
+   "worked": "[Br•] = (<i>k</i><sub>1</sub>[Br<sub>2</sub>]/<i>k</i><sub>4</sub>)<sup>1/2</sup> = {Br} mol dm<sup>−3</sup>. Rate = <i>k</i><sub>2</sub>[Br•][RH] = <b>{ans} mol dm<sup>−3</sup> s<sup>−1</sup></b>.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k5-rice-herzfeld-rate",
+   "chunk": "CM2041/K5",
+   "type": "numeric",
+   "gen": "chainRiceHerzfeld",
+   "marks": 3,
+   "sf": 3,
+   "unit": "mol dm<sup>−3</sup> s<sup>−1</sup>",
+   "prompt": "In the Rice–Herzfeld mechanism for CH<sub>3</sub>CHO → CH<sub>4</sub> + CO (CH<sub>3</sub>CHO → CH<sub>3</sub>• + CHO•, <i>k</i><sub>1</sub>; CH<sub>3</sub>• + CH<sub>3</sub>CHO → CH<sub>4</sub> + CH<sub>2</sub>CHO•, <i>k</i><sub>2</sub>; CH<sub>2</sub>CHO• → CO + CH<sub>3</sub>•, <i>k</i><sub>3</sub>; 2CH<sub>3</sub>• → C<sub>2</sub>H<sub>6</sub>, rate <i>k</i><sub>4</sub>[CH<sub>3</sub>•]<sup>2</sup>), <i>k</i><sub>1</sub> = {k1} s<sup>−1</sup>, <i>k</i><sub>2</sub> = {k2} dm<sup>3</sup> mol<sup>−1</sup> s<sup>−1</sup> and <i>k</i><sub>4</sub> = {k4} dm<sup>3</sup> mol<sup>−1</sup> s<sup>−1</sup>. Find d[CH<sub>4</sub>]/d<i>t</i> when [CH<sub>3</sub>CHO] = {A} mol dm<sup>−3</sup>.",
+   "hint": "Initiation makes one CH<sub>3</sub>•; termination removes two. Add the two steady-state equations.",
+   "worked": "Adding the steady-state equations for CH<sub>3</sub>• and CH<sub>2</sub>CHO• gives <i>k</i><sub>1</sub>[CH<sub>3</sub>CHO] = 2<i>k</i><sub>4</sub>[CH<sub>3</sub>•]<sup>2</sup>, so [CH<sub>3</sub>•] = {CH3} mol dm<sup>−3</sup>. Rate = <i>k</i><sub>2</sub>[CH<sub>3</sub>•][CH<sub>3</sub>CHO] = <b>{ans} mol dm<sup>−3</sup> s<sup>−1</sup></b>. The 2 matters: initiation makes one CH<sub>3</sub>• but termination removes two.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k5-chlorination-derive",
+   "chunk": "CM2041/K5",
+   "type": "self",
+   "marks": 8,
+   "prompt": "Methane chlorination: Cl<sub>2</sub> → 2Cl• (<i>k</i><sub>1</sub>); Cl• + CH<sub>4</sub> → CH<sub>3</sub>• + HCl (<i>k</i><sub>2</sub>); CH<sub>3</sub>• + Cl<sub>2</sub> → CH<sub>3</sub>Cl + Cl• (<i>k</i><sub>3</sub>); 2Cl• → Cl<sub>2</sub> (<i>k</i><sub>4</sub>). Using the steady-state approximation, derive the rate of consumption of CH<sub>4</sub>.",
+   "hint": "Write the rate from the step that uses CH4, then the steady-state equations for both radicals, counting radicals made or used in each step.",
+   "answer": "−d[CH<sub>4</sub>]/d<i>t</i> = <i>k</i><sub>2</sub>[Cl•][CH<sub>4</sub>]. Steady state: d[Cl•]/d<i>t</i> = 2<i>k</i><sub>1</sub>[Cl<sub>2</sub>] − <i>k</i><sub>2</sub>[Cl•][CH<sub>4</sub>] + <i>k</i><sub>3</sub>[CH<sub>3</sub>•][Cl<sub>2</sub>] − 2<i>k</i><sub>4</sub>[Cl•]<sup>2</sup> = 0 and d[CH<sub>3</sub>•]/d<i>t</i> = <i>k</i><sub>2</sub>[Cl•][CH<sub>4</sub>] − <i>k</i><sub>3</sub>[CH<sub>3</sub>•][Cl<sub>2</sub>] = 0. Adding them: 2<i>k</i><sub>1</sub>[Cl<sub>2</sub>] = 2<i>k</i><sub>4</sub>[Cl•]<sup>2</sup>, so [Cl•] = (<i>k</i><sub>1</sub>[Cl<sub>2</sub>]/<i>k</i><sub>4</sub>)<sup>1/2</sup>. Hence −d[CH<sub>4</sub>]/d<i>t</i> = <i>k</i><sub>2</sub>(<i>k</i><sub>1</sub>/<i>k</i><sub>4</sub>)<sup>1/2</sup>[Cl<sub>2</sub>]<sup>1/2</sup>[CH<sub>4</sub>]: first order in CH<sub>4</sub>, half order in Cl<sub>2</sub>.",
+   "rubric": [
+    "Rate written from the step that consumes CH<sub>4</sub>",
+    "Steady-state equation for Cl• with 2<i>k</i><sub>1</sub> and 2<i>k</i><sub>4</sub>",
+    "Steady-state equation for CH<sub>3</sub>•",
+    "Adding them: initiation = termination",
+    "[Cl•] solved and substituted"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k5-rice-herzfeld-derive",
+   "chunk": "CM2041/K5",
+   "type": "self",
+   "marks": 8,
+   "author": "lecture",
+   "source": "Chapter 2 notes, Example 4 (solution Claude-written)",
+   "prompt": "The thermal decomposition of acetaldehyde follows the Rice–Herzfeld mechanism: CH<sub>3</sub>CHO → CH<sub>3</sub>• + CHO• (<i>k</i><sub>1</sub>); CH<sub>3</sub>• + CH<sub>3</sub>CHO → CH<sub>4</sub> + CH<sub>2</sub>CHO• (<i>k</i><sub>2</sub>); CH<sub>2</sub>CHO• → CO + CH<sub>3</sub>• (<i>k</i><sub>3</sub>); 2CH<sub>3</sub>• → C<sub>2</sub>H<sub>6</sub> (<i>k</i><sub>4</sub>). Determine the rate law for d[CH<sub>4</sub>]/d<i>t</i>.",
+   "hint": "Apply the steady-state approximation to CH3• and CH2CHO•, then add the two equations.",
+   "answer": "d[CH<sub>4</sub>]/d<i>t</i> = <i>k</i><sub>2</sub>[CH<sub>3</sub>•][CH<sub>3</sub>CHO]. Steady state: d[CH<sub>3</sub>•]/d<i>t</i> = <i>k</i><sub>1</sub>[CH<sub>3</sub>CHO] − <i>k</i><sub>2</sub>[CH<sub>3</sub>•][CH<sub>3</sub>CHO] + <i>k</i><sub>3</sub>[CH<sub>2</sub>CHO•] − 2<i>k</i><sub>4</sub>[CH<sub>3</sub>•]<sup>2</sup> = 0 and d[CH<sub>2</sub>CHO•]/d<i>t</i> = <i>k</i><sub>2</sub>[CH<sub>3</sub>•][CH<sub>3</sub>CHO] − <i>k</i><sub>3</sub>[CH<sub>2</sub>CHO•] = 0. Adding: <i>k</i><sub>1</sub>[CH<sub>3</sub>CHO] = 2<i>k</i><sub>4</sub>[CH<sub>3</sub>•]<sup>2</sup>, so [CH<sub>3</sub>•] = (<i>k</i><sub>1</sub>/2<i>k</i><sub>4</sub>)<sup>1/2</sup>[CH<sub>3</sub>CHO]<sup>1/2</sup>. Hence d[CH<sub>4</sub>]/d<i>t</i> = <i>k</i><sub>2</sub>(<i>k</i><sub>1</sub>/2<i>k</i><sub>4</sub>)<sup>1/2</sup>[CH<sub>3</sub>CHO]<sup>3/2</sup>: order 3/2.",
+   "rubric": [
+    "Rate from the CH<sub>4</sub>-forming step",
+    "Steady-state equation for CH<sub>3</sub>• (one made at initiation, two removed at termination)",
+    "Steady-state equation for CH<sub>2</sub>CHO•",
+    "Adding them and solving for [CH<sub>3</sub>•]",
+    "Rate law with the factor 2 and order 3/2"
+   ]
+  },
+  {
+   "id": "k5-hbr-derive",
+   "chunk": "CM2041/K5",
+   "type": "self",
+   "marks": 10,
+   "author": "lecture",
+   "source": "Chapter 2 notes, Example 5 (solution Claude-written)",
+   "prompt": "For H<sub>2</sub> + Br<sub>2</sub> → 2HBr: Br<sub>2</sub> → 2Br• (<i>k</i><sub>1</sub>); Br• + H<sub>2</sub> → HBr + H• (<i>k</i><sub>2</sub>); H• + Br<sub>2</sub> → HBr + Br• (<i>k</i><sub>3</sub>); HBr + H• → H<sub>2</sub> + Br• (<i>k</i><sub>4</sub>, retardation); 2Br• → Br<sub>2</sub> (<i>k</i><sub>5</sub>). Show that rate = ½ d[HBr]/d<i>t</i> = <i>k</i>[H<sub>2</sub>][Br<sub>2</sub>]<sup>1/2</sup>/(1 + <i>m</i>[HBr]/[Br<sub>2</sub>]), and find <i>k</i> and <i>m</i>.",
+   "hint": "After [Br•] and [H•], use the H• steady-state equation to simplify d[HBr]/dt to 2k3[H•][Br2].",
+   "answer": "d[HBr]/d<i>t</i> = <i>k</i><sub>2</sub>[Br•][H<sub>2</sub>] + <i>k</i><sub>3</sub>[H•][Br<sub>2</sub>] − <i>k</i><sub>4</sub>[HBr][H•]. Steady state for H•: <i>k</i><sub>2</sub>[Br•][H<sub>2</sub>] − <i>k</i><sub>3</sub>[H•][Br<sub>2</sub>] − <i>k</i><sub>4</sub>[HBr][H•] = 0. For Br•: 2<i>k</i><sub>1</sub>[Br<sub>2</sub>] − <i>k</i><sub>2</sub>[Br•][H<sub>2</sub>] + <i>k</i><sub>3</sub>[H•][Br<sub>2</sub>] + <i>k</i><sub>4</sub>[HBr][H•] − 2<i>k</i><sub>5</sub>[Br•]<sup>2</sup> = 0. Adding: [Br•] = (<i>k</i><sub>1</sub>[Br<sub>2</sub>]/<i>k</i><sub>5</sub>)<sup>1/2</sup>. From the H• equation, [H•] = <i>k</i><sub>2</sub>[Br•][H<sub>2</sub>]/(<i>k</i><sub>3</sub>[Br<sub>2</sub>] + <i>k</i><sub>4</sub>[HBr]), and d[HBr]/d<i>t</i> = 2<i>k</i><sub>3</sub>[H•][Br<sub>2</sub>]. So rate = <i>k</i><sub>2</sub>(<i>k</i><sub>1</sub>/<i>k</i><sub>5</sub>)<sup>1/2</sup>[H<sub>2</sub>][Br<sub>2</sub>]<sup>1/2</sup>/(1 + (<i>k</i><sub>4</sub>/<i>k</i><sub>3</sub>)[HBr]/[Br<sub>2</sub>]): <i>k</i> = <i>k</i><sub>2</sub>(<i>k</i><sub>1</sub>/<i>k</i><sub>5</sub>)<sup>1/2</sup> and <i>m</i> = <i>k</i><sub>4</sub>/<i>k</i><sub>3</sub>.",
+   "rubric": [
+    "d[HBr]/dt with all three steps that make or use HBr",
+    "Steady-state equations for H• and Br•",
+    "[Br•] from adding them",
+    "[H•] solved",
+    "d[HBr]/dt simplified to 2<i>k</i><sub>3</sub>[H•][Br<sub>2</sub>]",
+    "<i>k</i> and <i>m</i> identified"
+   ]
+  },
+  {
+   "id": "k5-init-equals-term",
+   "chunk": "CM2041/K5",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Why does adding the steady-state equations of all the chain carriers leave rate of initiation = rate of termination?",
+   "answer": "Each propagation step uses up one chain carrier and makes another, so its terms appear once with + and once with − across the carriers' equations and cancel in the sum. Only initiation (which creates carriers, e.g. 2<i>k</i><sub>1</sub>[Br<sub>2</sub>]) and termination (which destroys them, e.g. 2<i>k</i><sub>4</sub>[Br•]<sup>2</sup>) are left, and they must balance.",
+   "rubric": [
+    "Propagation conserves the number of carriers",
+    "Its terms cancel in the sum",
+    "What is left: initiation = termination, with the factors of 2"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k5-termination-by-r",
+   "chunk": "CM2041/K5",
+   "type": "self",
+   "marks": 8,
+   "prompt": "In the bromination chain from lectures, suppose termination is 2R• → R<sub>2</sub> (<i>k</i><sub>4</sub>) instead of 2Br• → Br<sub>2</sub>. Derive the rate of formation of RBr and its order in RH.",
+   "hint": "Same method: the new termination term goes in the R• equation. Adding the two steady-state equations now gives [R•].",
+   "answer": "Steady state: d[Br•]/d<i>t</i> = 2<i>k</i><sub>1</sub>[Br<sub>2</sub>] − <i>k</i><sub>2</sub>[Br•][RH] + <i>k</i><sub>3</sub>[R•][Br<sub>2</sub>] = 0; d[R•]/d<i>t</i> = <i>k</i><sub>2</sub>[Br•][RH] − <i>k</i><sub>3</sub>[R•][Br<sub>2</sub>] − 2<i>k</i><sub>4</sub>[R•]<sup>2</sup> = 0. Adding: 2<i>k</i><sub>1</sub>[Br<sub>2</sub>] = 2<i>k</i><sub>4</sub>[R•]<sup>2</sup>, so [R•] = (<i>k</i><sub>1</sub>[Br<sub>2</sub>]/<i>k</i><sub>4</sub>)<sup>1/2</sup>. Then d[RBr]/d<i>t</i> = <i>k</i><sub>3</sub>[R•][Br<sub>2</sub>] = <i>k</i><sub>3</sub>(<i>k</i><sub>1</sub>/<i>k</i><sub>4</sub>)<sup>1/2</sup>[Br<sub>2</sub>]<sup>3/2</sup>: zero order in RH and 3/2 order in Br<sub>2</sub>. (The rate of RH consumption, 2<i>k</i><sub>1</sub>[Br<sub>2</sub>] + <i>k</i><sub>3</sub>(<i>k</i><sub>1</sub>/<i>k</i><sub>4</sub>)<sup>1/2</sup>[Br<sub>2</sub>]<sup>3/2</sup>, reduces to the same expression when chains are long.)",
+   "rubric": [
+    "Both steady-state equations with the new termination term",
+    "Adding them gives [R•]",
+    "d[RBr]/dt from the step that forms RBr",
+    "Orders: zero in RH, 3/2 in Br<sub>2</sub>"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "t5-carnot-max-work",
+   "chunk": "CM2041/T5",
+   "type": "numeric",
+   "gen": "carnotWork",
+   "marks": 2,
+   "sf": 3,
+   "unit": "J",
+   "prompt": "A reversible heat engine absorbs {qh} J from a hot source at {Th} K and rejects heat to a cold sink at {Tc} K. What is the maximum work it can do?",
+   "hint": "η = 1 − <i>T</i><sub>c</sub>/<i>T</i><sub>h</sub>, and the work done is η<i>q</i><sub>h</sub>.",
+   "worked": "η = 1 − {Tc}/{Th} = {eta}, so the work done is η<i>q</i><sub>h</sub> = {eta} × {qh} J = <b>{ans} J</b>.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "t5-carnot-irreversible",
+   "chunk": "CM2041/T5",
+   "type": "numeric",
+   "gen": "carnotIrreversible",
+   "marks": 6,
+   "sf": 3,
+   "unit": "",
+   "prompt": "{n} mol of a perfect gas runs a Carnot cycle between {Th} K and {Tc} K. The isothermal expansion at {Th} K, from {VA} dm<sup>3</sup> to {VB} dm<sup>3</sup>, is done irreversibly against a constant external pressure equal to the gas's final pressure. The other three steps are reversible. Find the efficiency of the cycle, as a fraction.",
+   "hint": "Step 1: <i>w</i> = −<i>p</i><sub>ex</sub>Δ<i>V</i> and <i>q</i><sub>h</sub> = −<i>w</i>. The two adiabats' works cancel, and the reversible compression at <i>T</i><sub>c</sub> has <i>V</i><sub>C</sub>/<i>V</i><sub>D</sub> = <i>V</i><sub>B</sub>/<i>V</i><sub>A</sub>.",
+   "worked": "<i>q</i><sub>h</sub> = <i>p</i><sub>B</sub>(<i>V</i><sub>B</sub> − <i>V</i><sub>A</sub>) = <i>nRT</i><sub>h</sub>(1 − <i>V</i><sub>A</sub>/<i>V</i><sub>B</sub>) = {qh} J. Work done on the gas in the reversible compression at <i>T</i><sub>c</sub> = <i>nRT</i><sub>c</sub> ln(<i>V</i><sub>B</sub>/<i>V</i><sub>A</sub>) = {wc} J. Net work done by the gas = {wnet} J, so η = {wnet}/{qh} = <b>{ans}</b>, below the reversible value of {etaRev}.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "t5-otto-efficiency",
+   "chunk": "CM2041/T5",
+   "type": "numeric",
+   "gen": "ottoEfficiency",
+   "marks": 2,
+   "sf": 3,
+   "unit": "",
+   "prompt": "An Otto cycle (adiabatic compression, heating at constant volume, adiabatic expansion, cooling at constant volume) runs on air treated as a perfect gas with γ = 1.40. The compression ratio <i>V</i><sub>max</sub>/<i>V</i><sub>min</sub> is {r}. Find its efficiency, as a fraction.",
+   "hint": "Heat enters and leaves only on the constant-volume legs. On the adiabats, <i>TV</i><sup>γ−1</sup> is constant.",
+   "worked": "η = 1 − (<i>V</i><sub>min</sub>/<i>V</i><sub>max</sub>)<sup>γ−1</sup> = 1 − {r}<sup>−0.40</sup> = <b>{ans}</b>.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "t5-otto-derive",
+   "chunk": "CM2041/T5",
+   "type": "self",
+   "marks": 8,
+   "prompt": "An Otto cycle for a perfect gas with constant <i>C</i><sub>V</sub>: A→B adiabatic compression from <i>V</i><sub>1</sub> to <i>V</i><sub>2</sub>; B→C heating at constant volume; C→D adiabatic expansion back to <i>V</i><sub>1</sub>; D→A cooling at constant volume. Show that its efficiency is η = 1 − <i>r</i><sup>1−γ</sup>, where <i>r</i> = <i>V</i><sub>1</sub>/<i>V</i><sub>2</sub>.",
+   "hint": "Find which legs exchange heat, write q for each, then use the adiabats to relate the four temperatures.",
+   "answer": "Heat flows only on the constant-volume legs: <i>q</i><sub>h</sub> = <i>C</i><sub>V</sub>(<i>T</i><sub>C</sub> − <i>T</i><sub>B</sub>) and <i>q</i><sub>c</sub> = <i>C</i><sub>V</sub>(<i>T</i><sub>A</sub> − <i>T</i><sub>D</sub>). So η = 1 + <i>q</i><sub>c</sub>/<i>q</i><sub>h</sub> = 1 − (<i>T</i><sub>D</sub> − <i>T</i><sub>A</sub>)/(<i>T</i><sub>C</sub> − <i>T</i><sub>B</sub>). On the adiabats <i>TV</i><sup>γ−1</sup> is constant, so <i>T</i><sub>B</sub> = <i>T</i><sub>A</sub><i>r</i><sup>γ−1</sup> and <i>T</i><sub>C</sub> = <i>T</i><sub>D</sub><i>r</i><sup>γ−1</sup>. Then <i>T</i><sub>C</sub> − <i>T</i><sub>B</sub> = <i>r</i><sup>γ−1</sup>(<i>T</i><sub>D</sub> − <i>T</i><sub>A</sub>), and η = 1 − <i>r</i><sup>1−γ</sup>.",
+   "rubric": [
+    "Heat flows only on the two constant-volume legs",
+    "<i>q</i> = <i>C</i><sub>V</sub>Δ<i>T</i> on each",
+    "η written from the four temperatures",
+    "Adiabats relate <i>T</i><sub>B</sub>, <i>T</i><sub>C</sub> to <i>T</i><sub>A</sub>, <i>T</i><sub>D</sub>",
+    "η = 1 − <i>r</i><sup>1−γ</sup>"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s2-charge-dipole-energy",
+   "chunk": "CM2041/S2",
+   "type": "numeric",
+   "gen": "chargeDipole",
+   "marks": 3,
+   "sf": 3,
+   "unit": "kJ mol<sup>−1</sup>",
+   "prompt": "A polar molecule with dipole moment {mu} D points along the line to an ion of charge +{z}<i>e</i>, with its negative end nearer the ion. The ion is {r} nm from the centre of the dipole, in a vacuum. Using the point-dipole result, find the interaction energy per mole of such pairs. (1 D = 3.336 × 10<sup>−30</sup> C m; <i>e</i> = 1.602 × 10<sup>−19</sup> C; ε<sub>0</sub> = 8.854 × 10<sup>−12</sup> C<sup>2</sup> J<sup>−1</sup> m<sup>−1</sup>; <i>N</i><sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>)",
+   "hint": "<i>V</i> = −μ<i>q</i>/(4πε<sub>0</sub><i>r</i><sup>2</sup>) per pair, in SI units. Then multiply by <i>N</i><sub>A</sub>.",
+   "worked": "μ = {muSI} C m and <i>q</i> = {q} C. <i>V</i> = −μ<i>q</i>/(4πε<sub>0</sub><i>r</i><sup>2</sup>) = {Vj} J per pair; × <i>N</i><sub>A</sub> gives <b>{ans} kJ mol<sup>−1</sup></b>.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s2-charge-dipole-derive",
+   "chunk": "CM2041/S2",
+   "type": "self",
+   "marks": 6,
+   "prompt": "A dipole (+<i>q</i><sub>1</sub> and −<i>q</i><sub>1</sub>, separated by <i>l</i>) lies on a line with a point charge <i>q</i><sub>2</sub>, a distance <i>r</i> from the dipole's centre on the side of −<i>q</i><sub>1</sub>. Show that for <i>r</i> ≫ <i>l</i>, <i>V</i> = −μ<sub>1</sub><i>q</i><sub>2</sub>/(4πε<i>r</i><sup>2</sup>).",
+   "hint": "Two charge–charge terms. Factor out 1/r, set x = l/2r and expand 1/(1 ± x).",
+   "answer": "<i>V</i> = (1/4πε)[<i>q</i><sub>1</sub><i>q</i><sub>2</sub>/(<i>r</i> + <i>l</i>/2) − <i>q</i><sub>1</sub><i>q</i><sub>2</sub>/(<i>r</i> − <i>l</i>/2)] = (<i>q</i><sub>1</sub><i>q</i><sub>2</sub>/4πε<i>r</i>)[1/(1 + <i>x</i>) − 1/(1 − <i>x</i>)], with <i>x</i> = <i>l</i>/2<i>r</i>. For <i>x</i> ≪ 1, 1/(1 + <i>x</i>) ≈ 1 − <i>x</i> + <i>x</i><sup>2</sup> and 1/(1 − <i>x</i>) ≈ 1 + <i>x</i> + <i>x</i><sup>2</sup>, so the bracket ≈ −2<i>x</i>. Then <i>V</i> ≈ −2<i>xq</i><sub>1</sub><i>q</i><sub>2</sub>/(4πε<i>r</i>) = −<i>q</i><sub>1</sub><i>q</i><sub>2</sub><i>l</i>/(4πε<i>r</i><sup>2</sup>) = −μ<sub>1</sub><i>q</i><sub>2</sub>/(4πε<i>r</i><sup>2</sup>), with μ<sub>1</sub> = <i>q</i><sub>1</sub><i>l</i>.",
+   "rubric": [
+    "Both charge–charge terms with the right distances and signs",
+    "1/<i>r</i> factored out and <i>x</i> = <i>l</i>/2<i>r</i>",
+    "Expansions of 1/(1 ± <i>x</i>)",
+    "Leading term −2<i>x</i>",
+    "Result with μ<sub>1</sub> = <i>q</i><sub>1</sub><i>l</i>, falling as 1/<i>r</i><sup>2</sup>"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s2-dipole-dipole-derive",
+   "chunk": "CM2041/S2",
+   "type": "self",
+   "marks": 8,
+   "prompt": "Two dipoles lie head to tail on one line: +<i>q</i><sub>1</sub> and −<i>q</i><sub>1</sub> separated by <i>l</i>, then +<i>q</i><sub>2</sub> and −<i>q</i><sub>2</sub> separated by α<i>l</i>, with centres a distance <i>r</i> apart. Show that for <i>r</i> ≫ <i>l</i>, <i>V</i> = −μ<sub>1</sub>μ<sub>2</sub>/(2πε<i>r</i><sup>3</sup>).",
+   "hint": "Four charge pairs. With x = l/r, expand each to second order; the zero- and first-order terms cancel.",
+   "answer": "<i>V</i> = (1/4πε)[−<i>q</i><sub>1</sub><i>q</i><sub>2</sub>/(<i>r</i> + (1+α)<i>l</i>/2) + <i>q</i><sub>1</sub><i>q</i><sub>2</sub>/(<i>r</i> + (1−α)<i>l</i>/2) + <i>q</i><sub>1</sub><i>q</i><sub>2</sub>/(<i>r</i> − (1−α)<i>l</i>/2) − <i>q</i><sub>1</sub><i>q</i><sub>2</sub>/(<i>r</i> − (1+α)<i>l</i>/2)]. With <i>x</i> = <i>l</i>/<i>r</i>, expand each term using 1/(1 ± <i>bx</i>) ≈ 1 ∓ <i>bx</i> + <i>b</i><sup>2</sup><i>x</i><sup>2</sup>. The zero- and first-order terms cancel, leaving <i>V</i> ≈ −(<i>q</i><sub>1</sub><i>q</i><sub>2</sub>/4πε<i>r</i>)·2α<i>x</i><sup>2</sup> = −<i>q</i><sub>1</sub><i>q</i><sub>2</sub>α<i>l</i><sup>2</sup>/(2πε<i>r</i><sup>3</sup>) = −μ<sub>1</sub>μ<sub>2</sub>/(2πε<i>r</i><sup>3</sup>), with μ<sub>1</sub> = <i>q</i><sub>1</sub><i>l</i> and μ<sub>2</sub> = <i>q</i><sub>2</sub>α<i>l</i>. It falls as 1/<i>r</i><sup>3</sup> because the charges of both dipoles appear to merge at large <i>r</i>.",
+   "rubric": [
+    "All four charge pairs with correct signs and distances",
+    "Expansion to second order in <i>x</i> = <i>l</i>/<i>r</i>",
+    "Zero- and first-order terms cancel",
+    "Result with μ<sub>1</sub> = <i>q</i><sub>1</sub><i>l</i> and μ<sub>2</sub> = <i>q</i><sub>2</sub>α<i>l</i>",
+    "Why it falls as 1/<i>r</i><sup>3</sup>"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s2-dipole-reversed",
+   "chunk": "CM2041/S2",
+   "type": "self",
+   "marks": 4,
+   "prompt": "In the head-to-tail arrangement, reverse the second dipole so the charges read +<i>q</i><sub>1</sub>, −<i>q</i><sub>1</sub>, −<i>q</i><sub>2</sub>, +<i>q</i><sub>2</sub>. What is <i>V</i> for <i>r</i> ≫ <i>l</i>, and is the interaction attractive or repulsive?",
+   "answer": "Reversing the second dipole flips the sign of every cross term, so <i>V</i> = +μ<sub>1</sub>μ<sub>2</sub>/(2πε<i>r</i><sup>3</sup>): repulsive, because the two negative ends now face each other.",
+   "rubric": [
+    "Every term changes sign",
+    "<i>V</i> = +μ<sub>1</sub>μ<sub>2</sub>/(2πε<i>r</i><sup>3</sup>)",
+    "Repulsive, with the reason"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s3-power-law-n",
+   "chunk": "CM2041/S3",
+   "type": "numeric",
+   "gen": "powerLaw",
+   "marks": 3,
+   "unit": "",
+   "prompt": "For a pair of molecules, the interaction energy is −{V1} kJ mol<sup>−1</sup> at {r1} nm and −{V2} kJ mol<sup>−1</sup> at {r2} nm. Assuming <i>V</i> ∝ −1/<i>r</i><sup><i>n</i></sup>, find <i>n</i>, then name the interaction.",
+   "hint": "<i>V</i><sub>1</sub>/<i>V</i><sub>2</sub> = (<i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>)<sup><i>n</i></sup>; take logs.",
+   "worked": "<i>n</i> = ln(<i>V</i><sub>1</sub>/<i>V</i><sub>2</sub>)/ln(<i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>) = {lnV}/{lnr} = <b>{ans}</b>. From the lecture summary: 1/<i>r</i> is charge–charge, 1/<i>r</i><sup>2</sup> charge–dipole, 1/<i>r</i><sup>3</sup> dipole–dipole in a solid, and 1/<i>r</i><sup>6</sup> van der Waals (rotating dipoles, dipole–induced dipole, London).",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s3-charge-dipole-why",
+   "chunk": "CM2041/S3",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Why does the interaction between a charge and a dipole fall off as 1/r² rather than 1/r?",
+   "answer": "A dipole is two opposite charges. Seen from a distant charge they are at nearly the same distance, so their two contributions nearly cancel: the dipole's charges appear to merge as r grows. The surviving difference carries an extra factor of l/r, so V falls as 1/r² rather than 1/r.",
+   "rubric": [
+    "The dipole is two opposite partial charges",
+    "Their contributions nearly cancel at large <i>r</i>",
+    "The extra factor <i>l</i>/<i>r</i> gives 1/<i>r</i><sup>2</sup>"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s3-london-origin",
+   "chunk": "CM2041/S3",
+   "type": "self",
+   "marks": 4,
+   "prompt": "Explain how two xenon atoms, with no charge and no permanent dipole, attract each other, and how the attraction depends on distance.",
+   "answer": "Electron motion gives one atom an instantaneous dipole. It polarises the neighbour and induces a dipole there; the two fluctuate together with opposite partial charges close, so on average they attract. This dispersion (London) interaction acts even between non-polar species, and varies as 1/r⁶: a van der Waals interaction.",
+   "rubric": [
+    "Instantaneous dipole from electron motion",
+    "It induces a correlated dipole in the neighbour",
+    "Net attraction, even for non-polar species",
+    "1/<i>r</i><sup>6</sup> dependence"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s3-keesom-temperature",
+   "chunk": "CM2041/S3",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Why is the average interaction between freely rotating polar molecules weaker at higher temperature?",
+   "answer": "With completely free rotation the interaction would average to zero. Lower-energy orientations are slightly favoured, so the average is a weak attraction. More thermal motion at higher <i>T</i> randomises the orientations, so the average <i>V</i> = −2μ<sub>1</sub><sup>2</sup>μ<sub>2</sub><sup>2</sup>/(3(4πε<sub>0</sub>)<sup>2</sup><i>kTr</i><sup>6</sup>) falls as 1/<i>T</i>.",
+   "rubric": [
+    "Free rotation alone averages to zero",
+    "Lower-energy orientations are slightly favoured",
+    "Higher <i>T</i> randomises orientations, so <i>V</i> ∝ 1/<i>T</i>"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
   }
  ]
 }

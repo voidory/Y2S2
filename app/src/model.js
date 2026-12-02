@@ -117,12 +117,17 @@ export function rank(content, attempts, now = Date.now(), moduleCode = null) {
 }
 
 // Choose the next chunk and item. Avoids repeating the previous chunk when there is another choice (interleaving).
-export function pickNext(content, attempts, { now = Date.now(), moduleCode = null, avoid = null } = {}) {
+// `skipped` holds item ids skipped this session: they are set aside, and a chunk whose items were all skipped
+// is passed over, so repeated skips walk down the priority list instead of bouncing between two chunks.
+export function pickNext(content, attempts, { now = Date.now(), moduleCode = null, avoid = null, skipped = new Set() } = {}) {
   const { list, state } = rank(content, attempts, now, moduleCode);
-  const ready = list.filter(r => r.hasItems);
+  const open = key => content.items.filter(i => i.chunk === key && !skipped.has(i.id));
+  let ready = list.filter(r => r.hasItems && open(r.key).length);
+  if (!ready.length) ready = list.filter(r => r.hasItems); // everything skipped: start over rather than stall
   if (!ready.length) return null;
   const choice = ready.find(r => r.key !== avoid) || ready[0];
-  const items = content.items.filter(i => i.chunk === choice.key);
+  const pool = open(choice.key);
+  const items = pool.length ? pool : content.items.filter(i => i.chunk === choice.key);
   const seen = state[choice.key]?.lastItem || {};
   items.sort((x, y) => (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
   return { ...choice, item: items[0], stage: choice.v.stage };
