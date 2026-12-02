@@ -34,7 +34,7 @@ compilations probably contain the held-out CM2031 AY25/26 CA1, so treat them as 
 
 ## Audit schema (`audit.csv`)
 `paper, q, marks, type, skill, form, given, taught_at, solution_check, notes`
-- `type`: compute | derive | explain | recall | propose. (`derive` added to the handoff's four: CM2041 has 10–14-mark derivations.)
+- `type`: compute | derive | explain | recall | propose | predict | mechanism. (`derive` added for CM2041's 10–14-mark derivations; `predict` = draw the product or reagent, `mechanism` = draw curved arrows, added for CM2031 because they need different input in the app.)
 - `skill`: chunk candidate slug, `area.name` (e.g. `kin.ssa`). Same slug = same chunk; keep the list small.
 - `form`: `variant` (a taught example/tutorial with numbers or parameters changed) | `routine` (standard application of a taught method) | `twisted` (needs transfer to a case not taught).
 - `given`: what the paper supplies (appendix formula, hint, none) — decides whether recall is tested.
