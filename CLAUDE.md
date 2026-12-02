@@ -46,3 +46,13 @@ Many PDFs are scans or structure images (`text` column). Render pages with `pdft
 
 ## Parked
 - CM2062: exam format unresolved (AY24/25 paper is 70% MCQ on the nine experiments; AY25/26 outline describes article critique). Revisit when the format is known.
+
+## Decisions (2 Dec 2026, answers to the state report v1, §2)
+1. Platform: static site on GitHub Pages. Progress lives in localStorage and in a progress file the user downloads and re-uploads.
+2. CM2031: content authored as SMILES / reaction SMILES and rendered with RDKit. Lexicon (reagent → product → selectivity) organised by pattern family; grammar (mechanisms) added where it pays. Rule: train the easier skill first if it is fast and the harder one is much harder.
+3. Structure input: a structure editor in drills (answers checked by canonical SMILES). In timed practice: draw on paper, the app reveals the key, and the user self-marks.
+4. Build order: CM2041 first (cheaper to build; tests the core). The RDKit/editor pipeline gets an early spike to retire risk.
+5. Targets and mocks: as recommended (one strict target per module on the held-out final; each CA mock about a week before the real CA).
+6. Diagnosis of the earlier failure (user's): fluency was not built concretely or measured. So every skill is tracked, and a scheduler picks the next work from estimated skill level × marks.
+7. Merge to main: hold off.
+8. Blind audit of held-out papers: yes, tags and marks only.
