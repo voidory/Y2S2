@@ -1,0 +1,335 @@
+{
+ "format": "y2s2-content/1",
+ "name": "CM2041 starter pack",
+ "note": "Chunk list and marks from the CM2041 audit (6 papers, 650 marks). All items are Claude-written, no past-paper text.",
+ "modules": [
+  {
+   "code": "CM2041",
+   "name": "Physical chemistry: thermodynamics, kinetics, surfaces",
+   "chunks": [
+    {
+     "id": "T1",
+     "name": "First-law bookkeeping",
+     "marks": 88,
+     "kind": "computation"
+    },
+    {
+     "id": "T2",
+     "name": "Entropy of processes",
+     "marks": 43,
+     "kind": "computation"
+    },
+    {
+     "id": "T3",
+     "name": "Real gases: van der Waals to virial",
+     "marks": 55,
+     "kind": "derivation"
+    },
+    {
+     "id": "T4",
+     "name": "Kirchhoff's law",
+     "marks": 35,
+     "kind": "computation"
+    },
+    {
+     "id": "T5",
+     "name": "Cycle efficiency",
+     "marks": 14,
+     "kind": "transfer"
+    },
+    {
+     "id": "T6",
+     "name": "Thermodynamics explanations",
+     "marks": 65,
+     "kind": "explanation"
+    },
+    {
+     "id": "K1",
+     "name": "Integrated rate laws and half-lives",
+     "marks": 46,
+     "kind": "computation"
+    },
+    {
+     "id": "K2",
+     "name": "Reaction order from data",
+     "marks": 48,
+     "kind": "data"
+    },
+    {
+     "id": "K3",
+     "name": "Pressure stoichiometry at constant V",
+     "marks": 20,
+     "kind": "computation"
+    },
+    {
+     "id": "K4",
+     "name": "Single-intermediate steady state",
+     "marks": 43,
+     "kind": "derivation"
+    },
+    {
+     "id": "K5",
+     "name": "Radical chains by steady state",
+     "marks": 67,
+     "kind": "derivation"
+    },
+    {
+     "id": "K6",
+     "name": "Enzyme kinetics",
+     "marks": 50,
+     "kind": "derivation"
+    },
+    {
+     "id": "K7",
+     "name": "Consecutive reactions: maximum [B]",
+     "marks": 16,
+     "kind": "derivation"
+    },
+    {
+     "id": "S1",
+     "name": "Young's equation and surface tension",
+     "marks": 20,
+     "kind": "computation"
+    },
+    {
+     "id": "S2",
+     "name": "Charge–dipole and dipole–dipole derivations",
+     "marks": 10,
+     "kind": "derivation"
+    },
+    {
+     "id": "S3",
+     "name": "Interaction power laws",
+     "marks": 15,
+     "kind": "explanation"
+    },
+    {
+     "id": "S4",
+     "name": "Surfaces recall",
+     "marks": 15,
+     "kind": "recall"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "k1-first-order-time",
+   "chunk": "CM2041/K1",
+   "type": "numeric",
+   "gen": "firstOrderTime",
+   "marks": 3,
+   "sf": 3,
+   "unit": "s",
+   "prompt": "A reaction is first order in A, with <i>k</i> = {k} s<sup>−1</sup>. How long does [A] take to fall to {pct}% of its initial value?",
+   "hint": "Integrated first-order law: ln([A]<sub>0</sub>/[A]) = <i>kt</i>.",
+   "worked": "ln([A]<sub>0</sub>/[A]) = <i>kt</i>, so <i>t</i> = ln({ratio}) / <i>k</i> = {ln} / {k} s<sup>−1</sup> = <b>{ans} s</b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k1-second-order-conc",
+   "chunk": "CM2041/K1",
+   "type": "numeric",
+   "gen": "secondOrderConc",
+   "marks": 3,
+   "sf": 3,
+   "unit": "mol dm<sup>−3</sup>",
+   "prompt": "For −d[A]/d<i>t</i> = <i>k</i>[A]<sup>2</sup> with <i>k</i> = {k} dm<sup>3</sup> mol<sup>−1</sup> s<sup>−1</sup> and [A]<sub>0</sub> = {A0} mol dm<sup>−3</sup>, find [A] after {t} s.",
+   "hint": "Second-order integrated law: 1/[A] = 1/[A]<sub>0</sub> + <i>kt</i>.",
+   "worked": "1/[A] = 1/[A]<sub>0</sub> + <i>kt</i> = {inv0} + {k} × {t} = {inv} dm<sup>3</sup> mol<sup>−1</sup>, so [A] = <b>{ans} mol dm<sup>−3</sup></b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k1-half-lives",
+   "chunk": "CM2041/K1",
+   "type": "self",
+   "marks": 3,
+   "prompt": "For −d[A]/d<i>t</i> = <i>k</i>[A]<sup><i>n</i></sup>, write the half-life for <i>n</i> = 0, 1 and 2. Which one doesn't depend on [A]<sub>0</sub>?",
+   "hint": "Set [A] = [A]<sub>0</sub>/2 in each integrated law.",
+   "answer": "<i>n</i> = 0: <i>t</i><sub>½</sub> = [A]<sub>0</sub>/(2<i>k</i>). <i>n</i> = 1: <i>t</i><sub>½</sub> = ln 2/<i>k</i>, independent of [A]<sub>0</sub>. <i>n</i> = 2: <i>t</i><sub>½</sub> = 1/(<i>k</i>[A]<sub>0</sub>).",
+   "rubric": [
+    "Zero order",
+    "First order, and that it is independent of [A]<sub>0</sub>",
+    "Second order"
+   ],
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k2-order-from-rates",
+   "chunk": "CM2041/K2",
+   "type": "numeric",
+   "gen": "orderFromRates",
+   "marks": 2,
+   "unit": "",
+   "prompt": "With every other concentration held fixed, raising [A] from {c1} to {c2} mol dm<sup>−3</sup> changes the initial rate from {v1} to {v2} (× 10<sup>−5</sup> mol dm<sup>−3</sup> s<sup>−1</sup>). What is the order in A?",
+   "hint": "<i>v</i><sub>2</sub>/<i>v</i><sub>1</sub> = ([A]<sub>2</sub>/[A]<sub>1</sub>)<sup><i>n</i></sup>; take logs.",
+   "worked": "<i>n</i> = ln(<i>v</i><sub>2</sub>/<i>v</i><sub>1</sub>) / ln([A]<sub>2</sub>/[A]<sub>1</sub>) = ln({v2}/{v1}) / ln({c2}/{c1}) = <b>{ans}</b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k4-ssa-preequilibrium",
+   "chunk": "CM2041/K4",
+   "type": "self",
+   "marks": 6,
+   "prompt": "For A ⇌ I (<i>k</i><sub>1</sub>, <i>k</i><sub>−1</sub>), then I → P (<i>k</i><sub>2</sub>): apply the steady-state approximation to I, derive d[P]/d<i>t</i>, and give its form when <i>k</i><sub>2</sub> ≫ <i>k</i><sub>−1</sub> and when <i>k</i><sub>2</sub> ≪ <i>k</i><sub>−1</sub>.",
+   "hint": "Write d[I]/d<i>t</i> with every term that makes or uses I, then set it to zero.",
+   "answer": "d[I]/d<i>t</i> = <i>k</i><sub>1</sub>[A] − <i>k</i><sub>−1</sub>[I] − <i>k</i><sub>2</sub>[I] = 0, so [I] = <i>k</i><sub>1</sub>[A]/(<i>k</i><sub>−1</sub> + <i>k</i><sub>2</sub>). Then d[P]/d<i>t</i> = <i>k</i><sub>2</sub>[I] = <i>k</i><sub>1</sub><i>k</i><sub>2</sub>[A]/(<i>k</i><sub>−1</sub> + <i>k</i><sub>2</sub>).<br><i>k</i><sub>2</sub> ≫ <i>k</i><sub>−1</sub>: rate = <i>k</i><sub>1</sub>[A] (formation of I limits). <i>k</i><sub>2</sub> ≪ <i>k</i><sub>−1</sub>: rate = (<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)<i>k</i><sub>2</sub>[A] = <i>K</i><i>k</i><sub>2</sub>[A] (pre-equilibrium).",
+   "rubric": [
+    "d[I]/dt with all three terms, set to zero",
+    "[I] solved",
+    "Rate law",
+    "Both limiting cases, each interpreted"
+   ],
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k6-mm-competitive",
+   "chunk": "CM2041/K6",
+   "type": "numeric",
+   "gen": "mmInhibited",
+   "marks": 3,
+   "sf": 3,
+   "unit": "μmol dm<sup>−3</sup> s<sup>−1</sup>",
+   "prompt": "An enzyme has <i>V</i><sub>max</sub> = {Vmax} μmol dm<sup>−3</sup> s<sup>−1</sup> and <i>K</i><sub>M</sub> = {Km} mmol dm<sup>−3</sup>. A competitive inhibitor is present at [I] = {I} mmol dm<sup>−3</sup> with <i>K</i><sub>I</sub> = {Ki} mmol dm<sup>−3</sup>. Find the initial rate at [S] = {S} mmol dm<sup>−3</sup>.",
+   "hint": "A competitive inhibitor scales <i>K</i><sub>M</sub> by (1 + [I]/<i>K</i><sub>I</sub>) and leaves <i>V</i><sub>max</sub> alone.",
+   "worked": "<i>K</i><sub>M</sub><sup>app</sup> = {Km}(1 + {I}/{Ki}) = {Kapp} mmol dm<sup>−3</sup>. <i>v</i> = <i>V</i><sub>max</sub>[S]/(<i>K</i><sub>M</sub><sup>app</sup> + [S]) = <b>{ans} μmol dm<sup>−3</sup> s<sup>−1</sup></b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k6-lineweaver-competitive",
+   "chunk": "CM2041/K6",
+   "type": "self",
+   "marks": 2,
+   "prompt": "On a Lineweaver–Burk plot, what does a competitive inhibitor change, and what does it leave unchanged?",
+   "answer": "The intercept 1/<i>V</i><sub>max</sub> is unchanged. The slope <i>K</i><sub>M</sub>/<i>V</i><sub>max</sub> is multiplied by (1 + [I]/<i>K</i><sub>I</sub>), so the lines meet on the 1/<i>v</i> axis.",
+   "rubric": [
+    "Intercept unchanged",
+    "Slope increased by (1 + [I]/K<sub>I</sub>)"
+   ],
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k7-consecutive-tmax",
+   "chunk": "CM2041/K7",
+   "type": "numeric",
+   "gen": "consecutiveTmax",
+   "marks": 3,
+   "sf": 3,
+   "unit": "s",
+   "prompt": "For A → B → C with first-order constants <i>k</i><sub>1</sub> = {k1} s<sup>−1</sup> and <i>k</i><sub>2</sub> = {k2} s<sup>−1</sup>, when is [B] at its maximum?",
+   "hint": "Differentiate [B](<i>t</i>) and set it to zero.",
+   "worked": "<i>t</i><sub>max</sub> = ln(<i>k</i><sub>1</sub>/<i>k</i><sub>2</sub>)/(<i>k</i><sub>1</sub> − <i>k</i><sub>2</sub>) = {lnr}/({k1} − {k2}) = <b>{ans} s</b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "t1-rev-adiabatic-work",
+   "chunk": "CM2041/T1",
+   "type": "numeric",
+   "gen": "revAdiabaticWork",
+   "marks": 4,
+   "sf": 3,
+   "unit": "kJ",
+   "prompt": "{n} mol of a monatomic perfect gas (<i>C</i><sub>V,m</sub> = 3<i>R</i>/2) at {T1} K is compressed reversibly and adiabatically from {V1} dm<sup>3</sup> to {V2} dm<sup>3</sup>. Find the work done on the gas.",
+   "hint": "<i>T</i><sub>2</sub> = <i>T</i><sub>1</sub>(<i>V</i><sub>1</sub>/<i>V</i><sub>2</sub>)<sup><i>R</i>/<i>C</i><sub>V,m</sub></sup>; with <i>q</i> = 0, <i>w</i> = Δ<i>U</i>.",
+   "worked": "<i>T</i><sub>2</sub> = {T1} × ({V1}/{V2})<sup>2/3</sup> = {T2} K. With <i>q</i> = 0, <i>w</i> = Δ<i>U</i> = <i>nC</i><sub>V,m</sub>(<i>T</i><sub>2</sub> − <i>T</i><sub>1</sub>) = {n} × {Cv} × ({T2} − {T1}) J = <b>{ans} kJ</b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "t2-isothermal-entropy",
+   "chunk": "CM2041/T2",
+   "type": "numeric",
+   "gen": "isothermalEntropy",
+   "marks": 2,
+   "sf": 3,
+   "unit": "J K<sup>−1</sup>",
+   "prompt": "{n} mol of a perfect gas expands isothermally and reversibly from {V1} dm<sup>3</sup> to {f} times that volume. Find Δ<i>S</i> of the gas.",
+   "hint": "Δ<i>S</i> = <i>nR</i> ln(<i>V</i><sub>2</sub>/<i>V</i><sub>1</sub>).",
+   "worked": "Δ<i>S</i> = <i>nR</i> ln(<i>V</i><sub>2</sub>/<i>V</i><sub>1</sub>) = {n} × 8.314 × ln {f} = <b>{ans} J K<sup>−1</sup></b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "t3-vdw-virial",
+   "chunk": "CM2041/T3",
+   "type": "self",
+   "marks": 6,
+   "prompt": "Starting from the van der Waals equation, show that the second virial coefficient is <i>B</i> = <i>b</i> − <i>a</i>/<i>RT</i>, and derive the Boyle temperature.",
+   "hint": "Write <i>Z</i> = <i>pV</i><sub>m</sub>/<i>RT</i>, then expand 1/(1 − <i>b</i>/<i>V</i><sub>m</sub>) for large <i>V</i><sub>m</sub>.",
+   "answer": "<i>p</i> = <i>RT</i>/(<i>V</i><sub>m</sub> − <i>b</i>) − <i>a</i>/<i>V</i><sub>m</sub><sup>2</sup>, so <i>Z</i> = 1/(1 − <i>b</i>/<i>V</i><sub>m</sub>) − <i>a</i>/(<i>RTV</i><sub>m</sub>). For large <i>V</i><sub>m</sub>, 1/(1 − <i>x</i>) ≈ 1 + <i>x</i> + <i>x</i><sup>2</sup> + …, so <i>Z</i> ≈ 1 + (<i>b</i> − <i>a</i>/<i>RT</i>)/<i>V</i><sub>m</sub> + <i>b</i><sup>2</sup>/<i>V</i><sub>m</sub><sup>2</sup> + …. Comparing with <i>Z</i> = 1 + <i>B</i>/<i>V</i><sub>m</sub> + … gives <i>B</i> = <i>b</i> − <i>a</i>/<i>RT</i>. Boyle temperature: <i>B</i> = 0, so <i>T</i><sub>B</sub> = <i>a</i>/(<i>Rb</i>).",
+   "rubric": [
+    "Z written from the vdW equation",
+    "Series expansion stated",
+    "B identified",
+    "B = 0 gives T<sub>B</sub> = a/(Rb)"
+   ],
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "t4-kirchhoff",
+   "chunk": "CM2041/T4",
+   "type": "numeric",
+   "gen": "kirchhoff",
+   "marks": 3,
+   "sf": 4,
+   "unit": "kJ mol<sup>−1</sup>",
+   "prompt": "Δ<sub>r</sub><i>H</i>°(298.15 K) = {dH} kJ mol<sup>−1</sup>, and Δ<sub>r</sub><i>C</i><sub>p</sub>° = {dCp} J K<sup>−1</sup> mol<sup>−1</sup>, taken as constant. Find Δ<sub>r</sub><i>H</i>° at {T2} K.",
+   "hint": "Kirchhoff: Δ<sub>r</sub><i>H</i>°(<i>T</i><sub>2</sub>) = Δ<sub>r</sub><i>H</i>°(<i>T</i><sub>1</sub>) + Δ<sub>r</sub><i>C</i><sub>p</sub>°(<i>T</i><sub>2</sub> − <i>T</i><sub>1</sub>). Watch J against kJ.",
+   "worked": "Δ<i>T</i> = {dT} K, and Δ<sub>r</sub><i>C</i><sub>p</sub>°Δ<i>T</i> = {corr} kJ mol<sup>−1</sup>. So Δ<sub>r</sub><i>H</i>° = {dH} + ({corr}) = <b>{ans} kJ mol<sup>−1</sup></b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "t6-state-path",
+   "chunk": "CM2041/T6",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Explain why internal energy is a state function while work is not. Give one example that shows the difference.",
+   "answer": "<i>U</i> depends only on the state of the system, so Δ<i>U</i> between two states is the same whatever route connects them. <i>w</i> (and <i>q</i>) depend on the route. Example: a perfect gas expanding isothermally between the same two volumes has Δ<i>U</i> = 0 both reversibly and into a vacuum, but <i>w</i> = −<i>nRT</i> ln(<i>V</i><sub>2</sub>/<i>V</i><sub>1</sub>) for the first and <i>w</i> = 0 for the second.",
+   "rubric": [
+    "State function defined",
+    "Work depends on path",
+    "A concrete example with two routes"
+   ],
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "s1-young-angle",
+   "chunk": "CM2041/S1",
+   "type": "numeric",
+   "gen": "young",
+   "marks": 3,
+   "sf": 3,
+   "unit": "°",
+   "prompt": "A liquid sits on a solid with γ<sub>SV</sub> = {gsv} mN m<sup>−1</sup>, γ<sub>SL</sub> = {gsl} mN m<sup>−1</sup> and γ<sub>LV</sub> = {glv} mN m<sup>−1</sup>. Find the contact angle.",
+   "hint": "Young: γ<sub>SV</sub> = γ<sub>SL</sub> + γ<sub>LV</sub> cos θ. The paper doesn't print it.",
+   "worked": "cos θ = (γ<sub>SV</sub> − γ<sub>SL</sub>)/γ<sub>LV</sub> = ({gsv} − {gsl})/{glv} = {cos}, so θ = <b>{ans}°</b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "s4-spherical-droplets",
+   "chunk": "CM2041/S4",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Why are small liquid droplets spherical?",
+   "answer": "Surface tension makes surface area cost free energy, so the droplet minimises its area at fixed volume. A sphere has the smallest area for a given volume. For small droplets, surface forces outweigh gravity.",
+   "rubric": [
+    "Surface energy is minimised",
+    "A sphere has minimum area for its volume"
+   ],
+   "source": "Claude-written practice item",
+   "author": "claude"
+  }
+ ]
+}
