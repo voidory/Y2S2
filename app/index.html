@@ -3,25 +3,1060 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Y2S2 Contact Sheet</title>
-<meta name="description" content="Skill tracker and drill scheduler for CM2041 and CM2031.">
+<title>Y2S2 Lattice</title>
+<meta name="description" content="Skill lattice, drills and scheduler for CM2041 and CM2031.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>/* Y2S2 lattice. White bench, black bonds, an instrument panel with LCD readouts,
+   and one indicator colour: phenolphthalein pink, used only for "act here". */
+
+:root {
+  --bench: #ffffff;
+  --field: #eef0ee;
+  --cell: #f9faf8;
+  --ink: #000000;
+  --ink-soft: #5c6260;
+  --line: #b9bebb;
+  --faint: #d9dcda;
+  --pink: #d1127f;
+  --pink-wash: #fbe3f0;
+  --lcd: #c7d1b3;
+  --lcd-ink: #1c2617;
+  --lcd-off: #b6c0a2;
+
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Courier Prime", "Courier New", monospace;
+  --s-1: 0.78rem; --s0: 1rem; --s1: 1.25rem; --s2: 1.563rem; --s3: 1.953rem; --s4: 2.441rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bench: #16181a; --field: #202325; --cell: #1b1d1f; --ink: #f2f3ef; --ink-soft: #a3a9a5;
+    --line: #4d5351; --faint: #33383a; --pink: #ff5cb0; --pink-wash: #3b1a2c;
+    --lcd: #9aa588; --lcd-ink: #101709; --lcd-off: #8b9579; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bench: #16181a; --field: #202325; --cell: #1b1d1f; --ink: #f2f3ef; --ink-soft: #a3a9a5;
+  --line: #4d5351; --faint: #33383a; --pink: #ff5cb0; --pink-wash: #3b1a2c;
+  --lcd: #9aa588; --lcd-ink: #101709; --lcd-off: #8b9579; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 106.25%; }
+body { margin: 0; background: var(--bench); color: var(--ink); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+sup, sub { line-height: 0; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+main:focus, main:focus-visible { outline: none; }
+
+/* ---------- Top bar ---------- */
+.top { display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 18px 0; gap: 16px; }
+.mark { font-weight: 700; font-size: 1.85rem; line-height: 0.95; letter-spacing: 0.02em; text-decoration: none; text-transform: uppercase; }
+.top nav { display: flex; gap: clamp(14px, 3vw, 40px); padding-top: 18px; flex-wrap: wrap; justify-content: flex-end; }
+.top nav a { text-decoration: none; text-transform: uppercase; font-size: var(--s1); letter-spacing: 0.01em; border-bottom: 2px solid transparent; }
+.top nav a:hover { border-bottom-color: var(--ink); }
+.top nav a[aria-current="page"] { border-bottom-color: var(--pink); }
+
+/* ---------- Stage: left rail · instrument · right rail ---------- */
+main { padding: 36px 18px 64px; }
+.stage { display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 28px; align-items: stretch; max-width: 1400px; margin: 0 auto; }
+.rail { display: flex; flex-direction: column; gap: 12px; }
+.rail.left { justify-content: flex-end; }
+.rail .cap { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); margin: 0 0 2px 4px; }
+
+.pill {
+  display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer;
+  font-family: var(--mono); font-weight: 700; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 10px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--bench); color: var(--ink);
+  transition: background 120ms, color 120ms;
+}
+.pill:hover { background: var(--ink); color: var(--bench); }
+.pill[aria-pressed="true"], .pill.on { background: var(--ink); color: var(--bench); }
+.pill.go { border-color: var(--pink); background: var(--pink); color: #fff; }
+.pill.go:hover { background: var(--bench); color: var(--pink); }
+.pill[disabled] { opacity: 0.35; cursor: not-allowed; background: var(--bench); color: var(--ink); }
+.pill[disabled][aria-pressed="true"] { background: var(--ink); color: var(--bench); opacity: 0.55; }
+.pill-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill-row .pill { width: auto; padding-inline: 18px; }
+
+/* The instrument */
+.instrument { border: 3px solid var(--ink); background: var(--field); min-width: 0; display: flex; flex-direction: column; }
+.panel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 3px solid var(--ink); background: var(--bench); }
+.panel .readout { display: flex; align-items: center; gap: 10px; }
+.panel .readout.right { justify-content: flex-end; text-align: right; }
+.panel .readout small { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); line-height: 1.2; max-width: 14ch; }
+.lcd { background: var(--lcd); padding: 6px 8px; border: 2px solid var(--ink); display: inline-flex; gap: 3px; box-shadow: inset 0 2px 0 rgba(0,0,0,0.12); }
+.lcd svg { width: 18px; height: 32px; display: block; }
+.lcd .on { fill: var(--lcd-ink); }
+.lcd .off { fill: var(--lcd-off); }
+.ring-btn { width: 58px; height: 58px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.ring-btn svg { width: 58px; height: 58px; overflow: visible; }
+.ring-btn polygon { fill: var(--pink); stroke: var(--ink); stroke-width: 3; transition: transform 300ms; transform-origin: 50% 50%; }
+.ring-btn circle { fill: none; stroke: #fff; stroke-width: 3; }
+.ring-btn:hover polygon { transform: rotate(30deg); }
+.ring-btn:active polygon { fill: var(--ink); }
+
+/* Lattice */
+.field { flex: 1; padding: 14px; display: grid; place-items: center; min-height: 380px; }
+.field svg { width: 100%; height: auto; max-height: 70vh; overflow: visible; }
+.hex .shape { fill: var(--cell); stroke: none; }
+.hex .bond { stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
+.hex .bond.open { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 3 5; }
+.hex .arom { fill: none; stroke: var(--ink); stroke-width: 2.6; }
+.hex text { font-family: var(--mono); font-weight: 700; font-size: 15px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.hex text.sub { font-size: 10px; font-weight: 400; fill: var(--ink-soft); }
+.hex.chunk { cursor: pointer; }
+.hex.chunk:hover .shape, .hex.chunk:focus-visible .shape { fill: var(--bench); }
+.hex.chunk:focus { outline: none; }
+.hex.chunk:focus-visible .bond.open { stroke: var(--pink); }
+.hex.empty .shape { fill: none; }
+.hex.empty .bond.open { stroke: var(--faint); }
+.hex.empty text { fill: var(--ink-soft); }
+.hex.filler .shape { fill: none; }
+.hex.filler path { stroke: var(--faint); stroke-width: 1; fill: none; }
+.hex.next .shape { fill: var(--pink-wash); }
+.hex.next .bond { stroke: var(--pink); }
+.hex.selected .shape { fill: var(--bench); }
+.hex.selected .outline { stroke: var(--pink); stroke-width: 4; fill: none; }
+.hex.next text { fill: var(--pink); }
+.hex .err { font-size: 13px; fill: var(--pink); }
+@keyframes bondin { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+.hex .bond.fresh { stroke-dasharray: 40; animation: bondin 600ms ease-out both; }
+
+/* Readout strip under the lattice */
+.strip { border-top: 3px solid var(--ink); background: var(--bench); padding: 12px 14px; display: flex; gap: 10px 22px; align-items: center; flex-wrap: wrap; min-height: 64px; }
+.strip .id { font-family: var(--mono); font-weight: 700; font-size: var(--s2); }
+.strip .name { font-weight: 650; font-size: var(--s1); font-variation-settings: "wdth" 90; }
+.strip dl { display: flex; gap: 4px 18px; margin: 0; flex-wrap: wrap; font-size: var(--s-1); }
+.strip dl div { display: flex; gap: 6px; }
+.strip dt { color: var(--ink-soft); font-family: var(--mono); }
+.strip dd { margin: 0; font-weight: 650; }
+.strip .pill { width: auto; margin-left: auto; padding-inline: 18px; }
+.strip .hint { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); }
+
+/* ---------- Practice ---------- */
+.sheet { padding: clamp(18px, 3vw, 34px); background: var(--bench); flex: 1; }
+.q { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.6; max-width: 62ch; margin: 0 0 24px; }
+.who { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); margin: 0 0 14px; }
+.answer { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+.answer input { font-family: var(--mono); font-size: var(--s2); width: 11ch; padding: 6px 10px; border: 3px solid var(--ink); background: var(--bench); color: var(--ink); border-radius: 0; }
+.answer input:focus-visible { outline: 3px solid var(--pink); outline-offset: 0; }
+.unit { font-size: var(--s1); }
+.note { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); max-width: 70ch; }
+.box { border: 2px solid var(--ink); padding: 14px 16px; margin: 0 0 18px; max-width: 70ch; line-height: 1.65; }
+.box.ok { border-color: var(--ink); background: var(--field); }
+.box.bad { border-color: var(--pink); background: var(--pink-wash); }
+.box h3 { margin: 0 0 6px; font-family: var(--mono); font-size: var(--s-1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.box p { margin: 0 0 6px; }
+fieldset { border: 0; padding: 0; margin: 0 0 18px; max-width: 70ch; }
+legend { font-family: var(--mono); font-weight: 700; font-size: var(--s-1); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; padding: 0; }
+.tick { display: flex; gap: 12px; align-items: flex-start; padding: 7px 0; cursor: pointer; border-bottom: 1px solid var(--faint); }
+.tick input { appearance: none; width: 22px; height: 22px; flex: none; margin: 2px 0 0; border: 2px solid var(--ink); clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); background: var(--bench); cursor: pointer; }
+.tick input:checked { background: var(--ink); }
+.tick input:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.errs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.errs label { display: block; border: 2px solid var(--ink); padding: 8px 12px; cursor: pointer; border-radius: 14px; }
+.errs label:has(input:checked) { background: var(--ink); color: var(--bench); }
+.errs label:has(input:checked) small { color: var(--bench); }
+.errs label:has(input:focus-visible) { outline: 2px solid var(--pink); outline-offset: 2px; }
+.errs input { position: absolute; opacity: 0; }
+.errs b { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+.errs small { display: block; color: var(--ink-soft); font-size: var(--s-1); }
+.stagebar { display: grid; gap: 10px; }
+
+/* ---------- Log and files ---------- */
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: var(--s-1); }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
+td.num { font-family: var(--mono); }
+.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px 34px; }
+.files h2 { font-size: var(--s1); margin: 0 0 6px; }
+.files p { margin: 0 0 12px; }
+.files ul { list-style: none; padding: 0; margin: 0 0 12px; }
+.files li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.files li .pill { width: auto; padding: 6px 12px; }
+h1.title { font-size: var(--s3); margin: 0 0 6px; font-weight: 700; font-variation-settings: "wdth" 85; }
+.lead { color: var(--ink-soft); max-width: 66ch; margin: 0 0 22px; }
+
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); margin: 0; opacity: 0; pointer-events: none;
+  background: var(--ink); color: var(--bench); font-family: var(--mono); font-size: 0.85rem; padding: 10px 18px; border-radius: 999px; transition: opacity 200ms, transform 200ms; max-width: calc(100% - 32px); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Small screens: rails become rows ---------- */
+@media (max-width: 900px) {
+  .stage { grid-template-columns: 1fr; gap: 14px; }
+  .rail { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .rail.left { order: 2; justify-content: flex-start; }
+  .rail.right { order: 3; }
+  .rail .cap { width: 100%; margin: 4px 0 0; }
+  .rail .pill { width: auto; flex: 1 1 auto; padding-inline: 14px; }
+  .instrument { order: 1; }
+  .field { min-height: 0; padding: 8px; }
+  .panel .readout small { display: none; }
+  .top nav a { font-size: var(--s0); }
+  .top nav { gap: 6px 14px; max-width: 60%; }
+}
+@media (max-width: 420px) {
+  .lcd svg { width: 14px; height: 25px; }
+  .ring-btn, .ring-btn svg { width: 46px; height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hex .bond.fresh { animation: none; }
+  .ring-btn polygon, .toast, .pill { transition: none; }
+}
+</style>
 </head>
 <body>
-<header class="rebate">
-  <a class="rebate-mark" href="#/sheet" aria-label="Y2S2 contact sheet">Y2S2</a>
+<header class="top">
+  <a class="mark" href="#/lattice" id="wordmark">Y2S2<br><span id="wm-module">CM2041</span></a>
   <nav aria-label="Main">
-    <a href="#/sheet" data-route="sheet">Contact sheet</a>
-    <a href="#/practice" data-route="practice">Practice</a>
+    <a href="#/lattice" data-route="lattice">Lattice</a>
+    <a href="#/practice" data-route="practice">Practise</a>
     <a href="#/log" data-route="log">Log</a>
     <a href="#/files" data-route="files">Files</a>
   </nav>
-  <a class="rebate-unsaved" href="#/files" id="unsaved" hidden></a>
 </header>
 <main id="view" tabindex="-1"></main>
-<script type="module" src="js/main.js"></script>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<script>(() => {
+'use strict';
+window.__Y2S2_PACKS__ = [{"format": "y2s2-content/1", "name": "CM2041 starter pack", "note": "Chunk list and marks from the CM2041 audit (6 papers, 650 marks). All items are Claude-written, no past-paper text.", "modules": [{"code": "CM2041", "name": "Physical chemistry: thermodynamics, kinetics, surfaces", "chunks": [{"id": "T1", "name": "First-law bookkeeping", "marks": 88, "kind": "computation"}, {"id": "T2", "name": "Entropy of processes", "marks": 43, "kind": "computation"}, {"id": "T3", "name": "Real gases: van der Waals to virial", "marks": 55, "kind": "derivation"}, {"id": "T4", "name": "Kirchhoff's law", "marks": 35, "kind": "computation"}, {"id": "T5", "name": "Cycle efficiency", "marks": 14, "kind": "transfer"}, {"id": "T6", "name": "Thermodynamics explanations", "marks": 65, "kind": "explanation"}, {"id": "K1", "name": "Integrated rate laws and half-lives", "marks": 46, "kind": "computation"}, {"id": "K2", "name": "Reaction order from data", "marks": 48, "kind": "data"}, {"id": "K3", "name": "Pressure stoichiometry at constant V", "marks": 20, "kind": "computation"}, {"id": "K4", "name": "Single-intermediate steady state", "marks": 43, "kind": "derivation"}, {"id": "K5", "name": "Radical chains by steady state", "marks": 67, "kind": "derivation"}, {"id": "K6", "name": "Enzyme kinetics", "marks": 50, "kind": "derivation"}, {"id": "K7", "name": "Consecutive reactions: maximum [B]", "marks": 16, "kind": "derivation"}, {"id": "S1", "name": "Young's equation and surface tension", "marks": 20, "kind": "computation"}, {"id": "S2", "name": "Charge–dipole and dipole–dipole derivations", "marks": 10, "kind": "derivation"}, {"id": "S3", "name": "Interaction power laws", "marks": 15, "kind": "explanation"}, {"id": "S4", "name": "Surfaces recall", "marks": 15, "kind": "recall"}]}], "items": [{"id": "k1-first-order-time", "chunk": "CM2041/K1", "type": "numeric", "gen": "firstOrderTime", "marks": 3, "sf": 3, "unit": "s", "prompt": "A reaction is first order in A, with <i>k<\/i> = {k} s<sup>−1<\/sup>. How long does [A] take to fall to {pct}% of its initial value?", "hint": "Integrated first-order law: ln([A]<sub>0<\/sub>/[A]) = <i>kt<\/i>.", "worked": "ln([A]<sub>0<\/sub>/[A]) = <i>kt<\/i>, so <i>t<\/i> = ln({ratio}) / <i>k<\/i> = {ln} / {k} s<sup>−1<\/sup> = <b>{ans} s<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k1-second-order-conc", "chunk": "CM2041/K1", "type": "numeric", "gen": "secondOrderConc", "marks": 3, "sf": 3, "unit": "mol dm<sup>−3<\/sup>", "prompt": "For −d[A]/d<i>t<\/i> = <i>k<\/i>[A]<sup>2<\/sup> with <i>k<\/i> = {k} dm<sup>3<\/sup> mol<sup>−1<\/sup> s<sup>−1<\/sup> and [A]<sub>0<\/sub> = {A0} mol dm<sup>−3<\/sup>, find [A] after {t} s.", "hint": "Second-order integrated law: 1/[A] = 1/[A]<sub>0<\/sub> + <i>kt<\/i>.", "worked": "1/[A] = 1/[A]<sub>0<\/sub> + <i>kt<\/i> = {inv0} + {k} × {t} = {inv} dm<sup>3<\/sup> mol<sup>−1<\/sup>, so [A] = <b>{ans} mol dm<sup>−3<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k1-half-lives", "chunk": "CM2041/K1", "type": "self", "marks": 3, "prompt": "For −d[A]/d<i>t<\/i> = <i>k<\/i>[A]<sup><i>n<\/i><\/sup>, write the half-life for <i>n<\/i> = 0, 1 and 2. Which one doesn't depend on [A]<sub>0<\/sub>?", "hint": "Set [A] = [A]<sub>0<\/sub>/2 in each integrated law.", "answer": "<i>n<\/i> = 0: <i>t<\/i><sub>½<\/sub> = [A]<sub>0<\/sub>/(2<i>k<\/i>). <i>n<\/i> = 1: <i>t<\/i><sub>½<\/sub> = ln 2/<i>k<\/i>, independent of [A]<sub>0<\/sub>. <i>n<\/i> = 2: <i>t<\/i><sub>½<\/sub> = 1/(<i>k<\/i>[A]<sub>0<\/sub>).", "rubric": ["Zero order", "First order, and that it is independent of [A]<sub>0<\/sub>", "Second order"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k2-order-from-rates", "chunk": "CM2041/K2", "type": "numeric", "gen": "orderFromRates", "marks": 2, "unit": "", "prompt": "With every other concentration held fixed, raising [A] from {c1} to {c2} mol dm<sup>−3<\/sup> changes the initial rate from {v1} to {v2} (× 10<sup>−5<\/sup> mol dm<sup>−3<\/sup> s<sup>−1<\/sup>). What is the order in A?", "hint": "<i>v<\/i><sub>2<\/sub>/<i>v<\/i><sub>1<\/sub> = ([A]<sub>2<\/sub>/[A]<sub>1<\/sub>)<sup><i>n<\/i><\/sup>; take logs.", "worked": "<i>n<\/i> = ln(<i>v<\/i><sub>2<\/sub>/<i>v<\/i><sub>1<\/sub>) / ln([A]<sub>2<\/sub>/[A]<sub>1<\/sub>) = ln({v2}/{v1}) / ln({c2}/{c1}) = <b>{ans}<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k4-ssa-preequilibrium", "chunk": "CM2041/K4", "type": "self", "marks": 6, "prompt": "For A ⇌ I (<i>k<\/i><sub>1<\/sub>, <i>k<\/i><sub>−1<\/sub>), then I → P (<i>k<\/i><sub>2<\/sub>): apply the steady-state approximation to I, derive d[P]/d<i>t<\/i>, and give its form when <i>k<\/i><sub>2<\/sub> ≫ <i>k<\/i><sub>−1<\/sub> and when <i>k<\/i><sub>2<\/sub> ≪ <i>k<\/i><sub>−1<\/sub>.", "hint": "Write d[I]/d<i>t<\/i> with every term that makes or uses I, then set it to zero.", "answer": "d[I]/d<i>t<\/i> = <i>k<\/i><sub>1<\/sub>[A] − <i>k<\/i><sub>−1<\/sub>[I] − <i>k<\/i><sub>2<\/sub>[I] = 0, so [I] = <i>k<\/i><sub>1<\/sub>[A]/(<i>k<\/i><sub>−1<\/sub> + <i>k<\/i><sub>2<\/sub>). Then d[P]/d<i>t<\/i> = <i>k<\/i><sub>2<\/sub>[I] = <i>k<\/i><sub>1<\/sub><i>k<\/i><sub>2<\/sub>[A]/(<i>k<\/i><sub>−1<\/sub> + <i>k<\/i><sub>2<\/sub>).<br><i>k<\/i><sub>2<\/sub> ≫ <i>k<\/i><sub>−1<\/sub>: rate = <i>k<\/i><sub>1<\/sub>[A] (formation of I limits). <i>k<\/i><sub>2<\/sub> ≪ <i>k<\/i><sub>−1<\/sub>: rate = (<i>k<\/i><sub>1<\/sub>/<i>k<\/i><sub>−1<\/sub>)<i>k<\/i><sub>2<\/sub>[A] = <i>K<\/i><i>k<\/i><sub>2<\/sub>[A] (pre-equilibrium).", "rubric": ["d[I]/dt with all three terms, set to zero", "[I] solved", "Rate law", "Both limiting cases, each interpreted"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k6-mm-competitive", "chunk": "CM2041/K6", "type": "numeric", "gen": "mmInhibited", "marks": 3, "sf": 3, "unit": "μmol dm<sup>−3<\/sup> s<sup>−1<\/sup>", "prompt": "An enzyme has <i>V<\/i><sub>max<\/sub> = {Vmax} μmol dm<sup>−3<\/sup> s<sup>−1<\/sup> and <i>K<\/i><sub>M<\/sub> = {Km} mmol dm<sup>−3<\/sup>. A competitive inhibitor is present at [I] = {I} mmol dm<sup>−3<\/sup> with <i>K<\/i><sub>I<\/sub> = {Ki} mmol dm<sup>−3<\/sup>. Find the initial rate at [S] = {S} mmol dm<sup>−3<\/sup>.", "hint": "A competitive inhibitor scales <i>K<\/i><sub>M<\/sub> by (1 + [I]/<i>K<\/i><sub>I<\/sub>) and leaves <i>V<\/i><sub>max<\/sub> alone.", "worked": "<i>K<\/i><sub>M<\/sub><sup>app<\/sup> = {Km}(1 + {I}/{Ki}) = {Kapp} mmol dm<sup>−3<\/sup>. <i>v<\/i> = <i>V<\/i><sub>max<\/sub>[S]/(<i>K<\/i><sub>M<\/sub><sup>app<\/sup> + [S]) = <b>{ans} μmol dm<sup>−3<\/sup> s<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k6-lineweaver-competitive", "chunk": "CM2041/K6", "type": "self", "marks": 2, "prompt": "On a Lineweaver–Burk plot, what does a competitive inhibitor change, and what does it leave unchanged?", "answer": "The intercept 1/<i>V<\/i><sub>max<\/sub> is unchanged. The slope <i>K<\/i><sub>M<\/sub>/<i>V<\/i><sub>max<\/sub> is multiplied by (1 + [I]/<i>K<\/i><sub>I<\/sub>), so the lines meet on the 1/<i>v<\/i> axis.", "rubric": ["Intercept unchanged", "Slope increased by (1 + [I]/K<sub>I<\/sub>)"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k7-consecutive-tmax", "chunk": "CM2041/K7", "type": "numeric", "gen": "consecutiveTmax", "marks": 3, "sf": 3, "unit": "s", "prompt": "For A → B → C with first-order constants <i>k<\/i><sub>1<\/sub> = {k1} s<sup>−1<\/sup> and <i>k<\/i><sub>2<\/sub> = {k2} s<sup>−1<\/sup>, when is [B] at its maximum?", "hint": "Differentiate [B](<i>t<\/i>) and set it to zero.", "worked": "<i>t<\/i><sub>max<\/sub> = ln(<i>k<\/i><sub>1<\/sub>/<i>k<\/i><sub>2<\/sub>)/(<i>k<\/i><sub>1<\/sub> − <i>k<\/i><sub>2<\/sub>) = {lnr}/({k1} − {k2}) = <b>{ans} s<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t1-rev-adiabatic-work", "chunk": "CM2041/T1", "type": "numeric", "gen": "revAdiabaticWork", "marks": 4, "sf": 3, "unit": "kJ", "prompt": "{n} mol of a monatomic perfect gas (<i>C<\/i><sub>V,m<\/sub> = 3<i>R<\/i>/2) at {T1} K is compressed reversibly and adiabatically from {V1} dm<sup>3<\/sup> to {V2} dm<sup>3<\/sup>. Find the work done on the gas.", "hint": "<i>T<\/i><sub>2<\/sub> = <i>T<\/i><sub>1<\/sub>(<i>V<\/i><sub>1<\/sub>/<i>V<\/i><sub>2<\/sub>)<sup><i>R<\/i>/<i>C<\/i><sub>V,m<\/sub><\/sup>; with <i>q<\/i> = 0, <i>w<\/i> = Δ<i>U<\/i>.", "worked": "<i>T<\/i><sub>2<\/sub> = {T1} × ({V1}/{V2})<sup>2/3<\/sup> = {T2} K. With <i>q<\/i> = 0, <i>w<\/i> = Δ<i>U<\/i> = <i>nC<\/i><sub>V,m<\/sub>(<i>T<\/i><sub>2<\/sub> − <i>T<\/i><sub>1<\/sub>) = {n} × {Cv} × ({T2} − {T1}) J = <b>{ans} kJ<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t2-isothermal-entropy", "chunk": "CM2041/T2", "type": "numeric", "gen": "isothermalEntropy", "marks": 2, "sf": 3, "unit": "J K<sup>−1<\/sup>", "prompt": "{n} mol of a perfect gas expands isothermally and reversibly from {V1} dm<sup>3<\/sup> to {f} times that volume. Find Δ<i>S<\/i> of the gas.", "hint": "Δ<i>S<\/i> = <i>nR<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>).", "worked": "Δ<i>S<\/i> = <i>nR<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>) = {n} × 8.314 × ln {f} = <b>{ans} J K<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t3-vdw-virial", "chunk": "CM2041/T3", "type": "self", "marks": 6, "prompt": "Starting from the van der Waals equation, show that the second virial coefficient is <i>B<\/i> = <i>b<\/i> − <i>a<\/i>/<i>RT<\/i>, and derive the Boyle temperature.", "hint": "Write <i>Z<\/i> = <i>pV<\/i><sub>m<\/sub>/<i>RT<\/i>, then expand 1/(1 − <i>b<\/i>/<i>V<\/i><sub>m<\/sub>) for large <i>V<\/i><sub>m<\/sub>.", "answer": "<i>p<\/i> = <i>RT<\/i>/(<i>V<\/i><sub>m<\/sub> − <i>b<\/i>) − <i>a<\/i>/<i>V<\/i><sub>m<\/sub><sup>2<\/sup>, so <i>Z<\/i> = 1/(1 − <i>b<\/i>/<i>V<\/i><sub>m<\/sub>) − <i>a<\/i>/(<i>RTV<\/i><sub>m<\/sub>). For large <i>V<\/i><sub>m<\/sub>, 1/(1 − <i>x<\/i>) ≈ 1 + <i>x<\/i> + <i>x<\/i><sup>2<\/sup> + …, so <i>Z<\/i> ≈ 1 + (<i>b<\/i> − <i>a<\/i>/<i>RT<\/i>)/<i>V<\/i><sub>m<\/sub> + <i>b<\/i><sup>2<\/sup>/<i>V<\/i><sub>m<\/sub><sup>2<\/sup> + …. Comparing with <i>Z<\/i> = 1 + <i>B<\/i>/<i>V<\/i><sub>m<\/sub> + … gives <i>B<\/i> = <i>b<\/i> − <i>a<\/i>/<i>RT<\/i>. Boyle temperature: <i>B<\/i> = 0, so <i>T<\/i><sub>B<\/sub> = <i>a<\/i>/(<i>Rb<\/i>).", "rubric": ["Z written from the vdW equation", "Series expansion stated", "B identified", "B = 0 gives T<sub>B<\/sub> = a/(Rb)"], "source": "Claude-written practice item", "author": "claude"}, {"id": "t4-kirchhoff", "chunk": "CM2041/T4", "type": "numeric", "gen": "kirchhoff", "marks": 3, "sf": 4, "unit": "kJ mol<sup>−1<\/sup>", "prompt": "Δ<sub>r<\/sub><i>H<\/i>°(298.15 K) = {dH} kJ mol<sup>−1<\/sup>, and Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>° = {dCp} J K<sup>−1<\/sup> mol<sup>−1<\/sup>, taken as constant. Find Δ<sub>r<\/sub><i>H<\/i>° at {T2} K.", "hint": "Kirchhoff: Δ<sub>r<\/sub><i>H<\/i>°(<i>T<\/i><sub>2<\/sub>) = Δ<sub>r<\/sub><i>H<\/i>°(<i>T<\/i><sub>1<\/sub>) + Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>°(<i>T<\/i><sub>2<\/sub> − <i>T<\/i><sub>1<\/sub>). Watch J against kJ.", "worked": "Δ<i>T<\/i> = {dT} K, and Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>°Δ<i>T<\/i> = {corr} kJ mol<sup>−1<\/sup>. So Δ<sub>r<\/sub><i>H<\/i>° = {dH} + ({corr}) = <b>{ans} kJ mol<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t6-state-path", "chunk": "CM2041/T6", "type": "self", "marks": 3, "prompt": "Explain why internal energy is a state function while work is not. Give one example that shows the difference.", "answer": "<i>U<\/i> depends only on the state of the system, so Δ<i>U<\/i> between two states is the same whatever route connects them. <i>w<\/i> (and <i>q<\/i>) depend on the route. Example: a perfect gas expanding isothermally between the same two volumes has Δ<i>U<\/i> = 0 both reversibly and into a vacuum, but <i>w<\/i> = −<i>nRT<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>) for the first and <i>w<\/i> = 0 for the second.", "rubric": ["State function defined", "Work depends on path", "A concrete example with two routes"], "source": "Claude-written practice item", "author": "claude"}, {"id": "s1-young-angle", "chunk": "CM2041/S1", "type": "numeric", "gen": "young", "marks": 3, "sf": 3, "unit": "°", "prompt": "A liquid sits on a solid with γ<sub>SV<\/sub> = {gsv} mN m<sup>−1<\/sup>, γ<sub>SL<\/sub> = {gsl} mN m<sup>−1<\/sup> and γ<sub>LV<\/sub> = {glv} mN m<sup>−1<\/sup>. Find the contact angle.", "hint": "Young: γ<sub>SV<\/sub> = γ<sub>SL<\/sub> + γ<sub>LV<\/sub> cos θ. The paper doesn't print it.", "worked": "cos θ = (γ<sub>SV<\/sub> − γ<sub>SL<\/sub>)/γ<sub>LV<\/sub> = ({gsv} − {gsl})/{glv} = {cos}, so θ = <b>{ans}°<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "s4-spherical-droplets", "chunk": "CM2041/S4", "type": "self", "marks": 2, "prompt": "Why are small liquid droplets spherical?", "answer": "Surface tension makes surface area cost free energy, so the droplet minimises its area at fixed volume. A sphere has the smallest area for a given volume. For small droplets, surface forces outweigh gravity.", "rubric": ["Surface energy is minimised", "A sphere has minimum area for its volume"], "source": "Claude-written practice item", "author": "claude"}]}];
+const __m = {};
+__m.model = (() => {
+// Skill model and scheduler. Pure functions, no DOM: tested in app/test/model.test.mjs.
+//
+// Each chunk carries:
+//   - a Beta(a, b) estimate of the chance of scoring full marks on it;
+//   - a memory half-life h (days). Evidence decays towards "unknown" with factor 2^(-elapsed/h).
+//     A spaced success (score >= 0.8 after at least half a half-life) multiplies h by `grow`;
+//     a failure (score < 0.5) multiplies it by `shrink`;
+//   - a stage, from worked to timed. Three successes in a row at a stage move it up;
+//     two failures in a row move it down.
+// Evidence is weighted by stage: success with the worked example in view counts for less.
+
+const STAGES = ['worked', 'guided', 'independent', 'timed'];
+const STAGE_LABEL = ['Worked', 'Guided', 'Independent', 'Timed'];
+const ERRORS = ['selection', 'execution', 'recall', 'explanation', 'time'];
+const ERROR_HINT = {
+  selection: 'Picked the wrong method or chunk',
+  execution: 'Right method, slip in algebra, arithmetic or drawing',
+  recall: 'Forgot a formula, reagent or fact',
+  explanation: 'Reasoning incomplete or missing a link',
+  time: 'Right, but too slow for exam pace',
+};
+
+const PARAMS = {
+  target: 0.85,     // mastery target per chunk (decision 5)
+  h0: 2,            // starting half-life, days
+  grow: 2.2,
+  shrink: 0.5,
+  hmin: 1,
+  hmax: 60,
+  stageWeight: [0.4, 0.7, 1, 1],
+  uncertaintyBonus: 0.25,
+  repeatBoost: 1.5,
+  secsPerMark: 36,  // CA pace: 60 min for 100 marks
+};
+
+const DAY = 864e5;
+
+function fresh() {
+  return { a: 1, b: 1, h: PARAMS.h0, last: null, stage: 0, streak: 0, fails: 0, n: 0, lastErr: null, repeat: false, lastItem: {} };
+}
+
+// Replay all attempts in time order into per-chunk state.
+function replay(attempts) {
+  const st = {};
+  const sorted = [...attempts].sort((x, y) => x.t - y.t);
+  for (const at of sorted) {
+    const s = (st[at.chunk] ??= fresh());
+    if (s.last != null) {
+      const d = (at.t - s.last) / DAY;
+      const r = Math.pow(2, -d / s.h);
+      s.a = 1 + (s.a - 1) * r;
+      s.b = 1 + (s.b - 1) * r;
+      if (at.score >= 0.8 && d >= 0.5 * s.h) s.h = Math.min(PARAMS.hmax, s.h * PARAMS.grow);
+    }
+    if (at.score < 0.5) s.h = Math.max(PARAMS.hmin, s.h * PARAMS.shrink);
+    const w = PARAMS.stageWeight[at.stage ?? 2] ?? 1;
+    s.a += w * at.score;
+    s.b += w * (1 - at.score);
+    s.n += 1;
+    s.last = at.t;
+    s.lastItem[at.item] = at.t;
+
+    s.repeat = !!at.err && at.err === s.lastErr;
+    s.lastErr = at.err || null;
+
+    // Stage moves only count attempts made at the chunk's current stage.
+    if (at.stage === s.stage) {
+      if (at.score >= 0.8) { s.streak += 1; s.fails = 0; }
+      else if (at.score < 0.5) { s.fails += 1; s.streak = 0; }
+      else { s.streak = 0; s.fails = 0; }
+      if (s.streak >= 3 && s.stage < STAGES.length - 1) { s.stage += 1; s.streak = 0; s.fails = 0; }
+      else if (s.fails >= 2 && s.stage > 0) { s.stage -= 1; s.streak = 0; s.fails = 0; }
+    }
+  }
+  return st;
+}
+
+// State of one chunk as of `now`: mastery m in [0,1], confidence in [0,1), days since last attempt, how due.
+function view(s, now) {
+  if (!s) return { m: 0.5, conf: 0, seen: false, stage: 0, due: 0, elapsed: null, repeat: false, n: 0, h: PARAMS.h0 };
+  const d = (now - s.last) / DAY;
+  const r = Math.pow(2, -d / s.h);
+  const a = 1 + (s.a - 1) * r, b = 1 + (s.b - 1) * r;
+  const e = a + b - 2;
+  return {
+    m: a / (a + b), conf: e / (e + 3), seen: true, stage: s.stage,
+    due: d / s.h, elapsed: d, repeat: s.repeat, n: s.n, h: s.h, lastErr: s.lastErr,
+  };
+}
+
+// Priority: marks weight × (gap to target + uncertainty bonus) × how overdue × repeat-error boost.
+function priority(v, weight) {
+  const gap = Math.max(0, PARAMS.target - v.m);
+  const unc = 1 - v.conf;
+  const due = v.seen ? 1 + Math.min(2, v.due) : 1;
+  return weight * (gap + PARAMS.uncertaintyBonus * unc) * due * (v.repeat ? PARAMS.repeatBoost : 1);
+}
+
+// Rank every chunk that has items. `content` = { modules: [{code, chunks: [{id, marks}]}], items: [...] }.
+function rank(content, attempts, now = Date.now(), moduleCode = null) {
+  const st = replay(attempts);
+  const withItems = new Set(content.items.map(i => i.chunk));
+  const out = [];
+  for (const mod of content.modules) {
+    if (moduleCode && mod.code !== moduleCode) continue;
+    const max = Math.max(...mod.chunks.map(c => c.marks || 1));
+    for (const c of mod.chunks) {
+      const key = `${mod.code}/${c.id}`;
+      const v = view(st[key], now);
+      const weight = Math.sqrt((c.marks || 1) / max);
+      out.push({ key, module: mod.code, chunk: c, v, weight, hasItems: withItems.has(key), p: withItems.has(key) ? priority(v, weight) : -1 });
+    }
+  }
+  return { list: out.sort((x, y) => y.p - x.p), state: st };
+}
+
+// Choose the next chunk and item. Avoids repeating the previous chunk when there is another choice (interleaving).
+function pickNext(content, attempts, { now = Date.now(), moduleCode = null, avoid = null } = {}) {
+  const { list, state } = rank(content, attempts, now, moduleCode);
+  const ready = list.filter(r => r.hasItems);
+  if (!ready.length) return null;
+  const choice = ready.find(r => r.key !== avoid) || ready[0];
+  const items = content.items.filter(i => i.chunk === choice.key);
+  const seen = state[choice.key]?.lastItem || {};
+  items.sort((x, y) => (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
+  return { ...choice, item: items[0], stage: choice.v.stage };
+}
+
+function targetSecs(marks) { return Math.round(marks * PARAMS.secsPerMark); }
+
+return { STAGES, STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, replay, view, priority, rank, pickNext, targetSecs };
+})();
+__m.gen = (() => {
+// Number generators for computation items. The answer is always computed here, never typed in.
+// Param spec: [min, max, step]. Each generator returns named values; templates use {name}.
+
+const R = 8.314;
+
+function draw([min, max, step], rand) {
+  const n = Math.floor((max - min) / step + 1e-9) + 1;
+  const v = min + step * Math.floor(rand() * n);
+  const dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+  return Number(v.toFixed(dec));
+}
+
+const GENS = {
+  // K1: first order, time to fall to a fraction
+  firstOrderTime: {
+    params: { k: [1.0e-3, 9.9e-3, 1e-4], pct: [5, 60, 5] },
+    solve: p => ({ ratio: 100 / p.pct, ln: Math.log(100 / p.pct), ans: Math.log(100 / p.pct) / p.k }),
+  },
+  // K1: second order, concentration after time t
+  secondOrderConc: {
+    params: { A0: [0.05, 0.5, 0.01], k: [0.01, 0.5, 0.01], t: [10, 300, 10] },
+    solve: p => { const inv = 1 / p.A0 + p.k * p.t; return { inv0: 1 / p.A0, inv, ans: 1 / inv }; },
+  },
+  // K2: order from an initial-rate ratio
+  orderFromRates: {
+    params: { n: [0, 2, 1], c1: [0.1, 0.4, 0.05], f: [2, 4, 1], v1: [1.0, 9.0, 0.1] },
+    solve: p => ({ c2: p.c1 * p.f, v2: p.v1 * Math.pow(p.f, p.n), ans: p.n }),
+  },
+  // K6: Michaelis–Menten with a competitive inhibitor
+  mmInhibited: {
+    params: { Vmax: [20, 200, 5], Km: [0.5, 5, 0.1], S: [0.5, 10, 0.5], I: [0.5, 5, 0.5], Ki: [0.5, 5, 0.5] },
+    solve: p => { const Kapp = p.Km * (1 + p.I / p.Ki); return { Kapp, ans: p.Vmax * p.S / (Kapp + p.S) }; },
+  },
+  // K7: consecutive first-order A -> B -> C, time of maximum [B]
+  consecutiveTmax: {
+    params: { k1: [0.01, 0.2, 0.01], k2: [0.01, 0.2, 0.01] },
+    valid: p => Math.abs(p.k1 - p.k2) > 0.015,
+    solve: p => ({ lnr: Math.log(p.k1 / p.k2), ans: Math.log(p.k1 / p.k2) / (p.k1 - p.k2) }),
+  },
+  // T1: reversible adiabatic compression of a monatomic ideal gas, work done on the gas
+  revAdiabaticWork: {
+    params: { n: [0.5, 3, 0.5], T1: [250, 350, 5], V1: [10, 30, 1], V2: [2, 8, 1] },
+    solve: p => {
+      const Cv = 1.5 * R;
+      const T2 = p.T1 * Math.pow(p.V1 / p.V2, R / Cv);
+      return { Cv, T2, ans: p.n * Cv * (T2 - p.T1) / 1000 };
+    },
+  },
+  // T2: isothermal reversible expansion entropy
+  isothermalEntropy: {
+    params: { n: [0.5, 4, 0.5], V1: [1, 10, 1], f: [2, 6, 0.5] },
+    solve: p => ({ V2: p.V1 * p.f, ans: p.n * R * Math.log(p.f) }),
+  },
+  // T4: Kirchhoff's law with constant ΔCp
+  kirchhoff: {
+    params: { dH: [-250, -40, 1], dCp: [-60, 60, 0.5], T2: [350, 900, 5] },
+    valid: p => Math.abs(p.dCp) >= 2,
+    solve: p => { const dT = p.T2 - 298.15; return { dT, corr: p.dCp * dT / 1000, ans: p.dH + p.dCp * dT / 1000 }; },
+  },
+  // S1: Young's equation
+  young: {
+    params: { gsv: [20, 70, 1], gsl: [5, 50, 1], glv: [40, 73, 1] },
+    valid: p => { const c = (p.gsv - p.gsl) / p.glv; return c > -0.95 && c < 0.95; },
+    solve: p => { const c = (p.gsv - p.gsl) / p.glv; return { cos: c, ans: Math.acos(c) * 180 / Math.PI }; },
+  },
+};
+
+// A small seeded PRNG so a logged attempt can be regenerated from its seed.
+function rng(seed) {
+  let s = seed >>> 0;
+  return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+function generate(genName, seed) {
+  const g = GENS[genName];
+  if (!g) throw new Error(`Unknown generator: ${genName}`);
+  const rand = rng(seed);
+  for (let i = 0; i < 200; i++) {
+    const p = {};
+    for (const [k, spec] of Object.entries(g.params)) p[k] = draw(spec, rand);
+    if (!g.valid || g.valid(p)) return { params: p, values: { ...p, ...g.solve(p) } };
+  }
+  throw new Error(`Generator ${genName} found no valid parameters`);
+}
+
+function fmtNum(x, sf = 4) {
+  if (!Number.isFinite(x)) return String(x);
+  if (Number.isInteger(x) && Math.abs(x) < 1e6) return String(x);
+  const a = Math.abs(x);
+  if (a !== 0 && (a < 1e-3 || a >= 1e6)) {
+    const [m, e] = x.toExponential(sf - 1).split('e');
+    return `${m} × 10<sup>${Number(e)}</sup>`;
+  }
+  return x.toPrecision(sf);
+}
+
+// Parameters print as drawn (no padding zeros), in × 10^n form when very small or large.
+function fmtParam(x) {
+  const a = Math.abs(x);
+  if (a !== 0 && (a < 1e-2 || a >= 1e6)) {
+    const [m, e] = x.toExponential().split('e');
+    return `${Number(m)} × 10<sup>${Number(e)}</sup>`;
+  }
+  return String(x);
+}
+
+// Fill {name} placeholders. Params print as drawn; computed values print at 4 sf; {ans} at the item's sf.
+function fill(tpl, values, params, ansSf = 3) {
+  return tpl.replace(/\{(\w+)\}/g, (_, k) => {
+    if (!(k in values)) return `{${k}}`;
+    if (k in params) return fmtParam(values[k]);
+    return fmtNum(values[k], k === 'ans' ? ansSf : 4);
+  });
+}
+
+// Count significant figures in what the user typed. Trailing zeros without a decimal point don't count.
+function sigFigs(str) {
+  let s = String(str).trim().toLowerCase().replace(/^[+-]/, '').replace(/\s/g, '');
+  s = s.replace(/[×x]10\^?(-?\d+)$/, 'e$1').split('e')[0];
+  if (!/^\d*\.?\d*$/.test(s) || !/\d/.test(s)) return null;
+  const hasDot = s.includes('.');
+  let digits = s.replace('.', '').replace(/^0+/, '');
+  if (!hasDot) digits = digits.replace(/0+$/, '');
+  return Math.max(digits.length, 1);
+}
+
+function parseNum(str) {
+  const s = String(str).trim().replace(/\s/g, '').replace(/[×x]10\^?(-?\d+)$/i, 'e$1').replace(/−/g, '-');
+  const v = Number(s);
+  return Number.isFinite(v) ? v : null;
+}
+
+// Mark a numeric answer. Wrong value: 0. Right value, wrong sig figs: −1 mark (CM2041 rule).
+function markNumeric(input, ans, { marks, sf, tol = 0.01 }) {
+  const v = parseNum(input);
+  if (v == null) return { ok: false, score: 0, note: 'Not a number. Use digits, a decimal point and optional e-notation, e.g. 1.23e-4.' };
+  const rel = ans === 0 ? Math.abs(v) : Math.abs((v - ans) / ans);
+  if (rel > tol) return { ok: false, score: 0, note: 'Value is off by more than 1%.' };
+  if (sf) {
+    const got = sigFigs(input);
+    if (got != null && got !== sf) {
+      return { ok: true, score: Math.max(0, marks - 1) / marks, sfWrong: true, note: `Value right, but ${got} significant figures where ${sf} are expected: −1 mark.` };
+    }
+  }
+  return { ok: true, score: 1, note: 'Correct.' };
+}
+
+return { GENS, rng, generate, fmtNum, fmtParam, fill, sigFigs, parseNum, markNumeric };
+})();
+__m.store = (() => {
+// Progress and content storage: localStorage when available, plus files the user downloads and loads.
+
+// Packs inlined by the single-file build (tools/build_app.py); empty when running from src/.
+const BUNDLED_PACKS = globalThis.__Y2S2_PACKS__ || [];
+
+const KEY_PROGRESS = 'y2s2.progress.v1';
+const KEY_PACKS = 'y2s2.packs.v1';
+const KEY_PREFS = 'y2s2.prefs.v1';
+
+function read(key, fallback) {
+  try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : fallback; } catch { return fallback; }
+}
+function write(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+}
+
+const store = {
+  progress: read(KEY_PROGRESS, { format: 'y2s2-progress/1', attempts: [], savedAt: null, savedCount: 0 }),
+  packs: read(KEY_PACKS, []),       // extra content packs the user loaded (e.g. a private past-paper pack)
+  prefs: read(KEY_PREFS, { module: null }),
+  persistent: write('y2s2.probe', 1),
+
+  addAttempt(at) {
+    this.progress.attempts.push(at);
+    write(KEY_PROGRESS, this.progress);
+  },
+  unsaved() { return this.progress.attempts.length - (this.progress.savedCount || 0); },
+  setPref(k, v) { this.prefs[k] = v; write(KEY_PREFS, this.prefs); },
+
+  exportProgress() {
+    this.progress.savedAt = Date.now();
+    this.progress.savedCount = this.progress.attempts.length;
+    write(KEY_PROGRESS, this.progress);
+    const d = new Date().toISOString().slice(0, 10);
+    download(`y2s2-progress-${d}.json`, JSON.stringify({ format: 'y2s2-progress/1', attempts: this.progress.attempts }, null, 1));
+  },
+
+  // Merge a progress file into what is stored, deduplicating by attempt id (so two devices can be combined).
+  importProgress(obj) {
+    if (!obj || !Array.isArray(obj.attempts)) throw new Error('This file has no attempts list, so it is not a Y2S2 progress file.');
+    const have = new Set(this.progress.attempts.map(a => a.id));
+    const added = obj.attempts.filter(a => a && a.id && a.chunk && typeof a.score === 'number' && !have.has(a.id));
+    this.progress.attempts.push(...added);
+    this.progress.savedCount = this.progress.attempts.length;
+    write(KEY_PROGRESS, this.progress);
+    return added.length;
+  },
+
+  addPack(pack) {
+    if (!pack || !Array.isArray(pack.modules) || !Array.isArray(pack.items)) throw new Error('This file has no modules or items, so it is not a content pack.');
+    this.packs = this.packs.filter(p => p.name !== pack.name);
+    this.packs.push(pack);
+    if (!write(KEY_PACKS, this.packs)) throw new Error('The browser refused to store the pack. It will last until you close this tab.');
+  },
+  removePack(name) { this.packs = this.packs.filter(p => p.name !== name); write(KEY_PACKS, this.packs); },
+
+  clearProgress() {
+    this.progress = { format: 'y2s2-progress/1', attempts: [], savedAt: null, savedCount: 0 };
+    write(KEY_PROGRESS, this.progress);
+  },
+};
+
+function download(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function readFile(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => { try { res(JSON.parse(r.result)); } catch { rej(new Error(`${file.name} isn't valid JSON.`)); } };
+    r.onerror = () => rej(new Error(`Couldn't read ${file.name}.`));
+    r.readAsText(file);
+  });
+}
+
+// Merge the bundled packs with loaded ones. A loaded pack's chunks extend a module with the same code.
+function mergePacks(packs) {
+  const modules = new Map();
+  const items = new Map();
+  for (const p of packs) {
+    for (const m of p.modules) {
+      const cur = modules.get(m.code) || { ...m, chunks: [] };
+      const ids = new Set(cur.chunks.map(c => c.id));
+      cur.chunks = [...cur.chunks, ...m.chunks.filter(c => !ids.has(c.id))];
+      modules.set(m.code, cur);
+    }
+    for (const it of p.items) items.set(it.id, { ...it, pack: p.name });
+  }
+  return { modules: [...modules.values()], items: [...items.values()] };
+}
+
+return { BUNDLED_PACKS, store, download, readFile, mergePacks };
+})();
+__m.main = (() => {
+const { STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, rank, pickNext, replay, view, targetSecs } = __m.model;
+const { generate, fill, markNumeric } = __m.gen;
+const { store, mergePacks, readFile, BUNDLED_PACKS } = __m.store;
+
+const $view = document.getElementById('view');
+let bundled = [];
+let content = { modules: [], items: [] };
+const ui = { mode: 'mastery', selected: null, hover: null, logFilter: null, lastBonds: {} };
+const session = { cur: null, forceChunk: null, forceStage: null, lastChunk: null, timer: null };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const fmtTime = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+async function loadContent() {
+  bundled = [];
+  if (BUNDLED_PACKS.length) bundled = BUNDLED_PACKS.map(p => ({ ...p, bundled: true }));
+  else {
+    try { const r = await fetch('../content/cm2041.json'); if (r.ok) bundled.push({ ...(await r.json()), bundled: true }); } catch { /* no bundled pack */ }
+  }
+  content = mergePacks([...bundled, ...store.packs]);
+}
+const currentModule = () => content.modules.find(m => m.code === store.prefs.module) || content.modules[0];
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ---------------- Seven-segment LCD ---------------- */
+const SEG = { a: [3, 0, 12, 3], b: [15, 3, 3, 12], c: [15, 17, 3, 12], d: [3, 29, 12, 3], e: [0, 17, 3, 12], f: [0, 3, 3, 12], g: [3, 14.5, 12, 3] };
+const DIG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g', ' ': '' };
+function lcd(text, label) {
+  const glyph = ch => ch === ':'
+    ? `<svg viewBox="0 0 6 32" style="width:6px"><rect class="on" x="1" y="9" width="4" height="4"/><rect class="on" x="1" y="20" width="4" height="4"/></svg>`
+    : `<svg viewBox="0 0 18 32">${Object.entries(SEG).map(([k, [x, y, w, h]]) => `<rect class="${(DIG[ch] ?? '').includes(k) ? 'on' : 'off'}" x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`).join('')}</svg>`;
+  return `<span class="lcd" role="img" aria-label="${esc(label)}">${[...text].map(glyph).join('')}</span>`;
+}
+const pad3 = n => String(Math.max(0, Math.min(999, Math.round(n)))).padStart(3, ' ');
+
+/* ---------------- Shell layout ---------------- */
+function stage({ left = '', panel = '', body = '', strip = '', right = '' }) {
+  return `<div class="stage">
+    <div class="rail left">${left}</div>
+    <section class="instrument">${panel ? `<div class="panel">${panel}</div>` : ''}${body}${strip}</section>
+    <div class="rail right">${right}</div>
+  </div>`;
+}
+function saveRail() {
+  const n = store.unsaved();
+  return `<p class="cap">${n > 0 ? `${plural(n, 'attempt')} not in a file` : store.progress.attempts.length ? 'All attempts saved to a file' : 'Nothing to save yet'}</p>
+    <button class="pill" data-act="save">Save progress</button>
+    <button class="pill" data-act="load-progress">Load progress</button>`;
+}
+
+/* ---------------- Lattice ---------------- */
+const R = 40, SQ3 = Math.sqrt(3);
+const center = (col, row) => [R * SQ3 * (col + 0.5 * (row & 1)) + R * SQ3 / 2, R * 1.5 * row + R];
+const vertices = (cx, cy, r = R) => [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 180 * (60 * i - 90); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+
+function layout(mod, narrow) {
+  const groups = [];
+  for (const c of mod.chunks) {
+    const g = groups.find(x => x.a === c.id[0]);
+    g ? g.cs.push(c) : groups.push({ a: c.id[0], cs: [c] });
+  }
+  const pos = {};
+  let C, Rw;
+  if (!narrow) {
+    const w = 3;
+    C = groups.length * (w + 1) + 1;
+    Rw = Math.max(...groups.map(g => Math.ceil(g.cs.length / w))) + 2;
+    groups.forEach((g, gi) => g.cs.forEach((c, i) => { pos[c.id] = [1 + gi * (w + 1) + (i % w), 1 + Math.floor(i / w)]; }));
+  } else {
+    const w = 4; C = 6; let row = 1;
+    for (const g of groups) {
+      g.cs.forEach((c, i) => { pos[c.id] = [1 + (i % w), row + Math.floor(i / w)]; });
+      row += Math.ceil(g.cs.length / w) + 1;
+    }
+    Rw = row + 1 - 1;
+  }
+  return { pos, C, Rw };
+}
+
+const AREA = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
+
+function chunkHex(c, r, col, row, next) {
+  const [cx, cy] = center(col, row);
+  const v = r.v;
+  const vs = vertices(cx, cy, R - 3);
+  const pts = vs.map(p => p.join(',')).join(' ');
+  const bonds = r.hasItems && v.seen ? Math.round(v.m * 6) : 0;
+  const prev = ui.lastBonds[r.key] ?? 0;
+  const arom = v.seen && v.m >= PARAMS.target && v.stage >= 2;
+  const edges = vs.map((p, i) => {
+    const q = vs[(i + 1) % 6];
+    const solid = i < bonds;
+    return `<line class="bond${solid ? '' : ' open'}${solid && i >= prev ? ' fresh' : ''}" style="animation-delay:${(i - prev) * 90}ms" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"/>`;
+  }).join('');
+  ui.lastBonds[r.key] = bonds;
+  let fillStyle = '', sub = '';
+  if (ui.mode === 'mastery') sub = !r.hasItems ? 'empty' : v.seen ? `${Math.round(v.m * 100)}%` : 'new';
+  if (ui.mode === 'due') { if (v.seen) fillStyle = `fill:var(--pink);fill-opacity:${Math.min(0.5, v.due * 0.22).toFixed(2)}`; sub = v.seen ? `${Math.round(v.elapsed)}d` : '–'; }
+  if (ui.mode === 'marks') { fillStyle = `fill:var(--ink);fill-opacity:${(0.04 + 0.3 * (c.marks / r.max)).toFixed(2)}`; sub = `${c.marks}m`; }
+  if (ui.mode === 'errors') sub = v.lastErr ? v.lastErr.slice(0, 5) : '';
+  const cls = ['hex', 'chunk', r.hasItems ? '' : 'empty', next ? 'next' : '', ui.selected === r.key ? 'selected' : ''].join(' ');
+  const outline = vertices(cx, cy, R + 1).map(p => p.join(',')).join(' ');
+  return `<g class="${cls}" data-act="select" data-key="${esc(r.key)}" tabindex="0" role="button"
+      aria-label="${esc(c.id)} ${esc(c.name)}, ${r.hasItems ? (v.seen ? `${Math.round(v.m * 100)} percent` : 'not yet tried') : 'no items yet'}${next ? ', next up' : ''}">
+    <polygon class="shape" points="${pts}" style="${fillStyle}"/>
+    ${ui.selected === r.key ? `<polygon class="outline" points="${outline}"/>` : ''}
+    ${edges}
+    ${arom ? `<circle class="arom" cx="${cx}" cy="${cy}" r="${R * 0.5}"/>` : ''}
+    <text x="${cx}" y="${cy - (sub ? 6 : 0)}">${esc(c.id)}</text>
+    ${sub ? `<text class="sub${ui.mode === 'errors' ? ' err' : ''}" x="${cx}" y="${cy + 11}">${esc(sub)}</text>` : ''}
+    ${v.repeat ? `<text class="err" x="${cx + R * 0.52}" y="${cy - R * 0.5}">×</text>` : ''}
+  </g>`;
+}
+
+function renderLattice() {
+  const mod = currentModule();
+  if (!mod) {
+    $view.innerHTML = stage({ body: `<div class="sheet"><h1 class="title">No content loaded</h1><p class="lead">Load a content pack to build the lattice.</p><a class="pill go" style="width:auto;display:inline-block" href="#/files">Open files</a></div>` });
+    return;
+  }
+  document.getElementById('wm-module').textContent = mod.code;
+  const now = Date.now();
+  const { list } = rank(content, store.progress.attempts, now, mod.code);
+  const max = Math.max(...mod.chunks.map(c => c.marks || 1));
+  const byKey = Object.fromEntries(list.map(r => [r.key, { ...r, max }]));
+  const pn = pickNext(content, store.progress.attempts, { now, moduleCode: mod.code, avoid: session.lastChunk });
+  const narrow = window.innerWidth < 700;
+  const { pos, C, Rw } = layout(mod, narrow);
+
+  // Filler lattice: the empty sheet the chunks are fused into.
+  const used = new Set(Object.values(pos).map(p => p.join(',')));
+  let filler = '';
+  for (let row = 0; row < Rw; row++) for (let col = 0; col < C; col++) {
+    if (used.has(`${col},${row}`)) continue;
+    const [cx, cy] = center(col, row);
+    const vs = vertices(cx, cy, R - 3);
+    filler += `<g class="hex filler"><path d="M${vs.map(p => p.map(n => n.toFixed(1)).join(' ')).join(' L')} Z"/></g>`;
+  }
+  // Area labels sit above each group.
+  const areaLabels = [];
+  const seenArea = new Set();
+  for (const c of mod.chunks) {
+    if (seenArea.has(c.id[0])) continue; seenArea.add(c.id[0]);
+    const [col, row] = pos[c.id];
+    const [cx, cy] = center(col, row);
+    const total = mod.chunks.filter(x => x.id[0] === c.id[0]).reduce((t, x) => t + x.marks, 0);
+    areaLabels.push(`<text x="${cx - R * SQ3 / 2}" y="${cy - R * 1.25}" style="font-family:var(--mono);font-size:12px;fill:var(--ink-soft)">${esc(AREA[c.id[0]] || c.id[0])}, ${total} marks</text>`);
+  }
+  const hexes = mod.chunks.map(c => { const [col, row] = pos[c.id]; return chunkHex(c, byKey[`${mod.code}/${c.id}`], col, row, pn && pn.key === `${mod.code}/${c.id}`); }).join('');
+  const W = R * SQ3 * (C + 0.5), H = R * 1.5 * (Rw - 1) + 2 * R;
+
+  const total = mod.chunks.reduce((t, c) => t + c.marks, 0);
+  const atTarget = list.filter(r => r.v.seen && r.v.m >= PARAMS.target).reduce((t, r) => t + r.chunk.marks, 0);
+  const dayStart = new Date(); dayStart.setHours(0, 0, 0, 0);
+  const today = store.progress.attempts.filter(a => a.t >= dayStart.getTime()).length;
+
+  const modes = [['mastery', 'Mastery'], ['due', 'Due'], ['marks', 'Marks'], ['errors', 'Errors']];
+  const left = `${content.modules.length > 1 ? `<p class="cap">Module</p>${content.modules.map(m => `<button class="pill" data-act="module" data-code="${esc(m.code)}" aria-pressed="${m.code === mod.code}">${esc(m.code)}</button>`).join('')}` : ''}
+    <p class="cap">Colour the lattice by</p>
+    ${modes.map(([k, l]) => `<button class="pill" data-act="mode" data-mode="${k}" aria-pressed="${ui.mode === k}">${l}</button>`).join('')}`;
+  const right = `<p class="cap">${pn ? `Next: ${esc(pn.chunk.id)}` : 'Nothing to practise'}</p>
+    <a class="pill go" href="#/practice" data-act="practise-next" ${pn ? '' : 'aria-disabled="true"'}>Practise next</a>
+    ${saveRail()}`;
+  const panel = `
+    <div class="readout">${lcd(pad3(100 * atTarget / total), `${Math.round(100 * atTarget / total)} percent of marks at target`)}<small>% of audited marks at target</small></div>
+    <button class="ring-btn" data-act="practise-next" aria-label="Practise next${pn ? `: ${esc(pn.chunk.name)}` : ''}">
+      <svg viewBox="-29 -29 58 58" aria-hidden="true"><polygon points="${vertices(0, 0, 26).map(p => p.join(',')).join(' ')}"/><circle r="12"/></svg>
+    </button>
+    <div class="readout right"><small>attempts today</small>${lcd(pad3(today), `${today} attempts today`)}</div>`;
+  const body = `<div class="field"><svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="group" aria-label="${esc(mod.code)} skill lattice">${filler}${areaLabels.join('')}${hexes}</svg></div>`;
+  $view.innerHTML = stage({ left, panel, body, strip: `<div class="strip" id="strip"></div>`, right });
+  ui.byKey = byKey;
+  renderStrip();
+}
+
+function renderStrip() {
+  const el = document.getElementById('strip');
+  if (!el) return;
+  const key = ui.hover || ui.selected;
+  const r = key && ui.byKey?.[key];
+  if (!r) {
+    el.innerHTML = `<span class="hint">Each hexagon is a chunk. Bonds close as mastery rises, and a ring appears at the 85% target. Select a hexagon to see it, or press the pink ring to practise the scheduler's pick.</span>`;
+    return;
+  }
+  const v = r.v;
+  el.innerHTML = `<span class="id">${esc(r.chunk.id)}</span><span class="name">${esc(r.chunk.name)}</span>
+    <dl><div><dt>marks</dt><dd>${r.chunk.marks}</dd></div>
+    <div><dt>stage</dt><dd>${v.seen ? STAGE_LABEL[v.stage] : '–'}</dd></div>
+    <div><dt>mastery</dt><dd>${v.seen ? `${Math.round(v.m * 100)}%` : 'untried'}</dd></div>
+    <div><dt>evidence</dt><dd>${v.seen ? `${plural(v.n, 'try')}`.replace('trys', 'tries') : 'none'}</dd></div>
+    <div><dt>last</dt><dd>${v.seen ? (v.elapsed < 1 ? 'today' : `${Math.round(v.elapsed)} d ago`) : '–'}</dd></div>
+    ${v.lastErr ? `<div><dt>last error</dt><dd>${esc(v.lastErr)}${v.repeat ? ' (twice)' : ''}</dd></div>` : ''}</dl>
+    ${r.hasItems ? `<button class="pill go" data-act="practise-chunk" data-key="${esc(r.key)}">Practise ${esc(r.chunk.id)}</button>` : `<span class="hint" style="margin-left:auto">No items yet</span>`}`;
+}
+
+/* ---------------- Practice ---------------- */
+function newRound() {
+  let pick;
+  const attempts = store.progress.attempts;
+  if (session.forceChunk) {
+    const { list, state } = rank(content, attempts, Date.now());
+    const r = list.find(x => x.key === session.forceChunk);
+    const items = content.items.filter(i => i.chunk === session.forceChunk);
+    const seen = state[session.forceChunk]?.lastItem || {};
+    items.sort((x, y) => (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
+    pick = r && items.length ? { ...r, item: items[0], stage: r.v.stage } : null;
+    session.forceChunk = null;
+  } else {
+    pick = pickNext(content, attempts, { moduleCode: currentModule()?.code, avoid: session.lastChunk });
+  }
+  if (!pick) { session.cur = null; return; }
+  const it = pick.item;
+  const seed = (Math.random() * 2 ** 32) >>> 0;
+  const st = pick.stage;
+  session.cur = {
+    pick, it, seed, stage: st, start: Date.now(), phase: 'ask', result: null, ticks: new Set(), err: null,
+    g: it.gen ? generate(it.gen, seed) : null, wg: it.gen ? generate(it.gen, (seed ^ 0x5bd1e995) >>> 0) : null,
+    showModel: st === 0 && it.type === 'self',
+  };
+}
+
+function score(c) {
+  if (c.it.type === 'numeric') return c.result ? c.result.score : 0;
+  return c.ticks.size / (c.it.rubric || [1]).length;
+}
+
+function renderPractice() {
+  clearInterval(session.timer);
+  if (!session.cur || session.cur.phase === 'done' || session.forceChunk) newRound();
+  const c = session.cur;
+  if (!c) {
+    $view.innerHTML = stage({ body: `<div class="sheet"><h1 class="title">Nothing to practise</h1><p class="lead">No chunk has items yet. Load a content pack on the Files page.</p></div>`, right: `<a class="pill" href="#/files">Open files</a>` });
+    return;
+  }
+  const { it, pick, g, wg, stage: st } = c;
+  const marks = it.marks, target = targetSecs(marks);
+  const T = tpl => (g ? fill(tpl, g.values, g.params, it.sf) : tpl);
+  const Wk = tpl => fill(tpl, wg.values, wg.params, it.sf);
+  const secs = Math.round(((c.end || Date.now()) - c.start) / 1000);
+
+  const left = `<p class="cap">Stage for this item</p>
+    ${STAGE_LABEL.map((l, i) => `<button class="pill" data-act="stage" data-stage="${i}" aria-pressed="${i === st}" ${c.phase === 'ask' ? '' : 'disabled'}>${l}</button>`).join('')}`;
+
+  let support = '';
+  if (st === 0 && it.type === 'numeric') support = `<div class="box"><h3>Worked example, other numbers</h3><p>${Wk(it.prompt)}</p><p>${Wk(it.worked)}</p></div>`;
+  if (st === 1 && it.hint) support = `<div class="box"><h3>Hint</h3><p>${T(it.hint)}</p></div>`;
+
+  let work = '', right = '';
+  if (c.phase === 'ask') {
+    if (it.type === 'numeric') {
+      work = `<form class="answer" data-form="numeric"><label for="v" class="who" style="margin:0">Answer</label><input id="v" inputmode="decimal" autocomplete="off" required aria-describedby="sfnote"><span class="unit">${T(it.unit || '')}</span></form>
+        <p class="note" id="sfnote">${it.sf ? `Give ${it.sf} significant figures: a wrong number costs 1 mark.` : 'A whole number.'} Press Enter to check. E-notation works, e.g. 1.23e-4.</p>`;
+      right = `<button class="pill go" data-act="check">Check</button>`;
+    } else if (c.showModel) {
+      work = `<div class="box"><h3>Model answer: study it, then hide it and write your own</h3><p>${it.answer}</p></div>`;
+      right = `<button class="pill go" data-act="hide-model">Hide and answer</button>`;
+    } else {
+      work = `<p class="note">Write or draw your answer on paper. Then show the model answer and tick each point you made.</p>`;
+      right = `<button class="pill go" data-act="reveal">Show answer</button>`;
+    }
+    right += `<button class="pill" data-act="skip">Skip item</button><a class="pill" href="#/lattice">Back to lattice</a>`;
+  } else {
+    const full = score(c) >= 1;
+    const slow = st === 3 && secs > target;
+    if (full && slow && !c.err) c.err = 'time';
+    if (it.type === 'numeric') {
+      work = `<div class="box ${c.result.ok ? 'ok' : 'bad'}"><h3>${c.result.score === 1 ? 'Correct' : c.result.ok ? 'Value right' : 'Not right'}, ${Math.round(c.result.score * marks * 10) / 10} of ${marks} marks</h3><p>You wrote ${esc(c.answer)}. ${esc(c.result.note)}</p><p>${T(it.worked)}</p></div>`;
+    } else {
+      work = `<div class="box"><h3>Model answer</h3><p>${it.answer}</p></div>
+        <fieldset><legend>Tick each point your answer made</legend>
+        ${(it.rubric || ['Matches the model answer']).map((r, i) => `<label class="tick"><input type="checkbox" data-tick="${i}" ${c.ticks.has(i) ? 'checked' : ''}><span>${r}</span></label>`).join('')}</fieldset>`;
+    }
+    const showErr = !full || slow;
+    work += `<p class="note">Time ${fmtTime(secs)} against a CA pace of ${fmtTime(target)}.</p>
+      <fieldset id="errset" ${showErr ? '' : 'hidden'}><legend>${full ? 'Right but slow: confirm' : 'What went wrong?'}</legend><div class="errs">
+      ${ERRORS.map(e => `<label><input type="radio" name="err" value="${e}" ${c.err === e ? 'checked' : ''}><b>${e}</b><small>${ERROR_HINT[e]}</small></label>`).join('')}</div></fieldset>
+      <p class="note" id="lognote" role="alert"></p>`;
+    right = `<button class="pill go" data-act="log">Log and next</button><button class="pill" data-act="log-stop">Log and stop</button>`;
+  }
+
+  const panel = `<div class="readout"><span id="timer">${lcd(timerText(secs), 'elapsed time')}</span><small>${st === 3 ? `target ${fmtTime(target)}` : 'elapsed'}</small></div>
+    <span class="id" style="font-family:var(--mono);font-weight:700;font-size:var(--s2);text-align:center">${esc(pick.chunk.id)}</span>
+    <div class="readout right"><small>marks</small>${lcd(pad3(marks), `${marks} marks`)}</div>`;
+  const body = `<div class="sheet">
+    <p class="who">${esc(pick.chunk.name)}. ${it.author === 'claude' ? 'Claude-written item' : esc(it.source)}.</p>
+    <p class="q">${T(it.prompt)}</p>
+    ${c.phase === 'ask' ? support : ''}${work}</div>`;
+  $view.innerHTML = stage({ left, panel, body, right });
+
+  const inp = document.getElementById('v');
+  if (inp) inp.focus();
+  if (c.phase === 'ask' && !c.showModel) {
+    session.timer = setInterval(() => {
+      const el = document.getElementById('timer');
+      if (!el) return clearInterval(session.timer);
+      el.innerHTML = lcd(timerText(Math.round((Date.now() - c.start) / 1000)), 'elapsed time');
+    }, 1000);
+  }
+}
+const timerText = s => { const m = Math.min(99, Math.floor(s / 60)); return `${String(m).padStart(2, ' ')}:${String(s % 60).padStart(2, '0')}`; };
+
+function checkNumeric() {
+  const c = session.cur, inp = document.getElementById('v');
+  if (!inp || !inp.value.trim()) { toast('Type an answer first.'); inp?.focus(); return; }
+  c.end = Date.now(); c.answer = inp.value;
+  c.result = markNumeric(inp.value, c.g.values.ans, { marks: c.it.marks, sf: c.it.sf });
+  c.phase = 'mark'; renderPractice();
+}
+
+function logAttempt(stop) {
+  const c = session.cur;
+  const s = score(c);
+  const errVisible = !document.getElementById('errset')?.hidden;
+  if (errVisible && !c.err) { document.getElementById('lognote').textContent = 'Choose what went wrong first: the scheduler uses it to catch repeat errors.'; return; }
+  store.addAttempt({
+    id: uid(), t: Date.now(), chunk: c.pick.key, item: c.it.id, stage: c.stage, score: Math.round(s * 1000) / 1000,
+    marks: c.it.marks, secs: Math.round((c.end - c.start) / 1000), err: errVisible ? c.err : null,
+    seed: c.it.gen ? c.seed : undefined, answer: c.answer, ticks: c.it.type === 'self' ? [...c.ticks] : undefined,
+  });
+  session.lastChunk = c.pick.key;
+  c.phase = 'done';
+  toast(`Logged: ${Math.round(s * c.it.marks * 10) / 10} of ${c.it.marks} marks on ${c.pick.chunk.id}.`);
+  if (stop) location.hash = '#/lattice'; else renderPractice();
+}
+
+/* ---------------- Log ---------------- */
+function renderLog() {
+  const all = [...store.progress.attempts].sort((a, b) => b.t - a.t);
+  const at = ui.logFilter ? all.filter(a => a.err === ui.logFilter) : all;
+  const st = replay(store.progress.attempts);
+  const now = Date.now();
+  const name = key => { const [code, id] = key.split('/'); return content.modules.find(m => m.code === code)?.chunks.find(c => c.id === id)?.name || key; };
+  const left = `<p class="cap">Show errors of type</p>
+    <button class="pill" data-act="log-filter" data-err="" aria-pressed="${!ui.logFilter}">All (${all.length})</button>
+    ${ERRORS.map(e => `<button class="pill" data-act="log-filter" data-err="${e}" aria-pressed="${ui.logFilter === e}">${e} (${all.filter(a => a.err === e).length})</button>`).join('')}`;
+  const body = `<div class="sheet"><h1 class="title">Log</h1>
+    <p class="lead">${all.length ? 'Every attempt, newest first. Mastery is the chunk\'s estimate now, not at the time.' : 'No attempts yet. Each attempt you log appears here.'}</p>
+    ${at.length ? `<div class="tablewrap"><table><thead><tr><th>When</th><th>Chunk</th><th>Stage</th><th>Marks</th><th>Error</th><th>Time</th><th>Mastery now</th></tr></thead><tbody>
+    ${at.slice(0, 400).map(a => `<tr><td>${new Date(a.t).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })}</td><td>${esc(name(a.chunk))}</td><td>${STAGE_LABEL[a.stage] ?? ''}</td>
+      <td class="num">${Math.round(a.score * a.marks * 10) / 10}/${a.marks}</td><td>${esc(a.err || '')}</td><td class="num">${fmtTime(a.secs || 0)}</td><td class="num">${Math.round(view(st[a.chunk], now).m * 100)}%</td></tr>`).join('')}
+    </tbody></table></div>` : (all.length ? '<p class="note">No attempts with this error type.</p>' : '<a class="pill go" style="width:auto;display:inline-block" href="#/practice">Start practising</a>')}</div>`;
+  $view.innerHTML = stage({ left, body, right: saveRail() });
+}
+
+/* ---------------- Files ---------------- */
+function renderFiles() {
+  const p = store.progress;
+  const saved = p.savedAt ? new Date(p.savedAt).toLocaleString() : 'never';
+  const body = `<div class="sheet"><h1 class="title">Files</h1>
+    <p class="lead">Progress is kept in this browser${store.persistent ? '' : ', but storage is blocked here, so it lasts only until this tab closes'}. Save a progress file to keep a copy or move to another device. Loading one merges it with what is here, so nothing is overwritten.</p>
+    <div class="files">
+      <section><h2>Progress</h2><p>${plural(p.attempts.length, 'attempt')} stored. Last saved to a file: ${esc(saved)}.</p>
+        <div class="pill-row"><button class="pill go" data-act="save">Save progress</button><button class="pill" data-act="load-progress">Load progress</button></div></section>
+      <section><h2>Content packs</h2><p>Packs you load stay in this browser only, so past-paper items never have to be published with the site.</p>
+        <ul>${bundled.map(b => `<li><span>${esc(b.name)}</span><span class="note">built in, ${plural(b.items.length, 'item')}</span></li>`).join('')}
+        ${store.packs.map(b => `<li><span>${esc(b.name)}</span><button class="pill" data-act="remove-pack" data-name="${esc(b.name)}">Remove</button></li>`).join('')}</ul>
+        <div class="pill-row"><button class="pill" data-act="load-pack">Load content pack</button></div></section>
+      <section><h2>Start over</h2><p>Deletes every attempt stored in this browser. Save your progress first if you might want it back.</p>
+        <div class="pill-row"><button class="pill" data-act="reset">Delete stored progress</button></div></section>
+    </div></div>`;
+  $view.innerHTML = stage({ body });
+}
+
+/* ---------------- One set of listeners for everything ---------------- */
+const picker = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json', hidden: true });
+document.body.append(picker);
+function pickFile(onFile) {
+  picker.value = '';
+  picker.onchange = async () => { const f = picker.files[0]; if (!f) return; try { await onFile(f, await readFile(f)); } catch (e) { toast(e.message); } };
+  picker.click();
+}
+
+const actions = {
+  mode: el => { ui.mode = el.dataset.mode; renderLattice(); },
+  module: el => { store.setPref('module', el.dataset.code); ui.selected = null; renderLattice(); },
+  select: el => { ui.selected = ui.selected === el.dataset.key ? null : el.dataset.key; renderLattice(); },
+  'practise-next': (el, e) => { e.preventDefault(); session.forceChunk = null; if (session.cur?.phase !== 'ask') session.cur = null; go('practice'); },
+  'practise-chunk': el => { session.forceChunk = el.dataset.key; go('practice'); },
+  save: () => { store.exportProgress(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); route(); },
+  'load-progress': () => pickFile((f, obj) => { const n = store.importProgress(obj); toast(`Loaded ${f.name}: ${plural(n, 'new attempt')} merged.`); route(); }),
+  'load-pack': () => pickFile(async (f, obj) => { store.addPack(obj); await loadContent(); toast(`Loaded ${obj.name || f.name}.`); route(); }),
+  'remove-pack': async el => { store.removePack(el.dataset.name); await loadContent(); toast(`Removed ${el.dataset.name}.`); route(); },
+  reset: () => { if (!confirm(`Delete all ${store.progress.attempts.length} stored attempts from this browser?`)) return; store.clearProgress(); session.cur = null; ui.lastBonds = {}; toast('Stored progress deleted.'); route(); },
+  stage: el => { const c = session.cur; c.stage = +el.dataset.stage; c.showModel = c.stage === 0 && c.it.type === 'self'; c.start = Date.now(); renderPractice(); },
+  check: () => checkNumeric(),
+  reveal: () => { session.cur.end = Date.now(); session.cur.phase = 'mark'; renderPractice(); },
+  'hide-model': () => { session.cur.showModel = false; session.cur.start = Date.now(); renderPractice(); },
+  skip: () => { session.lastChunk = session.cur.pick.key; session.cur = null; renderPractice(); },
+  log: () => logAttempt(false),
+  'log-stop': () => logAttempt(true),
+  'log-filter': el => { ui.logFilter = el.dataset.err || null; renderLog(); },
+};
+
+$view.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el || el.hasAttribute('disabled') || el.getAttribute('aria-disabled') === 'true') return;
+  const fn = actions[el.dataset.act];
+  if (fn) fn(el, e);
+});
+$view.addEventListener('keydown', e => {
+  const el = e.target.closest('g[data-act]');
+  if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); actions[el.dataset.act](el, e); }
+});
+$view.addEventListener('submit', e => { if (e.target.dataset.form === 'numeric') { e.preventDefault(); checkNumeric(); } });
+$view.addEventListener('change', e => {
+  const c = session.cur;
+  if (e.target.matches('[data-tick]')) {
+    e.target.checked ? c.ticks.add(+e.target.dataset.tick) : c.ticks.delete(+e.target.dataset.tick);
+    const full = score(c) >= 1, slow = c.stage === 3 && (c.end - c.start) / 1000 > targetSecs(c.it.marks);
+    const set = document.getElementById('errset');
+    set.hidden = full && !slow;
+    set.querySelector('legend').textContent = full ? 'Right but slow: confirm' : 'What went wrong?';
+  }
+  if (e.target.name === 'err') c.err = e.target.value;
+});
+$view.addEventListener('mouseover', e => {
+  const g = e.target.closest('g.chunk');
+  const k = g ? g.dataset.key : null;
+  if (k !== ui.hover) { ui.hover = k; renderStrip(); }
+});
+$view.addEventListener('focusin', e => { const g = e.target.closest('g.chunk'); if (g) { ui.hover = g.dataset.key; renderStrip(); } });
+
+function go(r) { if (location.hash === `#/${r}`) route(); else location.hash = `#/${r}`; }
+
+let lastWide = window.innerWidth >= 700;
+window.addEventListener('resize', () => { const w = window.innerWidth >= 700; if (w !== lastWide && /lattice|^$/.test(location.hash.replace('#/', ''))) { lastWide = w; renderLattice(); } });
+
+function route() {
+  const r = (location.hash.replace('#/', '') || 'lattice').split('/')[0];
+  document.querySelectorAll('[data-route]').forEach(a => a.dataset.route === r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  clearInterval(session.timer);
+  ui.hover = null;
+  ({ lattice: renderLattice, practice: renderPractice, log: renderLog, files: renderFiles }[r] || renderLattice)();
+}
+
+window.addEventListener('hashchange', () => { route(); $view.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+window.addEventListener('beforeunload', e => { if (!store.persistent && store.unsaved() > 0) { e.preventDefault(); e.returnValue = ''; } });
+
+(async () => { await loadContent(); route(); })();
+
+return {  };
+})();
+})();
+</script>
 </body>
 </html>

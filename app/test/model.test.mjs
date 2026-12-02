@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { replay, view, pickNext, rank } from '../js/model.js';
-import { generate, GENS, markNumeric, sigFigs, fill } from '../js/gen.js';
-import { mergePacks } from '../js/store.js';
+import { replay, view, pickNext, rank } from '../src/model.js';
+import { generate, GENS, markNumeric, sigFigs, fill } from '../src/gen.js';
+import { mergePacks } from '../src/store.js';
 
 const DAY = 864e5;
 const pack = JSON.parse(readFileSync(new URL('../content/cm2041.json', import.meta.url)));

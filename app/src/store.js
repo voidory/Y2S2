@@ -1,5 +1,8 @@
 // Progress and content storage: localStorage when available, plus files the user downloads and loads.
 
+// Packs inlined by the single-file build (tools/build_app.py); empty when running from src/.
+export const BUNDLED_PACKS = globalThis.__Y2S2_PACKS__ || [];
+
 const KEY_PROGRESS = 'y2s2.progress.v1';
 const KEY_PACKS = 'y2s2.packs.v1';
 const KEY_PREFS = 'y2s2.prefs.v1';
