@@ -2,7 +2,8 @@
 
 ## What exists (supersedes the handoff's "no past papers")
 - CA1 (Ito): AY20/21–AY25/26, all with answers. 1 h, 20 marks. Week 5 (9 Feb 2026).
-- CA2 (Qiao): AY22/23–AY24/25 question papers; answers AY21/22–AY24/25 (AY21/22 question paper missing; AY23/24 answers are a scan). AY24/25 sat 7 Apr 2025, 1 h.
+- CA2 (Qiao): AY22/23–AY24/25 question papers; answers AY21/22–AY24/25 (AY21/22 question paper missing; AY23/24 answers are a scan). AY24/25 sat 7 Apr 2025, 1 h. AY25/26 (from Qiao's 2026 lecture slides): 7 Apr 2026, covers lectures 1–6, listed as a 30-min test ("TBD"). So the format can change year to year; confirm this year's in week 8.
+- Qiao's lectures (2026 slides): L1 acid/base, electrophiles and nucleophiles, Grignards; L2 organolithium and Grignard reagents; L3 carbonyl additions (acetal, imine/enamine, reductive amination, Wolff–Kishner, Beckmann, Baeyer–Villiger); L4 α-alkylation (LDA, malonic and acetoacetic esters, selenation); L5 aldol, Claisen, Henry, Mannich; L6 Michael, Robinson; L7 Wittig, HWE, Corey–Chaykovsky, dithiane, Stork enamine; L8 radicals; L9 protecting groups. `CA2/All Reactions.docx` holds his reaction maps for L1–6.
 - Finals: AY20/21–AY24/25 with answers; AY24/25 is 2 h, 5 questions.
 - Notes: Ito Introduction, Topics 1–6 (several with answer versions), cyclohexane (Japanese), cycloalkane stereochemistry; Qiao Lectures 1–9, protecting alcohols, Revision 2; Review 1 + key; five tutorials.
 - Ito's topic list: 1 nucleophilic substitution (revision of CM1002); 2 retrosynthesis; 2.5 alkynes; 3 aromatic compounds (aromaticity, SEAr, SNAr, diazonium, benzyne); 4 alkenes and epoxides; 5 reduction; 6 oxidation. (One outline numbers alkynes 4.5.)
@@ -11,6 +12,14 @@
 
 ## Held-out
 Final AY24/25, CA1 AY25/26, CA2 AY24/25, plus the `CA1_*_Merged` compilations.
+
+## Reagent lexicon (built 2 Dec)
+`lexicon/*.json` → `tools/build_lexicon.py` → `lexicon.json` and `lexicon.md`: 130 entries (Ito Topics 1–6, Qiao L1–9), each with reagent, change, selectivity rule, an example reaction checked by RDKit, where it appeared in the audited papers, how keys mark it, and flags.
+Lecturer teaching that differs from what I would have assumed, and is now followed in the lexicon:
+- Ito treats LiBEt3H as a bulky hydride: 4-t-Bu-cyclohexanone → axial (cis) alcohol, 96:4 (NaBH4: 86:14 equatorial). This is what final AY20/21 3(e) and AY21/22 1(f) test.
+- Ito's notes: cyclohexenone + NaBH4 → saturated alcohol only (0:100); LiAlH4 → allylic alcohol (85:15).
+- Ito: PCC/PDC in dry CH2Cl2 → aldehyde; PDC in wet DMF → acid via the hydrate.
+- Qiao's map shows CN⁻ adding 1,4 to cyclohexenone, and Baeyer–Villiger of butanone giving ethyl acetate.
 
 ## Audit: 12 papers, 558 marks (see `audit.csv`)
 CA1 AY20/21–AY24/25 (5 × 20), CA2 AY21/22–AY23/24 (3 × 20), finals AY20/21–AY23/24 (4 × ~100; AY21/22 sums to 98).

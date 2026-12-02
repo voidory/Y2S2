@@ -36,7 +36,7 @@ def cip(m):
 
 
 def ring_relation(m):
-    """cis/trans between the first two adjacent ring stereocentres whose main substituents differ."""
+    """cis/trans between two ring stereocentres (adjacent ones first) whose main substituents differ."""
     centres = [i for i, _ in Chem.FindMolChiralCenters(m, includeUnassigned=False, useLegacyImplementation=False)]
     if len(centres) < 2:
         return None
@@ -57,16 +57,15 @@ def ring_relation(m):
             nbrs = [a for a in mh.GetAtomWithIdx(c).GetNeighbors() if a.GetIdx() not in ring and a.GetAtomicNum() > 1]
             return max(nbrs, key=lambda a: a.GetAtomicNum()).GetIdx() if nbrs else None
 
-        for a in inside:
-            for b in inside:
-                if a >= b or mh.GetBondBetweenAtoms(a, b) is None:
-                    continue
-                sa, sb = main_sub(a), main_sub(b)
-                if sa is None or sb is None or sa == sb:
-                    continue
-                side_a = np.sign(np.dot(normal, pos[sa] - pos[a]))
-                side_b = np.sign(np.dot(normal, pos[sb] - pos[b]))
-                return "cis" if side_a == side_b else "trans"
+        pairs = [(a, b) for a in inside for b in inside if a < b]
+        pairs.sort(key=lambda p: mh.GetBondBetweenAtoms(*p) is None)  # adjacent pairs first
+        for a, b in pairs:
+            sa, sb = main_sub(a), main_sub(b)
+            if sa is None or sb is None or sa == sb:
+                continue
+            side_a = np.sign(np.dot(normal, pos[sa] - pos[a]))
+            side_b = np.sign(np.dot(normal, pos[sb] - pos[b]))
+            return "cis" if side_a == side_b else "trans"
     return None
 
 

@@ -1038,5 +1038,1730 @@
    ]
   },
   "relFound": "trans"
+ },
+ {
+  "id": "hydride-ladder",
+  "topic": "Ito 5",
+  "family": "Explain",
+  "reagent": "Explain-type: which hydride reduces what (Ito's table)",
+  "change": "Choose a reducing agent for one group in the presence of another",
+  "rule": "LiAlH4 reduces almost everything: aldehydes, ketones, esters and acids to alcohols, amides and nitriles to amines. NaBH4 reduces aldehydes, ketones and imines, but not esters, acids or amides. NaBH3CN reduces only imines and iminium ions. DIBAL-H stops esters (and nitriles) at the aldehyde at low temperature. BH3 is electrophilic: it reduces acids and amides fastest, and also aldehydes and ketones, but esters only slowly. Nucleophilic hydrides prefer electron-poor carbonyls; BH3 prefers electron-rich ones.",
+  "seen": [
+   "final AY20/21 3(a)",
+   "final AY20/21 3(b)",
+   "final AY20/21 3(c)",
+   "final AY21/22 2(a)i",
+   "final AY23/24 1(a)A–B"
+  ]
+ },
+ {
+  "id": "nabh4",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "NaBH4, MeOH or EtOH",
+  "change": "Aldehyde → 1° alcohol; ketone → 2° alcohol",
+  "rule": "Leaves esters, acids and amides untouched. A γ-keto ester reduced at the ketone closes to a γ-lactone, because the new OH attacks the ester.",
+  "ex": "CCOC(=O)CCC(C)=O>>CC1CCC(=O)O1",
+  "exReagent": "NaBH4, MeOH",
+  "seen": [
+   "final AY20/21 3(b)",
+   "final AY21/22 1(a)A"
+  ],
+  "reactants": [
+   "CCOC(=O)CCC(C)=O"
+  ],
+  "products": [
+   "CC1CCC(=O)O1"
+  ],
+  "cip": {
+   "CC1CCC(=O)O1": [
+    "1?"
+   ]
+  }
+ },
+ {
+  "id": "lialh4",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "LiAlH4, dry Et2O or THF; then H3O+",
+  "change": "Esters and acids → 1° alcohols; amides → amines; nitriles → amines",
+  "rule": "Strong and unselective; never in protic solvents. An amide loses its C=O oxygen entirely (C=O → CH2), giving the amine.",
+  "ex": "CC(=O)N(C)C>>CCN(C)C",
+  "exReagent": "LiAlH4; H3O+",
+  "seen": [
+   "final AY21/22 1(b)B",
+   "final AY23/24 1(a)A"
+  ],
+  "reactants": [
+   "CC(=O)N(C)C"
+  ],
+  "products": [
+   "CCN(C)C"
+  ]
+ },
+ {
+  "id": "lialh4-acid-ester",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "LiAlH4 on a molecule with both an acid and an ester",
+  "change": "Both → CH2OH",
+  "rule": "LiAlH4 reduces both. Compare LiBH4 (ester only) and BH3 (acid only).",
+  "ex": "OC(=O)CCCC(=O)OC>>OCCCCCO",
+  "exReagent": "LiAlH4; H3O+",
+  "seen": [
+   "final AY23/24 1(a)A"
+  ],
+  "reactants": [
+   "COC(=O)CCCC(=O)O"
+  ],
+  "products": [
+   "OCCCCCO"
+  ]
+ },
+ {
+  "id": "libh4",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "LiBH4, THF",
+  "change": "Ester → 1° alcohol, with a carboxylic acid left alone",
+  "rule": "Stronger than NaBH4 (Li+ activates the C=O), so esters react; the acid is just deprotonated to the carboxylate, which is not reduced.",
+  "ex": "OC(=O)CCCC(=O)OC>>OC(=O)CCCCO",
+  "exReagent": "LiBH4",
+  "seen": [
+   "final AY23/24 1(a)B"
+  ],
+  "reactants": [
+   "COC(=O)CCCC(=O)O"
+  ],
+  "products": [
+   "O=C(O)CCCCO"
+  ]
+ },
+ {
+  "id": "bh3-acid",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "BH3·THF",
+  "change": "Carboxylic acid → 1° alcohol, with an ester left alone",
+  "rule": "The acid reacts with BH3 first to form an acyloxyborane, which is reduced fast. Esters react only slowly.",
+  "ex": "OC(=O)CCCC(=O)OC>>COC(=O)CCCCO",
+  "exReagent": "BH3·THF",
+  "seen": [
+   "final AY20/21 3(a)",
+   "final AY21/22 1(b)B"
+  ],
+  "flag": "Final AY20/21 3(a) key: BH3 reduces the COOH and leaves a CHO. Ito's own table marks BH3 as reducing aldehydes too, so the key leans on 'acids react fastest'. The final AY21/22 1(b) key has BH3 reduce an amide but spare a ketone, which is also doubtful. In the exam, follow the key's pattern: BH3 goes for the acid (or amide).",
+  "reactants": [
+   "COC(=O)CCCC(=O)O"
+  ],
+  "products": [
+   "COC(=O)CCCCO"
+  ]
+ },
+ {
+  "id": "dibal",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "DIBAL-H (1 equiv), −78 °C; then H3O+",
+  "change": "Ester → aldehyde (also nitrile → aldehyde, Weinreb amide → aldehyde)",
+  "rule": "At −78 °C the tetrahedral aluminium intermediate does not collapse until work-up, so a second hydride cannot add. With excess or when warmer it gives the alcohol, and any aldehyde already present goes to the alcohol.",
+  "ex": "CCOC(=O)c1ccccc1>>O=Cc1ccccc1",
+  "exReagent": "DIBAL-H, −78 °C; H3O+",
+  "seen": [
+   "final AY20/21 3(c)"
+  ],
+  "key": "Final AY20/21 3(c): the ester goes to CHO while an existing CHO goes to CH2OH.",
+  "reactants": [
+   "CCOC(=O)c1ccccc1"
+  ],
+  "products": [
+   "O=Cc1ccccc1"
+  ]
+ },
+ {
+  "id": "small-hydride-axial",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "NaBH4 or LiAlH4 on a cyclohexanone",
+  "change": "Mainly the equatorial alcohol",
+  "rule": "Small hydrides attack from the axial direction, which avoids torsional strain with the neighbouring axial H, so the OH ends up equatorial: 4-tert-butylcyclohexanone gives mainly trans-4-tert-butylcyclohexanol (86:14 with NaBH4 in Ito's notes).",
+  "ex": "CC(C)(C)C1CCC(=O)CC1>>CC(C)(C)[C@H]1CC[C@H](O)CC1",
+  "exReagent": "NaBH4",
+  "rel": "trans",
+  "seen": [],
+  "reactants": [
+   "CC(C)(C)C1CCC(=O)CC1"
+  ],
+  "products": [
+   "CC(C)(C)[C@H]1CC[C@H](O)CC1"
+  ],
+  "cip": {
+   "CC(C)(C)[C@H]1CC[C@H](O)CC1": [
+    "4r",
+    "7r"
+   ]
+  },
+  "relFound": "trans"
+ },
+ {
+  "id": "bulky-hydride-equatorial",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "Bulky hydride (LiBEt3H in Ito's notes; L-Selectride) on a cyclohexanone",
+  "change": "Mainly the axial alcohol",
+  "rule": "A bulky hydride is blocked from the axial approach by the 3,5-axial H atoms, so it attacks equatorially and the OH ends up axial: 4-tert-butylcyclohexanone gives cis-4-tert-butylcyclohexanol (96:4 with LiBEt3H in Ito's notes).",
+  "ex": "CC(C)(C)C1CCC(=O)CC1>>CC(C)(C)[C@H]1CC[C@@H](O)CC1",
+  "exReagent": "LiBEt3H",
+  "rel": "cis",
+  "seen": [
+   "final AY20/21 3(e)",
+   "final AY21/22 1(f)H"
+  ],
+  "key": "Follow Ito's notes: LiBEt3H counts as bulky and gives the axial (cis) alcohol.",
+  "reactants": [
+   "CC(C)(C)C1CCC(=O)CC1"
+  ],
+  "products": [
+   "CC(C)(C)[C@H]1CC[C@@H](O)CC1"
+  ],
+  "cip": {
+   "CC(C)(C)[C@H]1CC[C@@H](O)CC1": [
+    "4s",
+    "7s"
+   ]
+  },
+  "relFound": "cis"
+ },
+ {
+  "id": "norbornanone",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "NaBH4 on norbornan-2-one (bicyclic ketone)",
+  "change": "endo alcohol",
+  "rule": "The exo face is less hindered (the endo face sits under the two-carbon bridge), so hydride arrives exo and the OH ends up endo.",
+  "ex": "O=C1CC2CCC1C2>>OC1CC2CCC1C2",
+  "exReagent": "NaBH4",
+  "seen": [
+   "final AY22/23 1(a)A"
+  ],
+  "reactants": [
+   "O=C1CC2CCC1C2"
+  ],
+  "products": [
+   "OC1CC2CCC1C2"
+  ],
+  "cip": {
+   "OC1CC2CCC1C2": [
+    "1?",
+    "3?",
+    "6?"
+   ]
+  }
+ },
+ {
+  "id": "enone-reduction",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "Hydride on an α,β-unsaturated ketone",
+  "change": "Allylic alcohol (1,2) or saturated alcohol (1,4 then 1,2)",
+  "rule": "Ito's notes on cyclohexenone: LiAlH4 (hard) gives the allylic alcohol, 85:15. NaBH4 (soft) gives only the saturated alcohol, 0:100: it adds 1,4 first, then reduces the ketone. NaBH4 with CeCl3 (Luche) gives the allylic alcohol.",
+  "ex": "O=C1C=CCCC1>>OC1CCCCC1",
+  "exReagent": "NaBH4",
+  "seen": [
+   "final AY22/23 1(h)J",
+   "final AY23/24 1(i)M"
+  ],
+  "key": "Follow Ito's numbers. In the lab, NaBH4 on cyclohexenone gives a mixture; the notes' 0:100 is the version that scores.",
+  "reactants": [
+   "O=C1C=CCCC1"
+  ],
+  "products": [
+   "OC1CCCCC1"
+  ]
+ },
+ {
+  "id": "catalytic-hydrogenation",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "H2, Pd/C",
+  "change": "C=C and C≡C → alkane; leaves C=O and the benzene ring",
+  "rule": "Syn addition of H2 across the face that binds the catalyst. It also removes benzyl ethers (hydrogenolysis) and reduces NO2 to NH2. Lindlar's catalyst stops alkynes at the Z alkene.",
+  "ex": "CC(=O)/C=C/c1ccccc1>>CC(=O)CCc1ccccc1",
+  "exReagent": "H2, Pd/C",
+  "seen": [
+   "final AY23/24 1(j)Q"
+  ],
+  "reactants": [
+   "CC(=O)/C=C/c1ccccc1"
+  ],
+  "products": [
+   "CC(=O)CCc1ccccc1"
+  ]
+ },
+ {
+  "id": "birch-edg",
+  "topic": "Ito 5",
+  "family": "Electron transfer",
+  "reagent": "Li (or Na), liquid NH3, EtOH",
+  "change": "Benzene ring with an EDG → 1,4-cyclohexadiene, EDG on a C=C",
+  "rule": "Electron transfer and protonation at the ring positions ortho and meta to the EDG (OMe, NMe2, alkyl), so the EDG stays on an sp2 carbon. An anisole product is an enol ether: mild H3O+ gives the β,γ-enone, strong acid the conjugated cyclohex-2-enone.",
+  "ex": "COc1ccccc1>>COC1=CCC=CC1",
+  "exReagent": "Li, NH3(l), EtOH",
+  "seen": [
+   "final AY21/22 1(e)F",
+   "final AY22/23 1(e)G",
+   "final AY23/24 1(b)C"
+  ],
+  "reactants": [
+   "COc1ccccc1"
+  ],
+  "products": [
+   "COC1=CCC=CC1"
+  ]
+ },
+ {
+  "id": "birch-ewg",
+  "topic": "Ito 5",
+  "family": "Electron transfer",
+  "reagent": "Li (or Na), liquid NH3, EtOH",
+  "change": "Benzene ring with an EWG → 1,4-cyclohexadiene, EWG on the sp3 carbon",
+  "rule": "Ipso–para reduction: the EWG (CO2H, CO2R) ends up on a CH carbon, not on a double bond. Compare EDGs, which stay on the double bond.",
+  "ex": "OC(=O)c1ccccc1>>OC(=O)C1C=CCC=C1",
+  "exReagent": "Li, NH3(l), EtOH",
+  "seen": [],
+  "reactants": [
+   "O=C(O)c1ccccc1"
+  ],
+  "products": [
+   "O=C(O)C1C=CCC=C1"
+  ]
+ },
+ {
+  "id": "clemmensen",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "Zn(Hg), conc. HCl",
+  "change": "C=O → CH2 (usually an aryl ketone from Friedel–Crafts acylation)",
+  "rule": "Acidic conditions; compare Wolff–Kishner, which is basic. Acylation followed by Clemmensen gives straight-chain alkylbenzenes without the rearrangement of Friedel–Crafts alkylation.",
+  "ex": "CC(=O)c1ccccc1>>CCc1ccccc1",
+  "exReagent": "Zn(Hg), HCl",
+  "seen": [
+   "final AY20/21 1(b)F"
+  ],
+  "reactants": [
+   "CC(=O)c1ccccc1"
+  ],
+  "products": [
+   "CCc1ccccc1"
+  ]
+ },
+ {
+  "id": "nitro-reduction",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "reagent": "Sn (or Fe), HCl; or H2, Pd/C",
+  "change": "Ar–NO2 → Ar–NH2",
+  "rule": "Turns a meta-directing deactivator into a strong ortho/para activator, and opens the diazonium route.",
+  "ex": "CCCc1ccc([N+](=O)[O-])cc1>>CCCc1ccc(N)cc1",
+  "exReagent": "Sn, HCl",
+  "seen": [
+   "final AY22/23 5"
+  ],
+  "reactants": [
+   "CCCc1ccc([N+](=O)[O-])cc1"
+  ],
+  "products": [
+   "CCCc1ccc(N)cc1"
+  ]
+ },
+ {
+  "id": "pcc-pdc-dry",
+  "topic": "Ito 6",
+  "family": "Oxidation",
+  "reagent": "PCC or PDC in dry CH2Cl2 (also Swern or Dess–Martin)",
+  "change": "1° alcohol → aldehyde; 2° alcohol → ketone",
+  "rule": "With no water the aldehyde cannot form a hydrate, so it is not oxidised further.",
+  "ex": "OCCc1ccccc1>>O=CCc1ccccc1",
+  "exReagent": "PCC, CH2Cl2",
+  "seen": [
+   "final AY21/22 3"
+  ],
+  "reactants": [
+   "OCCc1ccccc1"
+  ],
+  "products": [
+   "O=CCc1ccccc1"
+  ]
+ },
+ {
+  "id": "pdc-wet",
+  "topic": "Ito 6",
+  "family": "Oxidation",
+  "reagent": "PDC in DMF (wet); or Jones (CrO3, H2SO4, acetone)",
+  "change": "1° alcohol → carboxylic acid",
+  "rule": "Water adds to the aldehyde to give the hydrate, RCH(OH)2, whose OH Cr(VI) oxidises again. Explain-type: dry gives the aldehyde, wet gives the acid.",
+  "ex": "OCCc1ccccc1>>OC(=O)Cc1ccccc1",
+  "exReagent": "PDC, DMF",
+  "seen": [
+   "final AY21/22 3"
+  ],
+  "key": "Final AY21/22 Q3 (8 marks) wants the hydrate step explicitly.",
+  "reactants": [
+   "OCCc1ccccc1"
+  ],
+  "products": [
+   "O=C(O)Cc1ccccc1"
+  ]
+ },
+ {
+  "id": "pinnick",
+  "topic": "Ito 6",
+  "family": "Oxidation",
+  "reagent": "NaClO2, NaH2PO4, 2-methyl-2-butene",
+  "change": "Aldehyde → carboxylic acid",
+  "rule": "Mild: C=C bonds and other groups survive; 2-methyl-2-butene mops up the HOCl by-product.",
+  "ex": "O=C/C=C/c1ccccc1>>OC(=O)/C=C/c1ccccc1",
+  "exReagent": "NaClO2, NaH2PO4",
+  "seen": [
+   "final AY22/23 1(g)I"
+  ],
+  "reactants": [
+   "O=C/C=C/c1ccccc1"
+  ],
+  "products": [
+   "O=C(O)/C=C/c1ccccc1"
+  ]
+ },
+ {
+  "id": "oso4-diol",
+  "topic": "Ito 6",
+  "family": "Oxidation",
+  "reagent": "OsO4 (catalytic), NMO (Upjohn); or cold, dilute, basic KMnO4",
+  "change": "Alkene → syn (cis) 1,2-diol",
+  "rule": "Concerted cyclic osmate ester, so both OH groups add to the same face. Compare epoxidation then opening, which gives the anti (trans) diol.",
+  "ex": "C1=CCCCC1>>O[C@@H]1CCCC[C@@H]1O",
+  "exReagent": "OsO4 (cat.), NMO",
+  "rel": "cis",
+  "seen": [
+   "final AY23/24 1(d)E"
+  ],
+  "reactants": [
+   "C1=CCCCC1"
+  ],
+  "products": [
+   "O[C@@H]1CCCC[C@@H]1O"
+  ],
+  "cip": {
+   "O[C@@H]1CCCC[C@@H]1O": [
+    "1R",
+    "6S"
+   ]
+  },
+  "relFound": "cis"
+ },
+ {
+  "id": "naio4-cleavage",
+  "topic": "Ito 6",
+  "family": "Oxidation",
+  "reagent": "NaIO4 (or HIO4) on a 1,2-diol",
+  "change": "The C–C bond between the two OH carbons breaks: two carbonyls",
+  "rule": "A cyclic periodate ester fragments. A ring diol opens to a dicarbonyl chain.",
+  "ex": "O[C@@H]1CCCC[C@@H]1O>>O=CCCCCC=O",
+  "exReagent": "NaIO4",
+  "seen": [
+   "final AY23/24 1(d)F"
+  ],
+  "reactants": [
+   "O[C@@H]1CCCC[C@@H]1O"
+  ],
+  "products": [
+   "O=CCCCCC=O"
+  ]
+ },
+ {
+  "id": "lemieux-johnson",
+  "topic": "Ito 6",
+  "family": "Oxidation",
+  "reagent": "OsO4 (catalytic), NaIO4",
+  "change": "Alkene → two carbonyls (like ozonolysis with a reductive work-up)",
+  "rule": "Dihydroxylation, then periodate cleavage, in one pot; NaIO4 also regenerates the OsO4. 1-Methylcyclohexene gives 6-oxoheptanal.",
+  "ex": "CC1=CCCCC1>>CC(=O)CCCCC=O",
+  "exReagent": "OsO4 (cat.), NaIO4",
+  "seen": [
+   "final AY22/23 1(d)F"
+  ],
+  "reactants": [
+   "CC1=CCCCC1"
+  ],
+  "products": [
+   "CC(=O)CCCCC=O"
+  ]
+ },
+ {
+  "id": "ozonolysis-reductive",
+  "topic": "Ito 6",
+  "family": "Oxidation",
+  "reagent": "O3, CH2Cl2, −78 °C; then Me2S (or Zn, AcOH)",
+  "change": "C=C → two C=O (aldehydes and ketones)",
+  "rule": "Each alkene carbon becomes a carbonyl carbon; a terminal =CH2 becomes formaldehyde. A work-up with H2O2 oxidises the aldehydes to acids instead.",
+  "ex": "C=C(C)CC>>C=O.CCC(C)=O",
+  "exReagent": "O3; Me2S",
+  "seen": [
+   "final AY20/21 1(a)A–C"
+  ],
+  "reactants": [
+   "C=C(C)CC"
+  ],
+  "products": [
+   "C=O",
+   "CCC(C)=O"
+  ]
+ },
+ {
+  "id": "kmno4-cleavage",
+  "topic": "Ito 6",
+  "family": "Oxidation",
+  "reagent": "KMnO4, hot (acidic or concentrated)",
+  "change": "C=C → ketones and carboxylic acids; =CH2 → CO2",
+  "rule": "Harsher than ozonolysis with Me2S: any aldehyde fragment is oxidised on to the acid (or to CO2 for a terminal CH2). Final AY20/21 compares the two on 2-methylbut-1-ene.",
+  "ex": "C=C(C)CC>>CCC(C)=O.O=C=O",
+  "exReagent": "KMnO4, heat",
+  "seen": [
+   "final AY20/21 1(a)A–C"
+  ],
+  "reactants": [
+   "C=C(C)CC"
+  ],
+  "products": [
+   "CCC(C)=O",
+   "O=C=O"
+  ]
+ },
+ {
+  "id": "selective-ozonolysis",
+  "topic": "Ito 6",
+  "family": "Oxidation",
+  "reagent": "O3 (1 equiv) on a diene with one electron-rich C=C",
+  "change": "Only the more electron-rich alkene is cleaved",
+  "rule": "Ozone is an electrophile, so an enol ether (for example from a Birch reduction) is cleaved before an ordinary C=C; the enol-ether carbon becomes an ester.",
+  "ex": "COC1=CCC=CC1>>COC(=O)C/C=C\\CC=O",
+  "exReagent": "O3 (1 equiv); Me2S",
+  "seen": [
+   "final AY21/22 1(e)G"
+  ],
+  "key": "Final AY21/22 follows it with NaBH4, which reduces the new aldehyde and leaves the ester.",
+  "reactants": [
+   "COC1=CCC=CC1"
+  ],
+  "products": [
+   "COC(=O)C/C=C\\CC=O"
+  ]
+ },
+ {
+  "id": "pka-ladder",
+  "topic": "Qiao L1-2",
+  "family": "Explain",
+  "reagent": "Explain-type: rank acidity or decide whether a base is strong enough",
+  "change": "Order acids; pick a base",
+  "rule": "A base removes an H whose pKa is lower than that of the base's own conjugate acid. Approximate pKa values: alkane 50, alkene 44, NH3 38, ester α-H 25, terminal alkyne 25, ketone α-H 19–20, alcohol 16–18, water 15.7, β-dicarbonyl 9–11, phenol 10, carboxylic acid 4–5. To rank, argue from the stability of the conjugate base: charge on a larger or more electronegative atom, resonance, induction, sp > sp2 > sp3, aromaticity, then solvation and sterics.",
+  "seen": [
+   "final AY20/21 5(a)",
+   "final AY21/22 2(c)",
+   "final AY23/24 2(a)",
+   "CA2 AY21/22 C(i)",
+   "CA2 AY23/24 2a"
+  ],
+  "key": "CA2 AY23/24 2a ranks α-H acidity amide < ester < ketone < β-diketone, from least to most acidic. CA1 AY24/25 2(1): solvation in water can reverse the intrinsic order."
+ },
+ {
+  "id": "base-vs-nucleophile",
+  "topic": "Qiao L1-2",
+  "family": "Explain",
+  "reagent": "Explain-type: basicity against nucleophilicity",
+  "change": "Rank nucleophiles",
+  "rule": "Basicity is thermodynamic (affinity for H+); nucleophilicity is kinetic (rate of attack on carbon). Bulky bases (t-BuO⁻, LDA) are strong bases but poor nucleophiles. In protic solvents nucleophilicity rises down a group (I⁻ > Br⁻ > Cl⁻; RS⁻ > RO⁻) because the larger ion is less solvated and more polarisable. Enolates are more nucleophilic than enamines, which beat enols, which beat alkenes.",
+  "seen": [
+   "final AY20/21 5(b)",
+   "CA1 AY23/24 2(1)",
+   "CA2 AY23/24 2b"
+  ],
+  "key": "CA1 AY23/24 2(1): carboxylate < tertiary alkoxide (sterics) < primary alkoxide < thiolate."
+ },
+ {
+  "id": "organometallic-formation",
+  "topic": "Qiao L1-2",
+  "family": "Organometallics",
+  "reagent": "Mg in dry Et2O (Grignard), or 2 Li (organolithium)",
+  "change": "R–Br → R–MgBr or R–Li: carbon turned from electrophile into nucleophile",
+  "rule": "Dry, aprotic conditions: any O–H, N–H or acidic C–H destroys the reagent (it is a strong base), and a C=O elsewhere in the same molecule is attacked.",
+  "ex": "CCCBr>>CCC[Mg]Br",
+  "exReagent": "Mg, Et2O",
+  "seen": [],
+  "reactants": [
+   "CCCBr"
+  ],
+  "products": [
+   "CC[CH2][Mg][Br]"
+  ]
+ },
+ {
+  "id": "li-halogen-exchange",
+  "topic": "Qiao L1-2",
+  "family": "Organometallics",
+  "reagent": "n-BuLi (or t-BuLi) on an aryl or vinyl bromide or iodide, low temperature",
+  "change": "Ar–Br → Ar–Li",
+  "rule": "Exchange runs towards the more stable carbanion (sp2 aryl rather than sp3 butyl). Then add an electrophile: CO2 gives ArCOOH, a carbonyl gives an alcohol.",
+  "ex": "Brc1ccccc1.CCCC[Li]>>[Li]c1ccccc1.CCCCBr",
+  "exReagent": "n-BuLi, THF, −78 °C",
+  "seen": [
+   "CA2 AY23/24 1 boxes 1–2"
+  ],
+  "reactants": [
+   "Brc1ccccc1",
+   "[Li][CH2]CCC"
+  ],
+  "products": [
+   "[Li][c]1ccccc1",
+   "CCCCBr"
+  ]
+ },
+ {
+  "id": "grignard-carbonyl",
+  "topic": "Qiao L1-2",
+  "family": "Nu → C=O",
+  "reagent": "RMgBr or RLi; then H3O+",
+  "change": "Formaldehyde → 1° alcohol; other aldehydes → 2°; ketones → 3°",
+  "rule": "1,2-addition to C=O (hard nucleophile). The new C–C bond is at the old carbonyl carbon.",
+  "ex": "CCC[Mg]Br.CC=O>>CCCC(C)O",
+  "exReagent": "Et2O; H3O+",
+  "seen": [
+   "final AY20/21 2(f)",
+   "final AY22/23 1(i)"
+  ],
+  "reactants": [
+   "CC[CH2][Mg][Br]",
+   "CC=O"
+  ],
+  "products": [
+   "CCCC(C)O"
+  ],
+  "cip": {
+   "CCCC(C)O": [
+    "3?"
+   ]
+  }
+ },
+ {
+  "id": "grignard-ester",
+  "topic": "Qiao L1-2",
+  "family": "Nu → C=O",
+  "reagent": "2 equivalents RMgBr on an ester; then H3O+",
+  "change": "Ester → 3° alcohol with two identical R groups",
+  "rule": "The first addition expels the alkoxide and gives a ketone, which is more reactive than the ester and adds a second R at once. One equivalent does not stop at the ketone.",
+  "ex": "CCOC(C)=O.C[Mg]Br>>CC(C)(C)O",
+  "exReagent": "MeMgBr (2 equiv); H3O+",
+  "seen": [
+   "CA2 AY21/22 A1"
+  ],
+  "reactants": [
+   "CCOC(C)=O",
+   "[CH3][Mg][Br]"
+  ],
+  "products": [
+   "CC(C)(C)O"
+  ]
+ },
+ {
+  "id": "grignard-co2",
+  "topic": "Qiao L1-2",
+  "family": "Nu → C=O",
+  "reagent": "RMgBr or RLi + CO2 (dry ice); then H3O+",
+  "change": "R–M → R–COOH: one more carbon",
+  "rule": "The carboxylate formed does not react further.",
+  "ex": "Br[Mg]c1ccccc1.O=C=O>>OC(=O)c1ccccc1",
+  "exReagent": "CO2; H3O+",
+  "seen": [
+   "final AY20/21 2(a)J",
+   "CA2 AY23/24 1 boxes 1–2"
+  ],
+  "reactants": [
+   "[Br][Mg][c]1ccccc1",
+   "O=C=O"
+  ],
+  "products": [
+   "O=C(O)c1ccccc1"
+  ]
+ },
+ {
+  "id": "weinreb-ketone",
+  "topic": "Qiao L1-2",
+  "family": "Nu → C=O",
+  "reagent": "RMgBr or RLi + Weinreb amide (N-methoxy-N-methylamide); then H3O+",
+  "change": "Amide → ketone, stopping there",
+  "rule": "The tetrahedral intermediate is held by chelation to the metal and collapses only on work-up, so the second addition cannot happen.",
+  "ex": "CC(=O)N(C)OC.CCC[Mg]Br>>CCCC(C)=O",
+  "exReagent": "Et2O; H3O+",
+  "seen": [],
+  "reactants": [
+   "CON(C)C(C)=O",
+   "CC[CH2][Mg][Br]"
+  ],
+  "products": [
+   "CCCC(C)=O"
+  ]
+ },
+ {
+  "id": "cuprate-conjugate",
+  "topic": "Qiao L1-2",
+  "family": "Nu → C=C–C=O",
+  "reagent": "R2CuLi (Gilman cuprate)",
+  "change": "R adds to the β-carbon of an enone",
+  "rule": "Soft organocuprates add 1,4; hard RLi and RMgBr add 1,2 to the C=O.",
+  "ex": "O=C1C=CCCC1.[Li+].C[Cu-]C>>CC1CCCC(=O)C1",
+  "exReagent": "Me2CuLi; H3O+",
+  "seen": [],
+  "reactants": [
+   "O=C1C=CCCC1",
+   "[Li+]",
+   "[CH3][Cu-][CH3]"
+  ],
+  "products": [
+   "CC1CCCC(=O)C1"
+  ],
+  "cip": {
+   "CC1CCCC(=O)C1": [
+    "1?"
+   ]
+  }
+ },
+ {
+  "id": "acetal",
+  "topic": "Qiao L3",
+  "family": "Nu → C=O",
+  "reagent": "ROH (or ethylene glycol), acid catalyst, remove water",
+  "change": "Aldehyde or ketone ⇌ acetal",
+  "rule": "Reversible and acid-catalysed: water removal drives it forward; H3O+ reverses it. Acetals survive base, nucleophiles, hydrides and Grignards, which makes them protecting groups.",
+  "ex": "CCC(C)=O.OCCO>>CCC1(C)OCCO1",
+  "exReagent": "TsOH, toluene, remove water",
+  "seen": [
+   "final AY20/21 4",
+   "final AY22/23 4(b)"
+  ],
+  "reactants": [
+   "CCC(C)=O",
+   "OCCO"
+  ],
+  "products": [
+   "CCC1(C)OCCO1"
+  ]
+ },
+ {
+  "id": "imine",
+  "topic": "Qiao L3",
+  "family": "Nu → C=O",
+  "reagent": "Primary amine RNH2, mild acid catalysis (about pH 4–5)",
+  "change": "C=O → C=N–R (imine) + H2O",
+  "rule": "Addition, then loss of water. Too much acid protonates the amine and stops it; too little fails to activate loss of OH. NH2OH gives an oxime; N2H4 gives a hydrazone.",
+  "ex": "CCC(C)=O.CN>>CCC(C)=NC",
+  "exReagent": "H+ (cat.)",
+  "seen": [
+   "CA2 AY22/23 m–n"
+  ],
+  "reactants": [
+   "CCC(C)=O",
+   "CN"
+  ],
+  "products": [
+   "CCC(C)=NC"
+  ]
+ },
+ {
+  "id": "enamine",
+  "topic": "Qiao L3",
+  "family": "Nu → C=O",
+  "reagent": "Secondary amine R2NH (pyrrolidine, morpholine), acid catalysis",
+  "change": "C=O → C=C–NR2 (enamine)",
+  "rule": "The iminium cannot lose N–H, so an α-H is lost instead. Enamines are neutral enolate equivalents that react at the α-carbon (Stork).",
+  "ex": "O=C1CCCCC1.C1CCNC1>>C1CCC(=CC1)N1CCCC1",
+  "exReagent": "TsOH, remove water",
+  "seen": [],
+  "reactants": [
+   "O=C1CCCCC1",
+   "C1CCNC1"
+  ],
+  "products": [
+   "C1=C(N2CCCC2)CCCC1"
+  ]
+ },
+ {
+  "id": "reductive-amination",
+  "topic": "Qiao L3",
+  "family": "Nu → C=O",
+  "reagent": "Amine + C=O, then NaBH3CN (or NaBH4)",
+  "change": "C=O → C–N: an amine",
+  "rule": "The imine or iminium forms and is reduced; NaBH3CN reduces iminium ions faster than ketones, so it can be present throughout. An amino ketone closes a ring: 6-aminohexan-2-one gives 2-methylpiperidine.",
+  "ex": "CC(=O)CCCCN>>CC1CCCCN1",
+  "exReagent": "H+ (cat.); NaBH4",
+  "seen": [
+   "final AY20/21 2(c)",
+   "final AY21/22 1(g)",
+   "final AY23/24 1(e)G",
+   "CA2 AY22/23 o–p"
+  ],
+  "reactants": [
+   "CC(=O)CCCCN"
+  ],
+  "products": [
+   "CC1CCCCN1"
+  ],
+  "cip": {
+   "CC1CCCCN1": [
+    "1?"
+   ]
+  }
+ },
+ {
+  "id": "wolff-kishner",
+  "topic": "Qiao L3",
+  "family": "Reduction",
+  "reagent": "N2H4, KOH, heat (ethylene glycol)",
+  "change": "C=O → CH2",
+  "rule": "Hydrazone, then base-promoted loss of N2. Basic conditions; compare Clemmensen (Zn(Hg), HCl), which does the same in acid. Use whichever the rest of the molecule survives.",
+  "ex": "CCC(=O)c1ccccc1>>CCCc1ccccc1",
+  "exReagent": "N2H4, KOH, heat",
+  "seen": [
+   "CA2 AY21/22 A5 box 4",
+   "CA2 AY22/23 e",
+   "final AY23/24 1(i)O"
+  ],
+  "reactants": [
+   "CCC(=O)c1ccccc1"
+  ],
+  "products": [
+   "CCCc1ccccc1"
+  ]
+ },
+ {
+  "id": "beckmann",
+  "topic": "Qiao L3",
+  "family": "1,2-shift to O or N",
+  "reagent": "NH2OH (oxime), then H2SO4 (or PCl5), heat",
+  "change": "Ketone → amide; cyclic ketone → lactam (ring grows by one N)",
+  "rule": "The group anti to the oxime OH migrates to N. Ketoximes mostly form with the larger group anti, so in practice the larger group (aryl, more substituted alkyl) ends up on N: acetophenone gives acetanilide; butanone gives N-ethylacetamide.",
+  "ex": "CC(=O)c1ccccc1>>CC(=O)Nc1ccccc1",
+  "exReagent": "NH2OH; H2SO4, heat",
+  "seen": [
+   "final AY20/21 2(d)O",
+   "final AY21/22 1(h)",
+   "CA2 AY22/23 f",
+   "CA2 AY23/24 1 box 3"
+  ],
+  "reactants": [
+   "CC(=O)c1ccccc1"
+  ],
+  "products": [
+   "CC(=O)Nc1ccccc1"
+  ]
+ },
+ {
+  "id": "baeyer-villiger",
+  "topic": "Qiao L3",
+  "family": "1,2-shift to O or N",
+  "reagent": "mCPBA (or another peracid)",
+  "change": "Ketone → ester; cyclic ketone → lactone (an O inserted next to the C=O)",
+  "rule": "The more substituted group migrates to O: 3° > 2° ≈ aryl > 1° > methyl. It migrates with its configuration kept (retention). Butanone gives ethyl acetate.",
+  "ex": "CCC(C)=O>>CCOC(C)=O",
+  "exReagent": "mCPBA",
+  "seen": [
+   "final AY21/22 1(d)E",
+   "final AY22/23 1(b)C",
+   "final AY23/24 1(c)D",
+   "CA2 AY21/22 A4",
+   "CA2 AY23/24 1 box 10"
+  ],
+  "reactants": [
+   "CCC(C)=O"
+  ],
+  "products": [
+   "CCOC(C)=O"
+  ]
+ },
+ {
+  "id": "haloform",
+  "topic": "Qiao L4",
+  "family": "Enolates",
+  "reagent": "Excess Br2 (or I2), NaOH",
+  "change": "Methyl ketone → carboxylate + CHBr3",
+  "rule": "Under base, each bromination makes the remaining H more acidic, so the CH3 is brominated three times; hydroxide then cleaves off CBr3⁻. I2/NaOH giving yellow CHI3 is the methyl-ketone test.",
+  "ex": "CC(C)=O>>CC(=O)[O-].BrC(Br)Br",
+  "exReagent": "Br2 (excess), NaOH",
+  "seen": [
+   "CA2 AY21/22 A3"
+  ],
+  "reactants": [
+   "CC(C)=O"
+  ],
+  "products": [
+   "CC(=O)[O-]",
+   "BrC(Br)Br"
+  ]
+ },
+ {
+  "id": "kinetic-enolate",
+  "topic": "Qiao L4",
+  "family": "Enolates",
+  "reagent": "LDA, THF, −78 °C; then R–X",
+  "change": "Alkylation at the less substituted α-carbon",
+  "rule": "Bulky, strong, irreversible base at low temperature removes the most accessible α-H: the kinetic enolate. R–X must suit SN2 (methyl, primary, allylic, benzylic).",
+  "ex": "CC1CCCCC1=O.CI>>CC1CCCC(C)C1=O",
+  "exReagent": "LDA, −78 °C; MeI",
+  "seen": [
+   "CA2 AY21/22 B(i)",
+   "CA2 AY21/22 B(ii)",
+   "CA2 AY21/22 B(iii)"
+  ],
+  "reactants": [
+   "CC1CCCCC1=O",
+   "CI"
+  ],
+  "products": [
+   "CC1CCCC(C)C1=O"
+  ],
+  "cip": {
+   "CC1CCCC(C)C1=O": [
+    "1?",
+    "5?"
+   ]
+  }
+ },
+ {
+  "id": "thermodynamic-enolate",
+  "topic": "Qiao L4",
+  "family": "Enolates",
+  "reagent": "NaOEt/EtOH (or NaH, room temperature): reversible conditions; then R–X",
+  "change": "Alkylation at the more substituted α-carbon",
+  "rule": "Equilibrating conditions favour the more substituted (more stable) enolate.",
+  "ex": "CC1CCCCC1=O.CI>>CC1(C)CCCCC1=O",
+  "exReagent": "NaOEt, EtOH; MeI",
+  "seen": [
+   "final AY22/23 1(b)B"
+  ],
+  "reactants": [
+   "CC1CCCCC1=O",
+   "CI"
+  ],
+  "products": [
+   "CC1(C)CCCCC1=O"
+  ]
+ },
+ {
+  "id": "alpha-halogenation-acid",
+  "topic": "Qiao L4",
+  "family": "Enolates",
+  "reagent": "Br2 (or Cl2) in AcOH",
+  "change": "One α-H → α-Br",
+  "rule": "Through the enol, which forms on the more substituted side, so halogen goes to the more substituted α-carbon. The product's enol forms more slowly, so it stops at one halogen (unlike the haloform reaction in base).",
+  "ex": "CC(=O)CC>>CC(=O)C(C)Br",
+  "exReagent": "Br2, AcOH",
+  "seen": [
+   "CA2 AY22/23 g",
+   "CA2 AY23/24 1 box 4"
+  ],
+  "key": "Keys put the halogen on the more substituted α-carbon.",
+  "reactants": [
+   "CCC(C)=O"
+  ],
+  "products": [
+   "CC(=O)C(C)Br"
+  ],
+  "cip": {
+   "CC(=O)C(C)Br": [
+    "3?"
+   ]
+  }
+ },
+ {
+  "id": "enolate-alkylation",
+  "topic": "Qiao L4",
+  "family": "Enolates",
+  "reagent": "LDA; then an SN2-reactive halide",
+  "change": "New C–C bond at the α-carbon",
+  "rule": "Make the enolate completely first (LDA), so it does not condense with unreacted ketone; then add R–X.",
+  "ex": "CC(C)=O.C=CCBr>>C=CCCC(C)=O",
+  "exReagent": "LDA; allyl bromide",
+  "seen": [],
+  "reactants": [
+   "CC(C)=O",
+   "C=CCBr"
+  ],
+  "products": [
+   "C=CCCC(C)=O"
+  ]
+ },
+ {
+  "id": "nitrile-alkylation",
+  "topic": "Qiao L4",
+  "family": "Enolates",
+  "reagent": "LDA on a nitrile; then R–X",
+  "change": "α-Alkylated nitrile",
+  "rule": "The α-H of a nitrile (pKa about 31) is removed by LDA just as a ketone's is.",
+  "ex": "CC#N.BrCc1ccccc1>>N#CCCc1ccccc1",
+  "exReagent": "LDA; BnBr",
+  "seen": [
+   "final AY22/23 1(l)Q"
+  ],
+  "reactants": [
+   "CC#N",
+   "BrCc1ccccc1"
+  ],
+  "products": [
+   "N#CCCc1ccccc1"
+  ]
+ },
+ {
+  "id": "malonic-ester",
+  "topic": "Qiao L4",
+  "family": "Enolates",
+  "reagent": "Diethyl malonate, NaOEt, R–X; then H3O+, heat",
+  "change": "R–X → R–CH2–COOH (a substituted acetic acid)",
+  "rule": "The doubly activated CH2 (pKa about 13) is alkylated once or twice; hydrolysis and heating then lose one CO2. A 1,4-dihalide alkylates twice and closes a cyclopentane.",
+  "ex": "CCOC(=O)CC(=O)OCC.BrCCCCBr>>OC(=O)C1CCCC1",
+  "exReagent": "NaOEt (2 equiv); H3O+, heat",
+  "seen": [
+   "CA2 AY22/23 k–l"
+  ],
+  "reactants": [
+   "CCOC(=O)CC(=O)OCC",
+   "BrCCCCBr"
+  ],
+  "products": [
+   "O=C(O)C1CCCC1"
+  ]
+ },
+ {
+  "id": "acetoacetic-ester",
+  "topic": "Qiao L4",
+  "family": "Enolates",
+  "reagent": "Ethyl acetoacetate, NaOEt, R–X; then NaOH; then H3O+, heat",
+  "change": "R–X → R–CH2–C(O)CH3 (a methyl ketone)",
+  "rule": "Alkylate between the two C=O groups, hydrolyse the ester, and the β-keto acid decarboxylates on heating.",
+  "ex": "CCOC(=O)CC(C)=O.C=CCBr>>C=CCCC(C)=O",
+  "exReagent": "NaOEt; allyl bromide; NaOH; H3O+, heat",
+  "seen": [
+   "CA2 AY23/24 3a",
+   "final AY20/21 2(b)"
+  ],
+  "reactants": [
+   "CCOC(=O)CC(C)=O",
+   "C=CCBr"
+  ],
+  "products": [
+   "C=CCCC(C)=O"
+  ]
+ },
+ {
+  "id": "decarboxylation",
+  "topic": "Qiao L4",
+  "family": "Enolates",
+  "reagent": "Heat (usually after acid hydrolysis)",
+  "change": "β-Keto acid or malonic acid → loses CO2",
+  "rule": "A six-membered cyclic transition state gives the enol, which tautomerises. Only acids with a C=O β to the COOH do this easily.",
+  "ex": "CC(=O)CC(=O)O>>CC(C)=O.O=C=O",
+  "exReagent": "heat",
+  "seen": [
+   "final AY20/21 2(b)",
+   "CA2 AY21/22 A5",
+   "CA2 AY22/23 k–l"
+  ],
+  "reactants": [
+   "CC(=O)CC(=O)O"
+  ],
+  "products": [
+   "CC(C)=O",
+   "O=C=O"
+  ]
+ },
+ {
+  "id": "selenoxide-elimination",
+  "topic": "Qiao L4",
+  "family": "Enolates",
+  "reagent": "PhSeCl (on the enolate or enol); then H2O2",
+  "change": "Ketone → α,β-unsaturated ketone",
+  "rule": "α-Selenation, oxidation to the selenoxide, then a syn elimination that puts in the C=C.",
+  "ex": "O=C1CCCCC1>>O=C1C=CCCC1",
+  "exReagent": "PhSeCl; H2O2",
+  "seen": [
+   "CA2 AY22/23 h"
+  ],
+  "reactants": [
+   "O=C1CCCCC1"
+  ],
+  "products": [
+   "O=C1C=CCCC1"
+  ]
+ },
+ {
+  "id": "aldol",
+  "topic": "Qiao L5-6",
+  "family": "Enolates",
+  "reagent": "NaOH or H3O+; heat for condensation",
+  "change": "Two carbonyls → β-hydroxy carbonyl (addition) → α,β-unsaturated carbonyl (condensation)",
+  "rule": "The enolate of one partner adds to the C=O of the other. Heating dehydrates (E1cB in base) to the conjugated enone.",
+  "ex": "CC=O.CC=O>>CC=CC=O",
+  "exReagent": "NaOH, heat",
+  "seen": [],
+  "reactants": [
+   "CC=O",
+   "CC=O"
+  ],
+  "products": [
+   "CC=CC=O"
+  ]
+ },
+ {
+  "id": "crossed-aldol",
+  "topic": "Qiao L5-6",
+  "family": "Enolates",
+  "reagent": "Aldehyde with no α-H (PhCHO, HCHO) + an enolisable ketone, NaOH",
+  "change": "Single crossed product (Claisen–Schmidt)",
+  "rule": "The partner with no α-H can only be the electrophile, and aldehydes are more electrophilic than ketones, so one product dominates. The conjugated E-enone forms.",
+  "ex": "O=Cc1ccccc1.CC(C)=O>>CC(=O)/C=C/c1ccccc1",
+  "exReagent": "NaOH, EtOH",
+  "seen": [
+   "final AY21/22 1(i)M",
+   "final AY23/24 1(h)K"
+  ],
+  "reactants": [
+   "O=Cc1ccccc1",
+   "CC(C)=O"
+  ],
+  "products": [
+   "CC(=O)/C=C/c1ccccc1"
+  ]
+ },
+ {
+  "id": "intramolecular-aldol",
+  "topic": "Qiao L5-6",
+  "family": "Enolates",
+  "reagent": "Dicarbonyl, NaOH or acid, heat",
+  "change": "Cyclic enone",
+  "rule": "Choose the enolate and C=O that close a five- or six-membered ring. Hexane-2,5-dione gives 3-methylcyclopent-2-enone; octane-2,7-dione gives 1-acetyl-2-methylcyclopentene.",
+  "ex": "CC(=O)CCCCC(C)=O>>CC(=O)C1=C(C)CCC1",
+  "exReagent": "NaOH, heat",
+  "seen": [
+   "final AY23/24 1(i)L",
+   "CA2 AY23/24 1 box 5"
+  ],
+  "key": "CA2 AY23/24 box 5 runs it backwards: identify the dialdehyde.",
+  "reactants": [
+   "CC(=O)CCCCC(C)=O"
+  ],
+  "products": [
+   "CC(=O)C1=C(C)CCC1"
+  ]
+ },
+ {
+  "id": "claisen",
+  "topic": "Qiao L5-6",
+  "family": "Enolates",
+  "reagent": "Ester, NaOEt (the same alkoxide as the ester), then H3O+",
+  "change": "Two esters → β-keto ester",
+  "rule": "The ester enolate attacks a second ester and EtO⁻ leaves. The product's doubly activated CH is deprotonated at once, which drives the equilibrium, so the ester needs two α-H. An ester with no α-H can only be the electrophile.",
+  "ex": "CCOC(C)=O.CCOC(C)=O>>CCOC(=O)CC(C)=O",
+  "exReagent": "NaOEt; H3O+",
+  "seen": [
+   "CA2 AY21/22 C(ii)"
+  ],
+  "reactants": [
+   "CCOC(C)=O",
+   "CCOC(C)=O"
+  ],
+  "products": [
+   "CCOC(=O)CC(C)=O"
+  ]
+ },
+ {
+  "id": "dieckmann",
+  "topic": "Qiao L5-6",
+  "family": "Enolates",
+  "reagent": "Diester, NaOEt; then H3O+",
+  "change": "Cyclic β-keto ester (intramolecular Claisen)",
+  "rule": "1,6-Diesters (adipates) give five-membered rings; 1,7-diesters give six-membered rings.",
+  "ex": "CCOC(=O)CCCCC(=O)OCC>>CCOC(=O)C1CCCC1=O",
+  "exReagent": "NaOEt; H3O+",
+  "seen": [
+   "CA2 AY21/22 A5 box 1",
+   "CA2 AY22/23 B ring A",
+   "CA2 AY23/24 1 box 7"
+  ],
+  "key": "CA2 AY22/23 asks for the retro-Dieckmann disconnection.",
+  "reactants": [
+   "CCOC(=O)CCCCC(=O)OCC"
+  ],
+  "products": [
+   "CCOC(=O)C1CCCC1=O"
+  ],
+  "cip": {
+   "CCOC(=O)C1CCCC1=O": [
+    "5?"
+   ]
+  }
+ },
+ {
+  "id": "knoevenagel",
+  "topic": "Qiao L5-6",
+  "family": "Enolates",
+  "reagent": "Aldehyde + active methylene compound (malonate, cyanoacetate), weak base (piperidine)",
+  "change": "Alkylidene malonate (C=C)",
+  "rule": "An aldol condensation with a very acidic CH2, so a weak amine base suffices and dehydration follows at once.",
+  "ex": "O=Cc1ccccc1.CCOC(=O)CC(=O)OCC>>CCOC(=O)C(=Cc1ccccc1)C(=O)OCC",
+  "exReagent": "piperidine",
+  "seen": [
+   "final AY22/23 1(k)P"
+  ],
+  "reactants": [
+   "O=Cc1ccccc1",
+   "CCOC(=O)CC(=O)OCC"
+  ],
+  "products": [
+   "CCOC(=O)C(=Cc1ccccc1)C(=O)OCC"
+  ]
+ },
+ {
+  "id": "henry",
+  "topic": "Qiao L5-6",
+  "family": "Enolates",
+  "reagent": "Nitroalkane + aldehyde, base (NaOEt)",
+  "change": "β-Nitro alcohol, then nitroalkene",
+  "rule": "The nitronate (pKa of CH3NO2 about 10) adds like an enolate; loss of water gives the conjugated nitroalkene.",
+  "ex": "C[N+](=O)[O-].CC=O>>C/C=C/[N+](=O)[O-]",
+  "exReagent": "NaOEt",
+  "seen": [
+   "CA2 AY23/24 3b"
+  ],
+  "reactants": [
+   "C[N+](=O)[O-]",
+   "CC=O"
+  ],
+  "products": [
+   "C/C=C/[N+](=O)[O-]"
+  ]
+ },
+ {
+  "id": "mannich",
+  "topic": "Qiao L5-6",
+  "family": "Enolates",
+  "reagent": "Ketone + CH2O + secondary amine (or the iminium CH2=NMe2+), mild acid",
+  "change": "β-Amino ketone",
+  "rule": "The amine and formaldehyde make an iminium ion, which the enol attacks at its carbon.",
+  "ex": "CC(C)=O.C=[N+](C)C>>CN(C)CCC(C)=O",
+  "exReagent": "AcOH",
+  "seen": [
+   "CA2 AY21/22 A6",
+   "CA2 AY22/23 o–p"
+  ],
+  "reactants": [
+   "CC(C)=O",
+   "C=[N+](C)C"
+  ],
+  "products": [
+   "CC(=O)CCN(C)C"
+  ]
+ },
+ {
+  "id": "michael",
+  "topic": "Qiao L5-6",
+  "family": "Nu → C=C–C=O",
+  "reagent": "Stabilised (soft) enolate: malonate, β-keto ester, cyanoacetone; base",
+  "change": "1,5-Dicarbonyl: the nucleophile adds at the β-carbon",
+  "rule": "Soft, stabilised nucleophiles add 1,4. Hard ones (RLi, RMgBr, LiAlH4) add 1,2 to the C=O.",
+  "ex": "O=C1C=CCCC1.CCOC(=O)CC(=O)OCC>>CCOC(=O)C(C1CCCC(=O)C1)C(=O)OCC",
+  "exReagent": "NaOEt, EtOH",
+  "seen": [
+   "CA2 AY22/23 i–j"
+  ],
+  "reactants": [
+   "O=C1C=CCCC1",
+   "CCOC(=O)CC(=O)OCC"
+  ],
+  "products": [
+   "CCOC(=O)C(C(=O)OCC)C1CCCC(=O)C1"
+  ],
+  "cip": {
+   "CCOC(=O)C(C(=O)OCC)C1CCCC(=O)C1": [
+    "6?"
+   ]
+  }
+ },
+ {
+  "id": "hetero-michael",
+  "topic": "Qiao L5-6",
+  "family": "Nu → C=C–C=O",
+  "reagent": "Amine (R2NH), thiol or thiolate (RS⁻), nitronate",
+  "change": "β-Amino, β-thio or β-nitroalkyl carbonyl",
+  "rule": "Heteroatom nucleophiles add 1,4 to enones: aza-, thia- and nitro-Michael additions.",
+  "ex": "O=C1C=CCCC1.CNC>>CN(C)C1CCCC(=O)C1",
+  "exReagent": "HNMe2",
+  "seen": [
+   "CA2 AY22/23 i–j",
+   "final AY23/24 1(i)N"
+  ],
+  "reactants": [
+   "O=C1C=CCCC1",
+   "CNC"
+  ],
+  "products": [
+   "CN(C)C1CCCC(=O)C1"
+  ],
+  "cip": {
+   "CN(C)C1CCCC(=O)C1": [
+    "3?"
+   ]
+  }
+ },
+ {
+  "id": "cyanide-conjugate",
+  "topic": "Qiao L5-6",
+  "family": "Nu → C=C–C=O",
+  "reagent": "NaCN (or KCN) on an enone",
+  "change": "β-Cyano ketone",
+  "rule": "The lecture map shows cyanide adding 1,4 to cyclohexenone.",
+  "ex": "O=C1C=CCCC1>>N#CC1CCCC(=O)C1",
+  "exReagent": "NaCN",
+  "seen": [
+   "CA2 AY23/24 1 box 6"
+  ],
+  "flag": "The CA2 AY23/24 key adds cyanide 1,4 to an enal. With aldehydes, cyanide usually adds 1,2 (cyanohydrin). Follow the lecture for enones and treat enals with care.",
+  "reactants": [
+   "O=C1C=CCCC1"
+  ],
+  "products": [
+   "N#CC1CCCC(=O)C1"
+  ],
+  "cip": {
+   "N#CC1CCCC(=O)C1": [
+    "2?"
+   ]
+  }
+ },
+ {
+  "id": "nucleophilic-epoxidation",
+  "topic": "Qiao L5-6",
+  "family": "Nu → C=C–C=O",
+  "reagent": "H2O2, NaOH (HOO⁻)",
+  "change": "Enone → α,β-epoxy ketone",
+  "rule": "HOO⁻ adds 1,4, and the enolate displaces OH⁻ from the O–O bond to close the epoxide. Electron-poor alkenes need this; mCPBA prefers electron-rich alkenes.",
+  "ex": "O=C1C=CCCC1>>O=C1CCCC2OC12",
+  "exReagent": "H2O2, NaOH",
+  "seen": [
+   "CA2 AY23/24 1 box 9"
+  ],
+  "reactants": [
+   "O=C1C=CCCC1"
+  ],
+  "products": [
+   "O=C1CCCC2OC12"
+  ],
+  "cip": {
+   "O=C1CCCC2OC12": [
+    "5?",
+    "7?"
+   ]
+  }
+ },
+ {
+  "id": "robinson",
+  "topic": "Qiao L5-6",
+  "family": "Nu → C=C–C=O",
+  "reagent": "Ketone (or β-dicarbonyl) + methyl vinyl ketone, base, heat",
+  "change": "New cyclohexenone ring fused on (annulation)",
+  "rule": "Michael addition, then intramolecular aldol condensation. As a 10-mark mechanism: enolate formation, Michael addition, proton transfer, second enolate, ring-closing aldol, dehydration (E1cB).",
+  "ex": "O=C1CCCCC1.C=CC(C)=O>>O=C1CCC2CCCCC2=C1",
+  "exReagent": "NaOEt, EtOH, heat",
+  "seen": [
+   "final AY21/22 5",
+   "final AY23/24 5",
+   "CA2 AY22/23 B ring B",
+   "CA2 AY23/24 1 box 8"
+  ],
+  "key": "A recurring 10-mark mechanism in the finals; CA2 asks for the retro-Robinson disconnection.",
+  "reactants": [
+   "O=C1CCCCC1",
+   "C=CC(C)=O"
+  ],
+  "products": [
+   "O=C1C=C2CCCCC2CC1"
+  ],
+  "cip": {
+   "O=C1C=C2CCCCC2CC1": [
+    "4?"
+   ]
+  }
+ },
+ {
+  "id": "hard-soft-addition",
+  "topic": "Qiao L5-6",
+  "family": "Explain",
+  "reagent": "Explain-type: 1,2 against 1,4 addition",
+  "change": "Predict where a nucleophile adds to an enone",
+  "rule": "Hard, reactive, charge-dense nucleophiles (RLi, RMgBr, LiAlH4, NaBH4 with CeCl3) add 1,2 to the C=O under kinetic control. Soft or stabilised ones (R2CuLi, malonate and β-keto ester enolates, amines, thiols, CN⁻, HOO⁻) add 1,4 to the β-carbon.",
+  "seen": [
+   "CA2 AY22/23 i–j",
+   "CA2 AY23/24 1 box 6"
+  ]
+ },
+ {
+  "id": "wittig",
+  "topic": "Qiao L7",
+  "family": "Nu → C=O",
+  "reagent": "Ph3P=CHR (from Ph3P + RCH2Br, then BuLi)",
+  "change": "C=O → C=CHR",
+  "rule": "The new C=C sits exactly where the C=O was. Non-stabilised ylides (R = alkyl) give mainly the Z alkene; stabilised ylides (R = CO2Et, COR) give mainly E. The driving force is the strong P=O bond in Ph3P=O.",
+  "ex": "O=C1CCCCC1.C=P(c1ccccc1)(c1ccccc1)c1ccccc1>>C=C1CCCCC1",
+  "exReagent": "Ph3P=CH2",
+  "seen": [
+   "final AY20/21 2(e)P",
+   "final AY21/22 1(j)",
+   "final AY23/24 1(j)P"
+  ],
+  "reactants": [
+   "O=C1CCCCC1",
+   "C=P(c1ccccc1)(c1ccccc1)c1ccccc1"
+  ],
+  "products": [
+   "C=C1CCCCC1"
+  ]
+ },
+ {
+  "id": "hwe",
+  "topic": "Qiao L7",
+  "family": "Nu → C=O",
+  "reagent": "(EtO)2P(O)CH2CO2Et, NaH",
+  "change": "Aldehyde → E-α,β-unsaturated ester",
+  "rule": "Phosphonate carbanion (stabilised): E selective. The phosphate by-product is water-soluble, unlike Ph3P=O.",
+  "ex": "O=Cc1ccccc1.CCOC(=O)CP(=O)(OCC)OCC>>CCOC(=O)/C=C/c1ccccc1",
+  "exReagent": "NaH, THF",
+  "seen": [
+   "final AY22/23 3(a)",
+   "final AY22/23 3(b)"
+  ],
+  "key": "Final AY22/23 3(a): the phosphonate α-H is more acidic than the Wittig salt's, because the ester stabilises the carbanion.",
+  "flag": "That holds against a non-stabilised salt such as Ph3P+CH3 (pKa in DMSO about 22, phosphonate about 19). Against an ester-stabilised phosphonium salt (about 9), the order reverses. These numbers are from memory, not a source I checked tonight; check which salt the question compared.",
+  "reactants": [
+   "O=Cc1ccccc1",
+   "CCOC(=O)CP(=O)(OCC)OCC"
+  ],
+  "products": [
+   "CCOC(=O)/C=C/c1ccccc1"
+  ]
+ },
+ {
+  "id": "corey-chaykovsky",
+  "topic": "Qiao L7",
+  "family": "Nu → C=O",
+  "reagent": "Me3S+ I⁻ with a strong base (dimethylsulfonium methylide)",
+  "change": "Ketone or aldehyde → epoxide (one more carbon)",
+  "rule": "The ylide adds to C=O and Me2S leaves, closing the ring. The epoxide is then often opened by a Grignard at the less hindered CH2.",
+  "ex": "O=C1CCCCC1>>C1CCC2(CC1)CO2",
+  "exReagent": "Me3S+ I⁻, NaH, DMSO",
+  "seen": [
+   "final AY20/21 2(f)Q",
+   "final AY22/23 1(i)"
+  ],
+  "reactants": [
+   "O=C1CCCCC1"
+  ],
+  "products": [
+   "C1CCC2(CC1)CO2"
+  ]
+ },
+ {
+  "id": "dithiane",
+  "topic": "Qiao L7",
+  "family": "Umpolung",
+  "reagent": "1,3-Dithiane, n-BuLi; then R–X; then HgCl2, H2O (or Raney Ni)",
+  "change": "Acyl anion equivalent: R–X → R–CHO (or R–C(O)–R′), or R–CH3 with Raney Ni",
+  "rule": "The C–H between the two S atoms (pKa about 31) is deprotonated, reversing the normal polarity of a carbonyl carbon (umpolung). HgCl2 hydrolyses back to C=O; Raney Ni removes both S and gives CH2.",
+  "ex": "C1CSCSC1.CCCBr>>CCCC1SCCCS1",
+  "exReagent": "n-BuLi; 1-bromopropane",
+  "seen": [
+   "final AY21/22 1(k)",
+   "final AY22/23 1(j)"
+  ],
+  "reactants": [
+   "C1CSCSC1",
+   "CCCBr"
+  ],
+  "products": [
+   "CCCC1SCCCS1"
+  ]
+ },
+ {
+  "id": "dithiane-hydrolysis",
+  "topic": "Qiao L7",
+  "family": "Umpolung",
+  "reagent": "HgCl2, H2O (MeCN)",
+  "change": "Dithiane → aldehyde or ketone",
+  "rule": "Hg2+ binds the sulfur atoms and frees the carbonyl.",
+  "ex": "CCCC1SCCCS1>>CCCC=O",
+  "exReagent": "HgCl2, H2O",
+  "seen": [
+   "final AY21/22 1(k)"
+  ],
+  "reactants": [
+   "CCCC1SCCCS1"
+  ],
+  "products": [
+   "CCCC=O"
+  ]
+ },
+ {
+  "id": "stork-enamine",
+  "topic": "Qiao L7",
+  "family": "Nu → C=C–C=O",
+  "reagent": "Enamine + Michael acceptor (or reactive alkyl halide); then H3O+",
+  "change": "α-Substituted ketone",
+  "rule": "The neutral enamine reacts at its α-carbon like an enolate, but monoalkylates cleanly; hydrolysis gives back the C=O.",
+  "ex": "C1CCC(=CC1)N1CCCC1.C=CC(C)=O>>CC(=O)CCC1CCCCC1=O",
+  "exReagent": "then H3O+",
+  "seen": [],
+  "reactants": [
+   "C1=C(N2CCCC2)CCCC1",
+   "C=CC(C)=O"
+  ],
+  "products": [
+   "CC(=O)CCC1CCCCC1=O"
+  ],
+  "cip": {
+   "CC(=O)CCC1CCCCC1=O": [
+    "5?"
+   ]
+  }
+ },
+ {
+  "id": "tin-hydride",
+  "topic": "Qiao L8",
+  "family": "Radical",
+  "reagent": "Bu3SnH, AIBN (initiator), heat",
+  "change": "R–Br (or R–I) → R–H",
+  "rule": "Radical chain: AIBN gives initiating radicals; Bu3Sn• takes the halogen; R• takes H from Bu3SnH and regenerates Bu3Sn•.",
+  "ex": "BrC1CCCCC1>>C1CCCCC1",
+  "exReagent": "Bu3SnH, AIBN",
+  "seen": [],
+  "reactants": [
+   "BrC1CCCCC1"
+  ],
+  "products": [
+   "C1CCCCC1"
+  ]
+ },
+ {
+  "id": "giese",
+  "topic": "Qiao L8",
+  "family": "Radical",
+  "reagent": "R–X + Bu3SnH, AIBN + an electron-poor alkene (acrylonitrile, acrylate)",
+  "change": "R–CH2–CH2–EWG: a new C–C bond",
+  "rule": "The nucleophilic alkyl radical adds to the end of the electron-poor alkene before it can take H from Bu3SnH; the new radical next to the EWG then takes H.",
+  "ex": "BrC1CCCCC1.C=CC#N>>N#CCCC1CCCCC1",
+  "exReagent": "Bu3SnH, AIBN",
+  "seen": [
+   "final AY22/23 1(m)R",
+   "final AY23/24 1(k)R"
+  ],
+  "key": "Final AY23/24 asks you to identify acrylonitrile from the product.",
+  "reactants": [
+   "BrC1CCCCC1",
+   "C=CC#N"
+  ],
+  "products": [
+   "N#CCCC1CCCCC1"
+  ]
+ },
+ {
+  "id": "radical-stability",
+  "topic": "Qiao L8",
+  "family": "Explain",
+  "reagent": "Explain-type: rank radicals",
+  "change": "Order radical stability",
+  "rule": "3° > 2° > 1° > methyl (hyperconjugation); allylic and benzylic radicals are stabilised further by resonance. The more stable radical forms faster, which is what sets selectivity in radical reactions.",
+  "seen": [
+   "final AY21/22 2(b)",
+   "final AY23/24 2(b)"
+  ]
+ },
+ {
+  "id": "hbr-peroxide",
+  "topic": "Qiao L8",
+  "family": "Radical",
+  "reagent": "HBr with peroxides (ROOR) or light",
+  "change": "Alkene → anti-Markovnikov alkyl bromide",
+  "rule": "Br• adds to the less substituted carbon so that the more stable radical forms; that radical then takes H from HBr.",
+  "ex": "CC=C>>CCCBr",
+  "exReagent": "HBr, ROOR",
+  "seen": [],
+  "reactants": [
+   "C=CC"
+  ],
+  "products": [
+   "CCCBr"
+  ]
+ },
+ {
+  "id": "nbs-allylic",
+  "topic": "Qiao L8",
+  "family": "Radical",
+  "reagent": "NBS, light or a radical initiator, CCl4",
+  "change": "Allylic (or benzylic) C–H → C–Br",
+  "rule": "NBS keeps Br2 at a low level, so the radical substitution at the weak allylic C–H wins over addition to the C=C.",
+  "ex": "C1=CCCCC1>>BrC1CCCC=C1",
+  "exReagent": "NBS, hν",
+  "seen": [],
+  "reactants": [
+   "C1=CCCCC1"
+  ],
+  "products": [
+   "BrC1C=CCCC1"
+  ],
+  "cip": {
+   "BrC1C=CCCC1": [
+    "1?"
+   ]
+  }
+ },
+ {
+  "id": "kharasch",
+  "topic": "Qiao L8",
+  "family": "Radical",
+  "reagent": "CCl4, light (or peroxide)",
+  "change": "Alkene + CCl4 → Cl and CCl3 added across the C=C",
+  "rule": "•CCl3 adds to the less substituted carbon; the radical formed takes Cl from CCl4 and passes the chain on.",
+  "ex": "CCCCC=C>>CCCCC(Cl)CC(Cl)(Cl)Cl",
+  "exReagent": "CCl4, hν",
+  "seen": [
+   "final AY20/21 2(g)R"
+  ],
+  "reactants": [
+   "C=CCCCC"
+  ],
+  "products": [
+   "CCCCC(Cl)CC(Cl)(Cl)Cl"
+  ],
+  "cip": {
+   "CCCCC(Cl)CC(Cl)(Cl)Cl": [
+    "4?"
+   ]
+  }
+ },
+ {
+  "id": "cumene-process",
+  "topic": "Qiao L8",
+  "family": "Radical",
+  "reagent": "O2 (radical autoxidation, initiator); then H3O+",
+  "change": "Cumene → phenol + acetone",
+  "rule": "The benzylic C–H is abstracted, O2 traps the radical, and the chain makes cumene hydroperoxide. Acid then triggers a rearrangement in which phenyl migrates to O.",
+  "ex": "CC(C)c1ccccc1>>Oc1ccccc1.CC(C)=O",
+  "exReagent": "O2, initiator; H3O+",
+  "seen": [
+   "final AY21/22 1(l)S–T"
+  ],
+  "reactants": [
+   "CC(C)c1ccccc1"
+  ],
+  "products": [
+   "Oc1ccccc1",
+   "CC(C)=O"
+  ]
+ },
+ {
+  "id": "acetal-protection",
+  "topic": "Qiao L9",
+  "family": "Protecting group",
+  "reagent": "Ethylene glycol, TsOH (remove water); later H3O+",
+  "change": "Protect a ketone or aldehyde while another group reacts",
+  "rule": "The cyclic acetal survives Grignards, LiAlH4 and base, so you can react an ester or halide elsewhere in the molecule; aqueous acid removes it. Use it whenever a Grignard would otherwise attack a C=O in its own molecule.",
+  "ex": "CCOC(=O)CCC(C)=O.OCCO>>CCOC(=O)CCC1(C)OCCO1",
+  "exReagent": "TsOH, toluene",
+  "seen": [
+   "final AY20/21 4",
+   "final AY22/23 4(a)",
+   "final AY22/23 4(b)"
+  ],
+  "key": "Final AY22/23 4(a) asks you to criticise a route in which a Grignard meets an unprotected ketone.",
+  "reactants": [
+   "CCOC(=O)CCC(C)=O",
+   "OCCO"
+  ],
+  "products": [
+   "CCOC(=O)CCC1(C)OCCO1"
+  ]
+ },
+ {
+  "id": "silyl-ether",
+  "topic": "Qiao L9",
+  "family": "Protecting group",
+  "reagent": "TBSCl, imidazole, DMF; removed with TBAF (F⁻) or acid",
+  "change": "R–OH → R–OTBS",
+  "rule": "Bulky, so a primary OH reacts faster than a secondary one. Stable to base, Grignards and most oxidants; fluoride removes it because the Si–F bond is very strong.",
+  "ex": "OCCCC(C)O>>CC(O)CCCO[Si](C)(C)C(C)(C)C",
+  "exReagent": "TBSCl (1 equiv), imidazole",
+  "seen": [
+   "final AY22/23 1(o)T"
+  ],
+  "reactants": [
+   "CC(O)CCCO"
+  ],
+  "products": [
+   "CC(O)CCCO[Si](C)(C)C(C)(C)C"
+  ],
+  "cip": {
+   "CC(O)CCCO[Si](C)(C)C(C)(C)C": [
+    "1?"
+   ]
+  }
+ },
+ {
+  "id": "benzyl-ether",
+  "topic": "Qiao L9",
+  "family": "Protecting group",
+  "reagent": "Put on with NaH, BnBr; taken off with H2, Pd/C",
+  "change": "R–OBn → R–OH (hydrogenolysis), giving toluene",
+  "rule": "Stable to acid, base and most reagents. Hydrogenolysis cuts the benzylic C–O bond and leaves the alcohol. The same H2/Pd-C also reduces C=C bonds.",
+  "ex": "CCCCOCc1ccccc1>>CCCCO.Cc1ccccc1",
+  "exReagent": "H2, Pd/C",
+  "seen": [
+   "final AY20/21 2(h)S",
+   "final AY22/23 1(n)S"
+  ],
+  "flag": "The keys draw hydrogenolysis inconsistently: OBn → H instead of OH, an alkene kept under H2/Pd-C, a TMS ether cleaved. The correct outcome is R–OH, with any C=C reduced as well.",
+  "reactants": [
+   "CCCCOCc1ccccc1"
+  ],
+  "products": [
+   "CCCCO",
+   "Cc1ccccc1"
+  ]
+ },
+ {
+  "id": "thp-ether",
+  "topic": "Qiao L9",
+  "family": "Protecting group",
+  "reagent": "Dihydropyran (DHP), TsOH; removed with H3O+",
+  "change": "R–OH → R–OTHP (an acetal)",
+  "rule": "An acetal, so stable to base and nucleophiles and removed by aqueous acid. Creates a new stereocentre, giving diastereomers.",
+  "ex": "CCCCO.C1=COCCC1>>CCCCOC1CCCCO1",
+  "exReagent": "DHP, TsOH",
+  "seen": [],
+  "reactants": [
+   "CCCCO",
+   "C1=COCCC1"
+  ],
+  "products": [
+   "CCCCOC1CCCCO1"
+  ],
+  "cip": {
+   "CCCCOC1CCCCO1": [
+    "5?"
+   ]
+  }
  }
 ]

@@ -302,3 +302,513 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Rule:** Syn epoxidation, then anti opening by water: overall anti dihydroxylation. Compare OsO4, which gives the syn diol.
 - **Example** (mCPBA; NaOH, H2O): `CC1=CCCCC1>>C[C@]1(O)CCCC[C@@H]1O` — ring relation checked: trans
 - **Seen:** CA1 AY22/23 3
+
+## Ito 5
+
+### hydride-ladder — Explain-type: which hydride reduces what (Ito's table)
+- **Change:** Choose a reducing agent for one group in the presence of another
+- **Rule:** LiAlH4 reduces almost everything: aldehydes, ketones, esters and acids to alcohols, amides and nitriles to amines. NaBH4 reduces aldehydes, ketones and imines, but not esters, acids or amides. NaBH3CN reduces only imines and iminium ions. DIBAL-H stops esters (and nitriles) at the aldehyde at low temperature. BH3 is electrophilic: it reduces acids and amides fastest, and also aldehydes and ketones, but esters only slowly. Nucleophilic hydrides prefer electron-poor carbonyls; BH3 prefers electron-rich ones.
+- **Seen:** final AY20/21 3(a), final AY20/21 3(b), final AY20/21 3(c), final AY21/22 2(a)i, final AY23/24 1(a)A–B
+
+### nabh4 — NaBH4, MeOH or EtOH
+- **Change:** Aldehyde → 1° alcohol; ketone → 2° alcohol
+- **Rule:** Leaves esters, acids and amides untouched. A γ-keto ester reduced at the ketone closes to a γ-lactone, because the new OH attacks the ester.
+- **Example** (NaBH4, MeOH): `CCOC(=O)CCC(C)=O>>CC1CCC(=O)O1`
+- **Seen:** final AY20/21 3(b), final AY21/22 1(a)A
+
+### lialh4 — LiAlH4, dry Et2O or THF; then H3O+
+- **Change:** Esters and acids → 1° alcohols; amides → amines; nitriles → amines
+- **Rule:** Strong and unselective; never in protic solvents. An amide loses its C=O oxygen entirely (C=O → CH2), giving the amine.
+- **Example** (LiAlH4; H3O+): `CC(=O)N(C)C>>CCN(C)C`
+- **Seen:** final AY21/22 1(b)B, final AY23/24 1(a)A
+
+### lialh4-acid-ester — LiAlH4 on a molecule with both an acid and an ester
+- **Change:** Both → CH2OH
+- **Rule:** LiAlH4 reduces both. Compare LiBH4 (ester only) and BH3 (acid only).
+- **Example** (LiAlH4; H3O+): `OC(=O)CCCC(=O)OC>>OCCCCCO`
+- **Seen:** final AY23/24 1(a)A
+
+### libh4 — LiBH4, THF
+- **Change:** Ester → 1° alcohol, with a carboxylic acid left alone
+- **Rule:** Stronger than NaBH4 (Li+ activates the C=O), so esters react; the acid is just deprotonated to the carboxylate, which is not reduced.
+- **Example** (LiBH4): `OC(=O)CCCC(=O)OC>>OC(=O)CCCCO`
+- **Seen:** final AY23/24 1(a)B
+
+### bh3-acid — BH3·THF
+- **Change:** Carboxylic acid → 1° alcohol, with an ester left alone
+- **Rule:** The acid reacts with BH3 first to form an acyloxyborane, which is reduced fast. Esters react only slowly.
+- **Example** (BH3·THF): `OC(=O)CCCC(=O)OC>>COC(=O)CCCCO`
+- **Seen:** final AY20/21 3(a), final AY21/22 1(b)B
+- **Flag:** Final AY20/21 3(a) key: BH3 reduces the COOH and leaves a CHO. Ito's own table marks BH3 as reducing aldehydes too, so the key leans on 'acids react fastest'. The final AY21/22 1(b) key has BH3 reduce an amide but spare a ketone, which is also doubtful. In the exam, follow the key's pattern: BH3 goes for the acid (or amide).
+
+### dibal — DIBAL-H (1 equiv), −78 °C; then H3O+
+- **Change:** Ester → aldehyde (also nitrile → aldehyde, Weinreb amide → aldehyde)
+- **Rule:** At −78 °C the tetrahedral aluminium intermediate does not collapse until work-up, so a second hydride cannot add. With excess or when warmer it gives the alcohol, and any aldehyde already present goes to the alcohol.
+- **Example** (DIBAL-H, −78 °C; H3O+): `CCOC(=O)c1ccccc1>>O=Cc1ccccc1`
+- **Seen:** final AY20/21 3(c)
+- **Key:** Final AY20/21 3(c): the ester goes to CHO while an existing CHO goes to CH2OH.
+
+### small-hydride-axial — NaBH4 or LiAlH4 on a cyclohexanone
+- **Change:** Mainly the equatorial alcohol
+- **Rule:** Small hydrides attack from the axial direction, which avoids torsional strain with the neighbouring axial H, so the OH ends up equatorial: 4-tert-butylcyclohexanone gives mainly trans-4-tert-butylcyclohexanol (86:14 with NaBH4 in Ito's notes).
+- **Example** (NaBH4): `CC(C)(C)C1CCC(=O)CC1>>CC(C)(C)[C@H]1CC[C@H](O)CC1` — ring relation checked: trans
+
+### bulky-hydride-equatorial — Bulky hydride (LiBEt3H in Ito's notes; L-Selectride) on a cyclohexanone
+- **Change:** Mainly the axial alcohol
+- **Rule:** A bulky hydride is blocked from the axial approach by the 3,5-axial H atoms, so it attacks equatorially and the OH ends up axial: 4-tert-butylcyclohexanone gives cis-4-tert-butylcyclohexanol (96:4 with LiBEt3H in Ito's notes).
+- **Example** (LiBEt3H): `CC(C)(C)C1CCC(=O)CC1>>CC(C)(C)[C@H]1CC[C@@H](O)CC1` — ring relation checked: cis
+- **Seen:** final AY20/21 3(e), final AY21/22 1(f)H
+- **Key:** Follow Ito's notes: LiBEt3H counts as bulky and gives the axial (cis) alcohol.
+
+### norbornanone — NaBH4 on norbornan-2-one (bicyclic ketone)
+- **Change:** endo alcohol
+- **Rule:** The exo face is less hindered (the endo face sits under the two-carbon bridge), so hydride arrives exo and the OH ends up endo.
+- **Example** (NaBH4): `O=C1CC2CCC1C2>>OC1CC2CCC1C2`
+- **Seen:** final AY22/23 1(a)A
+
+### enone-reduction — Hydride on an α,β-unsaturated ketone
+- **Change:** Allylic alcohol (1,2) or saturated alcohol (1,4 then 1,2)
+- **Rule:** Ito's notes on cyclohexenone: LiAlH4 (hard) gives the allylic alcohol, 85:15. NaBH4 (soft) gives only the saturated alcohol, 0:100: it adds 1,4 first, then reduces the ketone. NaBH4 with CeCl3 (Luche) gives the allylic alcohol.
+- **Example** (NaBH4): `O=C1C=CCCC1>>OC1CCCCC1`
+- **Seen:** final AY22/23 1(h)J, final AY23/24 1(i)M
+- **Key:** Follow Ito's numbers. In the lab, NaBH4 on cyclohexenone gives a mixture; the notes' 0:100 is the version that scores.
+
+### catalytic-hydrogenation — H2, Pd/C
+- **Change:** C=C and C≡C → alkane; leaves C=O and the benzene ring
+- **Rule:** Syn addition of H2 across the face that binds the catalyst. It also removes benzyl ethers (hydrogenolysis) and reduces NO2 to NH2. Lindlar's catalyst stops alkynes at the Z alkene.
+- **Example** (H2, Pd/C): `CC(=O)/C=C/c1ccccc1>>CC(=O)CCc1ccccc1`
+- **Seen:** final AY23/24 1(j)Q
+
+### birch-edg — Li (or Na), liquid NH3, EtOH
+- **Change:** Benzene ring with an EDG → 1,4-cyclohexadiene, EDG on a C=C
+- **Rule:** Electron transfer and protonation at the ring positions ortho and meta to the EDG (OMe, NMe2, alkyl), so the EDG stays on an sp2 carbon. An anisole product is an enol ether: mild H3O+ gives the β,γ-enone, strong acid the conjugated cyclohex-2-enone.
+- **Example** (Li, NH3(l), EtOH): `COc1ccccc1>>COC1=CCC=CC1`
+- **Seen:** final AY21/22 1(e)F, final AY22/23 1(e)G, final AY23/24 1(b)C
+
+### birch-ewg — Li (or Na), liquid NH3, EtOH
+- **Change:** Benzene ring with an EWG → 1,4-cyclohexadiene, EWG on the sp3 carbon
+- **Rule:** Ipso–para reduction: the EWG (CO2H, CO2R) ends up on a CH carbon, not on a double bond. Compare EDGs, which stay on the double bond.
+- **Example** (Li, NH3(l), EtOH): `OC(=O)c1ccccc1>>OC(=O)C1C=CCC=C1`
+
+### clemmensen — Zn(Hg), conc. HCl
+- **Change:** C=O → CH2 (usually an aryl ketone from Friedel–Crafts acylation)
+- **Rule:** Acidic conditions; compare Wolff–Kishner, which is basic. Acylation followed by Clemmensen gives straight-chain alkylbenzenes without the rearrangement of Friedel–Crafts alkylation.
+- **Example** (Zn(Hg), HCl): `CC(=O)c1ccccc1>>CCc1ccccc1`
+- **Seen:** final AY20/21 1(b)F
+
+### nitro-reduction — Sn (or Fe), HCl; or H2, Pd/C
+- **Change:** Ar–NO2 → Ar–NH2
+- **Rule:** Turns a meta-directing deactivator into a strong ortho/para activator, and opens the diazonium route.
+- **Example** (Sn, HCl): `CCCc1ccc([N+](=O)[O-])cc1>>CCCc1ccc(N)cc1`
+- **Seen:** final AY22/23 5
+
+## Ito 6
+
+### pcc-pdc-dry — PCC or PDC in dry CH2Cl2 (also Swern or Dess–Martin)
+- **Change:** 1° alcohol → aldehyde; 2° alcohol → ketone
+- **Rule:** With no water the aldehyde cannot form a hydrate, so it is not oxidised further.
+- **Example** (PCC, CH2Cl2): `OCCc1ccccc1>>O=CCc1ccccc1`
+- **Seen:** final AY21/22 3
+
+### pdc-wet — PDC in DMF (wet); or Jones (CrO3, H2SO4, acetone)
+- **Change:** 1° alcohol → carboxylic acid
+- **Rule:** Water adds to the aldehyde to give the hydrate, RCH(OH)2, whose OH Cr(VI) oxidises again. Explain-type: dry gives the aldehyde, wet gives the acid.
+- **Example** (PDC, DMF): `OCCc1ccccc1>>OC(=O)Cc1ccccc1`
+- **Seen:** final AY21/22 3
+- **Key:** Final AY21/22 Q3 (8 marks) wants the hydrate step explicitly.
+
+### pinnick — NaClO2, NaH2PO4, 2-methyl-2-butene
+- **Change:** Aldehyde → carboxylic acid
+- **Rule:** Mild: C=C bonds and other groups survive; 2-methyl-2-butene mops up the HOCl by-product.
+- **Example** (NaClO2, NaH2PO4): `O=C/C=C/c1ccccc1>>OC(=O)/C=C/c1ccccc1`
+- **Seen:** final AY22/23 1(g)I
+
+### oso4-diol — OsO4 (catalytic), NMO (Upjohn); or cold, dilute, basic KMnO4
+- **Change:** Alkene → syn (cis) 1,2-diol
+- **Rule:** Concerted cyclic osmate ester, so both OH groups add to the same face. Compare epoxidation then opening, which gives the anti (trans) diol.
+- **Example** (OsO4 (cat.), NMO): `C1=CCCCC1>>O[C@@H]1CCCC[C@@H]1O` — ring relation checked: cis
+- **Seen:** final AY23/24 1(d)E
+
+### naio4-cleavage — NaIO4 (or HIO4) on a 1,2-diol
+- **Change:** The C–C bond between the two OH carbons breaks: two carbonyls
+- **Rule:** A cyclic periodate ester fragments. A ring diol opens to a dicarbonyl chain.
+- **Example** (NaIO4): `O[C@@H]1CCCC[C@@H]1O>>O=CCCCCC=O`
+- **Seen:** final AY23/24 1(d)F
+
+### lemieux-johnson — OsO4 (catalytic), NaIO4
+- **Change:** Alkene → two carbonyls (like ozonolysis with a reductive work-up)
+- **Rule:** Dihydroxylation, then periodate cleavage, in one pot; NaIO4 also regenerates the OsO4. 1-Methylcyclohexene gives 6-oxoheptanal.
+- **Example** (OsO4 (cat.), NaIO4): `CC1=CCCCC1>>CC(=O)CCCCC=O`
+- **Seen:** final AY22/23 1(d)F
+
+### ozonolysis-reductive — O3, CH2Cl2, −78 °C; then Me2S (or Zn, AcOH)
+- **Change:** C=C → two C=O (aldehydes and ketones)
+- **Rule:** Each alkene carbon becomes a carbonyl carbon; a terminal =CH2 becomes formaldehyde. A work-up with H2O2 oxidises the aldehydes to acids instead.
+- **Example** (O3; Me2S): `C=C(C)CC>>C=O.CCC(C)=O`
+- **Seen:** final AY20/21 1(a)A–C
+
+### kmno4-cleavage — KMnO4, hot (acidic or concentrated)
+- **Change:** C=C → ketones and carboxylic acids; =CH2 → CO2
+- **Rule:** Harsher than ozonolysis with Me2S: any aldehyde fragment is oxidised on to the acid (or to CO2 for a terminal CH2). Final AY20/21 compares the two on 2-methylbut-1-ene.
+- **Example** (KMnO4, heat): `C=C(C)CC>>CCC(C)=O.O=C=O`
+- **Seen:** final AY20/21 1(a)A–C
+
+### selective-ozonolysis — O3 (1 equiv) on a diene with one electron-rich C=C
+- **Change:** Only the more electron-rich alkene is cleaved
+- **Rule:** Ozone is an electrophile, so an enol ether (for example from a Birch reduction) is cleaved before an ordinary C=C; the enol-ether carbon becomes an ester.
+- **Example** (O3 (1 equiv); Me2S): `COC1=CCC=CC1>>COC(=O)C/C=C\CC=O`
+- **Seen:** final AY21/22 1(e)G
+- **Key:** Final AY21/22 follows it with NaBH4, which reduces the new aldehyde and leaves the ester.
+
+## Qiao L1-2
+
+### pka-ladder — Explain-type: rank acidity or decide whether a base is strong enough
+- **Change:** Order acids; pick a base
+- **Rule:** A base removes an H whose pKa is lower than that of the base's own conjugate acid. Approximate pKa values: alkane 50, alkene 44, NH3 38, ester α-H 25, terminal alkyne 25, ketone α-H 19–20, alcohol 16–18, water 15.7, β-dicarbonyl 9–11, phenol 10, carboxylic acid 4–5. To rank, argue from the stability of the conjugate base: charge on a larger or more electronegative atom, resonance, induction, sp > sp2 > sp3, aromaticity, then solvation and sterics.
+- **Seen:** final AY20/21 5(a), final AY21/22 2(c), final AY23/24 2(a), CA2 AY21/22 C(i), CA2 AY23/24 2a
+- **Key:** CA2 AY23/24 2a ranks α-H acidity amide < ester < ketone < β-diketone, from least to most acidic. CA1 AY24/25 2(1): solvation in water can reverse the intrinsic order.
+
+### base-vs-nucleophile — Explain-type: basicity against nucleophilicity
+- **Change:** Rank nucleophiles
+- **Rule:** Basicity is thermodynamic (affinity for H+); nucleophilicity is kinetic (rate of attack on carbon). Bulky bases (t-BuO⁻, LDA) are strong bases but poor nucleophiles. In protic solvents nucleophilicity rises down a group (I⁻ > Br⁻ > Cl⁻; RS⁻ > RO⁻) because the larger ion is less solvated and more polarisable. Enolates are more nucleophilic than enamines, which beat enols, which beat alkenes.
+- **Seen:** final AY20/21 5(b), CA1 AY23/24 2(1), CA2 AY23/24 2b
+- **Key:** CA1 AY23/24 2(1): carboxylate < tertiary alkoxide (sterics) < primary alkoxide < thiolate.
+
+### organometallic-formation — Mg in dry Et2O (Grignard), or 2 Li (organolithium)
+- **Change:** R–Br → R–MgBr or R–Li: carbon turned from electrophile into nucleophile
+- **Rule:** Dry, aprotic conditions: any O–H, N–H or acidic C–H destroys the reagent (it is a strong base), and a C=O elsewhere in the same molecule is attacked.
+- **Example** (Mg, Et2O): `CCCBr>>CCC[Mg]Br`
+
+### li-halogen-exchange — n-BuLi (or t-BuLi) on an aryl or vinyl bromide or iodide, low temperature
+- **Change:** Ar–Br → Ar–Li
+- **Rule:** Exchange runs towards the more stable carbanion (sp2 aryl rather than sp3 butyl). Then add an electrophile: CO2 gives ArCOOH, a carbonyl gives an alcohol.
+- **Example** (n-BuLi, THF, −78 °C): `Brc1ccccc1.CCCC[Li]>>[Li]c1ccccc1.CCCCBr`
+- **Seen:** CA2 AY23/24 1 boxes 1–2
+
+### grignard-carbonyl — RMgBr or RLi; then H3O+
+- **Change:** Formaldehyde → 1° alcohol; other aldehydes → 2°; ketones → 3°
+- **Rule:** 1,2-addition to C=O (hard nucleophile). The new C–C bond is at the old carbonyl carbon.
+- **Example** (Et2O; H3O+): `CCC[Mg]Br.CC=O>>CCCC(C)O`
+- **Seen:** final AY20/21 2(f), final AY22/23 1(i)
+
+### grignard-ester — 2 equivalents RMgBr on an ester; then H3O+
+- **Change:** Ester → 3° alcohol with two identical R groups
+- **Rule:** The first addition expels the alkoxide and gives a ketone, which is more reactive than the ester and adds a second R at once. One equivalent does not stop at the ketone.
+- **Example** (MeMgBr (2 equiv); H3O+): `CCOC(C)=O.C[Mg]Br>>CC(C)(C)O`
+- **Seen:** CA2 AY21/22 A1
+
+### grignard-co2 — RMgBr or RLi + CO2 (dry ice); then H3O+
+- **Change:** R–M → R–COOH: one more carbon
+- **Rule:** The carboxylate formed does not react further.
+- **Example** (CO2; H3O+): `Br[Mg]c1ccccc1.O=C=O>>OC(=O)c1ccccc1`
+- **Seen:** final AY20/21 2(a)J, CA2 AY23/24 1 boxes 1–2
+
+### weinreb-ketone — RMgBr or RLi + Weinreb amide (N-methoxy-N-methylamide); then H3O+
+- **Change:** Amide → ketone, stopping there
+- **Rule:** The tetrahedral intermediate is held by chelation to the metal and collapses only on work-up, so the second addition cannot happen.
+- **Example** (Et2O; H3O+): `CC(=O)N(C)OC.CCC[Mg]Br>>CCCC(C)=O`
+
+### cuprate-conjugate — R2CuLi (Gilman cuprate)
+- **Change:** R adds to the β-carbon of an enone
+- **Rule:** Soft organocuprates add 1,4; hard RLi and RMgBr add 1,2 to the C=O.
+- **Example** (Me2CuLi; H3O+): `O=C1C=CCCC1.[Li+].C[Cu-]C>>CC1CCCC(=O)C1`
+
+## Qiao L3
+
+### acetal — ROH (or ethylene glycol), acid catalyst, remove water
+- **Change:** Aldehyde or ketone ⇌ acetal
+- **Rule:** Reversible and acid-catalysed: water removal drives it forward; H3O+ reverses it. Acetals survive base, nucleophiles, hydrides and Grignards, which makes them protecting groups.
+- **Example** (TsOH, toluene, remove water): `CCC(C)=O.OCCO>>CCC1(C)OCCO1`
+- **Seen:** final AY20/21 4, final AY22/23 4(b)
+
+### imine — Primary amine RNH2, mild acid catalysis (about pH 4–5)
+- **Change:** C=O → C=N–R (imine) + H2O
+- **Rule:** Addition, then loss of water. Too much acid protonates the amine and stops it; too little fails to activate loss of OH. NH2OH gives an oxime; N2H4 gives a hydrazone.
+- **Example** (H+ (cat.)): `CCC(C)=O.CN>>CCC(C)=NC`
+- **Seen:** CA2 AY22/23 m–n
+
+### enamine — Secondary amine R2NH (pyrrolidine, morpholine), acid catalysis
+- **Change:** C=O → C=C–NR2 (enamine)
+- **Rule:** The iminium cannot lose N–H, so an α-H is lost instead. Enamines are neutral enolate equivalents that react at the α-carbon (Stork).
+- **Example** (TsOH, remove water): `O=C1CCCCC1.C1CCNC1>>C1CCC(=CC1)N1CCCC1`
+
+### reductive-amination — Amine + C=O, then NaBH3CN (or NaBH4)
+- **Change:** C=O → C–N: an amine
+- **Rule:** The imine or iminium forms and is reduced; NaBH3CN reduces iminium ions faster than ketones, so it can be present throughout. An amino ketone closes a ring: 6-aminohexan-2-one gives 2-methylpiperidine.
+- **Example** (H+ (cat.); NaBH4): `CC(=O)CCCCN>>CC1CCCCN1`
+- **Seen:** final AY20/21 2(c), final AY21/22 1(g), final AY23/24 1(e)G, CA2 AY22/23 o–p
+
+### wolff-kishner — N2H4, KOH, heat (ethylene glycol)
+- **Change:** C=O → CH2
+- **Rule:** Hydrazone, then base-promoted loss of N2. Basic conditions; compare Clemmensen (Zn(Hg), HCl), which does the same in acid. Use whichever the rest of the molecule survives.
+- **Example** (N2H4, KOH, heat): `CCC(=O)c1ccccc1>>CCCc1ccccc1`
+- **Seen:** CA2 AY21/22 A5 box 4, CA2 AY22/23 e, final AY23/24 1(i)O
+
+### beckmann — NH2OH (oxime), then H2SO4 (or PCl5), heat
+- **Change:** Ketone → amide; cyclic ketone → lactam (ring grows by one N)
+- **Rule:** The group anti to the oxime OH migrates to N. Ketoximes mostly form with the larger group anti, so in practice the larger group (aryl, more substituted alkyl) ends up on N: acetophenone gives acetanilide; butanone gives N-ethylacetamide.
+- **Example** (NH2OH; H2SO4, heat): `CC(=O)c1ccccc1>>CC(=O)Nc1ccccc1`
+- **Seen:** final AY20/21 2(d)O, final AY21/22 1(h), CA2 AY22/23 f, CA2 AY23/24 1 box 3
+
+### baeyer-villiger — mCPBA (or another peracid)
+- **Change:** Ketone → ester; cyclic ketone → lactone (an O inserted next to the C=O)
+- **Rule:** The more substituted group migrates to O: 3° > 2° ≈ aryl > 1° > methyl. It migrates with its configuration kept (retention). Butanone gives ethyl acetate.
+- **Example** (mCPBA): `CCC(C)=O>>CCOC(C)=O`
+- **Seen:** final AY21/22 1(d)E, final AY22/23 1(b)C, final AY23/24 1(c)D, CA2 AY21/22 A4, CA2 AY23/24 1 box 10
+
+## Qiao L4
+
+### haloform — Excess Br2 (or I2), NaOH
+- **Change:** Methyl ketone → carboxylate + CHBr3
+- **Rule:** Under base, each bromination makes the remaining H more acidic, so the CH3 is brominated three times; hydroxide then cleaves off CBr3⁻. I2/NaOH giving yellow CHI3 is the methyl-ketone test.
+- **Example** (Br2 (excess), NaOH): `CC(C)=O>>CC(=O)[O-].BrC(Br)Br`
+- **Seen:** CA2 AY21/22 A3
+
+### kinetic-enolate — LDA, THF, −78 °C; then R–X
+- **Change:** Alkylation at the less substituted α-carbon
+- **Rule:** Bulky, strong, irreversible base at low temperature removes the most accessible α-H: the kinetic enolate. R–X must suit SN2 (methyl, primary, allylic, benzylic).
+- **Example** (LDA, −78 °C; MeI): `CC1CCCCC1=O.CI>>CC1CCCC(C)C1=O`
+- **Seen:** CA2 AY21/22 B(i), CA2 AY21/22 B(ii), CA2 AY21/22 B(iii)
+
+### thermodynamic-enolate — NaOEt/EtOH (or NaH, room temperature): reversible conditions; then R–X
+- **Change:** Alkylation at the more substituted α-carbon
+- **Rule:** Equilibrating conditions favour the more substituted (more stable) enolate.
+- **Example** (NaOEt, EtOH; MeI): `CC1CCCCC1=O.CI>>CC1(C)CCCCC1=O`
+- **Seen:** final AY22/23 1(b)B
+
+### alpha-halogenation-acid — Br2 (or Cl2) in AcOH
+- **Change:** One α-H → α-Br
+- **Rule:** Through the enol, which forms on the more substituted side, so halogen goes to the more substituted α-carbon. The product's enol forms more slowly, so it stops at one halogen (unlike the haloform reaction in base).
+- **Example** (Br2, AcOH): `CC(=O)CC>>CC(=O)C(C)Br`
+- **Seen:** CA2 AY22/23 g, CA2 AY23/24 1 box 4
+- **Key:** Keys put the halogen on the more substituted α-carbon.
+
+### enolate-alkylation — LDA; then an SN2-reactive halide
+- **Change:** New C–C bond at the α-carbon
+- **Rule:** Make the enolate completely first (LDA), so it does not condense with unreacted ketone; then add R–X.
+- **Example** (LDA; allyl bromide): `CC(C)=O.C=CCBr>>C=CCCC(C)=O`
+
+### nitrile-alkylation — LDA on a nitrile; then R–X
+- **Change:** α-Alkylated nitrile
+- **Rule:** The α-H of a nitrile (pKa about 31) is removed by LDA just as a ketone's is.
+- **Example** (LDA; BnBr): `CC#N.BrCc1ccccc1>>N#CCCc1ccccc1`
+- **Seen:** final AY22/23 1(l)Q
+
+### malonic-ester — Diethyl malonate, NaOEt, R–X; then H3O+, heat
+- **Change:** R–X → R–CH2–COOH (a substituted acetic acid)
+- **Rule:** The doubly activated CH2 (pKa about 13) is alkylated once or twice; hydrolysis and heating then lose one CO2. A 1,4-dihalide alkylates twice and closes a cyclopentane.
+- **Example** (NaOEt (2 equiv); H3O+, heat): `CCOC(=O)CC(=O)OCC.BrCCCCBr>>OC(=O)C1CCCC1`
+- **Seen:** CA2 AY22/23 k–l
+
+### acetoacetic-ester — Ethyl acetoacetate, NaOEt, R–X; then NaOH; then H3O+, heat
+- **Change:** R–X → R–CH2–C(O)CH3 (a methyl ketone)
+- **Rule:** Alkylate between the two C=O groups, hydrolyse the ester, and the β-keto acid decarboxylates on heating.
+- **Example** (NaOEt; allyl bromide; NaOH; H3O+, heat): `CCOC(=O)CC(C)=O.C=CCBr>>C=CCCC(C)=O`
+- **Seen:** CA2 AY23/24 3a, final AY20/21 2(b)
+
+### decarboxylation — Heat (usually after acid hydrolysis)
+- **Change:** β-Keto acid or malonic acid → loses CO2
+- **Rule:** A six-membered cyclic transition state gives the enol, which tautomerises. Only acids with a C=O β to the COOH do this easily.
+- **Example** (heat): `CC(=O)CC(=O)O>>CC(C)=O.O=C=O`
+- **Seen:** final AY20/21 2(b), CA2 AY21/22 A5, CA2 AY22/23 k–l
+
+### selenoxide-elimination — PhSeCl (on the enolate or enol); then H2O2
+- **Change:** Ketone → α,β-unsaturated ketone
+- **Rule:** α-Selenation, oxidation to the selenoxide, then a syn elimination that puts in the C=C.
+- **Example** (PhSeCl; H2O2): `O=C1CCCCC1>>O=C1C=CCCC1`
+- **Seen:** CA2 AY22/23 h
+
+## Qiao L5-6
+
+### aldol — NaOH or H3O+; heat for condensation
+- **Change:** Two carbonyls → β-hydroxy carbonyl (addition) → α,β-unsaturated carbonyl (condensation)
+- **Rule:** The enolate of one partner adds to the C=O of the other. Heating dehydrates (E1cB in base) to the conjugated enone.
+- **Example** (NaOH, heat): `CC=O.CC=O>>CC=CC=O`
+
+### crossed-aldol — Aldehyde with no α-H (PhCHO, HCHO) + an enolisable ketone, NaOH
+- **Change:** Single crossed product (Claisen–Schmidt)
+- **Rule:** The partner with no α-H can only be the electrophile, and aldehydes are more electrophilic than ketones, so one product dominates. The conjugated E-enone forms.
+- **Example** (NaOH, EtOH): `O=Cc1ccccc1.CC(C)=O>>CC(=O)/C=C/c1ccccc1`
+- **Seen:** final AY21/22 1(i)M, final AY23/24 1(h)K
+
+### intramolecular-aldol — Dicarbonyl, NaOH or acid, heat
+- **Change:** Cyclic enone
+- **Rule:** Choose the enolate and C=O that close a five- or six-membered ring. Hexane-2,5-dione gives 3-methylcyclopent-2-enone; octane-2,7-dione gives 1-acetyl-2-methylcyclopentene.
+- **Example** (NaOH, heat): `CC(=O)CCCCC(C)=O>>CC(=O)C1=C(C)CCC1`
+- **Seen:** final AY23/24 1(i)L, CA2 AY23/24 1 box 5
+- **Key:** CA2 AY23/24 box 5 runs it backwards: identify the dialdehyde.
+
+### claisen — Ester, NaOEt (the same alkoxide as the ester), then H3O+
+- **Change:** Two esters → β-keto ester
+- **Rule:** The ester enolate attacks a second ester and EtO⁻ leaves. The product's doubly activated CH is deprotonated at once, which drives the equilibrium, so the ester needs two α-H. An ester with no α-H can only be the electrophile.
+- **Example** (NaOEt; H3O+): `CCOC(C)=O.CCOC(C)=O>>CCOC(=O)CC(C)=O`
+- **Seen:** CA2 AY21/22 C(ii)
+
+### dieckmann — Diester, NaOEt; then H3O+
+- **Change:** Cyclic β-keto ester (intramolecular Claisen)
+- **Rule:** 1,6-Diesters (adipates) give five-membered rings; 1,7-diesters give six-membered rings.
+- **Example** (NaOEt; H3O+): `CCOC(=O)CCCCC(=O)OCC>>CCOC(=O)C1CCCC1=O`
+- **Seen:** CA2 AY21/22 A5 box 1, CA2 AY22/23 B ring A, CA2 AY23/24 1 box 7
+- **Key:** CA2 AY22/23 asks for the retro-Dieckmann disconnection.
+
+### knoevenagel — Aldehyde + active methylene compound (malonate, cyanoacetate), weak base (piperidine)
+- **Change:** Alkylidene malonate (C=C)
+- **Rule:** An aldol condensation with a very acidic CH2, so a weak amine base suffices and dehydration follows at once.
+- **Example** (piperidine): `O=Cc1ccccc1.CCOC(=O)CC(=O)OCC>>CCOC(=O)C(=Cc1ccccc1)C(=O)OCC`
+- **Seen:** final AY22/23 1(k)P
+
+### henry — Nitroalkane + aldehyde, base (NaOEt)
+- **Change:** β-Nitro alcohol, then nitroalkene
+- **Rule:** The nitronate (pKa of CH3NO2 about 10) adds like an enolate; loss of water gives the conjugated nitroalkene.
+- **Example** (NaOEt): `C[N+](=O)[O-].CC=O>>C/C=C/[N+](=O)[O-]`
+- **Seen:** CA2 AY23/24 3b
+
+### mannich — Ketone + CH2O + secondary amine (or the iminium CH2=NMe2+), mild acid
+- **Change:** β-Amino ketone
+- **Rule:** The amine and formaldehyde make an iminium ion, which the enol attacks at its carbon.
+- **Example** (AcOH): `CC(C)=O.C=[N+](C)C>>CN(C)CCC(C)=O`
+- **Seen:** CA2 AY21/22 A6, CA2 AY22/23 o–p
+
+### michael — Stabilised (soft) enolate: malonate, β-keto ester, cyanoacetone; base
+- **Change:** 1,5-Dicarbonyl: the nucleophile adds at the β-carbon
+- **Rule:** Soft, stabilised nucleophiles add 1,4. Hard ones (RLi, RMgBr, LiAlH4) add 1,2 to the C=O.
+- **Example** (NaOEt, EtOH): `O=C1C=CCCC1.CCOC(=O)CC(=O)OCC>>CCOC(=O)C(C1CCCC(=O)C1)C(=O)OCC`
+- **Seen:** CA2 AY22/23 i–j
+
+### hetero-michael — Amine (R2NH), thiol or thiolate (RS⁻), nitronate
+- **Change:** β-Amino, β-thio or β-nitroalkyl carbonyl
+- **Rule:** Heteroatom nucleophiles add 1,4 to enones: aza-, thia- and nitro-Michael additions.
+- **Example** (HNMe2): `O=C1C=CCCC1.CNC>>CN(C)C1CCCC(=O)C1`
+- **Seen:** CA2 AY22/23 i–j, final AY23/24 1(i)N
+
+### cyanide-conjugate — NaCN (or KCN) on an enone
+- **Change:** β-Cyano ketone
+- **Rule:** The lecture map shows cyanide adding 1,4 to cyclohexenone.
+- **Example** (NaCN): `O=C1C=CCCC1>>N#CC1CCCC(=O)C1`
+- **Seen:** CA2 AY23/24 1 box 6
+- **Flag:** The CA2 AY23/24 key adds cyanide 1,4 to an enal. With aldehydes, cyanide usually adds 1,2 (cyanohydrin). Follow the lecture for enones and treat enals with care.
+
+### nucleophilic-epoxidation — H2O2, NaOH (HOO⁻)
+- **Change:** Enone → α,β-epoxy ketone
+- **Rule:** HOO⁻ adds 1,4, and the enolate displaces OH⁻ from the O–O bond to close the epoxide. Electron-poor alkenes need this; mCPBA prefers electron-rich alkenes.
+- **Example** (H2O2, NaOH): `O=C1C=CCCC1>>O=C1CCCC2OC12`
+- **Seen:** CA2 AY23/24 1 box 9
+
+### robinson — Ketone (or β-dicarbonyl) + methyl vinyl ketone, base, heat
+- **Change:** New cyclohexenone ring fused on (annulation)
+- **Rule:** Michael addition, then intramolecular aldol condensation. As a 10-mark mechanism: enolate formation, Michael addition, proton transfer, second enolate, ring-closing aldol, dehydration (E1cB).
+- **Example** (NaOEt, EtOH, heat): `O=C1CCCCC1.C=CC(C)=O>>O=C1CCC2CCCCC2=C1`
+- **Seen:** final AY21/22 5, final AY23/24 5, CA2 AY22/23 B ring B, CA2 AY23/24 1 box 8
+- **Key:** A recurring 10-mark mechanism in the finals; CA2 asks for the retro-Robinson disconnection.
+
+### hard-soft-addition — Explain-type: 1,2 against 1,4 addition
+- **Change:** Predict where a nucleophile adds to an enone
+- **Rule:** Hard, reactive, charge-dense nucleophiles (RLi, RMgBr, LiAlH4, NaBH4 with CeCl3) add 1,2 to the C=O under kinetic control. Soft or stabilised ones (R2CuLi, malonate and β-keto ester enolates, amines, thiols, CN⁻, HOO⁻) add 1,4 to the β-carbon.
+- **Seen:** CA2 AY22/23 i–j, CA2 AY23/24 1 box 6
+
+## Qiao L7
+
+### wittig — Ph3P=CHR (from Ph3P + RCH2Br, then BuLi)
+- **Change:** C=O → C=CHR
+- **Rule:** The new C=C sits exactly where the C=O was. Non-stabilised ylides (R = alkyl) give mainly the Z alkene; stabilised ylides (R = CO2Et, COR) give mainly E. The driving force is the strong P=O bond in Ph3P=O.
+- **Example** (Ph3P=CH2): `O=C1CCCCC1.C=P(c1ccccc1)(c1ccccc1)c1ccccc1>>C=C1CCCCC1`
+- **Seen:** final AY20/21 2(e)P, final AY21/22 1(j), final AY23/24 1(j)P
+
+### hwe — (EtO)2P(O)CH2CO2Et, NaH
+- **Change:** Aldehyde → E-α,β-unsaturated ester
+- **Rule:** Phosphonate carbanion (stabilised): E selective. The phosphate by-product is water-soluble, unlike Ph3P=O.
+- **Example** (NaH, THF): `O=Cc1ccccc1.CCOC(=O)CP(=O)(OCC)OCC>>CCOC(=O)/C=C/c1ccccc1`
+- **Seen:** final AY22/23 3(a), final AY22/23 3(b)
+- **Key:** Final AY22/23 3(a): the phosphonate α-H is more acidic than the Wittig salt's, because the ester stabilises the carbanion.
+- **Flag:** That holds against a non-stabilised salt such as Ph3P+CH3 (pKa in DMSO about 22, phosphonate about 19). Against an ester-stabilised phosphonium salt (about 9), the order reverses. These numbers are from memory, not a source I checked tonight; check which salt the question compared.
+
+### corey-chaykovsky — Me3S+ I⁻ with a strong base (dimethylsulfonium methylide)
+- **Change:** Ketone or aldehyde → epoxide (one more carbon)
+- **Rule:** The ylide adds to C=O and Me2S leaves, closing the ring. The epoxide is then often opened by a Grignard at the less hindered CH2.
+- **Example** (Me3S+ I⁻, NaH, DMSO): `O=C1CCCCC1>>C1CCC2(CC1)CO2`
+- **Seen:** final AY20/21 2(f)Q, final AY22/23 1(i)
+
+### dithiane — 1,3-Dithiane, n-BuLi; then R–X; then HgCl2, H2O (or Raney Ni)
+- **Change:** Acyl anion equivalent: R–X → R–CHO (or R–C(O)–R′), or R–CH3 with Raney Ni
+- **Rule:** The C–H between the two S atoms (pKa about 31) is deprotonated, reversing the normal polarity of a carbonyl carbon (umpolung). HgCl2 hydrolyses back to C=O; Raney Ni removes both S and gives CH2.
+- **Example** (n-BuLi; 1-bromopropane): `C1CSCSC1.CCCBr>>CCCC1SCCCS1`
+- **Seen:** final AY21/22 1(k), final AY22/23 1(j)
+
+### dithiane-hydrolysis — HgCl2, H2O (MeCN)
+- **Change:** Dithiane → aldehyde or ketone
+- **Rule:** Hg2+ binds the sulfur atoms and frees the carbonyl.
+- **Example** (HgCl2, H2O): `CCCC1SCCCS1>>CCCC=O`
+- **Seen:** final AY21/22 1(k)
+
+### stork-enamine — Enamine + Michael acceptor (or reactive alkyl halide); then H3O+
+- **Change:** α-Substituted ketone
+- **Rule:** The neutral enamine reacts at its α-carbon like an enolate, but monoalkylates cleanly; hydrolysis gives back the C=O.
+- **Example** (then H3O+): `C1CCC(=CC1)N1CCCC1.C=CC(C)=O>>CC(=O)CCC1CCCCC1=O`
+
+## Qiao L8
+
+### tin-hydride — Bu3SnH, AIBN (initiator), heat
+- **Change:** R–Br (or R–I) → R–H
+- **Rule:** Radical chain: AIBN gives initiating radicals; Bu3Sn• takes the halogen; R• takes H from Bu3SnH and regenerates Bu3Sn•.
+- **Example** (Bu3SnH, AIBN): `BrC1CCCCC1>>C1CCCCC1`
+
+### giese — R–X + Bu3SnH, AIBN + an electron-poor alkene (acrylonitrile, acrylate)
+- **Change:** R–CH2–CH2–EWG: a new C–C bond
+- **Rule:** The nucleophilic alkyl radical adds to the end of the electron-poor alkene before it can take H from Bu3SnH; the new radical next to the EWG then takes H.
+- **Example** (Bu3SnH, AIBN): `BrC1CCCCC1.C=CC#N>>N#CCCC1CCCCC1`
+- **Seen:** final AY22/23 1(m)R, final AY23/24 1(k)R
+- **Key:** Final AY23/24 asks you to identify acrylonitrile from the product.
+
+### radical-stability — Explain-type: rank radicals
+- **Change:** Order radical stability
+- **Rule:** 3° > 2° > 1° > methyl (hyperconjugation); allylic and benzylic radicals are stabilised further by resonance. The more stable radical forms faster, which is what sets selectivity in radical reactions.
+- **Seen:** final AY21/22 2(b), final AY23/24 2(b)
+
+### hbr-peroxide — HBr with peroxides (ROOR) or light
+- **Change:** Alkene → anti-Markovnikov alkyl bromide
+- **Rule:** Br• adds to the less substituted carbon so that the more stable radical forms; that radical then takes H from HBr.
+- **Example** (HBr, ROOR): `CC=C>>CCCBr`
+
+### nbs-allylic — NBS, light or a radical initiator, CCl4
+- **Change:** Allylic (or benzylic) C–H → C–Br
+- **Rule:** NBS keeps Br2 at a low level, so the radical substitution at the weak allylic C–H wins over addition to the C=C.
+- **Example** (NBS, hν): `C1=CCCCC1>>BrC1CCCC=C1`
+
+### kharasch — CCl4, light (or peroxide)
+- **Change:** Alkene + CCl4 → Cl and CCl3 added across the C=C
+- **Rule:** •CCl3 adds to the less substituted carbon; the radical formed takes Cl from CCl4 and passes the chain on.
+- **Example** (CCl4, hν): `CCCCC=C>>CCCCC(Cl)CC(Cl)(Cl)Cl`
+- **Seen:** final AY20/21 2(g)R
+
+### cumene-process — O2 (radical autoxidation, initiator); then H3O+
+- **Change:** Cumene → phenol + acetone
+- **Rule:** The benzylic C–H is abstracted, O2 traps the radical, and the chain makes cumene hydroperoxide. Acid then triggers a rearrangement in which phenyl migrates to O.
+- **Example** (O2, initiator; H3O+): `CC(C)c1ccccc1>>Oc1ccccc1.CC(C)=O`
+- **Seen:** final AY21/22 1(l)S–T
+
+## Qiao L9
+
+### acetal-protection — Ethylene glycol, TsOH (remove water); later H3O+
+- **Change:** Protect a ketone or aldehyde while another group reacts
+- **Rule:** The cyclic acetal survives Grignards, LiAlH4 and base, so you can react an ester or halide elsewhere in the molecule; aqueous acid removes it. Use it whenever a Grignard would otherwise attack a C=O in its own molecule.
+- **Example** (TsOH, toluene): `CCOC(=O)CCC(C)=O.OCCO>>CCOC(=O)CCC1(C)OCCO1`
+- **Seen:** final AY20/21 4, final AY22/23 4(a), final AY22/23 4(b)
+- **Key:** Final AY22/23 4(a) asks you to criticise a route in which a Grignard meets an unprotected ketone.
+
+### silyl-ether — TBSCl, imidazole, DMF; removed with TBAF (F⁻) or acid
+- **Change:** R–OH → R–OTBS
+- **Rule:** Bulky, so a primary OH reacts faster than a secondary one. Stable to base, Grignards and most oxidants; fluoride removes it because the Si–F bond is very strong.
+- **Example** (TBSCl (1 equiv), imidazole): `OCCCC(C)O>>CC(O)CCCO[Si](C)(C)C(C)(C)C`
+- **Seen:** final AY22/23 1(o)T
+
+### benzyl-ether — Put on with NaH, BnBr; taken off with H2, Pd/C
+- **Change:** R–OBn → R–OH (hydrogenolysis), giving toluene
+- **Rule:** Stable to acid, base and most reagents. Hydrogenolysis cuts the benzylic C–O bond and leaves the alcohol. The same H2/Pd-C also reduces C=C bonds.
+- **Example** (H2, Pd/C): `CCCCOCc1ccccc1>>CCCCO.Cc1ccccc1`
+- **Seen:** final AY20/21 2(h)S, final AY22/23 1(n)S
+- **Flag:** The keys draw hydrogenolysis inconsistently: OBn → H instead of OH, an alkene kept under H2/Pd-C, a TMS ether cleaved. The correct outcome is R–OH, with any C=C reduced as well.
+
+### thp-ether — Dihydropyran (DHP), TsOH; removed with H3O+
+- **Change:** R–OH → R–OTHP (an acetal)
+- **Rule:** An acetal, so stable to base and nucleophiles and removed by aqueous acid. Creates a new stereocentre, giving diastereomers.
+- **Example** (DHP, TsOH): `CCCCO.C1=COCCC1>>CCCCOC1CCCCO1`
