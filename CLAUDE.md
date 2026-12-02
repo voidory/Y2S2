@@ -1,12 +1,12 @@
 # Y2S2 finals programme — operating instructions
 
-Source of truth for intent: `handoff.md` (the original `Y2S2_finals_programme_handoff.pdf` on branch
-`Updates-and-Instructions`, corrected against the repository; changes marked [Updated]).
+Source of truth for intent: the latest handoff on branch `Updates-and-Instructions` (its `README.md`
+names the latest version; files follow `handoff_v<N>_<YYYY-MM-DD>.<ext>`).
 This file condenses it and records working decisions. Where they differ, this file is newer.
 
 ## Branches
 - `Sources` — raw course files, uploaded by the user. Never edit; read with `git show origin/Sources:<path>`.
-- `Updates-and-Instructions` — handoff + reference papers (Flynn & Ogilvie 2015; Galloway, Leung & Flynn 2019).
+- `Updates-and-Instructions` — versioned handoffs (index in its README) + reference papers (Flynn & Ogilvie 2015; Galloway, Leung & Flynn 2019). New handoff versions go here, not on `main`.
 - `main` — the programme itself (this repo layout). Nothing on `main` should duplicate `Sources`.
 
 ## Layout
@@ -14,6 +14,7 @@ This file condenses it and records working decisions. Where they differ, this fi
 - `modules/<code>/audit.csv` — one row per question part (schema below).
 - `modules/<code>/notes.md` — module facts, scope statements from lecturers, solution errors found, open questions.
 - `parking-lot.md` — shared one-line tangents. Re-enter fluency time only if an audit shows they earn marks.
+- `reports/<name>_v<N>_<YYYY-MM-DD>.md` — status reports, same versioning as the handoffs.
 - Later, per module: `chunks.md` (chunk library), `errors.csv` (error log). Code does bookkeeping; Claude does judgement.
 
 ## Programme principles (from the handoff)
