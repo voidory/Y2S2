@@ -1,7 +1,8 @@
 # Y2S2 finals programme — operating instructions
 
-Source of truth for intent: `Y2S2_finals_programme_handoff.pdf` on branch `Updates-and-Instructions`.
-This file condenses it and records decisions made since. Where they differ, this file is newer.
+Source of truth for intent: `handoff.md` (the original `Y2S2_finals_programme_handoff.pdf` on branch
+`Updates-and-Instructions`, corrected against the repository; changes marked [Updated]).
+This file condenses it and records working decisions. Where they differ, this file is newer.
 
 ## Branches
 - `Sources` — raw course files, uploaded by the user. Never edit; read with `git show origin/Sources:<path>`.
