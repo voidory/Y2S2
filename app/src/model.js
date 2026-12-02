@@ -40,9 +40,11 @@ function fresh() {
 }
 
 // Replay all attempts in time order into per-chunk state.
+// Triage answers (kind 'triage': naming a question's chunk without solving it) measure selection,
+// not the chunk itself, so they never move mastery.
 export function replay(attempts) {
   const st = {};
-  const sorted = [...attempts].sort((x, y) => x.t - y.t);
+  const sorted = attempts.filter(a => a.kind !== 'triage').sort((x, y) => x.t - y.t);
   for (const at of sorted) {
     const s = (st[at.chunk] ??= fresh());
     if (s.last != null) {

@@ -7,9 +7,11 @@
 <meta name="description" content="Skill lattice, drills and scheduler for CM2041 and CM2031.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-<style>/* Y2S2 lattice. White bench, black bonds, an instrument panel with LCD readouts,
-   and one indicator colour: phenolphthalein pink, used only for "act here". */
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,62..125,400..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>/* Y2S2 has two registers.
+   The toy: the lattice is an instrument with a ring, two counters, pill buttons and a triage game.
+   The calm pages: one sans-serif, quiet buttons, and plates developed by your attempts carrying the colour.
+   Phenolphthalein pink marks "act here" in both. */
 
 :root {
   --bench: #ffffff;
@@ -18,29 +20,29 @@
   --ink: #000000;
   --ink-soft: #5c6260;
   --line: #b9bebb;
-  --faint: #d9dcda;
+  --faint: #dfe2e0;
   --pink: #d1127f;
+  --pink-deep: #a50c63;
   --pink-wash: #fbe3f0;
   --lcd: #c7d1b3;
   --lcd-ink: #1c2617;
-  --lcd-off: #b6c0a2;
 
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --mono: "Courier Prime", "Courier New", monospace;
-  --s-1: 0.78rem; --s0: 1rem; --s1: 1.25rem; --s2: 1.563rem; --s3: 1.953rem; --s4: 2.441rem;
+  --s-1: 0.82rem;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bench: #16181a; --field: #202325; --cell: #1b1d1f; --ink: #f2f3ef; --ink-soft: #a3a9a5;
-    --line: #4d5351; --faint: #33383a; --pink: #ff5cb0; --pink-wash: #3b1a2c;
-    --lcd: #9aa588; --lcd-ink: #101709; --lcd-off: #8b9579; color-scheme: dark;
+    --line: #4d5351; --faint: #2f3436; --pink: #ff5cb0; --pink-deep: #ff86c4; --pink-wash: #3b1a2c;
+    --lcd: #9aa588; --lcd-ink: #101709; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bench: #16181a; --field: #202325; --cell: #1b1d1f; --ink: #f2f3ef; --ink-soft: #a3a9a5;
-  --line: #4d5351; --faint: #33383a; --pink: #ff5cb0; --pink-wash: #3b1a2c;
-  --lcd: #9aa588; --lcd-ink: #101709; --lcd-off: #8b9579; color-scheme: dark;
+  --line: #4d5351; --faint: #2f3436; --pink: #ff5cb0; --pink-deep: #ff86c4; --pink-wash: #3b1a2c;
+  --lcd: #9aa588; --lcd-ink: #101709; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -51,22 +53,150 @@ button { font: inherit; color: inherit; }
 sup, sub { line-height: 0; }
 :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
 main:focus, main:focus-visible { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- Top bar ---------- */
-.top { display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 18px 0; gap: 16px; }
-.mark { font-weight: 700; font-size: 1.85rem; line-height: 0.95; letter-spacing: 0.02em; text-decoration: none; text-transform: uppercase; }
-.top nav { display: flex; gap: clamp(14px, 3vw, 40px); padding-top: 18px; flex-wrap: wrap; justify-content: flex-end; }
-.top nav a { text-decoration: none; text-transform: uppercase; font-size: var(--s1); letter-spacing: 0.01em; border-bottom: 2px solid transparent; }
-.top nav a:hover { border-bottom-color: var(--ink); }
-.top nav a[aria-current="page"] { border-bottom-color: var(--pink); }
+/* ---------- Header ---------- */
+.top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; padding: 18px 18px 0; }
+.mark { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.mark-a { font-weight: 750; font-size: 1.35rem; letter-spacing: 0.01em; }
+.mark-b { color: var(--ink-soft); }
+.top nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(14px, 2.4vw, 30px); }
+.top nav a { text-decoration: none; color: var(--ink-soft); padding: 2px 0; border-bottom: 2px solid transparent; }
+.top nav a:hover { color: var(--ink); }
+.top nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--pink); }
+.top nav a.saveflag { color: var(--pink); font-size: var(--s-1); }
+.top nav a.saveflag[hidden] { display: none; }
 
-/* ---------- Stage: left rail · instrument · right rail ---------- */
-main { padding: 36px 18px 64px; }
+main { padding: 36px 18px 72px; }
+
+/* =========================== Calm pages =========================== */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; text-decoration: none;
+  font-weight: 600; font-size: 0.95rem; line-height: 1.2; padding: 10px 18px; border-radius: 6px;
+  border: 1.5px solid var(--pink); background: var(--pink); color: #fff;
+}
+.btn:hover { background: var(--pink-deep); border-color: var(--pink-deep); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn.link { background: none; border-color: transparent; color: var(--ink-soft); padding-inline: 6px; text-decoration: underline; text-underline-offset: 3px; }
+.btn.link:hover { color: var(--ink); }
+.btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+
+.seg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.seg-label { color: var(--ink-soft); font-size: var(--s-1); }
+.seg button { background: none; border: 0; padding: 3px 0; cursor: pointer; color: var(--ink-soft); border-bottom: 2px solid transparent; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--pink); }
+.seg button[disabled] { cursor: default; }
+.seg button[disabled]:not([aria-pressed="true"]) { opacity: 0.4; }
+
+.title-xl { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.04; font-weight: 650; letter-spacing: -0.015em; margin: 0 0 22px; font-variation-settings: "wdth" 92; overflow-wrap: anywhere; }
+.lede { font-size: 1.2rem; line-height: 1.55; max-width: 58ch; margin: 0 0 30px; }
+.h2 { font-size: 1rem; font-weight: 650; margin: 34px 0 8px; }
+.note { font-size: var(--s-1); color: var(--ink-soft); max-width: 66ch; }
+.note.warn { color: var(--pink); }
+
+.detail { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(28px, 5vw, 80px); max-width: 1400px; margin: 0 auto; }
+.detail .side { position: sticky; top: 20px; align-self: start; }
+.main > .h2:first-child, .day:first-child .h2 { margin-top: 0; }
+.main p { max-width: 64ch; }
+.meta { margin: 0 0 24px; }
+.meta div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--faint); }
+.meta dt { color: var(--ink-soft); font-size: var(--s-1); padding-top: 2px; }
+.meta dd { margin: 0; }
+.side .seg { margin-top: 4px; }
+
+.items, .cv { list-style: none; padding: 0; margin: 0 0 14px; }
+.items li { display: flex; gap: 16px; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid var(--faint); }
+.items small { display: block; color: var(--ink-soft); font-size: var(--s-1); margin-top: 3px; }
+.items .btn { flex: none; padding: 7px 14px; }
+.cv li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; padding: 9px 0; border-top: 1px solid var(--faint); font-size: 0.92rem; }
+.cv li a { text-decoration: none; font-weight: 600; }
+.cv li a:hover { text-decoration: underline; }
+.cv-when { flex: none; width: 5.5rem; color: var(--ink-soft); }
+.cv-err { color: var(--pink); }
+.cv-num { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.cv-tri { color: var(--ink-soft); }
+.day { margin-bottom: 28px; }
+
+/* Gallery */
+.g-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px 24px; margin: -8px 0 18px; }
+.g-head .note { margin: 0; }
+.gallery { display: flex; flex-direction: column; gap: 44px; }
+.row { display: grid; gap: 8px; align-items: start; }
+.row.r3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.row.r4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tile { display: block; text-decoration: none; color: var(--ink); }
+.tile .img { display: block; overflow: hidden; }
+.row.r3 .img { aspect-ratio: 600 / 470; }
+.row.r4 .img { aspect-ratio: 1; }
+.tile .img svg, .hero svg, .nextchunk .img svg { display: block; width: 100%; height: 100%; }
+.tile:focus-visible { outline: none; }
+.tile:focus-visible .img { outline: 3px solid var(--pink); outline-offset: 3px; }
+.tile .t1 { display: block; margin-top: 10px; line-height: 1.25; }
+.tile .t2 { display: block; font-size: var(--s-1); line-height: 1.4; color: var(--ink-soft); }
+.tile .t2 b { color: var(--pink); font-weight: 600; }
+.tile:hover .t1 { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Chunk page */
+.hero { margin: -36px -18px 10px; height: min(62vh, 620px); overflow: hidden; }
+.hero-cap { max-width: 1400px; margin: 0 auto 40px; font-size: var(--s-1); color: var(--ink-soft); }
+.nextchunk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 90px -18px -72px; text-decoration: none; border-top: 1px solid var(--line); }
+.nextchunk .img { display: block; height: 200px; overflow: hidden; }
+.nextchunk > span:last-child { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 20px clamp(16px, 4vw, 48px); }
+.nextchunk small { color: var(--ink-soft); }
+.nextchunk b { font-size: clamp(1.3rem, 2.4vw, 2rem); font-weight: 650; line-height: 1.1; }
+.nextchunk:hover b { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Practice: the question is the largest thing on the page */
+.practice { max-width: 1240px; margin: 0 auto; }
+.p-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 28px; padding-bottom: 14px; margin-bottom: 34px; border-bottom: 1px solid var(--faint); }
+.p-chunk { margin: 0; }
+.p-chunk a { font-weight: 650; text-decoration: none; }
+.p-chunk a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.p-chunk span { color: var(--ink-soft); margin-left: 10px; font-size: var(--s-1); }
+.p-right { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; }
+.p-time { margin: 0; min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.p-time.over { color: var(--pink); }
+.p-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 36px clamp(32px, 5vw, 72px); align-items: start; }
+.p-grid.solo { grid-template-columns: minmax(0, 1fr); }
+.p-q { font-size: clamp(1.45rem, 2.3vw, 2.05rem); line-height: 1.38; font-weight: 450; max-width: 36ch; margin: 0 0 32px; }
+.p-grid.solo .p-q { max-width: 40ch; }
+.p-answer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 0 0 8px; }
+.p-answer input { font: inherit; font-size: 1.6rem; width: 9ch; padding: 4px 2px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); }
+.p-answer input:focus { outline: none; border-bottom-color: var(--pink); box-shadow: 0 2px 0 var(--pink); }
+.p-answer .unit { font-size: 1.2rem; }
+.p-say { font-size: 1.05rem; color: var(--ink-soft); max-width: 52ch; margin: 0 0 18px; }
+.p-result { font-size: 1.3rem; font-weight: 600; margin: 0 0 6px; }
+.p-result.bad { color: var(--pink); }
+.p-acts { margin-top: 26px; }
+.aside { border-left: 2px solid var(--faint); padding-left: 22px; line-height: 1.65; }
+.aside h2 { font-size: var(--s-1); font-weight: 600; color: var(--ink-soft); margin: 0 0 8px; }
+.aside p { margin: 0 0 12px; }
+fieldset { border: 0; padding: 0; margin: 0 0 22px; max-width: 64ch; }
+legend { font-weight: 650; padding: 0; margin-bottom: 6px; }
+.checks label, .choices label { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--faint); cursor: pointer; }
+.checks input, .choices input { accent-color: var(--pink); width: 18px; height: 18px; flex: none; margin: 3px 0 0; }
+.choices b { font-weight: 600; }
+.choices small { display: block; color: var(--ink-soft); font-size: var(--s-1); }
+
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); margin: 0; opacity: 0; pointer-events: none; max-width: calc(100% - 32px);
+  background: var(--ink); color: var(--bench); font-size: 0.9rem; padding: 10px 18px; border-radius: 8px; transition: opacity 200ms, transform 200ms; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Plates develop: the newest trace draws in once, its dots fade in after */
+.plate .tr.fresh { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: develop 1.2s cubic-bezier(0.4, 0.1, 0.2, 1) 0.25s forwards; }
+.plate .tr.fade { opacity: 0; animation: fadein 0.6s ease 1.1s forwards; }
+@keyframes develop { to { stroke-dashoffset: 0; } }
+@keyframes fadein { to { opacity: 1; } }
+
+/* =========================== The toy: lattice =========================== */
+
 .stage { display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 28px; align-items: stretch; max-width: 1400px; margin: 0 auto; }
 .rail { display: flex; flex-direction: column; gap: 12px; }
 .rail.left { justify-content: flex-end; }
 .rail .cap { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); margin: 0 0 2px 4px; }
-
 .pill {
   display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer;
   font-family: var(--mono); font-weight: 700; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
@@ -74,192 +204,107 @@ main { padding: 36px 18px 64px; }
   transition: background 120ms, color 120ms;
 }
 .pill:hover { background: var(--ink); color: var(--bench); }
-.pill[aria-pressed="true"], .pill.on { background: var(--ink); color: var(--bench); }
+.pill[aria-pressed="true"] { background: var(--ink); color: var(--bench); }
 .pill.go { border-color: var(--pink); background: var(--pink); color: #fff; }
 .pill.go:hover { background: var(--bench); color: var(--pink); }
-.pill[disabled] { opacity: 0.35; cursor: not-allowed; background: var(--bench); color: var(--ink); }
-.pill[disabled][aria-pressed="true"] { background: var(--ink); color: var(--bench); opacity: 0.55; }
-.pill-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill[disabled], .pill[aria-disabled="true"] { opacity: 0.35; cursor: not-allowed; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .pill-row .pill { width: auto; padding-inline: 18px; }
 
-/* The instrument */
 .instrument { border: 3px solid var(--ink); background: var(--field); min-width: 0; display: flex; flex-direction: column; }
 .panel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 3px solid var(--ink); background: var(--bench); }
-.panel .readout { display: flex; align-items: center; gap: 10px; }
-.panel .readout.right { justify-content: flex-end; text-align: right; }
-.panel .readout small { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); line-height: 1.2; max-width: 14ch; }
-.lcd { background: var(--lcd); padding: 6px 8px; border: 2px solid var(--ink); display: inline-flex; gap: 3px; box-shadow: inset 0 2px 0 rgba(0,0,0,0.12); }
+.readout { display: flex; align-items: center; gap: 10px; }
+.readout.right { justify-content: flex-end; }
+.readout small { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); }
+.lcd { display: inline-flex; gap: 3px; padding: 6px 8px; background: var(--lcd); border: 2px solid var(--ink); box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.12); }
 .lcd svg { width: 18px; height: 32px; display: block; }
 .lcd .on { fill: var(--lcd-ink); }
-.lcd .off { fill: var(--lcd-off); }
-.ring-btn { width: 58px; height: 58px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
-.ring-btn svg { width: 58px; height: 58px; overflow: visible; }
-.ring-btn polygon { fill: var(--pink); stroke: var(--ink); stroke-width: 3; transition: transform 300ms; transform-origin: 50% 50%; }
-.ring-btn circle { fill: none; stroke: #fff; stroke-width: 3; }
-.ring-btn:hover polygon { transform: rotate(30deg); }
-.ring-btn:active polygon { fill: var(--ink); }
+.lcd .off { fill: var(--lcd-ink); opacity: 0.045; }
 
-/* Lattice */
+.ring-wrap { display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 72px; }
+.ring-btn { width: 64px; height: 64px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.ring-btn svg { width: 64px; height: 64px; overflow: visible; }
+.ring-btn .hexa { fill: var(--pink); stroke: var(--ink); stroke-width: 3; transform-box: fill-box; transform-origin: center; transition: transform 300ms; }
+.ring-btn:hover .hexa { transform: rotate(30deg); }
+.ring-btn:active .hexa { fill: var(--ink); }
+.ring-btn .in { fill: none; stroke: #fff; stroke-width: 3; }
+.ring-btn .dot { fill: #fff; }
+.ring-btn .plus { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; }
+.ring-btn .halo { fill: none; stroke: var(--pink); stroke-width: 2; opacity: 0.5; transform-box: fill-box; transform-origin: center; animation: halo 1.6s ease-out 2; }
+.ring-btn.radical .hexa { animation: wobble 500ms ease-out; }
+.ring-btn.cation .hexa { animation: shake 320ms ease-in-out; }
+.ring-word { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--pink); min-height: 1.1em; }
+@keyframes halo { 0% { transform: scale(0.85); opacity: 0.9; } 100% { transform: scale(1.18); opacity: 0; } }
+@keyframes wobble { 0% { transform: rotate(0); } 40% { transform: rotate(-16deg); } 100% { transform: rotate(0); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
 .field { flex: 1; padding: 14px; display: grid; place-items: center; min-height: 380px; }
 .field svg { width: 100%; height: auto; max-height: 70vh; overflow: visible; }
+.field .filler { fill: none; stroke: var(--faint); stroke-width: 1; }
+.field .area { font-family: var(--mono); font-size: 12px; fill: var(--ink-soft); }
 .hex .shape { fill: var(--cell); stroke: none; }
 .hex .bond { stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
 .hex .bond.open { stroke: var(--line); stroke-width: 1.4; stroke-dasharray: 3 5; }
 .hex .arom { fill: none; stroke: var(--ink); stroke-width: 2.6; }
-.hex text { font-family: var(--mono); font-weight: 700; font-size: 15px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.hex text.sub { font-size: 10px; font-weight: 400; fill: var(--ink-soft); }
-.hex.chunk { cursor: pointer; }
+.hex text { text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.hex text.id { font-family: var(--mono); font-weight: 700; font-size: 15px; fill: var(--ink); }
+.hex text.sub { font-family: var(--mono); font-size: 10px; fill: var(--ink-soft); }
+.hex text.nm { font-family: var(--sans); font-weight: 500; font-size: 10.5px; fill: var(--ink-soft); }
+.hex .err, .hex text.sub.err { fill: var(--pink); }
+.hex text.err { font-size: 13px; }
+.hex.chunk { cursor: pointer; transform-box: fill-box; transform-origin: center; }
 .hex.chunk:hover .shape, .hex.chunk:focus-visible .shape { fill: var(--bench); }
 .hex.chunk:focus { outline: none; }
 .hex.chunk:focus-visible .bond.open { stroke: var(--pink); }
 .hex.empty .shape { fill: none; }
 .hex.empty .bond.open { stroke: var(--faint); }
 .hex.empty text { fill: var(--ink-soft); }
-.hex.filler .shape { fill: none; }
-.hex.filler path { stroke: var(--faint); stroke-width: 1; fill: none; }
 .hex.next .shape { fill: var(--pink-wash); }
 .hex.next .bond { stroke: var(--pink); }
-.hex.selected .shape { fill: var(--bench); }
-.hex.selected .outline { stroke: var(--pink); stroke-width: 4; fill: none; }
-.hex.next text { fill: var(--pink); }
-.hex .err { font-size: 13px; fill: var(--pink); }
+.hex.next text.id { fill: var(--pink); }
+.hex.selected .outline { fill: none; stroke: var(--pink); stroke-width: 4; }
+.hex.hit .shape { fill: var(--pink-wash); }
+.hex.hit { animation: pop 380ms ease-out; }
+.hex.miss { animation: shake 320ms ease-in-out; }
+.hex.miss .shape { fill: var(--field); }
+.hex.reveal .shape { fill: var(--bench); stroke: var(--pink); stroke-width: 4; }
 @keyframes bondin { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
 .hex .bond.fresh { stroke-dasharray: 40; animation: bondin 600ms ease-out both; }
 
-/* Readout strip under the lattice */
-.strip { border-top: 3px solid var(--ink); background: var(--bench); padding: 12px 14px; display: flex; gap: 10px 22px; align-items: center; flex-wrap: wrap; min-height: 64px; }
-.strip .id { font-family: var(--mono); font-weight: 700; font-size: var(--s2); }
-.strip .name { font-weight: 650; font-size: var(--s1); font-variation-settings: "wdth" 90; }
-.strip dl { display: flex; gap: 4px 18px; margin: 0; flex-wrap: wrap; font-size: var(--s-1); }
+.stem { position: sticky; top: 0; z-index: 3; background: var(--bench); border-bottom: 3px solid var(--ink); padding: 14px 18px 12px; }
+.stem[hidden] { display: none; }
+.stem-count { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); margin: 0 0 4px; }
+.stem-text { font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.45; max-width: 70ch; margin: 0 0 6px; }
+.stem-say { font-size: var(--s-1); color: var(--ink-soft); min-height: 1.4em; margin: 0; }
+.stem-say.good { color: var(--ink); font-weight: 600; }
+.stem-say.bad { color: var(--pink); font-weight: 600; }
+.stem-missed { margin: 4px 0 12px; padding-left: 18px; font-size: var(--s-1); }
+
+.strip { border-top: 3px solid var(--ink); background: var(--bench); padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; min-height: 64px; }
+.strip .id { font-family: var(--mono); font-weight: 700; font-size: 1.5rem; }
+.strip .name { font-weight: 650; font-size: 1.2rem; font-variation-settings: "wdth" 90; }
+.strip dl { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: var(--s-1); }
 .strip dl div { display: flex; gap: 6px; }
-.strip dt { color: var(--ink-soft); font-family: var(--mono); }
+.strip dt { font-family: var(--mono); color: var(--ink-soft); }
 .strip dd { margin: 0; font-weight: 650; }
-.strip .pill { width: auto; margin-left: auto; padding-inline: 18px; }
+.strip .pill { width: auto; padding-inline: 18px; }
+.strip a.pill { margin-left: auto; }
 .strip .hint { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); }
 
-/* ---------- Practice ---------- */
-.sheet { padding: clamp(18px, 3vw, 34px); background: var(--bench); flex: 1; }
-.q { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.6; max-width: 62ch; margin: 0 0 24px; }
-.who { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); margin: 0 0 14px; }
-.answer { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
-.answer input { font-family: var(--mono); font-size: var(--s2); width: 11ch; padding: 6px 10px; border: 3px solid var(--ink); background: var(--bench); color: var(--ink); border-radius: 0; }
-.answer input:focus-visible { outline: 3px solid var(--pink); outline-offset: 0; }
-.unit { font-size: var(--s1); }
-.note { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); max-width: 70ch; }
-.box { border: 2px solid var(--ink); padding: 14px 16px; margin: 0 0 18px; max-width: 70ch; line-height: 1.65; }
-.box.ok { border-color: var(--ink); background: var(--field); }
-.box.bad { border-color: var(--pink); background: var(--pink-wash); }
-.box h3 { margin: 0 0 6px; font-family: var(--mono); font-size: var(--s-1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
-.box p { margin: 0 0 6px; }
-fieldset { border: 0; padding: 0; margin: 0 0 18px; max-width: 70ch; }
-legend { font-family: var(--mono); font-weight: 700; font-size: var(--s-1); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; padding: 0; }
-.tick { display: flex; gap: 12px; align-items: flex-start; padding: 7px 0; cursor: pointer; border-bottom: 1px solid var(--faint); }
-.tick input { appearance: none; width: 22px; height: 22px; flex: none; margin: 2px 0 0; border: 2px solid var(--ink); clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); background: var(--bench); cursor: pointer; }
-.tick input:checked { background: var(--ink); }
-.tick input:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
-.errs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
-.errs label { display: block; border: 2px solid var(--ink); padding: 8px 12px; cursor: pointer; border-radius: 14px; }
-.errs label:has(input:checked) { background: var(--ink); color: var(--bench); }
-.errs label:has(input:checked) small { color: var(--bench); }
-.errs label:has(input:focus-visible) { outline: 2px solid var(--pink); outline-offset: 2px; }
-.errs input { position: absolute; opacity: 0; }
-.errs b { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
-.errs small { display: block; color: var(--ink-soft); font-size: var(--s-1); }
-.stagebar { display: grid; gap: 10px; }
-
-/* ---------- Log and files ---------- */
-.tablewrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: var(--s-1); }
-th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
-td.num { font-family: var(--mono); }
-.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px 34px; }
-.files h2 { font-size: var(--s1); margin: 0 0 6px; }
-.files p { margin: 0 0 12px; }
-.files ul { list-style: none; padding: 0; margin: 0 0 12px; }
-.files li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); align-items: center; }
-.files li .pill { width: auto; padding: 6px 12px; }
-h1.title { font-size: var(--s3); margin: 0 0 6px; font-weight: 700; font-variation-settings: "wdth" 85; }
-.lead { color: var(--ink-soft); max-width: 66ch; margin: 0 0 22px; }
-
-.toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); margin: 0; opacity: 0; pointer-events: none;
-  background: var(--ink); color: var(--bench); font-family: var(--mono); font-size: 0.85rem; padding: 10px 18px; border-radius: 999px; transition: opacity 200ms, transform 200ms; max-width: calc(100% - 32px); }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-
-/* ---------- Pages after the lattice: gallery, chunk page, practice, log, files ---------- */
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.galleryhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: -10px 0 16px; }
-.galleryhead .note { margin: 0; }
-.galleryhead .pill, .pill-row .pill { width: auto; padding: 7px 16px; }
-.gallery { display: flex; flex-direction: column; gap: 44px; }
-.row { display: grid; gap: 8px; align-items: start; }
-.row.r3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.row.r4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.tile { display: block; text-decoration: none; color: var(--ink); }
-.tile .img { display: block; overflow: hidden; filter: grayscale(calc((1 - var(--sat)) * 0.8)); transition: filter 350ms ease; }
-.row.r3 .img { aspect-ratio: 600 / 470; }
-.row.r4 .img { aspect-ratio: 1; }
-.tile .img svg, .hero svg, .band svg, .nextchunk .img svg { display: block; width: 100%; height: 100%; }
-.tile:hover .img, .tile:focus-visible .img { filter: grayscale(0); }
-.tile:focus-visible { outline: none; }
-.tile:focus-visible .img { outline: 3px solid var(--pink); outline-offset: 3px; }
-.tile .t1 { display: block; margin-top: 10px; font-size: var(--s0); line-height: 1.25; }
-.tile .t2 { display: block; font-size: var(--s-1); line-height: 1.35; }
-.tile .t2 b { color: var(--pink); font-weight: 600; }
-.tile:hover .t1, .tile:hover .t2 { color: var(--ink-soft); }
-.tile.empty .img { opacity: 0.5; }
-
-body.on-hero .top { position: absolute; left: 0; right: 0; top: 0; z-index: 5; color: #fff; mix-blend-mode: difference; }
-body.on-hero .top nav a[aria-current="page"] { border-bottom-color: currentColor; }
-.hero { margin: -36px -18px 44px; height: min(76vh, 700px); overflow: hidden; }
-.band { margin: -36px -18px 36px; height: clamp(90px, 16vh, 150px); overflow: hidden; }
-
-.detail { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(28px, 5vw, 80px); max-width: 1400px; margin: 0 auto; }
-.detail .side { position: sticky; top: 20px; align-self: start; }
-.big { font-size: clamp(2rem, 4.4vw, 3.8rem); line-height: 0.98; text-transform: uppercase; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 26px; overflow-wrap: anywhere; }
-.meta { margin: 0 0 22px; }
-.meta div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--faint); }
-.meta dt { color: var(--ink-soft); font-size: var(--s-1); padding-top: 2px; }
-.meta dd { margin: 0; }
-.side .cap { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); margin: 20px 0 8px; }
-.clock { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; }
-.clock small { font-family: var(--mono); font-size: var(--s-1); color: var(--ink-soft); }
-.lede { font-size: var(--s1); line-height: 1.55; max-width: 60ch; margin: 0 0 28px; }
-.h2 { font-size: var(--s0); text-transform: uppercase; font-weight: 700; letter-spacing: 0.02em; margin: 36px 0 10px; }
-.main > .h2:first-child, .day:first-child .h2 { margin-top: 0; }
-.main p { max-width: 64ch; }
-.acts { margin-top: 26px; }
-.items, .cv { list-style: none; padding: 0; margin: 0 0 14px; }
-.items li { display: flex; gap: 16px; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid var(--faint); }
-.items small { display: block; color: var(--ink-soft); font-size: var(--s-1); margin-top: 3px; }
-.items .pill, .cv .pill { width: auto; flex: none; padding: 6px 14px; }
-.cv li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; padding: 9px 0; border-top: 1px solid var(--faint); font-size: var(--s-1); }
-.cv li a { text-decoration: none; font-weight: 600; }
-.cv li a:hover { text-decoration: underline; }
-.cv-when { flex: none; width: 5.5rem; color: var(--ink-soft); }
-.cv-num { margin-left: auto; font-family: var(--mono); }
-.day { margin-bottom: 28px; }
-.nextchunk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 90px -18px -64px; text-decoration: none; border-top: 3px solid var(--ink); }
-.nextchunk .img { display: block; height: 210px; overflow: hidden; }
-.nextchunk > span:last-child { display: flex; flex-direction: column; justify-content: center; padding: 20px clamp(16px, 4vw, 48px); gap: 4px; }
-.nextchunk small { font-family: var(--mono); color: var(--ink-soft); }
-.nextchunk b { font-size: clamp(1.3rem, 2.6vw, 2.2rem); text-transform: uppercase; line-height: 1; }
-.nextchunk:hover b { color: var(--pink); }
-
+/* =========================== Small screens =========================== */
 @media (max-width: 900px) {
   .detail { grid-template-columns: 1fr; }
   .detail .side { position: static; }
   .row.r3 { grid-template-columns: 1fr; }
   .row.r4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .meta div { grid-template-columns: 8.5rem minmax(0, 1fr); }
+  .hero { height: 46vh; }
   .nextchunk { grid-template-columns: 1fr; }
   .nextchunk .img { height: 130px; }
-  .hero { height: 52vh; }
-}
+  .p-grid { grid-template-columns: 1fr; }
+  .aside { border-left: 0; border-top: 2px solid var(--faint); padding: 16px 0 0; }
 
-/* ---------- Small screens: rails become rows ---------- */
-@media (max-width: 900px) {
   .stage { grid-template-columns: 1fr; gap: 14px; }
   .rail { flex-direction: row; flex-wrap: wrap; gap: 8px; }
   .rail.left { order: 2; justify-content: flex-start; }
@@ -268,36 +313,41 @@ body.on-hero .top nav a[aria-current="page"] { border-bottom-color: currentColor
   .rail .pill { width: auto; flex: 1 1 auto; padding-inline: 14px; }
   .instrument { order: 1; }
   .field { min-height: 0; padding: 8px; }
-  .panel .readout small { display: none; }
-  .top nav a { font-size: var(--s0); }
-  .top nav { gap: 6px 14px; max-width: 60%; }
+  .field svg { max-height: none; }
+  .readout small { display: none; }
 }
 @media (max-width: 420px) {
   .lcd svg { width: 14px; height: 25px; }
-  .ring-btn, .ring-btn svg { width: 46px; height: 46px; }
+  .ring-wrap { min-width: 56px; }
+  .ring-btn, .ring-btn svg { width: 52px; height: 52px; }
+  .p-chunk span { display: block; margin: 2px 0 0; }
+  .p-answer input { font-size: 1.35rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hex .bond.fresh { animation: none; }
-  .ring-btn polygon, .toast, .pill { transition: none; }
+  .hex .bond.fresh, .hex.hit, .hex.miss, .ring-btn .halo, .ring-btn.radical .hexa, .ring-btn.cation .hexa { animation: none; }
+  .plate .tr.fresh { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+  .plate .tr.fade { animation: none; opacity: 1; }
+  .ring-btn .hexa, .toast, .pill { transition: none; }
 }
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="mark" href="#/lattice" id="wordmark">Y2S2<br><span id="wm-module">CM2041</span></a>
+  <a class="mark" href="#/lattice"><span class="mark-a">Y2S2</span> <span class="mark-b" id="wm-module">CM2041</span></a>
   <nav aria-label="Main">
     <a href="#/lattice" data-route="lattice">Lattice</a>
     <a href="#/chunks" data-route="chunks">Chunks</a>
     <a href="#/practice" data-route="practice">Practise</a>
     <a href="#/log" data-route="log">Log</a>
     <a href="#/files" data-route="files">Files</a>
+    <a class="saveflag" id="saveflag" href="#/files" hidden></a>
   </nav>
 </header>
 <main id="view" tabindex="-1"></main>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 <script>(() => {
 'use strict';
-window.__Y2S2_PACKS__ = [{"format": "y2s2-content/1", "name": "CM2041 starter pack", "note": "Chunk list and marks from the CM2041 audit (6 papers, 650 marks). All items are Claude-written, no past-paper text.", "modules": [{"code": "CM2041", "name": "Physical chemistry: thermodynamics, kinetics, surfaces", "chunks": [{"id": "T1", "name": "First-law bookkeeping", "marks": 88, "kind": "computation", "blurb": "Work, heat, ΔU and ΔH for each leg of a process: reversible and irreversible, isothermal and adiabatic. The heaviest CM2041 chunk. CA1 reused a first-law tutorial exercise word for word in two of the audited years."}, {"id": "T2", "name": "Entropy of processes", "marks": 43, "kind": "computation", "blurb": "ΔS for heating, isothermal expansion, phase transitions, heat transfer between bodies, and two-chamber systems. The finals add versions not taught directly."}, {"id": "T3", "name": "Real gases: van der Waals to virial", "marks": 55, "kind": "derivation", "blurb": "From the van der Waals equation to the virial series: Z, B = b − a/RT, and the Boyle temperature. In the CAs these are tutorial items with the numbers changed."}, {"id": "T4", "name": "Kirchhoff's law", "marks": 35, "kind": "computation", "blurb": "ΔrH° at a new temperature from ΔrCp°. Tutorial items with the numbers changed. The usual slip is J against kJ."}, {"id": "T5", "name": "Cycle efficiency", "marks": 14, "kind": "transfer", "blurb": "Efficiency of a heat-engine cycle, built from its legs. Seen only in a final, applied to a cycle that wasn't taught."}, {"id": "T6", "name": "Thermodynamics explanations", "marks": 65, "kind": "explanation", "blurb": "Short explanations: state against path functions, what a and b mean, why real-gas pressure differs, internal energy and molecular structure. The expected answers are short and textbook-shaped."}, {"id": "K1", "name": "Integrated rate laws and half-lives", "marks": 46, "kind": "computation", "blurb": "Integrated rate laws and half-lives for zero, first and second order. These formulas are not printed on the paper."}, {"id": "K2", "name": "Reaction order from data", "marks": 48, "kind": "data", "blurb": "Order and rate constant from data: initial rates, half-life trends, linear plots. A fixed CA2 slot."}, {"id": "K3", "name": "Pressure stoichiometry at constant V", "marks": 20, "kind": "computation", "blurb": "Partial and total pressures as a gas-phase reaction runs at constant volume."}, {"id": "K4", "name": "Single-intermediate steady state", "marks": 43, "kind": "derivation", "blurb": "The steady-state approximation for one intermediate, then its limiting cases."}, {"id": "K5", "name": "Radical chains by steady state", "marks": 67, "kind": "derivation", "blurb": "Radical chain mechanisms by the steady-state approximation, the largest kinetics chunk and a CA2 slot every audited year. Adding the radical steady-state equations gives initiation rate = termination rate."}, {"id": "K6", "name": "Enzyme kinetics", "marks": 50, "kind": "derivation", "blurb": "Michaelis–Menten kinetics and competitive inhibition, including Lineweaver–Burk plots. A fixed CA2 slot."}, {"id": "K7", "name": "Consecutive reactions: maximum [B]", "marks": 16, "kind": "derivation", "blurb": "A → B → C: concentration profiles and the time at which [B] peaks."}, {"id": "S1", "name": "Young's equation and surface tension", "marks": 20, "kind": "computation", "blurb": "Young's equation and surface-tension force balances. Young's equation is not printed on the paper."}, {"id": "S2", "name": "Charge–dipole and dipole–dipole derivations", "marks": 10, "kind": "derivation", "blurb": "Charge–dipole and dipole–dipole interaction energies: the only Chapter 3 derivations the lecturer says may be examined."}, {"id": "S3", "name": "Interaction power laws", "marks": 15, "kind": "explanation", "blurb": "Power laws of intermolecular interactions, read off a graph, and where London forces come from."}, {"id": "S4", "name": "Surfaces recall", "marks": 15, "kind": "recall", "blurb": "Recall: the Stern and diffuse layers, the Langmuir isotherm sketch, why droplets are spherical."}]}], "items": [{"id": "k1-first-order-time", "chunk": "CM2041/K1", "type": "numeric", "gen": "firstOrderTime", "marks": 3, "sf": 3, "unit": "s", "prompt": "A reaction is first order in A, with <i>k<\/i> = {k} s<sup>−1<\/sup>. How long does [A] take to fall to {pct}% of its initial value?", "hint": "Integrated first-order law: ln([A]<sub>0<\/sub>/[A]) = <i>kt<\/i>.", "worked": "ln([A]<sub>0<\/sub>/[A]) = <i>kt<\/i>, so <i>t<\/i> = ln({ratio}) / <i>k<\/i> = {ln} / {k} s<sup>−1<\/sup> = <b>{ans} s<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k1-second-order-conc", "chunk": "CM2041/K1", "type": "numeric", "gen": "secondOrderConc", "marks": 3, "sf": 3, "unit": "mol dm<sup>−3<\/sup>", "prompt": "For −d[A]/d<i>t<\/i> = <i>k<\/i>[A]<sup>2<\/sup> with <i>k<\/i> = {k} dm<sup>3<\/sup> mol<sup>−1<\/sup> s<sup>−1<\/sup> and [A]<sub>0<\/sub> = {A0} mol dm<sup>−3<\/sup>, find [A] after {t} s.", "hint": "Second-order integrated law: 1/[A] = 1/[A]<sub>0<\/sub> + <i>kt<\/i>.", "worked": "1/[A] = 1/[A]<sub>0<\/sub> + <i>kt<\/i> = {inv0} + {k} × {t} = {inv} dm<sup>3<\/sup> mol<sup>−1<\/sup>, so [A] = <b>{ans} mol dm<sup>−3<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k1-half-lives", "chunk": "CM2041/K1", "type": "self", "marks": 3, "prompt": "For −d[A]/d<i>t<\/i> = <i>k<\/i>[A]<sup><i>n<\/i><\/sup>, write the half-life for <i>n<\/i> = 0, 1 and 2. Which one doesn't depend on [A]<sub>0<\/sub>?", "hint": "Set [A] = [A]<sub>0<\/sub>/2 in each integrated law.", "answer": "<i>n<\/i> = 0: <i>t<\/i><sub>½<\/sub> = [A]<sub>0<\/sub>/(2<i>k<\/i>). <i>n<\/i> = 1: <i>t<\/i><sub>½<\/sub> = ln 2/<i>k<\/i>, independent of [A]<sub>0<\/sub>. <i>n<\/i> = 2: <i>t<\/i><sub>½<\/sub> = 1/(<i>k<\/i>[A]<sub>0<\/sub>).", "rubric": ["Zero order", "First order, and that it is independent of [A]<sub>0<\/sub>", "Second order"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k2-order-from-rates", "chunk": "CM2041/K2", "type": "numeric", "gen": "orderFromRates", "marks": 2, "unit": "", "prompt": "With every other concentration held fixed, raising [A] from {c1} to {c2} mol dm<sup>−3<\/sup> changes the initial rate from {v1} to {v2} (× 10<sup>−5<\/sup> mol dm<sup>−3<\/sup> s<sup>−1<\/sup>). What is the order in A?", "hint": "<i>v<\/i><sub>2<\/sub>/<i>v<\/i><sub>1<\/sub> = ([A]<sub>2<\/sub>/[A]<sub>1<\/sub>)<sup><i>n<\/i><\/sup>; take logs.", "worked": "<i>n<\/i> = ln(<i>v<\/i><sub>2<\/sub>/<i>v<\/i><sub>1<\/sub>) / ln([A]<sub>2<\/sub>/[A]<sub>1<\/sub>) = ln({v2}/{v1}) / ln({c2}/{c1}) = <b>{ans}<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k4-ssa-preequilibrium", "chunk": "CM2041/K4", "type": "self", "marks": 6, "prompt": "For A ⇌ I (<i>k<\/i><sub>1<\/sub>, <i>k<\/i><sub>−1<\/sub>), then I → P (<i>k<\/i><sub>2<\/sub>): apply the steady-state approximation to I, derive d[P]/d<i>t<\/i>, and give its form when <i>k<\/i><sub>2<\/sub> ≫ <i>k<\/i><sub>−1<\/sub> and when <i>k<\/i><sub>2<\/sub> ≪ <i>k<\/i><sub>−1<\/sub>.", "hint": "Write d[I]/d<i>t<\/i> with every term that makes or uses I, then set it to zero.", "answer": "d[I]/d<i>t<\/i> = <i>k<\/i><sub>1<\/sub>[A] − <i>k<\/i><sub>−1<\/sub>[I] − <i>k<\/i><sub>2<\/sub>[I] = 0, so [I] = <i>k<\/i><sub>1<\/sub>[A]/(<i>k<\/i><sub>−1<\/sub> + <i>k<\/i><sub>2<\/sub>). Then d[P]/d<i>t<\/i> = <i>k<\/i><sub>2<\/sub>[I] = <i>k<\/i><sub>1<\/sub><i>k<\/i><sub>2<\/sub>[A]/(<i>k<\/i><sub>−1<\/sub> + <i>k<\/i><sub>2<\/sub>).<br><i>k<\/i><sub>2<\/sub> ≫ <i>k<\/i><sub>−1<\/sub>: rate = <i>k<\/i><sub>1<\/sub>[A] (formation of I limits). <i>k<\/i><sub>2<\/sub> ≪ <i>k<\/i><sub>−1<\/sub>: rate = (<i>k<\/i><sub>1<\/sub>/<i>k<\/i><sub>−1<\/sub>)<i>k<\/i><sub>2<\/sub>[A] = <i>K<\/i><i>k<\/i><sub>2<\/sub>[A] (pre-equilibrium).", "rubric": ["d[I]/dt with all three terms, set to zero", "[I] solved", "Rate law", "Both limiting cases, each interpreted"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k6-mm-competitive", "chunk": "CM2041/K6", "type": "numeric", "gen": "mmInhibited", "marks": 3, "sf": 3, "unit": "μmol dm<sup>−3<\/sup> s<sup>−1<\/sup>", "prompt": "An enzyme has <i>V<\/i><sub>max<\/sub> = {Vmax} μmol dm<sup>−3<\/sup> s<sup>−1<\/sup> and <i>K<\/i><sub>M<\/sub> = {Km} mmol dm<sup>−3<\/sup>. A competitive inhibitor is present at [I] = {I} mmol dm<sup>−3<\/sup> with <i>K<\/i><sub>I<\/sub> = {Ki} mmol dm<sup>−3<\/sup>. Find the initial rate at [S] = {S} mmol dm<sup>−3<\/sup>.", "hint": "A competitive inhibitor scales <i>K<\/i><sub>M<\/sub> by (1 + [I]/<i>K<\/i><sub>I<\/sub>) and leaves <i>V<\/i><sub>max<\/sub> alone.", "worked": "<i>K<\/i><sub>M<\/sub><sup>app<\/sup> = {Km}(1 + {I}/{Ki}) = {Kapp} mmol dm<sup>−3<\/sup>. <i>v<\/i> = <i>V<\/i><sub>max<\/sub>[S]/(<i>K<\/i><sub>M<\/sub><sup>app<\/sup> + [S]) = <b>{ans} μmol dm<sup>−3<\/sup> s<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k6-lineweaver-competitive", "chunk": "CM2041/K6", "type": "self", "marks": 2, "prompt": "On a Lineweaver–Burk plot, what does a competitive inhibitor change, and what does it leave unchanged?", "answer": "The intercept 1/<i>V<\/i><sub>max<\/sub> is unchanged. The slope <i>K<\/i><sub>M<\/sub>/<i>V<\/i><sub>max<\/sub> is multiplied by (1 + [I]/<i>K<\/i><sub>I<\/sub>), so the lines meet on the 1/<i>v<\/i> axis.", "rubric": ["Intercept unchanged", "Slope increased by (1 + [I]/K<sub>I<\/sub>)"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k7-consecutive-tmax", "chunk": "CM2041/K7", "type": "numeric", "gen": "consecutiveTmax", "marks": 3, "sf": 3, "unit": "s", "prompt": "For A → B → C with first-order constants <i>k<\/i><sub>1<\/sub> = {k1} s<sup>−1<\/sup> and <i>k<\/i><sub>2<\/sub> = {k2} s<sup>−1<\/sup>, when is [B] at its maximum?", "hint": "Differentiate [B](<i>t<\/i>) and set it to zero.", "worked": "<i>t<\/i><sub>max<\/sub> = ln(<i>k<\/i><sub>1<\/sub>/<i>k<\/i><sub>2<\/sub>)/(<i>k<\/i><sub>1<\/sub> − <i>k<\/i><sub>2<\/sub>) = {lnr}/({k1} − {k2}) = <b>{ans} s<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t1-rev-adiabatic-work", "chunk": "CM2041/T1", "type": "numeric", "gen": "revAdiabaticWork", "marks": 4, "sf": 3, "unit": "kJ", "prompt": "{n} mol of a monatomic perfect gas (<i>C<\/i><sub>V,m<\/sub> = 3<i>R<\/i>/2) at {T1} K is compressed reversibly and adiabatically from {V1} dm<sup>3<\/sup> to {V2} dm<sup>3<\/sup>. Find the work done on the gas.", "hint": "<i>T<\/i><sub>2<\/sub> = <i>T<\/i><sub>1<\/sub>(<i>V<\/i><sub>1<\/sub>/<i>V<\/i><sub>2<\/sub>)<sup><i>R<\/i>/<i>C<\/i><sub>V,m<\/sub><\/sup>; with <i>q<\/i> = 0, <i>w<\/i> = Δ<i>U<\/i>.", "worked": "<i>T<\/i><sub>2<\/sub> = {T1} × ({V1}/{V2})<sup>2/3<\/sup> = {T2} K. With <i>q<\/i> = 0, <i>w<\/i> = Δ<i>U<\/i> = <i>nC<\/i><sub>V,m<\/sub>(<i>T<\/i><sub>2<\/sub> − <i>T<\/i><sub>1<\/sub>) = {n} × {Cv} × ({T2} − {T1}) J = <b>{ans} kJ<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t2-isothermal-entropy", "chunk": "CM2041/T2", "type": "numeric", "gen": "isothermalEntropy", "marks": 2, "sf": 3, "unit": "J K<sup>−1<\/sup>", "prompt": "{n} mol of a perfect gas expands isothermally and reversibly from {V1} dm<sup>3<\/sup> to {f} times that volume. Find Δ<i>S<\/i> of the gas.", "hint": "Δ<i>S<\/i> = <i>nR<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>).", "worked": "Δ<i>S<\/i> = <i>nR<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>) = {n} × 8.314 × ln {f} = <b>{ans} J K<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t3-vdw-virial", "chunk": "CM2041/T3", "type": "self", "marks": 6, "prompt": "Starting from the van der Waals equation, show that the second virial coefficient is <i>B<\/i> = <i>b<\/i> − <i>a<\/i>/<i>RT<\/i>, and derive the Boyle temperature.", "hint": "Write <i>Z<\/i> = <i>pV<\/i><sub>m<\/sub>/<i>RT<\/i>, then expand 1/(1 − <i>b<\/i>/<i>V<\/i><sub>m<\/sub>) for large <i>V<\/i><sub>m<\/sub>.", "answer": "<i>p<\/i> = <i>RT<\/i>/(<i>V<\/i><sub>m<\/sub> − <i>b<\/i>) − <i>a<\/i>/<i>V<\/i><sub>m<\/sub><sup>2<\/sup>, so <i>Z<\/i> = 1/(1 − <i>b<\/i>/<i>V<\/i><sub>m<\/sub>) − <i>a<\/i>/(<i>RTV<\/i><sub>m<\/sub>). For large <i>V<\/i><sub>m<\/sub>, 1/(1 − <i>x<\/i>) ≈ 1 + <i>x<\/i> + <i>x<\/i><sup>2<\/sup> + …, so <i>Z<\/i> ≈ 1 + (<i>b<\/i> − <i>a<\/i>/<i>RT<\/i>)/<i>V<\/i><sub>m<\/sub> + <i>b<\/i><sup>2<\/sup>/<i>V<\/i><sub>m<\/sub><sup>2<\/sup> + …. Comparing with <i>Z<\/i> = 1 + <i>B<\/i>/<i>V<\/i><sub>m<\/sub> + … gives <i>B<\/i> = <i>b<\/i> − <i>a<\/i>/<i>RT<\/i>. Boyle temperature: <i>B<\/i> = 0, so <i>T<\/i><sub>B<\/sub> = <i>a<\/i>/(<i>Rb<\/i>).", "rubric": ["Z written from the vdW equation", "Series expansion stated", "B identified", "B = 0 gives T<sub>B<\/sub> = a/(Rb)"], "source": "Claude-written practice item", "author": "claude"}, {"id": "t4-kirchhoff", "chunk": "CM2041/T4", "type": "numeric", "gen": "kirchhoff", "marks": 3, "sf": 4, "unit": "kJ mol<sup>−1<\/sup>", "prompt": "Δ<sub>r<\/sub><i>H<\/i>°(298.15 K) = {dH} kJ mol<sup>−1<\/sup>, and Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>° = {dCp} J K<sup>−1<\/sup> mol<sup>−1<\/sup>, taken as constant. Find Δ<sub>r<\/sub><i>H<\/i>° at {T2} K.", "hint": "Kirchhoff: Δ<sub>r<\/sub><i>H<\/i>°(<i>T<\/i><sub>2<\/sub>) = Δ<sub>r<\/sub><i>H<\/i>°(<i>T<\/i><sub>1<\/sub>) + Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>°(<i>T<\/i><sub>2<\/sub> − <i>T<\/i><sub>1<\/sub>). Watch J against kJ.", "worked": "Δ<i>T<\/i> = {dT} K, and Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>°Δ<i>T<\/i> = {corr} kJ mol<sup>−1<\/sup>. So Δ<sub>r<\/sub><i>H<\/i>° = {dH} + ({corr}) = <b>{ans} kJ mol<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t6-state-path", "chunk": "CM2041/T6", "type": "self", "marks": 3, "prompt": "Explain why internal energy is a state function while work is not. Give one example that shows the difference.", "answer": "<i>U<\/i> depends only on the state of the system, so Δ<i>U<\/i> between two states is the same whatever route connects them. <i>w<\/i> (and <i>q<\/i>) depend on the route. Example: a perfect gas expanding isothermally between the same two volumes has Δ<i>U<\/i> = 0 both reversibly and into a vacuum, but <i>w<\/i> = −<i>nRT<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>) for the first and <i>w<\/i> = 0 for the second.", "rubric": ["State function defined", "Work depends on path", "A concrete example with two routes"], "source": "Claude-written practice item", "author": "claude"}, {"id": "s1-young-angle", "chunk": "CM2041/S1", "type": "numeric", "gen": "young", "marks": 3, "sf": 3, "unit": "°", "prompt": "A liquid sits on a solid with γ<sub>SV<\/sub> = {gsv} mN m<sup>−1<\/sup>, γ<sub>SL<\/sub> = {gsl} mN m<sup>−1<\/sup> and γ<sub>LV<\/sub> = {glv} mN m<sup>−1<\/sup>. Find the contact angle.", "hint": "Young: γ<sub>SV<\/sub> = γ<sub>SL<\/sub> + γ<sub>LV<\/sub> cos θ. The paper doesn't print it.", "worked": "cos θ = (γ<sub>SV<\/sub> − γ<sub>SL<\/sub>)/γ<sub>LV<\/sub> = ({gsv} − {gsl})/{glv} = {cos}, so θ = <b>{ans}°<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "s4-spherical-droplets", "chunk": "CM2041/S4", "type": "self", "marks": 2, "prompt": "Why are small liquid droplets spherical?", "answer": "Surface tension makes surface area cost free energy, so the droplet minimises its area at fixed volume. A sphere has the smallest area for a given volume. For small droplets, surface forces outweigh gravity.", "rubric": ["Surface energy is minimised", "A sphere has minimum area for its volume"], "source": "Claude-written practice item", "author": "claude"}]}];
+window.__Y2S2_PACKS__ = [{"format": "y2s2-content/1", "name": "CM2041 starter pack", "note": "Chunk list and marks from the CM2041 audit (6 papers, 650 marks). All items are Claude-written, no past-paper text.", "modules": [{"code": "CM2041", "name": "Physical chemistry: thermodynamics, kinetics, surfaces", "chunks": [{"id": "T1", "name": "First-law bookkeeping", "marks": 88, "kind": "computation", "blurb": "Work, heat, ΔU and ΔH for each leg of a process: reversible and irreversible, isothermal and adiabatic. The heaviest CM2041 chunk. CA1 reused a first-law tutorial exercise word for word in two of the audited years.", "short": "First|law"}, {"id": "T2", "name": "Entropy of processes", "marks": 43, "kind": "computation", "blurb": "ΔS for heating, isothermal expansion, phase transitions, heat transfer between bodies, and two-chamber systems. The finals add versions not taught directly.", "short": "Entropy"}, {"id": "T3", "name": "Real gases: van der Waals to virial", "marks": 55, "kind": "derivation", "blurb": "From the van der Waals equation to the virial series: Z, B = b − a/RT, and the Boyle temperature. In the CAs these are tutorial items with the numbers changed.", "short": "Real|gases"}, {"id": "T4", "name": "Kirchhoff's law", "marks": 35, "kind": "computation", "blurb": "ΔrH° at a new temperature from ΔrCp°. Tutorial items with the numbers changed. The usual slip is J against kJ.", "short": "Kirchhoff"}, {"id": "T5", "name": "Cycle efficiency", "marks": 14, "kind": "transfer", "blurb": "Efficiency of a heat-engine cycle, built from its legs. Seen only in a final, applied to a cycle that wasn't taught.", "short": "Cycles"}, {"id": "T6", "name": "Thermodynamics explanations", "marks": 65, "kind": "explanation", "blurb": "Short explanations: state against path functions, what a and b mean, why real-gas pressure differs, internal energy and molecular structure. The expected answers are short and textbook-shaped.", "short": "Thermo|explain"}, {"id": "K1", "name": "Integrated rate laws and half-lives", "marks": 46, "kind": "computation", "blurb": "Integrated rate laws and half-lives for zero, first and second order. These formulas are not printed on the paper.", "short": "Rate|laws"}, {"id": "K2", "name": "Reaction order from data", "marks": 48, "kind": "data", "blurb": "Order and rate constant from data: initial rates, half-life trends, linear plots. A fixed CA2 slot.", "short": "Order|from data"}, {"id": "K3", "name": "Pressure stoichiometry at constant V", "marks": 20, "kind": "computation", "blurb": "Partial and total pressures as a gas-phase reaction runs at constant volume.", "short": "Pressure|stoich."}, {"id": "K4", "name": "Single-intermediate steady state", "marks": 43, "kind": "derivation", "blurb": "The steady-state approximation for one intermediate, then its limiting cases.", "short": "Steady|state"}, {"id": "K5", "name": "Radical chains by steady state", "marks": 67, "kind": "derivation", "blurb": "Radical chain mechanisms by the steady-state approximation, the largest kinetics chunk and a CA2 slot every audited year. Adding the radical steady-state equations gives initiation rate = termination rate.", "short": "Radical|chains"}, {"id": "K6", "name": "Enzyme kinetics", "marks": 50, "kind": "derivation", "blurb": "Michaelis–Menten kinetics and competitive inhibition, including Lineweaver–Burk plots. A fixed CA2 slot.", "short": "Enzymes"}, {"id": "K7", "name": "Consecutive reactions: maximum [B]", "marks": 16, "kind": "derivation", "blurb": "A → B → C: concentration profiles and the time at which [B] peaks.", "short": "A→B→C"}, {"id": "S1", "name": "Young's equation and surface tension", "marks": 20, "kind": "computation", "blurb": "Young's equation and surface-tension force balances. Young's equation is not printed on the paper.", "short": "Young"}, {"id": "S2", "name": "Charge–dipole and dipole–dipole derivations", "marks": 10, "kind": "derivation", "blurb": "Charge–dipole and dipole–dipole interaction energies: the only Chapter 3 derivations the lecturer says may be examined.", "short": "Dipoles"}, {"id": "S3", "name": "Interaction power laws", "marks": 15, "kind": "explanation", "blurb": "Power laws of intermolecular interactions, read off a graph, and where London forces come from.", "short": "Power|laws"}, {"id": "S4", "name": "Surfaces recall", "marks": 15, "kind": "recall", "blurb": "Recall: the Stern and diffuse layers, the Langmuir isotherm sketch, why droplets are spherical.", "short": "Surfaces"}]}], "items": [{"id": "k1-first-order-time", "chunk": "CM2041/K1", "type": "numeric", "gen": "firstOrderTime", "marks": 3, "sf": 3, "unit": "s", "prompt": "A reaction is first order in A, with <i>k<\/i> = {k} s<sup>−1<\/sup>. How long does [A] take to fall to {pct}% of its initial value?", "hint": "Integrated first-order law: ln([A]<sub>0<\/sub>/[A]) = <i>kt<\/i>.", "worked": "ln([A]<sub>0<\/sub>/[A]) = <i>kt<\/i>, so <i>t<\/i> = ln({ratio}) / <i>k<\/i> = {ln} / {k} s<sup>−1<\/sup> = <b>{ans} s<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k1-second-order-conc", "chunk": "CM2041/K1", "type": "numeric", "gen": "secondOrderConc", "marks": 3, "sf": 3, "unit": "mol dm<sup>−3<\/sup>", "prompt": "For −d[A]/d<i>t<\/i> = <i>k<\/i>[A]<sup>2<\/sup> with <i>k<\/i> = {k} dm<sup>3<\/sup> mol<sup>−1<\/sup> s<sup>−1<\/sup> and [A]<sub>0<\/sub> = {A0} mol dm<sup>−3<\/sup>, find [A] after {t} s.", "hint": "Second-order integrated law: 1/[A] = 1/[A]<sub>0<\/sub> + <i>kt<\/i>.", "worked": "1/[A] = 1/[A]<sub>0<\/sub> + <i>kt<\/i> = {inv0} + {k} × {t} = {inv} dm<sup>3<\/sup> mol<sup>−1<\/sup>, so [A] = <b>{ans} mol dm<sup>−3<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k1-half-lives", "chunk": "CM2041/K1", "type": "self", "marks": 3, "prompt": "For −d[A]/d<i>t<\/i> = <i>k<\/i>[A]<sup><i>n<\/i><\/sup>, write the half-life for <i>n<\/i> = 0, 1 and 2. Which one doesn't depend on [A]<sub>0<\/sub>?", "hint": "Set [A] = [A]<sub>0<\/sub>/2 in each integrated law.", "answer": "<i>n<\/i> = 0: <i>t<\/i><sub>½<\/sub> = [A]<sub>0<\/sub>/(2<i>k<\/i>). <i>n<\/i> = 1: <i>t<\/i><sub>½<\/sub> = ln 2/<i>k<\/i>, independent of [A]<sub>0<\/sub>. <i>n<\/i> = 2: <i>t<\/i><sub>½<\/sub> = 1/(<i>k<\/i>[A]<sub>0<\/sub>).", "rubric": ["Zero order", "First order, and that it is independent of [A]<sub>0<\/sub>", "Second order"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k2-order-from-rates", "chunk": "CM2041/K2", "type": "numeric", "gen": "orderFromRates", "marks": 2, "unit": "", "prompt": "With every other concentration held fixed, raising [A] from {c1} to {c2} mol dm<sup>−3<\/sup> changes the initial rate from {v1} to {v2} (× 10<sup>−5<\/sup> mol dm<sup>−3<\/sup> s<sup>−1<\/sup>). What is the order in A?", "hint": "<i>v<\/i><sub>2<\/sub>/<i>v<\/i><sub>1<\/sub> = ([A]<sub>2<\/sub>/[A]<sub>1<\/sub>)<sup><i>n<\/i><\/sup>; take logs.", "worked": "<i>n<\/i> = ln(<i>v<\/i><sub>2<\/sub>/<i>v<\/i><sub>1<\/sub>) / ln([A]<sub>2<\/sub>/[A]<sub>1<\/sub>) = ln({v2}/{v1}) / ln({c2}/{c1}) = <b>{ans}<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k4-ssa-preequilibrium", "chunk": "CM2041/K4", "type": "self", "marks": 6, "prompt": "For A ⇌ I (<i>k<\/i><sub>1<\/sub>, <i>k<\/i><sub>−1<\/sub>), then I → P (<i>k<\/i><sub>2<\/sub>): apply the steady-state approximation to I, derive d[P]/d<i>t<\/i>, and give its form when <i>k<\/i><sub>2<\/sub> ≫ <i>k<\/i><sub>−1<\/sub> and when <i>k<\/i><sub>2<\/sub> ≪ <i>k<\/i><sub>−1<\/sub>.", "hint": "Write d[I]/d<i>t<\/i> with every term that makes or uses I, then set it to zero.", "answer": "d[I]/d<i>t<\/i> = <i>k<\/i><sub>1<\/sub>[A] − <i>k<\/i><sub>−1<\/sub>[I] − <i>k<\/i><sub>2<\/sub>[I] = 0, so [I] = <i>k<\/i><sub>1<\/sub>[A]/(<i>k<\/i><sub>−1<\/sub> + <i>k<\/i><sub>2<\/sub>). Then d[P]/d<i>t<\/i> = <i>k<\/i><sub>2<\/sub>[I] = <i>k<\/i><sub>1<\/sub><i>k<\/i><sub>2<\/sub>[A]/(<i>k<\/i><sub>−1<\/sub> + <i>k<\/i><sub>2<\/sub>).<br><i>k<\/i><sub>2<\/sub> ≫ <i>k<\/i><sub>−1<\/sub>: rate = <i>k<\/i><sub>1<\/sub>[A] (formation of I limits). <i>k<\/i><sub>2<\/sub> ≪ <i>k<\/i><sub>−1<\/sub>: rate = (<i>k<\/i><sub>1<\/sub>/<i>k<\/i><sub>−1<\/sub>)<i>k<\/i><sub>2<\/sub>[A] = <i>K<\/i><i>k<\/i><sub>2<\/sub>[A] (pre-equilibrium).", "rubric": ["d[I]/dt with all three terms, set to zero", "[I] solved", "Rate law", "Both limiting cases, each interpreted"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k6-mm-competitive", "chunk": "CM2041/K6", "type": "numeric", "gen": "mmInhibited", "marks": 3, "sf": 3, "unit": "μmol dm<sup>−3<\/sup> s<sup>−1<\/sup>", "prompt": "An enzyme has <i>V<\/i><sub>max<\/sub> = {Vmax} μmol dm<sup>−3<\/sup> s<sup>−1<\/sup> and <i>K<\/i><sub>M<\/sub> = {Km} mmol dm<sup>−3<\/sup>. A competitive inhibitor is present at [I] = {I} mmol dm<sup>−3<\/sup> with <i>K<\/i><sub>I<\/sub> = {Ki} mmol dm<sup>−3<\/sup>. Find the initial rate at [S] = {S} mmol dm<sup>−3<\/sup>.", "hint": "A competitive inhibitor scales <i>K<\/i><sub>M<\/sub> by (1 + [I]/<i>K<\/i><sub>I<\/sub>) and leaves <i>V<\/i><sub>max<\/sub> alone.", "worked": "<i>K<\/i><sub>M<\/sub><sup>app<\/sup> = {Km}(1 + {I}/{Ki}) = {Kapp} mmol dm<sup>−3<\/sup>. <i>v<\/i> = <i>V<\/i><sub>max<\/sub>[S]/(<i>K<\/i><sub>M<\/sub><sup>app<\/sup> + [S]) = <b>{ans} μmol dm<sup>−3<\/sup> s<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "k6-lineweaver-competitive", "chunk": "CM2041/K6", "type": "self", "marks": 2, "prompt": "On a Lineweaver–Burk plot, what does a competitive inhibitor change, and what does it leave unchanged?", "answer": "The intercept 1/<i>V<\/i><sub>max<\/sub> is unchanged. The slope <i>K<\/i><sub>M<\/sub>/<i>V<\/i><sub>max<\/sub> is multiplied by (1 + [I]/<i>K<\/i><sub>I<\/sub>), so the lines meet on the 1/<i>v<\/i> axis.", "rubric": ["Intercept unchanged", "Slope increased by (1 + [I]/K<sub>I<\/sub>)"], "source": "Claude-written practice item", "author": "claude"}, {"id": "k7-consecutive-tmax", "chunk": "CM2041/K7", "type": "numeric", "gen": "consecutiveTmax", "marks": 3, "sf": 3, "unit": "s", "prompt": "For A → B → C with first-order constants <i>k<\/i><sub>1<\/sub> = {k1} s<sup>−1<\/sup> and <i>k<\/i><sub>2<\/sub> = {k2} s<sup>−1<\/sup>, when is [B] at its maximum?", "hint": "Differentiate [B](<i>t<\/i>) and set it to zero.", "worked": "<i>t<\/i><sub>max<\/sub> = ln(<i>k<\/i><sub>1<\/sub>/<i>k<\/i><sub>2<\/sub>)/(<i>k<\/i><sub>1<\/sub> − <i>k<\/i><sub>2<\/sub>) = {lnr}/({k1} − {k2}) = <b>{ans} s<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t1-rev-adiabatic-work", "chunk": "CM2041/T1", "type": "numeric", "gen": "revAdiabaticWork", "marks": 4, "sf": 3, "unit": "kJ", "prompt": "{n} mol of a monatomic perfect gas (<i>C<\/i><sub>V,m<\/sub> = 3<i>R<\/i>/2) at {T1} K is compressed reversibly and adiabatically from {V1} dm<sup>3<\/sup> to {V2} dm<sup>3<\/sup>. Find the work done on the gas.", "hint": "<i>T<\/i><sub>2<\/sub> = <i>T<\/i><sub>1<\/sub>(<i>V<\/i><sub>1<\/sub>/<i>V<\/i><sub>2<\/sub>)<sup><i>R<\/i>/<i>C<\/i><sub>V,m<\/sub><\/sup>; with <i>q<\/i> = 0, <i>w<\/i> = Δ<i>U<\/i>.", "worked": "<i>T<\/i><sub>2<\/sub> = {T1} × ({V1}/{V2})<sup>2/3<\/sup> = {T2} K. With <i>q<\/i> = 0, <i>w<\/i> = Δ<i>U<\/i> = <i>nC<\/i><sub>V,m<\/sub>(<i>T<\/i><sub>2<\/sub> − <i>T<\/i><sub>1<\/sub>) = {n} × {Cv} × ({T2} − {T1}) J = <b>{ans} kJ<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t2-isothermal-entropy", "chunk": "CM2041/T2", "type": "numeric", "gen": "isothermalEntropy", "marks": 2, "sf": 3, "unit": "J K<sup>−1<\/sup>", "prompt": "{n} mol of a perfect gas expands isothermally and reversibly from {V1} dm<sup>3<\/sup> to {f} times that volume. Find Δ<i>S<\/i> of the gas.", "hint": "Δ<i>S<\/i> = <i>nR<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>).", "worked": "Δ<i>S<\/i> = <i>nR<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>) = {n} × 8.314 × ln {f} = <b>{ans} J K<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t3-vdw-virial", "chunk": "CM2041/T3", "type": "self", "marks": 6, "prompt": "Starting from the van der Waals equation, show that the second virial coefficient is <i>B<\/i> = <i>b<\/i> − <i>a<\/i>/<i>RT<\/i>, and derive the Boyle temperature.", "hint": "Write <i>Z<\/i> = <i>pV<\/i><sub>m<\/sub>/<i>RT<\/i>, then expand 1/(1 − <i>b<\/i>/<i>V<\/i><sub>m<\/sub>) for large <i>V<\/i><sub>m<\/sub>.", "answer": "<i>p<\/i> = <i>RT<\/i>/(<i>V<\/i><sub>m<\/sub> − <i>b<\/i>) − <i>a<\/i>/<i>V<\/i><sub>m<\/sub><sup>2<\/sup>, so <i>Z<\/i> = 1/(1 − <i>b<\/i>/<i>V<\/i><sub>m<\/sub>) − <i>a<\/i>/(<i>RTV<\/i><sub>m<\/sub>). For large <i>V<\/i><sub>m<\/sub>, 1/(1 − <i>x<\/i>) ≈ 1 + <i>x<\/i> + <i>x<\/i><sup>2<\/sup> + …, so <i>Z<\/i> ≈ 1 + (<i>b<\/i> − <i>a<\/i>/<i>RT<\/i>)/<i>V<\/i><sub>m<\/sub> + <i>b<\/i><sup>2<\/sup>/<i>V<\/i><sub>m<\/sub><sup>2<\/sup> + …. Comparing with <i>Z<\/i> = 1 + <i>B<\/i>/<i>V<\/i><sub>m<\/sub> + … gives <i>B<\/i> = <i>b<\/i> − <i>a<\/i>/<i>RT<\/i>. Boyle temperature: <i>B<\/i> = 0, so <i>T<\/i><sub>B<\/sub> = <i>a<\/i>/(<i>Rb<\/i>).", "rubric": ["Z written from the vdW equation", "Series expansion stated", "B identified", "B = 0 gives T<sub>B<\/sub> = a/(Rb)"], "source": "Claude-written practice item", "author": "claude"}, {"id": "t4-kirchhoff", "chunk": "CM2041/T4", "type": "numeric", "gen": "kirchhoff", "marks": 3, "sf": 4, "unit": "kJ mol<sup>−1<\/sup>", "prompt": "Δ<sub>r<\/sub><i>H<\/i>°(298.15 K) = {dH} kJ mol<sup>−1<\/sup>, and Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>° = {dCp} J K<sup>−1<\/sup> mol<sup>−1<\/sup>, taken as constant. Find Δ<sub>r<\/sub><i>H<\/i>° at {T2} K.", "hint": "Kirchhoff: Δ<sub>r<\/sub><i>H<\/i>°(<i>T<\/i><sub>2<\/sub>) = Δ<sub>r<\/sub><i>H<\/i>°(<i>T<\/i><sub>1<\/sub>) + Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>°(<i>T<\/i><sub>2<\/sub> − <i>T<\/i><sub>1<\/sub>). Watch J against kJ.", "worked": "Δ<i>T<\/i> = {dT} K, and Δ<sub>r<\/sub><i>C<\/i><sub>p<\/sub>°Δ<i>T<\/i> = {corr} kJ mol<sup>−1<\/sup>. So Δ<sub>r<\/sub><i>H<\/i>° = {dH} + ({corr}) = <b>{ans} kJ mol<sup>−1<\/sup><\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "t6-state-path", "chunk": "CM2041/T6", "type": "self", "marks": 3, "prompt": "Explain why internal energy is a state function while work is not. Give one example that shows the difference.", "answer": "<i>U<\/i> depends only on the state of the system, so Δ<i>U<\/i> between two states is the same whatever route connects them. <i>w<\/i> (and <i>q<\/i>) depend on the route. Example: a perfect gas expanding isothermally between the same two volumes has Δ<i>U<\/i> = 0 both reversibly and into a vacuum, but <i>w<\/i> = −<i>nRT<\/i> ln(<i>V<\/i><sub>2<\/sub>/<i>V<\/i><sub>1<\/sub>) for the first and <i>w<\/i> = 0 for the second.", "rubric": ["State function defined", "Work depends on path", "A concrete example with two routes"], "source": "Claude-written practice item", "author": "claude"}, {"id": "s1-young-angle", "chunk": "CM2041/S1", "type": "numeric", "gen": "young", "marks": 3, "sf": 3, "unit": "°", "prompt": "A liquid sits on a solid with γ<sub>SV<\/sub> = {gsv} mN m<sup>−1<\/sup>, γ<sub>SL<\/sub> = {gsl} mN m<sup>−1<\/sup> and γ<sub>LV<\/sub> = {glv} mN m<sup>−1<\/sup>. Find the contact angle.", "hint": "Young: γ<sub>SV<\/sub> = γ<sub>SL<\/sub> + γ<sub>LV<\/sub> cos θ. The paper doesn't print it.", "worked": "cos θ = (γ<sub>SV<\/sub> − γ<sub>SL<\/sub>)/γ<sub>LV<\/sub> = ({gsv} − {gsl})/{glv} = {cos}, so θ = <b>{ans}°<\/b>.", "source": "Claude-written practice item", "author": "claude"}, {"id": "s4-spherical-droplets", "chunk": "CM2041/S4", "type": "self", "marks": 2, "prompt": "Why are small liquid droplets spherical?", "answer": "Surface tension makes surface area cost free energy, so the droplet minimises its area at fixed volume. A sphere has the smallest area for a given volume. For small droplets, surface forces outweigh gravity.", "rubric": ["Surface energy is minimised", "A sphere has minimum area for its volume"], "source": "Claude-written practice item", "author": "claude"}]}];
 const __m = {};
 __m.model = (() => {
 // Skill model and scheduler. Pure functions, no DOM: tested in app/test/model.test.mjs.
@@ -342,9 +392,11 @@ function fresh() {
 }
 
 // Replay all attempts in time order into per-chunk state.
+// Triage answers (kind 'triage': naming a question's chunk without solving it) measure selection,
+// not the chunk itself, so they never move mastery.
 function replay(attempts) {
   const st = {};
-  const sorted = [...attempts].sort((x, y) => x.t - y.t);
+  const sorted = attempts.filter(a => a.kind !== 'triage').sort((x, y) => x.t - y.t);
   for (const at of sorted) {
     const s = (st[at.chunk] ??= fresh());
     if (s.last != null) {
@@ -680,9 +732,14 @@ function mergePacks(packs) {
 return { BUNDLED_PACKS, store, download, readFile, mergePacks };
 })();
 __m.plates = (() => {
-// Plates: one generated scientific image per chunk, drawn from the real equations of that chunk.
-// plate(module, chunk, w, h) returns an SVG string. Colours come from the chunk's area:
-// thermodynamics = bromothymol blue, kinetics = methyl orange, surfaces = chlorophyll green.
+// Plates: one image per chunk, developed by practice.
+//
+// A faint latent image shows the chunk's territory. Each logged attempt adds its own trace:
+// - numeric items redraw the exact problem you were given (its numbers are regenerated from the stored seed);
+// - self-marked items add one more member of the chunk's family (its shape is chosen from the attempt id).
+// Correct attempts print in full ink, partly right ones in the mid tone, wrong ones faintly.
+// The newest trace "develops" (draws in) once. Chunks with no items stay latent.
+// Area colours: thermodynamics = bromothymol blue, kinetics = methyl orange, surfaces = chlorophyll green.
 
 const AREA_INK = {
   T: { ink: '#1d4f9c', wash: '#dbe6f3', mid: '#7ea3d6' },
@@ -691,232 +748,418 @@ const AREA_INK = {
   X: { ink: '#3b3f3e', wash: '#e7e9e7', mid: '#a5aba8' },
 };
 
-function frame(w, h, top = 0) {
-  const m = { l: Math.max(w * 0.08, 40), r: w * 0.07, t: Math.max(h * 0.12, top), b: Math.max(h * 0.16, 34) };
+const RG = 8.314;
+const FONT = 'Archivo, Helvetica Neue, Arial, sans-serif';
+const sub = t => `<tspan baseline-shift="sub" font-size="70%">${t}</tspan>`;
+const sup = t => `<tspan baseline-shift="super" font-size="70%">${t}</tspan>`;
+const f1 = n => n.toFixed(1);
+const lin = (d0, d1, p0, p1) => v => p0 + (v - d0) / (d1 - d0) * (p1 - p0);
+
+function frame(w, h) {
+  const m = { l: Math.max(w * 0.08, 40), r: Math.max(w * 0.06, 20), t: Math.max(h * 0.12, 28), b: Math.max(h * 0.15, 34) };
   return { x0: m.l, x1: w - m.r, y0: h - m.b, y1: m.t };
 }
-// Path through f(t) sampled on [a, b]; X and Y map data to pixels.
-function curve(f, a, b, X, Y, n = 120) {
-  let d = '';
+
+// Sampled path through f on [a, b]. Points outside [lo, hi] lift the pen, so curves clip at the frame.
+function curve(f, a, b, X, Y, n = 120, lo = -Infinity, hi = Infinity) {
+  let d = '', up = true;
   for (let i = 0; i <= n; i++) {
     const t = a + (b - a) * i / n;
     const v = f(t);
-    if (!Number.isFinite(v)) continue;
-    d += `${d ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(v).toFixed(1)}`;
+    if (!Number.isFinite(v) || v < lo || v > hi) { up = true; continue; }
+    d += `${up ? 'M' : 'L'}${f1(X(t))} ${f1(Y(v))}`;
+    up = false;
   }
   return d;
 }
-const lin = (d0, d1, p0, p1) => v => p0 + (v - d0) / (d1 - d0) * (p1 - p0);
 
-function axes(F, c, xl, yl, w, h) {
-  const fs = Math.max(11, Math.min(w, h) * 0.045);
-  return `<path d="M${F.x0} ${F.y1 - 6} V${F.y0} H${F.x1 + 6}" fill="none" stroke="${c.ink}" stroke-width="1.6"/>
-    <text x="${F.x1}" y="${F.y0 + fs * 1.5}" text-anchor="end" font-size="${fs}" fill="${c.ink}" font-family="Courier Prime, monospace">${xl}</text>
-    <text x="${F.x0 + fs * 0.5}" y="${F.y1 - fs * 0.2}" text-anchor="start" font-size="${fs}" fill="${c.ink}" font-family="Courier Prime, monospace">${yl}</text>`;
+// Deterministic number in [0, 1) from a string, so a self-marked attempt always draws the same stroke.
+function hash01(s, salt = 0) {
+  let h = (2166136261 ^ Math.imul(salt + 1, 0x9e3779b1)) >>> 0;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15;
+  return (h >>> 0) / 4294967296;
 }
-const P = (d, c, sw = 3, extra = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
-const label = (x, y, t, c, fs, anchor = 'start') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs}" fill="${c}" text-anchor="${anchor}" font-family="Courier Prime, monospace">${t}</text>`;
 
-const DRAW = {
-  // p–V: isotherm family and one bold adiabat, work shaded
-  T1(w, h, c, F) {
-    const X = lin(0.5, 5, F.x0, F.x1), Y = lin(0, 5, F.y0, F.y1);
-    let s = '';
-    for (const T of [1, 1.6, 2.4, 3.4]) s += P(curve(V => T / V, 0.55, 5, X, Y), c.mid, 1.6);
-    const ad = V => 3.4 * Math.pow(1 / V, 5 / 3) * 1.0;
-    const area = curve(ad, 1, 4, X, Y) + `L${X(4)} ${F.y0} L${X(1)} ${F.y0} Z`;
-    s += `<path d="${area}" fill="${c.ink}" fill-opacity="0.14"/>`;
-    s += P(curve(ad, 0.8, 5, X, Y), c.ink, 4);
-    return s + label(X(1.2), Y(3.6), 'pV<tspan baseline-shift="super" font-size="70%">γ</tspan> = const', c.ink, Math.min(w, h) * 0.05);
+const P = (d, col, sw, extra = '') => d ? `<path d="${d}" fill="none" stroke="${col}" stroke-width="${f1(sw)}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>` : '';
+const label = (x, y, t, col, fs, anchor = 'start') => `<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(fs)}" fill="${col}" text-anchor="${anchor}" font-family="${FONT}">${t}</text>`;
+
+function tone(c, score) {
+  if (score >= 0.8) return { col: c.ink, op: 0.92 };
+  if (score >= 0.5) return { col: c.mid, op: 1 };
+  return { col: c.ink, op: 0.26 };
+}
+// One attempt's stroke. Solid strokes draw in when fresh; dashed ones fade in.
+function stroke(ctx, tr, d, { dashed = false, width = 1 } = {}) {
+  if (!d) return '';
+  const k = tone(ctx.c, tr.score);
+  const cls = tr.fresh ? (dashed ? 'tr fade' : 'tr fresh') : 'tr';
+  const dash = dashed ? ` stroke-dasharray="${f1(ctx.sw * 1.6)} ${f1(ctx.sw * 2.2)}"` : ' pathLength="1"';
+  return `<path class="${cls}"${dash} d="${d}" fill="none" stroke="${k.col}" stroke-opacity="${k.op}" stroke-width="${f1(ctx.sw * width)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function dot(ctx, tr, x, y, r = 1.7) {
+  const k = tone(ctx.c, tr.score);
+  return `<circle class="tr${tr.fresh ? ' fade' : ''}" cx="${f1(x)}" cy="${f1(y)}" r="${f1(ctx.sw * r)}" fill="${k.col}" fill-opacity="${k.op}"/>`;
+}
+const at = (ctx, x, y) => `${f1(ctx.X(x))} ${f1(ctx.Y(y))}`;
+
+// One spec per chunk: axes, the data space, a latent image, optional crisp anchors, and how one attempt is traced.
+const SPECS = {
+  // Reversible adiabats on p–V (log p), over faint isotherms for 1 mol.
+  T1: {
+    axes: ['V', 'p, log scale'],
+    space: F => ({ X: lin(0, 32, F.x0, F.x1), Y: lin(4.2, 8, F.y0, F.y1), lo: 4.2, hi: 8 }),
+    latent(ctx) {
+      let s = '';
+      for (const T of [200, 500, 1200, 3000]) s += P(curve(V => Math.log10(RG * T / (V * 1e-3)), 0.5, 32, ctx.X, ctx.Y, 140, ctx.lo, ctx.hi), ctx.c.mid, ctx.sw * 0.8);
+      return s + label(ctx.X(21), ctx.Y(Math.log10(RG * 3000 / 0.021)) - ctx.fs * 0.6, 'isotherms', ctx.c.mid, ctx.fs * 0.9);
+    },
+    trace(ctx, tr) {
+      const v = tr.values; if (!v) return null;
+      const p1 = v.n * RG * v.T1 / (v.V1 * 1e-3);
+      const f = V => Math.log10(p1 * Math.pow(v.V1 / V, 5 / 3));
+      return stroke(ctx, tr, curve(f, v.V2, v.V1, ctx.X, ctx.Y, 80, ctx.lo, ctx.hi)) + dot(ctx, tr, ctx.X(v.V2), ctx.Y(f(v.V2)));
+    },
   },
-  // S against T, with a jump at the phase transition
-  T2(w, h, c, F) {
-    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 10, F.y0, F.y1);
-    const s1 = T => 1.2 * Math.log(T + 1);
-    const s2 = T => s1(5) + 3 + 1.6 * Math.log((T + 1) / 6);
-    return P(curve(s1, 0, 5, X, Y), c.ink, 4) + P(`M${X(5)} ${Y(s1(5))} V${Y(s2(5))}`, c.ink, 4, 'stroke-dasharray="2 8"') +
-      P(curve(s2, 5, 10, X, Y), c.ink, 4) + label(X(5.25), Y((s1(5) + s2(5)) / 2), 'ΔH/T', c.ink, Math.min(w, h) * 0.055);
+  // ΔS = nR ln(V2/V1): every attempt is a ray whose slope is its nR.
+  T2: {
+    axes: [`ln(V${sub(2)}/V${sub(1)})`, 'ΔS'],
+    space: F => ({ X: lin(0, 1.9, F.x0, F.x1), Y: lin(0, 62, F.y0, F.y1), lo: 0, hi: 62 }),
+    latent(ctx) {
+      let s = '';
+      for (let n = 0.5; n <= 4; n += 0.5) s += P(curve(x => n * RG * x, 0, 1.9, ctx.X, ctx.Y, 40, ctx.lo, ctx.hi), ctx.c.mid, ctx.sw * 0.7);
+      return s + label(ctx.X(0.95), ctx.Y(4 * RG * 0.95) - ctx.fs * 0.6, 'slope = <tspan font-style="italic">nR</tspan>', ctx.c.mid, ctx.fs * 0.9, 'end');
+    },
+    trace(ctx, tr) {
+      const v = tr.values; if (!v) return null;
+      const x = Math.log(v.f);
+      return stroke(ctx, tr, `M${at(ctx, 0, 0)} L${at(ctx, x, v.ans)}`) + dot(ctx, tr, ctx.X(x), ctx.Y(v.ans));
+    },
   },
-  // Z against p for a vdW gas at several T; Boyle temperature flat
-  T3(w, h, c, F) {
-    const X = lin(0, 10, F.x0, F.x1), Y = lin(0.4, 1.6, F.y0, F.y1);
-    let s = P(`M${F.x0} ${Y(1)} H${F.x1}`, c.mid, 1.4, 'stroke-dasharray="5 6"');
-    for (const [k, sw] of [[-0.09, 3], [-0.05, 2.4], [0, 4], [0.04, 2.4]]) s += P(curve(p => 1 + k * p + 0.0075 * p * p, 0, 10, X, Y), k === 0 ? c.ink : c.mid, sw);
-    return s + label(X(9.6), Y(1.06), 'T = T<tspan baseline-shift="sub" font-size="70%">B</tspan>', c.ink, Math.min(w, h) * 0.05, 'end');
+  // Z against p for real gases; each attempt adds one temperature.
+  T3: {
+    axes: ['p', 'Z'],
+    space: F => ({ X: lin(0, 10, F.x0, F.x1), Y: lin(0.4, 1.6, F.y0, F.y1), lo: 0.4, hi: 1.6 }),
+    latent(ctx) {
+      return P(`M${f1(ctx.F.x0)} ${f1(ctx.Y(1))} H${f1(ctx.F.x1)}`, ctx.c.mid, ctx.sw * 0.7, 'stroke-dasharray="5 6"') +
+        [-0.09, -0.04, 0, 0.04].map(k => P(curve(p => 1 + k * p + 0.0075 * p * p, 0, 10, ctx.X, ctx.Y, 80, ctx.lo, ctx.hi), ctx.c.mid, ctx.sw * 0.8)).join('') +
+        label(ctx.X(9.8), ctx.Y(1) + ctx.fs * 1.3, 'Z = 1', ctx.c.mid, ctx.fs * 0.9, 'end');
+    },
+    trace(ctx, tr) {
+      const k = -0.1 + 0.15 * hash01(tr.id, 3);
+      return stroke(ctx, tr, curve(p => 1 + k * p + 0.0075 * p * p, 0, 10, ctx.X, ctx.Y, 80, ctx.lo, ctx.hi));
+    },
   },
-  // ΔrH against T: straight lines fanning out from 298 K
-  T4(w, h, c, F) {
-    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 10, F.y0, F.y1);
-    let s = '';
-    [-0.45, -0.2, 0.1, 0.35].forEach((k, i) => { s += P(curve(t => 5 + k * (t - 2), 0.5, 10, X, Y, 2), i === 2 ? c.ink : c.mid, i === 2 ? 4 : 2); });
-    return s + `<circle cx="${X(2)}" cy="${Y(5)}" r="6" fill="${c.ink}"/>` + label(X(2.4), Y(6.6), 'slope = ΔC<tspan baseline-shift="sub" font-size="70%">p</tspan>', c.ink, Math.min(w, h) * 0.05);
+  // Kirchhoff: each attempt runs from its ΔrH°(298 K) to the answer at its T2.
+  T4: {
+    axes: ['T', `Δ${sub('r')}H°`],
+    space: F => ({ X: lin(250, 950, F.x0, F.x1), Y: lin(-295, 0, F.y0, F.y1), lo: -295, hi: 0 }),
+    latent(ctx) {
+      return P(`M${f1(ctx.X(298.15))} ${f1(ctx.F.y0)} V${f1(ctx.F.y1)}`, ctx.c.mid, ctx.sw * 0.7, 'stroke-dasharray="5 6"') +
+        label(ctx.X(298.15) + 6, ctx.F.y1 + ctx.fs, '298 K', ctx.c.mid, ctx.fs * 0.85) +
+        [-0.06, -0.03, 0, 0.03, 0.06].map(s => P(`M${at(ctx, 298.15, -150)} L${at(ctx, 950, -150 + s * (950 - 298.15))}`, ctx.c.mid, ctx.sw * 0.7)).join('');
+    },
+    trace(ctx, tr) {
+      const v = tr.values; if (!v) return null;
+      return stroke(ctx, tr, `M${at(ctx, 298.15, v.dH)} L${at(ctx, v.T2, v.ans)}`) +
+        dot(ctx, tr, ctx.X(298.15), ctx.Y(v.dH), 1.1) + dot(ctx, tr, ctx.X(v.T2), ctx.Y(v.ans));
+    },
   },
-  // A heat-engine cycle on p–V
-  T5(w, h, c, F) {
-    const X = lin(0.5, 5, F.x0, F.x1), Y = lin(0, 5, F.y0, F.y1);
-    // Carnot cycle for a monatomic perfect gas (nR = 1): two isotherms joined by two adiabats.
-    const Th = 3, Tc = 1.5, g = 5 / 3, f = Math.pow(Th / Tc, 1 / (g - 1));
-    const Va = 0.8, Vb = 1.6, Vc = Vb * f, Vd = Va * f;
-    const iso = (T, a, b) => curve(V => T / V, a, b, X, Y, 40).replace(/^M/, 'L');
-    const ad = (k, a, b) => curve(V => k * Math.pow(V, -g), a, b, X, Y, 40).replace(/^M/, 'L');
-    const kb = Th / Vb * Math.pow(Vb, g), kd = Th / Va * Math.pow(Va, g);
-    const d = `M${X(Va)} ${Y(Th / Va)}` + iso(Th, Va, Vb) + ad(kb, Vb, Vc) + iso(Tc, Vc, Vd).replace(/L/g, 'L') + ad(kd, Vd, Va) + 'Z';
-    return `<path d="${d}" fill="${c.ink}" fill-opacity="0.16" stroke="${c.ink}" stroke-width="4" stroke-linejoin="round"/>` +
-      label(X(2.2), Y(4.2), 'η = 1 − T<tspan baseline-shift="sub" font-size="70%">c</tspan>/T<tspan baseline-shift="sub" font-size="70%">h</tspan>', c.ink, Math.min(w, h) * 0.05);
+  // State against path: every attempt is another route from A to B.
+  T6: {
+    axes: ['V', 'p'],
+    space: F => ({ X: lin(0, 10, F.x0, F.x1), Y: lin(0, 10, F.y0, F.y1) }),
+    latent: ctx => P(curve(t => 8 / (1 + 0.42 * (t - 1.5)), 1.5, 8.5, ctx.X, ctx.Y), ctx.c.mid, ctx.sw),
+    anchors(ctx) {
+      const r = ctx.sw * 2.4;
+      return `<circle cx="${f1(ctx.X(1.5))}" cy="${f1(ctx.Y(8))}" r="${f1(r)}" fill="${ctx.c.ink}"/><circle cx="${f1(ctx.X(8.5))}" cy="${f1(ctx.Y(2))}" r="${f1(r)}" fill="${ctx.c.ink}"/>` +
+        label(ctx.X(1.5) - r * 2, ctx.Y(8) + ctx.fs * 0.35, 'A', ctx.c.ink, ctx.fs * 1.2, 'end') + label(ctx.X(8.5) + r * 1.6, ctx.Y(2) + ctx.fs * 1.2, 'B', ctx.c.ink, ctx.fs * 1.2);
+    },
+    trace(ctx, tr) {
+      const h = i => hash01(tr.id, 10 + i), cl = v => Math.min(9.6, Math.max(0.4, v));
+      if (h(0) < 0.35) {
+        const corner = h(1) < 0.5 ? [8.5, 8] : [1.5, 2];
+        return stroke(ctx, tr, `M${at(ctx, 1.5, 8)} L${at(ctx, ...corner)} L${at(ctx, 8.5, 2)}`);
+      }
+      const c1 = [cl(1.5 + 6 * h(1)), cl(8 + (h(2) - 0.3) * 4)], c2 = [cl(8.5 - 6 * h(3)), cl(2 + (h(4) - 0.7) * 4)];
+      return stroke(ctx, tr, `M${at(ctx, 1.5, 8)} C${at(ctx, ...c1)} ${at(ctx, ...c2)} ${at(ctx, 8.5, 2)}`);
+    },
   },
-  // Two paths between the same states
-  T6(w, h, c, F) {
-    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 10, F.y0, F.y1);
-    const A = [1.5, 8], B = [8.5, 2];
-    const s = P(curve(t => 8 / (1 + 0.42 * (t - 1.5)), 1.5, 8.5, X, Y), c.ink, 4) +
-      P(`M${X(A[0])} ${Y(A[1])} H${X(B[0])} V${Y(B[1])}`, c.mid, 3, 'stroke-dasharray="10 7"');
-    const fs = Math.min(w, h) * 0.065;
-    return s + `<circle cx="${X(A[0])}" cy="${Y(A[1])}" r="7" fill="${c.ink}"/><circle cx="${X(B[0])}" cy="${Y(B[1])}" r="7" fill="${c.ink}"/>` +
-      label(X(A[0]) - 12, Y(A[1]) + 6, 'A', c.ink, fs, 'end') + label(X(B[0]) + 4, Y(B[1]) + fs * 1.1, 'B', c.ink, fs);
+  // Decays on a log-time axis: first order falls as a steep sigmoid, second order more slowly.
+  K1: {
+    axes: ['t, log scale', `[A]/[A]${sub(0)}`],
+    space: F => ({ X: lin(Math.log10(5), Math.log10(5000), F.x0, F.x1), Y: lin(0, 1.05, F.y0, F.y1), lo: 0, hi: 1.05 }),
+    latent(ctx) {
+      const L = Math.log10(5), U = Math.log10(5000);
+      return P(curve(lt => Math.exp(-3e-3 * 10 ** lt), L, U, ctx.X, ctx.Y), ctx.c.mid, ctx.sw * 0.8) +
+        P(curve(lt => 1 / (1 + 0.01 * 10 ** lt), L, U, ctx.X, ctx.Y), ctx.c.mid, ctx.sw * 0.8, 'stroke-dasharray="6 6"') +
+        P(curve(lt => 1 - 4e-4 * 10 ** lt, L, U, ctx.X, ctx.Y, 120, 0, 1.05), ctx.c.mid, ctx.sw * 0.7, 'stroke-dasharray="2 5"');
+    },
+    trace(ctx, tr) {
+      const v = tr.values, L = Math.log10(5), U = Math.log10(5000);
+      if (tr.gen === 'firstOrderTime' && v) {
+        return stroke(ctx, tr, curve(lt => Math.exp(-v.k * 10 ** lt), L, U, ctx.X, ctx.Y, 100, 0, 1.05)) +
+          (v.ans >= 5 && v.ans <= 5000 ? dot(ctx, tr, ctx.X(Math.log10(v.ans)), ctx.Y(v.pct / 100)) : '');
+      }
+      if (tr.gen === 'secondOrderConc' && v) {
+        return stroke(ctx, tr, curve(lt => 1 / (1 + v.A0 * v.k * 10 ** lt), L, U, ctx.X, ctx.Y, 100, 0, 1.05)) +
+          dot(ctx, tr, ctx.X(Math.log10(v.t)), ctx.Y(v.ans / v.A0));
+      }
+      // Self-marked half-life items: a first-order decay with its successive half-lives marked.
+      const k = 10 ** (-3 + 1.2 * hash01(tr.id, 5));
+      let s = stroke(ctx, tr, curve(lt => Math.exp(-k * 10 ** lt), L, U, ctx.X, ctx.Y, 100, 0, 1.05));
+      for (let n = 1; n <= 3; n++) { const t = n * Math.LN2 / k; if (t >= 5 && t <= 5000) s += dot(ctx, tr, ctx.X(Math.log10(t)), ctx.Y(0.5 ** n), 1.2); }
+      return s;
+    },
   },
-  // [A] against t for orders 0, 1, 2
-  K1(w, h, c, F) {
-    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 1, F.y0, F.y1);
-    return P(curve(t => Math.max(0, 1 - 0.12 * t), 0, 10, X, Y), c.mid, 2.4) +
-      P(curve(t => Math.exp(-0.35 * t), 0, 10, X, Y), c.ink, 4) +
-      P(curve(t => 1 / (1 + 0.9 * t), 0, 10, X, Y), c.mid, 2.4, 'stroke-dasharray="9 6"') +
-      label(X(2.6), Y(Math.exp(-0.35 * 2.6)) - 14, 'first order', c.ink, Math.min(w, h) * 0.05);
+  // Initial rates on log–log axes: the slope of each attempt's line is its order.
+  K2: {
+    axes: ['log [A]', 'log v'],
+    space: F => ({ X: lin(-1.15, 0.35, F.x0, F.x1), Y: lin(-0.25, 2.45, F.y0, F.y1), lo: -0.25, hi: 2.45 }),
+    latent(ctx) {
+      return [0, 1, 2].map(n => P(curve(x => 0.65 + n * (x + 0.6), -1.15, 0.35, ctx.X, ctx.Y, 40, ctx.lo, ctx.hi), ctx.c.mid, ctx.sw * 0.7) +
+        label(ctx.X(0.12), ctx.Y(0.65 + n * 0.72) - ctx.fs * 0.5, `order ${n}`, ctx.c.mid, ctx.fs * 0.85)).join('');
+    },
+    trace(ctx, tr) {
+      const v = tr.values; if (!v) return null;
+      const x1 = Math.log10(v.c1), y1 = Math.log10(v.v1), x2 = Math.log10(v.c2), y2 = Math.log10(v.v2);
+      const m = (y2 - y1) / (x2 - x1), xa = x1 - 0.06, xb = x2 + 0.06;
+      return stroke(ctx, tr, `M${at(ctx, xa, y1 + m * (xa - x1))} L${at(ctx, xb, y1 + m * (xb - x1))}`) +
+        dot(ctx, tr, ctx.X(x1), ctx.Y(y1)) + dot(ctx, tr, ctx.X(x2), ctx.Y(y2));
+    },
   },
-  // ln[A] against t: data and a fitted line
-  K2(w, h, c, F) {
-    const X = lin(0, 10, F.x0, F.x1), Y = lin(-4, 0.4, F.y0, F.y1);
-    const jit = [0.08, -0.1, 0.05, -0.04, 0.11, -0.07, 0.02, -0.12, 0.06];
-    let s = P(curve(t => -0.35 * t, 0, 10, X, Y, 2), c.mid, 2.4);
-    jit.forEach((j, i) => { const t = 0.6 + i * 1.1; s += `<circle cx="${X(t)}" cy="${Y(-0.35 * t + j)}" r="${Math.min(w, h) * 0.017}" fill="${c.ink}"/>`; });
-    return s + label(X(5.5), Y(-0.6), 'slope = −k', c.ink, Math.min(w, h) * 0.05);
+  // Steady state: each attempt adds one small, flat intermediate.
+  K4: {
+    axes: ['t', 'concentration'],
+    space: F => ({ X: lin(0, 10, F.x0, F.x1), Y: lin(0, 1, F.y0, F.y1), lo: 0, hi: 1 }),
+    latent(ctx) {
+      return P(curve(t => Math.exp(-0.35 * t), 0, 10, ctx.X, ctx.Y), ctx.c.mid, ctx.sw * 0.8) +
+        P(curve(t => 1 - Math.exp(-0.35 * t), 0, 10, ctx.X, ctx.Y), ctx.c.mid, ctx.sw * 0.8) +
+        label(ctx.X(3.2), ctx.Y(0.24), 'd[I]/dt ≈ 0', ctx.c.mid, ctx.fs * 0.9);
+    },
+    trace(ctx, tr) {
+      const k = 0.25 + 0.3 * hash01(tr.id, 1), a = 0.04 + 0.08 * hash01(tr.id, 2);
+      return stroke(ctx, tr, curve(t => a * (1 - Math.exp(-6 * t)) * Math.exp(-k * t), 0, 10, ctx.X, ctx.Y, 100));
+    },
   },
-  // Total pressure rising to a plateau, A(g) → 2B(g)
-  K3(w, h, c, F) {
-    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 2.2, F.y0, F.y1);
-    return P(`M${F.x0} ${Y(2)} H${F.x1}`, c.mid, 1.4, 'stroke-dasharray="5 6"') +
-      P(curve(t => 2 - Math.exp(-0.45 * t), 0, 10, X, Y), c.ink, 4) +
-      P(curve(t => Math.exp(-0.45 * t), 0, 10, X, Y), c.mid, 2.4) +
-      label(X(9.6), Y(2) - 10, '2p<tspan baseline-shift="sub" font-size="70%">0</tspan>', c.ink, Math.min(w, h) * 0.05, 'end');
+  // Michaelis–Menten: each numeric attempt draws its inhibited curve and the rate you computed.
+  K6: {
+    axes: ['[S]', 'v'],
+    space: F => ({ X: lin(0, 10.5, F.x0, F.x1), Y: lin(0, 215, F.y0, F.y1), lo: 0, hi: 215 }),
+    latent(ctx) {
+      return [0.6, 3].map(K => P(curve(S => 150 * S / (K + S), 0, 10.5, ctx.X, ctx.Y), ctx.c.mid, ctx.sw * 0.8)).join('') +
+        P(`M${f1(ctx.F.x0)} ${f1(ctx.Y(150))} H${f1(ctx.F.x1)}`, ctx.c.mid, ctx.sw * 0.6, 'stroke-dasharray="5 6"') +
+        label(ctx.X(10.4), ctx.Y(150) - ctx.fs * 0.5, `V${sub('max')}`, ctx.c.mid, ctx.fs * 0.9, 'end');
+    },
+    trace(ctx, tr) {
+      const v = tr.values;
+      if (tr.gen === 'mmInhibited' && v) {
+        return stroke(ctx, tr, curve(S => v.Vmax * S / (v.Kapp + S), 0, 10.5, ctx.X, ctx.Y, 100, 0, 215)) + dot(ctx, tr, ctx.X(v.S), ctx.Y(v.ans));
+      }
+      const V = 60 + 140 * hash01(tr.id, 1), K = 0.5 + 4.5 * hash01(tr.id, 2);
+      return stroke(ctx, tr, curve(S => V * S / (K + S), 0, 10.5, ctx.X, ctx.Y, 100, 0, 215));
+    },
   },
-  // A, I, P with a small, flat intermediate
-  K4(w, h, c, F) {
-    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 1, F.y0, F.y1);
-    const k = 0.35;
-    return P(curve(t => Math.exp(-k * t), 0, 10, X, Y), c.mid, 2.4) + P(curve(t => 1 - Math.exp(-k * t) - 0.06 * (1 - Math.exp(-6 * t)) * Math.exp(-k * t), 0, 10, X, Y), c.mid, 2.4) +
-      P(curve(t => 0.06 * (1 - Math.exp(-6 * t)) * Math.exp(-k * t) + 0.004, 0, 10, X, Y), c.ink, 4) +
-      label(X(3.2), Y(0.12), 'd[I]/dt ≈ 0', c.ink, Math.min(w, h) * 0.05);
+  // A → B → C: each attempt draws its [B](t) and marks the t_max you found.
+  K7: {
+    axes: ['t', `[B]/[A]${sub(0)}`],
+    space: F => ({ X: lin(0, 120, F.x0, F.x1), Y: lin(0, 1, F.y0, F.y1), lo: 0, hi: 1 }),
+    latent(ctx) {
+      const k1 = 0.06, k2 = 0.03, B = t => k1 / (k2 - k1) * (Math.exp(-k1 * t) - Math.exp(-k2 * t));
+      return P(curve(t => Math.exp(-k1 * t), 0, 120, ctx.X, ctx.Y), ctx.c.mid, ctx.sw * 0.8) +
+        P(curve(t => 1 - Math.exp(-k1 * t) - B(t), 0, 120, ctx.X, ctx.Y), ctx.c.mid, ctx.sw * 0.8);
+    },
+    trace(ctx, tr) {
+      const v = tr.values; if (!v) return null;
+      const B = t => v.k1 / (v.k2 - v.k1) * (Math.exp(-v.k1 * t) - Math.exp(-v.k2 * t));
+      let s = stroke(ctx, tr, curve(B, 0, 120, ctx.X, ctx.Y, 120, 0, 1));
+      if (v.ans > 0 && v.ans <= 120) {
+        s += stroke(ctx, tr, `M${f1(ctx.X(v.ans))} ${f1(ctx.F.y0)} V${f1(ctx.Y(B(v.ans)))}`, { dashed: true, width: 0.6 }) + dot(ctx, tr, ctx.X(v.ans), ctx.Y(B(v.ans)));
+      }
+      return s;
+    },
   },
-  // A radical chain: two propagation steps closing a cycle
-  K5(w, h, c) {
-    const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.27, fs = Math.min(w, h) * 0.06;
-    const arc = (a0, a1) => { const p = a => [cx + r * Math.cos(a), cy + r * Math.sin(a)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}`; };
-    const head = a => { const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); const t = a + Math.PI / 2; return `M${x - 14 * Math.cos(t - 0.45)} ${y - 14 * Math.sin(t - 0.45)} L${x} ${y} L${x - 14 * Math.cos(t + 0.45)} ${y - 14 * Math.sin(t + 0.45)}`; };
-    return P(arc(-2.6, -0.55), c.ink, 4) + P(head(-0.55), c.ink, 4) + P(arc(0.55, 2.6), c.ink, 4) + P(head(2.6), c.ink, 4) +
-      `<circle cx="${cx - r}" cy="${cy}" r="${fs * 1.3}" fill="${c.wash}" stroke="${c.ink}" stroke-width="3"/><circle cx="${cx + r}" cy="${cy}" r="${fs * 1.3}" fill="${c.wash}" stroke="${c.ink}" stroke-width="3"/>` +
-      label(cx - r, cy + fs * 0.35, 'X•', c.ink, fs, 'middle') + label(cx + r, cy + fs * 0.35, 'H•', c.ink, fs, 'middle') +
-      label(cx, cy - r - fs * 0.6, '+ H₂', c.ink, fs * 0.8, 'middle') + label(cx, cy + r + fs * 1.4, '+ X₂', c.ink, fs * 0.8, 'middle');
+  // Young's equation: each attempt is the same drop on a different surface, at the angle you computed.
+  S1: {
+    axes: null,
+    geo: ctx => ({ base: ctx.h * 0.74, cx: ctx.w / 2, R0: Math.min(ctx.w * 0.2, ctx.h * 0.36) }),
+    latent(ctx) {
+      const g = ctx.geo;
+      return `<path d="${cap(g, 90)} Z" fill="${ctx.c.mid}" fill-opacity="0.35" stroke="${ctx.c.mid}" stroke-width="${f1(ctx.sw)}"/>` +
+        label(g.cx - g.R0 + ctx.fs * 0.5, g.base - ctx.fs * 0.5, 'θ', ctx.c.mid, ctx.fs * 1.1);
+    },
+    anchors: ctx => P(`M${f1(ctx.w * 0.05)} ${f1(ctx.geo.base)} H${f1(ctx.w * 0.95)}`, ctx.c.ink, ctx.sw * 1.1),
+    trace(ctx, tr) {
+      const v = tr.values; if (!v) return null;
+      return stroke(ctx, tr, cap(ctx.geo, v.ans));
+    },
   },
-  // Michaelis–Menten, with and without a competitive inhibitor
-  K6(w, h, c, F) {
-    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 1.15, F.y0, F.y1);
-    return P(`M${F.x0} ${Y(1)} H${F.x1}`, c.mid, 1.4, 'stroke-dasharray="5 6"') +
-      P(curve(s => s / (1 + s), 0, 10, X, Y), c.ink, 4) + P(curve(s => s / (4 + s), 0, 10, X, Y), c.mid, 2.6, 'stroke-dasharray="9 6"') +
-      label(X(9.6), Y(1) - 10, 'V<tspan baseline-shift="sub" font-size="70%">max</tspan>', c.ink, Math.min(w, h) * 0.05, 'end');
-  },
-  // A → B → C, with the time of maximum [B]
-  K7(w, h, c, F) {
-    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 1, F.y0, F.y1);
-    const k1 = 0.9, k2 = 0.3, B = t => k1 / (k2 - k1) * (Math.exp(-k1 * t) - Math.exp(-k2 * t));
-    const tm = Math.log(k1 / k2) / (k1 - k2);
-    return P(curve(t => Math.exp(-k1 * t), 0, 10, X, Y), c.mid, 2.4) + P(curve(t => 1 - Math.exp(-k1 * t) - B(t), 0, 10, X, Y), c.mid, 2.4) +
-      P(curve(B, 0, 10, X, Y), c.ink, 4) + P(`M${X(tm)} ${F.y0} V${Y(B(tm)) - 10}`, c.ink, 1.6, 'stroke-dasharray="4 5"') +
-      label(X(tm) + 8, F.y0 - 10, 't<tspan baseline-shift="sub" font-size="70%">max</tspan>', c.ink, Math.min(w, h) * 0.05);
-  },
-  // A droplet with its contact angle
-  S1(w, h, c) {
-    const base = h * 0.72, R = Math.min(w * 0.3, h * 0.42), cx = w / 2, th = 1.15;
-    const half = R * Math.sin(th), cy = base + R * Math.cos(th);
-    const fs = Math.min(w, h) * 0.06;
-    const x0 = cx - half;
-    return `<path d="M${x0} ${base} A${R} ${R} 0 1 1 ${cx + half} ${base} Z" fill="${c.mid}" fill-opacity="0.55" stroke="${c.ink}" stroke-width="4"/>` +
-      P(`M${w * 0.06} ${base} H${w * 0.94}`, c.ink, 3) +
-      P(`M${x0} ${base} L${x0 + 90 * Math.cos(-th)} ${base + 90 * Math.sin(-th)}`, c.ink, 2, 'stroke-dasharray="5 5"') +
-      P(`M${x0 + 38} ${base} A38 38 0 0 0 ${x0 + 38 * Math.cos(-th)} ${base + 38 * Math.sin(-th)}`, c.ink, 2.4) +
-      label(x0 + 46, base - 12, 'θ', c.ink, fs);
-  },
-  // A dipole and its field lines
-  S2(w, h, c) {
-    const cx = w / 2, cy = h / 2, a = Math.min(w, h) * 0.07;
-    let s = '';
-    for (const k of [0.6, 1, 1.5, 2.2]) {
-      const R = Math.min(w, h) * 0.2 * k;
-      s += P(`M${cx - a} ${cy} C${cx - a - R * 0.3} ${cy - R * 1.1} ${cx + a + R * 0.3} ${cy - R * 1.1} ${cx + a} ${cy}`, k === 1 ? c.ink : c.mid, k === 1 ? 3.6 : 2);
-      s += P(`M${cx - a} ${cy} C${cx - a - R * 0.3} ${cy + R * 1.1} ${cx + a + R * 0.3} ${cy + R * 1.1} ${cx + a} ${cy}`, k === 1 ? c.ink : c.mid, k === 1 ? 3.6 : 2);
-    }
-    const fs = Math.min(w, h) * 0.07;
-    return s + `<circle cx="${cx - a}" cy="${cy}" r="${fs * 0.75}" fill="${c.ink}"/><circle cx="${cx + a}" cy="${cy}" r="${fs * 0.75}" fill="${c.wash}" stroke="${c.ink}" stroke-width="3"/>` +
-      label(cx - a, cy + fs * 0.35, '+', c.wash, fs, 'middle') + label(cx + a, cy + fs * 0.35, '−', c.ink, fs, 'middle');
-  },
-  // Pair potential: repulsive and attractive power laws and their sum
-  S3(w, h, c, F) {
-    const X = lin(0.85, 3, F.x0, F.x1), Y = lin(-1.3, 1.6, F.y0, F.y1);
-    const cut = f => r => { const v = f(r); return v > 1.6 ? NaN : v; };
-    return P(`M${F.x0} ${Y(0)} H${F.x1}`, c.mid, 1.2) +
-      P(curve(cut(r => 4 * Math.pow(r, -12)), 0.85, 3, X, Y, 200), c.mid, 2.2, 'stroke-dasharray="8 6"') +
-      P(curve(r => -4 * Math.pow(r, -6), 1.0, 3, X, Y), c.mid, 2.2, 'stroke-dasharray="8 6"') +
-      P(curve(cut(r => 4 * (Math.pow(r, -12) - Math.pow(r, -6))), 0.95, 3, X, Y, 200), c.ink, 4) +
-      label(X(2.2), Y(-0.55), '−r<tspan baseline-shift="super" font-size="70%">−6</tspan>', c.ink, Math.min(w, h) * 0.05);
-  },
-  // A charged surface, the Stern layer and the diffuse layer
-  S4(w, h, c, F) {
-    const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 1, F.y0, F.y1);
-    let s = `<rect x="${F.x0 - 14}" y="${F.y1}" width="14" height="${F.y0 - F.y1}" fill="${c.ink}"/>`;
-    for (let i = 0; i < 6; i++) s += `<circle cx="${X(0.55)}" cy="${Y(0.08 + i * 0.165)}" r="${Math.min(w, h) * 0.025}" fill="${c.wash}" stroke="${c.ink}" stroke-width="2.4"/>`;
-    s += P(`M${X(1.1)} ${F.y0} V${F.y1}`, c.mid, 1.4, 'stroke-dasharray="4 5"');
-    s += P(`M${X(0)} ${Y(1)} L${X(1.1)} ${Y(0.62)}`, c.ink, 4) + P(curve(x => 0.62 * Math.exp(-(x - 1.1) / 1.6), 1.1, 10, X, Y), c.ink, 4);
-    return s + label(X(2.2), Y(0.55), 'ψ(x)', c.ink, Math.min(w, h) * 0.055);
+  // The diffuse layer: each attempt adds one potential profile.
+  S4: {
+    axes: ['x', 'ψ'],
+    space: F => ({ X: lin(0, 10, F.x0, F.x1), Y: lin(0, 1, F.y0, F.y1), lo: 0, hi: 1 }),
+    latent(ctx) {
+      let s = '';
+      for (let i = 0; i < 6; i++) s += `<circle cx="${f1(ctx.X(0.55))}" cy="${f1(ctx.Y(0.08 + i * 0.165))}" r="${f1(ctx.sw * 2.6)}" fill="${ctx.c.wash}" stroke="${ctx.c.mid}" stroke-width="${f1(ctx.sw * 0.8)}"/>`;
+      return s + P(`M${f1(ctx.X(1.1))} ${f1(ctx.F.y0)} V${f1(ctx.F.y1)}`, ctx.c.mid, ctx.sw * 0.6, 'stroke-dasharray="4 5"') +
+        P(curve(x => x < 1.1 ? 1 - 0.38 / 1.1 * x : 0.62 * Math.exp(-(x - 1.1) / 1.6), 0, 10, ctx.X, ctx.Y), ctx.c.mid, ctx.sw * 0.8);
+    },
+    anchors: ctx => `<rect x="${f1(ctx.F.x0 - ctx.sw * 5)}" y="${f1(ctx.F.y1)}" width="${f1(ctx.sw * 5)}" height="${f1(ctx.F.y0 - ctx.F.y1)}" fill="${ctx.c.ink}"/>`,
+    trace(ctx, tr) {
+      const lam = 0.8 + 2.4 * hash01(tr.id, 7);
+      return stroke(ctx, tr, curve(x => x < 1.1 ? 1 - 0.38 / 1.1 * x : 0.62 * Math.exp(-(x - 1.1) / lam), 0, 10, ctx.X, ctx.Y, 120, 0, 1));
+    },
   },
 };
 
-// Fallback for chunks with no dedicated plate: a ring and a chain, coloured by kind.
-function generic(w, h, c, id) {
+// A spherical cap of fixed volume with contact angle `deg`, standing on the base line.
+function cap(g, deg) {
+  const th = deg * Math.PI / 180, cs = Math.cos(th);
+  const R = g.R0 * Math.cbrt(2 / ((2 + cs) * (1 - cs) ** 2));
+  const b = R * Math.sin(th);
+  return `M${f1(g.cx - b)} ${f1(g.base)} A${f1(R)} ${f1(R)} 0 ${deg > 90 ? 1 : 0} 1 ${f1(g.cx + b)} ${f1(g.base)}`;
+}
+
+// Chunks without items yet keep a fixed drawing, shown latent until a pack gives them items.
+const LEGACY = {
+  T5: {
+    axes: ['V', 'p'],
+    draw(w, h, c, F, sw, fs) {
+      const X = lin(0.5, 5, F.x0, F.x1), Y = lin(0, 5, F.y0, F.y1);
+      const Th = 3, Tc = 1.5, g = 5 / 3, fr = Math.pow(Th / Tc, 1 / (g - 1));
+      const Va = 0.8, Vb = 1.6, Vc = Vb * fr, Vd = Va * fr;
+      const iso = (T, a, b) => curve(V => T / V, a, b, X, Y, 40).replace(/^M/, 'L');
+      const ad = (k, a, b) => curve(V => k * Math.pow(V, -g), a, b, X, Y, 40).replace(/^M/, 'L');
+      const kb = Th / Vb * Math.pow(Vb, g), kd = Th / Va * Math.pow(Va, g);
+      const d = `M${f1(X(Va))} ${f1(Y(Th / Va))}` + iso(Th, Va, Vb) + ad(kb, Vb, Vc) + iso(Tc, Vc, Vd) + ad(kd, Vd, Va) + 'Z';
+      return `<path d="${d}" fill="${c.ink}" fill-opacity="0.14" stroke="${c.ink}" stroke-width="${f1(sw * 1.4)}" stroke-linejoin="round"/>` +
+        label(X(2.2), Y(4.2), `η = 1 − T${sub('c')}/T${sub('h')}`, c.ink, fs);
+    },
+  },
+  K3: {
+    axes: ['t', 'p'],
+    draw(w, h, c, F, sw, fs) {
+      const X = lin(0, 10, F.x0, F.x1), Y = lin(0, 2.2, F.y0, F.y1);
+      return P(`M${f1(F.x0)} ${f1(Y(2))} H${f1(F.x1)}`, c.mid, sw * 0.6, 'stroke-dasharray="5 6"') +
+        P(curve(t => 2 - Math.exp(-0.45 * t), 0, 10, X, Y), c.ink, sw * 1.4) + P(curve(t => Math.exp(-0.45 * t), 0, 10, X, Y), c.mid, sw) +
+        label(X(9.6), Y(2) - fs * 0.6, `2p${sub(0)}`, c.ink, fs, 'end');
+    },
+  },
+  K5: {
+    axes: null,
+    draw(w, h, c, F, sw, fs) {
+      const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.27, big = fs * 1.4;
+      const arc = (a0, a1) => { const p = a => [cx + r * Math.cos(a), cy + r * Math.sin(a)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${f1(x0)} ${f1(y0)} A${f1(r)} ${f1(r)} 0 0 1 ${f1(x1)} ${f1(y1)}`; };
+      const head = a => { const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a), t = a + Math.PI / 2, L = sw * 4; return `M${f1(x - L * Math.cos(t - 0.45))} ${f1(y - L * Math.sin(t - 0.45))} L${f1(x)} ${f1(y)} L${f1(x - L * Math.cos(t + 0.45))} ${f1(y - L * Math.sin(t + 0.45))}`; };
+      return P(arc(-2.6, -0.55), c.ink, sw * 1.4) + P(head(-0.55), c.ink, sw * 1.4) + P(arc(0.55, 2.6), c.ink, sw * 1.4) + P(head(2.6), c.ink, sw * 1.4) +
+        `<circle cx="${f1(cx - r)}" cy="${f1(cy)}" r="${f1(big * 1.1)}" fill="${c.wash}" stroke="${c.ink}" stroke-width="${f1(sw)}"/><circle cx="${f1(cx + r)}" cy="${f1(cy)}" r="${f1(big * 1.1)}" fill="${c.wash}" stroke="${c.ink}" stroke-width="${f1(sw)}"/>` +
+        label(cx - r, cy + big * 0.35, 'X•', c.ink, big, 'middle') + label(cx + r, cy + big * 0.35, 'H•', c.ink, big, 'middle') +
+        label(cx, cy - r - fs * 0.8, `+ H${sub(2)}`, c.ink, fs, 'middle') + label(cx, cy + r + fs * 1.8, `+ X${sub(2)}`, c.ink, fs, 'middle');
+    },
+  },
+  S2: {
+    axes: null,
+    draw(w, h, c, F, sw, fs) {
+      const cx = w / 2, cy = h / 2, a = Math.min(w, h) * 0.07;
+      let s = '';
+      for (const k of [0.6, 1, 1.5, 2.2]) {
+        const R = Math.min(w, h) * 0.2 * k;
+        for (const sgn of [-1, 1]) s += P(`M${f1(cx - a)} ${f1(cy)} C${f1(cx - a - R * 0.3)} ${f1(cy + sgn * R * 1.1)} ${f1(cx + a + R * 0.3)} ${f1(cy + sgn * R * 1.1)} ${f1(cx + a)} ${f1(cy)}`, k === 1 ? c.ink : c.mid, k === 1 ? sw * 1.3 : sw * 0.8);
+      }
+      const big = fs * 1.5;
+      return s + `<circle cx="${f1(cx - a)}" cy="${f1(cy)}" r="${f1(big * 0.75)}" fill="${c.ink}"/><circle cx="${f1(cx + a)}" cy="${f1(cy)}" r="${f1(big * 0.75)}" fill="${c.wash}" stroke="${c.ink}" stroke-width="${f1(sw)}"/>` +
+        label(cx - a, cy + big * 0.35, '+', c.wash, big, 'middle') + label(cx + a, cy + big * 0.35, '−', c.ink, big, 'middle');
+    },
+  },
+  S3: {
+    axes: ['r', 'V'],
+    draw(w, h, c, F, sw, fs) {
+      const X = lin(0.85, 3, F.x0, F.x1), Y = lin(-1.3, 1.6, F.y0, F.y1);
+      return P(`M${f1(F.x0)} ${f1(Y(0))} H${f1(F.x1)}`, c.mid, sw * 0.5) +
+        P(curve(r => 4 * Math.pow(r, -12), 0.85, 3, X, Y, 200, -1.3, 1.6), c.mid, sw * 0.8, 'stroke-dasharray="8 6"') +
+        P(curve(r => -4 * Math.pow(r, -6), 1.0, 3, X, Y, 120, -1.3, 1.6), c.mid, sw * 0.8, 'stroke-dasharray="8 6"') +
+        P(curve(r => 4 * (Math.pow(r, -12) - Math.pow(r, -6)), 0.95, 3, X, Y, 200, -1.3, 1.6), c.ink, sw * 1.4) +
+        label(X(2.2), Y(-0.55), `−r${sup('−6')}`, c.ink, fs);
+    },
+  },
+};
+
+function axes(ctx, [xl, yl]) {
+  const { F, c, fs } = ctx;
+  return `<g opacity="0.5"><path d="M${f1(F.x0)} ${f1(F.y1 - 6)} V${f1(F.y0)} H${f1(F.x1 + 6)}" fill="none" stroke="${c.ink}" stroke-width="1.4"/>` +
+    label(F.x1, F.y0 + fs * 1.5, xl, c.ink, fs, 'end') + label(F.x0 + fs * 0.5, F.y1 - fs * 0.25, yl, c.ink, fs) + '</g>';
+}
+
+// Attempts on chunks with no trace drawing: one tick each, along the bottom edge.
+function tally(ctx, traces) {
+  const step = ctx.sw * 3, y1 = ctx.h - ctx.sw * 4, y0 = y1 - ctx.sw * 6;
+  return traces.map((tr, i) => {
+    const x = ctx.F.x1 - i * step;
+    const k = tone(ctx.c, tr.score);
+    return `<path class="tr${tr.fresh ? ' fade' : ''}" d="M${f1(x)} ${f1(y0)} V${f1(y1)}" stroke="${k.col}" stroke-opacity="${k.op}" stroke-width="${f1(ctx.sw)}" stroke-linecap="round"/>`;
+  }).join('');
+}
+
+function generic(ctx, id) {
+  const { w, h, c, sw, fs } = ctx;
   const r = Math.min(w, h) * 0.2, cx = w * 0.42, cy = h * 0.5;
   const v = [0, 1, 2, 3, 4, 5].map(i => [cx + r * Math.cos(Math.PI / 3 * i - Math.PI / 2), cy + r * Math.sin(Math.PI / 3 * i - Math.PI / 2)]);
-  return P(`M${v.map(p => p.join(' ')).join(' L')} Z`, c.ink, 4) + `<circle cx="${cx}" cy="${cy}" r="${r * 0.55}" fill="none" stroke="${c.ink}" stroke-width="3"/>` +
-    P(`M${v[2][0]} ${v[2][1]} l${r * 0.87} ${r * 0.5} l${r * 0.87} ${-r * 0.5} l${r * 0.87} ${r * 0.5}`, c.ink, 4) +
-    label(w * 0.94, h * 0.9, id, c.ink, Math.min(w, h) * 0.07, 'end');
+  return P(`M${v.map(p => p.map(f1).join(' ')).join(' L')} Z`, c.ink, sw * 1.4) + `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r * 0.55)}" fill="none" stroke="${c.ink}" stroke-width="${f1(sw)}"/>` +
+    label(w * 0.94, h * 0.9, id, c.ink, fs * 1.4, 'end');
 }
 
-function plate(chunkId, w, h, { area, top = 0 } = {}) {
+// traces: [{ id, score, gen, values, fresh }], oldest first, so the newest lies on top.
+function plate(chunkId, w, h, { area, traces = [] } = {}) {
   w = Math.max(200, Math.round(w)); h = Math.max(120, Math.round(h));
   const c = AREA_INK[area || chunkId[0]] || AREA_INK.X;
-  const F = frame(w, h, top);
-  const draw = DRAW[chunkId];
-  const hasAxes = draw && !['K5', 'S1', 'S2'].includes(chunkId);
-  const AX = { T1: ['V', 'p'], T2: ['T', 'S'], T3: ['p', 'Z'], T4: ['T', 'ΔH'], T5: ['V', 'p'], T6: ['V', 'p'], K1: ['t', '[A]'], K2: ['t', 'ln[A]'], K3: ['t', 'p'], K4: ['t', 'c'], K6: ['[S]', 'v'], K7: ['t', 'c'], S3: ['r', 'V'], S4: ['x', 'ψ'] };
-  const body = draw ? draw(w, h, c, F) : generic(w, h, c, chunkId);
-  return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-    <rect width="${w}" height="${h}" fill="${c.wash}"/>${hasAxes ? axes(F, c, AX[chunkId][0], AX[chunkId][1], w, h) : ''}${body}</svg>`;
+  const F = frame(w, h);
+  const ctx = { w, h, c, F, sw: Math.max(1.6, Math.min(w, h) / 170), fs: Math.max(11, Math.min(w, h) * 0.042) };
+  const spec = SPECS[chunkId], legacy = LEGACY[chunkId];
+  let ax = '', latent = '', anchors = '', marks = '', latentOpacity = 0.42;
+  if (spec) {
+    if (spec.space) Object.assign(ctx, spec.space(F));
+    if (spec.geo) ctx.geo = spec.geo(ctx);
+    ax = spec.axes ? axes(ctx, spec.axes) : '';
+    latent = spec.latent ? spec.latent(ctx) : '';
+    anchors = spec.anchors ? spec.anchors(ctx) : '';
+    const untraced = [];
+    marks = traces.map(tr => { const s = spec.trace(ctx, tr); if (s == null) { untraced.push(tr); return ''; } return s; }).join('');
+    if (untraced.length) marks += tally(ctx, untraced);
+  } else {
+    latentOpacity = 0.3;
+    ax = legacy?.axes ? axes(ctx, legacy.axes) : '';
+    latent = legacy ? legacy.draw(w, h, c, F, ctx.sw, ctx.fs) : generic(ctx, chunkId);
+    if (traces.length) marks = tally(ctx, traces);
+  }
+  return `<svg class="plate" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">` +
+    `<rect width="${w}" height="${h}" fill="${c.wash}"/>${ax}<g opacity="${latentOpacity}">${latent}</g>${anchors}${marks}</svg>`;
 }
 
-return { AREA_INK, plate };
+return { AREA_INK, hash01, plate };
 })();
 __m.main = (() => {
-const { STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, rank, pickNext, replay, view, targetSecs } = __m.model;
+const { STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, rank, pickNext, targetSecs } = __m.model;
 const { generate, fill, markNumeric } = __m.gen;
 const { store, mergePacks, readFile, BUNDLED_PACKS } = __m.store;
 const { plate } = __m.plates;
 
+// Two registers. The lattice is a toy (instrument, ring, counters, pill buttons, triage game).
+// Every other page is calm: one sans-serif, quiet buttons, and the plates, developed by your attempts, carry the colour.
+
 const $view = document.getElementById('view');
 let bundled = [];
 let content = { modules: [], items: [] };
-const ui = { sort: 'priority', mode: 'mastery', selected: null, hover: null, logFilter: null, lastBonds: {} };
-const session = { cur: null, forceItem: null, forceChunk: null, forceStage: null, lastChunk: null, timer: null };
+const ui = { sort: 'priority', mode: 'mastery', selected: null, hover: null, logFilter: null, lastBonds: {}, developed: new Set(), byKey: {}, game: null, lastRound: null, lcd: {} };
+const session = { cur: null, forceItem: null, forceChunk: null, lastChunk: null, timer: null };
+const TRIAGE = { n: 10, secs: 20 };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-const fmtTime = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const isTriage = a => a.kind === 'triage';
+const KIND = { computation: 'Computation', data: 'Data to model', derivation: 'Derivation', explanation: 'Explanation', transfer: 'Transfer', recall: 'Recall' };
+const AREA_NAME = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
 
 async function loadContent() {
   bundled = [];
@@ -927,43 +1170,42 @@ async function loadContent() {
   content = mergePacks([...bundled, ...store.packs]);
 }
 const currentModule = () => content.modules.find(m => m.code === store.prefs.module) || content.modules[0];
+function chunkOf(key) {
+  const [code, id] = String(key).split('/');
+  const mod = content.modules.find(m => m.code === code);
+  return { mod, code, id, chunk: mod?.chunks.find(c => c.id === id) };
+}
+const shortName = key => { const { chunk, id } = chunkOf(key); return (chunk?.short || id || String(key)).replace('|', ' '); };
 
 function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
   clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2600);
 }
+function updateSaveFlag() {
+  const el = document.getElementById('saveflag');
+  const n = store.unsaved();
+  el.hidden = n <= 0;
+  el.textContent = `${plural(n, 'attempt')} not saved to a file`;
+}
+const meta = rows => `<dl class="meta">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const calmEmpty = (title, text, action = '') => `<div class="detail"><div class="side"><h1 class="title-xl">${esc(title)}</h1></div><div class="main"><p class="lede">${esc(text)}</p><div class="btns">${action}</div></div></div>`;
 
-/* ---------------- Seven-segment LCD ---------------- */
+/* =========================== The toy: lattice and triage =========================== */
+
+// Seven-segment counters. Unlit segments are kept almost invisible so "0" never reads as "8".
 const SEG = { a: [3, 0, 12, 3], b: [15, 3, 3, 12], c: [15, 17, 3, 12], d: [3, 29, 12, 3], e: [0, 17, 3, 12], f: [0, 3, 3, 12], g: [3, 14.5, 12, 3] };
 const DIG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g', ' ': '' };
 function lcd(text, label) {
-  const glyph = ch => ch === ':'
-    ? `<svg viewBox="0 0 6 32" style="width:6px"><rect class="on" x="1" y="9" width="4" height="4"/><rect class="on" x="1" y="20" width="4" height="4"/></svg>`
-    : `<svg viewBox="0 0 18 32">${Object.entries(SEG).map(([k, [x, y, w, h]]) => `<rect class="${(DIG[ch] ?? '').includes(k) ? 'on' : 'off'}" x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`).join('')}</svg>`;
+  const glyph = ch => `<svg viewBox="0 0 18 32">${Object.entries(SEG).map(([k, [x, y, w, h]]) => `<rect class="${(DIG[ch] ?? '').includes(k) ? 'on' : 'off'}" x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`).join('')}</svg>`;
   return `<span class="lcd" role="img" aria-label="${esc(label)}">${[...text].map(glyph).join('')}</span>`;
 }
-const pad3 = n => String(Math.max(0, Math.min(999, Math.round(n)))).padStart(3, ' ');
+const two = n => (n == null ? '--' : String(Math.max(0, Math.min(99, Math.round(n)))).padStart(2, ' '));
 
-/* ---------------- Shell layout ---------------- */
-function stage({ left = '', panel = '', body = '', strip = '', right = '' }) {
-  return `<div class="stage">
-    <div class="rail left">${left}</div>
-    <section class="instrument">${panel ? `<div class="panel">${panel}</div>` : ''}${body}${strip}</section>
-    <div class="rail right">${right}</div>
-  </div>`;
-}
-function saveRail() {
-  const n = store.unsaved();
-  return `<p class="cap">${n > 0 ? `${plural(n, 'attempt')} not in a file` : store.progress.attempts.length ? 'All attempts saved to a file' : 'Nothing to save yet'}</p>
-    <button class="pill" data-act="save">Save progress</button>
-    <button class="pill" data-act="load-progress">Load progress</button>`;
-}
-
-/* ---------------- Lattice ---------------- */
 const R = 40, SQ3 = Math.sqrt(3);
 const center = (col, row) => [R * SQ3 * (col + 0.5 * (row & 1)) + R * SQ3 / 2, R * 1.5 * row + R];
 const vertices = (cx, cy, r = R) => [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 180 * (60 * i - 90); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+const pts = vs => vs.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
 
 function layout(mod, narrow) {
   const groups = [];
@@ -971,31 +1213,28 @@ function layout(mod, narrow) {
     const g = groups.find(x => x.a === c.id[0]);
     g ? g.cs.push(c) : groups.push({ a: c.id[0], cs: [c] });
   }
-  const pos = {};
+  const pos = {}, w = 3;
   let C, Rw;
   if (!narrow) {
-    const w = 3;
     C = groups.length * (w + 1) + 1;
     Rw = Math.max(...groups.map(g => Math.ceil(g.cs.length / w))) + 2;
     groups.forEach((g, gi) => g.cs.forEach((c, i) => { pos[c.id] = [1 + gi * (w + 1) + (i % w), 1 + Math.floor(i / w)]; }));
   } else {
-    const w = 4; C = 6; let row = 1;
+    C = 4;
+    let row = 1;
     for (const g of groups) {
-      g.cs.forEach((c, i) => { pos[c.id] = [1 + (i % w), row + Math.floor(i / w)]; });
+      g.cs.forEach((c, i) => { pos[c.id] = [i % w, row + Math.floor(i / w)]; });
       row += Math.ceil(g.cs.length / w) + 1;
     }
-    Rw = row + 1 - 1;
+    Rw = row;
   }
   return { pos, C, Rw };
 }
 
-const AREA = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
-
-function chunkHex(c, r, col, row, next) {
+function chunkHex(c, r, col, row, next, playing) {
   const [cx, cy] = center(col, row);
   const v = r.v;
   const vs = vertices(cx, cy, R - 3);
-  const pts = vs.map(p => p.join(',')).join(' ');
   const bonds = r.hasItems && v.seen ? Math.round(v.m * 6) : 0;
   const prev = ui.lastBonds[r.key] ?? 0;
   const arom = v.seen && v.m >= PARAMS.target && v.stage >= 2;
@@ -1005,93 +1244,160 @@ function chunkHex(c, r, col, row, next) {
     return `<line class="bond${solid ? '' : ' open'}${solid && i >= prev ? ' fresh' : ''}" style="animation-delay:${(i - prev) * 90}ms" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"/>`;
   }).join('');
   ui.lastBonds[r.key] = bonds;
-  let fillStyle = '', sub = '';
-  if (ui.mode === 'mastery') sub = !r.hasItems ? 'empty' : v.seen ? `${Math.round(v.m * 100)}%` : 'new';
-  if (ui.mode === 'due') { if (v.seen) fillStyle = `fill:var(--pink);fill-opacity:${Math.min(0.5, v.due * 0.22).toFixed(2)}`; sub = v.seen ? `${Math.round(v.elapsed)}d` : '–'; }
-  if (ui.mode === 'marks') { fillStyle = `fill:var(--ink);fill-opacity:${(0.04 + 0.3 * (c.marks / r.max)).toFixed(2)}`; sub = `${c.marks}m`; }
-  if (ui.mode === 'errors') sub = v.lastErr ? v.lastErr.slice(0, 5) : '';
-  const cls = ['hex', 'chunk', r.hasItems ? '' : 'empty', next ? 'next' : '', ui.selected === r.key ? 'selected' : ''].join(' ');
-  const outline = vertices(cx, cy, R + 1).map(p => p.join(',')).join(' ');
-  return `<g class="${cls}" data-act="select" data-key="${esc(r.key)}" tabindex="0" role="button"
-      aria-label="${esc(c.id)} ${esc(c.name)}, ${r.hasItems ? (v.seen ? `${Math.round(v.m * 100)} percent` : 'not yet tried') : 'no items yet'}${next ? ', next up' : ''}">
-    <polygon class="shape" points="${pts}" style="${fillStyle}"/>
-    ${ui.selected === r.key ? `<polygon class="outline" points="${outline}"/>` : ''}
+  let fillStyle = '', subs = [], subCls = 'sub';
+  if (playing) { subs = (c.short || '').split('|').filter(Boolean); subCls = 'nm'; }
+  else if (ui.mode === 'mastery') subs = [!r.hasItems ? 'empty' : v.seen ? `${Math.round(v.m * 100)}%` : 'new'];
+  else if (ui.mode === 'due') { if (v.seen) fillStyle = `fill:var(--pink);fill-opacity:${Math.min(0.5, v.due * 0.22).toFixed(2)}`; subs = [v.seen ? `${Math.round(v.elapsed)}d` : '–']; }
+  else if (ui.mode === 'marks') { fillStyle = `fill:var(--ink);fill-opacity:${(0.04 + 0.3 * (c.marks / r.max)).toFixed(2)}`; subs = [`${c.marks}m`]; }
+  else if (ui.mode === 'errors') { subs = v.lastErr ? [v.lastErr.slice(0, 5)] : []; subCls = 'sub err'; }
+  const idY = cy - (subs.length ? 4 + 5.5 * subs.length : 0);
+  const selected = !playing && ui.selected === r.key;
+  const cls = ['hex', 'chunk', r.hasItems ? '' : 'empty', next ? 'next' : '', selected ? 'selected' : ''].join(' ');
+  const label = playing ? `${c.id} ${c.name}` : `${c.id} ${c.name}, ${r.hasItems ? (v.seen ? `${Math.round(v.m * 100)} percent` : 'not yet tried') : 'no items yet'}${next ? ', next up' : ''}`;
+  return `<g class="${cls}" data-act="select" data-key="${esc(r.key)}" tabindex="0" role="button" aria-label="${esc(label)}">
+    <polygon class="shape" points="${pts(vs)}" style="${fillStyle}"/>
+    ${selected ? `<polygon class="outline" points="${pts(vertices(cx, cy, R + 1))}"/>` : ''}
     ${edges}
-    ${arom ? `<circle class="arom" cx="${cx}" cy="${cy}" r="${R * 0.5}"/>` : ''}
-    <text x="${cx}" y="${cy - (sub ? 6 : 0)}">${esc(c.id)}</text>
-    ${sub ? `<text class="sub${ui.mode === 'errors' ? ' err' : ''}" x="${cx}" y="${cy + 11}">${esc(sub)}</text>` : ''}
-    ${v.repeat ? `<text class="err" x="${cx + R * 0.52}" y="${cy - R * 0.5}">×</text>` : ''}
+    ${arom ? `<circle class="arom" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${R * 0.5}"/>` : ''}
+    <text class="id" x="${cx.toFixed(1)}" y="${idY.toFixed(1)}">${esc(c.id)}</text>
+    ${subs.map((s, i) => `<text class="${subCls}" x="${cx.toFixed(1)}" y="${(idY + 14 + i * 11).toFixed(1)}">${esc(s)}</text>`).join('')}
+    ${v.repeat && !playing ? `<text class="err" x="${(cx + R * 0.52).toFixed(1)}" y="${(cy - R * 0.5).toFixed(1)}">×</text>` : ''}
   </g>`;
+}
+
+// The ring reacts to the round: calm benzene, a radical on a streak, a cation after repeated misses, aromatic after a strong round.
+const RING = {
+  calm: { word: '' },
+  radical: { word: 'radical' },
+  cation: { word: 'unstable' },
+  aromatic: { word: 'aromatic' },
+};
+function ringState() {
+  const g = ui.game;
+  if (!g) return 'calm';
+  if (g.phase === 'done') return g.score >= 9 ? 'aromatic' : 'calm';
+  if (g.misses >= 2) return 'cation';
+  if (g.streak >= 3) return 'radical';
+  return 'calm';
+}
+function ringHTML() {
+  const st = ringState();
+  const playing = ui.game?.phase === 'play';
+  const inner = st === 'radical' ? '<circle class="dot" r="5.5"/>' : st === 'cation' ? '<path class="plus" d="M-9 0 H9 M0 -9 V9"/>' : '<circle class="in" r="12"/>';
+  const halo = st === 'aromatic' ? `<polygon class="halo" points="${pts(vertices(0, 0, 33))}"/>` : '';
+  const word = RING[st].word;
+  return `<button class="ring-btn ${st}" data-act="${playing ? 'triage-stop' : 'triage-start'}" aria-label="${playing ? 'End the triage round' : 'Start a triage round'}${word ? `, ${word}` : ''}">
+      <svg viewBox="-36 -36 72 72" aria-hidden="true">${halo}<polygon class="hexa" points="${pts(vertices(0, 0, 26))}"/>${inner}</svg>
+    </button><span class="ring-word" aria-hidden="true">${word}</span>`;
+}
+function panelHTML() {
+  const g = ui.game;
+  const left = g?.phase === 'play' ? g.left : TRIAGE.secs;
+  const right = g ? g.score : ui.lastRound?.score ?? null;
+  ui.lcd = { l: left, r: right };
+  return `<div class="readout"><span id="lcd-l">${lcd(two(left), `${left} seconds`)}</span><small>seconds</small></div>
+    <div class="ring-wrap" id="ring">${ringHTML()}</div>
+    <div class="readout right"><small>named</small><span id="lcd-r">${lcd(two(right), right == null ? 'no rounds yet' : `${right} named`)}</span></div>`;
+}
+function paintCounters() {
+  const g = ui.game; if (!g) return;
+  const left = g.phase === 'play' ? g.left : TRIAGE.secs;
+  const l = document.getElementById('lcd-l'), r = document.getElementById('lcd-r');
+  if (l && ui.lcd.l !== left) { l.innerHTML = lcd(two(left), `${left} seconds left`); ui.lcd.l = left; }
+  if (r && ui.lcd.r !== g.score) { r.innerHTML = lcd(two(g.score), `${g.score} named`); ui.lcd.r = g.score; }
+}
+function paintRing() { const el = document.getElementById('ring'); if (el) el.innerHTML = ringHTML(); }
+
+function stemHTML() {
+  const g = ui.game;
+  if (!g) return '';
+  if (g.phase === 'done') {
+    const n = g.results.length;
+    const mean = n ? g.results.reduce((t, r) => t + r.secs, 0) / n : 0;
+    const missed = g.results.filter(r => !r.right);
+    const name = k => `${esc(chunkOf(k).id)} ${esc(shortName(k))}`;
+    return `<p class="stem-count">Round complete</p>
+      <p class="stem-text">${g.score} of ${n} named, ${mean.toFixed(1)} s on average.</p>
+      ${missed.length ? `<ul class="stem-missed">${missed.map(r => `<li>${name(r.stem.item.chunk)}: ${r.key ? `you chose ${name(r.key)}` : 'time ran out'}</li>`).join('')}</ul>` : '<p class="stem-say good">Every question named correctly.</p>'}
+      <div class="pill-row"><button class="pill go" data-act="triage-start">Play again</button><button class="pill" data-act="triage-stop">Done</button></div>`;
+  }
+  const s = g.stems[g.idx];
+  if (!s) return '';
+  return `<p class="stem-count">${g.idx + 1} of ${g.stems.length}</p>
+    <p class="stem-text">${s.html}</p>
+    <p class="stem-say${g.say ? ` ${g.sayCls}` : ''}" id="stem-say">${esc(g.say || 'Tap the chunk this question belongs to.')}</p>`;
+}
+function paintStem() {
+  const el = document.getElementById('stem');
+  if (!el) return;
+  el.hidden = !ui.game;
+  el.innerHTML = stemHTML();
+  const g = ui.game;
+  el.dataset.answer = g?.phase === 'play' && g.stems[g.idx] ? g.stems[g.idx].item.chunk : '';
 }
 
 function renderLattice() {
   const mod = currentModule();
-  if (!mod) {
-    $view.innerHTML = stage({ body: `<div class="sheet"><h1 class="title">No content loaded</h1><p class="lead">Load a content pack to build the lattice.</p><a class="pill go" style="width:auto;display:inline-block" href="#/files">Open files</a></div>` });
-    return;
-  }
+  if (!mod) { $view.innerHTML = calmEmpty('No content loaded', 'Load a content pack on the Files page to build the lattice.', '<a class="btn" href="#/files">Open files</a>'); return; }
   document.getElementById('wm-module').textContent = mod.code;
   const now = Date.now();
-  const { list } = rank(content, store.progress.attempts, now, mod.code);
+  const attempts = store.progress.attempts;
+  const { list } = rank(content, attempts, now, mod.code);
   const max = Math.max(...mod.chunks.map(c => c.marks || 1));
-  const byKey = Object.fromEntries(list.map(r => [r.key, { ...r, max }]));
-  const pn = pickNext(content, store.progress.attempts, { now, moduleCode: mod.code, avoid: session.lastChunk });
-  const narrow = window.innerWidth < 700;
-  const { pos, C, Rw } = layout(mod, narrow);
+  ui.byKey = Object.fromEntries(list.map(r => [r.key, { ...r, max }]));
+  const playing = !!ui.game;
+  const inPlay = ui.game?.phase === 'play';
+  const pn = inPlay ? null : pickNext(content, attempts, { now, moduleCode: mod.code, avoid: session.lastChunk });
+  const { pos, C, Rw } = layout(mod, window.innerWidth < 700);
 
-  // Filler lattice: the empty sheet the chunks are fused into.
   const used = new Set(Object.values(pos).map(p => p.join(',')));
   let filler = '';
   for (let row = 0; row < Rw; row++) for (let col = 0; col < C; col++) {
     if (used.has(`${col},${row}`)) continue;
     const [cx, cy] = center(col, row);
-    const vs = vertices(cx, cy, R - 3);
-    filler += `<g class="hex filler"><path d="M${vs.map(p => p.map(n => n.toFixed(1)).join(' ')).join(' L')} Z"/></g>`;
+    filler += `<polygon class="filler" points="${pts(vertices(cx, cy, R - 3))}"/>`;
   }
-  // Area labels sit above each group.
-  const areaLabels = [];
-  const seenArea = new Set();
+  let areaLabels = '';
+  const seen = new Set();
   for (const c of mod.chunks) {
-    if (seenArea.has(c.id[0])) continue; seenArea.add(c.id[0]);
-    const [col, row] = pos[c.id];
-    const [cx, cy] = center(col, row);
+    if (seen.has(c.id[0])) continue;
+    seen.add(c.id[0]);
+    const [cx, cy] = center(...pos[c.id]);
     const total = mod.chunks.filter(x => x.id[0] === c.id[0]).reduce((t, x) => t + x.marks, 0);
-    areaLabels.push(`<text x="${cx - R * SQ3 / 2}" y="${cy - R * 1.25}" style="font-family:var(--mono);font-size:12px;fill:var(--ink-soft)">${esc(AREA[c.id[0]] || c.id[0])}, ${total} marks</text>`);
+    areaLabels += `<text class="area" x="${(cx - R * SQ3 / 2).toFixed(1)}" y="${(cy - R * 1.25).toFixed(1)}">${esc(AREA_NAME[c.id[0]] || c.id[0])}, ${total} marks</text>`;
   }
-  const hexes = mod.chunks.map(c => { const [col, row] = pos[c.id]; return chunkHex(c, byKey[`${mod.code}/${c.id}`], col, row, pn && pn.key === `${mod.code}/${c.id}`); }).join('');
+  const hexes = mod.chunks.map(c => chunkHex(c, ui.byKey[`${mod.code}/${c.id}`], ...pos[c.id], pn?.key === `${mod.code}/${c.id}`, playing)).join('');
   const W = R * SQ3 * (C + 0.5), H = R * 1.5 * (Rw - 1) + 2 * R;
 
   const total = mod.chunks.reduce((t, c) => t + c.marks, 0);
   const atTarget = list.filter(r => r.v.seen && r.v.m >= PARAMS.target).reduce((t, r) => t + r.chunk.marks, 0);
-  const dayStart = new Date(); dayStart.setHours(0, 0, 0, 0);
-  const today = store.progress.attempts.filter(a => a.t >= dayStart.getTime()).length;
+  ui.atTargetLine = `${Math.round(100 * atTarget / total)}% of audited marks sit in chunks at the ${Math.round(PARAMS.target * 100)}% target`;
 
   const modes = [['mastery', 'Mastery'], ['due', 'Due'], ['marks', 'Marks'], ['errors', 'Errors']];
   const left = `${content.modules.length > 1 ? `<p class="cap">Module</p>${content.modules.map(m => `<button class="pill" data-act="module" data-code="${esc(m.code)}" aria-pressed="${m.code === mod.code}">${esc(m.code)}</button>`).join('')}` : ''}
-    <p class="cap">Colour the lattice by</p>
-    ${modes.map(([k, l]) => `<button class="pill" data-act="mode" data-mode="${k}" aria-pressed="${ui.mode === k}">${l}</button>`).join('')}`;
-  const right = `<p class="cap">${pn ? `Next: ${esc(pn.chunk.id)}` : 'Nothing to practise'}</p>
-    <a class="pill go" href="#/practice" data-act="practise-next" ${pn ? '' : 'aria-disabled="true"'}>Practise next</a>
-    ${saveRail()}`;
-  const panel = `
-    <div class="readout">${lcd(pad3(100 * atTarget / total), `${Math.round(100 * atTarget / total)} percent of marks at target`)}<small>% of audited marks at target</small></div>
-    <button class="ring-btn" data-act="practise-next" aria-label="Practise next${pn ? `: ${esc(pn.chunk.name)}` : ''}">
-      <svg viewBox="-29 -29 58 58" aria-hidden="true"><polygon points="${vertices(0, 0, 26).map(p => p.join(',')).join(' ')}"/><circle r="12"/></svg>
-    </button>
-    <div class="readout right"><small>attempts today</small>${lcd(pad3(today), `${today} attempts today`)}</div>`;
-  const body = `<div class="field"><svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="group" aria-label="${esc(mod.code)} skill lattice">${filler}${areaLabels.join('')}${hexes}</svg></div>`;
-  $view.innerHTML = stage({ left, panel, body, strip: `<div class="strip" id="strip"></div>`, right });
-  ui.byKey = byKey;
+    <p class="cap">Colour by</p>
+    ${modes.map(([k, l]) => `<button class="pill" data-act="mode" data-mode="${k}" aria-pressed="${ui.mode === k}"${inPlay ? ' disabled' : ''}>${l}</button>`).join('')}`;
+  const right = `<p class="cap">${inPlay ? 'Triage in progress' : pn ? `Next: ${esc(pn.chunk.id)} ${esc(shortName(pn.key))}` : 'Nothing to practise'}</p>
+    <a class="pill go" href="#/practice" data-act="practise-next"${pn || inPlay ? '' : ' aria-disabled="true"'}>Practise next</a>
+    <button class="pill" data-act="${inPlay ? 'triage-stop' : 'triage-start'}">${inPlay ? 'End round' : 'Triage round'}</button>`;
+  const body = `<div class="stem" id="stem"${playing ? '' : ' hidden'}></div>
+    <div class="field"><svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="group" aria-label="${esc(mod.code)} skill lattice">${filler}${areaLabels}${hexes}</svg></div>`;
+  $view.innerHTML = `<div class="stage">
+    <div class="rail left">${left}</div>
+    <section class="instrument"><div class="panel">${panelHTML()}</div>${body}<div class="strip" id="strip"></div></section>
+    <div class="rail right">${right}</div></div>`;
+  paintStem();
   renderStrip();
 }
 
 function renderStrip() {
   const el = document.getElementById('strip');
   if (!el) return;
+  if (ui.game?.phase === 'play') { el.innerHTML = '<span class="hint">Name the chunk by tapping its hexagon. The ring ends the round.</span>'; return; }
   const key = ui.hover || ui.selected;
   const r = key && ui.byKey?.[key];
   if (!r) {
-    el.innerHTML = `<span class="hint">Each hexagon is a chunk. Bonds close as mastery rises, and a ring appears at the 85% target. Select a hexagon to see it, or press the pink ring to practise the scheduler's pick.</span>`;
+    el.innerHTML = `<span class="hint">${esc(ui.atTargetLine || '')}. The ring starts a triage round: ten questions, twenty seconds each, and you name the chunk each one belongs to.</span>`;
     return;
   }
   const v = r.v;
@@ -1099,14 +1405,97 @@ function renderStrip() {
     <dl><div><dt>marks</dt><dd>${r.chunk.marks}</dd></div>
     <div><dt>stage</dt><dd>${v.seen ? STAGE_LABEL[v.stage] : '–'}</dd></div>
     <div><dt>mastery</dt><dd>${v.seen ? `${Math.round(v.m * 100)}%` : 'untried'}</dd></div>
-    <div><dt>evidence</dt><dd>${v.seen ? `${plural(v.n, 'try')}`.replace('trys', 'tries') : 'none'}</dd></div>
     <div><dt>last</dt><dd>${v.seen ? (v.elapsed < 1 ? 'today' : `${Math.round(v.elapsed)} d ago`) : '–'}</dd></div>
     ${v.lastErr ? `<div><dt>last error</dt><dd>${esc(v.lastErr)}${v.repeat ? ' (twice)' : ''}</dd></div>` : ''}</dl>
-    <a class="pill" style="margin-left:auto" href="#/chunk/${esc(r.key)}">Open ${esc(r.chunk.id)}</a>
-    ${r.hasItems ? `<button class="pill go" style="margin-left:0" data-act="practise-chunk" data-key="${esc(r.key)}">Practise ${esc(r.chunk.id)}</button>` : ''}`;
+    <a class="pill" href="#/chunk/${esc(r.key)}">Open ${esc(r.chunk.id)}</a>
+    ${r.hasItems ? `<button class="pill go" data-act="practise-chunk" data-key="${esc(r.key)}">Practise ${esc(r.chunk.id)}</button>` : ''}`;
 }
 
-/* ---------------- Practice ---------------- */
+// Triage: a question appears, you name its chunk by tapping the hexagon. Measures selection, not solving.
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function triageStart() {
+  const mod = currentModule();
+  if (!mod) return;
+  const pool = content.items.filter(i => i.chunk.startsWith(`${mod.code}/`));
+  if (new Set(pool.map(i => i.chunk)).size < 2) { toast('Triage needs items in at least two chunks.'); return; }
+  triageAbort();
+  const stems = [];
+  let bag = [];
+  while (stems.length < TRIAGE.n) {
+    if (!bag.length) bag = shuffle([...pool]);
+    let i = bag.findIndex(it => it.chunk !== stems.at(-1)?.item.chunk);
+    if (i < 0) i = 0;
+    const item = bag.splice(i, 1)[0];
+    const seed = (Math.random() * 2 ** 32) >>> 0;
+    const gv = item.gen ? generate(item.gen, seed) : null;
+    stems.push({ item, seed, html: gv ? fill(item.prompt, gv.values, gv.params, item.sf) : item.prompt });
+  }
+  ui.game = { stems, idx: -1, score: 0, streak: 0, misses: 0, results: [], phase: 'play', timer: null, t0: 0, left: TRIAGE.secs, locked: true, say: '', sayCls: '' };
+  ui.selected = null; ui.hover = null;
+  renderLattice();
+  triageNext();
+}
+
+function triageNext() {
+  const g = ui.game;
+  if (!g) return;
+  if (!document.getElementById('stem')) { triageAbort(); return; }
+  document.querySelectorAll('.hex.hit, .hex.miss, .hex.reveal').forEach(el => el.classList.remove('hit', 'miss', 'reveal'));
+  g.idx += 1;
+  if (g.idx >= g.stems.length) { triageFinish(); return; }
+  g.locked = false; g.say = ''; g.sayCls = ''; g.left = TRIAGE.secs; g.t0 = performance.now();
+  paintStem(); paintCounters(); paintRing(); renderStrip();
+  clearInterval(g.timer);
+  g.timer = setInterval(() => {
+    const elapsed = (performance.now() - g.t0) / 1000;
+    const left = Math.max(0, Math.ceil(TRIAGE.secs - elapsed));
+    if (left !== g.left) { g.left = left; paintCounters(); }
+    if (elapsed >= TRIAGE.secs) triageAnswer(null);
+  }, 100);
+}
+
+function triageAnswer(key) {
+  const g = ui.game;
+  if (!g || g.phase !== 'play' || g.locked) return;
+  g.locked = true;
+  clearInterval(g.timer);
+  const stem = g.stems[g.idx];
+  const secs = Math.min(TRIAGE.secs, (performance.now() - g.t0) / 1000);
+  const right = key === stem.item.chunk;
+  g.results.push({ stem, key, right, secs });
+  if (right) { g.score += 1; g.streak += 1; g.misses = 0; } else { g.streak = 0; g.misses += 1; }
+  store.addAttempt({
+    id: uid(), t: Date.now(), kind: 'triage', chunk: stem.item.chunk, guess: key, item: stem.item.id,
+    seed: stem.item.gen ? stem.seed : undefined, score: right ? 1 : 0, marks: 1, secs: Math.round(secs * 10) / 10, err: null,
+  });
+  updateSaveFlag();
+  const hex = k => (k ? document.querySelector(`g.chunk[data-key="${k}"]`) : null);
+  if (right) hex(key)?.classList.add('hit');
+  else { hex(key)?.classList.add('miss'); hex(stem.item.chunk)?.classList.add('reveal'); }
+  const answer = `${chunkOf(stem.item.chunk).id} ${shortName(stem.item.chunk)}`;
+  g.say = right ? (g.streak >= 3 ? `Right, ${g.streak} in a row.` : 'Right.') : key ? `It was ${answer}.` : `Time ran out: it was ${answer}.`;
+  g.sayCls = right ? 'good' : 'bad';
+  const say = document.getElementById('stem-say');
+  if (say) { say.textContent = g.say; say.className = `stem-say ${g.sayCls}`; }
+  paintCounters(); paintRing();
+  setTimeout(() => { if (ui.game === g) triageNext(); }, right ? 650 : 1700);
+}
+
+function triageFinish() {
+  const g = ui.game;
+  if (!g) return;
+  clearInterval(g.timer);
+  g.phase = 'done';
+  ui.lastRound = { score: g.score, n: g.results.length };
+  renderLattice();
+}
+function triageAbort() { if (ui.game) clearInterval(ui.game.timer); ui.game = null; }
+function triageStop() { triageAbort(); renderLattice(); }
+
+/* =========================== Calm pages =========================== */
+
+// Practice
 function newRound() {
   let pick;
   const attempts = store.progress.attempts;
@@ -1137,88 +1526,82 @@ function score(c) {
   if (c.it.type === 'numeric') return c.result ? c.result.score : 0;
   return c.ticks.size / (c.it.rubric || [1]).length;
 }
-
-const meta = rows => `<dl class="meta">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-const KIND = { computation: 'Computation', data: 'Data to model', derivation: 'Derivation', explanation: 'Explanation', transfer: 'Transfer', recall: 'Recall' };
-const AREA_NAME = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
-const band = id => `<div class="band" aria-hidden="true">${plate(id, window.innerWidth, Math.max(90, Math.min(150, window.innerHeight * 0.16)))}</div>`;
-const heroSize = () => [window.innerWidth, window.innerWidth <= 900 ? window.innerHeight * 0.52 : Math.min(window.innerHeight * 0.76, 700)];
+const timerText = (c, s, target) => (c.stage === 3 ? `${fmtTime(s)} of ${fmtTime(target)}` : fmtTime(s));
 
 function renderPractice() {
   clearInterval(session.timer);
   if (!session.cur || session.cur.phase === 'done' || session.forceChunk) newRound();
   const c = session.cur;
-  if (!c) {
-    $view.innerHTML = `<div class="detail"><div><h1 class="big">Nothing to practise</h1></div><div><p class="lede">No chunk has items yet. Load a content pack on the Files page.</p><div class="pill-row"><a class="pill go" href="#/files">Open files</a></div></div></div>`;
-    return;
-  }
+  if (!c) { $view.innerHTML = calmEmpty('Nothing to practise', 'No chunk has items yet. Load a content pack on the Files page.', '<a class="btn" href="#/files">Open files</a>'); return; }
   const { it, pick, g, wg, stage: st } = c;
   const marks = it.marks, target = targetSecs(marks);
   const T = tpl => (g ? fill(tpl, g.values, g.params, it.sf) : tpl);
   const Wk = tpl => fill(tpl, wg.values, wg.params, it.sf);
   const secs = Math.round(((c.end || Date.now()) - c.start) / 1000);
+  const source = it.author === 'claude' ? 'Claude-written' : esc(it.source || '');
 
-  let support = '';
-  if (st === 0 && it.type === 'numeric') support = `<div class="box"><h3>Worked example, other numbers</h3><p>${Wk(it.prompt)}</p><p>${Wk(it.worked)}</p></div>`;
-  if (st === 1 && it.hint) support = `<div class="box"><h3>Hint</h3><p>${T(it.hint)}</p></div>`;
-
-  let work = '', acts = '';
+  let main = '', aside = '', acts = '';
   if (c.phase === 'ask') {
     if (it.type === 'numeric') {
-      work = `<form class="answer" data-form="numeric"><label for="v" class="sr">Answer</label><input id="v" inputmode="decimal" autocomplete="off" placeholder="answer" aria-describedby="sfnote"><span class="unit">${T(it.unit || '')}</span></form>
-        <p class="note" id="sfnote">${it.sf ? `Give ${it.sf} significant figures: a wrong number costs 1 mark.` : 'A whole number.'} Press Enter to check. E-notation works, e.g. 1.23e-4.</p>`;
-      acts = `<button class="pill go" data-act="check">Check</button>`;
+      main = `<form class="p-answer" data-form="numeric"><label for="v" class="sr">Your answer</label><input id="v" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="sfnote"><span class="unit">${T(it.unit || '')}</span></form>
+        <p class="note" id="sfnote">${it.sf ? `${it.sf} significant figures: a wrong number costs a mark.` : 'A whole number.'} Enter checks it. E-notation works, as in 1.23e-4.</p>`;
+      acts = '<button class="btn" data-act="check">Check</button><button class="btn link" data-act="skip">Skip</button>';
+      if (st === 0) aside = `<h2>Worked example, other numbers</h2><p>${Wk(it.prompt)}</p><p>${Wk(it.worked)}</p>`;
+      if (st === 1 && it.hint) aside = `<h2>Hint</h2><p>${T(it.hint)}</p>`;
     } else if (c.showModel) {
-      work = `<div class="box"><h3>Model answer: study it, then hide it and write your own</h3><p>${it.answer}</p></div>`;
-      acts = `<button class="pill go" data-act="hide-model">Hide and answer</button>`;
+      main = '<p class="p-say">Study the model answer, then hide it and write your own from memory.</p>';
+      aside = `<h2>Model answer</h2><p>${it.answer}</p>`;
+      acts = '<button class="btn" data-act="hide-model">Hide and answer</button><button class="btn link" data-act="skip">Skip</button>';
     } else {
-      work = `<p class="note">Write or draw your answer on paper. Then show the model answer and tick each point you made.</p>`;
-      acts = `<button class="pill go" data-act="reveal">Show answer</button>`;
+      main = '<p class="p-say">Write or draw your answer on paper. Then show the model answer and mark yourself point by point.</p>';
+      if (st === 1 && it.hint) aside = `<h2>Hint</h2><p>${T(it.hint)}</p>`;
+      acts = '<button class="btn" data-act="reveal">Show answer</button><button class="btn link" data-act="skip">Skip</button>';
     }
-    acts += `<button class="pill" data-act="skip">Skip item</button>`;
   } else {
-    const full = score(c) >= 1;
-    const slow = st === 3 && secs > target;
+    const full = score(c) >= 1, slow = st === 3 && secs > target;
     if (full && slow && !c.err) c.err = 'time';
     if (it.type === 'numeric') {
-      work = `<div class="box ${c.result.ok ? 'ok' : 'bad'}"><h3>${c.result.score === 1 ? 'Correct' : c.result.ok ? 'Value right' : 'Not right'}, ${Math.round(c.result.score * marks * 10) / 10} of ${marks} marks</h3><p>You wrote ${esc(c.answer)}. ${esc(c.result.note)}</p><p>${T(it.worked)}</p></div>`;
+      const got = Math.round(c.result.score * marks * 10) / 10;
+      main = `<p class="p-result${c.result.ok ? '' : ' bad'}">${c.result.score === 1 ? 'Correct' : c.result.ok ? 'Value right' : 'Not right'}: ${got} of ${marks} marks.</p>
+        <p class="p-say">You wrote ${esc(c.answer)}. ${esc(c.result.note)}</p>`;
+      aside = `<h2>Worked solution</h2><p>${T(it.worked)}</p>`;
     } else {
-      work = `<div class="box"><h3>Model answer</h3><p>${it.answer}</p></div>
-        <fieldset><legend>Tick each point your answer made</legend>
-        ${(it.rubric || ['Matches the model answer']).map((r, i) => `<label class="tick"><input type="checkbox" data-tick="${i}" ${c.ticks.has(i) ? 'checked' : ''}><span>${r}</span></label>`).join('')}</fieldset>`;
+      main = `<fieldset class="checks"><legend>Tick each point your answer made</legend>${(it.rubric || ['Matches the model answer']).map((r, i) => `<label><input type="checkbox" data-tick="${i}"${c.ticks.has(i) ? ' checked' : ''}><span>${r}</span></label>`).join('')}</fieldset>`;
+      aside = `<h2>Model answer</h2><p>${it.answer}</p>`;
     }
-    work += `<p class="note">Time ${fmtTime(secs)} against a CA pace of ${fmtTime(target)}.</p>
-      <fieldset id="errset" ${!full || slow ? '' : 'hidden'}><legend>${full ? 'Right but slow: confirm' : 'What went wrong?'}</legend><div class="errs">
-      ${ERRORS.map(e => `<label><input type="radio" name="err" value="${e}" ${c.err === e ? 'checked' : ''}><b>${e}</b><small>${ERROR_HINT[e]}</small></label>`).join('')}</div></fieldset>
-      <p class="note" id="lognote" role="alert"></p>`;
-    acts = `<button class="pill go" data-act="log">Log and next</button><button class="pill" data-act="log-stop">Log and stop</button>`;
+    main += `<p class="note">${fmtTime(secs)} taken, against a CA pace of ${fmtTime(target)}.</p>
+      <fieldset class="choices" id="errset"${!full || slow ? '' : ' hidden'}><legend>${full ? 'Right but slow: confirm' : 'What went wrong?'}</legend>
+      ${ERRORS.map(e => `<label><input type="radio" name="err" value="${e}"${c.err === e ? ' checked' : ''}><span><b>${e[0].toUpperCase() + e.slice(1)}</b><small>${ERROR_HINT[e]}</small></span></label>`).join('')}</fieldset>
+      <p class="note warn" id="lognote" role="alert"></p>`;
+    acts = '<button class="btn" data-act="log">Log and next</button><button class="btn ghost" data-act="log-stop">Log and stop</button>';
   }
 
-  $view.innerHTML = `${band(pick.chunk.id)}<div class="detail">
-    <div class="side">
-      <h1 class="big">${esc(pick.chunk.name)}</h1>
-      <div class="clock"><span id="timer">${lcd(timerText(secs), 'elapsed time')}</span><small>${st === 3 ? `target ${fmtTime(target)}` : 'elapsed'}</small></div>
-      ${meta([['Chunk', `<a href="#/chunk/${esc(pick.key)}">${esc(pick.chunk.id)}</a>`], ['Marks', marks], ['CA pace', fmtTime(target)], ['Source', it.author === 'claude' ? 'Claude-written' : esc(it.source)]])}
-      <p class="cap">Stage for this item</p>
-      <div class="pill-row">${STAGE_LABEL.map((l, i) => `<button class="pill" data-act="stage" data-stage="${i}" aria-pressed="${i === st}" ${c.phase === 'ask' ? '' : 'disabled'}>${l}</button>`).join('')}</div>
+  $view.innerHTML = `<article class="practice">
+    <header class="p-top">
+      <p class="p-chunk"><a href="#/chunk/${esc(pick.key)}">${esc(pick.chunk.name)}</a><span>${esc(pick.chunk.id)}, ${plural(marks, 'mark')}, ${source}</span></p>
+      <div class="p-right">
+        <div class="seg" role="group" aria-label="Stage for this item">${STAGE_LABEL.map((l, i) => `<button data-act="stage" data-stage="${i}" aria-pressed="${i === st}"${c.phase === 'ask' ? '' : ' disabled'}>${l}</button>`).join('')}</div>
+        <p class="p-time${st === 3 && secs > target ? ' over' : ''}" id="timer">${timerText(c, secs, target)}</p>
+      </div>
+    </header>
+    <div class="p-grid${aside ? '' : ' solo'}">
+      <div class="p-main"><p class="p-q">${T(it.prompt)}</p>${main}<div class="btns p-acts">${acts}</div></div>
+      ${aside ? `<aside class="aside">${aside}</aside>` : ''}
     </div>
-    <div class="main">
-      <p class="q">${T(it.prompt)}</p>
-      ${c.phase === 'ask' ? support : ''}${work}
-      <div class="pill-row acts">${acts}</div>
-    </div></div>`;
+  </article>`;
 
   const inp = document.getElementById('v');
   if (inp) inp.focus({ preventScroll: true });
   if (c.phase === 'ask' && !c.showModel) {
     session.timer = setInterval(() => {
       const el = document.getElementById('timer');
-      if (!el) return clearInterval(session.timer);
-      el.innerHTML = lcd(timerText(Math.round((Date.now() - c.start) / 1000)), 'elapsed time');
+      if (!el) { clearInterval(session.timer); return; }
+      const s = Math.round((Date.now() - c.start) / 1000);
+      el.textContent = timerText(c, s, target);
+      el.classList.toggle('over', c.stage === 3 && s > target);
     }, 1000);
   }
 }
-const timerText = s => { const m = Math.min(99, Math.floor(s / 60)); return `${String(m).padStart(2, ' ')}:${String(s % 60).padStart(2, '0')}`; };
 
 function checkNumeric() {
   const c = session.cur, inp = document.getElementById('v');
@@ -1238,149 +1621,181 @@ function logAttempt(stop) {
     marks: c.it.marks, secs: Math.round((c.end - c.start) / 1000), err: errVisible ? c.err : null,
     seed: c.it.gen ? c.seed : undefined, answer: c.answer, ticks: c.it.type === 'self' ? [...c.ticks] : undefined,
   });
+  updateSaveFlag();
   session.lastChunk = c.pick.key;
   c.phase = 'done';
   toast(`Logged: ${Math.round(s * c.it.marks * 10) / 10} of ${c.it.marks} marks on ${c.pick.chunk.id}.`);
   if (stop) location.hash = '#/lattice'; else renderPractice();
 }
 
-/* ---------------- Chunk gallery ---------------- */
+// Plates are developed by attempts: one trace per logged attempt (triage answers excluded).
+function tracesFor(key, limit = 40) {
+  const now = Date.now();
+  const byId = new Map(content.items.map(i => [i.id, i]));
+  return store.progress.attempts.filter(a => a.chunk === key && !isTriage(a)).sort((a, b) => a.t - b.t).slice(-limit).map(a => {
+    const it = byId.get(a.item);
+    let values = null;
+    if (it?.gen && a.seed != null) { try { values = generate(it.gen, a.seed).values; } catch { values = null; } }
+    return { id: a.id, score: a.score, gen: it?.gen || null, values, fresh: now - a.t < 15 * 60e3 && !ui.developed.has(a.id) };
+  });
+}
+const markDeveloped = traces => traces.forEach(t => { if (t.fresh) ui.developed.add(t.id); });
+const pageWidth = () => document.documentElement.clientWidth || window.innerWidth;
+const heroSize = () => [pageWidth(), pageWidth() <= 900 ? window.innerHeight * 0.46 : Math.min(window.innerHeight * 0.62, 620)];
+
 function chunkStatus(r) {
   if (!r.hasItems) return 'no items yet';
   if (!r.v.seen) return 'untried';
   return `${Math.round(r.v.m * 100)}% at ${STAGE_LABEL[r.v.stage].toLowerCase()}`;
 }
 
+// Gallery
 function renderChunks() {
   const mod = currentModule();
-  if (!mod) { location.hash = '#/files'; return; }
+  if (!mod) { $view.innerHTML = calmEmpty('No content loaded', 'Load a content pack on the Files page.', '<a class="btn" href="#/files">Open files</a>'); return; }
   const now = Date.now();
   const { list } = rank(content, store.progress.attempts, now, mod.code);
   const pn = pickNext(content, store.progress.attempts, { now, moduleCode: mod.code, avoid: session.lastChunk });
-  const by = ui.sort || 'priority';
+  const by = ui.sort;
   const rows = [...list];
   if (by === 'marks') rows.sort((a, b) => b.chunk.marks - a.chunk.marks);
   if (by === 'area') { const order = mod.chunks.map(c => c.id); rows.sort((a, b) => order.indexOf(a.chunk.id) - order.indexOf(b.chunk.id)); }
   if (by === 'priority' && pn) { const i = rows.findIndex(r => r.key === pn.key); rows.unshift(...rows.splice(i, 1)); }
 
+  const developed = [];
   let html = '', i = 0, k = 0;
   while (i < rows.length) {
     const n = k++ % 2 === 0 ? 3 : 4;
     const part = rows.slice(i, i + n); i += n;
     html += `<div class="row r${n}">${part.map(r => {
       const [w, h] = n === 3 ? [600, 470] : [450, 450];
-      const sat = r.v.seen ? r.v.m : 0;
+      const traces = tracesFor(r.key);
+      developed.push(...traces);
       const isNext = pn && pn.key === r.key;
-      return `<a class="tile${r.hasItems ? '' : ' empty'}" href="#/chunk/${esc(r.key)}" style="--sat:${sat.toFixed(2)}">
-        <span class="img">${plate(r.chunk.id, w, h)}</span>
+      return `<a class="tile${r.hasItems ? '' : ' empty'}" href="#/chunk/${esc(r.key)}">
+        <span class="img">${plate(r.chunk.id, w, h, { traces })}</span>
         <span class="t1">${esc(r.chunk.name)}</span>
-        <span class="t2">${isNext ? '<b>Next up</b>/ ' : ''}${KIND[r.chunk.kind] || ''}/ ${r.chunk.marks} marks/ ${chunkStatus(r)}</span>
+        <span class="t2">${isNext ? '<b>Next up</b>, ' : ''}${esc(KIND[r.chunk.kind] || '')}, ${r.chunk.marks} marks, ${chunkStatus(r)}</span>
       </a>`;
     }).join('')}</div>`;
   }
   const sorts = [['priority', 'Priority'], ['marks', 'Marks'], ['area', 'Area']];
-  $view.innerHTML = `<div class="galleryhead">
-      <p class="note">Plates come into colour as a chunk is mastered. Grey means untried or weak.</p>
-      <div class="pill-row" role="group" aria-label="Order chunks by">${sorts.map(([k2, l]) => `<button class="pill" data-act="sort" data-sort="${k2}" aria-pressed="${by === k2}">${l}</button>`).join('')}</div>
-    </div><div class="gallery">${html}</div>`;
+  $view.innerHTML = `<div class="g-head">
+      <p class="note">Every line on a plate is one of your attempts: full ink when right, faint when wrong. An untouched chunk shows only its outline.</p>
+      <div class="seg" role="group" aria-label="Order chunks by"><span class="seg-label">Order by</span>${sorts.map(([key, l]) => `<button data-act="sort" data-sort="${key}" aria-pressed="${by === key}">${l}</button>`).join('')}</div>
+    </div>
+    <div class="gallery">${html}</div>`;
+  markDeveloped(developed);
 }
 
-/* ---------------- Chunk page ---------------- */
+// Chunk page
 function renderChunk(key) {
-  const [code, id] = key.split('/');
-  const mod = content.modules.find(m => m.code === code);
-  const chunk = mod?.chunks.find(c => c.id === id);
-  if (!chunk) { $view.innerHTML = `<div class="detail"><div><h1 class="big">Chunk not found</h1></div><div><p class="lede">There is no chunk called ${esc(key)} in the loaded content.</p><div class="pill-row"><a class="pill" href="#/chunks">See all chunks</a></div></div></div>`; return; }
-  const now = Date.now();
-  const { list } = rank(content, store.progress.attempts, now, code);
-  const r = list.find(x => x.key === key);
-  const v = r.v;
+  const { mod, chunk, code, id } = chunkOf(key);
+  if (!chunk) { $view.innerHTML = calmEmpty('Chunk not found', `There is no chunk called ${key} in the loaded content.`, '<a class="btn ghost" href="#/chunks">See all chunks</a>'); return; }
+  const { list } = rank(content, store.progress.attempts, Date.now(), code);
+  const v = list.find(x => x.key === key).v;
   const items = content.items.filter(i => i.chunk === key);
-  const atts = store.progress.attempts.filter(a => a.chunk === key).sort((a, b) => b.t - a.t);
-  const idx = mod.chunks.indexOf(chunk), nxt = mod.chunks[(idx + 1) % mod.chunks.length];
-  document.body.classList.add('on-hero');
-  $view.innerHTML = `<div class="hero">${plate(id, ...heroSize(), { top: 110 })}</div>
+  const atts = store.progress.attempts.filter(a => a.chunk === key && !isTriage(a)).sort((a, b) => b.t - a.t);
+  const tri = store.progress.attempts.filter(a => a.chunk === key && isTriage(a));
+  const triRight = tri.filter(a => a.score >= 1).length;
+  const traces = tracesFor(key);
+  const nxt = mod.chunks[(mod.chunks.indexOf(chunk) + 1) % mod.chunks.length];
+  const nxtTraces = tracesFor(`${code}/${nxt.id}`);
+  $view.innerHTML = `<figure class="hero">${plate(id, ...heroSize(), { traces })}</figure>
+    <p class="hero-cap">${traces.length ? `${plural(traces.length, 'line')} on this plate, one per attempt. Numeric items redraw the exact problem you solved.` : 'Nothing developed yet. Each attempt you log adds a line to this plate.'}</p>
     <div class="detail">
       <div class="side">
-        <h1 class="big">${esc(chunk.name)}</h1>
+        <h1 class="title-xl">${esc(chunk.name)}</h1>
         ${meta([
           ['Chunk', `${esc(code)} ${esc(id)}`], ['Area', AREA_NAME[id[0]] || ''], ['Kind', KIND[chunk.kind] || ''], ['Audited marks', chunk.marks],
           ['Stage', v.seen ? STAGE_LABEL[v.stage] : 'Not started'], ['Mastery', v.seen ? `${Math.round(v.m * 100)}% (target ${Math.round(PARAMS.target * 100)}%)` : 'Untried'],
-          ['Evidence', v.seen ? `${v.n} ${v.n === 1 ? 'attempt' : 'attempts'}` : 'None'], v.seen && ['Memory half-life', `${v.h.toFixed(1)} days`],
+          ['Evidence', v.seen ? plural(v.n, 'attempt') : 'None'], v.seen && ['Memory half-life', `${v.h.toFixed(1)} days`],
           v.seen && ['Last tried', v.elapsed < 1 ? 'Today' : `${Math.round(v.elapsed)} days ago`], v.lastErr && ['Last error', `${esc(v.lastErr)}${v.repeat ? ', twice running' : ''}`],
+          tri.length && ['Triage', `Named ${triRight} of ${tri.length}`],
         ])}
-        ${items.length ? `<div class="pill-row"><button class="pill go" data-act="practise-chunk" data-key="${esc(key)}">Practise this chunk</button></div>` : ''}
+        ${items.length ? `<div class="btns"><button class="btn" data-act="practise-chunk" data-key="${esc(key)}">Practise this chunk</button></div>` : ''}
       </div>
       <div class="main">
         <p class="lede">${esc(chunk.blurb || '')}</p>
         <h2 class="h2">Items</h2>
         ${items.length ? `<ol class="items">${items.map(it => `<li><span><span class="it-text">${it.prompt.replace(/\{(\w+)\}/g, '…')}</span>
-          <small>${it.type === 'numeric' ? 'Numeric, fresh numbers each time' : 'Self-marked against a rubric'}/ ${it.marks} marks/ ${it.author === 'claude' ? 'Claude-written' : esc(it.source)}</small></span>
-          <button class="pill" data-act="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Practise</button></li>`).join('')}</ol>`
-          : `<p class="note">No items yet. They come from the tutorial and worked-example packs still to be built.</p>`}
+          <small>${it.type === 'numeric' ? 'Numeric, fresh numbers each time' : 'Self-marked against a rubric'}, ${plural(it.marks, 'mark')}, ${it.author === 'claude' ? 'Claude-written' : esc(it.source)}</small></span>
+          <button class="btn ghost" data-act="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Practise</button></li>`).join('')}</ol>`
+          : '<p class="note">No items yet. They will come from the tutorial and worked-example packs still to be built.</p>'}
         <h2 class="h2">Attempts</h2>
-        ${atts.length ? `<ol class="cv">${atts.slice(0, 30).map(a => `<li><span class="cv-when">${new Date(a.t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span><span>${Math.round(a.score * a.marks * 10) / 10}/${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span><span>${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}</ol>`
-          : `<p class="note">No attempts yet.</p>`}
+        ${atts.length ? `<ol class="cv">${atts.slice(0, 30).map(a => `<li><span class="cv-when">${new Date(a.t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span><span>${Math.round(a.score * a.marks * 10) / 10} of ${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span><span class="cv-err">${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}</ol>`
+          : '<p class="note">No attempts yet.</p>'}
       </div>
     </div>
-    <a class="nextchunk" href="#/chunk/${esc(code)}/${esc(nxt.id)}"><span class="img">${plate(nxt.id, 900, 260)}</span><span><small>Next chunk</small><b>${esc(nxt.id)} ${esc(nxt.name)}</b></span></a>`;
+    <a class="nextchunk" href="#/chunk/${esc(code)}/${esc(nxt.id)}"><span class="img">${plate(nxt.id, 900, 260, { traces: nxtTraces })}</span><span><small>Next chunk</small><b>${esc(nxt.name)}</b></span></a>`;
+  markDeveloped([...traces, ...nxtTraces]);
 }
 
-/* ---------------- Log ---------------- */
+// Log
 function renderLog() {
   const all = [...store.progress.attempts].sort((a, b) => b.t - a.t);
-  const at = ui.logFilter ? all.filter(a => a.err === ui.logFilter) : all;
-  const name = key => { const [code, id] = key.split('/'); return content.modules.find(m => m.code === code)?.chunks.find(c => c.id === id)?.name || key; };
-  const days = [];
-  for (const a of at) {
-    const d = new Date(a.t).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-    (days.at(-1)?.d === d ? days.at(-1) : (days.push({ d, rows: [] }), days.at(-1))).rows.push(a);
-  }
-  const full = all.filter(a => a.score >= 1).length;
+  const done = all.filter(a => !isTriage(a));
+  const tri = all.filter(isTriage);
+  const shown = ui.logFilter ? done.filter(a => a.err === ui.logFilter) : done;
+  const dayKey = t => new Date(t).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  const days = new Map();
+  const slot = a => { const d = dayKey(a.t); if (!days.has(d)) days.set(d, { d, latest: a.t, rows: [], tri: [] }); const s = days.get(d); s.latest = Math.max(s.latest, a.t); return s; };
+  shown.forEach(a => slot(a).rows.push(a));
+  if (!ui.logFilter) tri.forEach(a => slot(a).tri.push(a));
+  const daysList = [...days.values()].sort((a, b) => b.latest - a.latest);
+  const full = done.filter(a => a.score >= 1).length;
+  const triRight = tri.filter(a => a.score >= 1).length;
+  const triRow = list => {
+    const right = list.filter(a => a.score >= 1).length;
+    const mean = list.reduce((t, a) => t + (a.secs || 0), 0) / list.length;
+    return `<li class="cv-tri"><span class="cv-when">Triage</span><span>${right} of ${list.length} named</span><span class="cv-num">${mean.toFixed(1)} s each</span></li>`;
+  };
   $view.innerHTML = `<div class="detail">
     <div class="side">
-      <h1 class="big">Log</h1>
-      ${meta([['Attempts', all.length], ['Full marks', all.length ? `${full} (${Math.round(100 * full / all.length)}%)` : '–'], ...ERRORS.map(e => [e[0].toUpperCase() + e.slice(1) + ' errors', all.filter(a => a.err === e).length])])}
-      <p class="cap">Show</p>
-      <div class="pill-row"><button class="pill" data-act="log-filter" data-err="" aria-pressed="${!ui.logFilter}">All</button>
-      ${ERRORS.map(e => `<button class="pill" data-act="log-filter" data-err="${e}" aria-pressed="${ui.logFilter === e}">${e}</button>`).join('')}</div>
+      <h1 class="title-xl">Log</h1>
+      ${meta([['Attempts', done.length], ['Full marks', done.length ? `${full} (${Math.round(100 * full / done.length)}%)` : '–'],
+        ...ERRORS.map(e => [`${e[0].toUpperCase() + e.slice(1)} errors`, done.filter(a => a.err === e).length]),
+        tri.length && ['Triage', `${triRight} of ${tri.length} named`]])}
+      <div class="seg" role="group" aria-label="Show"><button data-act="log-filter" data-err="" aria-pressed="${!ui.logFilter}">All</button>
+      ${ERRORS.map(e => `<button data-act="log-filter" data-err="${e}" aria-pressed="${ui.logFilter === e}">${e[0].toUpperCase() + e.slice(1)}</button>`).join('')}</div>
     </div>
     <div class="main">
-      ${!all.length ? `<p class="lede">No attempts yet. Each attempt you log appears here, newest first.</p><div class="pill-row"><a class="pill go" href="#/practice">Start practising</a></div>`
-        : !at.length ? `<p class="lede">No attempts with ${esc(ui.logFilter)} errors.</p>`
-        : days.map(day => `<section class="day"><h2 class="h2">${esc(day.d)}</h2><ol class="cv">${day.rows.map(a => `<li>
+      ${!all.length ? '<p class="lede">No attempts yet. Each attempt you log appears here, newest first.</p><div class="btns"><a class="btn" href="#/practice">Start practising</a></div>'
+        : !daysList.length ? `<p class="lede">No attempts with ${esc(ui.logFilter)} errors.</p>`
+        : daysList.map(day => `<section class="day"><h2 class="h2">${esc(day.d)}</h2><ol class="cv">${day.rows.map(a => `<li>
           <span class="cv-when">${new Date(a.t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</span>
-          <a href="#/chunk/${esc(a.chunk)}">${esc(a.chunk.split('/')[1])} ${esc(name(a.chunk))}</a>
-          <span>${Math.round(a.score * a.marks * 10) / 10}/${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span>
-          <span>${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}</ol></section>`).join('')}
+          <a href="#/chunk/${esc(a.chunk)}">${esc(chunkOf(a.chunk).chunk?.name || a.chunk)}</a>
+          <span>${Math.round(a.score * a.marks * 10) / 10} of ${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span>
+          <span class="cv-err">${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}${day.tri.length ? triRow(day.tri) : ''}</ol></section>`).join('')}
     </div></div>`;
 }
 
-/* ---------------- Files ---------------- */
+// Files
 function renderFiles() {
   const p = store.progress;
   const saved = p.savedAt ? new Date(p.savedAt).toLocaleString() : 'Never';
   $view.innerHTML = `<div class="detail">
     <div class="side">
-      <h1 class="big">Files</h1>
+      <h1 class="title-xl">Files</h1>
       ${meta([['Attempts stored', p.attempts.length], ['Not yet in a file', store.unsaved()], ['Last saved', esc(saved)], ['Browser storage', store.persistent ? 'Working' : 'Blocked: progress lasts until this tab closes'], ['Content packs', bundled.length + store.packs.length]])}
     </div>
     <div class="main">
       <p class="lede">Progress is kept in this browser. Save a progress file to keep a copy or to move to another device. Loading one merges it with what is here, so nothing is overwritten.</p>
       <h2 class="h2">Progress</h2>
-      <div class="pill-row"><button class="pill go" data-act="save">Save progress</button><button class="pill" data-act="load-progress">Load progress</button></div>
+      <div class="btns"><button class="btn" data-act="save">Save progress</button><button class="btn ghost" data-act="load-progress">Load progress</button></div>
       <h2 class="h2">Content packs</h2>
       <p>Packs you load stay in this browser only, so past-paper items never have to be published with the site.</p>
-      <ol class="cv">${bundled.map(b => `<li><span>${esc(b.name)}</span><span class="note">Built in, ${plural(b.items.length, 'item')}</span></li>`).join('')}
-        ${store.packs.map(b => `<li><span>${esc(b.name)}</span><span class="note">${plural(b.items.length, 'item')}</span><button class="pill" data-act="remove-pack" data-name="${esc(b.name)}">Remove</button></li>`).join('')}</ol>
-      <div class="pill-row"><button class="pill" data-act="load-pack">Load content pack</button></div>
+      <ol class="cv">${bundled.map(b => `<li><span>${esc(b.name)}</span><span class="cv-num">Built in, ${plural(b.items.length, 'item')}</span></li>`).join('')}
+        ${store.packs.map(b => `<li><span>${esc(b.name)}</span><span class="cv-num">${plural(b.items.length, 'item')}</span><button class="btn link" data-act="remove-pack" data-name="${esc(b.name)}">Remove</button></li>`).join('')}</ol>
+      <div class="btns"><button class="btn ghost" data-act="load-pack">Load content pack</button></div>
       <h2 class="h2">Start over</h2>
       <p>Deletes every attempt stored in this browser. Save your progress first if you might want it back.</p>
-      <div class="pill-row"><button class="pill" data-act="reset">Delete stored progress</button></div>
+      <div class="btns"><button class="btn ghost" data-act="reset">Delete stored progress</button></div>
     </div></div>`;
 }
 
-/* ---------------- One set of listeners for everything ---------------- */
+/* =========================== Events and routing =========================== */
+
 const picker = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json', hidden: true });
 document.body.append(picker);
 function pickFile(onFile) {
@@ -1391,17 +1806,27 @@ function pickFile(onFile) {
 
 const actions = {
   mode: el => { ui.mode = el.dataset.mode; renderLattice(); },
-  module: el => { store.setPref('module', el.dataset.code); ui.selected = null; renderLattice(); },
-  select: el => { ui.selected = ui.selected === el.dataset.key ? null : el.dataset.key; renderLattice(); },
+  module: el => { triageAbort(); store.setPref('module', el.dataset.code); ui.selected = null; renderLattice(); },
+  select: el => {
+    if (ui.game?.phase === 'play') { triageAnswer(el.dataset.key); return; }
+    ui.selected = ui.selected === el.dataset.key ? null : el.dataset.key;
+    renderLattice();
+  },
+  'triage-start': () => triageStart(),
+  'triage-stop': () => triageStop(),
   'practise-next': (el, e) => { e.preventDefault(); session.forceChunk = null; if (session.cur?.phase !== 'ask') session.cur = null; go('practice'); },
   'practise-chunk': el => { session.forceChunk = el.dataset.key; go('practice'); },
   'practise-item': el => { session.forceChunk = el.dataset.key; session.forceItem = el.dataset.item; go('practice'); },
   sort: el => { ui.sort = el.dataset.sort; renderChunks(); },
-  save: () => { store.exportProgress(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); route(); },
-  'load-progress': () => pickFile((f, obj) => { const n = store.importProgress(obj); toast(`Loaded ${f.name}: ${plural(n, 'new attempt')} merged.`); route(); }),
+  save: () => { store.exportProgress(); updateSaveFlag(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); route(); },
+  'load-progress': () => pickFile((f, obj) => { const n = store.importProgress(obj); updateSaveFlag(); toast(`Loaded ${f.name}: ${plural(n, 'new attempt')} merged.`); route(); }),
   'load-pack': () => pickFile(async (f, obj) => { store.addPack(obj); await loadContent(); toast(`Loaded ${obj.name || f.name}.`); route(); }),
   'remove-pack': async el => { store.removePack(el.dataset.name); await loadContent(); toast(`Removed ${el.dataset.name}.`); route(); },
-  reset: () => { if (!confirm(`Delete all ${store.progress.attempts.length} stored attempts from this browser?`)) return; store.clearProgress(); session.cur = null; ui.lastBonds = {}; toast('Stored progress deleted.'); route(); },
+  reset: () => {
+    if (!confirm(`Delete all ${store.progress.attempts.length} stored attempts from this browser?`)) return;
+    store.clearProgress(); triageAbort(); session.cur = null; ui.lastBonds = {}; ui.lastRound = null; ui.developed.clear();
+    updateSaveFlag(); toast('Stored progress deleted.'); route();
+  },
   stage: el => { const c = session.cur; c.stage = +el.dataset.stage; c.showModel = c.stage === 0 && c.it.type === 'self'; c.start = Date.now(); renderPractice(); },
   check: () => checkNumeric(),
   reveal: () => { session.cur.end = Date.now(); session.cur.phase = 'mark'; renderPractice(); },
@@ -1425,6 +1850,7 @@ $view.addEventListener('keydown', e => {
 $view.addEventListener('submit', e => { if (e.target.dataset.form === 'numeric') { e.preventDefault(); checkNumeric(); } });
 $view.addEventListener('change', e => {
   const c = session.cur;
+  if (!c) return;
   if (e.target.matches('[data-tick]')) {
     e.target.checked ? c.ticks.add(+e.target.dataset.tick) : c.ticks.delete(+e.target.dataset.tick);
     const full = score(c) >= 1, slow = c.stage === 3 && (c.end - c.start) / 1000 > targetSecs(c.it.marks);
@@ -1435,34 +1861,38 @@ $view.addEventListener('change', e => {
   if (e.target.name === 'err') c.err = e.target.value;
 });
 $view.addEventListener('mouseover', e => {
+  if (ui.game?.phase === 'play') return;
   const g = e.target.closest('g.chunk');
   const k = g ? g.dataset.key : null;
   if (k !== ui.hover) { ui.hover = k; renderStrip(); }
 });
-$view.addEventListener('focusin', e => { const g = e.target.closest('g.chunk'); if (g) { ui.hover = g.dataset.key; renderStrip(); } });
+$view.addEventListener('focusin', e => { if (ui.game?.phase === 'play') return; const g = e.target.closest('g.chunk'); if (g) { ui.hover = g.dataset.key; renderStrip(); } });
 
 function go(r) { if (location.hash === `#/${r}`) route(); else location.hash = `#/${r}`; }
 
 let lastWide = window.innerWidth >= 700;
-window.addEventListener('resize', () => { const w = window.innerWidth >= 700; if (w !== lastWide && /lattice|^$/.test(location.hash.replace('#/', ''))) { lastWide = w; renderLattice(); } });
+window.addEventListener('resize', () => {
+  const w = window.innerWidth >= 700;
+  if (w !== lastWide) { lastWide = w; if ((location.hash.replace('#/', '').split('/')[0] || 'lattice') === 'lattice') renderLattice(); }
+});
 
 function route() {
   const parts = (location.hash.replace('#/', '') || 'lattice').split('/');
   const r = parts[0];
+  if (ui.game && r !== 'lattice') triageAbort();
   const navKey = r === 'chunk' ? 'chunks' : r;
-  document.querySelectorAll('[data-route]').forEach(a => a.dataset.route === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.querySelectorAll('[data-route]').forEach(a => (a.dataset.route === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   clearInterval(session.timer);
   ui.hover = null;
-  document.body.classList.remove('on-hero');
   document.body.dataset.page = r;
-  if (r === 'chunk') return renderChunk(parts.slice(1).map(decodeURIComponent).join('/'));
+  if (r === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
   ({ lattice: renderLattice, chunks: renderChunks, practice: renderPractice, log: renderLog, files: renderFiles }[r] || renderLattice)();
 }
 
 window.addEventListener('hashchange', () => { route(); $view.focus({ preventScroll: true }); window.scrollTo(0, 0); });
 window.addEventListener('beforeunload', e => { if (!store.persistent && store.unsaved() > 0) { e.preventDefault(); e.returnValue = ''; } });
 
-(async () => { await loadContent(); route(); })();
+(async () => { await loadContent(); updateSaveFlag(); route(); })();
 
 return {  };
 })();

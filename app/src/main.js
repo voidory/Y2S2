@@ -1,18 +1,25 @@
-import { STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, rank, pickNext, replay, view, targetSecs } from './model.js';
+import { STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, rank, pickNext, targetSecs } from './model.js';
 import { generate, fill, markNumeric } from './gen.js';
 import { store, mergePacks, readFile, BUNDLED_PACKS } from './store.js';
 import { plate } from './plates.js';
 
+// Two registers. The lattice is a toy (instrument, ring, counters, pill buttons, triage game).
+// Every other page is calm: one sans-serif, quiet buttons, and the plates, developed by your attempts, carry the colour.
+
 const $view = document.getElementById('view');
 let bundled = [];
 let content = { modules: [], items: [] };
-const ui = { sort: 'priority', mode: 'mastery', selected: null, hover: null, logFilter: null, lastBonds: {} };
-const session = { cur: null, forceItem: null, forceChunk: null, forceStage: null, lastChunk: null, timer: null };
+const ui = { sort: 'priority', mode: 'mastery', selected: null, hover: null, logFilter: null, lastBonds: {}, developed: new Set(), byKey: {}, game: null, lastRound: null, lcd: {} };
+const session = { cur: null, forceItem: null, forceChunk: null, lastChunk: null, timer: null };
+const TRIAGE = { n: 10, secs: 20 };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-const fmtTime = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const isTriage = a => a.kind === 'triage';
+const KIND = { computation: 'Computation', data: 'Data to model', derivation: 'Derivation', explanation: 'Explanation', transfer: 'Transfer', recall: 'Recall' };
+const AREA_NAME = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
 
 async function loadContent() {
   bundled = [];
@@ -23,43 +30,42 @@ async function loadContent() {
   content = mergePacks([...bundled, ...store.packs]);
 }
 const currentModule = () => content.modules.find(m => m.code === store.prefs.module) || content.modules[0];
+function chunkOf(key) {
+  const [code, id] = String(key).split('/');
+  const mod = content.modules.find(m => m.code === code);
+  return { mod, code, id, chunk: mod?.chunks.find(c => c.id === id) };
+}
+const shortName = key => { const { chunk, id } = chunkOf(key); return (chunk?.short || id || String(key)).replace('|', ' '); };
 
 function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
   clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2600);
 }
+function updateSaveFlag() {
+  const el = document.getElementById('saveflag');
+  const n = store.unsaved();
+  el.hidden = n <= 0;
+  el.textContent = `${plural(n, 'attempt')} not saved to a file`;
+}
+const meta = rows => `<dl class="meta">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const calmEmpty = (title, text, action = '') => `<div class="detail"><div class="side"><h1 class="title-xl">${esc(title)}</h1></div><div class="main"><p class="lede">${esc(text)}</p><div class="btns">${action}</div></div></div>`;
 
-/* ---------------- Seven-segment LCD ---------------- */
+/* =========================== The toy: lattice and triage =========================== */
+
+// Seven-segment counters. Unlit segments are kept almost invisible so "0" never reads as "8".
 const SEG = { a: [3, 0, 12, 3], b: [15, 3, 3, 12], c: [15, 17, 3, 12], d: [3, 29, 12, 3], e: [0, 17, 3, 12], f: [0, 3, 3, 12], g: [3, 14.5, 12, 3] };
 const DIG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g', ' ': '' };
 function lcd(text, label) {
-  const glyph = ch => ch === ':'
-    ? `<svg viewBox="0 0 6 32" style="width:6px"><rect class="on" x="1" y="9" width="4" height="4"/><rect class="on" x="1" y="20" width="4" height="4"/></svg>`
-    : `<svg viewBox="0 0 18 32">${Object.entries(SEG).map(([k, [x, y, w, h]]) => `<rect class="${(DIG[ch] ?? '').includes(k) ? 'on' : 'off'}" x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`).join('')}</svg>`;
+  const glyph = ch => `<svg viewBox="0 0 18 32">${Object.entries(SEG).map(([k, [x, y, w, h]]) => `<rect class="${(DIG[ch] ?? '').includes(k) ? 'on' : 'off'}" x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`).join('')}</svg>`;
   return `<span class="lcd" role="img" aria-label="${esc(label)}">${[...text].map(glyph).join('')}</span>`;
 }
-const pad3 = n => String(Math.max(0, Math.min(999, Math.round(n)))).padStart(3, ' ');
+const two = n => (n == null ? '--' : String(Math.max(0, Math.min(99, Math.round(n)))).padStart(2, ' '));
 
-/* ---------------- Shell layout ---------------- */
-function stage({ left = '', panel = '', body = '', strip = '', right = '' }) {
-  return `<div class="stage">
-    <div class="rail left">${left}</div>
-    <section class="instrument">${panel ? `<div class="panel">${panel}</div>` : ''}${body}${strip}</section>
-    <div class="rail right">${right}</div>
-  </div>`;
-}
-function saveRail() {
-  const n = store.unsaved();
-  return `<p class="cap">${n > 0 ? `${plural(n, 'attempt')} not in a file` : store.progress.attempts.length ? 'All attempts saved to a file' : 'Nothing to save yet'}</p>
-    <button class="pill" data-act="save">Save progress</button>
-    <button class="pill" data-act="load-progress">Load progress</button>`;
-}
-
-/* ---------------- Lattice ---------------- */
 const R = 40, SQ3 = Math.sqrt(3);
 const center = (col, row) => [R * SQ3 * (col + 0.5 * (row & 1)) + R * SQ3 / 2, R * 1.5 * row + R];
 const vertices = (cx, cy, r = R) => [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 180 * (60 * i - 90); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+const pts = vs => vs.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
 
 function layout(mod, narrow) {
   const groups = [];
@@ -67,31 +73,28 @@ function layout(mod, narrow) {
     const g = groups.find(x => x.a === c.id[0]);
     g ? g.cs.push(c) : groups.push({ a: c.id[0], cs: [c] });
   }
-  const pos = {};
+  const pos = {}, w = 3;
   let C, Rw;
   if (!narrow) {
-    const w = 3;
     C = groups.length * (w + 1) + 1;
     Rw = Math.max(...groups.map(g => Math.ceil(g.cs.length / w))) + 2;
     groups.forEach((g, gi) => g.cs.forEach((c, i) => { pos[c.id] = [1 + gi * (w + 1) + (i % w), 1 + Math.floor(i / w)]; }));
   } else {
-    const w = 4; C = 6; let row = 1;
+    C = 4;
+    let row = 1;
     for (const g of groups) {
-      g.cs.forEach((c, i) => { pos[c.id] = [1 + (i % w), row + Math.floor(i / w)]; });
+      g.cs.forEach((c, i) => { pos[c.id] = [i % w, row + Math.floor(i / w)]; });
       row += Math.ceil(g.cs.length / w) + 1;
     }
-    Rw = row + 1 - 1;
+    Rw = row;
   }
   return { pos, C, Rw };
 }
 
-const AREA = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
-
-function chunkHex(c, r, col, row, next) {
+function chunkHex(c, r, col, row, next, playing) {
   const [cx, cy] = center(col, row);
   const v = r.v;
   const vs = vertices(cx, cy, R - 3);
-  const pts = vs.map(p => p.join(',')).join(' ');
   const bonds = r.hasItems && v.seen ? Math.round(v.m * 6) : 0;
   const prev = ui.lastBonds[r.key] ?? 0;
   const arom = v.seen && v.m >= PARAMS.target && v.stage >= 2;
@@ -101,93 +104,160 @@ function chunkHex(c, r, col, row, next) {
     return `<line class="bond${solid ? '' : ' open'}${solid && i >= prev ? ' fresh' : ''}" style="animation-delay:${(i - prev) * 90}ms" x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"/>`;
   }).join('');
   ui.lastBonds[r.key] = bonds;
-  let fillStyle = '', sub = '';
-  if (ui.mode === 'mastery') sub = !r.hasItems ? 'empty' : v.seen ? `${Math.round(v.m * 100)}%` : 'new';
-  if (ui.mode === 'due') { if (v.seen) fillStyle = `fill:var(--pink);fill-opacity:${Math.min(0.5, v.due * 0.22).toFixed(2)}`; sub = v.seen ? `${Math.round(v.elapsed)}d` : '–'; }
-  if (ui.mode === 'marks') { fillStyle = `fill:var(--ink);fill-opacity:${(0.04 + 0.3 * (c.marks / r.max)).toFixed(2)}`; sub = `${c.marks}m`; }
-  if (ui.mode === 'errors') sub = v.lastErr ? v.lastErr.slice(0, 5) : '';
-  const cls = ['hex', 'chunk', r.hasItems ? '' : 'empty', next ? 'next' : '', ui.selected === r.key ? 'selected' : ''].join(' ');
-  const outline = vertices(cx, cy, R + 1).map(p => p.join(',')).join(' ');
-  return `<g class="${cls}" data-act="select" data-key="${esc(r.key)}" tabindex="0" role="button"
-      aria-label="${esc(c.id)} ${esc(c.name)}, ${r.hasItems ? (v.seen ? `${Math.round(v.m * 100)} percent` : 'not yet tried') : 'no items yet'}${next ? ', next up' : ''}">
-    <polygon class="shape" points="${pts}" style="${fillStyle}"/>
-    ${ui.selected === r.key ? `<polygon class="outline" points="${outline}"/>` : ''}
+  let fillStyle = '', subs = [], subCls = 'sub';
+  if (playing) { subs = (c.short || '').split('|').filter(Boolean); subCls = 'nm'; }
+  else if (ui.mode === 'mastery') subs = [!r.hasItems ? 'empty' : v.seen ? `${Math.round(v.m * 100)}%` : 'new'];
+  else if (ui.mode === 'due') { if (v.seen) fillStyle = `fill:var(--pink);fill-opacity:${Math.min(0.5, v.due * 0.22).toFixed(2)}`; subs = [v.seen ? `${Math.round(v.elapsed)}d` : '–']; }
+  else if (ui.mode === 'marks') { fillStyle = `fill:var(--ink);fill-opacity:${(0.04 + 0.3 * (c.marks / r.max)).toFixed(2)}`; subs = [`${c.marks}m`]; }
+  else if (ui.mode === 'errors') { subs = v.lastErr ? [v.lastErr.slice(0, 5)] : []; subCls = 'sub err'; }
+  const idY = cy - (subs.length ? 4 + 5.5 * subs.length : 0);
+  const selected = !playing && ui.selected === r.key;
+  const cls = ['hex', 'chunk', r.hasItems ? '' : 'empty', next ? 'next' : '', selected ? 'selected' : ''].join(' ');
+  const label = playing ? `${c.id} ${c.name}` : `${c.id} ${c.name}, ${r.hasItems ? (v.seen ? `${Math.round(v.m * 100)} percent` : 'not yet tried') : 'no items yet'}${next ? ', next up' : ''}`;
+  return `<g class="${cls}" data-act="select" data-key="${esc(r.key)}" tabindex="0" role="button" aria-label="${esc(label)}">
+    <polygon class="shape" points="${pts(vs)}" style="${fillStyle}"/>
+    ${selected ? `<polygon class="outline" points="${pts(vertices(cx, cy, R + 1))}"/>` : ''}
     ${edges}
-    ${arom ? `<circle class="arom" cx="${cx}" cy="${cy}" r="${R * 0.5}"/>` : ''}
-    <text x="${cx}" y="${cy - (sub ? 6 : 0)}">${esc(c.id)}</text>
-    ${sub ? `<text class="sub${ui.mode === 'errors' ? ' err' : ''}" x="${cx}" y="${cy + 11}">${esc(sub)}</text>` : ''}
-    ${v.repeat ? `<text class="err" x="${cx + R * 0.52}" y="${cy - R * 0.5}">×</text>` : ''}
+    ${arom ? `<circle class="arom" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${R * 0.5}"/>` : ''}
+    <text class="id" x="${cx.toFixed(1)}" y="${idY.toFixed(1)}">${esc(c.id)}</text>
+    ${subs.map((s, i) => `<text class="${subCls}" x="${cx.toFixed(1)}" y="${(idY + 14 + i * 11).toFixed(1)}">${esc(s)}</text>`).join('')}
+    ${v.repeat && !playing ? `<text class="err" x="${(cx + R * 0.52).toFixed(1)}" y="${(cy - R * 0.5).toFixed(1)}">×</text>` : ''}
   </g>`;
+}
+
+// The ring reacts to the round: calm benzene, a radical on a streak, a cation after repeated misses, aromatic after a strong round.
+const RING = {
+  calm: { word: '' },
+  radical: { word: 'radical' },
+  cation: { word: 'unstable' },
+  aromatic: { word: 'aromatic' },
+};
+function ringState() {
+  const g = ui.game;
+  if (!g) return 'calm';
+  if (g.phase === 'done') return g.score >= 9 ? 'aromatic' : 'calm';
+  if (g.misses >= 2) return 'cation';
+  if (g.streak >= 3) return 'radical';
+  return 'calm';
+}
+function ringHTML() {
+  const st = ringState();
+  const playing = ui.game?.phase === 'play';
+  const inner = st === 'radical' ? '<circle class="dot" r="5.5"/>' : st === 'cation' ? '<path class="plus" d="M-9 0 H9 M0 -9 V9"/>' : '<circle class="in" r="12"/>';
+  const halo = st === 'aromatic' ? `<polygon class="halo" points="${pts(vertices(0, 0, 33))}"/>` : '';
+  const word = RING[st].word;
+  return `<button class="ring-btn ${st}" data-act="${playing ? 'triage-stop' : 'triage-start'}" aria-label="${playing ? 'End the triage round' : 'Start a triage round'}${word ? `, ${word}` : ''}">
+      <svg viewBox="-36 -36 72 72" aria-hidden="true">${halo}<polygon class="hexa" points="${pts(vertices(0, 0, 26))}"/>${inner}</svg>
+    </button><span class="ring-word" aria-hidden="true">${word}</span>`;
+}
+function panelHTML() {
+  const g = ui.game;
+  const left = g?.phase === 'play' ? g.left : TRIAGE.secs;
+  const right = g ? g.score : ui.lastRound?.score ?? null;
+  ui.lcd = { l: left, r: right };
+  return `<div class="readout"><span id="lcd-l">${lcd(two(left), `${left} seconds`)}</span><small>seconds</small></div>
+    <div class="ring-wrap" id="ring">${ringHTML()}</div>
+    <div class="readout right"><small>named</small><span id="lcd-r">${lcd(two(right), right == null ? 'no rounds yet' : `${right} named`)}</span></div>`;
+}
+function paintCounters() {
+  const g = ui.game; if (!g) return;
+  const left = g.phase === 'play' ? g.left : TRIAGE.secs;
+  const l = document.getElementById('lcd-l'), r = document.getElementById('lcd-r');
+  if (l && ui.lcd.l !== left) { l.innerHTML = lcd(two(left), `${left} seconds left`); ui.lcd.l = left; }
+  if (r && ui.lcd.r !== g.score) { r.innerHTML = lcd(two(g.score), `${g.score} named`); ui.lcd.r = g.score; }
+}
+function paintRing() { const el = document.getElementById('ring'); if (el) el.innerHTML = ringHTML(); }
+
+function stemHTML() {
+  const g = ui.game;
+  if (!g) return '';
+  if (g.phase === 'done') {
+    const n = g.results.length;
+    const mean = n ? g.results.reduce((t, r) => t + r.secs, 0) / n : 0;
+    const missed = g.results.filter(r => !r.right);
+    const name = k => `${esc(chunkOf(k).id)} ${esc(shortName(k))}`;
+    return `<p class="stem-count">Round complete</p>
+      <p class="stem-text">${g.score} of ${n} named, ${mean.toFixed(1)} s on average.</p>
+      ${missed.length ? `<ul class="stem-missed">${missed.map(r => `<li>${name(r.stem.item.chunk)}: ${r.key ? `you chose ${name(r.key)}` : 'time ran out'}</li>`).join('')}</ul>` : '<p class="stem-say good">Every question named correctly.</p>'}
+      <div class="pill-row"><button class="pill go" data-act="triage-start">Play again</button><button class="pill" data-act="triage-stop">Done</button></div>`;
+  }
+  const s = g.stems[g.idx];
+  if (!s) return '';
+  return `<p class="stem-count">${g.idx + 1} of ${g.stems.length}</p>
+    <p class="stem-text">${s.html}</p>
+    <p class="stem-say${g.say ? ` ${g.sayCls}` : ''}" id="stem-say">${esc(g.say || 'Tap the chunk this question belongs to.')}</p>`;
+}
+function paintStem() {
+  const el = document.getElementById('stem');
+  if (!el) return;
+  el.hidden = !ui.game;
+  el.innerHTML = stemHTML();
+  const g = ui.game;
+  el.dataset.answer = g?.phase === 'play' && g.stems[g.idx] ? g.stems[g.idx].item.chunk : '';
 }
 
 function renderLattice() {
   const mod = currentModule();
-  if (!mod) {
-    $view.innerHTML = stage({ body: `<div class="sheet"><h1 class="title">No content loaded</h1><p class="lead">Load a content pack to build the lattice.</p><a class="pill go" style="width:auto;display:inline-block" href="#/files">Open files</a></div>` });
-    return;
-  }
+  if (!mod) { $view.innerHTML = calmEmpty('No content loaded', 'Load a content pack on the Files page to build the lattice.', '<a class="btn" href="#/files">Open files</a>'); return; }
   document.getElementById('wm-module').textContent = mod.code;
   const now = Date.now();
-  const { list } = rank(content, store.progress.attempts, now, mod.code);
+  const attempts = store.progress.attempts;
+  const { list } = rank(content, attempts, now, mod.code);
   const max = Math.max(...mod.chunks.map(c => c.marks || 1));
-  const byKey = Object.fromEntries(list.map(r => [r.key, { ...r, max }]));
-  const pn = pickNext(content, store.progress.attempts, { now, moduleCode: mod.code, avoid: session.lastChunk });
-  const narrow = window.innerWidth < 700;
-  const { pos, C, Rw } = layout(mod, narrow);
+  ui.byKey = Object.fromEntries(list.map(r => [r.key, { ...r, max }]));
+  const playing = !!ui.game;
+  const inPlay = ui.game?.phase === 'play';
+  const pn = inPlay ? null : pickNext(content, attempts, { now, moduleCode: mod.code, avoid: session.lastChunk });
+  const { pos, C, Rw } = layout(mod, window.innerWidth < 700);
 
-  // Filler lattice: the empty sheet the chunks are fused into.
   const used = new Set(Object.values(pos).map(p => p.join(',')));
   let filler = '';
   for (let row = 0; row < Rw; row++) for (let col = 0; col < C; col++) {
     if (used.has(`${col},${row}`)) continue;
     const [cx, cy] = center(col, row);
-    const vs = vertices(cx, cy, R - 3);
-    filler += `<g class="hex filler"><path d="M${vs.map(p => p.map(n => n.toFixed(1)).join(' ')).join(' L')} Z"/></g>`;
+    filler += `<polygon class="filler" points="${pts(vertices(cx, cy, R - 3))}"/>`;
   }
-  // Area labels sit above each group.
-  const areaLabels = [];
-  const seenArea = new Set();
+  let areaLabels = '';
+  const seen = new Set();
   for (const c of mod.chunks) {
-    if (seenArea.has(c.id[0])) continue; seenArea.add(c.id[0]);
-    const [col, row] = pos[c.id];
-    const [cx, cy] = center(col, row);
+    if (seen.has(c.id[0])) continue;
+    seen.add(c.id[0]);
+    const [cx, cy] = center(...pos[c.id]);
     const total = mod.chunks.filter(x => x.id[0] === c.id[0]).reduce((t, x) => t + x.marks, 0);
-    areaLabels.push(`<text x="${cx - R * SQ3 / 2}" y="${cy - R * 1.25}" style="font-family:var(--mono);font-size:12px;fill:var(--ink-soft)">${esc(AREA[c.id[0]] || c.id[0])}, ${total} marks</text>`);
+    areaLabels += `<text class="area" x="${(cx - R * SQ3 / 2).toFixed(1)}" y="${(cy - R * 1.25).toFixed(1)}">${esc(AREA_NAME[c.id[0]] || c.id[0])}, ${total} marks</text>`;
   }
-  const hexes = mod.chunks.map(c => { const [col, row] = pos[c.id]; return chunkHex(c, byKey[`${mod.code}/${c.id}`], col, row, pn && pn.key === `${mod.code}/${c.id}`); }).join('');
+  const hexes = mod.chunks.map(c => chunkHex(c, ui.byKey[`${mod.code}/${c.id}`], ...pos[c.id], pn?.key === `${mod.code}/${c.id}`, playing)).join('');
   const W = R * SQ3 * (C + 0.5), H = R * 1.5 * (Rw - 1) + 2 * R;
 
   const total = mod.chunks.reduce((t, c) => t + c.marks, 0);
   const atTarget = list.filter(r => r.v.seen && r.v.m >= PARAMS.target).reduce((t, r) => t + r.chunk.marks, 0);
-  const dayStart = new Date(); dayStart.setHours(0, 0, 0, 0);
-  const today = store.progress.attempts.filter(a => a.t >= dayStart.getTime()).length;
+  ui.atTargetLine = `${Math.round(100 * atTarget / total)}% of audited marks sit in chunks at the ${Math.round(PARAMS.target * 100)}% target`;
 
   const modes = [['mastery', 'Mastery'], ['due', 'Due'], ['marks', 'Marks'], ['errors', 'Errors']];
   const left = `${content.modules.length > 1 ? `<p class="cap">Module</p>${content.modules.map(m => `<button class="pill" data-act="module" data-code="${esc(m.code)}" aria-pressed="${m.code === mod.code}">${esc(m.code)}</button>`).join('')}` : ''}
-    <p class="cap">Colour the lattice by</p>
-    ${modes.map(([k, l]) => `<button class="pill" data-act="mode" data-mode="${k}" aria-pressed="${ui.mode === k}">${l}</button>`).join('')}`;
-  const right = `<p class="cap">${pn ? `Next: ${esc(pn.chunk.id)}` : 'Nothing to practise'}</p>
-    <a class="pill go" href="#/practice" data-act="practise-next" ${pn ? '' : 'aria-disabled="true"'}>Practise next</a>
-    ${saveRail()}`;
-  const panel = `
-    <div class="readout">${lcd(pad3(100 * atTarget / total), `${Math.round(100 * atTarget / total)} percent of marks at target`)}<small>% of audited marks at target</small></div>
-    <button class="ring-btn" data-act="practise-next" aria-label="Practise next${pn ? `: ${esc(pn.chunk.name)}` : ''}">
-      <svg viewBox="-29 -29 58 58" aria-hidden="true"><polygon points="${vertices(0, 0, 26).map(p => p.join(',')).join(' ')}"/><circle r="12"/></svg>
-    </button>
-    <div class="readout right"><small>attempts today</small>${lcd(pad3(today), `${today} attempts today`)}</div>`;
-  const body = `<div class="field"><svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="group" aria-label="${esc(mod.code)} skill lattice">${filler}${areaLabels.join('')}${hexes}</svg></div>`;
-  $view.innerHTML = stage({ left, panel, body, strip: `<div class="strip" id="strip"></div>`, right });
-  ui.byKey = byKey;
+    <p class="cap">Colour by</p>
+    ${modes.map(([k, l]) => `<button class="pill" data-act="mode" data-mode="${k}" aria-pressed="${ui.mode === k}"${inPlay ? ' disabled' : ''}>${l}</button>`).join('')}`;
+  const right = `<p class="cap">${inPlay ? 'Triage in progress' : pn ? `Next: ${esc(pn.chunk.id)} ${esc(shortName(pn.key))}` : 'Nothing to practise'}</p>
+    <a class="pill go" href="#/practice" data-act="practise-next"${pn || inPlay ? '' : ' aria-disabled="true"'}>Practise next</a>
+    <button class="pill" data-act="${inPlay ? 'triage-stop' : 'triage-start'}">${inPlay ? 'End round' : 'Triage round'}</button>`;
+  const body = `<div class="stem" id="stem"${playing ? '' : ' hidden'}></div>
+    <div class="field"><svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="group" aria-label="${esc(mod.code)} skill lattice">${filler}${areaLabels}${hexes}</svg></div>`;
+  $view.innerHTML = `<div class="stage">
+    <div class="rail left">${left}</div>
+    <section class="instrument"><div class="panel">${panelHTML()}</div>${body}<div class="strip" id="strip"></div></section>
+    <div class="rail right">${right}</div></div>`;
+  paintStem();
   renderStrip();
 }
 
 function renderStrip() {
   const el = document.getElementById('strip');
   if (!el) return;
+  if (ui.game?.phase === 'play') { el.innerHTML = '<span class="hint">Name the chunk by tapping its hexagon. The ring ends the round.</span>'; return; }
   const key = ui.hover || ui.selected;
   const r = key && ui.byKey?.[key];
   if (!r) {
-    el.innerHTML = `<span class="hint">Each hexagon is a chunk. Bonds close as mastery rises, and a ring appears at the 85% target. Select a hexagon to see it, or press the pink ring to practise the scheduler's pick.</span>`;
+    el.innerHTML = `<span class="hint">${esc(ui.atTargetLine || '')}. The ring starts a triage round: ten questions, twenty seconds each, and you name the chunk each one belongs to.</span>`;
     return;
   }
   const v = r.v;
@@ -195,14 +265,97 @@ function renderStrip() {
     <dl><div><dt>marks</dt><dd>${r.chunk.marks}</dd></div>
     <div><dt>stage</dt><dd>${v.seen ? STAGE_LABEL[v.stage] : '–'}</dd></div>
     <div><dt>mastery</dt><dd>${v.seen ? `${Math.round(v.m * 100)}%` : 'untried'}</dd></div>
-    <div><dt>evidence</dt><dd>${v.seen ? `${plural(v.n, 'try')}`.replace('trys', 'tries') : 'none'}</dd></div>
     <div><dt>last</dt><dd>${v.seen ? (v.elapsed < 1 ? 'today' : `${Math.round(v.elapsed)} d ago`) : '–'}</dd></div>
     ${v.lastErr ? `<div><dt>last error</dt><dd>${esc(v.lastErr)}${v.repeat ? ' (twice)' : ''}</dd></div>` : ''}</dl>
-    <a class="pill" style="margin-left:auto" href="#/chunk/${esc(r.key)}">Open ${esc(r.chunk.id)}</a>
-    ${r.hasItems ? `<button class="pill go" style="margin-left:0" data-act="practise-chunk" data-key="${esc(r.key)}">Practise ${esc(r.chunk.id)}</button>` : ''}`;
+    <a class="pill" href="#/chunk/${esc(r.key)}">Open ${esc(r.chunk.id)}</a>
+    ${r.hasItems ? `<button class="pill go" data-act="practise-chunk" data-key="${esc(r.key)}">Practise ${esc(r.chunk.id)}</button>` : ''}`;
 }
 
-/* ---------------- Practice ---------------- */
+// Triage: a question appears, you name its chunk by tapping the hexagon. Measures selection, not solving.
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function triageStart() {
+  const mod = currentModule();
+  if (!mod) return;
+  const pool = content.items.filter(i => i.chunk.startsWith(`${mod.code}/`));
+  if (new Set(pool.map(i => i.chunk)).size < 2) { toast('Triage needs items in at least two chunks.'); return; }
+  triageAbort();
+  const stems = [];
+  let bag = [];
+  while (stems.length < TRIAGE.n) {
+    if (!bag.length) bag = shuffle([...pool]);
+    let i = bag.findIndex(it => it.chunk !== stems.at(-1)?.item.chunk);
+    if (i < 0) i = 0;
+    const item = bag.splice(i, 1)[0];
+    const seed = (Math.random() * 2 ** 32) >>> 0;
+    const gv = item.gen ? generate(item.gen, seed) : null;
+    stems.push({ item, seed, html: gv ? fill(item.prompt, gv.values, gv.params, item.sf) : item.prompt });
+  }
+  ui.game = { stems, idx: -1, score: 0, streak: 0, misses: 0, results: [], phase: 'play', timer: null, t0: 0, left: TRIAGE.secs, locked: true, say: '', sayCls: '' };
+  ui.selected = null; ui.hover = null;
+  renderLattice();
+  triageNext();
+}
+
+function triageNext() {
+  const g = ui.game;
+  if (!g) return;
+  if (!document.getElementById('stem')) { triageAbort(); return; }
+  document.querySelectorAll('.hex.hit, .hex.miss, .hex.reveal').forEach(el => el.classList.remove('hit', 'miss', 'reveal'));
+  g.idx += 1;
+  if (g.idx >= g.stems.length) { triageFinish(); return; }
+  g.locked = false; g.say = ''; g.sayCls = ''; g.left = TRIAGE.secs; g.t0 = performance.now();
+  paintStem(); paintCounters(); paintRing(); renderStrip();
+  clearInterval(g.timer);
+  g.timer = setInterval(() => {
+    const elapsed = (performance.now() - g.t0) / 1000;
+    const left = Math.max(0, Math.ceil(TRIAGE.secs - elapsed));
+    if (left !== g.left) { g.left = left; paintCounters(); }
+    if (elapsed >= TRIAGE.secs) triageAnswer(null);
+  }, 100);
+}
+
+function triageAnswer(key) {
+  const g = ui.game;
+  if (!g || g.phase !== 'play' || g.locked) return;
+  g.locked = true;
+  clearInterval(g.timer);
+  const stem = g.stems[g.idx];
+  const secs = Math.min(TRIAGE.secs, (performance.now() - g.t0) / 1000);
+  const right = key === stem.item.chunk;
+  g.results.push({ stem, key, right, secs });
+  if (right) { g.score += 1; g.streak += 1; g.misses = 0; } else { g.streak = 0; g.misses += 1; }
+  store.addAttempt({
+    id: uid(), t: Date.now(), kind: 'triage', chunk: stem.item.chunk, guess: key, item: stem.item.id,
+    seed: stem.item.gen ? stem.seed : undefined, score: right ? 1 : 0, marks: 1, secs: Math.round(secs * 10) / 10, err: null,
+  });
+  updateSaveFlag();
+  const hex = k => (k ? document.querySelector(`g.chunk[data-key="${k}"]`) : null);
+  if (right) hex(key)?.classList.add('hit');
+  else { hex(key)?.classList.add('miss'); hex(stem.item.chunk)?.classList.add('reveal'); }
+  const answer = `${chunkOf(stem.item.chunk).id} ${shortName(stem.item.chunk)}`;
+  g.say = right ? (g.streak >= 3 ? `Right, ${g.streak} in a row.` : 'Right.') : key ? `It was ${answer}.` : `Time ran out: it was ${answer}.`;
+  g.sayCls = right ? 'good' : 'bad';
+  const say = document.getElementById('stem-say');
+  if (say) { say.textContent = g.say; say.className = `stem-say ${g.sayCls}`; }
+  paintCounters(); paintRing();
+  setTimeout(() => { if (ui.game === g) triageNext(); }, right ? 650 : 1700);
+}
+
+function triageFinish() {
+  const g = ui.game;
+  if (!g) return;
+  clearInterval(g.timer);
+  g.phase = 'done';
+  ui.lastRound = { score: g.score, n: g.results.length };
+  renderLattice();
+}
+function triageAbort() { if (ui.game) clearInterval(ui.game.timer); ui.game = null; }
+function triageStop() { triageAbort(); renderLattice(); }
+
+/* =========================== Calm pages =========================== */
+
+// Practice
 function newRound() {
   let pick;
   const attempts = store.progress.attempts;
@@ -233,88 +386,82 @@ function score(c) {
   if (c.it.type === 'numeric') return c.result ? c.result.score : 0;
   return c.ticks.size / (c.it.rubric || [1]).length;
 }
-
-const meta = rows => `<dl class="meta">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-const KIND = { computation: 'Computation', data: 'Data to model', derivation: 'Derivation', explanation: 'Explanation', transfer: 'Transfer', recall: 'Recall' };
-const AREA_NAME = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
-const band = id => `<div class="band" aria-hidden="true">${plate(id, window.innerWidth, Math.max(90, Math.min(150, window.innerHeight * 0.16)))}</div>`;
-const heroSize = () => [window.innerWidth, window.innerWidth <= 900 ? window.innerHeight * 0.52 : Math.min(window.innerHeight * 0.76, 700)];
+const timerText = (c, s, target) => (c.stage === 3 ? `${fmtTime(s)} of ${fmtTime(target)}` : fmtTime(s));
 
 function renderPractice() {
   clearInterval(session.timer);
   if (!session.cur || session.cur.phase === 'done' || session.forceChunk) newRound();
   const c = session.cur;
-  if (!c) {
-    $view.innerHTML = `<div class="detail"><div><h1 class="big">Nothing to practise</h1></div><div><p class="lede">No chunk has items yet. Load a content pack on the Files page.</p><div class="pill-row"><a class="pill go" href="#/files">Open files</a></div></div></div>`;
-    return;
-  }
+  if (!c) { $view.innerHTML = calmEmpty('Nothing to practise', 'No chunk has items yet. Load a content pack on the Files page.', '<a class="btn" href="#/files">Open files</a>'); return; }
   const { it, pick, g, wg, stage: st } = c;
   const marks = it.marks, target = targetSecs(marks);
   const T = tpl => (g ? fill(tpl, g.values, g.params, it.sf) : tpl);
   const Wk = tpl => fill(tpl, wg.values, wg.params, it.sf);
   const secs = Math.round(((c.end || Date.now()) - c.start) / 1000);
+  const source = it.author === 'claude' ? 'Claude-written' : esc(it.source || '');
 
-  let support = '';
-  if (st === 0 && it.type === 'numeric') support = `<div class="box"><h3>Worked example, other numbers</h3><p>${Wk(it.prompt)}</p><p>${Wk(it.worked)}</p></div>`;
-  if (st === 1 && it.hint) support = `<div class="box"><h3>Hint</h3><p>${T(it.hint)}</p></div>`;
-
-  let work = '', acts = '';
+  let main = '', aside = '', acts = '';
   if (c.phase === 'ask') {
     if (it.type === 'numeric') {
-      work = `<form class="answer" data-form="numeric"><label for="v" class="sr">Answer</label><input id="v" inputmode="decimal" autocomplete="off" placeholder="answer" aria-describedby="sfnote"><span class="unit">${T(it.unit || '')}</span></form>
-        <p class="note" id="sfnote">${it.sf ? `Give ${it.sf} significant figures: a wrong number costs 1 mark.` : 'A whole number.'} Press Enter to check. E-notation works, e.g. 1.23e-4.</p>`;
-      acts = `<button class="pill go" data-act="check">Check</button>`;
+      main = `<form class="p-answer" data-form="numeric"><label for="v" class="sr">Your answer</label><input id="v" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="sfnote"><span class="unit">${T(it.unit || '')}</span></form>
+        <p class="note" id="sfnote">${it.sf ? `${it.sf} significant figures: a wrong number costs a mark.` : 'A whole number.'} Enter checks it. E-notation works, as in 1.23e-4.</p>`;
+      acts = '<button class="btn" data-act="check">Check</button><button class="btn link" data-act="skip">Skip</button>';
+      if (st === 0) aside = `<h2>Worked example, other numbers</h2><p>${Wk(it.prompt)}</p><p>${Wk(it.worked)}</p>`;
+      if (st === 1 && it.hint) aside = `<h2>Hint</h2><p>${T(it.hint)}</p>`;
     } else if (c.showModel) {
-      work = `<div class="box"><h3>Model answer: study it, then hide it and write your own</h3><p>${it.answer}</p></div>`;
-      acts = `<button class="pill go" data-act="hide-model">Hide and answer</button>`;
+      main = '<p class="p-say">Study the model answer, then hide it and write your own from memory.</p>';
+      aside = `<h2>Model answer</h2><p>${it.answer}</p>`;
+      acts = '<button class="btn" data-act="hide-model">Hide and answer</button><button class="btn link" data-act="skip">Skip</button>';
     } else {
-      work = `<p class="note">Write or draw your answer on paper. Then show the model answer and tick each point you made.</p>`;
-      acts = `<button class="pill go" data-act="reveal">Show answer</button>`;
+      main = '<p class="p-say">Write or draw your answer on paper. Then show the model answer and mark yourself point by point.</p>';
+      if (st === 1 && it.hint) aside = `<h2>Hint</h2><p>${T(it.hint)}</p>`;
+      acts = '<button class="btn" data-act="reveal">Show answer</button><button class="btn link" data-act="skip">Skip</button>';
     }
-    acts += `<button class="pill" data-act="skip">Skip item</button>`;
   } else {
-    const full = score(c) >= 1;
-    const slow = st === 3 && secs > target;
+    const full = score(c) >= 1, slow = st === 3 && secs > target;
     if (full && slow && !c.err) c.err = 'time';
     if (it.type === 'numeric') {
-      work = `<div class="box ${c.result.ok ? 'ok' : 'bad'}"><h3>${c.result.score === 1 ? 'Correct' : c.result.ok ? 'Value right' : 'Not right'}, ${Math.round(c.result.score * marks * 10) / 10} of ${marks} marks</h3><p>You wrote ${esc(c.answer)}. ${esc(c.result.note)}</p><p>${T(it.worked)}</p></div>`;
+      const got = Math.round(c.result.score * marks * 10) / 10;
+      main = `<p class="p-result${c.result.ok ? '' : ' bad'}">${c.result.score === 1 ? 'Correct' : c.result.ok ? 'Value right' : 'Not right'}: ${got} of ${marks} marks.</p>
+        <p class="p-say">You wrote ${esc(c.answer)}. ${esc(c.result.note)}</p>`;
+      aside = `<h2>Worked solution</h2><p>${T(it.worked)}</p>`;
     } else {
-      work = `<div class="box"><h3>Model answer</h3><p>${it.answer}</p></div>
-        <fieldset><legend>Tick each point your answer made</legend>
-        ${(it.rubric || ['Matches the model answer']).map((r, i) => `<label class="tick"><input type="checkbox" data-tick="${i}" ${c.ticks.has(i) ? 'checked' : ''}><span>${r}</span></label>`).join('')}</fieldset>`;
+      main = `<fieldset class="checks"><legend>Tick each point your answer made</legend>${(it.rubric || ['Matches the model answer']).map((r, i) => `<label><input type="checkbox" data-tick="${i}"${c.ticks.has(i) ? ' checked' : ''}><span>${r}</span></label>`).join('')}</fieldset>`;
+      aside = `<h2>Model answer</h2><p>${it.answer}</p>`;
     }
-    work += `<p class="note">Time ${fmtTime(secs)} against a CA pace of ${fmtTime(target)}.</p>
-      <fieldset id="errset" ${!full || slow ? '' : 'hidden'}><legend>${full ? 'Right but slow: confirm' : 'What went wrong?'}</legend><div class="errs">
-      ${ERRORS.map(e => `<label><input type="radio" name="err" value="${e}" ${c.err === e ? 'checked' : ''}><b>${e}</b><small>${ERROR_HINT[e]}</small></label>`).join('')}</div></fieldset>
-      <p class="note" id="lognote" role="alert"></p>`;
-    acts = `<button class="pill go" data-act="log">Log and next</button><button class="pill" data-act="log-stop">Log and stop</button>`;
+    main += `<p class="note">${fmtTime(secs)} taken, against a CA pace of ${fmtTime(target)}.</p>
+      <fieldset class="choices" id="errset"${!full || slow ? '' : ' hidden'}><legend>${full ? 'Right but slow: confirm' : 'What went wrong?'}</legend>
+      ${ERRORS.map(e => `<label><input type="radio" name="err" value="${e}"${c.err === e ? ' checked' : ''}><span><b>${e[0].toUpperCase() + e.slice(1)}</b><small>${ERROR_HINT[e]}</small></span></label>`).join('')}</fieldset>
+      <p class="note warn" id="lognote" role="alert"></p>`;
+    acts = '<button class="btn" data-act="log">Log and next</button><button class="btn ghost" data-act="log-stop">Log and stop</button>';
   }
 
-  $view.innerHTML = `${band(pick.chunk.id)}<div class="detail">
-    <div class="side">
-      <h1 class="big">${esc(pick.chunk.name)}</h1>
-      <div class="clock"><span id="timer">${lcd(timerText(secs), 'elapsed time')}</span><small>${st === 3 ? `target ${fmtTime(target)}` : 'elapsed'}</small></div>
-      ${meta([['Chunk', `<a href="#/chunk/${esc(pick.key)}">${esc(pick.chunk.id)}</a>`], ['Marks', marks], ['CA pace', fmtTime(target)], ['Source', it.author === 'claude' ? 'Claude-written' : esc(it.source)]])}
-      <p class="cap">Stage for this item</p>
-      <div class="pill-row">${STAGE_LABEL.map((l, i) => `<button class="pill" data-act="stage" data-stage="${i}" aria-pressed="${i === st}" ${c.phase === 'ask' ? '' : 'disabled'}>${l}</button>`).join('')}</div>
+  $view.innerHTML = `<article class="practice">
+    <header class="p-top">
+      <p class="p-chunk"><a href="#/chunk/${esc(pick.key)}">${esc(pick.chunk.name)}</a><span>${esc(pick.chunk.id)}, ${plural(marks, 'mark')}, ${source}</span></p>
+      <div class="p-right">
+        <div class="seg" role="group" aria-label="Stage for this item">${STAGE_LABEL.map((l, i) => `<button data-act="stage" data-stage="${i}" aria-pressed="${i === st}"${c.phase === 'ask' ? '' : ' disabled'}>${l}</button>`).join('')}</div>
+        <p class="p-time${st === 3 && secs > target ? ' over' : ''}" id="timer">${timerText(c, secs, target)}</p>
+      </div>
+    </header>
+    <div class="p-grid${aside ? '' : ' solo'}">
+      <div class="p-main"><p class="p-q">${T(it.prompt)}</p>${main}<div class="btns p-acts">${acts}</div></div>
+      ${aside ? `<aside class="aside">${aside}</aside>` : ''}
     </div>
-    <div class="main">
-      <p class="q">${T(it.prompt)}</p>
-      ${c.phase === 'ask' ? support : ''}${work}
-      <div class="pill-row acts">${acts}</div>
-    </div></div>`;
+  </article>`;
 
   const inp = document.getElementById('v');
   if (inp) inp.focus({ preventScroll: true });
   if (c.phase === 'ask' && !c.showModel) {
     session.timer = setInterval(() => {
       const el = document.getElementById('timer');
-      if (!el) return clearInterval(session.timer);
-      el.innerHTML = lcd(timerText(Math.round((Date.now() - c.start) / 1000)), 'elapsed time');
+      if (!el) { clearInterval(session.timer); return; }
+      const s = Math.round((Date.now() - c.start) / 1000);
+      el.textContent = timerText(c, s, target);
+      el.classList.toggle('over', c.stage === 3 && s > target);
     }, 1000);
   }
 }
-const timerText = s => { const m = Math.min(99, Math.floor(s / 60)); return `${String(m).padStart(2, ' ')}:${String(s % 60).padStart(2, '0')}`; };
 
 function checkNumeric() {
   const c = session.cur, inp = document.getElementById('v');
@@ -334,149 +481,181 @@ function logAttempt(stop) {
     marks: c.it.marks, secs: Math.round((c.end - c.start) / 1000), err: errVisible ? c.err : null,
     seed: c.it.gen ? c.seed : undefined, answer: c.answer, ticks: c.it.type === 'self' ? [...c.ticks] : undefined,
   });
+  updateSaveFlag();
   session.lastChunk = c.pick.key;
   c.phase = 'done';
   toast(`Logged: ${Math.round(s * c.it.marks * 10) / 10} of ${c.it.marks} marks on ${c.pick.chunk.id}.`);
   if (stop) location.hash = '#/lattice'; else renderPractice();
 }
 
-/* ---------------- Chunk gallery ---------------- */
+// Plates are developed by attempts: one trace per logged attempt (triage answers excluded).
+function tracesFor(key, limit = 40) {
+  const now = Date.now();
+  const byId = new Map(content.items.map(i => [i.id, i]));
+  return store.progress.attempts.filter(a => a.chunk === key && !isTriage(a)).sort((a, b) => a.t - b.t).slice(-limit).map(a => {
+    const it = byId.get(a.item);
+    let values = null;
+    if (it?.gen && a.seed != null) { try { values = generate(it.gen, a.seed).values; } catch { values = null; } }
+    return { id: a.id, score: a.score, gen: it?.gen || null, values, fresh: now - a.t < 15 * 60e3 && !ui.developed.has(a.id) };
+  });
+}
+const markDeveloped = traces => traces.forEach(t => { if (t.fresh) ui.developed.add(t.id); });
+const pageWidth = () => document.documentElement.clientWidth || window.innerWidth;
+const heroSize = () => [pageWidth(), pageWidth() <= 900 ? window.innerHeight * 0.46 : Math.min(window.innerHeight * 0.62, 620)];
+
 function chunkStatus(r) {
   if (!r.hasItems) return 'no items yet';
   if (!r.v.seen) return 'untried';
   return `${Math.round(r.v.m * 100)}% at ${STAGE_LABEL[r.v.stage].toLowerCase()}`;
 }
 
+// Gallery
 function renderChunks() {
   const mod = currentModule();
-  if (!mod) { location.hash = '#/files'; return; }
+  if (!mod) { $view.innerHTML = calmEmpty('No content loaded', 'Load a content pack on the Files page.', '<a class="btn" href="#/files">Open files</a>'); return; }
   const now = Date.now();
   const { list } = rank(content, store.progress.attempts, now, mod.code);
   const pn = pickNext(content, store.progress.attempts, { now, moduleCode: mod.code, avoid: session.lastChunk });
-  const by = ui.sort || 'priority';
+  const by = ui.sort;
   const rows = [...list];
   if (by === 'marks') rows.sort((a, b) => b.chunk.marks - a.chunk.marks);
   if (by === 'area') { const order = mod.chunks.map(c => c.id); rows.sort((a, b) => order.indexOf(a.chunk.id) - order.indexOf(b.chunk.id)); }
   if (by === 'priority' && pn) { const i = rows.findIndex(r => r.key === pn.key); rows.unshift(...rows.splice(i, 1)); }
 
+  const developed = [];
   let html = '', i = 0, k = 0;
   while (i < rows.length) {
     const n = k++ % 2 === 0 ? 3 : 4;
     const part = rows.slice(i, i + n); i += n;
     html += `<div class="row r${n}">${part.map(r => {
       const [w, h] = n === 3 ? [600, 470] : [450, 450];
-      const sat = r.v.seen ? r.v.m : 0;
+      const traces = tracesFor(r.key);
+      developed.push(...traces);
       const isNext = pn && pn.key === r.key;
-      return `<a class="tile${r.hasItems ? '' : ' empty'}" href="#/chunk/${esc(r.key)}" style="--sat:${sat.toFixed(2)}">
-        <span class="img">${plate(r.chunk.id, w, h)}</span>
+      return `<a class="tile${r.hasItems ? '' : ' empty'}" href="#/chunk/${esc(r.key)}">
+        <span class="img">${plate(r.chunk.id, w, h, { traces })}</span>
         <span class="t1">${esc(r.chunk.name)}</span>
-        <span class="t2">${isNext ? '<b>Next up</b>/ ' : ''}${KIND[r.chunk.kind] || ''}/ ${r.chunk.marks} marks/ ${chunkStatus(r)}</span>
+        <span class="t2">${isNext ? '<b>Next up</b>, ' : ''}${esc(KIND[r.chunk.kind] || '')}, ${r.chunk.marks} marks, ${chunkStatus(r)}</span>
       </a>`;
     }).join('')}</div>`;
   }
   const sorts = [['priority', 'Priority'], ['marks', 'Marks'], ['area', 'Area']];
-  $view.innerHTML = `<div class="galleryhead">
-      <p class="note">Plates come into colour as a chunk is mastered. Grey means untried or weak.</p>
-      <div class="pill-row" role="group" aria-label="Order chunks by">${sorts.map(([k2, l]) => `<button class="pill" data-act="sort" data-sort="${k2}" aria-pressed="${by === k2}">${l}</button>`).join('')}</div>
-    </div><div class="gallery">${html}</div>`;
+  $view.innerHTML = `<div class="g-head">
+      <p class="note">Every line on a plate is one of your attempts: full ink when right, faint when wrong. An untouched chunk shows only its outline.</p>
+      <div class="seg" role="group" aria-label="Order chunks by"><span class="seg-label">Order by</span>${sorts.map(([key, l]) => `<button data-act="sort" data-sort="${key}" aria-pressed="${by === key}">${l}</button>`).join('')}</div>
+    </div>
+    <div class="gallery">${html}</div>`;
+  markDeveloped(developed);
 }
 
-/* ---------------- Chunk page ---------------- */
+// Chunk page
 function renderChunk(key) {
-  const [code, id] = key.split('/');
-  const mod = content.modules.find(m => m.code === code);
-  const chunk = mod?.chunks.find(c => c.id === id);
-  if (!chunk) { $view.innerHTML = `<div class="detail"><div><h1 class="big">Chunk not found</h1></div><div><p class="lede">There is no chunk called ${esc(key)} in the loaded content.</p><div class="pill-row"><a class="pill" href="#/chunks">See all chunks</a></div></div></div>`; return; }
-  const now = Date.now();
-  const { list } = rank(content, store.progress.attempts, now, code);
-  const r = list.find(x => x.key === key);
-  const v = r.v;
+  const { mod, chunk, code, id } = chunkOf(key);
+  if (!chunk) { $view.innerHTML = calmEmpty('Chunk not found', `There is no chunk called ${key} in the loaded content.`, '<a class="btn ghost" href="#/chunks">See all chunks</a>'); return; }
+  const { list } = rank(content, store.progress.attempts, Date.now(), code);
+  const v = list.find(x => x.key === key).v;
   const items = content.items.filter(i => i.chunk === key);
-  const atts = store.progress.attempts.filter(a => a.chunk === key).sort((a, b) => b.t - a.t);
-  const idx = mod.chunks.indexOf(chunk), nxt = mod.chunks[(idx + 1) % mod.chunks.length];
-  document.body.classList.add('on-hero');
-  $view.innerHTML = `<div class="hero">${plate(id, ...heroSize(), { top: 110 })}</div>
+  const atts = store.progress.attempts.filter(a => a.chunk === key && !isTriage(a)).sort((a, b) => b.t - a.t);
+  const tri = store.progress.attempts.filter(a => a.chunk === key && isTriage(a));
+  const triRight = tri.filter(a => a.score >= 1).length;
+  const traces = tracesFor(key);
+  const nxt = mod.chunks[(mod.chunks.indexOf(chunk) + 1) % mod.chunks.length];
+  const nxtTraces = tracesFor(`${code}/${nxt.id}`);
+  $view.innerHTML = `<figure class="hero">${plate(id, ...heroSize(), { traces })}</figure>
+    <p class="hero-cap">${traces.length ? `${plural(traces.length, 'line')} on this plate, one per attempt. Numeric items redraw the exact problem you solved.` : 'Nothing developed yet. Each attempt you log adds a line to this plate.'}</p>
     <div class="detail">
       <div class="side">
-        <h1 class="big">${esc(chunk.name)}</h1>
+        <h1 class="title-xl">${esc(chunk.name)}</h1>
         ${meta([
           ['Chunk', `${esc(code)} ${esc(id)}`], ['Area', AREA_NAME[id[0]] || ''], ['Kind', KIND[chunk.kind] || ''], ['Audited marks', chunk.marks],
           ['Stage', v.seen ? STAGE_LABEL[v.stage] : 'Not started'], ['Mastery', v.seen ? `${Math.round(v.m * 100)}% (target ${Math.round(PARAMS.target * 100)}%)` : 'Untried'],
-          ['Evidence', v.seen ? `${v.n} ${v.n === 1 ? 'attempt' : 'attempts'}` : 'None'], v.seen && ['Memory half-life', `${v.h.toFixed(1)} days`],
+          ['Evidence', v.seen ? plural(v.n, 'attempt') : 'None'], v.seen && ['Memory half-life', `${v.h.toFixed(1)} days`],
           v.seen && ['Last tried', v.elapsed < 1 ? 'Today' : `${Math.round(v.elapsed)} days ago`], v.lastErr && ['Last error', `${esc(v.lastErr)}${v.repeat ? ', twice running' : ''}`],
+          tri.length && ['Triage', `Named ${triRight} of ${tri.length}`],
         ])}
-        ${items.length ? `<div class="pill-row"><button class="pill go" data-act="practise-chunk" data-key="${esc(key)}">Practise this chunk</button></div>` : ''}
+        ${items.length ? `<div class="btns"><button class="btn" data-act="practise-chunk" data-key="${esc(key)}">Practise this chunk</button></div>` : ''}
       </div>
       <div class="main">
         <p class="lede">${esc(chunk.blurb || '')}</p>
         <h2 class="h2">Items</h2>
         ${items.length ? `<ol class="items">${items.map(it => `<li><span><span class="it-text">${it.prompt.replace(/\{(\w+)\}/g, '…')}</span>
-          <small>${it.type === 'numeric' ? 'Numeric, fresh numbers each time' : 'Self-marked against a rubric'}/ ${it.marks} marks/ ${it.author === 'claude' ? 'Claude-written' : esc(it.source)}</small></span>
-          <button class="pill" data-act="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Practise</button></li>`).join('')}</ol>`
-          : `<p class="note">No items yet. They come from the tutorial and worked-example packs still to be built.</p>`}
+          <small>${it.type === 'numeric' ? 'Numeric, fresh numbers each time' : 'Self-marked against a rubric'}, ${plural(it.marks, 'mark')}, ${it.author === 'claude' ? 'Claude-written' : esc(it.source)}</small></span>
+          <button class="btn ghost" data-act="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Practise</button></li>`).join('')}</ol>`
+          : '<p class="note">No items yet. They will come from the tutorial and worked-example packs still to be built.</p>'}
         <h2 class="h2">Attempts</h2>
-        ${atts.length ? `<ol class="cv">${atts.slice(0, 30).map(a => `<li><span class="cv-when">${new Date(a.t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span><span>${Math.round(a.score * a.marks * 10) / 10}/${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span><span>${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}</ol>`
-          : `<p class="note">No attempts yet.</p>`}
+        ${atts.length ? `<ol class="cv">${atts.slice(0, 30).map(a => `<li><span class="cv-when">${new Date(a.t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span><span>${Math.round(a.score * a.marks * 10) / 10} of ${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span><span class="cv-err">${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}</ol>`
+          : '<p class="note">No attempts yet.</p>'}
       </div>
     </div>
-    <a class="nextchunk" href="#/chunk/${esc(code)}/${esc(nxt.id)}"><span class="img">${plate(nxt.id, 900, 260)}</span><span><small>Next chunk</small><b>${esc(nxt.id)} ${esc(nxt.name)}</b></span></a>`;
+    <a class="nextchunk" href="#/chunk/${esc(code)}/${esc(nxt.id)}"><span class="img">${plate(nxt.id, 900, 260, { traces: nxtTraces })}</span><span><small>Next chunk</small><b>${esc(nxt.name)}</b></span></a>`;
+  markDeveloped([...traces, ...nxtTraces]);
 }
 
-/* ---------------- Log ---------------- */
+// Log
 function renderLog() {
   const all = [...store.progress.attempts].sort((a, b) => b.t - a.t);
-  const at = ui.logFilter ? all.filter(a => a.err === ui.logFilter) : all;
-  const name = key => { const [code, id] = key.split('/'); return content.modules.find(m => m.code === code)?.chunks.find(c => c.id === id)?.name || key; };
-  const days = [];
-  for (const a of at) {
-    const d = new Date(a.t).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-    (days.at(-1)?.d === d ? days.at(-1) : (days.push({ d, rows: [] }), days.at(-1))).rows.push(a);
-  }
-  const full = all.filter(a => a.score >= 1).length;
+  const done = all.filter(a => !isTriage(a));
+  const tri = all.filter(isTriage);
+  const shown = ui.logFilter ? done.filter(a => a.err === ui.logFilter) : done;
+  const dayKey = t => new Date(t).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  const days = new Map();
+  const slot = a => { const d = dayKey(a.t); if (!days.has(d)) days.set(d, { d, latest: a.t, rows: [], tri: [] }); const s = days.get(d); s.latest = Math.max(s.latest, a.t); return s; };
+  shown.forEach(a => slot(a).rows.push(a));
+  if (!ui.logFilter) tri.forEach(a => slot(a).tri.push(a));
+  const daysList = [...days.values()].sort((a, b) => b.latest - a.latest);
+  const full = done.filter(a => a.score >= 1).length;
+  const triRight = tri.filter(a => a.score >= 1).length;
+  const triRow = list => {
+    const right = list.filter(a => a.score >= 1).length;
+    const mean = list.reduce((t, a) => t + (a.secs || 0), 0) / list.length;
+    return `<li class="cv-tri"><span class="cv-when">Triage</span><span>${right} of ${list.length} named</span><span class="cv-num">${mean.toFixed(1)} s each</span></li>`;
+  };
   $view.innerHTML = `<div class="detail">
     <div class="side">
-      <h1 class="big">Log</h1>
-      ${meta([['Attempts', all.length], ['Full marks', all.length ? `${full} (${Math.round(100 * full / all.length)}%)` : '–'], ...ERRORS.map(e => [e[0].toUpperCase() + e.slice(1) + ' errors', all.filter(a => a.err === e).length])])}
-      <p class="cap">Show</p>
-      <div class="pill-row"><button class="pill" data-act="log-filter" data-err="" aria-pressed="${!ui.logFilter}">All</button>
-      ${ERRORS.map(e => `<button class="pill" data-act="log-filter" data-err="${e}" aria-pressed="${ui.logFilter === e}">${e}</button>`).join('')}</div>
+      <h1 class="title-xl">Log</h1>
+      ${meta([['Attempts', done.length], ['Full marks', done.length ? `${full} (${Math.round(100 * full / done.length)}%)` : '–'],
+        ...ERRORS.map(e => [`${e[0].toUpperCase() + e.slice(1)} errors`, done.filter(a => a.err === e).length]),
+        tri.length && ['Triage', `${triRight} of ${tri.length} named`]])}
+      <div class="seg" role="group" aria-label="Show"><button data-act="log-filter" data-err="" aria-pressed="${!ui.logFilter}">All</button>
+      ${ERRORS.map(e => `<button data-act="log-filter" data-err="${e}" aria-pressed="${ui.logFilter === e}">${e[0].toUpperCase() + e.slice(1)}</button>`).join('')}</div>
     </div>
     <div class="main">
-      ${!all.length ? `<p class="lede">No attempts yet. Each attempt you log appears here, newest first.</p><div class="pill-row"><a class="pill go" href="#/practice">Start practising</a></div>`
-        : !at.length ? `<p class="lede">No attempts with ${esc(ui.logFilter)} errors.</p>`
-        : days.map(day => `<section class="day"><h2 class="h2">${esc(day.d)}</h2><ol class="cv">${day.rows.map(a => `<li>
+      ${!all.length ? '<p class="lede">No attempts yet. Each attempt you log appears here, newest first.</p><div class="btns"><a class="btn" href="#/practice">Start practising</a></div>'
+        : !daysList.length ? `<p class="lede">No attempts with ${esc(ui.logFilter)} errors.</p>`
+        : daysList.map(day => `<section class="day"><h2 class="h2">${esc(day.d)}</h2><ol class="cv">${day.rows.map(a => `<li>
           <span class="cv-when">${new Date(a.t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</span>
-          <a href="#/chunk/${esc(a.chunk)}">${esc(a.chunk.split('/')[1])} ${esc(name(a.chunk))}</a>
-          <span>${Math.round(a.score * a.marks * 10) / 10}/${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span>
-          <span>${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}</ol></section>`).join('')}
+          <a href="#/chunk/${esc(a.chunk)}">${esc(chunkOf(a.chunk).chunk?.name || a.chunk)}</a>
+          <span>${Math.round(a.score * a.marks * 10) / 10} of ${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span>
+          <span class="cv-err">${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}${day.tri.length ? triRow(day.tri) : ''}</ol></section>`).join('')}
     </div></div>`;
 }
 
-/* ---------------- Files ---------------- */
+// Files
 function renderFiles() {
   const p = store.progress;
   const saved = p.savedAt ? new Date(p.savedAt).toLocaleString() : 'Never';
   $view.innerHTML = `<div class="detail">
     <div class="side">
-      <h1 class="big">Files</h1>
+      <h1 class="title-xl">Files</h1>
       ${meta([['Attempts stored', p.attempts.length], ['Not yet in a file', store.unsaved()], ['Last saved', esc(saved)], ['Browser storage', store.persistent ? 'Working' : 'Blocked: progress lasts until this tab closes'], ['Content packs', bundled.length + store.packs.length]])}
     </div>
     <div class="main">
       <p class="lede">Progress is kept in this browser. Save a progress file to keep a copy or to move to another device. Loading one merges it with what is here, so nothing is overwritten.</p>
       <h2 class="h2">Progress</h2>
-      <div class="pill-row"><button class="pill go" data-act="save">Save progress</button><button class="pill" data-act="load-progress">Load progress</button></div>
+      <div class="btns"><button class="btn" data-act="save">Save progress</button><button class="btn ghost" data-act="load-progress">Load progress</button></div>
       <h2 class="h2">Content packs</h2>
       <p>Packs you load stay in this browser only, so past-paper items never have to be published with the site.</p>
-      <ol class="cv">${bundled.map(b => `<li><span>${esc(b.name)}</span><span class="note">Built in, ${plural(b.items.length, 'item')}</span></li>`).join('')}
-        ${store.packs.map(b => `<li><span>${esc(b.name)}</span><span class="note">${plural(b.items.length, 'item')}</span><button class="pill" data-act="remove-pack" data-name="${esc(b.name)}">Remove</button></li>`).join('')}</ol>
-      <div class="pill-row"><button class="pill" data-act="load-pack">Load content pack</button></div>
+      <ol class="cv">${bundled.map(b => `<li><span>${esc(b.name)}</span><span class="cv-num">Built in, ${plural(b.items.length, 'item')}</span></li>`).join('')}
+        ${store.packs.map(b => `<li><span>${esc(b.name)}</span><span class="cv-num">${plural(b.items.length, 'item')}</span><button class="btn link" data-act="remove-pack" data-name="${esc(b.name)}">Remove</button></li>`).join('')}</ol>
+      <div class="btns"><button class="btn ghost" data-act="load-pack">Load content pack</button></div>
       <h2 class="h2">Start over</h2>
       <p>Deletes every attempt stored in this browser. Save your progress first if you might want it back.</p>
-      <div class="pill-row"><button class="pill" data-act="reset">Delete stored progress</button></div>
+      <div class="btns"><button class="btn ghost" data-act="reset">Delete stored progress</button></div>
     </div></div>`;
 }
 
-/* ---------------- One set of listeners for everything ---------------- */
+/* =========================== Events and routing =========================== */
+
 const picker = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json', hidden: true });
 document.body.append(picker);
 function pickFile(onFile) {
@@ -487,17 +666,27 @@ function pickFile(onFile) {
 
 const actions = {
   mode: el => { ui.mode = el.dataset.mode; renderLattice(); },
-  module: el => { store.setPref('module', el.dataset.code); ui.selected = null; renderLattice(); },
-  select: el => { ui.selected = ui.selected === el.dataset.key ? null : el.dataset.key; renderLattice(); },
+  module: el => { triageAbort(); store.setPref('module', el.dataset.code); ui.selected = null; renderLattice(); },
+  select: el => {
+    if (ui.game?.phase === 'play') { triageAnswer(el.dataset.key); return; }
+    ui.selected = ui.selected === el.dataset.key ? null : el.dataset.key;
+    renderLattice();
+  },
+  'triage-start': () => triageStart(),
+  'triage-stop': () => triageStop(),
   'practise-next': (el, e) => { e.preventDefault(); session.forceChunk = null; if (session.cur?.phase !== 'ask') session.cur = null; go('practice'); },
   'practise-chunk': el => { session.forceChunk = el.dataset.key; go('practice'); },
   'practise-item': el => { session.forceChunk = el.dataset.key; session.forceItem = el.dataset.item; go('practice'); },
   sort: el => { ui.sort = el.dataset.sort; renderChunks(); },
-  save: () => { store.exportProgress(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); route(); },
-  'load-progress': () => pickFile((f, obj) => { const n = store.importProgress(obj); toast(`Loaded ${f.name}: ${plural(n, 'new attempt')} merged.`); route(); }),
+  save: () => { store.exportProgress(); updateSaveFlag(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); route(); },
+  'load-progress': () => pickFile((f, obj) => { const n = store.importProgress(obj); updateSaveFlag(); toast(`Loaded ${f.name}: ${plural(n, 'new attempt')} merged.`); route(); }),
   'load-pack': () => pickFile(async (f, obj) => { store.addPack(obj); await loadContent(); toast(`Loaded ${obj.name || f.name}.`); route(); }),
   'remove-pack': async el => { store.removePack(el.dataset.name); await loadContent(); toast(`Removed ${el.dataset.name}.`); route(); },
-  reset: () => { if (!confirm(`Delete all ${store.progress.attempts.length} stored attempts from this browser?`)) return; store.clearProgress(); session.cur = null; ui.lastBonds = {}; toast('Stored progress deleted.'); route(); },
+  reset: () => {
+    if (!confirm(`Delete all ${store.progress.attempts.length} stored attempts from this browser?`)) return;
+    store.clearProgress(); triageAbort(); session.cur = null; ui.lastBonds = {}; ui.lastRound = null; ui.developed.clear();
+    updateSaveFlag(); toast('Stored progress deleted.'); route();
+  },
   stage: el => { const c = session.cur; c.stage = +el.dataset.stage; c.showModel = c.stage === 0 && c.it.type === 'self'; c.start = Date.now(); renderPractice(); },
   check: () => checkNumeric(),
   reveal: () => { session.cur.end = Date.now(); session.cur.phase = 'mark'; renderPractice(); },
@@ -521,6 +710,7 @@ $view.addEventListener('keydown', e => {
 $view.addEventListener('submit', e => { if (e.target.dataset.form === 'numeric') { e.preventDefault(); checkNumeric(); } });
 $view.addEventListener('change', e => {
   const c = session.cur;
+  if (!c) return;
   if (e.target.matches('[data-tick]')) {
     e.target.checked ? c.ticks.add(+e.target.dataset.tick) : c.ticks.delete(+e.target.dataset.tick);
     const full = score(c) >= 1, slow = c.stage === 3 && (c.end - c.start) / 1000 > targetSecs(c.it.marks);
@@ -531,31 +721,35 @@ $view.addEventListener('change', e => {
   if (e.target.name === 'err') c.err = e.target.value;
 });
 $view.addEventListener('mouseover', e => {
+  if (ui.game?.phase === 'play') return;
   const g = e.target.closest('g.chunk');
   const k = g ? g.dataset.key : null;
   if (k !== ui.hover) { ui.hover = k; renderStrip(); }
 });
-$view.addEventListener('focusin', e => { const g = e.target.closest('g.chunk'); if (g) { ui.hover = g.dataset.key; renderStrip(); } });
+$view.addEventListener('focusin', e => { if (ui.game?.phase === 'play') return; const g = e.target.closest('g.chunk'); if (g) { ui.hover = g.dataset.key; renderStrip(); } });
 
 function go(r) { if (location.hash === `#/${r}`) route(); else location.hash = `#/${r}`; }
 
 let lastWide = window.innerWidth >= 700;
-window.addEventListener('resize', () => { const w = window.innerWidth >= 700; if (w !== lastWide && /lattice|^$/.test(location.hash.replace('#/', ''))) { lastWide = w; renderLattice(); } });
+window.addEventListener('resize', () => {
+  const w = window.innerWidth >= 700;
+  if (w !== lastWide) { lastWide = w; if ((location.hash.replace('#/', '').split('/')[0] || 'lattice') === 'lattice') renderLattice(); }
+});
 
 function route() {
   const parts = (location.hash.replace('#/', '') || 'lattice').split('/');
   const r = parts[0];
+  if (ui.game && r !== 'lattice') triageAbort();
   const navKey = r === 'chunk' ? 'chunks' : r;
-  document.querySelectorAll('[data-route]').forEach(a => a.dataset.route === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.querySelectorAll('[data-route]').forEach(a => (a.dataset.route === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   clearInterval(session.timer);
   ui.hover = null;
-  document.body.classList.remove('on-hero');
   document.body.dataset.page = r;
-  if (r === 'chunk') return renderChunk(parts.slice(1).map(decodeURIComponent).join('/'));
+  if (r === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
   ({ lattice: renderLattice, chunks: renderChunks, practice: renderPractice, log: renderLog, files: renderFiles }[r] || renderLattice)();
 }
 
 window.addEventListener('hashchange', () => { route(); $view.focus({ preventScroll: true }); window.scrollTo(0, 0); });
 window.addEventListener('beforeunload', e => { if (!store.persistent && store.unsaved() > 0) { e.preventDefault(); e.returnValue = ''; } });
 
-(async () => { await loadContent(); route(); })();
+(async () => { await loadContent(); updateSaveFlag(); route(); })();
