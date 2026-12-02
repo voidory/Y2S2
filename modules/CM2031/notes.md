@@ -12,38 +12,68 @@
 ## Held-out
 Final AY24/25, CA1 AY25/26, CA2 AY24/25, plus the `CA1_*_Merged` compilations.
 
-## Audit: CA1 (Ito), 5 papers AY20/21–AY24/25, 100 marks (see `audit.csv`)
-**Fixed template.** Q1: 6–8 one-mark boxes (draw product or reagent). Q2: two 3–4-mark items (explain, or draw a mechanism). Q3: a 5–6-mark synthesis with retrosynthesis first (4 of 5 years; AY21/22 had a benzyne mechanism instead).
+## Audit: 12 papers, 558 marks (see `audit.csv`)
+CA1 AY20/21–AY24/25 (5 × 20), CA2 AY21/22–AY23/24 (3 × 20), finals AY20/21–AY23/24 (4 × ~100; AY21/22 sums to 98).
 
-**By type:** predict 37, explain 28, propose (synthesis) 23, mechanism 12.
-So about 72% of marks need structures drawn (predict + synthesis + mechanism), but only 12% need curved arrows.
+### Paper templates
+- **CA1 (Ito, 20):** Q1 6–8 one-mark product/reagent boxes; Q2 two 3–4-mark items (explain or mechanism); Q3 a 5–6-mark synthesis with retrosynthesis (4 of 5 years).
+- **CA2 (Qiao, 20):** 10–16 one-mark boxes (reaction schemes, often branched), then 4–6 marks of short ranking/explanation and retrosynthesis (Dieckmann, Robinson, acetoacetic ester, Henry).
+- **Finals (100, 2 h):** Q1 = 60 marks of product/reagent boxes (20 × 3 since AY21/22), then four ~10-mark questions: a ranking/explanation (pKa, basicity, radical stability, aromaticity), an explain-the-chemistry item (HWE vs Wittig, PDC dry vs wet), a mechanism (Robinson, Mitsunobu, Wittig) and a synthesis. AY20/21 had a different layout (six questions).
+- Finals split roughly evenly between lecturers (Ito 30–56, Qiao 44–60 per paper). **Most of Ito's final marks are Topics 5–6 (reduction 50, oxidation 38 of ~150 Ito marks over four finals), which never appear in CA1.**
 
-**By skill** (marks, years present out of 5): synthesis 23 (4); aromaticity 12 (3); SN2 incl. Mitsunobu and tosylate 12 (4); nucleophilicity/basicity explanations 12 (3); SNAr 9 (4); benzyne 8 (4); epoxide opening 6 (3); epoxidation 4 (4); diazonium 3; alkene additions 3; SN1 2; elimination 2; SEAr (azo coupling) 2; SNi′ 1; acetylide 1.
-By Ito topic: Topic 1 (SN/E + explanations) ~29; Topic 3 (aromatic) ~34; Topic 4 (alkenes/epoxides) ~13; Topic 2.5 ~1; synthesis 23 draws on all of them. **No reduction or oxidation (Topics 5–6) in any CA1.** That fits the Week-5 timing; those topics must be final-only.
+### By type (all 558 marks)
+predict 319 (57%), explain 102 (18%), propose/synthesis 73 (13%), mechanism 61 (11%), recall 3.
+CA1 is the most explanation- and synthesis-heavy; finals are 60% boxes.
 
-**Form:** mostly routine; 3 marks are near-copies the key itself cites (Henbest epoxidation, bromolactonisation, allylic SN2); 9 marks are twists within a taught pattern (intramolecular benzyne trap, Smiles rearrangement = intramolecular SNAr, chair-conformation selectivity of SN2).
-Caveat: routine vs variant is **provisional**. The notes are mostly structure images, so matching items to worked examples needs page-by-page reading. Not done yet.
+### By skill (marks; papers present out of 12)
+carbonyl-misc 88 (7: Wittig/HWE, imines and reductive amination, Beckmann, Wolff–Kishner, dithiane, Corey–Chaykovsky, Mannich, α-halogenation, haloform) · synthesis 58 (7) · reduction 51 (5) · oxidation 40 (6) · acid–base/nucleophilicity ranking 44 (9) · SN2 incl. Mitsunobu 34 (7) · aldol/Claisen/Dieckmann/Knoevenagel/Henry 30 (7) · Michael/Robinson 30 (4) · enolate alkylation 25 (5) · aromaticity 22 (4) · radicals 22 (4) · protecting groups 19 (2) · organometallics 14 (6) · diazonium 15 · SNAr 15 · benzyne 11 · smaller: SEAr, alkene additions, epoxide opening/epoxidation, SNi, enol–keto, carbonyl reactivity, SN1, E2.
 
-**What the marks reward**
-- One-mark boxes give 0.5 for the right connectivity with the wrong regio- or stereochemistry (Zaitsev vs anti-periplanar E2, epoxide face, ortho vs meta benzyne). The marks sit on selectivity, so the selectivity rules are the lexicon to drill.
-- Explanations: the key asks for an explicit chain of reasoning (AY23/24: "logical consideration (syllogism) is necessary": low pKa → high acidity → stable conjugate base → aromatic anion).
-- Ito reuses his own past items and says so in the key ("See also: …").
+### Recurrence (the strongest finding)
+The same named reactions come back year after year, often on the same substrate:
+- Robinson annulation: final AY21/22 Q5, final AY23/24 Q5, CA2 AY22/23 (retro), CA2 AY23/24.
+- Baeyer–Villiger: finals AY21/22, AY22/23, AY23/24; CA2 AY21/22, AY23/24.
+- Birch: every final from AY21/22. Mitsunobu: finals AY20/21, AY22/23, AY23/24 (10-mark mechanism) and CA1 AY21/22, AY24/25.
+- Beckmann ×4, Wolff–Kishner ×3, Dieckmann ×3, Wittig every final, Giese radical ×2, dithiane ×2, Corey–Chaykovsky + Grignard ×2, amino-ketone → 2-methylpiperidine ×2, LiEt3BH on 4-t-Bu-cyclohexanone ×2.
+- Cross-assessment reuse: final AY21/22 Q4 (2-phenylpropanoic acid via OTs/CN) became CA1 AY24/25 Q3.
 
-**Patterns (first pass, for the grammar layer)**
-- Nucleophile attacks sp³ C with a leaving group: SN2 (inversion; Mitsunobu; tosylate retention then SN2), epoxide opening (basic → less hindered C; acidic → more substituted C), acetylide alkylation, N-alkylation.
-- Nucleophile attacks an aromatic ring: SNAr (needs EWG ortho/para; Meisenheimer; intramolecular = Smiles), benzyne (elimination–addition; regiochemistry by sterics/induction), diazonium as leaving group.
-- Electrophile attacks a π system: SEAr (directing effects; azo coupling), alkene additions (bromonium → anti; halohydrin; halolactonisation), epoxidation (more substituted alkene; directed by allylic OH).
-- Cation/elimination: SN1 (planar cation → both faces), E2 (anti-periplanar; chair conformation decides).
-- Explain-type: aromaticity (4n+2, planarity, ions), nucleophilicity/basicity (charge, sterics, polarisability, solvation, lone-pair availability).
+**Form:** routine 504, variant 37, twisted 17. Twisted items are rare (polyketide cyclisation, Smiles rearrangement, intramolecular benzyne trap, chair-controlled SN2).
+Caveat: "variant" here only counts repeats *between past papers*. Matching to lecture worked examples is still provisional, because the notes are mostly images. In organic chemistry, "routine" still means a known reaction on a new substrate: the selectivity reasoning is the skill.
+
+### What the marks reward
+- Boxes give part marks for the right skeleton with wrong regio- or stereochemistry. So the **lexicon** (reagent → transformation → selectivity) carries most marks: about 57% is product/reagent prediction.
+- Curved-arrow mechanisms are 11%, mostly as 8–10-mark single items on a few recurring reactions (Robinson, Mitsunobu, Wittig, SNAr, enolate alkylation).
+- Explanations want an explicit chain (structure → stability → property).
+- **Implication for the pattern approach (handoff §4):** the exam rewards the lexicon far more than the mechanistic grammar. The grammar is still the best way to compress the lexicon (e.g. most of "carbonyl-misc" is nucleophile addition to C=O, then loss of water or a leaving group). But the training load should sit on reagent → product → selectivity drills, with mechanisms drilled only for the recurring 10-mark items.
+
+### Patterns (grammar layer, first pass)
+- Nucleophile + sp³ C with leaving group: SN2 (inversion; Mitsunobu; tosylate retention then SN2), SNi (SOCl2 retention), epoxide opening (basic → less hindered C; acidic → more substituted C), acetylide/enolate/malonate alkylation, N-alkylation.
+- Nucleophile + C=O: hydride (chemoselectivity ladder; face selectivity), organometallics, ylides (Wittig/HWE; Corey–Chaykovsky gives epoxide), amines (imine/enamine/iminium → reductive amination, Mannich), enolates (aldol, Claisen/Dieckmann, Knoevenagel, Henry). Then: loss of water or leaving group, or not.
+- Nucleophile + C=C–C=O (conjugate): Michael (C, N, S nucleophiles), Robinson = Michael + aldol, nucleophilic epoxidation.
+- Nucleophile + aromatic ring: SNAr (EWG o/p; Meisenheimer; Smiles), benzyne (elimination–addition), diazonium as leaving group.
+- Electrophile + π: SEAr (directing effects; FC limits), alkene additions (bromonium → anti; halohydrin; halolactonisation), epoxidation (more substituted alkene; allylic-OH directed).
+- 1,2-shift to electron-poor O or N: Baeyer–Villiger (more substituted group migrates, retention), Beckmann (anti group migrates).
+- Electron transfer: Birch (EDG stays on sp² C; EWG on sp³), Na/NH3 alkyne → E-alkene; Clemmensen/Wolff–Kishner.
+- Oxidative cleavage and oxidation: O3, KMnO4, OsO4/NaIO4, PDC (dry vs wet), Pinnick.
+- Radicals: Bu3SnH/AIBN (Giese), autoxidation, radical stability.
+- Explain-type: acidity/basicity/nucleophilicity rankings (charge, hybridisation, resonance, induction, aromaticity, sterics, solvation); aromaticity (4n+2, planarity, ions); radical stability.
 
 ## Chemistry flagged in answer keys
+Answer keys are lecturer-made (CA1, finals, CA2 AY21/22–22/23), except CA2 AY23/24, a photographed handwritten script.
+- Final AY22/23 Q5: **wrong.** Friedel–Crafts acylation on aniline fails (N binds AlCl3). Acylate benzene, reduce, then nitrate (para) and reduce.
+- Final AY22/23 Q1(n) and AY20/21 Q2(h): hydrogenolysis drawn inconsistently (OBn → H instead of OH; alkene kept under H2/Pd-C; TMS ether cleaved).
+- Final AY23/24 Q1(f): question has N-methyl anilide; key draws the N–H compound.
+- Final AY21/22 Q1(b): BH3 drawn reducing an amide but sparing a ketone (doubtful). Q1(i) and Q2(a)ii have no answer; Q2/Q3 keys are swapped.
+- Final AY20/21: key's question numbering is shuffled; Q5(a)–(b) labelled (c)–(d).
+- Final AY23/24 Q4, Q5: keys give intermediates/products only, not the mechanisms asked for.
+- CA2 AY23/24 (handwritten): NaCN added 1,4 to an enal (aldehydes usually take 1,2); 1,4-dione drawn via a Michael acceptor (needs an α-haloketone).
 - CA1 AY23/24 Q3: aq H2SO4 on 3-methylbutan-1-ol drawn as giving the terminal alkene, and t-BuONa drawn as giving the trisubstituted alkene. Both are doubtful (primary alcohols dehydrate with rearrangement; bulky bases favour the less substituted alkene). The key accepts any reasonable route. In the exam, prefer a cleaner route.
 - CA1 AY23/24 Q1(3): key gives the product without saying whether it's SNAr or benzyne.
 - CA1 AY20/21 Q1(1)B and AY24/25 Q2(1): mark-scheme versions (simplified).
 
 ## Next
-- Finals AY20/21–AY23/24 (both lecturers), then CA2 (Qiao) AY22/23–AY23/24.
-- Match CA1 items to Ito's worked examples and tutorials, to settle routine vs variant.
+- Match items to Ito's and Qiao's worked examples and tutorials (page images), to settle routine vs variant.
+- Build the reagent lexicon from the audit: every reagent/condition seen, its transformation and its selectivity rule.
+- Get the semester-1 papers Ito's keys cite (AY19/20 sem 1 CA1, AY20/21 sem 1 final).
 
 ## Open
 - Who added the `[Hard]` / `[Easy]` filename labels on the finals?
