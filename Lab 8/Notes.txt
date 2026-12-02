@@ -1,0 +1,34 @@
+Cover page
+Intro with obj
+Dont want paraphrase from lab manual
+No equations
+What are Surfactants (structure)
+What is cmc
+Contact angle meaning
+Describe the behaviour of surfactents at diff conc
+How it correlates to contact angles
+
+Procedure (just say taken from manual)
+2 differences between lab manual and what we have done
+
+2 tables, coated and uncoated
+Must have units, 2dp contact angle
+
+Graph, title units captions
+Display equation of lines
+R squared >0.8
+Find cmc 
+Discuss trends in experiment data
+Anomalies
+Consistency of data
+What errors
+Answer post lab questions
+Conclusion (summary)
+Reference ACS 
+Attachment
+
+Nowadays, plastic waste has become a major environmental problem. Although many countries, including Singapore, are encouraging people to recycle more plastic, in fact, not many are actually recycled. A lot of plastic is either burned or landfilled in the end, and some even flow into the sea, causing a great impact on the environment. The most common recycling method nowadays is mechanical recycling. However, this method will deteriorate the quality of plastic, making it more brittle, so it is difficult to use it to make new high-quality products. Recently, some studies have begun to attempt to use bacteria and enzymes to break down plastics, converting them into their original chemical substances for reuse. So this study wants to see if using mechanical processing and enzymatic decomposition together will make plastic recycling more effective.
+
+Plastic waste is a big problem today. Many studies show that only a small amount of plastic is recycled, and most of it is either burned or thrown into landfills (OECD, 2022). Because of this, many plastic will still cause the air pollution. Currently, the most common way to recycle plastic is through mechanics. But this method will make the plastic weaker, so the recycled plastic is usually lower quality and cannot be used for many things again.
+
+Because of these problems, scientists are looking for other ways to recycle plastic. One idea is using bacteria to break down plastic. For example, Ideonella sakaiensis can produce an enzyme called PETase that helps break down PET plastic (Yoshida et al., 2016). Some studies also found that some of the broken plastic can be change into useful things like vanillin (Sadler & Wallace, 2021). However, this process is still quite slow and does not work very well on harder plastics (Chen et al., 2024). So combining different methods may be a good idea.
