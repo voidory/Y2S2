@@ -76,4 +76,24 @@ Held in reserve:
 - **H, game board** (RISD MFA, Kepler): too close to the current lattice and to the reference.
 
 ## 5. Results
-(Filled in below as the prototypes are evaluated.)
+Six directions were built by subagents and judged against §3 from their screenshots (1440×900 and 390×844).
+Each prototype is a folder in `app/prototypes/<slug>/` with `NOTES.md`; screenshots are gitignored.
+
+| | direction | rounds | verdict | what decided it |
+|---|---|---|---|---|
+| A | Site plan (`siteplan`) | 1 | **pass, final 5** | Strongest identity: one blueprint ink, red-pen controls, every entry has an address (A2.1). The section rule and zoom are playable. Phone works through a bottom dock. |
+| B | Electron flow (`flow`) | 2 | **pass, final 5** | Round 1 failed on the phone (tangled CM2041 grid, bunched arrows), prompt order and 9–10 px labels. Round 2 fixed all three: chunk rows on phone, routed arrows 7 px apart, 12 px minimum. |
+| C | Ledger (`ledger`) | 1 | **pass, final 5** | The rows re-sort from surface to pattern order, and the card-sort dropdowns turn it into a drill. Weak spots: unreadable thumbnails, ~0.5 s of overlap mid-sort. Both can be fixed when porting. |
+| D | Explorable essay (`essay`) | 1 | **pass, final 5** | Best concept visualiser for CM2041: the slip spectrum, small multiples over V₂, and contrasting cases. It is long as one page per module, so a real build would split it per chunk. |
+| E | Cabinet (`cabinet`) | 2 | **pass, final 5** | Most inviting first screen (the spinning ring). Round 1 failed because the sort's truth marked hydride reductions wrong, and the phone ring was unreadable. Round 2 added per-card truth with second drawers, and a full-size card on phone. |
+| F | Plain (`plain`) | 2 | pass, **runner-up** | Round 1 failed on first-screen play and colour contrast; round 2 passed. It is dropped from the five because it is the least creative or exploratory of the six, and creativity is what the brief asked for. Its practice page is the best reading page of the six and is worth reusing. |
+
+Reserves G (typographic poster) and H (game board) were not needed.
+
+### Findings that cut across all six
+- **Category of each reaction.** The prototypes filed reactions by family, and they disagree where the family is mixed:
+  - **Hydride reductions:** Flow and Cabinet (after round 2) file NaBH₄ and LiAlH₄ under π electrophiles (hydride → C=O). The other four file them as "outside".
+  - **Diazonium ("Nu → arene"):** Site plan puts it in π electrophiles; the others put it "outside". It is really three different mechanisms: diazotisation, Sandmeyer (electron transfer) and Balz–Schiemann (aryl cation).
+  - **Fix:** a per-entry `pattern` field in the lexicon, decided once and labelled where there is doubt, before any of these is ported. This is a chemistry decision, not a design one.
+- **KaTeX at 390 px.** Inline maths can break after an opening "(" at 390 px. A no-break span around a parenthesis next to the maths fixes it, and belongs in the app's renderer, not in each prototype.
+- **Frozen positions.** Several layouts (the Site plan treemap, the ring order) are computed from marks. For a layout meant to be memorised, the coordinates should be frozen once chosen.
