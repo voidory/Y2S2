@@ -178,6 +178,11 @@
     unplaced: [],
   };
   const items41 = F.cm2041.items;
+  // Givens copied by hand from each item's prompt (mock only; the real pack would need structured givens).
+  const GIVENS = {
+    't1-rev-adiabatic-work': ['<i>n</i> = 2 mol', '<i>T</i><sub>1</sub> = 250 K', '<i>V</i><sub>1</sub> = 21 dm<sup>3</sup>', '<i>V</i><sub>2</sub> = 8 dm<sup>3</sup>', '<i>C</i><sub><i>V</i>,m</sub> = 3/2 <i>R</i>'],
+    't4-kirchhoff': ['Δ<sub>r</sub><i>H</i>° = −118 kJ mol<sup>−1</sup> at 298.15 K', 'Δ<sub>r</sub><i>C<sub>p</sub></i>° = −60 J K<sup>−1</sup> mol<sup>−1</sup>', '<i>T</i><sub>2</sub> = 640 K'],
+  };
 
   const progressOf = (chunks) => {
     let best = null;
@@ -191,9 +196,54 @@
   const vertical = () => window.matchMedia('(max-width: 760px)').matches;
 
   /* ---------- map ---------- */
+  const arrowSm = '<svg class="ar" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5H12"/><path class="h" d="M10 1.2 16 5 10 8.8 11.6 5Z"/></svg>';
+  function renderRows41() {
+    const M = M41;
+    const uniq = (a) => [...new Set(a)];
+    const rows = Object.keys(M.cats).map((k) => `<section class="rband">
+        <h3 class="band-lab"><span>${esc(M.cats[k].label)}</span></h3>
+        ${M.nodes.filter((n) => n.cat === k).map((n) => {
+          const pr = progressOf(n.chunks), c = n.c;
+          const g = uniq(n.pairs.map((p) => lab(M, 's', p[0]))), a = uniq(n.pairs.map((p) => lab(M, 'k', p[1])));
+          const items = items41.map((it, i) => ({ it, i })).filter((x) => x.it.chunk === n.key);
+          return `<div class="row${S.openRow === n.key ? ' open' : ''}" data-key="${n.key}">
+            <button class="row-main" type="button" aria-expanded="${S.openRow === n.key}">
+              <span class="rg">${g.map(esc).join('<br>')}</span>${arrowSm}
+              <span class="rc">${glyph(n.glyph, Math.min(n.size, 20), pr ? pr.m : 0)}<span class="rn"><span class="nm">${esc(c.name)}</span><small>${c.id} · ${c.marks} marks</small></span></span>${arrowSm}
+              <span class="ra">${a.map(esc).join('<br>')}</span>
+            </button>
+            <div class="row-more">
+              <p>${esc(c.blurb)}</p>
+              <p class="meta">${esc((KIND[c.kind] || {}).label || c.kind)}${P[n.key] ? ` · sample: ${P[n.key].n} attempts, ${Math.round(P[n.key].m * 100)}%${P[n.key].openSlip ? `, open slip “${esc(P[n.key].openSlip)}”` : ''}` : ''}</p>
+              ${items.length ? items.map((x) => `<a class="go" href="#/practice/${x.i}">Practise →</a>`).join(' ') : '<p class="meta">No practice item for this chunk in the sample.</p>'}
+            </div>
+          </div>`;
+        }).join('')}
+      </section>`).join('');
+    $('#view').innerHTML = `<main class="home rowsview" data-mod="cm2041">
+      <div class="mapcol">
+        <div class="map-title">
+          <h1><span class="code">${M.title}</span> ${esc(M.name)}</h1>
+          <p class="how">One row per chunk: what the question gives → the chunk → what it asks for. Tap a row for more.</p>
+        </div>
+        <div class="rowhead"><span>given</span><span>chunk</span><span>asked</span></div>
+        <div class="rows">${rows}</div>
+      </div>
+      <aside class="index" id="index"></aside>
+    </main>`;
+    $$('.row-main').forEach((b) => b.addEventListener('click', () => {
+      const row = b.parentElement, k = row.dataset.key, was = row.classList.contains('open');
+      $$('.row.open').forEach((r) => { r.classList.remove('open'); $('.row-main', r).setAttribute('aria-expanded', 'false'); });
+      if (!was) { row.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+      S.openRow = was ? null : k;
+    }));
+    renderIndex();
+  }
+
   function renderMap(mod) {
     const M = mod === 'cm2031' ? M31 : M41;
-    S.mod = mod;
+    S.mod = mod; S.vert = vertical();
+    if (mod === 'cm2041' && S.vert) return renderRows41();
     const bands = Object.keys(M.cats).map((k) => {
       const ns = M.nodes.filter((n) => n.cat === k);
       const cat = M.cats[k];
@@ -263,6 +313,50 @@
   // stop the arrowhead just short of the sink pin
   const shorten = (a, b, vert, by = 6) => (vert ? { x: b.x, y: b.y - by } : { x: b.x - by, y: b.y });
 
+  // Phone: orthogonal routing with separate lanes, 7 px apart, so parallel runs never merge.
+  function rounded(pts, r = 6) {
+    const P2 = pts.filter((q, i) => i === 0 || Math.hypot(q.x - pts[i - 1].x, q.y - pts[i - 1].y) > 0.5);
+    let d = `M${P2[0].x.toFixed(1)},${P2[0].y.toFixed(1)}`;
+    for (let i = 1; i < P2.length - 1; i++) {
+      const p = P2[i - 1], c = P2[i], n = P2[i + 1];
+      const d1 = Math.hypot(c.x - p.x, c.y - p.y), d2 = Math.hypot(n.x - c.x, n.y - c.y), rr = Math.min(r, d1 / 2, d2 / 2);
+      const a = { x: c.x + ((p.x - c.x) * rr) / d1, y: c.y + ((p.y - c.y) * rr) / d1 }, b = { x: c.x + ((n.x - c.x) * rr) / d2, y: c.y + ((n.y - c.y) * rr) / d2 };
+      d += ` L${a.x.toFixed(1)},${a.y.toFixed(1)} Q${c.x.toFixed(1)},${c.y.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`;
+    }
+    const l = P2[P2.length - 1];
+    return d + ` L${l.x.toFixed(1)},${l.y.toFixed(1)}`;
+  }
+  function lanes(fp, pos, board) {
+    const GAP = 7, W = board.offsetWidth, mid = W / 2;
+    const srcPins = $$('.node.src .pin', board).map((e) => anchor(e, board).y), snkPins = $$('.node.snk .pin', board).map((e) => anchor(e, board).y);
+    const srcBottom = Math.max(...srcPins), snkTop = Math.min(...snkPins);
+    const s1 = [], s2 = [], k1 = new Set(), k2 = new Set();
+    fp.forEach(({ n, p }) => {
+      if (!pos['s:' + p[0]] || !pos['f:' + n.key] || !pos['k:' + p[1]]) return;
+      const a = p[0] + '>' + n.key, b = n.key + '>' + p[1];
+      if (!k1.has(a)) { k1.add(a); s1.push({ src: p[0], fam: n.key, dash: n.chunkOnly }); }
+      if (!k2.has(b)) { k2.add(b); s2.push({ fam: n.key, snk: p[1], dash: n.chunkOnly }); }
+    });
+    const spread = (list, item, key) => { const g = list.filter((x) => x[key] === item[key]); return (g.indexOf(item) - (g.length - 1) / 2) * GAP; };
+    let out = '', kL = 0, kR = 0, gL = 0, gR = 0;
+    s1.forEach((s, i) => {
+      const a = pos['s:' + s.src], f = pos['f:' + s.fam], left = f.x < mid;
+      const sx = a.x + spread(s1, s, 'src'), yc = srcBottom + 12 + GAP * i;
+      const xl = left ? 4 + GAP * kL++ : W - 4 - GAP * kR++;
+      const fy = f.y + spread(s1, s, 'fam');
+      const pts = [{ x: sx, y: a.y + 4 }, { x: sx, y: yc }, { x: xl, y: yc }, { x: xl, y: fy }, { x: f.x, y: fy }];
+      out += `<path class="w lit"${s.dash ? ' stroke-dasharray="4 4"' : ''} d="${rounded(pts)}"/>`;
+    });
+    s2.forEach((s, i) => {
+      const f = pos['f:' + s.fam], b = pos['k:' + s.snk], left = f.x < mid;
+      const xg = left ? mid - 4 - GAP * gL++ : mid + 4 + GAP * gR++;
+      const fy = f.y + spread(s2, s, 'fam'), yk = snkTop - 14 - GAP * i, bx = b.x + spread(s2, s, 'snk');
+      const pts = [{ x: f.x, y: fy }, { x: xg, y: fy }, { x: xg, y: yk }, { x: bx, y: yk }, { x: bx, y: b.y - 8 }];
+      out += `<path class="w lit"${s.dash ? ' stroke-dasharray="4 4"' : ''} d="${rounded(pts)}" marker-end="url(#head)"/>`;
+    });
+    return out;
+  }
+
   function drawWires() {
     const board = $('.board'); if (!board) return;
     const [svg, top] = $$('.wires', board), M = model(), vert = vertical();
@@ -282,7 +376,8 @@
       if (!seen.has(k2)) { seen.add(k2); base += `<path class="w"${dash} d="${curve(f, shorten(f, b, vert), vert)}" marker-end="url(#head-faint)"/>`; }
     }));
     const fp = focusPairs(curFocus());
-    fp.forEach(({ n, p }) => {
+    if (vert) lit += lanes(fp, pos, board);
+    else fp.forEach(({ n, p }) => {
       const a = pos['s:' + p[0]], f = pos['f:' + n.key], b = pos['k:' + p[1]];
       if (!a || !f || !b) return;
       const dash = n.chunkOnly ? ' stroke-dasharray="4 4"' : '';
@@ -324,8 +419,8 @@
       : el.classList.contains('fam') ? { t: 'fam', id: el.dataset.key } : { t: 'mar', id: el.dataset.key };
     $$('.node', board).forEach((el) => {
       if (canHover) {
-        el.addEventListener('mouseenter', () => { S.hover = key(el); drawWires(); });
-        el.addEventListener('mouseleave', () => { S.hover = null; drawWires(); });
+        el.addEventListener('mouseenter', () => { S.hover = key(el); drawWires(); if (S.hover.t === 'src' || S.hover.t === 'snk') renderIndex(); });
+        el.addEventListener('mouseleave', () => { const h = S.hover; S.hover = null; drawWires(); if (h && (h.t === 'src' || h.t === 'snk')) renderIndex(); });
       }
       el.addEventListener('click', () => {
         const k = key(el);
@@ -361,6 +456,16 @@
     const ix = $('#index'); if (!ix) return;
     const M = model(), o = S.open;
     let detail = '';
+    const fc = curFocus();
+    if (fc && (fc.t === 'src' || fc.t === 'snk') && $('.board')) {
+      const node = (fc.t === 'src' ? M.sources : M.sinks).find((x) => x.id === fc.id);
+      const fp = focusPairs(fc);
+      detail += `<section class="ix-sec open detail focus">
+        <h4>${fc.t === 'src' ? pinSrc(M.mod) : pinSnk()}<span>${esc(node.label)}</span></h4>
+        ${node.sub ? `<p class="blurb">${esc(node.sub)}</p>` : ''}
+        <p class="flowline">${fp.map(({ n, p }) => esc(`${lab(M, 's', p[0])} → ${n.label} → ${lab(M, 'k', p[1])}`)).join('<br>')}</p>
+      </section>`;
+    }
     if (o && (o.t === 'fam' || o.t === 'mar')) {
       const n = o.t === 'fam' ? M.nodes.find((x) => x.key === o.id) : M.margin.find((x) => x.key === o.id);
       if (M.mod === 'cm2031') {
@@ -441,7 +546,7 @@
         <div class="work">
           <svg class="fw" aria-hidden="true"></svg>
           <div class="flow">
-            <div class="fnode given">${glyph('square', 14, 1)}<span class="fl">given</span><small>the data above</small></div>
+            <div class="fnode given"><span class="fl">${glyph('square', 12, 1)} given</span><span class="gv">${(GIVENS[it.id] || ['the data above']).join('<br>')}</span></div>
             ${step ? `<label class="fnode step"><span class="fl">${step.label} =</span><span class="inp"><input id="in-step" inputmode="decimal" autocomplete="off" aria-label="guided step"><span class="u">${step.unit}</span></span><small>guided step</small></label>` : ''}
             <label class="fnode ans"><span class="fl">answer</span><span class="inp"><input id="in-ans" inputmode="decimal" autocomplete="off" aria-label="answer"><span class="u">${it.unit}</span></span><small>to ${it.sf} s.f.</small></label>
             <button class="check" id="check" type="button">Check</button>
@@ -455,6 +560,7 @@
         <div class="reveal" id="reveal" hidden></div>
       </section>
     </main>`;
+    glueMath($('.prompt'));
     const st = S.pst = { outcome: null, slip: null, dismissed: false, value: '' };
     const draw = () => drawFlow(st);
     $('#check').addEventListener('click', () => check(it, st, draw));
@@ -467,6 +573,22 @@
       draw();
     }));
     requestAnimationFrame(draw);
+  }
+
+  // Keep "(" + inline math + ")" (and trailing punctuation) on one line.
+  function glueMath(root) {
+    $$('.katex', root).forEach((k) => {
+      if (k.parentElement.closest('.katex')) return;
+      const prev = k.previousSibling, next = k.nextSibling;
+      const pm = prev && prev.nodeType === 3 ? prev.data.match(/\S+$/) : null;
+      const nm = next && next.nodeType === 3 ? next.data.match(/^[^\s]+/) : null;
+      if (!pm && !nm) return;
+      const wrap = document.createElement('span'); wrap.className = 'nowrap';
+      k.parentNode.insertBefore(wrap, k);
+      if (pm) { prev.data = prev.data.slice(0, -pm[0].length); wrap.appendChild(document.createTextNode(pm[0])); }
+      wrap.appendChild(k);
+      if (nm) { next.data = next.data.slice(nm[0].length); wrap.appendChild(document.createTextNode(nm[0])); }
+    });
   }
 
   function check(it, st, draw) {
@@ -618,7 +740,7 @@
   }
   window.addEventListener('hashchange', route);
   let rt;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if ($('.board')) drawWires(); if ($('.work')) drawFlow(S.pst || {}); }, 60); });
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if ($('.home') && S.vert !== vertical()) renderMap(S.mod); else if ($('.board')) drawWires(); if ($('.work')) drawFlow(S.pst || {}); }, 60); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if ($('.board')) drawWires(); if ($('.work')) drawFlow(S.pst || {}); });
   route();
 })();
