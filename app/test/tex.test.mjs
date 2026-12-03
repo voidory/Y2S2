@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { generate, fill, blankFill, MATH_SPLIT, TEX_MACROS } from '../src/gen.js';
+import { SLIPS, GENERIC, STEPS } from '../src/slips.js';
 
 // The vendored KaTeX is a UMD bundle; load it without a bundler.
 const katex = (() => { const module = { exports: {} }; new Function('module', 'exports', readFileSync(new URL('../vendor/katex/katex.min.js', import.meta.url), 'utf8'))(module, module.exports); return module.exports; })();
@@ -36,4 +37,9 @@ test('every TeX segment in the content renders with KaTeX', () => {
 test('generated numbers become TeX inside math', () => {
   const g = { values: { a: 6.17e-30, b: -2.5, c: 12 }, params: { c: 12 } };
   assert.equal(fill('$x = {=a}$, $y = {=b}$, and {b} in prose; ${=c}$', g.values, g.params), '$x = {6.170\\times 10^{-30}}$, $y = -2.500$, and −2.500 in prose; $12$');
+});
+
+test('slip labels, fixes and step labels render with KaTeX', () => {
+  for (const s of [...Object.values(SLIPS).flat(), ...GENERIC]) { check(s.label, `slip ${s.id}`); check(s.fix, `slip ${s.id}`); }
+  for (const s of Object.values(STEPS).flat()) check(s.label, `step ${s.key}`);
 });

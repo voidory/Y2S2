@@ -1,5 +1,6 @@
-import { STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, rank, pickNext, targetSecs } from './model.js';
-import { generate, fill, blankFill, markNumeric, MATH_SPLIT, TEX_MACROS } from './gen.js';
+import { STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, rank, pickNext, targetSecs, itemGens } from './model.js';
+import { generate, fill, blankFill, markNumeric, fmtNum, MATH_SPLIT, TEX_MACROS } from './gen.js';
+import { STEPS, cleanSeed, diagnose, slipState, slipInfo } from './slips.js';
 import { store, mergePacks, readFile, BUNDLED_PACKS } from './store.js';
 import { plate } from './plates.js';
 
@@ -421,10 +422,13 @@ function newRound() {
   }
   if (!pick) { session.cur = null; return; }
   const it = pick.item;
-  const seed = (Math.random() * 2 ** 32) >>> 0;
+  const rand = () => (Math.random() * 2 ** 32) >>> 0;
+  const seed = it.gen ? cleanSeed(it.gen, rand) : rand();
   const st = pick.stage;
+  const open = it.gen ? Object.values(slipState(attempts, itemGens(content))).filter(s => s.open && s.gen === it.gen) : [];
   session.cur = {
     pick, it, seed, stage: st, start: Date.now(), phase: 'ask', result: null, ticks: new Set(), err: null,
+    steps: {}, diag: null, slip: null, slip2: null, slipBy: null, because: open,
     g: it.gen ? generate(it.gen, seed) : null, wg: it.gen ? generate(it.gen, (seed ^ 0x5bd1e995) >>> 0) : null,
     showModel: st === 0 && it.type === 'self',
   };
@@ -457,7 +461,9 @@ function renderPractice() {
   let main = '', aside = '', acts = '';
   if (c.phase === 'ask') {
     if (it.type === 'numeric') {
-      main = `<form class="p-answer" data-form="numeric"><label for="v" class="sr">Your answer</label><input id="v" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="sfnote"><span class="unit">${rich(T(it.unit || ''))}</span></form>
+      const steps = st === 1 ? STEPS[it.gen] || [] : [];
+      main = `<form class="p-answer" data-form="numeric">${steps.length ? `<p class="note">Intermediate first: it shows where a slip happened.</p>${steps.map(s => `<label class="p-step"><span class="p-step-l">${rich(s.label)}</span><input data-step="${s.key}" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit">${s.unit || ''}</span></label>`).join('')}<p class="p-step-l p-final-l">Answer</p>` : ''}
+        <div class="p-final"><label for="v" class="sr">Your answer</label><input id="v" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="sfnote"><span class="unit">${rich(T(it.unit || ''))}</span></div></form>
         <p class="note" id="sfnote">${it.sf ? `${it.sf} significant figures: a wrong number costs a mark.` : 'A whole number.'} Enter checks it. E-notation works, as in 1.23e-4.</p>`;
       acts = '<button class="btn" data-act="check">Check</button><button class="btn link" data-act="skip">Skip</button>';
       if (st === 0) aside = `<h2>Worked example, other numbers</h2><div class="ans"><p>${rich(Wk(it.prompt))}</p><p>${rich(Wk(it.worked))}</p></div>`;
@@ -477,7 +483,7 @@ function renderPractice() {
     if (it.type === 'numeric') {
       const got = Math.round(c.result.score * marks * 10) / 10;
       main = `<p class="p-result${c.result.ok ? '' : ' bad'}">${c.result.score === 1 ? 'Correct' : c.result.ok ? 'Value right' : 'Not right'}: ${got} of ${marks} marks.</p>
-        <p class="p-say">You wrote ${esc(c.answer)}. ${esc(c.result.note)}</p>`;
+        <p class="p-say">You wrote ${esc(c.answer)}. ${esc(c.result.note)}</p>${diagHTML(c)}`;
       aside = `<h2>Worked solution</h2><div class="ans"><p>${rich(T(it.worked))}</p></div>`;
     } else {
       main = `<fieldset class="checks"><legend>Tick each point your answer made</legend>${(it.rubric || ['Matches the model answer']).map((r, i) => `<label><input type="checkbox" data-tick="${i}"${c.ticks.has(i) ? ' checked' : ''}><span>${rich(r)}</span></label>`).join('')}</fieldset>`;
@@ -499,12 +505,12 @@ function renderPractice() {
       </div>
     </header>
     <div class="p-grid${aside ? '' : ' solo'}">
-      <div class="p-main"><div class="p-q${e ? ' has-scheme' : ''}">${rich(T(it.prompt))}</div>${main}<div class="btns p-acts">${acts}</div></div>
+      <div class="p-main">${c.phase === 'ask' && c.because?.length ? `<p class="note because">Picked to check an open slip: ${c.because.map(s => rich(slipInfo(s.key)?.label || '')).join('; ')}.</p>` : ''}<div class="p-q${e ? ' has-scheme' : ''}">${rich(T(it.prompt))}</div>${main}<div class="btns p-acts">${acts}</div></div>
       ${aside ? `<aside class="aside">${aside}</aside>` : ''}
     </div>
   </article>`;
 
-  const inp = document.getElementById('v');
+  const inp = document.querySelector('[data-step]') || document.getElementById('v');
   if (inp) inp.focus({ preventScroll: true });
   if (c.phase === 'ask' && !c.showModel) {
     session.timer = setInterval(() => {
@@ -519,10 +525,40 @@ function renderPractice() {
 
 function checkNumeric() {
   const c = session.cur, inp = document.getElementById('v');
-  if (!inp || !inp.value.trim()) { toast('Type an answer first.'); inp?.focus(); return; }
+  const ins = [...document.querySelectorAll('[data-step], #v')];
+  if (!inp || !inp.value.trim()) {
+    const at = ins.indexOf(document.activeElement);
+    if (at >= 0 && at < ins.length - 1) { ins[at + 1].focus(); return; } // Enter in a step moves on
+    toast('Type an answer first.'); inp?.focus(); return;
+  }
   c.end = Date.now(); c.answer = inp.value;
+  c.steps = Object.fromEntries([...document.querySelectorAll('[data-step]')].map(x => [x.dataset.step, x.value.trim()]).filter(([, v]) => v));
   c.result = markNumeric(inp.value, c.g.values.ans, { marks: c.it.marks, sf: c.it.sf });
+  c.diag = c.it.gen ? diagnose(c.it.gen, c.g.values, inp.value, c.steps) : null;
+  const m = c.diag?.matches;
+  if (m?.length === 1) { c.slip = m[0].key; c.slip2 = m[0].also; c.err = m[0].slip.err; c.slipBy = 'auto'; }
   c.phase = 'mark'; renderPractice();
+}
+
+// What the numbers say: step values, then the slip (or slips) the answer fits.
+function diagHTML(c) {
+  const d = c.diag;
+  if (!d) return '';
+  const steps = d.steps.length ? `<ul class="step-check">${d.steps.map(s => `<li class="${s.ok ? 'ok' : 'bad'}">${rich(s.label)}: you wrote ${esc(s.input)}${s.ok ? ', right' : `; it is ${fmtNum(s.want, 4)}${s.unit ? ` ${s.unit}` : ''}`}.</li>`).join('')}</ul>` : '';
+  if (c.result.ok) return steps && d.steps.some(s => !s.ok) ? `<div class="diag">${steps}<p>The answer is right, but this step isn't: check how you got it.</p></div>` : steps;
+  const where = d.where === 'after' ? ' Your step is right, so the slip came after it.' : d.where === 'before' ? ' Your step is already off, so the slip came at or before it.' : '';
+  const lab = m => `${rich(m.slip.label)}${m.extra ? `, and ${rich(m.extra.label).toLowerCase()}` : ''}`;
+  const fix = m => `<p>${rich(m.slip.fix)}</p>${m.extra ? `<p>${rich(m.extra.fix)}</p>` : ''}`;
+  if (c.slipBy === 'none') return `<div class="diag">${steps}<p>Noted: not that slip.${where} Choose what went wrong below.</p></div>`;
+  if (!d.matches.length) return `<div class="diag">${steps}<h3>No slip I know gives this number</h3><p>${where.trim() || 'Compare your working with the worked solution.'}</p><p class="note">Choose what went wrong below. Your numbers are kept in the log, so new slips can be added from what you actually do.</p></div>`;
+  if (d.matches.length === 1) {
+    const m = d.matches[0];
+    return `<div class="diag">${steps}<h3>Your number fits a slip</h3><p class="slip-name">${lab(m)}.</p>${fix(m)}
+      <p class="note">${m.byStep ? 'Your step value fits it too. ' : where.trim() ? `${where.trim()} ` : ''}Inferred from your numbers, so it may be wrong. <button class="btn link" data-act="slip-none">Not this one</button></p></div>`;
+  }
+  return `<div class="diag">${steps}<h3>Your number fits more than one slip</h3>${where ? `<p>${where.trim()}</p>` : ''}
+    <fieldset class="choices"><legend>Which was it?</legend>${d.matches.map((m, i) => `<label><input type="radio" name="slip" value="${i}"${c.slip === m.key && c.slip2 === m.also ? ' checked' : ''}><span><b>${lab(m)}</b><small>${rich(m.slip.fix)}</small></span></label>`).join('')}
+    <label><input type="radio" name="slip" value="-1"${c.slipBy === 'none' ? ' checked' : ''}><span><b>Something else</b></span></label></fieldset></div>`;
 }
 
 function logAttempt(stop) {
@@ -534,6 +570,9 @@ function logAttempt(stop) {
     id: uid(), t: Date.now(), chunk: c.pick.key, item: c.it.id, stage: c.stage, score: Math.round(s * 1000) / 1000,
     marks: c.it.marks, secs: Math.round((c.end - c.start) / 1000), err: errVisible ? c.err : null,
     seed: c.it.gen ? c.seed : undefined, answer: c.answer, ticks: c.it.type === 'self' ? [...c.ticks] : undefined,
+    slip: c.slip || undefined, slip2: c.slip2 || undefined, slipBy: c.slip ? c.slipBy : undefined,
+    steps: Object.keys(c.steps || {}).length ? c.steps : undefined,
+    unmatched: c.diag && !c.result?.ok && !c.diag.matches.length ? true : undefined,
   });
   updateSaveFlag();
   session.lastChunk = c.pick.key;
@@ -728,6 +767,13 @@ function renderLog() {
   const daysList = [...days.values()].sort((a, b) => b.latest - a.latest);
   const full = done.filter(a => a.score >= 1).length;
   const triRight = tri.filter(a => a.score >= 1).length;
+  const slips = Object.values(slipState(store.progress.attempts, itemGens(content))).filter(x => slipInfo(x.key)).sort((a, b) => b.open - a.open || b.last - a.last);
+  const slipsHTML = slips.length ? `<section class="day"><h2 class="h2">Slips</h2><p class="note">A slip opens when a wrong number is put down to it, and closes after two right answers in a row on the same kind of question at the independent or timed stage. Open slips pull their chunk forward.</p>
+    <ol class="cv slips">${slips.map(x => { const info = slipInfo(x.key); return `<li class="${x.open ? 'open' : 'closed'}">
+      <span class="cv-when">${x.open ? (x.repeat ? 'Repeated' : 'Open') : 'Closed'}</span>
+      <span><b>${rich(info.label)}</b><small>${rich(info.fix)}</small></span>
+      <span>${[...x.chunks].map(k => `<a href="#/chunk/${esc(k)}">${esc(chunkOf(k).chunk?.id || k)}</a>`).join(', ')}</span>
+      <span class="cv-num">${x.n}×</span></li>`; }).join('')}</ol></section>` : '';
   const triRow = list => {
     const right = list.filter(a => a.score >= 1).length;
     const mean = list.reduce((t, a) => t + (a.secs || 0), 0) / list.length;
@@ -745,11 +791,11 @@ function renderLog() {
     <div class="main">
       ${!all.length ? '<p class="lede">No attempts yet. Each attempt you log appears here, newest first.</p><div class="btns"><a class="btn" href="#/practice">Start practising</a></div>'
         : !daysList.length ? `<p class="lede">No attempts with ${esc(ui.logFilter)} errors.</p>`
-        : daysList.map(day => `<section class="day"><h2 class="h2">${esc(day.d)}</h2><ol class="cv">${day.rows.map(a => `<li>
+        : slipsHTML + daysList.map(day => `<section class="day"><h2 class="h2">${esc(day.d)}</h2><ol class="cv">${day.rows.map(a => `<li>
           <span class="cv-when">${new Date(a.t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</span>
           <a href="#/chunk/${esc(a.chunk)}">${esc(chunkOf(a.chunk).chunk?.name || a.chunk)}</a>
           <span>${Math.round(a.score * a.marks * 10) / 10} of ${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span>
-          <span class="cv-err">${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}${day.tri.length ? triRow(day.tri) : ''}</ol></section>`).join('')}
+          <span class="cv-err">${a.err ? esc(a.err) : ''}${a.slip && slipInfo(a.slip) ? `<small>${rich(slipInfo(a.slip).label)}</small>` : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}${day.tri.length ? triRow(day.tri) : ''}</ol></section>`).join('')}
     </div></div>`;
 }
 
@@ -814,6 +860,7 @@ const actions = {
   check: () => checkNumeric(),
   reveal: () => { session.cur.end = Date.now(); session.cur.phase = 'mark'; renderPractice(); },
   'hide-model': () => { session.cur.showModel = false; session.cur.start = Date.now(); renderPractice(); },
+  'slip-none': () => { Object.assign(session.cur, { slip: null, slip2: null, slipBy: 'none', err: null }); renderPractice(); },
   skip: () => { session.skipped.add(session.cur.it.id); session.lastChunk = session.cur.pick.key; session.cur = null; renderPractice(); },
   log: () => logAttempt(false),
   'log-stop': () => logAttempt(true),
@@ -835,6 +882,8 @@ $view.addEventListener('keydown', e => {
   if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); actions[el.dataset.act](el, e); }
 });
 $view.addEventListener('submit', e => { if (e.target.dataset.form === 'numeric') { e.preventDefault(); checkNumeric(); } });
+// With step inputs the form has several fields, so Enter no longer submits it by itself.
+$view.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest?.('[data-form="numeric"]')) { e.preventDefault(); checkNumeric(); } });
 $view.addEventListener('input', e => {
   if (e.target.id !== 'lex-q') return;
   ui.lex.q = e.target.value;
@@ -851,6 +900,12 @@ $view.addEventListener('change', e => {
     set.querySelector('legend').textContent = full ? 'Right but slow: confirm' : 'What went wrong?';
   }
   if (e.target.name === 'err') c.err = e.target.value;
+  if (e.target.name === 'slip') {
+    const m = c.diag?.matches[+e.target.value];
+    if (m) Object.assign(c, { slip: m.key, slip2: m.also, err: m.slip.err, slipBy: 'chosen' });
+    else Object.assign(c, { slip: null, slip2: null, slipBy: 'none' });
+    renderPractice();
+  }
 });
 $view.addEventListener('mouseover', e => {
   if (ui.game?.phase === 'play') return;

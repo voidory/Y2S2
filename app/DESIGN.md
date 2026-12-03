@@ -16,6 +16,7 @@ Reference: yifanzhuang.com, matched in spirit, not in letter. Read this before c
 - Monospace (IBM Plex Mono) appears only on the lattice. No monospace captions or capitalised micro-labels on calm pages.
 - Course ≠ textbook is marked in ink (a black ≠ badge and a left rule), never pink: it is information, not an action. It shows on the lexicon entry and in practice at the worked and guided stages and after reveal, with how strong the course evidence is (notes, answer key, handwritten script).
 - CM2031 plates are contact sheets: each chunk's molecules sit latent at low opacity, one common scale per plate; an attempt develops its entry's product, toned by score.
+- A slip diagnosis is information, so it is set in ink (a left rule), like the course ≠ textbook marker. It says "fits", never "you did", and always offers "Not this one".
 
 ## Typography
 - Prose is IBM Plex Sans; maths is KaTeX (vendored in `app/vendor/katex/`, inlined by the build). Body line height 1.55. HTML sub/sup are shrunk and kept off the line box so they don't open up line spacing.

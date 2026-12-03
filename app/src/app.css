@@ -162,7 +162,12 @@ main { padding: 36px 18px 72px; }
 .p-grid.solo { grid-template-columns: minmax(0, 1fr); }
 .p-q { font-size: clamp(1.45rem, 2.3vw, 2.05rem); line-height: 1.38; font-weight: 450; max-width: 36ch; margin: 0 0 32px; }
 .p-grid.solo .p-q { max-width: 40ch; }
-.p-answer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 0 0 8px; }
+.p-answer { margin: 0 0 8px; }
+.p-final, .p-step { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+.p-step { margin: 0 0 4px; }
+.p-step-l { min-width: 8.5rem; color: var(--ink-soft); }
+.p-final-l { margin: 12px 0 0; }
+.p-answer .p-step input { font-size: 1.2rem; }
 .p-answer input { font: inherit; font-size: 1.6rem; width: 9ch; padding: 4px 2px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); }
 .p-answer input:focus { outline: none; border-bottom-color: var(--pink); box-shadow: 0 2px 0 var(--pink); }
 .p-answer .unit { font-size: 1.2rem; }
@@ -396,3 +401,16 @@ legend { font-weight: 650; padding: 0; margin-bottom: 6px; }
   .plate .tr.fade { animation: none; opacity: 1; }
   .ring-btn .hexa, .toast, .pill { transition: none; }
 }
+
+/* Slip diagnosis: information, so ink rather than pink. */
+.diag { margin: 6px 0 18px; padding: 8px 0 2px 14px; border-left: 3px solid var(--ink); max-width: 62ch; }
+.diag h3 { font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
+.diag p { margin: 0 0 8px; }
+.slip-name { font-weight: 600; }
+.step-check { list-style: none; padding: 0; margin: 0 0 10px; }
+.step-check li::before { content: "✓ "; }
+.step-check li.bad::before { content: "✗ "; color: var(--pink); }
+.because { margin: 0 0 10px; }
+.cv-err small, .cv.slips small { display: block; color: var(--ink-soft); font-size: var(--s-1); }
+.cv.slips li > span:nth-child(2) { flex: 1 1 22rem; }
+.cv.slips li.closed { opacity: 0.55; }

@@ -1,4 +1,6 @@
 // Skill model and scheduler. Pure functions, no DOM: tested in app/test/model.test.mjs.
+
+import { openGens } from './slips.js';
 //
 // Each chunk carries:
 //   - a Beta(a, b) estimate of the chance of scoring full marks on it;
@@ -30,6 +32,7 @@ export const PARAMS = {
   stageWeight: [0.4, 0.7, 1, 1],
   uncertaintyBonus: 0.25,
   repeatBoost: 1.5,
+  slipBoost: 1.5,   // a chunk with an open slip (slips.js) is pulled forward until the slip closes
   secsPerMark: 36,  // CA pace: 60 min for 100 marks
 };
 
@@ -90,18 +93,20 @@ export function view(s, now) {
   };
 }
 
-// Priority: marks weight × (gap to target + uncertainty bonus) × how overdue × repeat-error boost.
-export function priority(v, weight) {
+// Priority: marks weight × (gap to target + uncertainty bonus) × how overdue × boost (a repeated error class, or an open slip).
+export function priority(v, weight, slip = false) {
   const gap = Math.max(0, PARAMS.target - v.m);
   const unc = 1 - v.conf;
   const due = v.seen ? 1 + Math.min(2, v.due) : 1;
-  return weight * (gap + PARAMS.uncertaintyBonus * unc) * due * (v.repeat ? PARAMS.repeatBoost : 1);
+  return weight * (gap + PARAMS.uncertaintyBonus * unc) * due * Math.max(v.repeat ? PARAMS.repeatBoost : 1, slip ? PARAMS.slipBoost : 1);
 }
 
 // Rank every chunk that has items. `content` = { modules: [{code, chunks: [{id, marks}]}], items: [...] }.
 export function rank(content, attempts, now = Date.now(), moduleCode = null) {
   const st = replay(attempts);
   const withItems = new Set(content.items.map(i => i.chunk));
+  const slipGens = openGens(attempts, itemGens(content));
+  const slipChunks = new Set(content.items.filter(i => slipGens.has(i.gen)).map(i => i.chunk));
   const out = [];
   for (const mod of content.modules) {
     if (moduleCode && mod.code !== moduleCode) continue;
@@ -110,17 +115,18 @@ export function rank(content, attempts, now = Date.now(), moduleCode = null) {
       const key = `${mod.code}/${c.id}`;
       const v = view(st[key], now);
       const weight = Math.sqrt((c.marks || 1) / max);
-      out.push({ key, module: mod.code, chunk: c, v, weight, hasItems: withItems.has(key), p: withItems.has(key) ? priority(v, weight) : -1 });
+      const slip = slipChunks.has(key);
+      out.push({ key, module: mod.code, chunk: c, v, weight, slip, hasItems: withItems.has(key), p: withItems.has(key) ? priority(v, weight, slip) : -1 });
     }
   }
-  return { list: out.sort((x, y) => y.p - x.p), state: st };
+  return { list: out.sort((x, y) => y.p - x.p), state: st, slipGens };
 }
 
 // Choose the next chunk and item. Avoids repeating the previous chunk when there is another choice (interleaving).
 // `skipped` holds item ids skipped this session: they are set aside, and a chunk whose items were all skipped
 // is passed over, so repeated skips walk down the priority list instead of bouncing between two chunks.
 export function pickNext(content, attempts, { now = Date.now(), moduleCode = null, avoid = null, skipped = new Set() } = {}) {
-  const { list, state } = rank(content, attempts, now, moduleCode);
+  const { list, state, slipGens } = rank(content, attempts, now, moduleCode);
   const open = key => content.items.filter(i => i.chunk === key && !skipped.has(i.id));
   let ready = list.filter(r => r.hasItems && open(r.key).length);
   if (!ready.length) ready = list.filter(r => r.hasItems); // everything skipped: start over rather than stall
@@ -129,8 +135,11 @@ export function pickNext(content, attempts, { now = Date.now(), moduleCode = nul
   const pool = open(choice.key);
   const items = pool.length ? pool : content.items.filter(i => i.chunk === choice.key);
   const seen = state[choice.key]?.lastItem || {};
-  items.sort((x, y) => (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
+  // Within the chunk: items that can show an open slip first, then the least recently seen.
+  items.sort((x, y) => (slipGens.has(y.gen) - slipGens.has(x.gen)) || (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
   return { ...choice, item: items[0], stage: choice.v.stage };
 }
+
+export const itemGens = content => Object.fromEntries(content.items.filter(i => i.gen).map(i => [i.id, i.gen]));
 
 export function targetSecs(marks) { return Math.round(marks * PARAMS.secsPerMark); }
