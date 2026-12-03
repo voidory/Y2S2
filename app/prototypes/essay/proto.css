@@ -120,7 +120,7 @@ figcaption b, .figcap b { color: var(--ink); font-weight: 600; }
 /* ---------- molecules ---------- */
 .mol path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .mol .f { fill: currentColor; stroke: none; }
-.mol text { fill: currentColor; }
+.mol text { fill: currentColor; font-family: var(--sans); }
 .rxn { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: nowrap; color: var(--ink); }
 .rxn .plus { font: 400 18px var(--sans); color: var(--ink-2); }
 .arrow { display: flex; flex-direction: column; align-items: center; min-width: 84px; max-width: 150px; }
@@ -173,11 +173,11 @@ input[type=range]:focus-visible { outline: 2px solid var(--act); outline-offset:
 .spec .axis text { fill: var(--ink-3); font-size: 11px; }
 .spec .axis .zero { fill: var(--ink-2); }
 .spec .mk { transition: transform .28s cubic-bezier(.3,.7,.3,1), opacity .2s; }
-.spec .mk .lbl { transition: transform .28s cubic-bezier(.3,.7,.3,1); }
-.spec .mk text { font-size: 12px; font-weight: 500; }
+.spec .lbl { transition: transform .28s cubic-bezier(.3,.7,.3,1), opacity .2s; }
+.spec .lbl text { font-size: 12px; font-weight: 500; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
 .spec .mk .lead { stroke-width: 1; opacity: .6; transition: all .28s cubic-bezier(.3,.7,.3,1); }
-.spec .mk.dim { opacity: .5; }
-.spec .mk.lit text { font-weight: 700; }
+.spec .mk.dim, .spec .lbl.dim { opacity: .5; }
+.spec .lbl.lit text { font-weight: 700; }
 .spec .mk .halo { opacity: 0; transition: opacity .2s; }
 .spec .mk.lit .halo { opacity: 1; }
 .spec .you { transition: transform .45s cubic-bezier(.2,.9,.3,1.25), opacity .2s; }

@@ -422,7 +422,13 @@ function multiples(host, spec, key, title) {
     const head = el('div', 'row'); head.style.cursor = 'default';
     head.innerHTML = '<span class="k">× answer</span>';
     const hs = sv('svg', { width: w, height: 18 }); head.appendChild(hs); box.appendChild(head);
-    for (const t of [-1, 0, 1, 2, 5, 10, 20, 50]) { if (f(t) < lo || f(t) > hi) continue; const tx = sv('text', { x: X(t), y: 13, 'text-anchor': 'middle', 'font-size': 11, fill: t === 1 ? 'var(--ink)' : 'var(--ink-3)', 'font-weight': t === 1 ? 600 : 400 }, hs); tx.textContent = t === 1 ? '1 (answer)' : String(t).replace('-', '−'); }
+    let lastX = -1e9;
+    for (const t of [-1, 0, 1, 2, 5, 10, 20, 50]) {
+      if (f(t) < lo || f(t) > hi || X(t) - lastX < 24) continue;
+      lastX = X(t);
+      const tx = sv('text', { x: X(t), y: 13, 'text-anchor': 'middle', 'font-size': 11, fill: t === 1 ? 'var(--ink)' : 'var(--ink-3)', 'font-weight': t === 1 ? 600 : 400 }, hs);
+      tx.textContent = String(t).replace('-', '−');
+    }
     for (const r of rows) {
       const row = el('div', 'row' + (r.v === spec.p[key] ? ' cur' : ''));
       row.innerHTML = `<span class="k">${s.label.replace(/<[^>]+>/g, m => m)} = ${r.v}</span>`;
@@ -438,8 +444,8 @@ function multiples(host, spec, key, title) {
       row.onclick = () => spec.set(key, r.v);
       box.appendChild(row);
     }
-    const cur = rows.find(r => r.v === spec.p[key]);
-    cap.innerHTML = `Each row is the question with ${s.label} changed and everything else as in the figure above, every mark divided by that row’s answer (log scale). ${W('cp', 'c3', 'The C<sub>p</sub> slip')} never moves: it is always ${N('5/3')} of the answer. Rows marked “not drawn” are questions the app would skip, because two marks there are too close to tell apart. Tap a row to load it above.`;
+    const bad = rows.filter(r => !r.clean).length;
+    cap.innerHTML = `Each row is the question with ${s.label} changed and everything else as in the figure above, every mark divided by that row’s answer (log scale; the black bar at 1 is the answer). ${W('cp', 'c3', 'The C<sub>p</sub> slip')} never moves: it is always ${N('5/3')} of the answer. ${bad ? `${bad} row${bad > 1 ? 's are' : ' is'} marked “not drawn”: the app would skip ${bad > 1 ? 'those questions' : 'that question'}, because two marks there are too close to tell apart.` : 'At these V<sub>1</sub> and T<sub>1</sub> every row is clean (no two marks within 3%), so the app could draw any of them.'} Tap a row to load it above.`;
   };
   spec.cfg.onRender = () => draw();
   new ResizeObserver(() => draw()).observe(box);
@@ -674,7 +680,7 @@ const PAIRS = [
 ];
 
 function contrast(host) {
-  const sec = el('section', 'col'); sec.dataset.rung = 'pair'; sec.dataset.crumb = 'two entries side by side';
+  const sec = el('section', 'col'); sec.dataset.rung = 'pair'; sec.dataset.crumb = 'E2 or E1';
   sec.innerHTML = `<h3>Step up: two entries side by side</h3>`;
   const prose = el('div'); sec.appendChild(prose);
   const fig = el('figure', 'wide'); fig.dataset.rung = 'pair'; fig.dataset.crumb = sec.dataset.crumb;
@@ -688,13 +694,14 @@ function contrast(host) {
   fig.append(ctl, grid, cap);
   host.append(sec, fig);
   let pair = PAIRS[0], hl = 'product';
+  const MK = innerWidth > 760 ? 1.3 : 1;
   const varrow = above => `<div class="varrow"><svg viewBox="0 0 10 46"><line x1="5" y1="0" x2="5" y2="39"/><path d="M1,37 L5,46 L9,37 Z"/></svg><span class="above">${above}</span></div>`;
   const caseHTML = (e, side) => `<div class="case ${side}">
       <p class="cn"><span>${e.name}</span>${e.differs ? '<button class="badge" type="button" title="Course and textbook differ: show">≠</button>' : ''}</p>
       <div class="rx2">
-        <div class="rmol part p-reactant">${e.r.join(plus)}</div>
+        <div class="rmol part p-reactant">${e.r.map(x => scaled(x, MK)).join(plus)}</div>
         <div class="part p-reagent">${varrow(e.above)}</div>
-        <div class="rmol part p-product">${e.p.join(plus)}</div>
+        <div class="rmol part p-product">${e.p.map(x => scaled(x, MK)).join(plus)}</div>
       </div>
       <p class="chg part p-product">${e.change}</p>
       <p class="rule part p-why">${e.rule}</p>
@@ -710,6 +717,16 @@ function contrast(host) {
     grid.dataset.hl = hl;
     grid.innerHTML = caseHTML(A, 'a') + caseHTML(B, 'b');
     $$('.case', grid).forEach(c => { const b = $('.cn .badge', c); if (b) b.onclick = () => { const n = $('.neqblock', c); n.hidden = !n.hidden; }; });
+    sec.dataset.crumb = fig.dataset.crumb = pair.label;
+    // line up the matching parts of the two cases so the eye can compare across
+    const align = () => {
+      for (const cls of ['.cn', '.p-reactant', '.p-reagent', '.rmol.p-product', '.chg']) {
+        const ps = $$(cls, grid); ps.forEach(p => { p.style.minHeight = ''; });
+        const hmax = Math.max(...ps.map(p => p.getBoundingClientRect().height));
+        ps.forEach(p => { p.style.minHeight = hmax + 'px'; });
+      }
+    };
+    align(); requestAnimationFrame(align);
     const fname = pair.feats.find(f => f[0] === hl)[1];
     cap.innerHTML = `Highlighted: <b>${fname}</b>, in each entry’s colour; everything else is faded. ≠ opens where the course and textbook disagree.`;
   };
@@ -761,4 +778,6 @@ function show(mod) {
 $$('.switch a').forEach(a => a.onclick = ev => { ev.preventDefault(); history.replaceState(null, '', '#' + a.dataset.mod); show(a.dataset.mod); scrollTo(0, 0); });
 show(location.hash === '#cm2031' ? 'cm2031' : 'cm2041');
 scrollTo(0, 0);
+// the module hash (#cm2041) also names its <main>, so the browser jumps past the masthead on load: undo that
+addEventListener('load', () => setTimeout(() => scrollTo(0, 0), 0));
 addEventListener('hashchange', () => { if (location.hash === '#cm2031' || location.hash === '#cm2041') { show(location.hash.slice(1)); scrollTo(0, 0); } });

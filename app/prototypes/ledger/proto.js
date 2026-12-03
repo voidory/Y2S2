@@ -186,10 +186,15 @@
     const cell = ev.target.closest('.c');
     if (cell && cell._act && (ev.key === 'Enter' || ev.key === ' ') && ev.target === cell) { ev.preventDefault(); select(cell); cell._act(ev); }
   });
-  scroller.addEventListener('scroll', hidePop, { passive: true });
+  scroller.addEventListener('scroll', () => {
+    const c = pop._cell;
+    if (pop.classList.contains('on') && c && c.isConnected && (c.matches(':hover') || c === selected)) showPop(c, pop._svgs);
+    else hidePop();
+  }, { passive: true });
 
   /* ---------------- pop-out drawing (the reference's hover image) ---------------- */
   function showPop(cell, svgs) {
+    pop._cell = cell; pop._svgs = svgs;
     pop.innerHTML = svgs.join('<span style="font-size:18px">+</span>');
     pop.classList.add('on');
     const r = cell.getBoundingClientRect(), pr = pop.getBoundingClientRect();
@@ -815,6 +820,7 @@
   }
 
   function resort(sheet, mode) {
+    closeNote(); hidePop();
     S.sort[sheet] = mode;
     store.set('sort', S.sort);
     const body = sheet === 'cm2031' ? body31 : body41;

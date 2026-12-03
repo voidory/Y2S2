@@ -505,6 +505,8 @@
   function closeSheet() { sheet.hidden = true; document.body.classList.remove('sheet-open'); }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!sheet.hidden) closeSheet(); else if (st.room) fit(true); } });
 
+  // keep punctuation on the same line as the maths before it (a word joiner after KaTeX's closing span)
+  const glue = h => String(h).replace(/<\/span>([.,;:)])/g, '</span>\u2060$1').replace(/\(<span class="katex">/g, '(\u2060<span class="katex">');
   const num = s => { const t = String(s).replace(/<[^>]+>/g, '').replace(/[−–]/g, '-').replace(/[\s,]/g, ''); return t === '' ? NaN : Number(t); };
   const same = (a, b) => Math.abs(a - b) <= Math.abs(b) * 0.005 + 1e-9;
 
@@ -513,12 +515,12 @@
     const main = el('div', 'sh-main');
     main.innerHTML = `
       <p class="sh-kicker">Practice · guided stage</p>
-      <div class="prompt">${it.prompt}</div>
+      <div class="prompt">${glue(it.prompt)}</div>
       <section class="detail">
         <h3><span class="dcirc">1</span>Guided step</h3>
-        ${it.steps.map((s, i) => `<div class="ans-row step"><label for="st${i}">${s.label} =</label><input id="st${i}" inputmode="decimal" autocomplete="off" data-v="${s.value}"><span class="unit">${s.unit}</span><button class="quiet chk-step" data-i="${i}">Check step</button></div><p class="fb step-fb" id="stfb${i}"></p>`).join('')}
+        ${it.steps.map((s, i) => `<div class="ans-row step"><label for="st${i}">${glue(s.label)} =</label><input id="st${i}" inputmode="decimal" autocomplete="off" data-v="${s.value}"><span class="unit">${s.unit}</span><button class="quiet chk-step" data-i="${i}">Check step</button></div><p class="fb step-fb" id="stfb${i}"></p>`).join('')}
         <button class="quiet" id="hintBtn">Show the formula</button>
-        <div class="hint" id="hint" hidden>${it.hint}</div>
+        <div class="hint" id="hint" hidden>${glue(it.hint)}</div>
       </section>
       <div class="ans-row final"><label for="ans">Answer</label><input id="ans" inputmode="decimal" autocomplete="off" aria-describedby="fb"><span class="unit">${it.unit}</span><button class="act" id="chk">Check</button></div>
       <p class="sf-note">${it.sf} significant figures</p>
@@ -539,7 +541,7 @@
       if (same(v, num(it.answer))) { fb.innerHTML = `<div class="verdict right"><b>Right.</b> ${it.answer} ${it.unit}.</div>`; return; }
       const s = it.slips.find(s => same(v, num(s.number)));
       if (s) {
-        fb.innerHTML = `<div class="diag"><p class="dg-h">Your number fits a slip: <b>${s.label}</b></p><p class="dg-fix">${s.fix}</p><p class="dg-meta">Error class if it is this one: ${s.err}</p><button class="quiet" id="notThis">Not this one</button></div>`;
+        fb.innerHTML = `<div class="diag"><p class="dg-h">Your number fits a slip: <b>${glue(s.label)}</b></p><p class="dg-fix">${glue(s.fix)}</p><p class="dg-meta">Error class if it is this one: ${s.err}</p><button class="quiet" id="notThis">Not this one</button></div>`;
         $('#notThis', fb).addEventListener('click', () => { fb.innerHTML = '<div class="diag"><p class="dg-h">Noted: not that slip. No other slip I know gives this number, so it goes on the list of unexplained answers.</p></div>'; });
       } else fb.innerHTML = '<div class="diag"><p class="dg-h">No slip I know gives this number.</p><p class="dg-fix">Try the guided step, or open the worked example.</p></div>';
     };
