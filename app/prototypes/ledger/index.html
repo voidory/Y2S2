@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<header id="fbar" aria-label="Formula bar">
+  <div id="namebox" title="Selected cell">A1</div>
+  <div id="fx" aria-hidden="true">fx</div>
+  <div id="fval" aria-live="polite"></div>
+</header>
+<nav id="tools" aria-label="Sheet tools"></nav>
+<main id="scroller" tabindex="-1"></main>
+<footer>
+  <div id="status"></div>
+  <div id="tabs" role="tablist"></div>
+</footer>
+<div id="pop" aria-hidden="true"></div>
+<script src="../fixture.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

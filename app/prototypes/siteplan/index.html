@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="proj">Y2S2 finals</span>
+    <span class="dwg" id="dwgTitle"></span>
+  </div>
+  <nav class="levels" id="levels" aria-label="Levels"></nav>
+</header>
+
+<main class="stage" id="stage">
+  <div class="plan" id="plan">
+    <svg class="lines" id="lines" width="1000" height="800" viewBox="0 0 1000 800" aria-hidden="true"></svg>
+    <div class="labels" id="labels"></div>
+  </div>
+
+  <div class="rule" id="rule" tabindex="0" role="slider" aria-label="Section line: drag up or down to cut through the rooms" aria-valuemin="0" aria-valuemax="800">
+    <span class="grip" aria-hidden="true"><svg viewBox="0 0 14 20"><path d="M7,1 L13,8 L1,8 Z M7,19 L13,12 L1,12 Z"/></svg></span>
+    <span class="marker" aria-hidden="true"><b>A</b></span>
+    <svg class="ticks" id="ticks" aria-hidden="true"></svg>
+    <span class="rlabel" id="ruleLabel"></span>
+    <span class="marker end" aria-hidden="true"><b>A</b></span>
+  </div>
+  <div class="cuts" id="cuts" aria-live="polite"></div>
+
+  <aside class="keyplan" id="keyplan">
+    <div class="kp-head"><button class="kp-toggle" id="kpToggle" aria-expanded="true">Key plan</button><button class="kp-fit" id="fitBtn" title="Show the whole level">Whole level</button></div>
+    <svg id="kpSvg" viewBox="15 45 970 740" aria-label="Key plan: where you are"></svg>
+  </aside>
+
+</main>
+
+<aside class="dock" id="dock"></aside>
+
+<aside class="tblock" id="tblock"></aside>
+
+<section class="sheet" id="sheet" hidden></section>
+
+<script src="../fixture.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>
