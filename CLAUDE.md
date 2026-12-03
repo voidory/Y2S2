@@ -12,6 +12,7 @@ This file condenses it and records working decisions. Where they differ, this fi
 ## Layout
 - `manifest.csv` — every CM2031/CM2041 source file: module, kind, part, year, pages, text layer, held-out. Rebuild with `python3 tools/build_manifest.py`.
 - `modules/<code>/audit.csv` — one row per question part (schema below).
+- `modules/<code>/audit_heldout_blind.csv` — blind audit of the held-out papers: `paper, q, marks, type, skill, form, given` only (no notes or locations, so nothing about the content leaks). Spoiler-safe summary in `reports/heldout-blind-audit-<code>_v<N>_<date>.md`. Do not use it to choose or weight study material: that would unblind the mocks.
 - `modules/<code>/notes.md` — module facts, scope statements from lecturers, solution errors found, open questions.
 - `parking-lot.md` — shared one-line tangents. Re-enter fluency time only if an audit shows they earn marks.
 - `reports/<name>_v<N>_<YYYY-MM-DD>.md` — status reports, same versioning as the handoffs.
