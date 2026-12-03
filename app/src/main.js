@@ -1,5 +1,5 @@
 import { STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, rank, pickNext, targetSecs } from './model.js';
-import { generate, fill, markNumeric } from './gen.js';
+import { generate, fill, blankFill, markNumeric, MATH_SPLIT, TEX_MACROS } from './gen.js';
 import { store, mergePacks, readFile, BUNDLED_PACKS } from './store.js';
 import { plate } from './plates.js';
 
@@ -30,6 +30,7 @@ const BASIS = { notes: "lecturer's notes", key: "lecturer's answer key", script:
 /* =========================== Rich content: reaction schemes and course notes =========================== */
 
 // Molecules are RDKit drawings shipped in the pack (SMILES -> SVG). Item text refers to schemes with <x-scheme e="entry-id" hide="p|a" main="1">.
+// A template with its placeholders blanked: … in prose, \ldots in TeX.
 const molHTML = smi => content.molecules[smi] || `<code class="smiles">${esc(smi)}</code>`;
 const UNKNOWN = '<span class="unknown" role="img" aria-label="unknown">?</span>';
 function schemeHTML(e, { hide = '', main = false } = {}) {
@@ -39,9 +40,18 @@ function schemeHTML(e, { hide = '', main = false } = {}) {
     <span class="arrow"><span class="above">${hide === 'a' ? UNKNOWN : e.above || ''}</span><span class="shaft"></span></span>
     <span class="side">${hide === 'p' ? UNKNOWN : side(p)}</span></figure>`;
 }
+// Maths: $...$ inline and $$...$$ display, typeset by KaTeX (inlined in the built page). Without KaTeX the TeX shows as written.
+function math(s) {
+  const K = globalThis.katex;
+  if (!K || !s.includes('$')) return s;
+  return s.replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, (m, disp, inl) => {
+    try { return K.renderToString(disp ?? inl, { displayMode: disp != null, throwOnError: false, strict: 'ignore', macros: { ...TEX_MACROS } }); }
+    catch { return esc(m); }
+  });
+}
 function rich(s) {
   if (!s) return '';
-  return String(s).replace(/<x-scheme e="([^"]+)"((?: \w+="[^"]*")*)><\/x-scheme>/g, (m, id, attrs) => {
+  return math(String(s)).replace(/<x-scheme e="([^"]+)"((?: \w+="[^"]*")*)><\/x-scheme>/g, (m, id, attrs) => {
     const e = lexById.get(id);
     if (!e || !e.r) return '';
     return schemeHTML(e, { hide: (attrs.match(/hide="(\w*)"/) || [])[1] || '', main: /main="1"/.test(attrs) });
@@ -447,11 +457,11 @@ function renderPractice() {
   let main = '', aside = '', acts = '';
   if (c.phase === 'ask') {
     if (it.type === 'numeric') {
-      main = `<form class="p-answer" data-form="numeric"><label for="v" class="sr">Your answer</label><input id="v" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="sfnote"><span class="unit">${T(it.unit || '')}</span></form>
+      main = `<form class="p-answer" data-form="numeric"><label for="v" class="sr">Your answer</label><input id="v" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="sfnote"><span class="unit">${rich(T(it.unit || ''))}</span></form>
         <p class="note" id="sfnote">${it.sf ? `${it.sf} significant figures: a wrong number costs a mark.` : 'A whole number.'} Enter checks it. E-notation works, as in 1.23e-4.</p>`;
       acts = '<button class="btn" data-act="check">Check</button><button class="btn link" data-act="skip">Skip</button>';
-      if (st === 0) aside = `<h2>Worked example, other numbers</h2><p>${Wk(it.prompt)}</p><p>${Wk(it.worked)}</p>`;
-      if (st === 1 && it.hint) aside = `<h2>Hint</h2><p>${T(it.hint)}</p>`;
+      if (st === 0) aside = `<h2>Worked example, other numbers</h2><div class="ans"><p>${rich(Wk(it.prompt))}</p><p>${rich(Wk(it.worked))}</p></div>`;
+      if (st === 1 && it.hint) aside = `<h2>Hint</h2><p>${rich(T(it.hint))}</p>`;
     } else if (c.showModel) {
       main = '<p class="p-say">Study the model answer, then hide it and write your own from memory.</p>';
       aside = model + notes;
@@ -468,9 +478,9 @@ function renderPractice() {
       const got = Math.round(c.result.score * marks * 10) / 10;
       main = `<p class="p-result${c.result.ok ? '' : ' bad'}">${c.result.score === 1 ? 'Correct' : c.result.ok ? 'Value right' : 'Not right'}: ${got} of ${marks} marks.</p>
         <p class="p-say">You wrote ${esc(c.answer)}. ${esc(c.result.note)}</p>`;
-      aside = `<h2>Worked solution</h2><p>${T(it.worked)}</p>`;
+      aside = `<h2>Worked solution</h2><div class="ans"><p>${rich(T(it.worked))}</p></div>`;
     } else {
-      main = `<fieldset class="checks"><legend>Tick each point your answer made</legend>${(it.rubric || ['Matches the model answer']).map((r, i) => `<label><input type="checkbox" data-tick="${i}"${c.ticks.has(i) ? ' checked' : ''}><span>${r}</span></label>`).join('')}</fieldset>`;
+      main = `<fieldset class="checks"><legend>Tick each point your answer made</legend>${(it.rubric || ['Matches the model answer']).map((r, i) => `<label><input type="checkbox" data-tick="${i}"${c.ticks.has(i) ? ' checked' : ''}><span>${rich(r)}</span></label>`).join('')}</fieldset>`;
       aside = model + after;
     }
     main += `<p class="note">${fmtTime(secs)} taken, against a CA pace of ${fmtTime(target)}.</p>
@@ -637,7 +647,7 @@ function renderChunk(key) {
         <p class="lede">${esc(chunk.blurb || '')}</p>
         ${lexN ? `<p><a href="#/lexicon" data-act="lex-chunk" data-key="${esc(key)}">${entries(lexN)} in the lexicon</a>${lexDiff ? `, ${lexDiff} where the course and the textbook differ` : ''}.</p>` : ''}
         <h2 class="h2">Items</h2>
-        ${items.length ? `<ol class="items">${items.map(it => { const ent = it.entry && lexById.get(it.entry); return `<li><span><span class="it-text">${ent ? `${ASK[it.ask] || ''}: ${ent.nameHTML || esc(ent.name)} ${neqBadge(ent)}` : it.prompt.replace(/\{(\w+)\}/g, '…')}</span>
+        ${items.length ? `<ol class="items">${items.map(it => { const ent = it.entry && lexById.get(it.entry); return `<li><span><span class="it-text">${ent ? `${ASK[it.ask] || ''}: ${ent.nameHTML || esc(ent.name)} ${neqBadge(ent)}` : rich(blankFill(it.prompt))}</span>
           <small>${it.type === 'numeric' ? 'Numeric, fresh numbers each time' : 'Self-marked against a rubric'}, ${plural(it.marks, 'mark')}, ${it.author === 'claude' ? 'Claude-written' : esc(it.source)}</small></span>
           <button class="btn ghost" data-act="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Practise</button></li>`; }).join('')}</ol>`
           : '<p class="note">No items yet. They will come from the tutorial and worked-example packs still to be built.</p>'}

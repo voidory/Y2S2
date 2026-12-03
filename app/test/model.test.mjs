@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { replay, view, pickNext, rank } from '../src/model.js';
-import { generate, GENS, markNumeric, sigFigs, fill } from '../src/gen.js';
+import { generate, GENS, markNumeric, sigFigs, fill, unfilled } from '../src/gen.js';
 import { mergePacks } from '../src/store.js';
 
 const DAY = 864e5;
@@ -64,7 +64,7 @@ test('every generator yields finite answers and fills its templates', () => {
     for (let seed = 1; seed < 50; seed++) {
       const { values, params } = generate(it.gen, seed);
       assert.ok(Number.isFinite(values.ans), `${it.id} seed ${seed}`);
-      for (const tpl of [it.prompt, it.worked, it.hint || '']) assert.ok(!/\{\w+\}/.test(fill(tpl, values, params, it.sf)), `${it.id}: unfilled in ${tpl}`);
+      for (const tpl of [it.prompt, it.worked, it.hint || '']) assert.deepEqual(unfilled(fill(tpl, values, params, it.sf)), [], `${it.id}: unfilled in ${tpl}`);
     }
   }
 });

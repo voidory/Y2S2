@@ -142,15 +142,16 @@ export function generate(genName, seed) {
   throw new Error(`Generator ${genName} found no valid parameters`);
 }
 
+const minus = s => String(s).replace(/^-/, '−');
 export function fmtNum(x, sf = 4) {
   if (!Number.isFinite(x)) return String(x);
-  if (Number.isInteger(x) && Math.abs(x) < 1e6) return String(x);
+  if (Number.isInteger(x) && Math.abs(x) < 1e6) return minus(x);
   const a = Math.abs(x);
   if (a !== 0 && (a < 1e-3 || a >= 1e6)) {
     const [m, e] = x.toExponential(sf - 1).split('e');
-    return `${m} × 10<sup>${Number(e)}</sup>`;
+    return `${minus(m)} × 10<sup>${minus(Number(e))}</sup>`;
   }
-  return x.toPrecision(sf);
+  return minus(x.toPrecision(sf));
 }
 
 // Parameters print as drawn (no padding zeros), in × 10^n form when very small or large.
@@ -158,18 +159,35 @@ export function fmtParam(x) {
   const a = Math.abs(x);
   if (a !== 0 && (a < 1e-2 || a >= 1e6)) {
     const [m, e] = x.toExponential().split('e');
-    return `${Number(m)} × 10<sup>${Number(e)}</sup>`;
+    return `${minus(Number(m))} × 10<sup>${minus(Number(e))}</sup>`;
   }
-  return String(x);
+  return minus(x);
 }
 
-// Fill {name} placeholders. Params print as drawn; computed values print at 4 sf; {ans} at the item's sf.
+// TeX shorthands for the content: \\conc{A} = [A] with an upright species, \\dd = upright d, \\un{mol\\,dm^{-3}} = a unit after a thin space, \\rad = the radical dot (Br\\rad).
+export const TEX_MACROS = { '\\conc': '[\\mathrm{#1}]', '\\dd': '\\mathrm{d}', '\\un': '\\,\\mathrm{#1}', '\\rad': '{}^{\\bullet}' };
+
+// The same number as TeX, for placeholders inside $...$. A × 10^n number is one group, so KaTeX never breaks a line inside it.
+export const toTex = html => html.replace(/−/g, '-').replace(/^(.*) × 10<sup>(-?\d+)<\/sup>$/, '{$1\\times 10^{$2}}');
+
+// Fill placeholders. In prose a placeholder is {name}; inside TeX ($...$ or $$...$$) it is {=name}, so TeX groups such as \frac{1}{k} are left alone.
+// Params print as drawn; computed values print at 4 sf; {ans} at the item's sf.
+export const MATH_SPLIT = /(\$\$[\s\S]*?\$\$|\$[^$]*\$)/;
 export function fill(tpl, values, params, ansSf = 3) {
-  return tpl.replace(/\{(\w+)\}/g, (_, k) => {
-    if (!(k in values)) return `{${k}}`;
-    if (k in params) return fmtParam(values[k]);
-    return fmtNum(values[k], k === 'ans' ? ansSf : 4);
-  });
+  const one = k => (k in params ? fmtParam(values[k]) : fmtNum(values[k], k === 'ans' ? ansSf : 4));
+  return String(tpl).split(MATH_SPLIT).map((part, i) => (i % 2
+    ? part.replace(/\{=(\w+)\}/g, (m, k) => (k in values ? toTex(one(k)) : m))
+    : part.replace(/\{(\w+)\}/g, (m, k) => (k in values ? one(k) : m)))).join('');
+}
+
+// The template with every placeholder blanked (… in prose, \\ldots in TeX), for lists that show an item without numbers.
+export function blankFill(tpl) {
+  return String(tpl).split(MATH_SPLIT).map((p, i) => p.replace(i % 2 ? /\{=\w+\}/g : /\{\w+\}/g, i % 2 ? '\\ldots ' : '…')).join('');
+}
+
+// Placeholders still unfilled after fill(): {name} in prose, {=name} in TeX. Used by the tests.
+export function unfilled(text) {
+  return String(text).split(MATH_SPLIT).flatMap((part, i) => [...part.matchAll(i % 2 ? /\{=(\w+)\}/g : /\{(\w+)\}/g)].map(m => m[0]));
 }
 
 // Count significant figures in what the user typed. Trailing zeros without a decimal point don't count.

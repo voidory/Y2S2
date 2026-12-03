@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { GENS, generate, fill } from '../src/gen.js';
+import { GENS, generate, fill, unfilled } from '../src/gen.js';
 
 const pack = JSON.parse(readFileSync(new URL('../content/cm2041.json', import.meta.url)));
 const close = (a, b, rel = 1e-9) => Math.abs(a - b) <= rel * Math.abs(b);
@@ -42,7 +42,7 @@ test('every item is well-formed', () => {
       assert.ok(GENS[it.gen], `${it.id}: unknown generator ${it.gen}`);
       assert.ok(it.worked, `${it.id}: no worked solution`);
       const { values, params } = generate(it.gen, 42);
-      for (const t of [it.prompt, it.worked, it.hint || '', it.unit || '']) assert.ok(!/\{\w+\}/.test(fill(t, values, params, it.sf)), `${it.id}: unfilled placeholder`);
+      for (const t of [it.prompt, it.worked, it.hint || '', it.unit || '']) assert.deepEqual(unfilled(fill(t, values, params, it.sf)), [], `${it.id}: unfilled placeholder`);
     } else {
       assert.equal(it.type, 'self', it.id);
       assert.ok(it.answer && Array.isArray(it.rubric) && it.rubric.length >= 1, `${it.id}: needs an answer and a rubric`);

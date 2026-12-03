@@ -22,7 +22,10 @@ packs = [json.loads((APP / "content" / p).read_text()) for p in PACKS]
 js = "(() => {\n'use strict';\n"
 js += "window.__Y2S2_PACKS__ = " + json.dumps(packs, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 js += "const __m = {};\n" + "".join(wrap(n, (SRC / f"{n}.js").read_text()) for n in ORDER) + "})();\n"
+# KaTeX (MIT, app/vendor/katex) typesets the maths. Its fonts load from the pinned jsDelivr copy named in katex.min.css.
+katex_js = (APP / "vendor" / "katex" / "katex.min.js").read_text().replace("</script", "<\\/script")
+katex_css = (APP / "vendor" / "katex" / "katex.min.css").read_text()
 html = (SRC / "index.html").read_text()
-html = html.replace("/*CSS*/", (SRC / "app.css").read_text()).replace("/*JS*/", js)
+html = html.replace("/*CSS*/", katex_css + "\n" + (SRC / "app.css").read_text()).replace("/*KATEX*/", katex_js).replace("/*JS*/", js)
 (APP / "index.html").write_text(html)
 print(f"wrote {APP / 'index.html'} ({len(html) // 1024} KB)")

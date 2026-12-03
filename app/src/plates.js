@@ -17,7 +17,7 @@ export const AREA_INK = {
 };
 
 const RG = 8.314;
-const FONT = 'Archivo, Helvetica Neue, Arial, sans-serif';
+const FONT = 'IBM Plex Sans, system-ui, sans-serif';
 const sub = t => `<tspan baseline-shift="sub" font-size="70%">${t}</tspan>`;
 const sup = t => `<tspan baseline-shift="super" font-size="70%">${t}</tspan>`;
 const f1 = n => n.toFixed(1);
