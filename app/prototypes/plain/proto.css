@@ -1,0 +1,197 @@
+/* Plain: a hand-written HTML document with one loud field of colour. */
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --act: #0000cc;            /* the only "act here" colour: link blue (darkened from #00e for 4.9:1 on the orange) */
+  --field-41: #ff8e4f;       /* CM2041: West Space orange */
+  --field-31: #0d5c37;       /* CM2031: deep malachite; ink turns off-white, links pale yellow */
+  --serif: "Times New Roman", Tinos, Times, serif;
+  --grot: "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
+  --step: 14px;              /* one level of the tree */
+  --margin: 3.3em;           /* Eilidh's year column, here marks */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: 19px; line-height: 1.4;
+}
+body.field-41 { background: var(--field-41); }
+body.field-31 { background: var(--field-31); --ink: #f4f1e6; --act: #ffe680; color: var(--ink); }
+#page { padding: 14px 24px 80px; max-width: 1100px; }
+
+a { color: var(--act); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+a.ne::after { content: " \2197"; text-decoration: none; display: inline-block; margin-left: 1px; }
+button, select, input { font-size: 15px; }   /* otherwise left as the browser draws them */
+.katex { font-size: 1.08em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: .6em 0; }
+sub, sup { line-height: 0; }
+
+/* molecules */
+.mol path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.mol .f { fill: currentColor; stroke: none; }
+.mol text { fill: currentColor; font-family: Arial, Helvetica, sans-serif; }  /* RDKit places glyphs one by one with sans metrics */
+
+/* ---------- field pages (module index) ---------- */
+.mast { margin: 6px 0 22px; }
+.mast .code { font-family: var(--grot); font-weight: 600; font-size: clamp(76px, 15vw, 210px); line-height: .8; letter-spacing: -.02em; margin: 0 0 14px -.04em; }
+.mast h1 { font-family: var(--serif); font-weight: 700; font-size: 30px; line-height: 1.02; margin: 0 0 10px; text-transform: lowercase; }
+.mast .meta { font-size: 15px; line-height: 1.35; margin: 0 0 14px; max-width: 34em; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0 0 26px; font-size: 15px; }
+.controls .sep { width: 14px; }
+
+.index { position: relative; padding-left: var(--margin); max-width: 820px; }
+.index details > summary { cursor: pointer; }
+.index .cat > summary { font-family: var(--grot); font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -.01em; margin: 18px 0 4px; text-transform: lowercase; }
+.index .cat > summary .sub { display: block; font-family: var(--serif); font-size: 15px; letter-spacing: 0; text-transform: none; margin: 2px 0 0 1.05em; }
+.index .fam > summary { font-weight: 700; font-size: 19px; margin: 8px 0 2px; }
+.index .fam > summary .n { font-weight: 400; font-size: 14px; margin-left: .35em; }
+.kids { position: relative; padding-left: var(--step); }
+/* c0da rule: a thin line you can click to fold the branch / jump up */
+.rule { position: absolute; left: -6px; top: 2px; bottom: 2px; width: 13px; cursor: pointer; display: block; background: none; border: 0; padding: 0; }
+.rule::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; border-left: 1px solid var(--ink); }
+.rule:hover::before, .rule:focus-visible::before { border-left: 3px solid var(--act); left: 5px; }
+
+.line { position: relative; margin: 3px 0; line-height: 1.3; }
+.line .m { position: absolute; right: calc(100% + var(--depth, 0) * var(--step) + 10px); top: .12em; font-size: 15px; white-space: nowrap; text-align: right; }
+.line .m small { font-size: 11px; margin-right: 3px; }
+/* untouched: plain ink, pale, no underline. touched: a full-colour link. (no opacity on link colour) */
+.line > a { color: var(--ink); text-decoration: none; opacity: .55; }
+.line > a:hover, .line > a:focus-visible { opacity: 1; text-decoration: underline; }
+.line.touched > a { color: var(--act); text-decoration: underline; opacity: 1; }
+.line.loose .nm, .line.loose .aside { opacity: .55; }
+.line.loose.touched .nm, .line.loose.touched .aside { opacity: 1; }
+.line .nm { font-style: italic; }
+.line .aside { font-size: 13px; margin-left: .3em; }
+.blurb { font-size: 16px; margin: 2px 0 10px; max-width: 34em; }
+.flash { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* attempts: one stroke each, tall ones = the share the estimate puts as right */
+.ticks { display: inline-flex; gap: 2px; align-items: flex-end; height: .8em; margin-left: .45em; vertical-align: -.05em; }
+.ticks i { display: block; width: 2px; background: var(--ink); height: .4em; }
+.ticks i.t { height: .8em; }
+.open { font-size: 13px; margin-left: .35em; }
+.legend { font-size: 13px; margin: 30px 0 0; max-width: 40em; }
+.legend .ticks { vertical-align: -.1em; }
+
+/* ---------- shuffle game ---------- */
+.game .row { position: relative; padding: 10px 0 12px; border-top: 1px solid var(--ink); }
+.game .row .m { position: absolute; right: calc(100% + 10px); top: 12px; font-size: 15px; }
+.game .rx { margin: 0 0 6px; }
+.game .verdict { font-size: 16px; margin-top: 6px; border-left: 1px solid var(--ink); padding: 1px 0 1px 10px; max-width: 34em; }
+.game .tally { font-size: 17px; margin: 0 0 14px; }
+
+/* ---------- reaction ---------- */
+.rx { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.rx .plus { font-size: 20px; }
+.arrow { display: inline-flex; flex-direction: column; align-items: stretch; min-width: 74px; }
+.arrow .above { font-size: 14px; line-height: 1.2; text-align: center; padding: 0 6px 3px; }
+.arrow .shaft { position: relative; height: 1px; background: currentColor; margin-right: 2px; }
+.arrow .shaft::after { content: ""; position: absolute; right: -2px; top: -4px; border-left: 8px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+.arrow .below { height: 1.2em; }
+
+/* ---------- trail: the tree follows you (c0da) ---------- */
+.trail { font-size: 15px; line-height: 1.3; }
+.trail .lvl { display: inline-block; margin: 0 0 2px; }
+.nest { position: relative; padding-left: var(--step); padding-top: 2px; }
+.nest > .rule { top: 0; bottom: 0; }
+.trail .here { margin-top: 18px; }
+
+/* ---------- white pages ---------- */
+.page-head { font-size: 15px; margin: 0 0 6px; }
+.q { font-size: clamp(27px, 3.3vw, 40px); line-height: 1.28; margin: 0 0 22px; max-width: 26em; }
+.q .katex { font-size: 1.04em; }
+.meta-line { font-size: 15px; margin: 0 0 14px; }
+.ans { font-size: 19px; margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ans input { width: 8em; font-size: 19px; font-family: var(--serif); }
+.ans .unit { margin-right: 4px; }
+.feedback { margin: 14px 0 10px; font-size: 19px; max-width: 34em; }
+.ink { border-left: 1px solid var(--ink); padding: 2px 0 4px 14px; margin: 14px 0; }
+.ink .k { font-size: 13px; }
+.ink p { margin: 4px 0 8px; }
+.step { font-size: 17px; margin: 18px 0 10px; }
+.step input { width: 6em; font-family: var(--serif); font-size: 17px; }
+details.reveal { margin: 8px 0; font-size: 17px; max-width: 40em; }
+details.reveal > summary { cursor: pointer; color: var(--act); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+details.reveal > div { padding: 6px 0 4px 14px; }
+.note { font-size: 14px; margin: 22px 0 0; max-width: 40em; }
+
+.entry h1 { font-size: clamp(32px, 4vw, 46px); line-height: 1.02; margin: 0 0 18px; font-weight: 700; }
+.entry .rx { margin: 4px 0 22px; }
+.entry .rule-text { font-size: 22px; line-height: 1.35; max-width: 30em; margin: 0 0 18px; }
+.entry dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 16px; margin: 0 0 20px; max-width: 44em; }
+.entry dt { font-style: italic; }
+.entry dd { margin: 0; }
+.neq.sm { font-size: 12px; padding: 0 .25em; margin: 0 0 0 .3em; vertical-align: .1em; }
+.neq { display: inline-block; border: 1px solid var(--ink); padding: 0 .3em; font-size: 15px; line-height: 1.2; margin-right: .35em; }
+.differ { margin: 0 0 14px; font-size: 16px; max-width: 36em; }
+.differ .src { font-size: 13px; }
+.differ p { margin: 2px 0; }
+.differ b { font-weight: 700; }
+.sib { font-size: 16px; margin-top: 26px; }
+
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  #page { padding: 10px 16px 60px; }
+  :root { --margin: 2.55em; --step: 12px; }
+  .mast h1 { font-size: 24px; }
+  .mast .meta { font-size: 14px; }
+  .index .cat > summary { font-size: 28px; }
+  .index .fam > summary { font-size: 17px; }
+  .line .m { font-size: 13px; right: calc(100% + var(--depth, 0) * var(--step) + 6px); }
+  .entry .rule-text { font-size: 19px; }
+  .entry dl { grid-template-columns: 1fr; gap: 0; }
+  .entry dd { margin-bottom: 6px; }
+  .ans input { width: 6.5em; }
+  .game .arrow { min-width: 44px; }
+  .game .arrow .above { font-size: 12px; }
+}
+
+/* chunk lines (CM2041) are disclosure lines styled as plain links */
+.index details.line > summary { list-style: none; cursor: pointer; }
+.index details.line > summary::-webkit-details-marker { display: none; }
+.nmx { text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.nmx { color: var(--ink); text-decoration: none; opacity: .55; }
+.line.touched .nmx { color: var(--act); text-decoration: underline; opacity: 1; }
+.line summary:hover .nmx { opacity: 1; text-decoration: underline; }
+
+/* fold controls: a glyph in ink, never the action colour */
+.index .cat > summary, .index .fam > summary { list-style: none; }
+.index .cat > summary::-webkit-details-marker, .index .fam > summary::-webkit-details-marker { display: none; }
+.index .cat > summary::before, .index .fam > summary::before { content: "\25B8"; display: inline-block; width: 1em; font-family: var(--serif); }
+.index .cat[open] > summary::before, .index .fam[open] > summary::before { content: "\25BE"; }
+.index .cat > summary::before { font-size: .7em; vertical-align: .12em; }
+.index .cat > summary .sub { margin-left: 1.55em; }
+/* a family heading carries its chunks' marks in the margin, once */
+.index .fam > summary { position: relative; --depth: 1; }
+.index .fam > summary .m { position: absolute; right: calc(100% + var(--step) + 10px); top: .15em; font-size: 15px; font-weight: 400; text-align: right; white-space: nowrap; line-height: 1.25; }
+.index .fam > summary .m span { display: block; }
+.index .fam > summary .m small { font-size: 11px; margin-right: 3px; }
+
+/* the play strip under the title */
+.strip { max-width: 820px; margin: 0 0 22px; border-top: 1px solid var(--ink); }
+.strip h2 { font-size: 22px; line-height: 1.05; margin: 8px 0 4px; text-transform: lowercase; }
+.srow { padding: 10px 0 12px; border-bottom: 1px solid var(--ink); }
+.srow .sq { font-size: 21px; line-height: 1.3; margin: 0 0 8px; max-width: 32em; }
+.srow .rx { margin: 0 0 6px; }
+.srow .verdict, .game .verdict { font-size: 16px; margin-top: 6px; border-left: 1px solid var(--ink); padding: 1px 0 1px 10px; max-width: 34em; }
+.strip .tally { font-size: 16px; margin: 10px 0 0; }
+
+/* hover preview: the empty right half on desktop */
+.pv { display: none; }
+@media (min-width: 1200px) and (hover: hover) {
+  .pv { display: block; position: fixed; top: 110px; left: 900px; right: 32px; max-height: calc(100vh - 140px); overflow: hidden; }
+  .pv .rx { gap: 6px 14px; }
+  .pv .arrow { min-width: 110px; }
+  .pv .arrow .above { font-size: 18px; }
+  .pv-big { font-size: 30px; line-height: 1.22; margin: 0 0 14px; }
+  .pv-cap { font-size: 16px; margin: 16px 0 0; max-width: 30em; }
+  .pv-cap span { font-size: 15px; }
+  .pv-hint { font-size: 15px; opacity: .55; margin: 0; }
+}
+@media (max-width: 600px) {
+  .index .fam > summary .m { font-size: 13px; right: calc(100% + var(--step) + 6px); }
+  .index .fam > summary .m small { font-size: 10px; margin-right: 2px; }
+  .srow .sq { font-size: 18px; }
+  :root { --margin: 3.1em; }
+}
