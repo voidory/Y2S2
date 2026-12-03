@@ -77,17 +77,23 @@ export function readFile(file) {
 }
 
 // Merge the bundled packs with loaded ones. A loaded pack's chunks extend a module with the same code.
+// Packs may also carry a lexicon (reference entries) and molecules (SMILES -> SVG drawing).
 export function mergePacks(packs) {
   const modules = new Map();
   const items = new Map();
+  const lexicon = new Map();
+  const molecules = {};
   for (const p of packs) {
     for (const m of p.modules) {
       const cur = modules.get(m.code) || { ...m, chunks: [] };
       const ids = new Set(cur.chunks.map(c => c.id));
       cur.chunks = [...cur.chunks, ...m.chunks.filter(c => !ids.has(c.id))];
+      cur.areas = { ...(m.areas || {}), ...(cur.areas || {}) };
       modules.set(m.code, cur);
     }
     for (const it of p.items) items.set(it.id, { ...it, pack: p.name });
+    for (const e of p.lexicon || []) lexicon.set(e.id, e);
+    Object.assign(molecules, p.molecules || {});
   }
-  return { modules: [...modules.values()], items: [...items.values()] };
+  return { modules: [...modules.values()], items: [...items.values()], lexicon: [...lexicon.values()], molecules };
 }

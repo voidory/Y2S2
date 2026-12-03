@@ -8,7 +8,7 @@ import json, re, pathlib
 APP = pathlib.Path(__file__).resolve().parent.parent / "app"
 SRC = APP / "src"
 ORDER = ["model", "gen", "store", "plates", "main"]
-PACKS = ["cm2041.json"]
+PACKS = ["cm2041.json", "cm2031.json"]
 
 def wrap(name, text):
     exports = re.findall(r"^export\s+(?:async\s+)?(?:function|const|let|class)\s+(\w+)", text, re.M)

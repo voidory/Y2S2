@@ -11,6 +11,8 @@ export const AREA_INK = {
   T: { ink: '#1d4f9c', wash: '#dbe6f3', mid: '#7ea3d6' },
   K: { ink: '#c4470f', wash: '#f8e2d3', mid: '#eba47c' },
   S: { ink: '#24774a', wash: '#dcede1', mid: '#86c29c' },
+  I: { ink: '#5b3a8e', wash: '#e8e1f1', mid: '#a48cc9' },   // crystal violet: CM2031, Ito
+  Q: { ink: '#1f6f78', wash: '#dbeceb', mid: '#7fb7bd' },   // malachite green: CM2031, Qiao
   X: { ink: '#3b3f3e', wash: '#e7e9e7', mid: '#a5aba8' },
 };
 
@@ -366,6 +368,36 @@ function tally(ctx, traces) {
   }).join('');
 }
 
+// CM2031: a contact sheet of the chunk's molecules (RDKit SVGs). Each stays latent until an attempt on its entry develops it.
+function sheet(ctx, mols, traces) {
+  const { w, h, c } = ctx;
+  const list = mols.slice(0, 15), n = list.length;
+  const cols = Math.max(1, Math.min(n, Math.round(Math.sqrt(n * w / h)))), rows = Math.ceil(n / cols);
+  const mx = w * 0.05, my = h * 0.07, cw = (w - 2 * mx) / cols, ch = (h - 2 * my) / rows;
+  const best = new Map();
+  for (const t of traces) if (t.mol) best.set(t.mol, Math.max(best.get(t.mol) ?? -1, t.score));
+  const fresh = new Set(traces.filter(t => t.fresh && t.mol).map(t => t.mol));
+  // One bond length for the whole sheet (the median fit), so small molecules are not blown up; large ones shrink to fit their cell.
+  const dims = list.map(m => { const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(m.svg); return vb ? [+vb[1], +vb[2]] : null; });
+  const fits = dims.filter(Boolean).map(([vw, vh]) => Math.min((cw * 0.8) / vw, (ch * 0.72) / vh)).sort((a, b) => a - b);
+  const common = Math.min(fits[Math.floor(fits.length / 2)] || 1, 2.4);
+  let latent = '', dev = '';
+  list.forEach((m, i) => {
+    if (!dims[i]) return;
+    const [vw, vh] = dims[i];
+    const s = Math.min(common, (cw * 0.8) / vw, (ch * 0.72) / vh);
+    const W = vw * s, H = vh * s;
+    const x = mx + (i % cols) * cw + (cw - W) / 2, y = my + Math.floor(i / cols) * ch + (ch - H) / 2;
+    const inner = m.svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    const box = `x="${f1(x)}" y="${f1(y)}" width="${f1(W)}" height="${f1(H)}" viewBox="0 0 ${vw} ${vh}"`;
+    const sc = best.get(m.smi);
+    if (sc == null) { latent += `<svg class="mol" ${box} style="color:${c.ink}">${inner}</svg>`; return; }
+    const k = tone(c, sc);
+    dev += `<g opacity="${k.op}"><svg class="mol${fresh.has(m.smi) ? ' tr fade' : ''}" ${box} style="color:${k.col}">${inner}</svg></g>`;
+  });
+  return { latent, dev, placed: new Set(list.map(m => m.smi)) };
+}
+
 function generic(ctx, id) {
   const { w, h, c, sw, fs } = ctx;
   const r = Math.min(w, h) * 0.2, cx = w * 0.42, cy = h * 0.5;
@@ -374,8 +406,9 @@ function generic(ctx, id) {
     label(w * 0.94, h * 0.9, id, c.ink, fs * 1.4, 'end');
 }
 
-// traces: [{ id, score, gen, values, fresh }], oldest first, so the newest lies on top.
-export function plate(chunkId, w, h, { area, traces = [] } = {}) {
+// traces: [{ id, score, gen, values, fresh, mol }], oldest first, so the newest lies on top.
+// mols: [{ smi, svg }] for chunks drawn as a contact sheet of molecules (CM2031).
+export function plate(chunkId, w, h, { area, traces = [], mols = [] } = {}) {
   w = Math.max(200, Math.round(w)); h = Math.max(120, Math.round(h));
   const c = AREA_INK[area || chunkId[0]] || AREA_INK.X;
   const F = frame(w, h);
@@ -390,6 +423,13 @@ export function plate(chunkId, w, h, { area, traces = [] } = {}) {
     anchors = spec.anchors ? spec.anchors(ctx) : '';
     const untraced = [];
     marks = traces.map(tr => { const s = spec.trace(ctx, tr); if (s == null) { untraced.push(tr); return ''; } return s; }).join('');
+    if (untraced.length) marks += tally(ctx, untraced);
+  } else if (mols.length) {
+    latentOpacity = 0.3;
+    const sh = sheet(ctx, mols, traces);
+    latent = sh.latent + label(w * 0.03, h * 0.95, chunkId, c.ink, ctx.fs * 1.1);   // bottom left: the tally of undrawn attempts runs along the bottom right
+    marks = sh.dev;
+    const untraced = traces.filter(t => !t.mol || !sh.placed.has(t.mol));
     if (untraced.length) marks += tally(ctx, untraced);
   } else {
     latentOpacity = 0.3;

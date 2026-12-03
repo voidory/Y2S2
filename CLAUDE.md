@@ -18,6 +18,8 @@ This file condenses it and records working decisions. Where they differ, this fi
 - `reports/<name>_v<N>_<YYYY-MM-DD>.md` — status reports, same versioning as the handoffs.
 - `app/` — the drill app (static site). `app/index.html` is built from `app/src/` by `python3 tools/build_app.py`; tests with `npm test` in `app/`. `app/DESIGN.md` holds the design rules (match the reference in spirit, not letter). Content packs in `app/content/` are public; private packs (past-paper text) are loaded in the browser only.
 - `modules/CM2031/lexicon/*.json` — the reagent lexicon (source of truth). `python3 tools/build_lexicon.py` validates every example reaction with RDKit (stereo checked in 3D) and writes `lexicon.json` and `lexicon.md`.
+  - Each entry has `name`, `skill` (an audit slug) and optionally `differs` (course against textbook: `basis` notes | key | script, `source`, `course`, `textbook`, `use` = what to write) and `check` (a doubt not yet settled).
+  - `python3 tools/build_cm2031_pack.py` then writes `app/content/cm2031.json`: chunks from the audit, drills from the lexicon, and RDKit drawings (`tools/molsvg.py`). Rebuild the app afterwards.
 - `modules/CM2041/exercises.csv` and `exercises.md` — thermodynamics tutorial and exercise sheets with answers computed by `tools/compute_exercises.py`.
 - `tools/rdkit_spike.cjs` — RDKit.js feasibility check (see `reports/rdkit-spike_v1_2026-12-02.md`).
 - Later, per module: `chunks.md` (chunk library), `errors.csv` (error log). Code does bookkeeping; Claude does judgement.

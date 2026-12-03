@@ -8,8 +8,10 @@ import { plate } from './plates.js';
 
 const $view = document.getElementById('view');
 let bundled = [];
-let content = { modules: [], items: [] };
-const ui = { sort: 'priority', mode: 'mastery', selected: null, hover: null, logFilter: null, lastBonds: {}, developed: new Set(), byKey: {}, game: null, lastRound: null, lcd: {} };
+let content = { modules: [], items: [], lexicon: [], molecules: {} };
+let lexById = new Map();
+const ui = { sort: 'priority', mode: 'mastery', selected: null, hover: null, logFilter: null, lastBonds: {}, developed: new Set(), byKey: {}, game: null, lastRound: null, lcd: {},
+  lex: { topic: '', q: '', differs: false, chunk: '' } };
 const session = { cur: null, forceItem: null, forceChunk: null, lastChunk: null, timer: null, skipped: new Set() };
 const TRIAGE = { n: 10, secs: 20 };
 
@@ -18,8 +20,43 @@ const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : Date.no
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const isTriage = a => a.kind === 'triage';
-const KIND = { computation: 'Computation', data: 'Data to model', derivation: 'Derivation', explanation: 'Explanation', transfer: 'Transfer', recall: 'Recall' };
+const KIND = { computation: 'Computation', data: 'Data to model', derivation: 'Derivation', explanation: 'Explanation', transfer: 'Transfer', recall: 'Recall',
+  predict: 'Products and reagents', mechanism: 'Mechanism', synthesis: 'Synthesis' };
 const AREA_NAME = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
+const areaName = (mod, a) => mod?.areas?.[a] || AREA_NAME[a] || a;
+const ASK = { product: 'Product', reagent: 'Reagents', rule: 'Rule' };
+const BASIS = { notes: "lecturer's notes", key: "lecturer's answer key", script: "handwritten script, not the lecturer's" };
+
+/* =========================== Rich content: reaction schemes and course notes =========================== */
+
+// Molecules are RDKit drawings shipped in the pack (SMILES -> SVG). Item text refers to schemes with <x-scheme e="entry-id" hide="p|a" main="1">.
+const molHTML = smi => content.molecules[smi] || `<code class="smiles">${esc(smi)}</code>`;
+const UNKNOWN = '<span class="unknown" role="img" aria-label="unknown">?</span>';
+function schemeHTML(e, { hide = '', main = false } = {}) {
+  const side = list => (list.length ? list.map(molHTML).join('<span class="plus">+</span>') : '');
+  const r = main ? e.r.slice(0, 1) : e.r, p = main ? e.p.slice(0, 1) : e.p;
+  return `<figure class="scheme"><span class="side">${side(r)}</span>
+    <span class="arrow"><span class="above">${hide === 'a' ? UNKNOWN : e.above || ''}</span><span class="shaft"></span></span>
+    <span class="side">${hide === 'p' ? UNKNOWN : side(p)}</span></figure>`;
+}
+function rich(s) {
+  if (!s) return '';
+  return String(s).replace(/<x-scheme e="([^"]+)"((?: \w+="[^"]*")*)><\/x-scheme>/g, (m, id, attrs) => {
+    const e = lexById.get(id);
+    if (!e || !e.r) return '';
+    return schemeHTML(e, { hide: (attrs.match(/hide="(\w*)"/) || [])[1] || '', main: /main="1"/.test(attrs) });
+  });
+}
+// Where the course material and the usual textbook account disagree, and what to write.
+function differsHTML(e) {
+  if (!e?.differs) return '';
+  return `<section class="differs"><h3><span class="neq" aria-hidden="true">≠</span>Course and textbook differ</h3>${e.differs.map(d => `<dl>
+    <div><dt>Course</dt><dd>${d.course} <small>${esc(d.source)}, ${BASIS[d.basis] || esc(d.basis)}</small></dd></div>
+    <div><dt>Textbook</dt><dd>${d.textbook}</dd></div>
+    <div><dt>Write</dt><dd>${d.use}</dd></div></dl>`).join('')}</section>`;
+}
+const checkHTML = e => (e?.check ? `<section class="unsettled"><h3><span class="qm" aria-hidden="true">?</span>Not settled</h3><p>${e.check}</p></section>` : '');
+const neqBadge = e => (e?.differs ? '<span class="neq-badge" title="Course and textbook differ"><span class="neq" aria-hidden="true">≠</span>Course ≠ textbook</span>' : '');
 
 async function loadContent() {
   bundled = [];
@@ -28,6 +65,7 @@ async function loadContent() {
     try { const r = await fetch('../content/cm2041.json'); if (r.ok) bundled.push({ ...(await r.json()), bundled: true }); } catch { /* no bundled pack */ }
   }
   content = mergePacks([...bundled, ...store.packs]);
+  lexById = new Map(content.lexicon.map(e => [e.id, e]));
 }
 const currentModule = () => content.modules.find(m => m.code === store.prefs.module) || content.modules[0];
 function chunkOf(key) {
@@ -184,7 +222,7 @@ function stemHTML() {
   const s = g.stems[g.idx];
   if (!s) return '';
   return `<p class="stem-count">${g.idx + 1} of ${g.stems.length}</p>
-    <p class="stem-text">${s.html}</p>
+    <div class="stem-text">${rich(s.html)}</div>
     <p class="stem-say${g.say ? ` ${g.sayCls}` : ''}" id="stem-say">${esc(g.say || 'Tap the chunk this question belongs to.')}</p>`;
 }
 function paintStem() {
@@ -224,7 +262,7 @@ function renderLattice() {
     seen.add(c.id[0]);
     const [cx, cy] = center(...pos[c.id]);
     const total = mod.chunks.filter(x => x.id[0] === c.id[0]).reduce((t, x) => t + x.marks, 0);
-    areaLabels += `<text class="area" x="${(cx - R * SQ3 / 2).toFixed(1)}" y="${(cy - R * 1.25).toFixed(1)}">${esc(AREA_NAME[c.id[0]] || c.id[0])}, ${total} marks</text>`;
+    areaLabels += `<text class="area" x="${(cx - R * SQ3 / 2).toFixed(1)}" y="${(cy - R * 1.25).toFixed(1)}">${esc(areaName(mod, c.id[0]))}, ${total} marks</text>`;
   }
   const hexes = mod.chunks.map(c => chunkHex(c, ui.byKey[`${mod.code}/${c.id}`], ...pos[c.id], pn?.key === `${mod.code}/${c.id}`, playing)).join('');
   const W = R * SQ3 * (C + 0.5), H = R * 1.5 * (Rw - 1) + 2 * R;
@@ -400,6 +438,12 @@ function renderPractice() {
   const secs = Math.round(((c.end || Date.now()) - c.start) / 1000);
   const source = it.author === 'claude' ? 'Claude-written' : esc(it.source || '');
 
+  // Lexicon drills: the entry's course-vs-textbook note shows while scaffolded (worked, guided) and after every reveal.
+  const e = it.entry ? lexById.get(it.entry) : null;
+  const notes = e ? differsHTML(e) + checkHTML(e) : '';
+  const model = `<h2>Model answer</h2><div class="ans">${rich(it.answer)}</div>`;
+  const after = e ? `${notes}${e.key ? `<h2>How the keys mark it</h2><p>${e.key}</p>` : ''}
+    <p class="note">${esc(e.name)}${e.seen?.length ? `. Seen in ${esc(e.seen.join(', '))}` : ''}. <a href="#/lexicon" data-act="lex-show" data-entry="${esc(e.id)}">Open in the lexicon</a></p>` : '';
   let main = '', aside = '', acts = '';
   if (c.phase === 'ask') {
     if (it.type === 'numeric') {
@@ -410,11 +454,11 @@ function renderPractice() {
       if (st === 1 && it.hint) aside = `<h2>Hint</h2><p>${T(it.hint)}</p>`;
     } else if (c.showModel) {
       main = '<p class="p-say">Study the model answer, then hide it and write your own from memory.</p>';
-      aside = `<h2>Model answer</h2><p>${it.answer}</p>`;
+      aside = model + notes;
       acts = '<button class="btn" data-act="hide-model">Hide and answer</button><button class="btn link" data-act="skip">Skip</button>';
     } else {
-      main = '<p class="p-say">Write or draw your answer on paper. Then show the model answer and mark yourself point by point.</p>';
-      if (st === 1 && it.hint) aside = `<h2>Hint</h2><p>${T(it.hint)}</p>`;
+      main = `<p class="p-say">${it.ask === 'product' || it.ask === 'reagent' ? 'Draw it on paper.' : 'Write or draw your answer on paper.'} Then show the model answer and mark yourself point by point.</p>`;
+      if (st === 1 && it.hint) aside = `<h2>Hint</h2><p>${rich(T(it.hint))}</p>${notes}`;
       acts = '<button class="btn" data-act="reveal">Show answer</button><button class="btn link" data-act="skip">Skip</button>';
     }
   } else {
@@ -427,7 +471,7 @@ function renderPractice() {
       aside = `<h2>Worked solution</h2><p>${T(it.worked)}</p>`;
     } else {
       main = `<fieldset class="checks"><legend>Tick each point your answer made</legend>${(it.rubric || ['Matches the model answer']).map((r, i) => `<label><input type="checkbox" data-tick="${i}"${c.ticks.has(i) ? ' checked' : ''}><span>${r}</span></label>`).join('')}</fieldset>`;
-      aside = `<h2>Model answer</h2><p>${it.answer}</p>`;
+      aside = model + after;
     }
     main += `<p class="note">${fmtTime(secs)} taken, against a CA pace of ${fmtTime(target)}.</p>
       <fieldset class="choices" id="errset"${!full || slow ? '' : ' hidden'}><legend>${full ? 'Right but slow: confirm' : 'What went wrong?'}</legend>
@@ -445,7 +489,7 @@ function renderPractice() {
       </div>
     </header>
     <div class="p-grid${aside ? '' : ' solo'}">
-      <div class="p-main"><p class="p-q">${T(it.prompt)}</p>${main}<div class="btns p-acts">${acts}</div></div>
+      <div class="p-main"><div class="p-q${e ? ' has-scheme' : ''}">${rich(T(it.prompt))}</div>${main}<div class="btns p-acts">${acts}</div></div>
       ${aside ? `<aside class="aside">${aside}</aside>` : ''}
     </div>
   </article>`;
@@ -496,8 +540,19 @@ function tracesFor(key, limit = 40) {
     const it = byId.get(a.item);
     let values = null;
     if (it?.gen && a.seed != null) { try { values = generate(it.gen, a.seed).values; } catch { values = null; } }
-    return { id: a.id, score: a.score, gen: it?.gen || null, values, fresh: now - a.t < 15 * 60e3 && !ui.developed.has(a.id) };
+    const ent = it?.entry ? lexById.get(it.entry) : null;
+    return { id: a.id, score: a.score, gen: it?.gen || null, values, fresh: now - a.t < 15 * 60e3 && !ui.developed.has(a.id), mol: ent ? ent.p?.[0] || ent.r?.[0] || null : null };
   });
+}
+// The molecules a CM2031 chunk's plate shows: each entry's main product (or its reactant when it has no product).
+function chunkMols(key) {
+  const seen = new Set(), out = [];
+  for (const e of content.lexicon) {
+    const smi = e.chunk === key ? e.p?.[0] || e.r?.[0] : null;
+    if (!smi || seen.has(smi) || !content.molecules[smi]) continue;
+    seen.add(smi); out.push({ smi, svg: content.molecules[smi] });
+  }
+  return out;
 }
 const markDeveloped = traces => traces.forEach(t => { if (t.fresh) ui.developed.add(t.id); });
 const pageWidth = () => document.documentElement.clientWidth || window.innerWidth;
@@ -533,7 +588,7 @@ function renderChunks() {
       developed.push(...traces);
       const isNext = pn && pn.key === r.key;
       return `<a class="tile${r.hasItems ? '' : ' empty'}" href="#/chunk/${esc(r.key)}">
-        <span class="img">${plate(r.chunk.id, w, h, { traces })}</span>
+        <span class="img">${plate(r.chunk.id, w, h, { traces, mols: chunkMols(r.key) })}</span>
         <span class="t1">${esc(r.chunk.name)}</span>
         <span class="t2">${isNext ? '<b>Next up</b>, ' : ''}${esc(KIND[r.chunk.kind] || '')}, ${r.chunk.marks} marks, ${chunkStatus(r)}</span>
       </a>`;
@@ -541,7 +596,7 @@ function renderChunks() {
   }
   const sorts = [['priority', 'Priority'], ['marks', 'Marks'], ['area', 'Area']];
   $view.innerHTML = `<div class="g-head">
-      <p class="note">Every line on a plate is one of your attempts: full ink when right, faint when wrong. An untouched chunk shows only its outline.</p>
+      <p class="note">${content.lexicon.some(e => e.chunk.startsWith(`${mod.code}/`)) ? 'Each plate is a contact sheet of its chunk\'s molecules. One develops when you attempt its entry: full ink when right, faint when wrong.' : 'Every line on a plate is one of your attempts: full ink when right, faint when wrong. An untouched chunk shows only its outline.'}</p>
       <div class="seg" role="group" aria-label="Order chunks by"><span class="seg-label">Order by</span>${sorts.map(([key, l]) => `<button data-act="sort" data-sort="${key}" aria-pressed="${by === key}">${l}</button>`).join('')}</div>
     </div>
     <div class="gallery">${html}</div>`;
@@ -555,19 +610,22 @@ function renderChunk(key) {
   const { list } = rank(content, store.progress.attempts, Date.now(), code);
   const v = list.find(x => x.key === key).v;
   const items = content.items.filter(i => i.chunk === key);
+  const lexIn = content.lexicon.filter(e => e.chunk === key);
+  const lexN = lexIn.length, lexDiff = lexIn.filter(e => e.differs).length;
   const atts = store.progress.attempts.filter(a => a.chunk === key && !isTriage(a)).sort((a, b) => b.t - a.t);
   const tri = store.progress.attempts.filter(a => a.chunk === key && isTriage(a));
   const triRight = tri.filter(a => a.score >= 1).length;
   const traces = tracesFor(key);
+  const heroMols = chunkMols(key);
   const nxt = mod.chunks[(mod.chunks.indexOf(chunk) + 1) % mod.chunks.length];
   const nxtTraces = tracesFor(`${code}/${nxt.id}`);
-  $view.innerHTML = `<figure class="hero">${plate(id, ...heroSize(), { traces })}</figure>
-    <p class="hero-cap">${traces.length ? `${plural(traces.length, 'line')} on this plate, one per attempt. Numeric items redraw the exact problem you solved.` : 'Nothing developed yet. Each attempt you log adds a line to this plate.'}</p>
+  $view.innerHTML = `<figure class="hero">${plate(id, ...heroSize(), { traces, mols: heroMols })}</figure>
+    <p class="hero-cap">${heroMols.length ? (traces.length ? `${plural(traces.length, 'attempt')} so far. A molecule develops when you attempt its entry: full ink when right, faint when wrong.` : 'Nothing developed yet. Each molecule develops when you attempt its entry.') : traces.length ? `${plural(traces.length, 'line')} on this plate, one per attempt. Numeric items redraw the exact problem you solved.` : 'Nothing developed yet. Each attempt you log adds a line to this plate.'}</p>
     <div class="detail">
       <div class="side">
         <h1 class="title-xl">${esc(chunk.name)}</h1>
         ${meta([
-          ['Chunk', `${esc(code)} ${esc(id)}`], ['Area', AREA_NAME[id[0]] || ''], ['Kind', KIND[chunk.kind] || ''], ['Audited marks', chunk.marks],
+          ['Chunk', `${esc(code)} ${esc(id)}`], ['Area', esc(areaName(mod, id[0]))], ['Kind', KIND[chunk.kind] || ''], ['Audited marks', chunk.marks],
           ['Stage', v.seen ? STAGE_LABEL[v.stage] : 'Not started'], ['Mastery', v.seen ? `${Math.round(v.m * 100)}% (target ${Math.round(PARAMS.target * 100)}%)` : 'Untried'],
           ['Evidence', v.seen ? plural(v.n, 'attempt') : 'None'], v.seen && ['Memory half-life', `${v.h.toFixed(1)} days`],
           v.seen && ['Last tried', v.elapsed < 1 ? 'Today' : `${Math.round(v.elapsed)} days ago`], v.lastErr && ['Last error', `${esc(v.lastErr)}${v.repeat ? ', twice running' : ''}`],
@@ -577,18 +635,73 @@ function renderChunk(key) {
       </div>
       <div class="main">
         <p class="lede">${esc(chunk.blurb || '')}</p>
+        ${lexN ? `<p><a href="#/lexicon" data-act="lex-chunk" data-key="${esc(key)}">${entries(lexN)} in the lexicon</a>${lexDiff ? `, ${lexDiff} where the course and the textbook differ` : ''}.</p>` : ''}
         <h2 class="h2">Items</h2>
-        ${items.length ? `<ol class="items">${items.map(it => `<li><span><span class="it-text">${it.prompt.replace(/\{(\w+)\}/g, '…')}</span>
+        ${items.length ? `<ol class="items">${items.map(it => { const ent = it.entry && lexById.get(it.entry); return `<li><span><span class="it-text">${ent ? `${ASK[it.ask] || ''}: ${ent.nameHTML || esc(ent.name)} ${neqBadge(ent)}` : it.prompt.replace(/\{(\w+)\}/g, '…')}</span>
           <small>${it.type === 'numeric' ? 'Numeric, fresh numbers each time' : 'Self-marked against a rubric'}, ${plural(it.marks, 'mark')}, ${it.author === 'claude' ? 'Claude-written' : esc(it.source)}</small></span>
-          <button class="btn ghost" data-act="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Practise</button></li>`).join('')}</ol>`
+          <button class="btn ghost" data-act="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Practise</button></li>`; }).join('')}</ol>`
           : '<p class="note">No items yet. They will come from the tutorial and worked-example packs still to be built.</p>'}
         <h2 class="h2">Attempts</h2>
         ${atts.length ? `<ol class="cv">${atts.slice(0, 30).map(a => `<li><span class="cv-when">${new Date(a.t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span><span>${Math.round(a.score * a.marks * 10) / 10} of ${a.marks} at ${(STAGE_LABEL[a.stage] || '').toLowerCase()}</span><span class="cv-err">${a.err ? esc(a.err) : ''}</span><span class="cv-num">${fmtTime(a.secs || 0)}</span></li>`).join('')}</ol>`
           : '<p class="note">No attempts yet.</p>'}
       </div>
     </div>
-    <a class="nextchunk" href="#/chunk/${esc(code)}/${esc(nxt.id)}"><span class="img">${plate(nxt.id, 900, 260, { traces: nxtTraces })}</span><span><small>Next chunk</small><b>${esc(nxt.name)}</b></span></a>`;
+    <a class="nextchunk" href="#/chunk/${esc(code)}/${esc(nxt.id)}"><span class="img">${plate(nxt.id, 900, 260, { traces: nxtTraces, mols: chunkMols(`${code}/${nxt.id}`) })}</span><span><small>Next chunk</small><b>${esc(nxt.name)}</b></span></a>`;
   markDeveloped([...traces, ...nxtTraces]);
+}
+
+// Lexicon: lookup, not study. Each entry links to its drills.
+const entries = n => `${n} ${n === 1 ? 'entry' : 'entries'}`;
+function renderLexicon() {
+  const L = content.lexicon;
+  if (!L.length) { $view.innerHTML = calmEmpty('No lexicon loaded', 'The lexicon comes with the CM2031 pack. Load it on the Files page.', '<a class="btn" href="#/files">Open files</a>'); return; }
+  const f = ui.lex;
+  const topics = [...new Set(L.map(e => e.topic))];
+  const nDiff = L.filter(e => e.differs).length;
+  $view.innerHTML = `<div class="detail lex">
+    <div class="side">
+      <h1 class="title-xl">Lexicon</h1>
+      <p class="note">CM2031 reagents: what each does, the rule that decides the product, and where it came up in the audited papers. RDKit checks every example reaction.</p>
+      <label class="search"><span class="sr">Search the lexicon</span><input id="lex-q" type="search" placeholder="Search: NaBH4, Michael, epoxide" value="${esc(f.q)}" autocomplete="off" spellcheck="false"></label>
+      <div class="seg lex-topics" role="group" aria-label="Topic"><button data-act="lex-topic" data-topic="" aria-pressed="${!f.topic}">All topics</button>${topics.map(t => `<button data-act="lex-topic" data-topic="${esc(t)}" aria-pressed="${f.topic === t}">${esc(t.replace('-', '–'))}</button>`).join('')}</div>
+      <button class="toggle" data-act="lex-differs" aria-pressed="${f.differs}"><span class="neq" aria-hidden="true">≠</span><span>Only where the course and the textbook differ <small>${entries(nDiff)}</small></span></button>
+      ${f.chunk ? `<p class="chip">Chunk: ${esc(chunkOf(f.chunk).chunk?.name || f.chunk)} <button class="btn link" data-act="lex-chunk" data-key="">Show every chunk</button></p>` : ''}
+    </div>
+    <div class="main"><p class="note lex-count" id="lex-count" aria-live="polite"></p><div id="lex-list"></div></div>
+  </div>`;
+  paintLexList();
+  if (ui.lexFocus) {
+    const el = document.getElementById(`lx-${ui.lexFocus}`);
+    ui.lexFocus = null;
+    if (el) { el.classList.add('focus'); el.scrollIntoView({ block: 'start' }); }
+  }
+}
+function paintLexList() {
+  const f = ui.lex, q = f.q.trim().toLowerCase();
+  const shown = content.lexicon.filter(e => (!f.topic || e.topic === f.topic) && (!f.chunk || e.chunk === f.chunk) && (!f.differs || e.differs) && (!q || e.text.includes(q)));
+  const count = document.getElementById('lex-count'), list = document.getElementById('lex-list');
+  if (!count || !list) return;
+  count.textContent = shown.length === content.lexicon.length ? `${entries(shown.length)}` : `${shown.length} of ${entries(content.lexicon.length)}`;
+  list.innerHTML = shown.map(lexEntryHTML).join('') || '<p class="lede">Nothing matches. Try a reagent, a reaction name or a functional group.</p>';
+}
+function lexEntryHTML(e) {
+  const its = content.items.filter(i => i.entry === e.id);
+  const first = its.find(i => i.ask === 'product') || its[0];
+  const { chunk } = chunkOf(e.chunk);
+  return `<article class="lx" id="lx-${esc(e.id)}">
+    <header class="lx-head"><h2>${e.nameHTML || esc(e.name)}</h2>${neqBadge(e)}</header>
+    <p class="lx-meta">${esc(e.topic.replace('-', '–'))} · ${esc(e.family)}${chunk ? ` · <a href="#/chunk/${esc(e.chunk)}">${esc(chunk.name)}</a>` : ''}</p>
+    ${e.r ? schemeHTML(e) : ''}
+    <dl class="lx-body">
+      <div><dt>Reagent</dt><dd>${e.reagent}</dd></div>
+      <div><dt>Change</dt><dd>${e.change}</dd></div>
+      <div><dt>Rule</dt><dd>${e.rule}</dd></div>
+      ${e.key ? `<div><dt>Keys</dt><dd>${e.key}</dd></div>` : ''}
+      ${e.seen?.length ? `<div><dt>Seen in</dt><dd>${e.seen.map(esc).join(', ')}</dd></div>` : ''}
+    </dl>
+    ${differsHTML(e)}${checkHTML(e)}
+    ${first ? `<div class="btns"><button class="btn ghost" data-act="practise-item" data-key="${esc(e.chunk)}" data-item="${esc(first.id)}">Practise this</button><span class="note">${plural(its.length, 'drill')}</span></div>` : ''}
+  </article>`;
 }
 
 // Log
@@ -675,8 +788,8 @@ const actions = {
   'triage-start': () => triageStart(),
   'triage-stop': () => triageStop(),
   'practise-next': (el, e) => { e.preventDefault(); session.forceChunk = null; if (session.cur?.phase !== 'ask') session.cur = null; go('practice'); },
-  'practise-chunk': el => { session.forceChunk = el.dataset.key; go('practice'); },
-  'practise-item': el => { session.forceChunk = el.dataset.key; session.forceItem = el.dataset.item; go('practice'); },
+  'practise-chunk': el => { focusModule(el.dataset.key); session.forceChunk = el.dataset.key; go('practice'); },
+  'practise-item': el => { focusModule(el.dataset.key); session.forceChunk = el.dataset.key; session.forceItem = el.dataset.item; go('practice'); },
   sort: el => { ui.sort = el.dataset.sort; renderChunks(); },
   save: () => { store.exportProgress(); updateSaveFlag(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); route(); },
   'load-progress': () => pickFile((f, obj) => { const n = store.importProgress(obj); updateSaveFlag(); toast(`Loaded ${f.name}: ${plural(n, 'new attempt')} merged.`); route(); }),
@@ -695,6 +808,10 @@ const actions = {
   log: () => logAttempt(false),
   'log-stop': () => logAttempt(true),
   'log-filter': el => { ui.logFilter = el.dataset.err || null; renderLog(); },
+  'lex-topic': el => { ui.lex.topic = el.dataset.topic; renderLexicon(); },
+  'lex-differs': () => { ui.lex.differs = !ui.lex.differs; renderLexicon(); },
+  'lex-chunk': (el, e) => { e?.preventDefault(); ui.lex = { topic: '', q: '', differs: false, chunk: el.dataset.key || '' }; go('lexicon'); },
+  'lex-show': (el, e) => { e?.preventDefault(); ui.lex = { topic: '', q: '', differs: false, chunk: '' }; ui.lexFocus = el.dataset.entry; go('lexicon'); },
 };
 
 $view.addEventListener('click', e => {
@@ -708,6 +825,11 @@ $view.addEventListener('keydown', e => {
   if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); actions[el.dataset.act](el, e); }
 });
 $view.addEventListener('submit', e => { if (e.target.dataset.form === 'numeric') { e.preventDefault(); checkNumeric(); } });
+$view.addEventListener('input', e => {
+  if (e.target.id !== 'lex-q') return;
+  ui.lex.q = e.target.value;
+  clearTimeout(paintLexList.h); paintLexList.h = setTimeout(paintLexList, 120);
+});
 $view.addEventListener('change', e => {
   const c = session.cur;
   if (!c) return;
@@ -728,6 +850,8 @@ $view.addEventListener('mouseover', e => {
 });
 $view.addEventListener('focusin', e => { if (ui.game?.phase === 'play') return; const g = e.target.closest('g.chunk'); if (g) { ui.hover = g.dataset.key; renderStrip(); } });
 
+// Practising a chunk makes its module the current one, so "Practise next" stays in that module.
+function focusModule(key) { const code = String(key).split('/')[0]; if (code && code !== currentModule()?.code && content.modules.some(m => m.code === code)) store.setPref('module', code); }
 function go(r) { if (location.hash === `#/${r}`) route(); else location.hash = `#/${r}`; }
 
 let lastWide = window.innerWidth >= 700;
@@ -745,8 +869,10 @@ function route() {
   clearInterval(session.timer);
   ui.hover = null;
   document.body.dataset.page = r;
+  const wm = document.getElementById('wm-module');
+  if (wm) wm.textContent = currentModule()?.code || '';
   if (r === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
-  ({ lattice: renderLattice, chunks: renderChunks, practice: renderPractice, log: renderLog, files: renderFiles }[r] || renderLattice)();
+  ({ lattice: renderLattice, chunks: renderChunks, practice: renderPractice, lexicon: renderLexicon, log: renderLog, files: renderFiles }[r] || renderLattice)();
 }
 
 window.addEventListener('hashchange', () => { route(); $view.focus({ preventScroll: true }); window.scrollTo(0, 0); });
