@@ -498,6 +498,7 @@
     const body = el('div', 'sh-body');
     sheet.appendChild(body);
     if (f.type === 'item') practiceSheet(body, r, f); else lexiconSheet(body, r, f);
+    glueDom(body);
     top.querySelector('.sh-back').addEventListener('click', closeSheet);
     sheet.scrollTop = 0;
     const first = sheet.querySelector('input'); if (first && !phone()) first.focus({ preventScroll: true });
@@ -505,8 +506,22 @@
   function closeSheet() { sheet.hidden = true; document.body.classList.remove('sheet-open'); }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!sheet.hidden) closeSheet(); else if (st.room) fit(true); } });
 
-  // keep punctuation on the same line as the maths before it (a word joiner after KaTeX's closing span)
-  const glue = h => String(h).replace(/<\/span>([.,;:)])/g, '</span>\u2060$1').replace(/\(<span class="katex">/g, '(\u2060<span class="katex">');
+  // keep punctuation on the same line as adjacent maths: wrap "(" + KaTeX + "." in a nowrap span
+  const glue = h => h;
+  function glueDom(root) {
+    root.querySelectorAll('.katex').forEach(k => {
+      if (k.closest('.katex-display') || k.parentElement.classList.contains('nw')) return;
+      const nx = k.nextSibling, pv = k.previousSibling;
+      const tail = nx && nx.nodeType === 3 && /^[.,;:)]/.test(nx.data);
+      const head = pv && pv.nodeType === 3 && /\($/.test(pv.data);
+      if (!tail && !head) return;
+      const w = document.createElement('span'); w.className = 'nw';
+      k.replaceWith(w);
+      if (head) { pv.data = pv.data.slice(0, -1); w.append('('); }
+      w.append(k);
+      if (tail) { w.append(nx.data[0]); nx.data = nx.data.slice(1); }
+    });
+  }
   const num = s => { const t = String(s).replace(/<[^>]+>/g, '').replace(/[−–]/g, '-').replace(/[\s,]/g, ''); return t === '' ? NaN : Number(t); };
   const same = (a, b) => Math.abs(a - b) <= Math.abs(b) * 0.005 + 1e-9;
 
@@ -542,6 +557,7 @@
       const s = it.slips.find(s => same(v, num(s.number)));
       if (s) {
         fb.innerHTML = `<div class="diag"><p class="dg-h">Your number fits a slip: <b>${glue(s.label)}</b></p><p class="dg-fix">${glue(s.fix)}</p><p class="dg-meta">Error class if it is this one: ${s.err}</p><button class="quiet" id="notThis">Not this one</button></div>`;
+        glueDom(fb);
         $('#notThis', fb).addEventListener('click', () => { fb.innerHTML = '<div class="diag"><p class="dg-h">Noted: not that slip. No other slip I know gives this number, so it goes on the list of unexplained answers.</p></div>'; });
       } else fb.innerHTML = '<div class="diag"><p class="dg-h">No slip I know gives this number.</p><p class="dg-fix">Try the guided step, or open the worked example.</p></div>';
     };

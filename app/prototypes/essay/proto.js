@@ -718,6 +718,7 @@ function contrast(host) {
     grid.innerHTML = caseHTML(A, 'a') + caseHTML(B, 'b');
     $$('.case', grid).forEach(c => { const b = $('.cn .badge', c); if (b) b.onclick = () => { const n = $('.neqblock', c); n.hidden = !n.hidden; }; });
     sec.dataset.crumb = fig.dataset.crumb = pair.label;
+    updateRail();
     // line up the matching parts of the two cases so the eye can compare across
     const align = () => {
       for (const cls of ['.cn', '.p-reactant', '.p-reagent', '.rmol.p-product', '.chg']) {

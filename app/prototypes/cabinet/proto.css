@@ -190,7 +190,7 @@ sup { top: -.45em; } sub { top: .25em; }
 .ix .pull { align-self: flex-start; margin-top: 10px; font-family: var(--grot); font-size: 12px; background: var(--act); color: #fff; padding: 2px 8px 3px; }
 
 /* ---------- overlay: one object on white ---------- */
-.overlay { position: fixed; inset: 0; z-index: 60; background: rgba(255,255,255,.965); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.overlay { position: fixed; inset: 0; z-index: 60; background: rgba(255,255,255,.965); overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
 .overlay[hidden] { display: none; }
 .overlay .putback { position: fixed; z-index: 70; top: 22px; right: 32px; font-size: 17px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .overlay .putback:hover { color: var(--act); }
@@ -237,6 +237,7 @@ sup { top: -.45em; } sub { top: .25em; }
 .diag button { font-family: var(--grot); font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; margin-top: 8px; }
 .diag button:hover { color: var(--act); }
 .lower { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--hair); }
+.lower > * { min-width: 0; }
 .lower h4 { margin: 0 0 8px; font-family: var(--grot); font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
 .step { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; font-size: 19px; }
 .step input { font-size: 19px; width: 6em; }

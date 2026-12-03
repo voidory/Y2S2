@@ -140,6 +140,7 @@
     if (cell.dataset.ref) return cell.dataset.ref;
     const row = cell.closest('.row');
     const n = row && row.dataset.n ? row.dataset.n : '';
+    if (cell.classList.contains('m')) return `A${n}:F${n}`;
     return (cell.dataset.col || '') + n;
   }
   function select(cell) {

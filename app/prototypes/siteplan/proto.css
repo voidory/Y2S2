@@ -22,6 +22,7 @@ sup { top: -.45em; } sub { top: .25em; }
 :focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 
 /* molecules */
+.nw { white-space: nowrap; }
 .mol path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .mol .f { fill: currentColor; stroke: none; }
 .mol text { fill: currentColor; }
@@ -199,7 +200,7 @@ sup { top: -.45em; } sub { top: .25em; }
 .sheet { position: fixed; inset: 0; z-index: 40; background: var(--paper); overflow: auto; }
 .sheet::before { content: ""; position: fixed; inset: 10px; border: 1px solid var(--ink); pointer-events: none; z-index: 3; }
 .sheet::after { content: ""; position: fixed; inset: 14px; border: 1px solid var(--ink-25); pointer-events: none; z-index: 3; }
-.sh-top { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 40px 10px; background: var(--paper); font-family: var(--g); font-size: 13.5px; }
+.sh-top { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 40px 10px; background: var(--paper); font-family: var(--g); font-size: 13.5px; border-bottom: 1px solid var(--ink-25); }
 .sh-crumb { color: var(--ink-70); }
 .sh-crumb b { color: var(--ink); font-weight: 600; }
 .sh-back { color: var(--act); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }

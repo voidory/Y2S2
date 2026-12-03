@@ -116,7 +116,7 @@ function specCard(e, { big = false, showProg = true } = {}) {
     'aria-label': `Specimen ${e.no}: ${e.above.replace(/<[^>]+>/g, '')}` });
   card.style.setProperty('--cw', cw + 'px'); card.style.setProperty('--ch', ch + 'px');
   const top = h('div', { class: 'spec-top' }, h('span', null, `No. ${e.no}`),
-    h('span', null, e.chunk.split('/')[1], e.differs && e.differs.length ? h('span', { class: 'ne', title: 'Course differs from textbook' }, '≠') : null));
+    h('span', null, showProg ? e.chunk.split('/')[1] : '', e.differs && e.differs.length ? h('span', { class: 'ne', title: 'Course differs from textbook' }, '≠') : null));
   const padX = big ? 18 : (small ? 10 : 14);
   const drawH = ch - (big ? 44 : (small ? 30 : 38));
   card.append(top, h('div', { class: 'rx' }, rxn(e, { w: cw - padX, h: drawH, max: big ? 0.75 : 0.6, arrow: small && !big ? 12 : 16 })),
