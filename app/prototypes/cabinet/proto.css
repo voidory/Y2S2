@@ -85,6 +85,18 @@ sup { top: -.45em; } sub { top: .25em; }
 .rx .arr .lab { font-family: var(--grot); font-size: 13px; line-height: 1.15; white-space: nowrap; padding: 0 4px 3px; }
 .rx .m { display: inline-flex; }
 
+/* phone focus layer: the pile at the pointer, large */
+.focus { position: absolute; inset: 0; pointer-events: none; }
+.focus .fcard { pointer-events: auto; height: auto; padding: 8px 12px 12px; transition: none; }
+.fcard .spec-top { font-size: 11px; }
+.fcard .spec-top > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 6px; }
+.fcard.back { box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 2px 6px -3px rgba(0,0,0,.2); }
+.rxv { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 8px; }
+.rxv .vrow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 4px; }
+.rxv .varr { display: flex; align-items: center; gap: 8px; margin-left: 10px; }
+.rxv .varr svg { display: block; }
+.rxv .varr .lab { font-family: var(--grot); font-size: 13px; line-height: 1.2; }
+
 /* empty slot (acid–base) */
 .slot-empty { position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); border: 1px solid var(--hair); display: flex; flex-direction: column; justify-content: center; padding: 8px; font-family: var(--grot); font-size: 10.5px; line-height: 1.3; color: var(--ink-2); text-align: center; background: rgba(255,255,255,.35); }
 .slot-empty b { font-weight: 500; color: var(--ink); }
@@ -133,6 +145,7 @@ sup { top: -.45em; } sub { top: .25em; }
 .slip .mark { font-family: var(--grot); font-size: 11.5px; grid-column: 1 / -1; color: var(--ink); }
 .slip .note { grid-column: 1 / -1; border-left: 2px solid var(--ink); padding: 2px 0 2px 8px; margin-top: 3px; font-size: 14px; line-height: 1.35; }
 .slip .note b { font-weight: 600; }
+.slip .mark .either, .entry .fam .either { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; }
 .slip .note .unsure { font-family: var(--grot); font-size: 11px; color: var(--ink-2); display: block; margin-top: 2px; }
 .slip .note button, .slip .mark button { margin-left: 2px; }
 .slip .note button, .slip .mark button { font-family: var(--grot); font-size: 12px; text-decoration: underline; text-underline-offset: 2px; margin-top: 2px; }

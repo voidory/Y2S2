@@ -26,18 +26,38 @@ const FAM = {
   'Nu → C=C–C=O':      { cat: 'pe',  why: 'The nucleophile adds at the β-carbon of the conjugated C=O.' },
   'Nu → sp3 C–LG':     { cat: 'se',  why: 'The nucleophile attacks across a C–LG σ bond.' },
   'Elimination':       { cat: 'se',  why: 'A base takes the H as the C–LG σ bond breaks: the same σ electrophile, attacked at H.' },
-  'Reduction':         { cat: 'out', why: 'Redox is filed outside the four patterns.', unsure: 'A hydride reduction also reads as Nu → C=O; this map files the family as redox.' },
+  'Reduction':         { cat: 'out', why: 'Redox is filed outside the four patterns.' },
   'Oxidation':         { cat: 'out', why: 'Redox is filed outside the four patterns.' },
   'Radical':           { cat: 'out', why: 'One-electron steps sit outside the two-electron patterns.' },
   'Organometallics':   { cat: 'out', why: 'Making the reagent (metal insertion, exchange) sits outside the four patterns.' },
-  'Nu → arene':        { cat: 'out', why: 'Diazonium chemistry is filed outside here.', unsure: 'Mapping uncertain: the three cards do not share one pattern.' },
+  'Nu → arene':        { cat: 'out', why: '' },
 };
+/* Per-entry overrides: the sort is marked by mechanism, not by the family label. `also` = a second drawer accepted
+   when the card does not fit one pattern cleanly; the card says so after Check. Every override is listed in NOTES.md. */
+const MIXED = 'The diazonium cards are mixed, so they are filed outside as a group: diazotisation (the amine N attacks NO⁺), ' +
+  'Sandmeyer (electron transfer from Cu, radical), Balz–Schiemann (loss of N₂ to an aryl cation).';
+const HYDRIDE = { cat: 'pe', pile: 'Hydride → C=O', why: 'Hydride adds to the carbon of C=O: a Nu → C=O step.',
+  also: ['out'], alsoWhy: 'it is also a reduction, which the scheme can file outside.' };
+const ENTRY = {
+  'nabh4': HYDRIDE,
+  'lialh4': HYDRIDE,
+  'lindlar': { cat: 'out', why: 'H₂ adds on the surface of a metal catalyst: no polar two-electron pattern.' },
+  'diazotisation': { cat: 'out', why: MIXED, also: ['pe'], alsoWhy: 'the amine N attacks NO⁺, a nucleophile adding to a π electrophile.' },
+  'sandmeyer': { cat: 'out', why: MIXED },
+  'balz-schiemann': { cat: 'out', why: MIXED, also: ['se'], alsoWhy: 'N₂ leaves to give an aryl cation that fluoride captures, close to a σ electrophile losing its leaving group.' },
+  'haloform': { also: ['pe'], alsoWhy: 'after the enolate halogenations, hydroxide adds to C=O and CBr₃⁻ leaves (Nu → C=O).' },
+};
+function truth(e) {
+  const f = FAM[e.family], o = ENTRY[e.id] || {};
+  return { cat: o.cat || f.cat, why: o.why || f.why, also: o.also || [], alsoWhy: o.alsoWhy || '', pile: o.pile || e.family, override: !!o.cat && o.cat !== f.cat };
+}
+const eitherText = t => `Either drawer accepted: ${[t.cat, ...t.also].map(k => CAT[k].name).join(' or ')}; ${t.alsoWhy}`;
 const famShort = f => f.replace('sp3', 'sp³').replace(' (SEAr)', '');
 /* ring order: sector -> family piles. Acid-base has no lexicon entry, so it holds an empty slot. */
 const SECTORS = [
   { cat: 'ab',  fams: [] },
   { cat: 'pn',  fams: ['Enolates', 'E⁺ → π', 'E⁺ → arene (SEAr)'] },
-  { cat: 'pe',  fams: ['Nu → C=O', 'Nu → C=C–C=O'] },
+  { cat: 'pe',  fams: ['Nu → C=O', 'Hydride → C=O', 'Nu → C=C–C=O'] },
   { cat: 'se',  fams: ['Nu → sp3 C–LG', 'Elimination'] },
   { cat: 'out', fams: ['Reduction', 'Oxidation', 'Radical', 'Organometallics', 'Nu → arene'] },
 ];
@@ -59,7 +79,7 @@ const SURF_OF = {
   'benzylic-oxidation': 'ar', 'sear-directing': 'ar', 'nitration': 'ar', 'halogenation-arene': 'ar', 'diazotisation': 'ar',
   'sandmeyer': 'ar', 'balz-schiemann': 'ar',
 };
-const catOf = e => FAM[e.family].cat;
+const catOf = e => truth(e).cat;
 const chunk31 = Object.fromEntries(F.cm2031.chunks.map(c => [c.id, c]));
 
 /* ---------- helpers ---------- */
@@ -137,7 +157,7 @@ const S = {
   sort: null,
 };
 S.rot = -ringSlots().slots.find(sl => sl.fam === 'Nu → sp3 C–LG').a; // first visit: the heaviest sector at the pointer
-try { const v = localStorage.getItem('cabinet.rot'); if (v !== null && !isNaN(+v)) S.rot = +v; } catch (_) {}
+try { const v = localStorage.getItem('cabinet.rot2'); if (v !== null && !isNaN(+v)) S.rot = +v; } catch (_) {}
 
 const stage = $('#stage'), overlay = $('#overlay'), views = $('#views');
 
@@ -170,12 +190,21 @@ document.querySelectorAll('.modules button').forEach(b => b.addEventListener('cl
    CM2031 home: the ring. Sectors = Flynn & Ogilvie categories, piles = families.
    ===================================================================== */
 let ringCtx = null;
+const isPhone = () => window.innerWidth <= 480;
 function ringGeom() {
-  const W = window.innerWidth, H = window.innerHeight, small = W < 700;
+  const W = window.innerWidth, H = window.innerHeight, small = W < 700, phone = W <= 480;
   const cw = small ? 92 : 128, ch = small ? 70 : 96;
+  if (phone) {
+    // Phone: a ring larger than the screen, its top arc on screen. The pile at the pointer is drawn large
+    // (focus layer); its neighbours sit at the screen edges, partly off-screen.
+    const slotDeg = ringSlots().slotDeg;
+    const R = (W / 2 - 4) / Math.sin(slotDeg * Math.PI / 180);
+    const focusY = Math.round(H * 0.36);
+    return { W, H, small, phone, cw, ch, cx: W / 2, cy: focusY + R, R, focusY };
+  }
   const cx = W / 2, cy = small ? H * 0.54 : H / 2 + 14;
   const R = small ? Math.min(W * 0.6, H * 0.31) : Math.min(W * 0.4, H * 0.385);
-  return { W, H, small, cw, ch, cx, cy, R };
+  return { W, H, small, phone, cw, ch, cx, cy, R };
 }
 function ringSlots() {
   const gap = 0.75; let u = 0; const slots = []; const secs = [];
@@ -198,7 +227,7 @@ function renderRing() {
   ring.append(wheel);
   const { slots, secs, slotDeg } = ringSlots();
   const piles = slots.map(sl => {
-    const cards = sl.fam ? ENT.filter(e => e.family === sl.fam).map(e => {
+    const cards = sl.fam ? ENT.filter(e => truth(e).pile === sl.fam).map(e => {
       const c = specCard(e); c._jit = (hash01(e.id) - 0.5) * 9; return c;
     }) : [];
     if (!sl.fam) {
@@ -213,10 +242,20 @@ function renderRing() {
     cards.forEach(c => ring.append(c));
     return { sl, cards };
   });
-  ring.append(centre);
+  const focus = h('div', { class: 'focus' });
+  ring.append(centre, focus);
   stage.append(ring);
-  ringCtx = { ring, wheel, centre, piles, slots, secs, slotDeg, raf: 0, vel: 0, anim: null, lastSec: null };
+  ringCtx = { ring, wheel, centre, focus, piles, slots, secs, slotDeg, raf: 0, vel: 0, anim: null, lastSec: null, focusPile: undefined };
+  if (isPhone()) {
+    S.fanned = null;
+    if (!pileAtPointer()) { // land on a pile so the first screen shows a readable card
+      let best = 0, bd = 1e9;
+      slots.forEach(sl => { const d = ((-(sl.a) - S.rot) % 360 + 540) % 360 - 180; if (Math.abs(d) < bd) { bd = Math.abs(d); best = d; } });
+      S.rot += best;
+    }
+  }
   layoutRing();
+  setFocus();
   bindRing();
 }
 function layoutRing() {
@@ -224,10 +263,12 @@ function layoutRing() {
   const g = ringGeom();
   const rad = d => d * Math.PI / 180;
   c.piles.forEach(({ sl, cards }) => {
+    const hide = g.phone && c.focusPile === sl.fam && sl.fam;
+    cards.forEach(card => { card.style.visibility = hide ? 'hidden' : ''; });
     const th = rad(sl.a + S.rot);
     const st = Math.sin(th), ct = Math.cos(th);
     const x = g.cx + g.R * st, y = g.cy - g.R * ct;
-    const base = 16 * Math.sin(2 * th);
+    const base = g.phone ? 6 * Math.sin(th) : 16 * Math.sin(2 * th);
     const fan = S.fanned === sl.fam && sl.fam;
     const n = cards.length;
     cards.forEach((card, i) => {
@@ -254,13 +295,14 @@ function arcPath(cx, cy, r, a0, a1) {
 }
 function drawWheel(g) {
   const c = ringCtx; const rot = S.rot;
-  const rW = g.R - g.ch / 2 - (g.small ? 18 : 34);
-  const rFam = rW - 15, rSec = g.small ? rW - 22 : rW - 44;
+  const rW = g.phone ? g.R - g.ch / 2 - 22 : g.R - g.ch / 2 - (g.small ? 18 : 34);
+  const rFam = rW - 15, rSec = g.phone ? g.cy - 100 : g.small ? rW - 22 : rW - 44;
   const top = ((-rot) % 360 + 360) % 360;
   const cur = c.secs.find(s => top >= s.a0 && top < s.a1) || c.secs[0];
   let svg = `<circle class="hair" cx="${g.cx}" cy="${g.cy}" r="${rW}"/>`;
   c.secs.forEach(s => {
     const a = (s.a0 + rot) * Math.PI / 180;
+    if (g.phone) { svg += `<line class="tick sec" x1="${g.cx + (rW - 9) * Math.sin(a)}" y1="${g.cy - (rW - 9) * Math.cos(a)}" x2="${g.cx + (rW + 9) * Math.sin(a)}" y2="${g.cy - (rW + 9) * Math.cos(a)}"/>`; return; }
     svg += `<line class="tick sec" x1="${g.cx + (rW - 9) * Math.sin(a)}" y1="${g.cy - (rW - 9) * Math.cos(a)}" x2="${g.cx + (rW + 9) * Math.sin(a)}" y2="${g.cy - (rW + 9) * Math.cos(a)}"/>`;
     const span = (s.a1 - s.a0) * 0.96;
     const id = 'sec-' + s.cat;
@@ -279,10 +321,17 @@ function drawWheel(g) {
     }
   });
   // fixed pointer at the top
-  svg += `<line class="pointer" x1="${g.cx}" y1="${g.cy - rW - 16}" x2="${g.cx}" y2="${g.cy - rW}"/><circle cx="${g.cx}" cy="${g.cy - rW}" r="2.6"/>`;
+  if (g.phone) {
+    const at = pileAtPointer();
+    const lab = CAT[cur.cat].name + (at && at.fam ? ` · ${famShort(at.fam)}` : '');
+    svg += `<text class="sec on" x="${g.cx}" y="99" text-anchor="middle">${lab}</text>`;
+  }
+  if (g.phone) svg += `<line class="pointer" x1="${g.cx}" y1="107" x2="${g.cx}" y2="121"/><circle cx="${g.cx}" cy="121" r="2.6"/>`;
+  else svg += `<line class="pointer" x1="${g.cx}" y1="${g.cy - rW - 16}" x2="${g.cx}" y2="${g.cy - rW}"/><circle cx="${g.cx}" cy="${g.cy - rW}" r="2.6"/>`;
   c.wheel.innerHTML = svg;
   c.wheel.setAttribute('width', g.W); c.wheel.setAttribute('height', g.H);
   if (c.lastSec !== cur.cat) { c.lastSec = cur.cat; fillCentre(cur.cat); }
+  if (g.phone) { Object.assign(c.centre.style, { left: g.cx + 'px', top: Math.round(g.H * 0.70) + 'px', width: (g.W - 32) + 'px' }); return; }
   const cw = Math.max(160, (rSec - (g.small ? 18 : 30)) * 2 * 0.86);
   Object.assign(c.centre.style, { left: g.cx + 'px', top: g.cy + 'px', width: cw + 'px' });
 }
@@ -290,7 +339,7 @@ function fillCentre(cat) {
   const c = ringCtx, C = CAT[cat];
   const sec = SECTORS.find(s => s.cat === cat);
   const fams = sec.fams.map(f => {
-    const n = ENT.filter(e => e.family === f).length;
+    const n = ENT.filter(e => truth(e).pile === f).length;
     return h('div', null, h('b', null, famShort(f)), ` · ${n} cards`);
   });
   const chunks = [...new Set(ENT.filter(e => catOf(e) === cat).map(e => e.chunk.split('/')[1]))].map(id => chunk31[id]);
@@ -301,7 +350,7 @@ function fillCentre(cat) {
     h('p', { class: 'def' }, C.def),
     h('div', { class: 'fams' }, fams.length ? fams : h('div', null, 'No reagent cards in the lexicon.'),
       h('div', { style: 'margin-top:4px' }, `Chunks ${chunks.map(ch => ch.id).join(', ')}: ${marks} audited marks`)),
-    h('div', { class: 'hint' }, isSmall() ? '(Drag to spin. Tap a pile.)' : '(Drag or scroll to spin the ring. Point at a pile to fan it.)'));
+    h('div', { class: 'hint' }, isPhone() ? '(Drag sideways to spin. Tap a card at the edge to bring its pile here; tap a back card to bring it forward.)' : isSmall() ? '(Drag to spin. Tap a pile.)' : '(Drag or scroll to spin the ring. Point at a pile to fan it.)'));
 }
 function bindRing() {
   const c = ringCtx, ring = c.ring;
@@ -316,7 +365,7 @@ function bindRing() {
   });
   ring.addEventListener('pointermove', ev => {
     if (!drag || ev.pointerId !== drag.id) return;
-    if (!drag.moved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 6) { drag.moved = true; ring.classList.add('spinning'); if (S.fanned) { S.fanned = null; } }
+    if (!drag.moved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 6) { drag.moved = true; ring.classList.add('spinning'); if (S.fanned) { S.fanned = null; } clearFocus(); }
     if (!drag.moved) return;
     let a = angleAt(ev.clientX, ev.clientY), d = a - drag.a;
     if (d > 180) d -= 360; if (d < -180) d += 360;
@@ -330,10 +379,16 @@ function bindRing() {
     const d = drag; drag = null;
     if (!d.moved) {
       ring.classList.remove('spinning');
-      if (d.card) {
+      if (d.card && d.card.classList.contains('fcard')) {
+        const id = d.card.dataset.id, pile = truth(byId[id]).pile;
+        if (+d.card.dataset.depth === 0) openEntry(id); else { S.front[pile] = id; renderFocus(); }
+      } else if (d.card && isPhone()) {
+        const pile = truth(byId[d.card.dataset.id]).pile;
+        const sl = c.slots.find(x => x.fam === pile); if (sl) snap(sl);
+      } else if (d.card) {
         const id = d.card.dataset.id, e = byId[id];
-        if (S.fanned === e.family || ev.pointerType === 'mouse') openEntry(id);
-        else { S.fanned = e.family; layoutRing(); }
+        if (S.fanned === truth(e).pile || ev.pointerType === 'mouse') openEntry(id);
+        else { S.fanned = truth(e).pile; layoutRing(); }
       } else if (S.fanned) { S.fanned = null; layoutRing(); }
       return;
     }
@@ -346,7 +401,7 @@ function bindRing() {
     if (ev.pointerType !== 'mouse' || drag) return;
     const card = ev.target.closest('.spec'); if (!card) return;
     clearTimeout(c.unfan);
-    const fam = byId[card.dataset.id].family;
+    const fam = truth(byId[card.dataset.id]).pile;
     if (S.fanned !== fam) { S.fanned = fam; layoutRing(); }
   });
   ring.addEventListener('pointerout', ev => {
@@ -360,6 +415,65 @@ function bindRing() {
     if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.dataset.id) { ev.preventDefault(); openEntry(ev.target.dataset.id); }
   });
 }
+/* Phone focus layer: the pile under the pointer, drawn large as a stack; back cards peek above the front one. */
+S.front = {};
+function pileAtPointer() {
+  const c = ringCtx; let hit = null;
+  c.slots.forEach(sl => { const d = ((-(sl.a) - S.rot) % 360 + 540) % 360 - 180; if (Math.abs(d) < c.slotDeg * 0.25) hit = sl; });
+  return hit;
+}
+function clearFocus() { const c = ringCtx; if (!c || c.focusPile == null) return; c.focusPile = null; c.focus.replaceChildren(); layoutRing(); }
+function setFocus() {
+  const c = ringCtx; if (!c || !isPhone()) return;
+  const sl = pileAtPointer();
+  c.focusPile = sl && sl.fam ? sl.fam : null;
+  renderFocus(); layoutRing();
+}
+function focusCard(e, fw) {
+  const card = h('div', { class: 'spec fcard', tabindex: '0', role: 'button', 'data-id': e.id, 'aria-label': `Specimen ${e.no}` });
+  card.style.setProperty('--cw', fw + 'px'); card.style.setProperty('--ch', 'auto');
+  card.append(h('div', { class: 'spec-top' }, h('span', { html: `No. ${e.no} · ${e.above}` }),
+    h('span', null, e.chunk.split('/')[1], e.differs && e.differs.length ? h('span', { class: 'ne' }, '≠') : null)));
+  card.append(rxnV(e, fw - 24, 250));
+  return card;
+}
+function rxnV(e, w, maxH) {
+  // vertical reaction: reactants, then a down arrow with the reagent, then products; one scale for all
+  const parse = s => { const m = s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/); return { s, w: +m[1], h: +m[2] }; };
+  const R = e.r.map(parse), P = e.p.map(parse);
+  const rowsH = (list, sc) => { let rows = [], cur = 0, hh = 0; list.forEach(m => { const mw = m.w * sc + (cur ? 14 : 0); if (cur && cur + mw > w) { rows.push(hh); cur = m.w * sc; hh = m.h * sc; } else { cur += mw; hh = Math.max(hh, m.h * sc); } }); rows.push(hh); return rows.reduce((a, b) => a + b, 0); };
+  let sc = Math.min(1.5, w / Math.max(...R.concat(P).map(m => m.w)));
+  for (let i = 0; i < 12 && rowsH(R, sc) + rowsH(P, sc) + 34 > maxH; i++) sc *= 0.92;
+  const mol = m => { const sp = h('span', { class: 'm', html: m.s }); const sv = sp.firstElementChild; sv.setAttribute('width', (m.w * sc).toFixed(1)); sv.setAttribute('height', (m.h * sc).toFixed(1)); return sp; };
+  const row = list => { const r = h('div', { class: 'vrow' }); list.forEach((m, i) => { if (i) r.append(h('span', { class: 'plus' }, '+')); r.append(mol(m)); }); return r; };
+  const arr = h('div', { class: 'varr' });
+  arr.insertAdjacentHTML('beforeend', '<svg width="10" height="26" viewBox="0 0 10 26"><path d="M5 1V24M1.5 18.5L5 24.5L8.5 18.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>');
+  arr.append(h('span', { class: 'lab', html: e.above }));
+  const box = h('div', { class: 'rxv' }, row(R), arr, row(P));
+  box._sc = sc;
+  return box;
+}
+function renderFocus() {
+  const c = ringCtx; if (!c) return;
+  c.focus.replaceChildren();
+  if (!c.focusPile) return;
+  const g = ringGeom();
+  const list = ENT.filter(e => truth(e).pile === c.focusPile);
+  const frontId = S.front[c.focusPile] && list.some(e => e.id === S.front[c.focusPile]) ? S.front[c.focusPile] : list[0].id;
+  const order = [frontId, ...list.map(e => e.id).filter(id => id !== frontId)]; // depth 0 = front
+  const fw = Math.min(g.W - 120, 270), step = 30, top0 = 132;
+  order.slice().reverse().forEach((id, k) => {
+    const depth = order.length - 1 - k;
+    const card = focusCard(byId[id], fw);
+    card.dataset.depth = depth;
+    const y = top0 + (order.length - 1 - depth) * step;
+    const jit = (hash01(id) - 0.5) * 2.4;
+    card.style.transform = `translate(${(g.W - fw) / 2}px, ${y}px) rotate(${jit.toFixed(2)}deg)`;
+    card.style.zIndex = 100 + (order.length - depth);
+    if (depth) card.classList.add('back');
+    c.focus.append(card);
+  });
+}
 function cancelAnim() { if (ringCtx && ringCtx.anim) { cancelAnimationFrame(ringCtx.anim); ringCtx.anim = null; } }
 function inertia(v) {
   const c = ringCtx;
@@ -369,20 +483,21 @@ function inertia(v) {
   };
   c.anim = requestAnimationFrame(step);
 }
-function snap() {
+function snap(target) {
   const c = ringCtx; if (!c) return;
-  // bring the nearest pile to the pointer
+  // bring the nearest pile (or the target pile) to the pointer
   let best = 0, bd = 1e9;
-  c.slots.forEach(s => { let d = ((-(s.a) - S.rot) % 360 + 540) % 360 - 180; if (Math.abs(d) < Math.abs(bd)) { bd = d; best = d; } });
+  clearFocus();
+  (target ? [target] : c.slots).forEach(s => { let d = ((-(s.a) - S.rot) % 360 + 540) % 360 - 180; if (Math.abs(d) < Math.abs(bd)) { bd = d; best = d; } });
   const from = S.rot, to = S.rot + best, t0 = performance.now();
   const step = now => {
     const k = Math.min(1, (now - t0) / 260), e = 1 - Math.pow(1 - k, 3);
     S.rot = from + (to - from) * e; layoutRing();
-    if (k < 1) c.anim = requestAnimationFrame(step); else { c.anim = null; c.ring.classList.remove('spinning'); saveRot(); }
+    if (k < 1) c.anim = requestAnimationFrame(step); else { c.anim = null; c.ring.classList.remove('spinning'); saveRot(); setFocus(); }
   };
   c.anim = requestAnimationFrame(step);
 }
-function saveRot() { try { localStorage.setItem('cabinet.rot', String(S.rot % 360)); } catch (_) {} }
+function saveRot() { try { localStorage.setItem('cabinet.rot2', String(S.rot % 360)); } catch (_) {} }
 function stopRing() { cancelAnim(); ringCtx = null; }
 
 /* =====================================================================
@@ -472,13 +587,14 @@ function slipEl(e, s) {
   const sl = h('div', { class: 'slip', 'data-id': e.id });
   sl.append(rxn(e, { w: isSmall() ? 130 : 132, h: isSmall() ? 34 : 42, max: 0.5, arrow: 12 }), h('div', { class: 'reag', html: e.above }));
   const res = s.checked && e.id in s.checked ? s.checked[e.id] : null;
-  const fm = FAM[e.family];
+  const fm = truth(e);
   if (res === true) {
-    sl.append(h('div', { class: 'mark' }, `✓ Right drawer: ${famShort(e.family)}. `, h('button', { type: 'button', onclick: ev => { ev.stopPropagation(); openEntry(e.id); } }, 'Open card')));
+    const inMain = s.cards[e.id].where === fm.cat;
+    sl.append(h('div', { class: 'mark' }, inMain ? `✓ Right drawer: ${famShort(fm.pile)}. ` : '✓ Accepted here. ', fm.also.length ? h('span', { class: 'either' }, eitherText(fm) + ' ') : null, h('button', { type: 'button', onclick: ev => { ev.stopPropagation(); openEntry(e.id); } }, 'Open card')));
   } else if (res === false) {
     sl.append(h('div', { class: 'note' },
-      h('span', null, 'Belongs in ', h('b', null, CAT[fm.cat].name), ` (${famShort(e.family)}). ${fm.why} `),
-      fm.unsure ? h('span', { class: 'unsure' }, fm.unsure) : null,
+      h('span', null, 'Belongs in ', h('b', null, CAT[fm.cat].name), ` (${famShort(fm.pile)}). ${fm.why} `),
+      fm.also.length ? h('span', { class: 'unsure' }, eitherText(fm)) : null,
       h('button', { type: 'button', onclick: ev => { ev.stopPropagation(); openEntry(e.id); } }, 'Open card')));
   }
   sl.addEventListener('pointerdown', ev => { if (ev.target.closest('button')) return; startDrag(ev, e.id, sl); });
@@ -486,7 +602,7 @@ function slipEl(e, s) {
 }
 function check() {
   const s = S.sort; const res = {};
-  s.hand.forEach(id => { const w = s.cards[id].where; if (w !== 'table') res[id] = catOf(byId[id]) === w; });
+  s.hand.forEach(id => { const w = s.cards[id].where; if (w !== 'table') { const t = truth(byId[id]); res[id] = t.cat === w || t.also.includes(w); } });
   s.checked = res;
   if (isSmall()) { const firstWrong = CATS.find(C => s.hand.some(id => s.cards[id].where === C.id && res[id] === false)); s.open = firstWrong ? firstWrong.id : null; }
   renderSortInPlace();
@@ -584,13 +700,15 @@ function renderSurface() {
 const BASIS = { notes: 'lecture notes', key: 'answer key', script: 'handwritten script' };
 function openEntry(id) {
   const e = byId[id];
-  const C = CAT[catOf(e)], fm = FAM[e.family];
+  const fm = truth(e), C = CAT[fm.cat];
   const small = isSmall();
   const sheetW = Math.min(760, window.innerWidth - 32);
   const sheet = h('article', { class: 'sheet entry' });
   sheet.append(h('div', { class: 'handle' }, h('span', null, `No. ${e.no} · ${e.chunk.replace('/', ' ')}`), h('span', null, small ? 'drag here' : 'drag to move, flick to throw')));
   sheet.append(h('h2', { html: e.name }));
-  sheet.append(h('p', { class: 'fam' }, h('b', null, famShort(e.family)), ` → ${C.name}`, fm.unsure ? ` (${fm.unsure})` : ''));
+  sheet.append(h('p', { class: 'fam' }, h('b', null, famShort(e.family)), ` → ${C.name}`,
+    fm.override ? ` (filed by mechanism, not by family: ${fm.why})` : (ENTRY[e.id] && ENTRY[e.id].why ? `. ${fm.why}` : ''),
+    fm.also.length ? h('span', { class: 'either' }, ' ' + eitherText(fm)) : null));
   sheet.append(rxn(e, { w: sheetW - (small ? 40 : 70), h: small ? 90 : 120, max: small ? 1.05 : 1.45, label: true, arrow: 70 }));
   const dl = h('dl');
   dl.append(h('dt', null, 'Reagent'), h('dd', { html: e.reagent }));
@@ -799,7 +917,7 @@ function route() {
 }
 let rt;
 window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (S.mod === 'cm2031' && S.view31 === 'ring' && ringCtx) { const sc = ringCtx; stage.replaceChildren(); renderRing(); } else if (overlay.hidden) render(); }, 120); });
-window.CABINET = { S, render, check, openEntry, openItem }; // for screenshots
+window.CABINET = { S, render, check, openEntry, openItem, focusCard, rxnV, truth, ENT }; // for screenshots
 window.addEventListener('hashchange', () => { if (!overlay.hidden) { overlay.hidden = true; overlay.replaceChildren(); } route(); });
 route();
 })();

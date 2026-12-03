@@ -65,6 +65,7 @@ sub, sup { font-size: 70%; line-height: 0; }
 .node .nm .sh { display: none; }
 .node .nm { font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; }
 .node small { display: block; font-family: var(--serif); font-size: 13.5px; font-style: italic; color: var(--ink-3); line-height: 1.3; }
+.node.src small, .node.snk small { display: none; }
 .node.src { justify-content: flex-end; text-align: right; }
 .node.snk { justify-content: flex-start; text-align: left; }
 .pin { flex: none; overflow: visible; }
@@ -182,9 +183,10 @@ sub, sup { font-size: 70%; line-height: 0; }
 .fnode { display: flex; flex-direction: column; gap: 2px; }
 .fnode .fl { font-size: 17px; }
 .fnode small { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
-.fnode.given { flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; width: 120px; }
-.fnode.given .fl { font-family: var(--mono); font-size: 12px; }
-.fnode.given small { flex-basis: 100%; }
+.fnode.given { width: 190px; gap: 4px; }
+.fnode.given .fl { font-family: var(--mono); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.fnode.given .gv { font-size: 16px; line-height: 1.45; }
+.nowrap { white-space: nowrap; }
 .inp { display: inline-flex; align-items: baseline; gap: 8px; }
 .inp input { font: 500 21px var(--mono); width: 7.5ch; border: 0; border-bottom: 1.5px solid var(--ink); background: transparent; color: var(--ink); padding: 2px 2px; outline: none; }
 .inp input:focus { border-bottom-color: var(--act); }
@@ -304,4 +306,53 @@ sub, sup { font-size: 70%; line-height: 0; }
   .neq dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .neq dt { padding-top: 6px; }
   .eside { padding-top: 0; }
+}
+
+/* focus section in the index (source/sink notes moved here) */
+.detail.focus h4 .pin { margin: 0 2px; }
+
+/* ---------- CM2041 on a phone: one row per chunk ---------- */
+.rowhead { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.35fr) 16px minmax(0, 1fr); gap: 0 4px; font-family: var(--mono); font-size: 12px; color: var(--ink-3); padding: 0 0 4px; border-bottom: 1px solid var(--ink); }
+.rowhead span:nth-child(2) { grid-column: 3; }
+.rowhead span:nth-child(3) { grid-column: 5; text-align: right; }
+.rband .band-lab { justify-content: flex-start; margin: 14px 0 2px; }
+.row { border-bottom: 1px dotted var(--hair); }
+.row-main { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.35fr) 16px minmax(0, 1fr); gap: 0 4px; align-items: center; width: 100%; padding: 9px 0; }
+.row-main .rg, .row-main .ra { font-family: var(--mono); font-size: 12px; line-height: 1.3; color: var(--ink-2); }
+.row-main .ra { text-align: right; }
+.row-main .rc { display: flex; align-items: flex-start; gap: 6px; }
+.row-main .rc .glyph { margin-top: 2px; }
+.row-main .rn .nm { display: block; font-size: 15px; line-height: 1.25; }
+.row-main .rn small { display: block; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+.row-main .ar path { stroke: var(--ink); stroke-width: 1.1; fill: none; }
+.row-main .ar .h { fill: var(--ink); stroke: none; }
+.row-main:hover .nm { color: var(--act); }
+.row-more { display: none; padding: 0 0 12px 0; font-size: 15.5px; }
+.row.open .row-more { display: block; }
+.row.open .row-main .nm { font-weight: 600; }
+.row-more p { margin: 0 0 6px; }
+.row-more .meta { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+
+@media (max-width: 760px) {
+  /* CM2031: lanes instead of bundled curves; faint base wires off */
+  .home .wires .base { display: none; }
+  .home[data-mod="cm2031"] .col.src { padding-bottom: 52px; }
+  .home[data-mod="cm2031"] .col.snk { padding-top: 64px; }
+  .home[data-mod="cm2031"] .col.snk::before { display: none; }
+  .home[data-mod="cm2031"] .col.snk::after { content: "↑ Sinks"; grid-column: 1 / -1; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-top: 4px; }
+  .home[data-mod="cm2031"] .mid { padding: 0 34px; }
+  .home[data-mod="cm2031"] .col .node .nm { font-size: 12px; }
+
+  /* practice: prompt first, the side column after the flow */
+  .practice { display: flex; flex-direction: column; }
+  .pmain { order: 1; }
+  .rail { order: 2; margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--hair); }
+  .fnode.given { width: auto; }
+  .fnode.given .gv { font-size: 15.5px; }
+}
+
+@media (min-width: 761px) {
+  .home[data-mod="cm2041"] .mid { gap: 2px; }
+  .home[data-mod="cm2041"] .fams { gap: 2px 10px; }
+  .home[data-mod="cm2041"] .band-lab { margin: 0 0 2px; }
 }

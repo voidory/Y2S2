@@ -271,7 +271,7 @@
           <h1><span class="code">${M.title}</span> ${esc(M.name)}</h1>
           <p class="how">${mod === 'cm2031'
             ? 'Point at a source or a sink: the arrows show where its electrons can go. Tap a crossing to open its entries.'
-            : 'Same grammar: on the left what a question gives, on the right what it asks for. The chunks are the arrows between. Size is marks.'}</p>
+            : 'Left: what a question gives. Right: what it asks for. The chunks are the arrows between; size is marks.'}</p>
         </div>
         <div class="board">
           <svg class="wires" aria-hidden="true"></svg><svg class="wires top" aria-hidden="true"></svg>
@@ -570,6 +570,7 @@
       r.hidden = was; r.dataset.t = t;
       $$('.more .quiet').forEach((x) => x.classList.toggle('on', !was && x === b));
       r.innerHTML = t === 'hint' ? `<p>${it.hint}</p>` : `<p>${it.worked}</p>`;
+      glueMath(r);
       draw();
     }));
     requestAnimationFrame(draw);
@@ -622,6 +623,7 @@
         d.innerHTML = `<div class="landing"><span class="pin"></span><b class="numv">${esc(raw)} ${it.unit}</b></div><div class="explain"><p>No slip I know gives this number.</p>${stepNote}<p class="meta">The worked example is below if you want it.</p></div>`;
       }
     }
+    glueMath(d);
     draw();
   }
 
