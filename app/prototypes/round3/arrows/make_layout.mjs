@@ -1,8 +1,11 @@
 // Freezes the Arrows map. Run once from this folder: node make_layout.mjs > layout.js
 // Rule (after hive plots: position by rule, not by force or taste):
 //  - middle axis: categories in DATA order, families in DATA order (codes A1, B1… as in round 2);
-//  - each source / sink sits at the marks-weighted mean height of the rows it connects, then the smallest
-//    shift that keeps labels apart (pool-adjacent-violators), so ribbons run as flat as they can;
+//  - each source / sink is ordered by the marks-weighted mean height of the rows it connects (barycentre);
+//  - then the order with the fewest ribbon crossings is taken (all orders are tried; ties go to the one
+//    closest to the barycentre order), so the rule is deterministic;
+//  - each node is placed at its barycentre, then the smallest shift that keeps labels apart in that order
+//    (pool-adjacent-violators), so ribbons run as flat as they can;
 //  - inside a node, ribbons are stacked in the order of the rows they go to, so they do not cross at the node.
 // Ribbon width = audited marks × k (min MINW). Only vertical positions are frozen; columns stretch with the window.
 import { readFileSync } from 'node:fs';
@@ -69,6 +72,24 @@ function build(mod, M) {
     const used = ids.filter((id) => fl(id).length);
     const ideal = used.map((id) => { const f = fl(id); const W = f.reduce((a, x) => a + x.marks, 0); return f.reduce((a, x) => a + rowY[x.fam] * x.marks, 0) / W; });
     const order = used.map((id, i) => ({ id, c: ideal[i], h: fl(id).reduce((a, x) => a + w(x.marks), 0) })).sort((a, b) => a.c - b.c);
+    // crossings between node a placed above node b: pairs of their rows that run the other way
+    const rowsOf = (id) => fl(id).map((x) => rowY[x.fam]);
+    const cross = (a, b) => { let n = 0; for (const ra of rowsOf(a)) for (const rb of rowsOf(b)) if (ra > rb) n++; return n; };
+    const total = (o) => { let n = 0; for (let i = 0; i < o.length; i++) for (let j = i + 1; j < o.length; j++) n += cross(o[i].id, o[j].id); return n; };
+    const before = total(order);
+    // every order of the nodes (at most 9 per axis): fewest crossings, ties to the order nearest the barycentre order
+    const n = order.length, C = order.map((a) => order.map((b) => (a === b ? 0 : cross(a.id, b.id))));
+    let best = null, bestX = Infinity, bestK = Infinity; const idx = [...Array(n).keys()], used2 = Array(n).fill(false), cur = [];
+    (function rec(x, k) {
+      if (x > bestX || (x === bestX && k >= bestK)) return;
+      if (cur.length === n) { best = cur.slice(); bestX = x; bestK = k; return; }
+      for (const i of idx) if (!used2[i]) {
+        let dx = 0, dk = 0; for (const j of cur) { dx += C[j][i]; if (j > i) dk++; }
+        used2[i] = true; cur.push(i); rec(x + dx, k + dk); cur.pop(); used2[i] = false;
+      }
+    })(0, 0);
+    order.splice(0, n, ...best.map((i) => order[i]));
+    process.stderr.write(`${mod} ${M.name} ${key}: ${order.map((o) => o.id).join(' ')} · crossings ${before} → ${total(order)}\n`);
     const gaps = order.slice(1).map((o, i) => Math.max(M.label, (o.h + order[i].h) / 2 + (side === 'R' ? 12 : 6)));
     const cs = place(order.map((o) => o.c), gaps, H);
     order.forEach((o, i) => {
@@ -91,10 +112,18 @@ function build(mod, M) {
   }
   return res;
 }
+// Row height is set per module so each map fills a 1440×900 screen: CM2041 has 17 rows and no heads,
+// CM2031 has 21 rows and 4 heads (it scrolls a little under the ticket; readable beats fitting).
 const METRIC = {
-  desk: { row: 23, head: 31, gap: 8, pad: 5, minw: 1.5, label: 28 },
-  phone: { row: 20, head: 0, gap: 12, pad: 5, minw: 1.2, label: 22 },
+  cm2031: {
+    desk: { row: 27, head: 34, gap: 12, pad: 6, minw: 1.5, label: 30 },
+    phone: { row: 20, head: 0, gap: 12, pad: 5, minw: 1.2, label: 22 },
+  },
+  cm2041: {
+    desk: { row: 36, head: 0, gap: 22, pad: 7, minw: 1.5, label: 34 },
+    phone: { row: 20, head: 0, gap: 12, pad: 5, minw: 1.2, label: 22 },
+  },
 };
 const out = {};
-for (const mod of ['cm2031', 'cm2041']) { out[mod] = {}; for (const [n, M] of Object.entries(METRIC)) out[mod][n] = build(mod, M); }
+for (const mod of ['cm2031', 'cm2041']) { out[mod] = {}; for (const [n, M] of Object.entries(METRIC[mod])) out[mod][n] = build(mod, { ...M, name: n }); }
 process.stdout.write('// Frozen Arrows map, generated once by make_layout.mjs. Do not regenerate casually: positions are memory places.\nwindow.LAYOUT = ' + JSON.stringify(out) + ';\n');

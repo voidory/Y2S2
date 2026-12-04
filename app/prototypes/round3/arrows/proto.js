@@ -191,6 +191,12 @@
     if (!u.q) return `${u.name}: no questions yet, ${u.marks} marks in the audit`;
     return `${u.name}: ${u.q} question${u.q === 1 ? '' : 's'}, ${p.seen ? 'mastery ' + pct(p.m) + ', ' + p.n + ' attempts' : 'not practised yet'}`;
   }
+  function slipText(mod, u) {
+    const p = pr(mod, u.id);
+    if (mod !== 'cm2041' || !p.slip) return '';
+    for (const id of u.items) { const s = itemById[id].slips.find((x) => x.id === p.slip); if (s) return s.label; }
+    return '';
+  }
   function slipLabel(mod, u) {
     const p = pr(mod, u.id);
     if (mod !== 'cm2041' || !p.slip) return '';
@@ -253,7 +259,7 @@
       aria-pressed="${on}"${empty ? ' aria-disabled="true"' : ''} aria-label="${esc(unitLabel(mod, u))}">
       <span class="code">${u.code}</span>
       <span class="fn">${ts(u.name)}<span class="delta"></span></span>
-      <span class="fa">${ts(u.arrow)}${slipLabel(mod, u)}</span>
+      <span class="fa">${ts(u.arrow)}${slipLabel(mod, u)}</span>${cls === 'fam' && pr(mod, u.id).slip && mod === 'cm2041' ? `<span class="fsl">${SVG.slip} open slip</span>` : ''}
       ${empty ? `<span class="nyet">no questions yet<span class="sep"> · </span><span class="nm">${u.marks} marks</span></span>` : `${ticks(p)}${ring(p)}<span class="cnt">${u.q} q</span>`}
     </button>`;
   }
@@ -268,7 +274,7 @@
       if (r.t === 'h') return catHTML(mod, M[mod].gById[r.g], r.y, r.h);
       const u = U(mod, r.id);
       if (ph) { const p = pr(mod, u.id), on = S.sel[mod].has(u.id); return `<button type="button" class="pc${u.q ? '' : ' empty'}${on ? ' on' : ''}" data-act="unit" data-u="${u.id}" style="top:${r.y}px;--m:${p.m}" aria-pressed="${on}"${u.q ? '' : ' aria-disabled="true"'} aria-label="${esc(unitLabel(mod, u))}">${u.code}</button>`; }
-      return `<div class="slot" style="top:${r.y}px">${famHTML(mod, u)}</div>`;
+      return `<div class="slot" style="top:${r.y}px;height:${r.h}px">${famHTML(mod, u)}</div>`;
     }).join('');
   }
   function listHTML() { // phone: the families with their names, under the map
@@ -357,9 +363,9 @@
 
   /* ------------------------------------------------------------------ hover: light up what an element connects, and say it */
   let readT = 0;
-  function read(t) {
+  function read(t, html) { // html: already safe markup (slip labels carry rendered maths)
     const r = $('#read'); if (!r) return;
-    r.innerHTML = t ? ts(t) : (S.view === 'results' ? '' : esc(defaultRead()));
+    r.innerHTML = html || (t ? ts(t) : (S.view === 'results' ? '' : esc(defaultRead())));
     clearTimeout(readT); if (phone() && t) readT = setTimeout(() => { r.innerHTML = ''; }, 3200); // on a phone it is a passing note over the map
   }
   function defaultRead() {
@@ -373,8 +379,10 @@
     if (el.matches('.cat')) { const g = mm.gById[el.dataset.g]; return { ids: g.units.map((u) => u.id), t: `${g.name}${g.arrow ? ': ' + g.arrow : ''} · ${g.marks} marks. Tap to take every ${mm.unitWord} in it with questions.` }; }
     const uid = el.dataset.u; if (!uid) return null;
     const u = U(mod, uid), src = u.src.map((s) => mm.srcById[s].name).join(' and '), snk = u.snk ? mm.snkById[u.snk].name : null;
-    const path = mod === 'cm2031' ? (u.src.length || snk ? `${src || 'no outside source'} → ${snk || 'no sink'}` : u.arrow) : `${mm.gById[u.g].name} → ${u.arrow}`;
-    return { ids: [uid], t: `${u.name}: ${path} · ${u.marks} marks · ${u.q ? `${u.q} question${u.q === 1 ? '' : 's'}` : 'no questions yet'}.${u.read ? ' ' + u.read : ''}` };
+    const path = mod === 'cm2031' ? u.arrow : `${mm.gById[u.g].name} → ${u.arrow}`;
+    const sl = slipText(mod, u);
+    const t = `${u.name}: ${path} · ${u.marks} marks · ${u.q ? `${u.q} question${u.q === 1 ? '' : 's'}` : 'no questions yet'}.${u.read ? ' ' + u.read : ''}`;
+    return { ids: [uid], t, html: sl ? `${ts(t)} <span class="rsl">${SVG.slip} open slip: ${sl}</span>` : null };
   }
   function lightUp(ids) {
     const sh = $('#sheet'), ix = $('#index'); if (!sh) return;
@@ -390,7 +398,7 @@
     if (el === hovEl) return; hovEl = el;
     const r = relOf(el);
     if (!r) { lightUp(S.view === 'results' && S.results ? [...new Set(S.results.qs.map((q) => q.u))] : null); read(''); return; }
-    lightUp(r.ids); read(r.t);
+    lightUp(r.ids); read(r.t, r.html);
   }
 
   /* ------------------------------------------------------------------ selection */
