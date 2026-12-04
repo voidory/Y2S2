@@ -458,6 +458,7 @@
   function toggleEnd(side, id) {
     const x = (side === 'src' ? M[S.mod].srcById : M[S.mod].snkById)[id];
     toggleSet(x.units, `everything ${side === 'src' ? 'from' : 'into'} ${x.name}`, $(`.end[data-side="${side}"][data-id="${CSS.escape(id)}"]`));
+    if (side === 'src') ghostHint(id); // on touch the first tap is the first time a source is met
   }
   const pairIds = (a, b) => M[S.mod].order.filter((id) => { const u = U(S.mod, id); return u.src.includes(a) && u.snk === b; });
   function afterSel() {
@@ -479,6 +480,28 @@
     const lift = clamp(d * 0.34, 30, 300), cx = (x0 + x1) / 2 + (dy / d) * lift * (dx >= 0 ? 1 : -1), cy = (y0 + y1) / 2 - Math.abs(dx / d) * lift;
     const c = curly(x0, y0, cx, cy, x1, y1, 13);
     lv.innerHTML = `<g class="la${snapped ? ' snap' : ''}">${c.replace('class="cv"', 'class="halo"').replace(/<path class="hd"[^>]*>/, '')}${c}</g>`;
+  }
+  // First time a source is pointed at (or tapped, on touch): ghost arrows from it towards its sinks, once per browser.
+  function ghostHint(id) {
+    if (store.get('hinted', false) || drag) return;
+    const lv = $('#draw'), mm = M[S.mod], x = mm.srcById[id]; if (!lv || !x) return;
+    store.set('hinted', true);
+    const snks = [...new Set(x.units.map((u) => U(S.mod, u).snk).filter((k) => k && LY().snk[k]))];
+    const to = S.mod === 'cm2031' ? 'a sink' : 'a kind of question';
+    read(`Drag from here to ${to} to take that pair. Tap to take everything from ${x.name}.`);
+    if (!snks.length) return;
+    const p0 = nodePt('src', id);
+    const arcs = snks.map((k) => { const p1 = nodePt('snk', k), dx = p1[0] - p0[0], dy = p1[1] - p0[1], d = Math.hypot(dx, dy) || 1, lift = clamp(d * 0.22, 24, 140);
+      return curly(p0[0], p0[1], (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - lift, p1[0], p1[1], 11); });
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'gh');
+    g.innerHTML = arcs.map((c) => c.replace('class="cv"', 'class="halo"').replace(/<path class="hd"[^>]*>/, '')).join('') + arcs.join('');
+    lv.appendChild(g);
+    const gone = () => { if (g.isConnected) g.parentNode.removeChild(g); };
+    if (reduced()) { setTimeout(gone, 3200); return; }
+    $$('.cv, .halo', g).forEach((p, i) => { const L = p.getTotalLength(), j = i % arcs.length;
+      p.style.strokeDasharray = `${L} ${L}`; p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 900, delay: 120 * j, easing: EASE, fill: 'backwards' }); });
+    $$('.hd', g).forEach((h, j) => h.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 120 * j + 820, fill: 'backwards' }));
+    g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, delay: 2600 + 120 * arcs.length, fill: 'forwards' }).onfinish = gone;
   }
   function pointerDown(e) {
     if (S.view === 'q' || e.button > 0) return;
@@ -715,7 +738,8 @@
     setWheel((cur + 2) % ORD.length, true); wheel.offsetWidth; setWheel((cur + 1) % ORD.length); setTimeout(() => setWheel(ORD.findIndex((o) => o.id === S.order)), reduced() ? 0 : 90);
     if (!reduced()) wheel.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
     btn.setAttribute('aria-expanded', 'true');
-    wheel.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) { choose(+li.dataset.i); setTimeout(closeWheel, reduced() ? 0 : 380); } });
+    wheel.addEventListener('click', (e) => { // hit-test by the drawn rows: in the 3D drum the front word's box swallows clicks meant for its neighbours (fix from Lines)
+      const li = (e.clientY && $$('li', wheel).find((l) => { const r = l.getBoundingClientRect(); return +l.style.opacity > 0.1 && e.clientY >= r.top && e.clientY < r.bottom; })) || e.target.closest('li'); if (li) { choose(+li.dataset.i); setTimeout(closeWheel, reduced() ? 0 : 380); } });
     wheel.addEventListener('wheel', (e) => { e.preventDefault(); choose(ORD.findIndex((o) => o.id === S.order) + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
     wheel.addEventListener('keydown', (e) => {
       const i = ORD.findIndex((o) => o.id === S.order);
@@ -1148,7 +1172,7 @@
     renderIndex(true);
   }));
   const ixEl = $('#index');
-  ixEl.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') hover(e.target.closest('.end, .cat, .fam, .pc, .ru, .rb')); });
+  ixEl.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const t = e.target.closest('.end, .cat, .fam, .pc, .ru, .rb'); hover(t); if (t && t.matches('.end.src')) ghostHint(t.dataset.id); });
   ixEl.addEventListener('pointerleave', () => hover(null));
   ixEl.addEventListener('focusin', (e) => { if (!phone() && e.target.matches(':focus-visible')) hover(e.target.closest('.end, .cat, .fam, .pc, .ru')); });
   ixEl.addEventListener('pointerdown', pointerDown);

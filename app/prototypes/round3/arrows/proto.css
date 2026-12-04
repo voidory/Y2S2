@@ -117,6 +117,9 @@ sub, sup { font-size: .68em; line-height: 0; }
 .la .cv { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 6 5; }
 .la .halo { fill: none; stroke: var(--bone); stroke-width: 9; stroke-linecap: round; }
 .la.snap .cv { stroke-dasharray: none; stroke-width: 3; }
+.gh .cv { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+.gh .halo { fill: none; stroke: var(--bone); stroke-width: 6; stroke-linecap: round; }
+.gh .hd { fill: var(--ink); }
 .la .hd { fill: var(--ink); stroke: var(--bone); stroke-width: 2; paint-order: stroke; }
 .index.drawing { cursor: crosshair; user-select: none; }
 
