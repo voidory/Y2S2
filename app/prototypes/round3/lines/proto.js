@@ -229,7 +229,7 @@
   /* ------------------------------------------------------------------ the map: network (wide screens) */
   // Geometry scales to the window; labels keep their px size (station names 15 px). collide.cjs checks the frozen
   // layout down to scale 0.78, so below that (about 1000 px wide, or a short window) the straightened strips take over.
-  const DOCK = 196, LEG = 34; // room kept for the dock at its tallest, and for the legend row under the network
+  const DOCK = 196, LEG = 44; // room kept for the dock at its tallest, and for the legend row under the network
   const netScale = (w, h, top) => { const L = M[S.mod].lay; return Math.min((w - 48) / L.W, (h - top - DOCK - 12 - LEG) / L.H, 1.6); };
   const mode = () => (innerWidth >= 984 && netScale(innerWidth - 56, innerHeight, 44) >= 0.78 ? 'net' : 'strip');
   function stnG(u, p, L, cx, cy, ang, act) {

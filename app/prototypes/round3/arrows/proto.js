@@ -259,7 +259,7 @@
       aria-pressed="${on}"${empty ? ' aria-disabled="true"' : ''} aria-label="${esc(unitLabel(mod, u))}">
       <span class="code">${u.code}</span>
       <span class="fn">${ts(u.name)}<span class="delta"></span></span>
-      <span class="fa">${ts(u.arrow)}${slipLabel(mod, u)}</span>${cls === 'fam' && pr(mod, u.id).slip && mod === 'cm2041' ? `<span class="fsl">${SVG.slip} open slip</span>` : ''}
+      <span class="fa">${ts(u.arrow)}${slipLabel(mod, u)}</span>${cls === 'fam' && pr(mod, u.id).slip && mod === 'cm2041' ? `<span class="fsl" title="Open slip">${SVG.slip}</span>` : ''}
       ${empty ? `<span class="nyet">no questions yet<span class="sep"> · </span><span class="nm">${u.marks} marks</span></span>` : `${ticks(p)}${ring(p)}<span class="cnt">${u.q} q</span>`}
     </button>`;
   }

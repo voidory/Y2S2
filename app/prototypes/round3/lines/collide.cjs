@@ -1,6 +1,6 @@
 // Label collisions on the frozen network, measured in the browser (labels are px-sized text, so only real font
 // metrics will do). For each window size and module it renders the built file, then puts every station in its widest
-// state: mastery 1 (weight 900) and a full row of stop numbers. Then it checks:
+// state: mastery 1 (weight 900). (Network labels carry no stop numbers: those are on the journey strip.) Then it checks:
 //   (a second pass adds a results delta, +0.10, beside every station with questions)
 //   - label boxes against each other (station labels, ring labels, line names, letter bullets);
 //   - label boxes against the drawing (line segments, connectors, capsules, rings);

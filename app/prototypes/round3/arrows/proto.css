@@ -158,6 +158,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 .mid .fam .fa { display: none; }
 .fam .fsl { grid-column: 3; font-size: var(--t1); color: var(--ink); white-space: nowrap; }
 .fam.on .fsl { color: var(--bone); }
+.plist .fsl { display: none; }
 .fam .nyet { grid-column: 3 / 7; }
 .fam .fa { font-size: var(--t1); color: var(--grey); --m: .25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fam .fa .slip { color: var(--ink); margin-left: var(--sp2); }
@@ -251,7 +252,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 
 /* ------------------------------------------------------------------ outline (navigator, open) */
 .outline {
-  grid-area: 1 / 1 / 3 / 2; justify-self: start; width: min(440px, 100%); z-index: 4;
+  grid-area: 1 / 1 / 3 / 2; justify-self: start; width: min(440px, 100%); z-index: 8; /* above the sticky axis heads (5) and the top bar (6) */
   background: var(--bone); border-right: 1px solid var(--ink); overflow-y: auto; padding: var(--sp4) 0 var(--sp6);
 }
 .outline[hidden] { display: none; }
@@ -530,7 +531,7 @@ sub, sup { font-size: .68em; line-height: 0; }
   .heads .h2 { left: calc(var(--xt) + 14px); }
   .end { font-size: var(--t2); font-stretch: 88%; padding: 3px 0; }
   .mid > * { width: calc(var(--xm1) - var(--xm0)); }
-  .outline { grid-area: 1 / 1 / 3 / 2; width: 100%; border-right: 0; z-index: 7; }
+  .outline { grid-area: 1 / 1 / 3 / 2; width: 100%; border-right: 0; z-index: 8; }
   .plist .cat { width: 100%; padding: 0 var(--gut); grid-template-columns: 26px auto minmax(0, 1fr); }
   .plist .cat .gly { display: none; }
   .plist .cat .cn { font-stretch: calc(50% + 62% * var(--wd)); min-width: 0; overflow: hidden; text-overflow: ellipsis; }

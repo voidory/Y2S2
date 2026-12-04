@@ -188,7 +188,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 .st .delta, .sr .delta { font-family: var(--mono); font-size: 11px; font-weight: 600; margin-left: 4px; opacity: 0; }
 .delta.show { opacity: 1; transition: opacity var(--mid) var(--ease); }
 .xl { font-size: var(--t1); line-height: 1.2; padding: 1px 5px; white-space: nowrap; display: flex; gap: 6px; align-items: baseline; }
-.labs .xl { white-space: normal; max-width: 90px; flex-wrap: wrap; column-gap: 6px; row-gap: 0; } /* ring labels wrap to two lines on the network */
+.labs .xl { white-space: normal; max-width: 100px; flex-wrap: wrap; column-gap: 6px; row-gap: 0; } /* ring labels wrap to two lines on the network */
 .xl .stops { font-family: var(--mono); font-size: 11px; font-weight: 600; }
 .xl:hover, .xl.hov { text-decoration: underline; text-underline-offset: .18em; }
 .xl.on { background: var(--ink); color: var(--bone); }
@@ -201,7 +201,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 .legend .lc.d { stroke: var(--grey); stroke-dasharray: 3 2.6; }
 .legend .lf { fill: var(--grey); }
 .legend .lr { fill: var(--bone); stroke: var(--ink); stroke-width: 2.2; }
-.legend .lq { margin-left: auto; color: var(--grey); }
+.legend .lq { color: var(--grey); }
 body.dragging, body.dragging * { user-select: none; cursor: grabbing !important; }
 
 /* readout: one line of facts for what is under the pointer */
