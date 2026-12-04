@@ -1,5 +1,5 @@
 /* Index: the course as living type.
-   Category width = audited marks. Family weight = mastery (hairline when untouched, black when mastered).
+   Category width = audited marks. Family weight = mastery (wght 300 when untouched, 900 when mastered).
    Everything shown comes from window.DATA; progress is DATA.sample (made up) plus answers given on this page. */
 (function () {
   'use strict';

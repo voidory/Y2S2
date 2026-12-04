@@ -675,6 +675,10 @@ sub, sup { font-size: .68em; line-height: 0; }
   .bh .run .ru { display: inline; }
 }
 .qin:focus, .qin:focus-visible { outline: none; }
+@media (max-width: 760px) {
+  /* outlined type only at ≥36 px; on phone "Which pattern?" is solid graphite */
+  .qhead .fn.hide { color: var(--grey); -webkit-text-stroke: 0; font-weight: 300; }
+}
 
 </style>
 </head>
@@ -705,7 +709,7 @@ window.DATA = {"note":"Round-2 prototype data. Real content from app/content via
 </script>
 <script>
 /* Index: the course as living type.
-   Category width = audited marks. Family weight = mastery (hairline when untouched, black when mastered).
+   Category width = audited marks. Family weight = mastery (wght 300 when untouched, 900 when mastered).
    Everything shown comes from window.DATA; progress is DATA.sample (made up) plus answers given on this page. */
 (function () {
   'use strict';

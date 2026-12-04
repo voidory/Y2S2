@@ -5,8 +5,9 @@ Open `../index.html` (one self-contained file, works offline). Source: `index.ht
 ## What it is
 The home screen is one full-bleed typographic index of the chunk hierarchy. The type carries the data, with one rule throughout:
 - **Width = marks.** A category's `font-stretch` is its audited marks ÷ the largest category's. "Outside the four" (233) and "π electrophiles" (221) are the widest words, "Acid–base" (44) the narrowest. CM2041 uses its areas the same way.
-- **Weight = mastery.** Every family, category, rail letter and queue cell is set at `wght = 100 + 800 × m`. Untouched families are hairlines. The run-on lines use a floor of 200 so they stay readable at 18 px.
-- **Empty families** (marks but no questions) are set as outlined type with "no questions yet · N marks". They cannot be selected: tapping one shakes it and says why.
+- **Weight = mastery.** Every family, category, rail letter and queue cell is set at `wght = 300 + 600 × m`, in ink. An untouched family is a light (300) but plainly readable ink row. Its rendered stroke core measures 16:1 against bone at 36 px and 13:1 at 19 px on phone (`contrast.cjs` checks this from screenshots).
+- **Empty families** (marks but no questions) are set solid in graphite at wght 300, condensed (wdth 66–68 %), with "no questions yet · N marks". They have no hover and no inversion, and tapping one shakes it and says why. So empty means graphite and narrow, while untouched means ink at normal width.
+  - Outlined type is used only once, for the "Which pattern?" header at 60 px on desktop. On phone that header is solid graphite.
 
 ### How it works
 - Category bands are in a fixed order (A–E, as in the data; T/K/S on CM2041), and so are their families. The letters are also the A–E keys of the "name the pattern" question.
@@ -21,7 +22,8 @@ The home screen is one full-bleed typographic index of the chunk hierarchy. The 
   - Arrow keys move through categories and rows; Space toggles.
 - **The ticket** is one sentence of large type at the bottom, for example "Enolates and Nu → C=O · 10 questions of 16 · interleaved · Start".
   - "10" is a slider: drag sideways, or use the arrow keys or a click. It steps through 5 / 10 / 20 / all, and a small scale shows while you drag.
-  - "interleaved" opens a drum of the five orderings, each with a short note. It loops, so there are always two orderings above and two below.
+  - "interleaved" opens a drum of the five orderings, each with a short note. It loops, so there are always two orderings above and two below. The drum is set inverted (ink ground, bone text, like a selection) with no border. It sits above the word, aligned to the word's left edge and clamped to the viewport, on both desktop and phone.
+  - When every selected family is in one category and the session includes pattern questions, a line of ink text under the sentence says: "Pattern questions will all be <category> — add another category to make them a real choice."
   - Start is the only use of vermilion on the page. "clear" empties the selection.
 - **The queue strip** above the ticket shows the first questions in session order: number, family code, family name at its weight, and kind. When the ordering or the selection changes, the cells move to their new places (FLIP).
 - **The outline rail** (the navigator) is the left column:
@@ -62,10 +64,12 @@ The home screen is one full-bleed typographic index of the chunk hierarchy. The 
 
 ## Checks (built file, all non-file requests aborted)
 - 1440×900 and 390×844: no console errors, no external requests, no horizontal overflow in any state (the script measures every screenshot).
-- Contrast (`contrast.cjs`): ink/bone 16.2, graphite/bone 4.9, bone on vermilion 5.3, ash on ink 7.4. Focus rings: vermilion on bone 5.3, on ink 3.0 (non-text).
+- Contrast (`contrast.cjs`): ink/bone 16.2, graphite/bone 5.7, bone on vermilion 5.3, ash on ink 7.4. Focus rings: vermilion on bone 5.3, on ink 3.0 (non-text).
+  - It also renders the lightest type and measures the stroke core: untouched row 16.2 (desktop) and 13.0 (phone); squeezed line 15.6; empty row 5.7 (desktop) and 5.0 (phone).
 - Reduced motion: morphs, sweeps, FLIP, drawing and the entrance are skipped. A keyboard-only run (arrows, Space, Start, 1/2/A–E, Enter, Esc) completes with no errors.
 - Screenshots in `shots/`, with the prefix `d-` (1440×900) or `p-` (390×844):
   - home-cm2031, home-cm2041;
+  - selected-one-category (shows the warning line);
   - selected (group selected, builder showing);
   - ordering-wheel, navigator;
   - q-predict, q-predict-answered;
@@ -76,9 +80,12 @@ The home screen is one full-bleed typographic index of the chunk hierarchy. The 
 
 ## Known weaknesses
 - **Weight changes cause layout.** Animating `font-weight`/`font-stretch` (through registered custom properties) reflows the text. It is cheap here (a few dozen elements, in fixed grid columns), but it is not transform-only as the brief prefers. On a slow phone the entrance (all bands at once) may stutter.
-- **Hairline legibility.** Unseen families at weight 100–200 are faint by design. Outlined empty names are a graphic: the readable text is "no questions yet · N marks" beside them. Some users may read hairline as disabled rather than not yet practised.
-- **Pattern questions in a one-category session are trivial.** If you select only π nucleophiles, the answer is nearly always B. The design does not warn about this. A real version should mix categories, or hide the selection while pattern questions run.
+- **Weight range.** With the range now 300–900, the difference between little and no mastery is subtler than with hairlines. The ticks and due ring carry it too.
+- **Pattern questions in a one-category session are trivial.** The ticket now warns about this, but it does not stop you.
 - **Wide or tall reactions.** Some (Michael, multi-reactant) push the A–E list below the fold at 1440×900. After you answer, the view scrolls the choices above the feedback block.
 - **CM2041** has only two items (T1, T4). Its sessions are one or two questions long, so the ordering and length controls do little there.
-- **Phone.** The squeezed runs wrap to two or three lines, and the open band's rows are 24 px. The wheel is positioned over the sentence rather than anchored to the word. Results text on phone drops the rule line to fit.
-- **The wheel is a bordered popup.** It is the one boxed element besides the dashed product box and the keycaps.
+- **Phone.**
+  - Squeezed bands are cut to one line, ending in an ellipsis. Families hidden by the cut are reached by opening the band or the outline.
+  - The wheel sits above the word, but it covers the first line of the sentence while it is open, because "interleaved" wraps to the second line.
+  - Results text on phone drops the rule line to fit.
+- Graphite was darkened from #6b665c to #615c53 (5.7:1). At #6b665c, empty rows at wght 300 on phone rendered at 4.3:1.

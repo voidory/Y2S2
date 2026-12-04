@@ -573,3 +573,7 @@ sub, sup { font-size: .68em; line-height: 0; }
   .bh .run .ru { display: inline; }
 }
 .qin:focus, .qin:focus-visible { outline: none; }
+@media (max-width: 760px) {
+  /* outlined type only at ≥36 px; on phone "Which pattern?" is solid graphite */
+  .qhead .fn.hide { color: var(--grey); -webkit-text-stroke: 0; font-weight: 300; }
+}
