@@ -296,7 +296,7 @@
   function renderIndex(entrance) {
     const ix = $('#index'), mod = S.mod, L = LY();
     ix.innerHTML = `<div class="heads" id="heads">${headsHTML()}</div><div class="sheet" id="sheet" style="height:${L.H}px">
-      <svg class="flows" id="flows" xmlns="${NS}"></svg><div class="ends">${endsHTML('src')}${endsHTML('snk')}</div><div class="mid">${midHTML()}</div><svg class="live" id="live" aria-hidden="true"></svg></div>
+      <svg class="flows" id="flows" xmlns="${NS}"></svg><div class="ends">${endsHTML('src')}${endsHTML('snk')}</div><div class="mid">${midHTML()}</div><svg class="live" id="draw" aria-hidden="true"></svg></div>
       ${phone() ? listHTML() : ''}${offHTML()}<div class="endpad"></div>`;
     ix.classList.toggle('m41', mod === 'cm2041');
     S.metric = metric();
@@ -325,7 +325,7 @@
     for (const [id, n] of Object.entries(L.src)) nodes += `<rect class="nb" data-end="src:${esc(id)}" x="${f1(X.xs - 3)}" y="${f1(n.cy - Math.max(n.h, 3) / 2)}" width="3" height="${f1(Math.max(n.h, 3))}"/>`;
     for (const [id, n] of Object.entries(L.snk)) { const h = n.h + 6, l = wedgeLen(n.h); nodes += `<path class="wg" data-end="snk:${esc(id)}" d="M${f1(X.xt)} ${f1(n.cy - h / 2)}L${f1(X.xt + l)} ${f1(n.cy)}L${f1(X.xt)} ${f1(n.cy + h / 2)}Z"/>`; }
     sv.innerHTML = `<defs>${defs}<clipPath id="reveal"><rect id="revealr" x="0" y="-2" width="${X.W}" height="${L.H + 4}"/></clipPath></defs><g class="rbs">${body}</g><g class="nodes">${nodes}</g>`;
-    const lv = $('#live'); lv.setAttribute('viewBox', `0 0 ${X.W} ${L.H}`); lv.setAttribute('width', X.W); lv.setAttribute('height', L.H);
+    const lv = $('#draw'); lv.setAttribute('viewBox', `0 0 ${X.W} ${L.H}`); lv.setAttribute('width', X.W); lv.setAttribute('height', L.H);
   }
   // mastery ink: set or tween the two clip rects of a family
   function setInk(uid, m) {
@@ -474,7 +474,7 @@
   const sheetPt = (e) => { const r = $('#sheet').getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   function nodePt(side, id) { const n = LY()[side][id], X = S.x; return side === 'src' ? [X.xs + 2, n.cy] : [X.xt + wedgeLen(n.h) + 2, n.cy]; }
   function liveArrow(p0, p1, snapped) {
-    const lv = $('#live'); if (!lv) return;
+    const lv = $('#draw'); if (!lv) return;
     const [x0, y0] = p0, [x1, y1] = p1, dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy) || 1;
     const lift = clamp(d * 0.34, 30, 300), cx = (x0 + x1) / 2 + (dy / d) * lift * (dx >= 0 ? 1 : -1), cy = (y0 + y1) / 2 - Math.abs(dx / d) * lift;
     const c = curly(x0, y0, cx, cy, x1, y1, 13);
@@ -523,7 +523,7 @@
     if (!d.moved) return;
     noClick = true; setTimeout(() => { noClick = false; }, 60);
     if (d.k === 'paint') { afterSel(); say(ticketText()); hovEl = null; return; }
-    const lv = $('#live');
+    const lv = $('#draw');
     if (d.target) {
       const srcId = d.side === 'src' ? d.id : d.target, snkId = d.side === 'src' ? d.target : d.id, mm = M[S.mod];
       const ids = pairIds(srcId, snkId);
@@ -1154,7 +1154,7 @@
   ixEl.addEventListener('pointerdown', pointerDown);
   addEventListener('pointermove', pointerMove);
   addEventListener('pointerup', pointerUp);
-  addEventListener('pointercancel', () => { if (drag) { drag = null; $('#index').classList.remove('drawing'); const lv = $('#live'); if (lv) lv.innerHTML = ''; lightUp(null); } });
+  addEventListener('pointercancel', () => { if (drag) { drag = null; $('#index').classList.remove('drawing'); const lv = $('#draw'); if (lv) lv.innerHTML = ''; lightUp(null); } });
   let rz = 0;
   addEventListener('resize', () => {
     clearTimeout(rz); rz = setTimeout(() => {
