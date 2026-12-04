@@ -630,6 +630,9 @@ body.dragging, body.dragging * { user-select: none; cursor: grabbing !important;
   .qhead .fn.hide { color: var(--grey); -webkit-text-stroke: 0; font-weight: 300; }
 }
 .lname[data-al="r"] { align-items: flex-end; text-align: right; }
+/* On the network, line names follow --t5 but shrink with the map below scale 1 (a wide, short window gives a large --t5
+   with a small map); collide.cjs found σ electrophiles and Outside the four touching at 1280 × 700 without this. */
+.labs .lname .n { font-size: min(var(--t5), calc(var(--s) * 36px)); }
 .labs { pointer-events: none; }
 .labs > button { pointer-events: auto; }
 .net, .tk, .strips .sr { -webkit-user-select: none; user-select: none; }

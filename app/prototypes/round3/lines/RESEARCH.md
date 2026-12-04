@@ -15,7 +15,8 @@ unless a page is marked "read"; nothing below goes beyond what those pages say.
   [Wu, Niedermann, Takahashi, Roberts & Nöllenburg 2020 survey](https://www.ac.tuwien.ac.at/files/pub/metromapsurvey-2020.pdf)).
   Hard constraints: octilinearity, preserved topology; soft: few bends, balanced spacing; labels must not cross lines.
   *Gives:* the checks `make_layout.mjs` runs on the frozen layout (segments octilinear, capsules never on a bend, no
-  capsule overlaps, order kept). Label collisions were checked by eye in the shots, not by code.
+  capsule overlaps, order kept). Labels must not cross lines is checked by code too, in the browser: `collide.cjs`
+  measures every label box against the others and against the drawn lines at nine window sizes.
 - **Roberts on octilinearity** ([Roberts et al., IJHCS 2013](https://openresearch.lsbu.ac.uk/download/ea4a7320b1c525cbe421b447da9b1cd37904d8951bd92d1a5ee36393fd8a5aca/862003/Roberts_etal_IJHCS_2013.pdf)):
   a curvilinear Paris map gave faster journey planning than the official octilinear one, and preference did not track
   performance. *Gives:* a warning. Octilinear is not automatically more usable; what helps is few bends and simple
@@ -54,8 +55,10 @@ unless a page is marked "read"; nothing below goes beyond what those pages say.
   joined to its home station. There are four (NaBH₄/LiAlH₄, haloform, diazotisation, Balz–Schiemann), so the map has
   four transfers, not a web. Diazonium salts touches three lines. That is the same bridge effect Galloway et al.
   measured, and it is shown here, not computed.
-- **Memorisation.** Each family has one fixed place (letter + position: B6, C1). The station order is meaningful
-  (from the C=O outwards; SN2 → SN1 → elimination), so the line works as a mnemonic sequence (Claude's provisional
-  order, in `tags.js`). Positions are computed once and frozen, so the picture stays the same between sessions.
+- **Memorisation.** Each family has one fixed place (letter + position: B3, C1). Stations run in course-code order
+  (DATA's order), so the code is the position. The order is a listing, not a chemical sequence, and the legend says
+  so ("stations in course-code order"): a line does not claim you travel B1 → B6. (Revision round: the first build
+  used Claude's own order, which a line implies is a sequence; dropped.) Positions are computed once and frozen, so
+  the picture stays the same between sessions.
 - **Session building.** A transit map's verbs fit: a stop (one family), a whole line (one category), a stretch
-  (drag along a line). The session is drawn as a journey: numbered stops on the map and a strip of stop capsules.
+  (drag along a line). The session is drawn as a journey: a strip of numbered stop capsules under the map.

@@ -9,7 +9,8 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const FILE = 'file://' + path.resolve(__dirname, '../lines.html');
-const SIZES = [[1000, 700], [1280, 800], [1366, 768], [1440, 900], [1920, 1080]];
+// Screen sizes, plus shorter windows of the kind a laptop browser actually gets (tabs, address bar, dock or taskbar).
+const SIZES = [[1000, 700], [1280, 800], [1366, 768], [1440, 900], [1920, 1080], [1280, 700], [1366, 700], [1440, 760], [1536, 730]];
 
 (async () => {
   const b = await chromium.launch();

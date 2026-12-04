@@ -1,7 +1,7 @@
 /* Lines: the course as a transit map.
    Lines = electron-flow categories (CM2041: areas). Stations = families (chunks). Platform length = audited marks.
    Platform fill (in the line's ink) = mastery; the station name's weight = mastery too. Rings = interchanges: an entry
-   filed on one line whose `accept` names another line also counts there. Station order along a line: tags.js (provisional).
+   filed on one line whose `accept` names another line also counts there. Station order along a line: DATA's order, so the code is the position.
    Everything shown comes from window.DATA; progress is DATA.sample (made up) plus answers given on this page. */
 (function () {
   'use strict';
