@@ -242,13 +242,12 @@
     let h = '';
     mm.cols.forEach((c) => {
       h += `<button type="button" class="chd" data-act="col" data-c="${c.id}" style="grid-row:2;grid-column:${g.colLine[c.id]};--m:${colM(mod, c.id).toFixed(3)}" aria-label="Column ${esc(c.name)}: ${esc(c.sub)}. Select everything in this column.">
-        <span class="hn">${esc(nar ? c.short : c.name)}</span><span class="hs">${esc(c.sub)}</span></button>`;
+        <span class="hn">${esc(nar ? c.short : c.name)}</span></button>`;
     });
     mm.rows.forEach((r) => {
       const n = ly.rows[r.id][nar].length, top = g.rowLine(r.id, 0);
-      const ref = r.ref ? (() => { const u = U(mod, r.ref.fam); return `<span class="ref" title="${esc(r.ref.text + ': ' + u.name)}">${esc(r.ref.text)} ${u.code}</span>`; })() : '';
-      h += `<button type="button" class="rh" data-act="row" data-r="${r.id}" style="grid-column:2;grid-row:${top}/${top + n};--m:${rowM(mod, r.id).toFixed(3)}" aria-label="Row ${esc(r.name)}. Select everything in this row.">
-        <span class="hn">${esc(nar ? r.short : r.name)}</span>${r.sub ? `<span class="hs">${esc(r.sub)}</span>` : ''}${ref}</button>`;
+      h += `<button type="button" class="rh" data-act="row" data-r="${r.id}" style="grid-column:2;grid-row:${top}/${top + n};--m:${rowM(mod, r.id).toFixed(3)}" aria-label="Row ${esc(r.name)}${r.sub ? ': ' + esc(r.sub) : ''}. Select everything in this row.">
+        <span class="hn">${esc(nar ? r.short : r.name)}</span></button>`;
     });
     // grid rules: heavier where the blocks change (σ sinks | E⁺ | π sinks; n, σ sources | π sources)
     const majorCols = mod === 'cm2031' ? ['H', 'E', 'CO'] : [mm.cols[0].id];
@@ -280,25 +279,25 @@
       heads += `<span class="dh" style="grid-row:1;grid-column:${col}/${col + d.fams.length}">${esc(d.name)}<span class="ln" aria-hidden="true"></span></span>`;
       d.fams.forEach((id) => {
         const u = U(mod, id), p = pr(mod, id), empty = !u.atoms.length;
-        fams += `<button type="button" class="seg det-f s${sizeClass(u.marks)}${empty ? ' empty' : ''}" data-act="unit" data-u="${id}" style="grid-row:2;grid-column:${col};--m:${p.m}" aria-pressed="false"${empty ? ' aria-disabled="true"' : ''} aria-label="${esc(unitLabel(mod, u))}">
-          <span class="nm"><span class="full">${ts(u.name)}</span><span class="cd">${u.code}</span>${u.atoms.length ? `<span class="mk" aria-hidden="true">${u.atoms.map((a) => `<i data-a="${a}" title="${esc(atomName(mod, a))}"></i>`).join('')}</span>` : ''}<span class="delta"></span></span>
-          <span class="dn">${ts(u.arrow)}${t.detNote[id] ? ` · ${esc(t.detNote[id])}` : ''}</span></button>`;
+        fams += `<button type="button" class="seg det-f s${sizeClass(u.marks)}${empty ? ' empty' : ''}" data-act="unit" data-u="${id}" style="grid-row:2;grid-column:${col};--m:${p.m}" aria-pressed="false"${empty ? ' aria-disabled="true"' : ''} aria-label="${esc(unitLabel(mod, u) + '. ' + u.arrow + (t.detNote[id] ? ', ' + t.detNote[id] : ''))}">
+          <span class="nm"><span class="full">${ts(u.name)}</span><span class="cd">${u.code}</span>${u.atoms.length ? `<span class="mk" aria-hidden="true">${u.atoms.map((a) => `<i data-a="${a}" title="${esc(atomName(mod, a))}"></i>`).join('')}</span>` : ''}<span class="delta"></span></span></button>`;
         col++;
       });
     });
     return `<section class="det" aria-label="Outside the four"><button type="button" class="brk bd" data-act="cat" data-g="out" style="${st}" aria-label="Outside the four: ${gr.marks} marks. Select the whole category.">
-      <span class="bl">E</span><span class="bn">${ts(gr.name)}</span><span class="bs">no single source and sink, so no place in the table</span></button>
+      <span class="bl">E</span><span class="bn">${ts(gr.name)}</span></button>
       <div class="dgrid" style="grid-template-columns:repeat(${col - 1},minmax(0,1fr))">${heads}${fams}</div></section>`;
   }
+  const LEGEND = (mod) => `<span class="cx2 lg"><span><b class="kw">Weight</b> mastery · <b class="ks">Size</b> marks</span>${mod === 'cm2031' ? '<span><i class="km"></i> a reaction with questions</span>' : '<span><i class="km"></i> an item with questions</span>'}<span class="q">Grey: no questions yet</span></span>`;
   const CORNER = {
-    cm2031: () => `<span class="cx1"><span class="src">source</span>${SVG.curl}<span class="snk">sink</span></span><span class="cx2">Rows give the electron pair; columns take it. Schematic.</span>`,
-    cm2041: () => `<span class="cx1"><span class="src">area</span>${SVG.by}<span class="snk">question type</span></span><span class="cx2">No source or sink in physical chemistry, so the columns are question types.</span>`,
+    cm2031: () => `<span class="cx1"><span class="src">source</span>${SVG.curl}<span class="snk">sink</span></span>${LEGEND('cm2031')}`,
+    cm2041: () => `<span class="cx1"><span class="src">area</span>${SVG.by}<span class="snk">question type</span></span><span class="cx2 q">No source or sink in physical chemistry, so the columns are question types.</span>${LEGEND('cm2041')}`,
   };
   function renderMap(entrance) {
     const mod = S.mod, mm = M[mod]; G = geom(mod); const g = G, ly = g.ly;
     const colsT = mm.cols.map((c) => `minmax(0,${ly.cols[c.id][g.nar]}fr)`).join(' ');
     const lanes = mm.rows.flatMap((r) => ly.rows[r.id][g.nar].map((h) => h + 'px')).join(' ');
-    const head = phone() ? (mod === 'cm2031' ? '22px 30px 18px' : '0 34px 0') : (mod === 'cm2031' ? '34px 58px 26px' : '0 84px 0');
+    const head = phone() ? (mod === 'cm2031' ? '22px 30px 18px' : '0 34px 0') : (mod === 'cm2031' ? '32px 40px 22px' : '0 96px 0');
     const gut = mod === 'cm2031' ? (phone() ? '14px' : '36px') : '0', rh = phone() ? '42px' : (mod === 'cm2031' ? '160px' : '200px');
     const map = $('#map');
     map.innerHTML = `<div class="tabwrap" id="tabwrap">
@@ -309,7 +308,7 @@
       <div class="xh" aria-hidden="true"></div><div class="xv" aria-hidden="true"></div><div class="range" aria-hidden="true"><span class="cap"></span></div>
     </div>${detachedHTML(mod)}
     <p class="rd" id="rd" aria-hidden="true"></p>
-    <p class="key"><span><b class="kw">Weight</b> = mastery</span><span><b class="ks">Size</b> = audited marks</span><span><i class="km"></i> = one reaction with questions</span><span class="kg">Grey, narrow = no questions yet</span><span>Tap a family, a row, a column or a category, or drag across the table.</span></p>`;
+    <p class="key"><span><b class="kw">Weight</b> = mastery</span><span><b class="ks">Size</b> = audited marks</span><span><i class="km"></i> = one reaction with questions</span><span class="kg">Grey, narrow = no questions yet</span></p>`;
     map.dataset.mod = mod;
     $$('.mod').forEach((b) => b.setAttribute('aria-selected', b.dataset.mod === mod));
     readout(null);
@@ -376,14 +375,43 @@
     if (r) { $(`.rh[data-r="${r.id}"]`).classList.add('x'); const b = B.rows[cell.ri]; Object.assign(xh.style, { top: b.top + 'px', height: b.bottom - b.top + 'px', left: B.headL + 'px', width: B.bodyR - B.headL + 'px' }); xh.classList.add('show'); } else xh.classList.remove('show');
     if (c) { $(`.chd[data-c="${c.id}"]`).classList.add('x'); const b = B.cols[cell.ci]; Object.assign(xv.style, { left: b.left + 'px', width: b.right - b.left + 'px', top: B.colTop + 'px', height: B.bodyBot - B.colTop + 'px' }); xv.classList.add('show'); } else xv.classList.remove('show');
     const ps = piecesIn(r ? [r.id] : mm.rows.map((x) => x.id), c ? [c.id] : mm.cols.map((x) => x.id));
-    const n = ps.reduce((s, p) => s + p.atoms.length, 0);
+    const n = ps.reduce((s, p) => s + p.atoms.length, 0), aw = (k) => `${k} ${mm.atomWord}${k === 1 ? '' : 's'}`;
     const sep = mod === 'cm2031' ? SVG.curl : SVG.by;
-    const a = r ? esc(r.name) : (mod === 'cm2031' ? 'any source' : 'any area'), b = c ? esc(c.name) : (mod === 'cm2031' ? 'any sink' : 'any question type');
-    let what;
-    if (r && c) what = ps.length ? ps.map((p) => `${esc(U(mod, p.u).name)}${p.atoms.length ? ` <span class="q">${p.atoms.length} ${mm.atomWord}${p.atoms.length === 1 ? '' : 's'}</span>` : ` <span class="q">no questions yet · ${U(mod, p.u).marks} marks</span>`}`).join('<br>') : '<span class="q">Nothing in this course sits here.</span>';
-    else what = `${n} ${mm.atomWord}${n === 1 ? '' : 's'} with questions · tap to select ${r ? 'the row' : 'the column'}`;
-    if (corner) corner.innerHTML = `<span class="cx1"><span class="src">${a}</span>${sep}<span class="snk">${b}</span></span><span class="cx2">${what}</span>`;
-    if (rd) rd.innerHTML = `<b>${a}</b> ${mod === 'cm2031' ? '→' : '×'} <b>${b}</b>: ${what.replace(/<br>/g, '; ')}`;
+    let head, what;
+    if (r && c) {
+      head = `<span class="src">${esc(r.name)}</span>${sep}<span class="snk">${esc(c.name)}</span>`;
+      if (!ps.length) what = '<span class="q">Nothing in this course sits here.</span>';
+      else {
+        const full = ps.filter((p) => p.atoms.length), none = ps.filter((p) => !p.atoms.length);
+        what = [...full.map((p) => `${esc(U(mod, p.u).name)} <span class="q">${aw(p.atoms.length)}</span>`),
+          ...(none.length ? [`${none.map((p) => esc(U(mod, p.u).name)).join(', ')} <span class="q">no questions yet</span>`] : [])].join('<br>');
+      }
+    } else {
+      const x = r || c, ref = r && r.ref ? ` · ${esc(r.ref.text)} ${U(mod, r.ref.fam).code} ${esc(U(mod, r.ref.fam).name)}` : '';
+      head = `<span class="src">${esc(x.name)}</span>`;
+      what = `${x.sub ? esc(x.sub) + ref + '<br>' : ''}<span class="q">${aw(n)} · tap to select the ${r ? 'row' : 'column'}</span>`;
+    }
+    if (corner) corner.innerHTML = `<span class="cx1">${head}</span><span class="cx2">${what}</span>`;
+    if (rd) rd.innerHTML = `<b>${r ? esc(r.name) : ''}${r && c ? (mod === 'cm2031' ? ' → ' : ' × ') : ''}${c ? esc(c.name) : ''}</b>: ${what.replace(/<br>/g, '; ')}`;
+  }
+  // read-out for one element (keyboard focus, brackets, the detached row)
+  function readoutEl(el) {
+    const mod = S.mod, mm = M[mod], corner = $('#corner'), rd = $('#rd');
+    if (!el) return readout(null);
+    if (el.matches('.rh, .chd')) { const B = bounds(); return readout({ B, ri: el.dataset.r ? mm.rows.findIndex((x) => x.id === el.dataset.r) : -1, ci: el.dataset.c ? mm.cols.findIndex((x) => x.id === el.dataset.c) : -1 }); }
+    readout(null);
+    let head, what;
+    if (el.matches('.brk')) {
+      const g = mm.gById[el.dataset.g], n = g.units.reduce((s, u) => s + u.atoms.length, 0);
+      head = `<span class="src">${g.letter} · ${ts(g.name)}</span>`;
+      what = `${g.arrow ? ts(g.arrow) + ' · ' : ''}${g.marks} marks${g.id === 'out' ? '<br>No single source and sink, so no place in the table.' : ''}<br><span class="q">${n} ${mm.atomWord}s with questions · tap to select the category</span>`;
+    } else if (el.matches('.seg')) {
+      const u = U(mod, el.dataset.u), note = mod === 'cm2031' && TG.cm2031.detNote[u.id];
+      head = `<span class="src">${u.code} · ${ts(u.name)}</span>`;
+      what = `${ts(u.arrow)}${note ? ' · ' + esc(note) : ''}<br>${el.closest('.det') ? 'Outside the four: no coordinates' : ts(coordText(mod, u.id))}<br><span class="q">${u.atoms.length ? `${u.atoms.length} ${mm.atomWord}${u.atoms.length === 1 ? '' : 's'} · ${u.marks} marks` : `no questions yet · ${u.marks} marks`}</span>`;
+    } else return;
+    if (corner) corner.innerHTML = `<span class="cx1">${head}</span><span class="cx2">${what}</span>`;
+    if (rd) rd.innerHTML = `<b>${head}</b>: ${what.replace(/<br>/g, '; ')}`;
   }
 
   /* ------------------------------------------------------------------ selection */
@@ -461,6 +489,55 @@
     saveSel(); updateTicket(); updateQueue(); if (!$('#outline').hidden) renderOutline(true);
   }
 
+  /* phone: a tap on a cell whose families are too small to hit opens them as a list (same ink as the ordering wheel) */
+  let picker = null;
+  function crowdAt(x, y) {
+    const B = bounds(), c = cellAt(B, x, y); if (!c || c.kind !== 'body') return null;
+    const rb = B.rows[c.ri], cb = B.cols[c.ci], W = B.w;
+    const box = { left: W.left + cb.left, right: W.left + cb.right, top: W.top + rb.top, bottom: W.top + rb.bottom };
+    const segs = $$('#tab .seg').filter((el) => { const r = el.getBoundingClientRect(); return Math.min(r.right, box.right) - Math.max(r.left, box.left) > 2 && Math.min(r.bottom, box.bottom) - Math.max(r.top, box.top) > 2; });
+    if (segs.length < 2 || !segs.some((el) => el.getBoundingClientRect().height < 32)) return null;
+    segs.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+    return { c, B, box, segs };
+  }
+  function pickerRows() {
+    const mod = S.mod;
+    return picker.segs.map((el) => {
+      const u = U(mod, el.dataset.u), empty = !u.atoms.length, st = selOf(mod, u.atoms);
+      return `<li><button type="button" class="pk${empty ? ' empty' : ''}" data-act="pk" data-u="${u.id}" aria-pressed="${st === 'on' ? 'true' : st === 'part' ? 'mixed' : 'false'}"${empty ? ' aria-disabled="true"' : ''}>
+        <span class="c">${u.code}</span><span class="n">${ts(u.name)}</span><span class="s">${empty ? 'no questions yet' : st === 'on' ? 'added' : st === 'part' ? 'part' : ''}</span></button></li>`;
+    }).join('');
+  }
+  function openPicker(k) {
+    closePicker(true);
+    const mm = M[S.mod], r = mm.rows[k.c.ri], c = mm.cols[k.c.ci], wrap = $('#tabwrap'), W = wrap.getBoundingClientRect();
+    picker = { ...k, el: document.createElement('div') };
+    const el = picker.el; el.className = 'pick'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `Families at ${r.name} → ${c.name}`);
+    el.innerHTML = `<p class="ph">${esc(r.name)} → ${esc(c.name)}</p><ul>${pickerRows()}</ul><button type="button" class="pkx" data-act="pkclose">Done</button>`;
+    wrap.appendChild(el);
+    const w = el.offsetWidth, h = el.offsetHeight;
+    el.style.left = clamp(k.box.left - W.left, 0, W.width - w) + 'px';
+    const below = k.box.bottom - W.top + 4;
+    el.style.top = (below + h > innerHeight - W.top - 8 && k.box.top - W.top - h - 4 > -W.top ? k.box.top - W.top - h - 4 : below) + 'px';
+    $$('.seg.hl').forEach((s) => s.classList.remove('hl')); k.segs.forEach((s) => s.classList.add('hl'));
+    if (!reduced()) el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: EASE });
+    say(`${k.segs.length} families at ${r.name} → ${c.name}. Pick one.`);
+    const f = $('.pk:not(.empty)', el) || $('.pkx', el); f && f.focus({ preventScroll: true });
+  }
+  function closePicker(instant) {
+    if (!picker) return;
+    const p = picker; picker = null;
+    p.segs.forEach((s) => s.classList.remove('hl'));
+    if (instant || reduced()) p.el.remove(); else p.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160 }).onfinish = () => p.el.remove();
+  }
+  function pickerToggle(uid, btn) {
+    const seg = $(`#tab .seg[data-u="${uid}"]`);
+    if (!U(S.mod, uid).atoms.length) { refuse(btn, `${U(S.mod, uid).name}: no questions yet.`); return; }
+    toggleUnit(uid, seg);
+    $('ul', picker.el).innerHTML = pickerRows();
+    const b = $(`.pk[data-u="${uid}"]`, picker.el); b && b.focus({ preventScroll: true });
+  }
+
   /* drag across the table: a rectangular range of cells, as in a spreadsheet (or a band of rows / columns from the heads) */
   let drag = null, eatClick = false;
   function rangeOf(B, a, b) {
@@ -476,16 +553,19 @@
   function bindTable() {
     const wrap = $('#map');
     wrap.addEventListener('pointermove', (e) => {
-      if (drag) return;
-      if (!e.target.closest('#tabwrap') || e.pointerType === 'touch') return;
+      if (drag || e.pointerType === 'touch' || picker) return;
+      const el = e.target.closest('.brk, .det .seg');
+      if (el) { const key = 'el:' + (el.dataset.g || el.dataset.u); if (key !== wrap._hk) { wrap._hk = key; readoutEl(el); } return; }
+      if (!e.target.closest('#tabwrap')) { if (wrap._hk) { wrap._hk = ''; readout(null); } return; }
       const B = bounds(), c = cellAt(B, e.clientX, e.clientY);
       const key = c ? c.ri + ':' + c.ci : '';
       if (key !== wrap._hk) { wrap._hk = key; readout(c ? { ...c, B } : null); }
     });
-    wrap.addEventListener('pointerleave', () => { if (!drag) { wrap._hk = ''; readout(null); } });
+    wrap.addEventListener('pointerleave', () => { if (!drag && !picker) { wrap._hk = ''; readout(null); } });
+    wrap.addEventListener('focusin', (e) => { const el = e.target.closest('.seg, .rh, .chd, .brk'); if (el && el.matches(':focus-visible')) { wrap._hk = ''; readoutEl(el); } });
     wrap.addEventListener('pointerdown', (e) => {
       if (S.view !== 'index' && S.view !== 'results') return;
-      if (!e.target.closest('#tabwrap') || e.button > 0 || e.target.closest('.brk')) return;
+      if (!e.target.closest('#tabwrap') || e.button > 0 || e.target.closest('.brk, .pick')) return;
       const B = bounds(), c = cellAt(B, e.clientX, e.clientY);
       if (!c) return;
       drag = { B, a: c, x: e.clientX, y: e.clientY, on: false, id: e.pointerId };
@@ -1116,10 +1196,13 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (wheel && !e.target.closest('.wheel') && !(b && b.dataset.act === 'wheel')) closeWheel();
+    if (picker && !e.target.closest('.pick')) { closePicker(); if (!(b && b.closest('#tab'))) return; }
     if (eatClick && e.target.closest('#tabwrap')) { e.preventDefault(); return; }
     if (!b || b.disabled || busy && b.dataset.act !== 'notthis') return;
     const a = b.dataset.act;
-    if (a === 'unit') toggleUnit(b.dataset.u, b);
+    if (a === 'unit') { const k = phone() && e.detail > 0 && b.closest('#tab') ? crowdAt(e.clientX, e.clientY) : null; if (k) openPicker(k); else toggleUnit(b.dataset.u, b); }
+    else if (a === 'pk') pickerToggle(b.dataset.u, b);
+    else if (a === 'pkclose') { const f = picker && picker.segs[0]; closePicker(); f && f.focus({ preventScroll: true }); }
     else if (a === 'atoms') { const at = b.dataset.atoms ? b.dataset.atoms.split(',') : []; if (!at.length) refuse(b, 'No questions yet.'); else { const on = toggleAtoms(at, { from: centre(b) }); say(`${on ? 'Added' : 'Removed'}. ${ticketText()}`); } }
     else if (a === 'row') toggleRow(b.dataset.r, b);
     else if (a === 'col') toggleCol(b.dataset.c, b);
@@ -1198,6 +1281,7 @@
     }
     if (k === 'Escape') {
       if (wheel) return closeWheel();
+      if (picker) { const f = picker.segs[0]; closePicker(); f && f.focus({ preventScroll: true }); return; }
       if (!$('#outline').hidden) return toggleOutline(false);
       if (S.view === 'results') return endResults();
       return;
@@ -1220,5 +1304,5 @@
   bindTable();
   const go = () => renderMap(true);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
-  window.__table = { S, P, plan, M, G: () => G }; // for the test script
+  window.__table = { S, P, plan, M, G: () => G, picker: () => picker }; // for the test script
 })();
