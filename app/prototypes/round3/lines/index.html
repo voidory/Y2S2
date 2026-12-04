@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Index</title>
+<title>Lines</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
@@ -15,16 +15,17 @@
 </head>
 <body>
 <div id="app" class="app">
-  <nav class="rail" id="rail" aria-label="Outline"></nav>
+  <nav class="rail" id="rail" aria-label="Lines"></nav>
   <header class="top">
     <div class="mods" role="tablist" aria-label="Module">
       <button type="button" role="tab" class="mod" data-mod="cm2031">CM2031</button>
       <button type="button" role="tab" class="mod" data-mod="cm2041">CM2041</button>
     </div>
+    <p class="readout" id="readout" aria-live="off"></p>
     <span class="sample" title="Progress on this page is made up for the prototype">sample data</span>
   </header>
-  <main class="index" id="index" tabindex="-1"></main>
-  <aside class="outline" id="outline" aria-label="Outline of the course" hidden></aside>
+  <main class="map" id="map" tabindex="-1" aria-label="Map of the course: lines are patterns, stations are families"></main>
+  <aside class="outline" id="outline" aria-label="Every line, straightened" hidden></aside>
   <section class="dock" id="dock" aria-label="Session">
     <ol class="queue" id="queue" aria-label="First questions in this session"></ol>
     <div class="ticket" id="ticket"></div>
@@ -33,7 +34,9 @@
 <div class="qv" id="qv" hidden></div>
 <div class="ink" id="ink" aria-hidden="true"></div>
 <p class="vh" id="live" aria-live="polite"></p>
-<script src="../data.js"></script>
+<script src="../../round2/data.js"></script>
+<script src="tags.js"></script>
+<script src="layout.js"></script>
 <script src="proto.js"></script>
 </body>
 </html>

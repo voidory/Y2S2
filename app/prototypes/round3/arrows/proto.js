@@ -1,5 +1,6 @@
-/* Index: the course as living type.
-   Category width = audited marks. Family weight = mastery (wght 300 when untouched, 900 when mastered).
+/* Arrows: the course read as electron flow. Sources on the left, sinks on the right, every family a ribbon
+   from its source, through its row, into its sink. Ribbon width = audited marks; ink travelled along a ribbon = mastery;
+   family weight = mastery (as in Index). Positions come from layout.js (frozen); source/sink tags from tags.js (provisional).
    Everything shown comes from window.DATA; progress is DATA.sample (made up) plus answers given on this page. */
 (function () {
   'use strict';
@@ -15,8 +16,8 @@
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const store = {
-    get(k, d) { try { const v = localStorage.getItem('index2.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('index2.' + k, JSON.stringify(v)); } catch (e) { /* private mode: fine */ } },
+    get(k, d) { try { const v = localStorage.getItem('arrows3.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('arrows3.' + k, JSON.stringify(v)); } catch (e) { /* private mode: fine */ } },
   };
   const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
   const rng = (seed) => () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
@@ -80,9 +81,32 @@
   }
   const itemById = Object.fromEntries(D.cm2041.items.map((i) => [i.id, i]));
   const U = (mod, id) => M[mod].byId[id];
+  // electron sources and sinks (tags.js, provisional); CM2041: area → chunk → kind of question
+  const TG = window.TAGS, LAYOUT = window.LAYOUT;
+  (function ends() {
+    const t = TG.cm2031, a = M.cm2031;
+    a.heads = [t.srcHead, t.midHead, t.snkHead]; a.off = t.off;
+    a.src = t.sources.map((x) => ({ ...x })); a.snk = t.sinks.map((x) => ({ ...x }));
+    for (const g of a.groups) for (const u of g.units) {
+      const f = t.fam[u.id];
+      if (!f) { u.src = []; u.srcB = {}; u.snk = null; u.snkB = null; u.read = ''; continue; }
+      u.src = f.src.map((x) => x.id); u.srcB = Object.fromEntries(f.src.map((x) => [x.id, x.basis]));
+      u.snk = f.snk ? f.snk.id : null; u.snkB = f.snk ? f.snk.basis : null; u.read = f.read || '';
+    }
+    const b = M.cm2041; b.heads = [TG.cm2041.srcHead, TG.cm2041.midHead, TG.cm2041.snkHead]; b.off = null;
+    b.src = b.groups.map((g) => ({ id: g.id, name: g.name }));
+    b.snk = [...new Set(b.order.map((id) => b.byId[id].arrow))].map((k) => ({ id: k, name: k }));
+    for (const g of b.groups) for (const u of g.units) { u.src = [g.id]; u.srcB = { [g.id]: 'own' }; u.snk = u.arrow; u.snkB = 'own'; u.read = ''; }
+    for (const mod of ['cm2031', 'cm2041']) {
+      const mm = M[mod];
+      mm.srcById = Object.fromEntries(mm.src.map((x) => [x.id, x])); mm.snkById = Object.fromEntries(mm.snk.map((x) => [x.id, x]));
+      mm.src.forEach((x) => { x.units = mm.order.filter((id) => mm.byId[id].src.includes(x.id)); });
+      mm.snk.forEach((x) => { x.units = mm.order.filter((id) => mm.byId[id].snk === x.id); });
+    }
+  })();
   const ORD = [
     { id: 'inter', label: 'interleaved', note: 'families take turns' },
-    { id: 'group', label: 'by group', note: 'in index order' },
+    { id: 'group', label: 'by group', note: 'in map order' },
     { id: 'weak', label: 'weakest first', note: 'lowest mastery first' },
     { id: 'due', label: 'due', note: 'longest unpractised first' },
     { id: 'shuffle', label: 'shuffled', note: 'seeded random' },
@@ -108,7 +132,7 @@
   /* ------------------------------------------------------------------ state */
   const S = {
     mod: MODS.includes(store.get('mod')) ? store.get('mod') : 'cm2031',
-    open: Object.assign({ cm2031: 'pinu', cm2041: 'T' }, store.get('open', {})),
+    nav: Object.assign({ cm2031: 'cat', cm2041: 'cat' }, store.get('nav', {})),
     sel: { cm2031: new Set(store.get('sel.cm2031', [])), cm2041: new Set(store.get('sel.cm2041', [])) },
     order: ORD.some((o) => o.id === store.get('order')) ? store.get('order') : 'inter',
     cap: CAPS.includes(store.get('cap')) ? store.get('cap') : 10,
@@ -174,105 +198,199 @@
     return '';
   }
 
-  /* ------------------------------------------------------------------ index */
-  function flowHTML(g) {
-    if (!g.arrow) return '';
-    const m = g.arrow.split(' → ');
-    if (m.length !== 2) return `<span class="none">${esc(g.arrow)}</span>`;
-    return `<span class="src">${ts(m[0])}</span><svg class="curl" viewBox="0 0 100 36" aria-hidden="true"><path class="cv" d="M4 31C20 -4 70 -6 90 24"/><path class="hd" d="M97 34 85.2 25.8 93.6 20.2Z"/></svg><span class="vh">gives its pair to</span><span class="snk">${ts(m[1])}</span>`;
+  /* ------------------------------------------------------------------ the map: sources | families | sinks, joined by ribbons */
+  const metric = () => (phone() ? 'phone' : 'desk');
+  const LY = (mod = S.mod) => LAYOUT[mod][metric()];
+  const NS = 'http://www.w3.org/2000/svg';
+  const f1 = (x) => +x.toFixed(1);
+  // a filled ribbon from (x0, a0..a1) to (x1, b0..b1)
+  const band = (x0, a0, a1, x1, b0, b1) => { const m = f1((x0 + x1) / 2); return `M${f1(x0)} ${a0}C${m} ${a0} ${m} ${b0} ${f1(x1)} ${b0}L${f1(x1)} ${b1}C${m} ${b1} ${m} ${a1} ${f1(x0)} ${a1}Z`; };
+  // mastery as ink travelled along the ribbon: first the source half, then the sink half
+  const split = (m, L, R) => (L && R ? [clamp(2 * m, 0, 1), clamp(2 * m - 1, 0, 1)] : L ? [m, 0] : [0, m]);
+  // a curly arrow (quadratic) with a solid head, for the schematic glyphs and the arrow you draw
+  function curly(x0, y0, cx, cy, x1, y1, hs = 5.5) {
+    const a = Math.atan2(y1 - cy, x1 - cx), p = (t) => `${f1(x1 + hs * Math.cos(a + Math.PI + t))} ${f1(y1 + hs * Math.sin(a + Math.PI + t))}`;
+    return `<path class="cv" d="M${f1(x0)} ${f1(y0)}Q${f1(cx)} ${f1(cy)} ${f1(x1)} ${f1(y1)}"/><path class="hd" d="M${f1(x1)} ${f1(y1)}L${p(0.42)}L${p(-0.42)}Z"/>`;
   }
-  function famHTML(mod, u) {
+  // generic electron-flow glyphs per category: schematic only, not a mechanism for any specific reaction
+  const GLYPH = {
+    acid: { t: 'lone pair → H⁺: a base’s lone pair takes H⁺ from H–A', s: `<text x="2" y="27">B</text><circle cx="13.5" cy="19.5" r="1.4"/><circle cx="13.5" cy="24.5" r="1.4"/>${curly(15, 16, 30, 0, 45, 15)}<text x="44" y="27">H</text><path class="bd" d="M54 22.5H64"/><text x="66" y="27">A</text>${curly(59, 24.5, 62, 35, 70, 30)}` },
+    pinu: { t: 'π bond → E⁺: the C=C π bond gives its pair to an electrophile', s: `<text x="2" y="27">C</text><path class="bd" d="M12 20H26M12 24.5H26"/><text x="28" y="27">C</text>${curly(19, 17, 44, -2, 69, 15)}<text x="70" y="27">E</text><text x="79" y="20" class="sup">+</text>` },
+    piel: { t: 'Nu → C=O: the nucleophile adds to C, the π bond goes to O', s: `<text x="2" y="27">Nu</text><text x="19" y="19" class="sup">−</text>${curly(15, 15, 31, 0, 47, 15)}<text x="46" y="27">C</text><path class="bd" d="M56 20H69M56 24.5H69"/><text x="71" y="27">O</text>${curly(62.5, 18, 68, 4, 76, 15)}` },
+    sigma: { t: 'Nu → C–LG: the nucleophile attacks C, the C–LG bond goes to LG', s: `<text x="2" y="27">Nu</text><text x="19" y="19" class="sup">−</text>${curly(15, 15, 31, 0, 47, 15)}<text x="46" y="27">C</text><path class="bd" d="M56 22.5H65"/><text x="67" y="27">LG</text>${curly(60.5, 24.5, 64, 35, 72, 30.5)}` },
+  };
+  const glyph = (gid) => (GLYPH[gid] ? `<svg class="gly" viewBox="0 0 92 34" role="img" aria-label="Schematic: ${esc(GLYPH[gid].t)}"><title>Schematic, not a specific reaction: ${esc(GLYPH[gid].t)}</title>${GLYPH[gid].s}</svg>` : '');
+
+  function cols() {
+    const W = $('#index').clientWidth;
+    if (phone()) { const pad = 12, xs = pad + 96, xm0 = xs + 34, xm1 = xm0 + 38, xt = xm1 + 34; return { W, pad, xs, xm0, xm1, xt, wl: 7 }; }
+    const pad = 32, sw = clamp(W * 0.105, 118, 168), rl = clamp(W * 0.12, 96, 200), kw = clamp(W * 0.135, 150, 210);
+    const xs = pad + sw + 14, xm0 = xs + rl, xt = W - pad - kw - 26, xm1 = xt - rl;
+    return { W, pad, xs, xm0, xm1, xt, wl: 11 };
+  }
+  const wedgeLen = (h) => Math.max(S.x.wl, Math.min(18, (h + 6) * 0.55));
+  function setCols() {
+    const X = (S.x = cols()), sh = $('#sheet'); if (!sh) return;
+    for (const k of ['xs', 'xm0', 'xm1', 'xt', 'pad']) sh.style.setProperty('--' + k, X[k] + 'px');
+    const hd = $('#heads'); if (hd) for (const k of ['xs', 'xm0', 'xm1', 'xt', 'pad']) hd.style.setProperty('--' + k, X[k] + 'px');
+    $$('.end.snk', sh).forEach((el) => el.style.setProperty('--wl', (wedgeLen(LY().snk[el.dataset.id].h) + 10) + 'px'));
+  }
+
+  function endLabel(mod, side, x) {
+    const n = x.units.length, q = x.units.filter((id) => U(mod, id).q).length;
+    return `${side === 'src' ? 'From' : 'Into'} ${x.name}: ${n} ${n === 1 ? M[mod].unitWord : M[mod].unitsWord}${q < n ? `, ${q} with questions` : ''}. Tap to take ${q === 1 ? 'it' : 'them'}, or drag to ${side === 'src' ? 'a sink' : 'a source'} for one pair.`;
+  }
+  function endsHTML(side) {
+    const mod = S.mod, L = LY(), mm = M[mod], list = side === 'src' ? mm.src : mm.snk;
+    return list.filter((x) => L[side][x.id]).map((x) => {
+      const all = x.units.filter((id) => U(mod, id).q), on = all.length && all.every((id) => S.sel[mod].has(id));
+      return `<button type="button" class="end ${side}${all.length ? '' : ' empty'}${on ? ' full' : ''}" data-act="end" data-side="${side}" data-id="${esc(x.id)}" style="top:${L[side][x.id].cy}px" aria-label="${esc(endLabel(mod, side, x))}"><span>${ts(x.name)}</span></button>`;
+    }).join('');
+  }
+  function famHTML(mod, u, cls = 'fam') {
     const p = pr(mod, u.id), on = S.sel[mod].has(u.id), empty = !u.q;
-    return `<li><button type="button" class="fam${empty ? ' empty' : ''}${on ? ' on' : ''}" data-act="unit" data-u="${u.id}" style="--m:${p.m}"
-      aria-pressed="${on}"${empty ? ' aria-disabled="true"' : ''} aria-label="${esc(unitLabel(mod, u))}"${u.note && mod === 'cm2031' ? ` title="${esc(u.note)}"` : ''}>
+    return `<button type="button" class="${cls}${empty ? ' empty' : ''}${on ? ' on' : ''}" data-act="unit" data-u="${u.id}" style="--m:${p.m}"
+      aria-pressed="${on}"${empty ? ' aria-disabled="true"' : ''} aria-label="${esc(unitLabel(mod, u))}">
       <span class="code">${u.code}</span>
       <span class="fn">${ts(u.name)}<span class="delta"></span></span>
       <span class="fa">${ts(u.arrow)}${slipLabel(mod, u)}</span>
       ${empty ? `<span class="nyet">no questions yet<span class="sep"> · </span><span class="nm">${u.marks} marks</span></span>` : `${ticks(p)}${ring(p)}<span class="cnt">${u.q} q</span>`}
-    </button></li>`;
+    </button>`;
   }
-  function runHTML(mod, g) {
-    return g.units.map((u) => {
-      const p = pr(mod, u.id), on = S.sel[mod].has(u.id);
-      return `<button type="button" class="ru${u.q ? '' : ' empty'}${on ? ' on' : ''}" data-act="unit" data-u="${u.id}" style="--m:${p.m}" aria-pressed="${on}"${u.q ? '' : ' aria-disabled="true"'} aria-label="${esc(unitLabel(mod, u))}" title="${esc(u.q ? `${u.q} question${u.q === 1 ? '' : 's'}` : `no questions yet · ${u.marks} marks`)}">${ts(u.name)}<span class="delta"></span></button>`;
-    }).join('<span class="sl" aria-hidden="true">/</span>');
+  function catHTML(mod, g, y, h) {
+    const mm = M[mod], avail = g.units.filter((u) => u.q).length;
+    return `<button type="button" class="cat" data-act="cat" data-g="${g.id}" style="${y == null ? '' : `top:${y}px;height:${h}px;`}--wd:${(g.marks / mm.max).toFixed(3)};--m:${groupM(mod, g).toFixed(3)}"
+      aria-label="${esc(g.name)}: ${g.marks} marks. ${avail ? `Take all ${avail} with questions.` : 'No questions yet.'}"><span class="bcode">${g.letter}</span><span class="cn">${ts(g.name)}</span>${mod === 'cm2031' ? glyph(g.id) : ''}<span class="mk">${g.marks} marks</span></button>`;
   }
-  function bandHTML(mod, g) {
-    const open = S.open[mod] === g.id, mm = M[mod], avail = g.units.filter((u) => u.q).length;
-    const hint = avail > 1 ? ` <span style="color:var(--grey)">Tap “${esc(g.name)}” again to add all ${avail} with questions.</span>` : '';
-    const blurb = g.blurb ? `<p class="blurb">${esc(g.blurb)}${hint}</p>` : (avail > 1 ? `<p class="blurb">${hint}</p>` : '');
-    return `<section class="band${open ? ' open' : ''}" data-g="${g.id}" style="--wd:${(g.marks / mm.max).toFixed(3)};--m:${groupM(mod, g).toFixed(3)}">
-      <div class="bh">
-        <span class="bcode">${g.letter}</span>
-        <button type="button" class="cat" data-act="cat" data-g="${g.id}" aria-expanded="${open}">${ts(g.name)}</button>
-        <div class="run">${runHTML(mod, g)}</div>
-        <div class="flowl">${flowHTML(g)}</div>
-        <span class="mk" title="Marks in the audited papers${mod === 'cm2031' ? '; a chunk shared by two categories counts in both' : ''}">${g.marks} marks</span>
-        ${blurb}
-      </div>
-      <ol class="fams" aria-label="${esc(g.name)}">${g.units.map((u) => famHTML(mod, u)).join('')}</ol>
-    </section>`;
+  function midHTML() {
+    const mod = S.mod, L = LY(), ph = phone();
+    return L.rows.map((r) => {
+      if (r.t === 'h') return catHTML(mod, M[mod].gById[r.g], r.y, r.h);
+      const u = U(mod, r.id);
+      if (ph) { const p = pr(mod, u.id), on = S.sel[mod].has(u.id); return `<button type="button" class="pc${u.q ? '' : ' empty'}${on ? ' on' : ''}" data-act="unit" data-u="${u.id}" style="top:${r.y}px;--m:${p.m}" aria-pressed="${on}"${u.q ? '' : ' aria-disabled="true"'} aria-label="${esc(unitLabel(mod, u))}">${u.code}</button>`; }
+      return `<div class="slot" style="top:${r.y}px">${famHTML(mod, u)}</div>`;
+    }).join('');
   }
-  function renderIndex(entrance) {
-    const ix = $('#index'), mod = S.mod;
-    ix.innerHTML = M[mod].groups.map((g) => bandHTML(mod, g)).join('') + '<div class="endpad"></div>';
-    $$('.mod').forEach((b) => b.setAttribute('aria-selected', b.dataset.mod === mod));
-    renderRail(); if (!$('#outline').hidden) renderOutline();
-    updateTicket(); updateQueue(true);
-    const ob = $(`.band.open`, ix);
-    if (ob) requestAnimationFrame(() => { ix.scrollTop = 0; drawCurl(ob, entrance ? 700 : 0); });
-    if (entrance && !reduced()) buildIn();
+  function listHTML() { // phone: the families with their names, under the map
+    const mod = S.mod;
+    return `<div class="plist">${M[mod].groups.filter((g) => g.id !== M[mod].off).map((g) => `<section class="pg">${catHTML(mod, g)}<ol>${g.units.map((u) => `<li>${famHTML(mod, u)}</li>`).join('')}</ol></section>`).join('')}</div>`;
   }
-  // Entrance: each category word stretches out to its marks and fills in to its mastery; families pour in after.
-  function buildIn() {
-    $$('.band').forEach((b, i) => {
-      const wd = +b.style.getPropertyValue('--wd'), m = +b.style.getPropertyValue('--m'), cat = $('.cat', b);
-      cat.animate([{ '--wd': 0, '--m': 0, opacity: 0, transform: 'translateY(18px)' }, { '--wd': wd, '--m': m, opacity: 1, transform: 'none' }],
-        { duration: 900, delay: 90 * i, easing: EASE, fill: 'backwards' });
-      $$('.mk, .bcode', b).forEach((x) => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 300 + 90 * i, fill: 'backwards' }));
-      const items = b.classList.contains('open') ? $$('.fam', b) : $$('.ru', b);
-      items.forEach((el, j) => {
-        const mm = +el.style.getPropertyValue('--m');
-        el.animate([{ '--m': 0, opacity: 0 }, { '--m': mm, opacity: 1 }], { duration: 800, delay: 380 + 90 * i + 45 * j, easing: EASE, fill: 'backwards' });
-      });
-      $$('.sl, .blurb, .flowl', b).forEach((x) => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 500 + 90 * i, fill: 'backwards' }));
-    });
+  function offHTML() { // Outside the four: no single pair from a source to a sink, so no ribbon
+    const mod = S.mod, gid = M[mod].off; if (!gid) return '';
+    const g = M[mod].gById[gid], c = D.cm2031.categories.find((x) => x.id === gid);
+    return `<section class="off">${catHTML(mod, g)}<p class="offb">${esc(c.blurb)} So they have no ribbon.</p>
+      <ul class="offl">${g.units.map((u) => { const p = pr(mod, u.id), on = S.sel[mod].has(u.id);
+        return `<li><button type="button" class="ru${u.q ? '' : ' empty'}${on ? ' on' : ''}" data-act="unit" data-u="${u.id}" style="--m:${p.m}" aria-pressed="${on}"${u.q ? '' : ' aria-disabled="true"'} aria-label="${esc(unitLabel(mod, u))}"><span class="rn">${ts(u.name)}<span class="delta"></span></span><span class="ra">${ts(u.arrow)}</span><span class="rq">${u.q ? `${u.q} q` : `no questions yet · ${u.marks} marks`}</span></button></li>`; }).join('')}</ul></section>`;
   }
-  function drawCurl(band, delay = 0) {
-    const cv = $('.curl .cv', band), hd = $('.curl .hd', band);
-    if (!cv || reduced()) return;
-    const L = cv.getTotalLength();
-    cv.style.strokeDasharray = L;
-    cv.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 620, delay, easing: EASE_IO, fill: 'backwards' });
-    hd.animate([{ opacity: 0, transform: 'scale(.3)', transformOrigin: '90px 26px' }, { opacity: 1, transform: 'none', transformOrigin: '90px 26px' }], { duration: 240, delay: delay + 560, fill: 'backwards' });
+  function headsHTML() {
+    const h = M[S.mod].heads;
+    return `<span class="h0">${esc(h[0])}</span><span class="h1">${esc(h[1])}</span><span class="h2">${esc(h[2])}</span>`;
   }
 
-  function setOpen(gid, { scroll = true, animate = true } = {}) {
-    const mod = S.mod, ix = $('#index');
-    if (S.open[mod] === gid) return;
-    const bands = $$('.band', ix);
-    const first = bands.map((b) => ({ b, top: b.getBoundingClientRect().top, ch: $('.cat', b).getBoundingClientRect().height }));
-    S.open[mod] = gid; store.set('open', S.open);
-    bands.forEach((b) => { const o = b.dataset.g === gid; b.classList.toggle('open', o); $('.cat', b).setAttribute('aria-expanded', o); });
-    const nb = bands.find((b) => b.dataset.g === gid);
-    if (animate && !reduced()) {
-      first.forEach(({ b, top, ch }) => {
-        const dy = top - b.getBoundingClientRect().top, cat = $('.cat', b), s = ch / cat.getBoundingClientRect().height;
-        if (Math.abs(dy) > 0.5) b.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 560, easing: EASE });
-        if (Math.abs(s - 1) > 0.01) cat.animate([{ transform: `scale(${s})` }, { transform: 'none' }], { duration: 560, easing: EASE });
-      });
-      if (nb) {
-        $$('.fams li', nb).forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 120 + i * 40, easing: EASE, fill: 'backwards' }));
-        $$('.blurb', nb).forEach((x) => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 200, fill: 'backwards' }));
-        drawCurl(nb, 220);
-      }
+  function renderIndex(entrance) {
+    const ix = $('#index'), mod = S.mod, L = LY();
+    ix.innerHTML = `<div class="heads" id="heads">${headsHTML()}</div><div class="sheet" id="sheet" style="height:${L.H}px">
+      <svg class="flows" id="flows" xmlns="${NS}"></svg><div class="ends">${endsHTML('src')}${endsHTML('snk')}</div><div class="mid">${midHTML()}</div><svg class="live" id="live" aria-hidden="true"></svg></div>
+      ${phone() ? listHTML() : ''}${offHTML()}<div class="endpad"></div>`;
+    ix.classList.toggle('m41', mod === 'cm2041');
+    S.metric = metric();
+    $$('.mod').forEach((b) => b.setAttribute('aria-selected', b.dataset.mod === mod));
+    setCols(); drawFlows();
+    if (!$('#outline').hidden) renderOutline();
+    updateTicket(); updateQueue(true); read('');
+    if (entrance && !reduced()) buildIn();
+  }
+  function drawFlows() {
+    const sv = $('#flows'); if (!sv) return;
+    const L = LY(), X = S.x, mod = S.mod; let defs = '', body = '', nodes = '';
+    sv.setAttribute('viewBox', `0 0 ${X.W} ${L.H}`); sv.setAttribute('width', X.W); sv.setAttribute('height', L.H);
+    for (const r of L.rows) {
+      if (r.t !== 'f') continue;
+      const u = U(mod, r.id), e = L.ends[r.id], p = pr(mod, r.id), on = S.sel[mod].has(r.id);
+      const pcs = [];
+      for (const [sid, [b0, b1]] of Object.entries(e.L)) { const [a0, a1] = L.src[sid].slots[r.id]; pcs.push({ s: 'L', d: band(X.xs, a0, a1, X.xm0, b0, b1), inh: u.srcB[sid] === 'category' }); }
+      if (e.R) { const [b0, b1, nid] = e.R, [a0, a1] = L.snk[nid].slots[r.id]; pcs.push({ s: 'R', d: band(X.xm1, b0, b1, X.xt, a0, a1), inh: u.snkB === 'category' }); }
+      const hasL = pcs.some((q) => q.s === 'L'), hasR = pcs.some((q) => q.s === 'R'), [ml, mr] = split(p.m, hasL, hasR);
+      const rect = (cls, x0, x1, k) => `<rect class="${cls}" x="${f1(x0)}" y="-2" width="${f1(x1 - x0)}" height="${L.H + 4}" style="transform:scaleX(${k})"/>`;
+      defs += `<clipPath id="mk-${r.id}">${rect('cl', X.xs - 1, X.xm0 + 1, ml)}${rect('cr', X.xm1 - 1, X.xt + 1, mr)}</clipPath><clipPath id="sx-${r.id}">${rect('sw', X.xs - 1, X.xt + 1, on ? 1 : 0)}</clipPath>`;
+      const paths = (cls) => pcs.map((q) => `<path class="${cls}${q.inh ? ' inh' : ''}" d="${q.d}"/>`).join('');
+      body += `<g class="rb${u.q ? '' : ' empty'}${on ? ' on' : ''}" data-u="${r.id}" data-act="unit">${paths('tr')}<g clip-path="url(#sx-${r.id})">${paths('sx')}</g><g clip-path="url(#mk-${r.id})">${paths('ms')}</g>${pcs.some((q) => q.inh) ? pcs.filter((q) => q.inh).map((q) => `<path class="ol" d="${q.d}"/>`).join('') : ''}</g>`;
     }
-    if (nb && scroll) {
-      const top = nb.offsetTop, bot = top + nb.offsetHeight;
-      if (top < ix.scrollTop || bot > ix.scrollTop + ix.clientHeight) ix.scrollTo({ top: Math.max(0, top), behavior: reduced() ? 'auto' : 'smooth' });
+    for (const [id, n] of Object.entries(L.src)) nodes += `<rect class="nb" data-end="src:${esc(id)}" x="${f1(X.xs - 3)}" y="${f1(n.cy - Math.max(n.h, 3) / 2)}" width="3" height="${f1(Math.max(n.h, 3))}"/>`;
+    for (const [id, n] of Object.entries(L.snk)) { const h = n.h + 6, l = wedgeLen(n.h); nodes += `<path class="wg" data-end="snk:${esc(id)}" d="M${f1(X.xt)} ${f1(n.cy - h / 2)}L${f1(X.xt + l)} ${f1(n.cy)}L${f1(X.xt)} ${f1(n.cy + h / 2)}Z"/>`; }
+    sv.innerHTML = `<defs>${defs}<clipPath id="reveal"><rect id="revealr" x="0" y="-2" width="${X.W}" height="${L.H + 4}"/></clipPath></defs><g class="rbs">${body}</g><g class="nodes">${nodes}</g>`;
+    const lv = $('#live'); lv.setAttribute('viewBox', `0 0 ${X.W} ${L.H}`); lv.setAttribute('width', X.W); lv.setAttribute('height', L.H);
+  }
+  // mastery ink: set or tween the two clip rects of a family
+  function setInk(uid, m) {
+    const L = LY(), e = L.ends[uid]; if (!e) return;
+    const [ml, mr] = split(m, Object.keys(e.L).length > 0, !!e.R);
+    const c = document.getElementById('mk-' + uid); if (!c) return;
+    c.querySelector('.cl').style.transform = `scaleX(${ml})`; c.querySelector('.cr').style.transform = `scaleX(${mr})`;
+  }
+  function tweenInk(uid, m0, m1, dur = 1100) {
+    if (reduced() || !document.getElementById('mk-' + uid)) { setInk(uid, m1); return Promise.resolve(); }
+    return new Promise((res) => {
+      const t0 = performance.now();
+      const step = (t) => { const k = clamp((t - t0) / dur, 0, 1), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; setInk(uid, m0 + (m1 - m0) * e); if (k < 1) requestAnimationFrame(step); else res(); };
+      requestAnimationFrame(step);
+    });
+  }
+  // Entrance: the ribbons run out from the sources, left to right, like the arrows they are; then mastery ink travels along them.
+  function buildIn() {
+    const ix = $('#index'), L = LY(), mod = S.mod, rv = $('#revealr'), rbs = $('.rbs');
+    $$('.heads span', ix).forEach((x, i) => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 80 * i, fill: 'backwards' }));
+    $$('.end.src', ix).forEach((x, i) => x.animate([{ opacity: 0, transform: 'translate(-14px,-50%)' }, { opacity: 1, transform: 'translate(0,-50%)' }], { duration: 520, delay: 60 + 40 * i, easing: EASE, fill: 'backwards' }));
+    $$('.nb', ix).forEach((x) => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200, fill: 'backwards' }));
+    if (rv && rbs) {
+      rbs.setAttribute('clip-path', 'url(#reveal)');
+      const a = rv.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1150, delay: 260, easing: EASE_IO, fill: 'backwards' });
+      a.onfinish = () => rbs.removeAttribute('clip-path');
     }
-    if (gid) S.oexp[mod].add(gid);
-    railCur();
+    $$('.mid > *, .plist .pg', ix).forEach((x, i) => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 520 + 22 * i, fill: 'backwards' }));
+    $$('.wg', ix).forEach((x) => x.animate([{ opacity: 0, transform: 'translateX(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 1180, easing: EASE, fill: 'backwards' }));
+    $$('.end.snk', ix).forEach((x, i) => x.animate([{ opacity: 0, transform: 'translate(-12px,-50%)' }, { opacity: 1, transform: 'translate(0,-50%)' }], { duration: 460, delay: 1220 + 40 * i, easing: EASE, fill: 'backwards' }));
+    $$('.off', ix).forEach((x) => x.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 1300, easing: EASE, fill: 'backwards' }));
+    // mastery ink travels from source to sink
+    L.rows.filter((r) => r.t === 'f').forEach((r, i) => { const m = pr(mod, r.id).m; if (!m) return; setInk(r.id, 0); setTimeout(() => tweenInk(r.id, 0, m, 900), 1400 + 35 * i); });
+  }
+
+  /* ------------------------------------------------------------------ hover: light up what an element connects, and say it */
+  let readT = 0;
+  function read(t) {
+    const r = $('#read'); if (!r) return;
+    r.innerHTML = t ? ts(t) : (S.view === 'results' ? '' : esc(defaultRead()));
+    clearTimeout(readT); if (phone() && t) readT = setTimeout(() => { r.innerHTML = ''; }, 3200); // on a phone it is a passing note over the map
+  }
+  function defaultRead() {
+    if (phone()) return '';
+    return S.mod === 'cm2031' ? 'Point at a source, a sink or a family. Tap to take it; drag from a source to a sink to take that pair.' : 'Physical chemistry has no electron flow: here the ribbons run from area, through chunk, to the kind of question.';
+  }
+  function relOf(el) {
+    const mod = S.mod, mm = M[mod];
+    if (!el) return null;
+    if (el.matches('.end')) { const x = (el.dataset.side === 'src' ? mm.srcById : mm.snkById)[el.dataset.id]; return { ids: x.units, t: endLabel(mod, el.dataset.side, x).replace(/ Tap.*$/, '') + ' ' + x.units.map((id) => U(mod, id).name).join(', ') + '.' }; }
+    if (el.matches('.cat')) { const g = mm.gById[el.dataset.g]; return { ids: g.units.map((u) => u.id), t: `${g.name}${g.arrow ? ': ' + g.arrow : ''} · ${g.marks} marks. Tap to take every ${mm.unitWord} in it with questions.` }; }
+    const uid = el.dataset.u; if (!uid) return null;
+    const u = U(mod, uid), src = u.src.map((s) => mm.srcById[s].name).join(' and '), snk = u.snk ? mm.snkById[u.snk].name : null;
+    const path = mod === 'cm2031' ? (u.src.length || snk ? `${src || 'no outside source'} → ${snk || 'no sink'}` : u.arrow) : `${mm.gById[u.g].name} → ${u.arrow}`;
+    return { ids: [uid], t: `${u.name}: ${path} · ${u.marks} marks · ${u.q ? `${u.q} question${u.q === 1 ? '' : 's'}` : 'no questions yet'}.${u.read ? ' ' + u.read : ''}` };
+  }
+  function lightUp(ids) {
+    const sh = $('#sheet'), ix = $('#index'); if (!sh) return;
+    const set = ids ? new Set(ids) : null;
+    ix.classList.toggle('hov', !!set);
+    $$('.rb, .fam, .pc, .ru', ix).forEach((x) => x.classList.toggle('rel', !!set && set.has(x.dataset.u)));
+    const mm = M[S.mod];
+    $$('.end', ix).forEach((x) => { const e = (x.dataset.side === 'src' ? mm.srcById : mm.snkById)[x.dataset.id]; x.classList.toggle('rel', !!set && e.units.some((id) => set.has(id))); });
+  }
+  let hovEl = null;
+  function hover(el) {
+    if (drag && drag.moved) return;
+    if (el === hovEl) return; hovEl = el;
+    const r = relOf(el);
+    if (!r) { lightUp(S.view === 'results' && S.results ? [...new Set(S.results.qs.map((q) => q.u))] : null); read(''); return; }
+    lightUp(r.ids); read(r.t);
   }
 
   /* ------------------------------------------------------------------ selection */
@@ -288,16 +406,27 @@
     el._sw = a;
     a.onfinish = () => { if (on) el.classList.add('on'); a.cancel(); el._sw = null; };
   }
+  // the ribbon inks in from source to sink when selected, and drains back when removed
+  function inkRibbon(uid, on, delay = 0) {
+    const g = $(`.rb[data-u="${uid}"]`), r = document.querySelector(`#sx-${uid} .sw`); if (!g || !r) return;
+    g.classList.toggle('on', on);
+    if (r._a) { r._a.cancel(); r._a = null; }
+    if (reduced()) { r.style.transform = `scaleX(${on ? 1 : 0})`; return; }
+    const from = getComputedStyle(r).transform === 'none' ? 1 : (new DOMMatrix(getComputedStyle(r).transform)).a;
+    r.style.transform = `scaleX(${on ? 1 : 0})`;
+    r._a = r.animate([{ transform: `scaleX(${from})` }, { transform: `scaleX(${on ? 1 : 0})` }], { duration: on ? 620 : 380, delay, easing: EASE_IO, fill: 'backwards' });
+  }
   function refuse(uid) {
     const u = U(S.mod, uid);
-    $$(`[data-u="${uid}"]`).forEach((el) => { if (el.offsetParent) { el.classList.remove('refuse'); void el.offsetWidth; el.classList.add('refuse'); } });
-    say(`${u.name}: no questions yet, ${u.marks} marks in the audit. It cannot be added.`);
+    $$(`[data-u="${uid}"]:not(.rb)`).forEach((el) => { if (el.offsetParent) { el.classList.remove('refuse'); void el.offsetWidth; el.classList.add('refuse'); } });
+    say(`${u.name}: no questions yet, ${u.marks} marks in the audit. It cannot be added.`); read(`${u.name}: no questions yet · ${u.marks} marks in the audit. It cannot be added.`);
   }
   function setUnit(uid, on, delay = 0) {
     const set = S.sel[S.mod];
     if (on === set.has(uid)) return false;
     on ? set.add(uid) : set.delete(uid);
-    $$(`[data-u="${uid}"]`).forEach((el) => sweep(el, on, delay));
+    $$(`[data-u="${uid}"]:not(.rb)`).forEach((el) => sweep(el, on, delay));
+    inkRibbon(uid, on, delay);
     return true;
   }
   function toggleUnit(uid) {
@@ -307,46 +436,121 @@
     setUnit(uid, on); afterSel();
     say(`${u.name} ${on ? 'added' : 'removed'}. ${ticketText()}`);
   }
-  function toggleGroup(gid) {
-    const g = M[S.mod].gById[gid], av = g.units.filter((u) => u.q);
-    if (!av.length) { say(`${g.name}: no questions yet.`); $$(`.band[data-g="${gid}"] .cat`).forEach((c) => { c.classList.remove('refuse'); void c.offsetWidth; c.classList.add('refuse'); }); return; }
-    const all = av.every((u) => S.sel[S.mod].has(u.id));
-    av.forEach((u, i) => setUnit(u.id, !all, i * 70));
+  // take a set: if every selectable one is in, remove them all; otherwise add the rest (staggered along the flow)
+  function toggleSet(ids, label, el) {
+    const av = ids.filter((id) => U(S.mod, id).q);
+    if (!av.length) { if (el) { el.classList.remove('refuse'); void el.offsetWidth; el.classList.add('refuse'); } say(`${label}: no questions yet.`); read(`${label}: nothing here has questions yet.`); return; }
+    const all = av.every((id) => S.sel[S.mod].has(id));
+    av.forEach((id, i) => setUnit(id, !all, i * 70));
     afterSel();
-    say(`${all ? 'Removed' : 'Added'} all of ${g.name}. ${ticketText()}`);
+    say(`${all ? 'Removed' : 'Added'} ${label}. ${ticketText()}`);
+    if (!phone()) read(`${all ? 'Dropped' : 'Took'} ${label}: ${av.map((id) => U(S.mod, id).name).join(', ')}.`);
   }
+  const toggleGroup = (gid) => { const g = M[S.mod].gById[gid]; toggleSet(g.units.map((u) => u.id), 'all of ' + g.name, $(`.cat[data-g="${gid}"]`)); };
+  function toggleEnd(side, id) {
+    const x = (side === 'src' ? M[S.mod].srcById : M[S.mod].snkById)[id];
+    toggleSet(x.units, `everything ${side === 'src' ? 'from' : 'into'} ${x.name}`, $(`.end[data-side="${side}"][data-id="${CSS.escape(id)}"]`));
+  }
+  const pairIds = (a, b) => M[S.mod].order.filter((id) => { const u = U(S.mod, id); return u.src.includes(a) && u.snk === b; });
   function afterSel() {
     if (S.view === 'results') endResults(false);
-    saveSel(); updateTicket(); updateQueue(); railSel();
+    saveSel(); updateTicket(); updateQueue(); endsFull();
+  }
+  function endsFull() {
+    const mod = S.mod, mm = M[mod];
+    $$('.end').forEach((x) => { const e = (x.dataset.side === 'src' ? mm.srcById : mm.snkById)[x.dataset.id], av = e.units.filter((id) => U(mod, id).q); x.classList.toggle('full', av.length > 0 && av.every((id) => S.sel[mod].has(id))); });
   }
 
-  /* ------------------------------------------------------------------ rail and outline */
-  function renderRail() {
-    const mod = S.mod;
-    $('#rail').innerHTML = M[mod].groups.map((g) => `<button type="button" class="rl" data-act="jump" data-g="${g.id}" style="--m:${groupM(mod, g).toFixed(3)}"
-      aria-label="${esc(g.name)}: mastery ${pct(groupM(mod, g))}"><span class="l">${g.letter}</span><span class="bar"><i></i></span><span class="sel"></span></button>`).join('')
-      + `<button type="button" class="otog" data-act="outline" aria-expanded="${!$('#outline').hidden}" aria-controls="outline">Outline</button>`;
-    railSel(); railCur();
+  /* ------------------------------------------------------------------ gestures: draw an arrow from a source to a sink; paint down the rows */
+  let drag = null, noClick = false;
+  const sheetPt = (e) => { const r = $('#sheet').getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  function nodePt(side, id) { const n = LY()[side][id], X = S.x; return side === 'src' ? [X.xs + 2, n.cy] : [X.xt + wedgeLen(n.h) + 2, n.cy]; }
+  function liveArrow(p0, p1, snapped) {
+    const lv = $('#live'); if (!lv) return;
+    const [x0, y0] = p0, [x1, y1] = p1, dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy) || 1;
+    const lift = clamp(d * 0.34, 30, 300), cx = (x0 + x1) / 2 + (dy / d) * lift * (dx >= 0 ? 1 : -1), cy = (y0 + y1) / 2 - Math.abs(dx / d) * lift;
+    const c = curly(x0, y0, cx, cy, x1, y1, 13);
+    lv.innerHTML = `<g class="la${snapped ? ' snap' : ''}">${c.replace('class="cv"', 'class="halo"').replace(/<path class="hd"[^>]*>/, '')}${c}</g>`;
   }
-  function railSel() { $$('.rl').forEach((r) => r.classList.toggle('has-sel', M[S.mod].gById[r.dataset.g].units.some((u) => S.sel[S.mod].has(u.id)))); }
-  function railCur() {
-    const ix = $('#index'), y = ix.scrollTop + 24; let cur = null;
-    $$('.band', ix).forEach((b) => { if (b.offsetTop <= y) cur = b.dataset.g; });
-    const open = S.open[S.mod], ob = open && $(`.band[data-g="${open}"]`, ix);
-    if (ob && ob.offsetTop + ob.offsetHeight > y && ob.offsetTop < y + ix.clientHeight - 40) cur = open;
-    $$('.rl').forEach((r) => r.classList.toggle('cur', r.dataset.g === cur));
+  function pointerDown(e) {
+    if (S.view === 'q' || e.button > 0) return;
+    const end = e.target.closest('.end'), row = e.target.closest('.fam, .pc');
+    if (end) drag = { k: 'arrow', side: end.dataset.side, id: end.dataset.id, x0: e.clientX, y0: e.clientY, moved: false, el: end };
+    else if (row && (row.closest('.sheet') || row.closest('.plist'))) drag = { k: 'paint', row, x0: e.clientX, y0: e.clientY, moved: false, state: null, done: new Set() };
   }
+  function pointerMove(e) {
+    if (!drag) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 7) return;
+    if (!drag.moved) { drag.moved = true; $('#index').classList.add('drawing'); }
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    if (drag.k === 'arrow') {
+      const other = drag.side === 'src' ? 'snk' : 'src';
+      const t = hit && hit.closest(`.end.${other}, .wg, .nb`);
+      let tid = null;
+      if (t) { const de = t.dataset.end; if (t.matches('.end')) tid = t.dataset.id; else if (de && de.startsWith(other + ':')) tid = de.slice(other.length + 1); }
+      drag.target = tid;
+      const a = nodePt(drag.side, drag.id), b = tid ? nodePt(other, tid) : sheetPt(e);
+      const [s, k] = drag.side === 'src' ? [a, b] : [b, a];
+      liveArrow(s, k, !!tid);
+      const srcId = drag.side === 'src' ? drag.id : tid, snkId = drag.side === 'src' ? tid : drag.id;
+      if (tid) {
+        const ids = pairIds(srcId, snkId), mm = M[S.mod];
+        lightUp(ids);
+        read(ids.length ? `${mm.srcById[srcId].name} → ${mm.snkById[snkId].name}: ${ids.map((id) => U(S.mod, id).name).join(', ')}. Let go to take ${ids.length === 1 ? 'it' : 'them'}.` : `${mm.srcById[srcId].name} → ${mm.snkById[snkId].name}: no family on this map goes this way.`);
+      } else {
+        const x = (drag.side === 'src' ? M[S.mod].srcById : M[S.mod].snkById)[drag.id];
+        lightUp(x.units); read(`${drag.side === 'src' ? 'From' : 'Into'} ${x.name}: draw to ${drag.side === 'src' ? 'a sink' : 'a source'} to take one pair.`);
+      }
+    } else {
+      const r = hit && hit.closest('.fam, .pc');
+      if (!r || !r.dataset.u) return;
+      if (drag.state == null) { const u0 = drag.row.dataset.u; drag.state = !S.sel[S.mod].has(u0); if (U(S.mod, u0).q) setUnit(u0, drag.state); drag.done.add(u0); }
+      const uid = r.dataset.u; if (drag.done.has(uid)) return; drag.done.add(uid);
+      if (U(S.mod, uid).q) { setUnit(uid, drag.state); updateTicket(); updateQueue(); }
+    }
+  }
+  function pointerUp() {
+    if (!drag) return;
+    const d = drag; drag = null; $('#index').classList.remove('drawing');
+    if (!d.moved) return;
+    noClick = true; setTimeout(() => { noClick = false; }, 60);
+    if (d.k === 'paint') { afterSel(); say(ticketText()); hovEl = null; return; }
+    const lv = $('#live');
+    if (d.target) {
+      const srcId = d.side === 'src' ? d.id : d.target, snkId = d.side === 'src' ? d.target : d.id, mm = M[S.mod];
+      const ids = pairIds(srcId, snkId);
+      if (ids.length) toggleSet(ids, `${mm.srcById[srcId].name} → ${mm.snkById[snkId].name}`);
+      else read(`${mm.srcById[srcId].name} → ${mm.snkById[snkId].name}: no family on this map goes this way.`);
+    }
+    const g = $('.la', lv);
+    if (g && !reduced()) g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, delay: d.target ? 380 : 0, fill: 'forwards' }).onfinish = () => { lv.innerHTML = ''; };
+    else lv.innerHTML = '';
+    hovEl = null; setTimeout(() => lightUp(null), d.target ? 900 : 0);
+  }
+
+  /* ------------------------------------------------------------------ navigator: the same families, grouped by category, by source or by sink */
+  const AXES = { cm2031: [['cat', 'category'], ['src', 'source'], ['snk', 'sink']], cm2041: [['cat', 'area'], ['snk', 'kind']] };
+  function navGroups(mod, axis) {
+    const mm = M[mod];
+    if (axis === 'cat') return mm.groups.map((g) => ({ id: g.id, l: g.letter, name: g.name, units: g.units.map((u) => u.id), wd: g.marks / mm.max }));
+    const list = axis === 'src' ? mm.src : mm.snk, out = list.map((x) => ({ id: x.id, l: '', name: x.name, units: x.units, wd: 0.42 }));
+    const none = mm.order.filter((id) => (axis === 'src' ? !U(mod, id).src.length : !U(mod, id).snk));
+    if (none.length) out.push({ id: '_none', l: '', name: axis === 'src' ? 'No single source' : 'No single sink', units: none, wd: 0.42 });
+    return out;
+  }
+  const navM = (mod, ids) => { let a = 0, w = 0; ids.forEach((id) => { const u = U(mod, id); a += pr(mod, id).m * u.marks; w += u.marks; }); return w ? a / w : 0; };
   function renderOutline() {
-    const mod = S.mod, o = $('#outline');
-    if (!S.oexp[mod].size && S.open[mod]) S.oexp[mod].add(S.open[mod]);
-    o.innerHTML = `<p class="ohint">Every ${M[mod].unitWord}, grouped as on the index. Selecting here selects there. <button type="button" class="tl" data-act="outline" style="font-size:inherit;color:var(--ink)">Close</button></p>`
-      + M[mod].groups.map((g) => {
-        const ex = S.oexp[mod].has(g.id), gm = groupM(mod, g);
-        return `<section class="og" data-g="${g.id}"><button type="button" class="ogh" data-act="og" data-g="${g.id}" aria-expanded="${ex}" style="--wd:${(g.marks / M[mod].max).toFixed(3)};--m:${gm.toFixed(3)}">
-          <span class="l">${g.letter}</span><span class="n">${ts(g.name)}</span><span class="hb" role="img" aria-label="mastery ${pct(gm)}"><i></i></span>${SVG.chev}</button>
-          <div class="ogl${ex ? '' : ' shut'}"><div><ul style="list-style:none;margin:0;padding:0">${g.units.map((u) => {
-            const p = pr(mod, u.id), on = S.sel[mod].has(u.id);
-            return `<li><button type="button" class="of${u.q ? '' : ' empty'}${on ? ' on' : ''}" data-act="unit" data-u="${u.id}" style="--m:${p.m}" aria-pressed="${on}"${u.q ? '' : ' aria-disabled="true"'} aria-label="${esc(unitLabel(mod, u))}"${ex ? '' : ' tabindex="-1"'}>
+    const mod = S.mod, o = $('#outline'), axis = AXES[mod].some((a) => a[0] === S.nav[mod]) ? S.nav[mod] : 'cat';
+    const gs = navGroups(mod, axis);
+    if (![...S.oexp[mod]].some((k) => k.startsWith(axis + ':'))) gs.slice(0, 2).forEach((g) => S.oexp[mod].add(axis + ':' + g.id));
+    o.innerHTML = `<p class="ohint">Every ${M[mod].unitWord}, by ${AXES[mod].map(([id, w]) => `<button type="button" class="ax" data-act="nav" data-ax="${id}" aria-pressed="${id === axis}">${w}</button>`).join(' · ')}. Selecting here selects on the map. <button type="button" class="tl" data-act="outline">Close</button></p>`
+      + gs.map((g) => {
+        const k = axis + ':' + g.id, ex = S.oexp[mod].has(k), gm = navM(mod, g.units);
+        return `<section class="og" data-g="${esc(g.id)}"><button type="button" class="ogh" data-act="og" data-k="${esc(k)}" aria-expanded="${ex}" style="--m:${gm.toFixed(3)};--wd:${g.wd.toFixed(3)}">
+          <span class="l">${axis === 'cat' ? g.l : ''}</span><span class="n">${ts(g.name)}</span><span class="hb" role="img" aria-label="mastery ${pct(gm)}"><i></i></span>${SVG.chev}</button>
+          <div class="ogl${ex ? '' : ' shut'}"><div><ul>${g.units.map((id) => {
+            const u = U(mod, id), p = pr(mod, id), on = S.sel[mod].has(id);
+            return `<li><button type="button" class="of${u.q ? '' : ' empty'}${on ? ' on' : ''}" data-act="unit" data-u="${id}" style="--m:${p.m}" aria-pressed="${on}"${u.q ? '' : ' aria-disabled="true"'} aria-label="${esc(unitLabel(mod, u))}"${ex ? '' : ' tabindex="-1"'}>
               <span class="c">${u.code}</span><span class="n">${ts(u.name)}</span>${u.q ? ticks(p) : '<span class="ny">no questions yet</span>'}</button></li>`;
           }).join('')}</ul></div></div></section>`;
       }).join('');
@@ -357,7 +561,7 @@
     if (open) {
       renderOutline(); o.hidden = false;
       if (!reduced()) o.animate([{ transform: phone() ? 'translateY(-24px)' : 'translateX(-100%)', opacity: phone() ? 0 : 1 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: EASE });
-      if (!reduced()) $$('.og', o).forEach((s, i) => s.animate([{ opacity: 0, transform: 'translateX(-16px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 120 + i * 50, easing: EASE, fill: 'backwards' }));
+      if (!reduced()) $$('.og', o).forEach((s, i) => s.animate([{ opacity: 0, transform: 'translateX(-16px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 120 + i * 40, easing: EASE, fill: 'backwards' }));
       setTimeout(() => { const f = $('.ogh', o); f && f.focus({ preventScroll: true }); }, 30);
     } else {
       const done = () => { o.hidden = true; const t = $('.otog'); t && t.focus({ preventScroll: true }); };
@@ -365,27 +569,40 @@
     }
     $$('.otog').forEach((t) => t.setAttribute('aria-expanded', open));
   }
-  function toggleOg(gid) {
-    const mod = S.mod, ex = !S.oexp[mod].has(gid);
-    ex ? S.oexp[mod].add(gid) : S.oexp[mod].delete(gid);
-    const sec = $(`.og[data-g="${gid}"]`);
-    $('.ogh', sec).setAttribute('aria-expanded', ex);
+  function toggleOg(k) {
+    const mod = S.mod, ex = !S.oexp[mod].has(k);
+    ex ? S.oexp[mod].add(k) : S.oexp[mod].delete(k);
+    const btn = $$('.ogh').find((b) => b.dataset.k === k), sec = btn.closest('.og');
+    btn.setAttribute('aria-expanded', ex);
     $('.ogl', sec).classList.toggle('shut', !ex);
     $$('.of', sec).forEach((b) => (ex ? b.removeAttribute('tabindex') : b.setAttribute('tabindex', '-1')));
     if (ex && !reduced()) $$('.of', sec).forEach((b, i) => b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 60 + 30 * i, fill: 'backwards' }));
-    if (ex && S.open[mod] !== gid) setOpen(gid); // the map follows the outline
   }
+  function setNav(ax) {
+    const mod = S.mod; if (S.nav[mod] === ax) return;
+    S.nav[mod] = ax; store.set('nav', S.nav);
+    const o = $('#outline'), old = $$('.og', o).map((x) => x.getBoundingClientRect().top);
+    renderOutline();
+    if (!reduced()) $$('.og', o).forEach((s, i) => s.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 340, delay: i * 35, easing: EASE, fill: 'backwards' }));
+    const b = $(`.ax[data-ax="${ax}"]`, o); b && b.focus({ preventScroll: true });
+    void old;
+  }
+
 
   /* ------------------------------------------------------------------ ticket: one sentence whose words are the controls */
   function joinAnd(parts) { return parts.length <= 1 ? parts.join('') : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1]; }
+  // name the selection the way the map groups it: whole categories, then whole sinks, then whole sources, then single families
   function whatParts(mod = S.mod) {
-    const parts = [];
-    for (const g of M[mod].groups) {
-      const av = g.units.filter((u) => u.q), sel = av.filter((u) => S.sel[mod].has(u.id));
-      if (!sel.length) continue;
-      if (sel.length === av.length && av.length > 1) parts.push({ t: 'all ' + g.name.charAt(0).toLowerCase() + g.name.slice(1) });
-      else sel.forEach((u) => parts.push({ t: u.name }));
-    }
+    const mm = M[mod], sel = new Set(mm.order.filter((id) => S.sel[mod].has(id) && U(mod, id).q)), left = new Set(sel), parts = [];
+    const take = (ids, t) => { const av = ids.filter((id) => U(mod, id).q); if (av.length > 1 && av.every((id) => left.has(id))) { parts.push({ t, ids: av }); av.forEach((id) => left.delete(id)); } };
+    mm.groups.forEach((g) => take(g.units.map((u) => u.id), 'all ' + g.name.charAt(0).toLowerCase() + g.name.slice(1)));
+    if (mod === 'cm2031') {
+      mm.snk.forEach((x) => take(x.units, 'everything into ' + x.name));
+      mm.src.forEach((x) => take(x.units, 'everything from ' + x.name));
+    } else mm.snk.forEach((x) => take(x.units, 'every ' + x.name + ' chunk'));
+    const order = (p) => mm.order.indexOf(p.ids ? p.ids[0] : p.id);
+    [...left].forEach((id) => parts.push({ t: U(mod, id).name, id }));
+    parts.sort((a, b) => order(a) - order(b));
     if (parts.length > 3) return [...parts.slice(0, 2), { t: `${parts.length - 2} more`, more: true }];
     return parts;
   }
@@ -397,7 +614,7 @@
     if (S.view === 'results') return;
     const t = $('#ticket'), pl = plan();
     if (!pl.units.length) {
-      t.innerHTML = `<p class="sent"><span class="quiet">Pick a ${M[S.mod].unitWord} to practise, or tap a category twice for all of it.</span></p><button type="button" class="start" disabled>${SVG.tri}Start</button>`;
+      t.innerHTML = `<p class="sent"><span class="quiet">${S.mod === 'cm2031' ? 'Pick a family, a category, a source or a sink, or draw an arrow from a source to a sink.' : 'Pick a chunk, an area or a kind of question.'}</span></p><button type="button" class="start" disabled>${SVG.tri}Start</button>`;
       return;
     }
     let len = $('.len', t);
@@ -545,7 +762,7 @@
     return f.finished.then(() => { k.style.visibility = 'hidden'; f.cancel(); a && a.cancel(); }); }
   function visibleUnitEl(uid) {
     const ix = $('#index'), ir = ix.getBoundingClientRect();
-    const c = $$(`#index [data-u="${uid}"]`).find((el) => { if (!el.offsetParent) return false; const r = el.getBoundingClientRect(); return r.bottom > ir.top + 4 && r.top < ir.bottom - 4; });
+    const c = $$(`#index .fam[data-u="${uid}"], #index .pc[data-u="${uid}"], #index .ru[data-u="${uid}"]`).find((el) => { if (!el.offsetParent) return false; const r = el.getBoundingClientRect(); return r.bottom > ir.top + 4 && r.top < ir.bottom - 4; });
     return c || $('#ticket .start') || $('#ticket');
   }
 
@@ -553,7 +770,7 @@
   let busy = false;
   async function startSession(qs) {
     if (!qs.length || busy) return;
-    busy = true; closeWheel(); toggleOutline(false);
+    busy = true; closeWheel(); toggleOutline(false); lightUp(null);
     if (S.view === 'results') endResults(false);
     const mod = S.mod;
     S.runs++;
@@ -572,7 +789,7 @@
   }
   function renderQFrame() {
     const s = S.session;
-    $('#qv').innerHTML = `<div class="qtop"><button type="button" class="qback" data-act="back" aria-label="Back to the index (Esc)">${SVG.back} Index <span class="kc">Esc</span></button>
+    $('#qv').innerHTML = `<div class="qtop"><button type="button" class="qback" data-act="back" aria-label="Back to the map (Esc)">${SVG.back} Map <span class="kc">Esc</span></button>
       <ol class="qline" aria-label="Session progress">${s.qs.map((q, i) => `<li title="${esc(U(s.mod, q.u).name)} · ${KIND[q.k]}" data-i="${i}"></li>`).join('')}</ol>
       <span class="qcount" aria-live="polite"></span></div>
       <div class="qhead"></div><div class="qbody" id="qbody"><div class="qin"></div></div>
@@ -648,7 +865,7 @@
     else if (q.k === 'predict') h = st.revealed ? k('1', 'had it') + k('2', 'missed') : k('Space', 'or') + k('Enter', 'reveal');
     else if (q.k === 'pattern') h = k('A–E', 'pick the pattern');
     else h = k('Enter', 'check') + k('Space', 'guided step, outside the box');
-    $('.keys').innerHTML = h + k('Esc', 'index');
+    $('.keys').innerHTML = h + k('Esc', 'map');
   }
 
   function reveal() {
@@ -703,7 +920,7 @@
     const keep = $('#choices') || $('#acts') || $('.ansrow');
     if (keep) { const over = keep.getBoundingClientRect().bottom - (innerHeight - fb.offsetHeight) + 16; if (over > 0) qb.scrollBy({ top: over, behavior: reduced() ? 'auto' : 'smooth' }); }
     keysHint();
-    setTimeout(() => $('.primary', fb).focus({ preventScroll: true }), reduced() ? 0 : 200);
+    setTimeout(() => { const pb = $('.primary', fb); pb && pb.focus({ preventScroll: true }); }, reduced() ? 0 : 200);
   }
   function seenLine(e) { return e.seen && e.seen.length ? `<p class="sm">Seen in ${e.seen.map(esc).join(', ')}.</p>` : ''; }
   function differsHTML(e) {
@@ -803,7 +1020,7 @@
     busy = false;
   }
 
-  /* ------------------------------------------------------------------ results: back on the index; the session's families re-weight in turn */
+  /* ------------------------------------------------------------------ results: back on the map; ink moves along each family's ribbon, in turn */
   async function finish() {
     const s = S.session; if (busy) return; busy = true;
     const n = s.res.filter((r) => r != null).length;
@@ -811,18 +1028,15 @@
     if (!reduced()) await morph($('.qline').getBoundingClientRect(), FULL(), 400);
     $('#qv').hidden = true; $('#app').removeAttribute('aria-hidden');
     S.view = 'results'; S.results = s; S.session = null;
-    // open the band that holds most of the session, and land on it
-    const inS = new Set(s.qs.map((q) => q.u)); const units = M[s.mod].order.filter((id) => inS.has(id)); // only families actually answered
-    const count = {}; units.forEach((id) => { const g = U(s.mod, id).g; count[g] = (count[g] || 0) + 1; });
-    const gbest = Object.keys(count).sort((a, b) => count[b] - count[a])[0];
-    setOpen(gbest, { scroll: false, animate: false });
-    const ix = $('#index'), band = $(`.band[data-g="${gbest}"]`, ix);
-    ix.scrollTop = clamp(band.offsetTop, 0, ix.scrollHeight);
+    const inS = new Set(s.qs.map((q) => q.u)); const units = M[s.mod].order.filter((id) => inS.has(id));
+    const ix = $('#index'); ix.scrollTop = s.scroll;
+    if (phone()) { const r = $(`.pc[data-u="${units[0]}"]`) || $(`.ru[data-u="${units[0]}"]`); if (r && (r.offsetTop > ix.scrollTop + ix.clientHeight - 80)) ix.scrollTop = Math.max(0, r.offsetTop - 120); }
     renderResultsDock(s);
+    lightUp(units); read(`This session: ${units.map((id) => U(s.mod, id).name).join(', ')}. The ink on each ribbon moves to its new mastery.`);
     const to = visibleUnitEl(s.qs[0].u);
     if (!reduced()) { const a = await morph(FULL(), to.getBoundingClientRect(), 480, 'cubic-bezier(.6,0,.15,1)'); await inkOff(a); }
     busy = false;
-    $('#ticket .start').focus({ preventScroll: true });
+    const st = $('#ticket .start'); st && st.focus({ preventScroll: true });
     reweight(s, units);
   }
   function reweight(s, units) {
@@ -831,7 +1045,8 @@
       const p = pr(mod, id), d = p.m - s.startM[id];
       const fresh = s.qs.filter((q) => q.u === id).length;
       setTimeout(() => {
-        $$(`[data-u="${id}"]`).forEach((el) => {
+        tweenInk(id, s.startM[id], p.m, 1100);
+        $$(`[data-u="${id}"]:not(.rb)`).forEach((el) => {
           el.style.setProperty('--m', p.m);
           const dl = $('.delta', el);
           if (dl) { dl.textContent = `${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(2)}`; dl.classList.add('show'); }
@@ -840,17 +1055,17 @@
           el.setAttribute('aria-label', unitLabel(mod, U(mod, id)));
         });
         const g = M[mod].gById[U(mod, id).g], gm = groupM(mod, g).toFixed(3);
-        $$(`.band[data-g="${g.id}"], .rl[data-g="${g.id}"], .ogh[data-g="${g.id}"]`).forEach((el) => el.style.setProperty('--m', gm));
-      }, reduced() ? 0 : 250 + i * 420);
+        $$(`.cat[data-g="${g.id}"]`).forEach((el) => el.style.setProperty('--m', gm));
+      }, reduced() ? 0 : 250 + i * 650);
     });
     const right = s.res.filter(Boolean).length;
-    say(`Session done: ${right} of ${s.res.length} right. The families in the session were re-weighted.`);
+    say(`Session done: ${right} of ${s.res.length} right. Each family's ribbon shows its new mastery.`);
   }
   function renderResultsDock(s) {
     const t = $('#ticket'), q = $('#queue'), dock = $('#dock');
     const right = s.res.filter(Boolean).length, miss = s.res.length - right;
     t.innerHTML = `<div class="score">${right}<small> of ${s.res.length} right</small></div>
-      <p class="rline">Each family's weight moved with your answers (prototype rule: +0.10 right, −0.05 missed).</p>
+      <p class="rline">Ink along a ribbon is mastery: it moved with your answers (prototype rule: +0.10 right, −0.05 missed).</p>
       <button type="button" class="tres" data-act="done">New selection</button>
       <button type="button" class="start" data-act="again"${miss ? '' : ' disabled'}>${SVG.tri}Again, misses only${miss ? ` (${miss})` : ''}</button>`;
     dock.classList.add('has');
@@ -863,6 +1078,7 @@
     $$('.delta.show').forEach((d) => d.classList.remove('show'));
     $('#queue').setAttribute('aria-label', 'First questions in this session');
     $('#ticket').innerHTML = '';
+    lightUp(null); read('');
     if (refresh) { updateTicket(); updateQueue(true); }
   }
   function again() {
@@ -870,6 +1086,7 @@
     const qs = s.qs.filter((q, i) => !s.res[i]);
     if (qs.length) startSession(qs);
   }
+
 
   /* KaTeX: keep "(" + math + ")" on one line */
   function glueMath(root) {
@@ -891,13 +1108,15 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (wheel && !e.target.closest('.wheel') && !(b && b.dataset.act === 'wheel')) closeWheel();
+    if (noClick && b && b.closest('#index')) { noClick = false; return; }
     if (!b || b.disabled || busy && b.dataset.act !== 'notthis') return;
     const a = b.dataset.act;
     if (a === 'unit') toggleUnit(b.dataset.u);
-    else if (a === 'cat') { const g = b.dataset.g; if (S.open[S.mod] === g) toggleGroup(g); else setOpen(g); }
-    else if (a === 'jump') { const g = b.dataset.g; if (S.open[S.mod] !== g) setOpen(g); else { const band = $(`.band[data-g="${g}"]`); $('#index').scrollTo({ top: band.offsetTop, behavior: reduced() ? 'auto' : 'smooth' }); } const c = $(`.band[data-g="${g}"] .cat`); c && c.focus({ preventScroll: true }); }
+    else if (a === 'cat') toggleGroup(b.dataset.g);
+    else if (a === 'end') toggleEnd(b.dataset.side, b.dataset.id);
     else if (a === 'outline') toggleOutline();
-    else if (a === 'og') toggleOg(b.dataset.g);
+    else if (a === 'og') toggleOg(b.dataset.k);
+    else if (a === 'nav') setNav(b.dataset.ax);
     else if (a === 'wheel') openWheel();
     else if (a === 'clear') { M[S.mod].order.forEach((id) => setUnit(id, false)); afterSel(); say('Selection cleared.'); }
     else if (a === 'start') startSession(plan().qs);
@@ -920,9 +1139,22 @@
     $('#ticket').innerHTML = '';
     renderIndex(true);
   }));
-  let raf = 0;
-  $('#index').addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; railCur(); }); }, { passive: true });
-  addEventListener('resize', () => { if (S.view === 'index') updateQueue(true); });
+  const ixEl = $('#index');
+  ixEl.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') hover(e.target.closest('.end, .cat, .fam, .pc, .ru, .rb')); });
+  ixEl.addEventListener('pointerleave', () => hover(null));
+  ixEl.addEventListener('focusin', (e) => { if (!phone() && e.target.matches(':focus-visible')) hover(e.target.closest('.end, .cat, .fam, .pc, .ru')); });
+  ixEl.addEventListener('pointerdown', pointerDown);
+  addEventListener('pointermove', pointerMove);
+  addEventListener('pointerup', pointerUp);
+  addEventListener('pointercancel', () => { if (drag) { drag = null; $('#index').classList.remove('drawing'); const lv = $('#live'); if (lv) lv.innerHTML = ''; lightUp(null); } });
+  let rz = 0;
+  addEventListener('resize', () => {
+    clearTimeout(rz); rz = setTimeout(() => {
+      if (S.view === 'q') return;
+      if (S.metric !== metric()) { renderIndex(false); if (S.view === 'results' && S.results) renderResultsDock(S.results); return; }
+      setCols(); drawFlows(); if (S.view === 'index') updateQueue(true);
+    }, 120);
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -957,8 +1189,8 @@
       return;
     }
     if ((k === 'ArrowDown' || k === 'ArrowUp') && !typing && !wheel && !e.target.closest('.len')) {
-      const scope = !$('#outline').hidden ? '#outline' : '#index';
-      const items = $$(`${scope} .cat, ${scope} .fam, ${scope} .ogh, ${scope} .of:not([tabindex="-1"])`).filter((x) => x.offsetParent);
+      const inO = !$('#outline').hidden;
+      const items = (inO ? $$('#outline .ogh, #outline .of:not([tabindex="-1"])') : $$(phone() ? '#index .plist .cat, #index .plist .fam, #index .off .cat, #index .off .ru' : '#index .mid .cat, #index .mid .fam, #index .off .cat, #index .off .ru')).filter((x) => x.offsetParent);
       if (!items.length) return;
       e.preventDefault();
       const i = items.indexOf(document.activeElement);
@@ -971,5 +1203,5 @@
   /* ------------------------------------------------------------------ go */
   const go = () => renderIndex(true);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
-  window.__index = { S, P, plan, M }; // for the test script
+  window.__index = { S, P, plan, M, LY }; // for the test script
 })();

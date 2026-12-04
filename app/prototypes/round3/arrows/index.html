@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Index</title>
+<title>Arrows</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
@@ -15,8 +15,9 @@
 </head>
 <body>
 <div id="app" class="app">
-  <nav class="rail" id="rail" aria-label="Outline"></nav>
   <header class="top">
+    <button type="button" class="otog" data-act="outline" aria-expanded="false" aria-controls="outline">Outline</button>
+    <p class="read" id="read" aria-hidden="true"></p>
     <div class="mods" role="tablist" aria-label="Module">
       <button type="button" role="tab" class="mod" data-mod="cm2031">CM2031</button>
       <button type="button" role="tab" class="mod" data-mod="cm2041">CM2041</button>
@@ -33,7 +34,9 @@
 <div class="qv" id="qv" hidden></div>
 <div class="ink" id="ink" aria-hidden="true"></div>
 <p class="vh" id="live" aria-live="polite"></p>
-<script src="../data.js"></script>
+<script src="../../round2/data.js"></script>
+<script src="tags.js"></script>
+<script src="layout.js"></script>
 <script src="proto.js"></script>
 </body>
 </html>
