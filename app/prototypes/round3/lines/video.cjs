@@ -39,14 +39,14 @@ const inject = (BAR) => {
   const t0 = Date.now();
   await p.goto(FILE);
   await p.waitForSelector('#cap'); await cap('Lines: one line per mechanism category, one station per family. Platform length is marks; fill and weight are mastery.');
-  await sleep(3000);
+  await sleep(2700);
   const ctr = async (sel) => { const r = await p.locator(sel).first().boundingBox(); return [r.x + r.width / 2, r.y + r.height / 2]; };
   const moveTo = async (sel, steps = 16) => { const [x, y] = await ctr(sel); await p.mouse.move(x, y, { steps }); return [x, y]; };
   const click = async (sel) => { const [x, y] = await moveTo(sel); await sleep(220); await p.mouse.click(x, y); };
 
   // hover: a station, then an interchange
   await cap('Hover a station or an interchange: the header says what it is and how much it is worth.');
-  await moveTo('#map button.st[data-u="conj"]', 20); await sleep(1000);
+  await moveTo('#map button.st[data-u="conj"]', 18); await sleep(900);
   await moveTo('#map button.xl[data-u="x:diaz>piel"]', 20); await sleep(1200);
   // one station
   await cap('Tap a station to take it. Its question numbers appear beside it, and on the journey strip below.');
@@ -71,18 +71,18 @@ const inject = (BAR) => {
     const q = await p.evaluate(() => { const s = window.__lines.S.session; const q = s.qs[s.i]; return { k: q.k, cat: q.e && q.e.cat }; });
     if (q.k === 'predict') {
       await cap(i === 1 ? 'Predict the product on paper, reveal, then mark yourself: this one was wrong.' : 'Predict the product on paper, reveal the key, then mark yourself.');
-      await sleep(1200); await p.keyboard.press('Space'); await sleep(1300); await p.keyboard.press(i === 1 ? '2' : '1'); await sleep(1700);
+      await sleep(1000); await p.keyboard.press('Space'); await sleep(1100); await p.keyboard.press(i === 1 ? '2' : '1'); await sleep(1500);
     } else {
       const ci = await p.evaluate((cat) => window.__lines.M.cm2031.groups.findIndex((g) => g.id === cat), q.cat);
       const wrong = i === 1, key = 'abcde'[wrong ? (ci + 1) % 5 : ci];
       await cap(wrong ? 'Which line is this reaction on? A wrong pick shows where it is filed.' : 'Which line is this reaction on? Pick the category.');
-      await sleep(1300); await p.keyboard.press(key); await sleep(1800);
+      await sleep(1100); await p.keyboard.press(key); await sleep(1600);
     }
     if (i < 2) { await p.keyboard.press('Enter'); await sleep(900); }
   }
   // results on the map
   await cap('Results: the stations you visited refill on the map, one after another, in journey order.');
-  await p.keyboard.press('Escape'); await sleep(5000);
+  await p.keyboard.press('Escape'); await sleep(4600);
   // phone: the same file in a 390×844 frame
   const fontCSS = (fs.readFileSync(path.resolve(__dirname, '../lines.html'), 'utf8').match(/@font-face\s*\{[^}]*Hanken Grotesk[^}]*\}/g) || []).join('\n');
   fs.mkdirSync(dir, { recursive: true });
@@ -96,13 +96,13 @@ const inject = (BAR) => {
   const fbox = async (sel) => { const r = await fr.locator(sel).first().boundingBox(); return [r.x + r.width / 2, r.y + r.height / 2]; };
   const ftap = async (sel) => { const [x, y] = await fbox(sel); await p.mouse.move(x, y, { steps: 14 }); await sleep(200); await p.mouse.click(x, y); };
   if (await fr.locator('#ticket .clear, #ticket [data-act="clear"]').count()) await ftap('#ticket .clear, #ticket [data-act="clear"]');
-  await sleep(500);
-  await ftap('#rail .rl[data-g="pinu"]'); await sleep(700);
+  await sleep(300);
+  await ftap('#rail .rl[data-g="pinu"]'); await sleep(600);
   await ftap('#map .sl[data-g="pinu"] .slt'); await sleep(1500);
   await cap('…or drag along its track to take a stretch.');
-  await ftap('#rail .rl[data-g="sigma"]'); await sleep(700);
-  const [sx, sy] = await fbox('#map .sl[data-g="sigma"] .row:has(button[data-u="sn2"]) .tk .stn');
-  const [, ey] = await fbox('#map .sl[data-g="sigma"] .row:has(button[data-u="elim"]) .tk .stn');
+  await ftap('#rail .rl[data-g="out"]'); await sleep(600);
+  const [sx, sy] = await fbox('#map .sl[data-g="out"] .row:has(button[data-u="red"]) .tk .stn');
+  const [, ey] = await fbox('#map .sl[data-g="out"] .row:has(button[data-u="rad"]) .tk .stn');
   await p.mouse.move(sx, sy, { steps: 12 }); await sleep(250); await p.mouse.down(); await p.mouse.move(sx, ey, { steps: 36 }); await sleep(500); await p.mouse.up(); await sleep(1600);
   const dur = (Date.now() - t0) / 1000;
   await ctx.close(); const v = fs.readdirSync(dir).find((f) => f.endsWith('.webm'));
