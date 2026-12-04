@@ -37,8 +37,10 @@ for (const [f, b, role] of info) console.log(`info  ${f} ${v(f)} on ${b} ${v(b)}
   const b = await chromium.launch();
   const cases = [
     [1440, 900, '.mid .fam[data-u="epi"] .fn', 'untouched family row (m = 0, wght 300)'],
-    [1440, 900, '.mid .fam[data-u="epox"] .fn', 'empty family row (graphite, wght 300, 68 %)'],
-    [1440, 900, '.mid .fam[data-u="epox"] .fa', 'own-arrow text in a row (graphite, 12 px)'],
+    [1440, 900, '.mid .fam[data-u="epox"] .fn', 'empty family row (graphite, wght 300, 76 %)'],
+    [1440, 900, '.mid .fam[data-u="epox"] .nyet', '"no questions yet" in a row (graphite, 12 px)'],
+    [1440, 900, '.offl .ru[data-u="bz"] .rn', 'empty family in the Outside-the-four line (graphite, 15 px)'],
+    [1440, 900, '.offl .ru .ra', 'own-arrow text under an off-map family (graphite, 12 px)'],
     [1440, 900, '.end.src[data-id="lp"]', 'source word with no questions (graphite, wght 400)'],
     [1440, 900, '.mid .cat[data-g="acid"] .cn', 'category word, lowest mastery (Acid–base)'],
     [1440, 900, '.off .ru .rn', 'family name in the "Outside the four" table'],

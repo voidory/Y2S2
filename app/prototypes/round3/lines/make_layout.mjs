@@ -18,28 +18,28 @@ const CAP = (marks) => 12 + 0.5 * marks;
 // checked for collisions in the browser (collide.cjs) at the smallest and largest network scales.
 // Label sides: a = above (centred), b = below (centred), r = right, l = left, or an explicit {x, y, al, va}.
 const S31 = {
-  W: 1100, H: 500,
+  W: 1100, H: 510,
   lines: {
-    acid: { pts: [[40, 40], [180, 40]], name: { x: 196, y: 40 } },
-    sigma: { pts: [[555, 95], [1050, 95]], name: { x: 535, y: 95, al: 'r' } },
-    out: { pts: [[40, 215], [1080, 215]], name: { x: 26, y: 162 } },
-    piel: { pts: [[400, 325], [1080, 325]], name: { x: 380, y: 325, al: 'r' } },
-    pinu: { pts: [[380, 440], [960, 440]], name: { x: 360, y: 440, al: 'r' } },
+    acid: { pts: [[40, 28], [200, 28]], name: { x: 216, y: 28 } },
+    sigma: { pts: [[545, 100], [1050, 100]], name: { x: 525, y: 100, al: 'r' } },
+    out: { pts: [[30, 220], [1080, 220]], name: { x: 16, y: 168 } },
+    piel: { pts: [[390, 330], [1080, 330]], name: { x: 370, y: 330, al: 'r' } },
+    pinu: { pts: [[380, 450], [920, 450]], name: { x: 360, y: 450, al: 'r' } },
   },
   st: {
-    q1: [110, 40, 'b'],
-    sn2: [600, 95, 'a'], sn1: [655, 95, 'b'], sni: [790, 95, 'b'], elim: [880, 95, 'a'], epop: [975, 95, 'b'],
-    red: [130, 215, 'b'], ox: [240, 215, 'b'], rad: [350, 215, 'b'], om: [590, 215, 'a'],
-    diaz: [710, 215, { x: 722, y: 200, al: 'l', va: 'b' }], bz: [830, 215, 'b'], arom: [950, 215, 'a'], syn: [1050, 215, 'b'],
-    nuco: [470, 325, 'b'], conj: [645, 325, 'b'], coreact: [815, 325, 'b'], pg: [925, 325, 'b'], snar: [1035, 325, 'b'],
-    epi: [430, 440, 'b'], sear: [500, 440, 'a'], enol: [580, 440, 'b'], epox: [680, 440, 'a'], taut: [780, 440, 'b'], aldol: [880, 440, 'a'],
+    q1: [130, 28, 'b'],
+    sn2: [625, 100, 'b'], sn1: [670, 100, 'a'], sni: [790, 100, 'b'], elim: [910, 100, 'a'], epop: [1000, 100, 'b'],
+    red: [125, 220, 'b'], ox: [255, 220, 'b'], rad: [385, 220, 'b'], om: [590, 220, 'a'],
+    diaz: [710, 220, { x: 722, y: 205, al: 'l', va: 'b' }], bz: [830, 220, 'b'], arom: [945, 220, 'b'], syn: [1055, 220, 'a'],
+    nuco: [470, 330, 'b'], conj: [645, 330, 'b'], coreact: [800, 330, 'b'], pg: [925, 330, 'b'], snar: [1040, 330, 'b'],
+    epi: [450, 450, 'b'], sear: [515, 450, 'a'], enol: [580, 450, 'b'], epox: [680, 450, 'a'], taut: [780, 450, 'b'], aldol: [870, 450, 'a'],
   },
   // interchange rings: `fam>line` = entries of fam (filed elsewhere) also accepted on line
   rings: {
-    'nuco>out': { c: [470, 215], con: [[470, 223], [470, 317]], lab: { x: 480, y: 250, al: 'l', va: 'm' } },
-    'enol>piel': { c: [580, 325], con: [[580, 333], [580, 432]], lab: { x: 572, y: 304, al: 'r', va: 'b' } },
-    'diaz>piel': { c: [710, 325], con: [[710, 223], [710, 317]], lab: { x: 720, y: 290, al: 'l', va: 'm' } },
-    'diaz>sigma': { c: [710, 95], con: [[710, 103], [710, 207]], lab: { x: 710, y: 80, al: 'c', va: 'b' } },
+    'nuco>out': { c: [470, 220], con: [[470, 228], [470, 322]], lab: { x: 480, y: 252, al: 'l', va: 'm' } },
+    'enol>piel': { c: [580, 330], con: [[580, 338], [580, 442]], lab: { x: 588, y: 312, al: 'l', va: 'b' } },
+    'diaz>piel': { c: [710, 330], con: [[710, 228], [710, 322]], lab: { x: 720, y: 296, al: 'l', va: 'm' } },
+    'diaz>sigma': { c: [710, 100], con: [[710, 108], [710, 212]], lab: { x: 718, y: 86, al: 'l', va: 'b' } },
   },
 };
 
@@ -51,13 +51,13 @@ function vline(x, order, marksOf, top = 85, first = 120, gap = 20) {
 }
 const m41 = Object.fromEntries(D.cm2041.chunks.map((c) => [c.id, c.marks]));
 const O41 = Object.fromEntries(D.cm2041.areas.map((a) => [a.id, D.cm2041.chunks.filter((c) => c.area === a.id).map((c) => c.id)]));
-const vT = vline(50, O41.T, (id) => m41[id]), vK = vline(400, O41.K, (id) => m41[id]), vS = vline(760, O41.S, (id) => m41[id]);
+const vT = vline(50, O41.T, (id) => m41[id]), vK = vline(480, O41.K, (id) => m41[id]), vS = vline(805, O41.S, (id) => m41[id]);
 const S41 = {
   W: 1100, H: 500,
   lines: {
-    T: { pts: vT.pts, name: { x: 36, y: 38 } },
-    K: { pts: vK.pts, name: { x: 386, y: 38 } },
-    S: { pts: vS.pts, name: { x: 746, y: 38 } },
+    T: { pts: vT.pts, name: { x: 36, y: 32 } },
+    K: { pts: vK.pts, name: { x: 466, y: 32 } },
+    S: { pts: vS.pts, name: { x: 791, y: 32 } },
   },
   st: { ...vT.st, ...vK.st, ...vS.st },
   rings: {},

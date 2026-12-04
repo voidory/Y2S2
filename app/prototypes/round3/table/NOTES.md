@@ -24,14 +24,14 @@ A periodic table of the CM2031 reactions:
   - organometallics "makes the C⁻ row";
   - aromaticity is "a property of the arene row".
 - **Carbonyl reactivity** is a property of the two C=O columns rather than a reaction, so it sits in a thin lane under their heads.
-- **Heads are one bold word or formula** (desktop: "lone pair", "C–LG", "C=C–C=O"; phone: the short forms "n:", "C⁻", "β-C"). Their subtitles ("σ C–X, X leaves"), the "made by E4" references and the detached row's arrow texts are not printed; they appear in the corner read-out.
+- **Heads are one bold word or formula** (desktop: "lone pair", "C–LG", "C=C–C=O"; phone: the short forms "n:", "C⁻", "β-C"). Their subtitles ("σ bond to a leaving group", "at the β-carbon"), the cross-references to the detached row and the detached row's arrow texts are not printed; they appear in the corner read-out.
 - **The corner read-out** is the table's legend and explanation.
-  - Idle: the axes ("source ⌒ sink") and, on one line under them, the legend: weight = mastery, size = marks, a grey label = no questions yet, ▪ = one reaction with questions.
+  - Idle: the axes ("source ⌒ sink") and, under them, the legend at 12 px in three short lines: "Weight mastery · Size marks", "▫ a reaction with questions", "Grey: no questions yet". The bottom key on desktop is gone.
   - Hover or keyboard focus on a cell: "source ⌒ sink", the families with questions there and their reaction counts, then the empty families as "… no questions yet", or "Nothing in this course sits here".
   - Hover or focus on a row or column head: its name, its subtitle, any cross-reference to the detached row (the carbon-Nu row is "made by" organometallics; the arene row has aromaticity as a "property") and a count.
   - Hover or focus on a bracket: letter · category, its arrow text, its marks.
   - Hover or focus on a family: code · name, its arrow text, its coordinates (or "Outside the four: no coordinates") and its reaction count.
-  - On phone the read-out is a line under the table, and a one-line key ("weight = mastery …") stays below it, because there is no hover.
+  - On phone the read-out is a line under the table, and a short key ("Weight = mastery, Size = audited marks; Grey, narrow = no questions yet") stays below it, because there is no hover.
 - **CM2041** degrades to area (rows: T, K, S) × question type (columns: recall, explanation, computation, data, derivation, transfer, roughly in order of demand), using each chunk's `kind`. It has no brackets and no detached row. The corner's idle state says that physical chemistry has no source or sink, so the columns are question types.
 
 All coordinates are in `tags.js`, Claude's provisional filing, derived only from DATA's arrow texts, entry names, reagents and structures. Pixel positions are in `layout.js`: hand-set once and frozen. Nothing moves with data.
@@ -111,7 +111,8 @@ Colour stays as in Index: bone ground, ink for all information, and vermilion on
 - **Two of the four categories are a single column** (acid–base, σ electrophiles). The table makes π electrophiles look large because it has four sinks, though in marks it is large anyway.
 - **CM2041's degraded table is thin.** Only T1 and T4 have items, so most of it is grey, and question type is a weaker memory axis than mechanism.
 - **The hairline grid is decorative** at 1.6:1. Anyone who cannot see it still has the heavy block rules, the heads and the read-out.
-- **The demo video** is 41 s at 1440×900 plus a 5 s phone clip, padded into the same frame and appended with ffmpeg: 46 s in all.
+- **The demo video** is about 39 s at 1440×900 plus a 5 s phone clip, padded into the same frame and appended with ffmpeg: 44 s in all. Its captions sit in a strip under the app, not over it.
+- **Results deltas sit in the family's top-right corner, out of the text flow** (an inline delta pushed "Nu → C=C–C=O" and "First-law bookkeeping" into a wrap that spilled out of their lanes). In a narrow cell the corner delta can touch the end of a long label for the few seconds it shows.
 
 ## Checks (last run)
 - **Console errors:** none at 1440×900 or 390×844. Every non-file request was aborted (0 attempted). All fonts loaded from the inlined file.

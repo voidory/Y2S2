@@ -229,9 +229,9 @@
   /* ------------------------------------------------------------------ the map: network (wide screens) */
   // Geometry scales to the window; labels keep their px size (station names 15 px). collide.cjs checks the frozen
   // layout down to scale 0.78, so below that (about 1000 px wide, or a short window) the straightened strips take over.
-  const DOCK = 210, LEG = 34; // room kept for the dock at its tallest, and for the legend row under the network
+  const DOCK = 196, LEG = 34; // room kept for the dock at its tallest, and for the legend row under the network
   const netScale = (w, h, top) => { const L = M[S.mod].lay; return Math.min((w - 48) / L.W, (h - top - DOCK - 12 - LEG) / L.H, 1.6); };
-  const mode = () => (innerWidth >= 984 && netScale(innerWidth - 56, innerHeight, 50) >= 0.78 ? 'net' : 'strip');
+  const mode = () => (innerWidth >= 984 && netScale(innerWidth - 56, innerHeight, 44) >= 0.78 ? 'net' : 'strip');
   function stnG(u, p, L, cx, cy, ang, act) {
     const e = !u.q;
     return `<g class="stn${e ? ' empty' : ''}"${act ? ' data-act="unit"' : ''} data-u="${u.id}" transform="translate(${cx} ${cy}) rotate(${ang})" style="--m:${p.m}">
@@ -267,12 +267,12 @@
       h += `<button type="button" class="lname" data-act="line" data-g="${g.id}" style="--wd:${(g.marks / mm.max).toFixed(3)};--m:${gm.toFixed(3)};${at(ln.name.x, ln.name.y, ln.name.al || 'l', 'm')}" aria-label="${esc(g.name)}, ${g.marks} marks: take the whole line"><span class="n">${ts(g.name)}</span><span class="a">${g.arrow ? ts(g.arrow) + ' · ' : ''}${g.marks} marks</span></button>`;
       for (const u of g.units) {
         const st = L.st[u.id], p = pr(mod, u.id), on = sel.has(u.id), e = !u.q;
-        h += `<button type="button" class="st${e ? ' empty' : ''}${on ? ' on' : ''}" data-act="unit" data-u="${u.id}" style="--m:${p.m};${at(st.lab.x, st.lab.y, st.lab.al, st.lab.va)}" aria-pressed="${on}"${e ? ' aria-disabled="true"' : ''} aria-label="${esc(unitLabel(mod, u))}"><span class="code">${u.code}</span><span class="fn">${ts(u.name)}</span><span class="stops" aria-hidden="true"></span><span class="delta"></span></button>`;
+        h += `<button type="button" class="st${e ? ' empty' : ''}${on ? ' on' : ''}" data-act="unit" data-u="${u.id}" style="--m:${p.m};${at(st.lab.x, st.lab.y, st.lab.al, st.lab.va)}" aria-pressed="${on}"${e ? ' aria-disabled="true"' : ''} aria-label="${esc(unitLabel(mod, u))}"><span class="code">${u.code}</span><span class="delta"></span><span class="fn">${ts(u.name)}</span></button>`; // no stop numbers on the network (they live in the journey strip); in results the delta takes the code's place
       }
     }
     for (const x of mm.xs) {
       const R = L.rings[x.key], on = sel.has(x.id);
-      h += `<button type="button" class="xl${on ? ' on' : ''}" data-act="unit" data-u="${x.id}" style="${at(R.lab.x, R.lab.y, R.lab.al, R.lab.va)}" aria-pressed="${on}" aria-label="${esc(xLabel(mod, x))}"><span>${xNames(x)}</span><span class="stops" aria-hidden="true"></span></button>`;
+      h += `<button type="button" class="xl${on ? ' on' : ''}" data-act="unit" data-u="${x.id}" style="${at(R.lab.x, R.lab.y, R.lab.al, R.lab.va)}" aria-pressed="${on}" aria-label="${esc(xLabel(mod, x))}"><span>${xNames(x)}</span></button>`;
     }
     return h;
   }

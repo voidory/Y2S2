@@ -167,7 +167,15 @@ sub, sup { font-size: .68em; line-height: 0; }
 .st { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; padding: 1px 5px; line-height: 1.1; }
 .st .code { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--grey); }
 .st .fn { font-family: var(--display); font-size: 15px; font-stretch: 86%; /* fixed px: labels do not scale with the network */ font-weight: calc(300 + 600 * var(--m)); transition: --m var(--slow) var(--ease); }
-.st[data-al="c"] { flex-direction: column; align-items: center; gap: 0; white-space: normal; text-align: center; width: max-content; max-width: 108px; }
+/* centred labels (horizontal lines): code inline before the name, wrapping inside 100 px */
+.st[data-al="c"] { display: block; white-space: normal; text-align: center; width: max-content; max-width: 100px; }
+.st[data-al="c"] .code { margin-right: 4px; }
+/* on the network the results delta stands in for the code, so a label never grows wider than code + name */
+.labs .st .delta { margin: 0 4px 0 0; }
+.labs .st .delta:not(.show) { display: none; }
+.labs .st:has(.delta.show) .code { display: none; }
+.labs .st .delta.show { animation: dlin var(--mid) var(--ease); }
+@keyframes dlin { from { opacity: 0; } to { opacity: 1; } }
 .st .stops { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: -.02em; }
 .st .stops:empty, .xl .stops:empty { display: none; }
 .st:hover:not(.empty) .fn, .st.hov:not(.empty) .fn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
@@ -180,6 +188,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 .st .delta, .sr .delta { font-family: var(--mono); font-size: 11px; font-weight: 600; margin-left: 4px; opacity: 0; }
 .delta.show { opacity: 1; transition: opacity var(--mid) var(--ease); }
 .xl { font-size: var(--t1); line-height: 1.2; padding: 1px 5px; white-space: nowrap; display: flex; gap: 6px; align-items: baseline; }
+.labs .xl { white-space: normal; max-width: 90px; flex-wrap: wrap; column-gap: 6px; row-gap: 0; } /* ring labels wrap to two lines on the network */
 .xl .stops { font-family: var(--mono); font-size: 11px; font-weight: 600; }
 .xl:hover, .xl.hov { text-decoration: underline; text-underline-offset: .18em; }
 .xl.on { background: var(--ink); color: var(--bone); }
