@@ -94,7 +94,12 @@ These exist in `app/prototypes/round2/index.html` and the three round-3 maps, no
 ## 4. Known debts and doubts
 - **The category filing is mine and provisional.** It decides how name-the-pattern questions are marked. The ones I'm least sure of are hydride reductions, haloform and the three diazonium reactions. Each round-3 map adds its own provisional tags (sources, sinks, station order) in its `tags.js`.
 - **Fonts are not offline.** `app/index.html` loads Google Fonts and KaTeX's fonts from jsdelivr; offline, 4 requests fail and system fonts are used. `tools/inline_html.py`, written for the prototypes, fixes this at a cost of about 0.5 MB.
-- **One research claim is unchecked.** Table's research cites Nelson 2000: a nucleophile × electrophile guide modelled on the periodic table, whose users scored 20% higher. The agent linked the paper, but I haven't read it. Treat the 20% as unverified.
+- **Table's research claim, checked against the PDF:** Nelson, *Proc. Okla. Acad. Sci.* 80:71–78 (2000). The citation is real and the quotes are accurate.
+  - The paper's text compares it to the periodic table's "holes" (p. 71).
+  - The headline "20% higher" is relative: 77% against 64% correct on the relevant exam questions (77/64 ≈ 1.20).
+  - That gap is for the group that used the guide outside class only (n = 17), against a control group (n = 63). Students were randomly assigned; the design was post-test only, in one course.
+  - The paper itself argues the gain came from the independent effort of working out how to use the guide.
+  - So it is weak evidence that the format helps, and some evidence for working through it yourself rather than being shown.
 - **The evidence for some weights is thin.** The CM2041 S-chunk weights come from two finals. CM2031 CA2 can change format year to year (2026 slides said "30 min test, TBD").
 - **The repo is public** (checked tonight: `private: false`, no Pages). This blocks both shipping on Pages and putting past-paper text anywhere in the repo.
 
