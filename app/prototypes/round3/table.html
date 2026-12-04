@@ -192,7 +192,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 .mod[aria-selected="true"] { --m: .95; }
 .sample { order: 1; font-size: var(--t1); color: var(--grey); letter-spacing: .01em; }
 
-.map { grid-area: 2 / 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: var(--sp2) var(--gut) var(--sp6); position: relative; }
+.map { grid-area: 2 / 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: var(--sp2) var(--gut) var(--sp3); position: relative; }
 .refuse { animation: refuse 360ms var(--ease-io); }
 @keyframes refuse { 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
 
@@ -347,7 +347,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 
 .rd { display: none; }
 .key { display: none; }
-.key { display: flex; flex-wrap: wrap; gap: var(--sp1) var(--sp5); margin: var(--sp4) 0 0; font-size: var(--t1); color: var(--grey); }
+.key { flex-wrap: wrap; gap: var(--sp1) var(--sp5); margin: var(--sp4) 0 0; font-size: var(--t1); color: var(--grey); }
 .key b { color: var(--ink); }
 .key .kw { font-weight: 800; }
 .key .ks { font-family: var(--display); font-size: var(--t2); font-weight: 600; }
@@ -649,7 +649,7 @@ sub, sup { font-size: .68em; line-height: 0; }
   :root { --gut: var(--sp4); }
   .top { padding: var(--sp2) var(--gut) var(--sp1); gap: var(--sp4); }
   .mods { gap: var(--sp3); }
-  .map { padding-top: var(--sp1); }
+  .map { padding-top: var(--sp1); padding-bottom: var(--sp1); }
   .corner { display: none; }
   .hn { font-size: var(--t1); font-weight: calc(400 + 500 * var(--m)); font-stretch: 90%; }
   .chd { padding: 0 2px var(--sp1); }
@@ -670,13 +670,13 @@ sub, sup { font-size: .68em; line-height: 0; }
   .seg::before { width: 3px; }
   .sp { display: none; }
   .key { display: flex; }
-  .rd { display: block; margin: var(--sp2) 0 0; min-height: 2.6em; font-size: var(--t1); line-height: 1.3; }
-  .det { grid-template-columns: 56px minmax(0, 1fr); margin-top: var(--sp4); }
+  .rd { display: block; margin: var(--sp1) 0 0; min-height: 2.6em; font-size: var(--t1); line-height: 1.3; }
+  .det { grid-template-columns: 56px minmax(0, 1fr); margin-top: var(--sp2); }
   .brk.bd { padding-right: var(--sp2); }
   .brk.bd .bn { display: block; font-size: var(--t1); font-family: var(--body); font-stretch: 100%; }
   .dh { padding: 0 2px 10px; font-size: var(--t1); }
   .seg.det-f { padding: var(--sp1) 2px var(--sp2) var(--sp1); min-height: 40px; }
-  .key { gap: 2px var(--sp3); margin-top: var(--sp3); }
+  .key { gap: 2px var(--sp3); margin-top: var(--sp1); }
   .key span:nth-child(3) { display: none; }
   .outline { width: 100%; border-right: 0; }
   .ogh, .of { grid-template-columns: 32px minmax(0, 1fr) auto 24px; }
@@ -1197,7 +1197,8 @@ window.LAYOUT = {
     const st = `--wd:${(gr.marks / mm.max).toFixed(3)};--m:${groupM(mod, gr).toFixed(3)}`;
     let col = 1, heads = '', fams = '';
     t.detached.forEach((d) => {
-      heads += `<span class="dh" style="grid-row:1;grid-column:${col}/${col + d.fams.length}">${esc(d.name)}<span class="ln" aria-hidden="true"></span></span>`;
+      const dn = phone() && d.name === 'radical' ? 'rad.' : d.name; // one narrow column on phone
+      heads += `<span class="dh" style="grid-row:1;grid-column:${col}/${col + d.fams.length}" title="${esc(d.name)}">${esc(dn)}<span class="ln" aria-hidden="true"></span></span>`;
       d.fams.forEach((id) => {
         const u = U(mod, id), p = pr(mod, id), empty = !u.atoms.length;
         fams += `<button type="button" class="seg det-f s${sizeClass(u.marks)}${empty ? ' empty' : ''}" data-act="unit" data-u="${id}" style="grid-row:2;grid-column:${col};--m:${p.m}" aria-pressed="false"${empty ? ' aria-disabled="true"' : ''} aria-label="${esc(unitLabel(mod, u) + '. ' + u.arrow + (t.detNote[id] ? ', ' + t.detNote[id] : ''))}">
@@ -1212,13 +1213,13 @@ window.LAYOUT = {
   const LEGEND = (mod) => `<span class="cx2 lg"><span><b class="kw">Weight</b> mastery · <b class="ks">Size</b> marks</span>${mod === 'cm2031' ? '<span><i class="km"></i> a reaction with questions</span>' : '<span><i class="km"></i> an item with questions</span>'}<span class="q">Grey: no questions yet</span></span>`;
   const CORNER = {
     cm2031: () => `<span class="cx1"><span class="src">source</span>${SVG.curl}<span class="snk">sink</span></span>${LEGEND('cm2031')}`,
-    cm2041: () => `<span class="cx1"><span class="src">area</span>${SVG.by}<span class="snk">question type</span></span><span class="cx2 q">No source or sink in physical chemistry, so the columns are question types.</span>${LEGEND('cm2041')}`,
+    cm2041: () => `<span class="cx1"><span class="src">area</span>${SVG.by}<span class="snk">question type</span></span><span class="cx2 q">Physical chemistry has no source or sink, so the columns are question types.</span>${LEGEND('cm2041')}`,
   };
   function renderMap(entrance) {
     const mod = S.mod, mm = M[mod]; G = geom(mod); const g = G, ly = g.ly;
     const colsT = mm.cols.map((c) => `minmax(0,${ly.cols[c.id][g.nar]}fr)`).join(' ');
     const lanes = mm.rows.flatMap((r) => ly.rows[r.id][g.nar].map((h) => h + 'px')).join(' ');
-    const head = phone() ? (mod === 'cm2031' ? '22px 30px 18px' : '0 34px 0') : (mod === 'cm2031' ? '32px 40px 22px' : '0 96px 0');
+    const head = phone() ? (mod === 'cm2031' ? '22px 30px 18px' : '0 34px 0') : (mod === 'cm2031' ? '32px 40px 22px' : '0 124px 0');
     const gut = mod === 'cm2031' ? (phone() ? '14px' : '36px') : '0', rh = phone() ? '42px' : (mod === 'cm2031' ? '160px' : '200px');
     const map = $('#map');
     map.innerHTML = `<div class="tabwrap" id="tabwrap">
@@ -1713,7 +1714,8 @@ window.LAYOUT = {
     setWheel((cur + 2) % ORD.length, true); wheel.offsetWidth; setWheel((cur + 1) % ORD.length); setTimeout(() => setWheel(ORD.findIndex((o) => o.id === S.order)), reduced() ? 0 : 90);
     if (!reduced()) wheel.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
     btn.setAttribute('aria-expanded', 'true');
-    wheel.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) { choose(+li.dataset.i); setTimeout(closeWheel, reduced() ? 0 : 380); } });
+    wheel.addEventListener('click', (e) => { // hit-test by the drawn rows: in the 3D drum the front word's box swallows clicks meant for its neighbours (fix from Lines)
+      const li = (e.clientY && $$('li', wheel).find((l) => { const r = l.getBoundingClientRect(); return +l.style.opacity > 0.1 && e.clientY >= r.top && e.clientY < r.bottom; })) || e.target.closest('li'); if (li) { choose(+li.dataset.i); setTimeout(closeWheel, reduced() ? 0 : 380); } });
     wheel.addEventListener('wheel', (e) => { e.preventDefault(); choose(ORD.findIndex((o) => o.id === S.order) + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
     wheel.addEventListener('keydown', (e) => {
       const i = ORD.findIndex((o) => o.id === S.order);

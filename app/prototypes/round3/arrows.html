@@ -192,13 +192,13 @@ sub, sup { font-size: .68em; line-height: 0; }
 
 /* ------------------------------------------------------------------ the map */
 .index { grid-area: 2 / 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; position: relative; }
-.heads { position: relative; height: 34px; font-size: var(--t2); font-weight: 600; color: var(--ink); }
+.heads { position: sticky; top: 0; z-index: 5; background: var(--bone); height: 30px; font-size: var(--t2); font-weight: 600; color: var(--ink); }
 .heads span { position: absolute; bottom: var(--sp2); white-space: nowrap; }
 .heads .h0 { right: calc(100% - var(--xs) + 14px); }
 .heads .h1 { left: calc(var(--xm0) + var(--sp3)); }
 .heads .h2 { left: calc(var(--xt) + 22px); }
 .heads::after { content: ''; position: absolute; left: var(--pad); right: var(--pad); bottom: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
-.sheet { position: relative; margin: var(--sp3) 0 var(--sp4); }
+.sheet { position: relative; margin: var(--sp2) 0 var(--sp3); }
 .flows, .live { position: absolute; left: 0; top: 0; overflow: visible; }
 .live { pointer-events: none; z-index: 4; }
 
@@ -219,6 +219,8 @@ sub, sup { font-size: .68em; line-height: 0; }
 .la .cv { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 6 5; }
 .la .halo { fill: none; stroke: var(--bone); stroke-width: 9; stroke-linecap: round; }
 .la.snap .cv { stroke-dasharray: none; stroke-width: 3; }
+.gh .cv { fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-linecap: round; }
+.gh .hd { fill: var(--ink); }
 .la .hd { fill: var(--ink); stroke: var(--bone); stroke-width: 2; paint-order: stroke; }
 .index.drawing { cursor: crosshair; user-select: none; }
 
@@ -240,10 +242,10 @@ sub, sup { font-size: .68em; line-height: 0; }
 
 /* the middle axis: category heads and family rows, on the frozen grid */
 .mid > * { position: absolute; left: var(--xm0); width: calc(var(--xm1) - var(--xm0)); }
-.slot { height: 23px; }
+.slot { height: 27px; }
 .fam {
   width: 100%; height: 100%; display: grid; align-items: center; column-gap: var(--sp3);
-  grid-template-columns: 30px minmax(0, 1.25fr) minmax(0, 1fr) 46px 16px 28px;
+  grid-template-columns: 30px minmax(0, 1fr) auto 46px 16px 28px;
   padding: 0 var(--sp3) 0 var(--sp3); position: relative; isolation: isolate; background: var(--bone);
 }
 .fam::after { content: ''; position: absolute; inset: 0; background: var(--sweep); mix-blend-mode: difference; transform: scaleX(0); transform-origin: left; pointer-events: none; z-index: 2; }
@@ -252,6 +254,13 @@ sub, sup { font-size: .68em; line-height: 0; }
   font-family: var(--display); font-size: var(--t3); line-height: 1; font-stretch: 84%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   font-weight: calc(300 + 600 * var(--m)); transition: --m var(--slow) var(--ease);
 }
+/* desktop middle column: a clean list of names; the own-arrow text is read on hover/focus in the top line */
+.mid .fam .fn { font-size: clamp(17px, .45vw + 14px, 21px); }
+.index.m41 .mid .fam .fn { font-size: clamp(18px, .55vw + 14px, 22px); }
+.mid .fam .fa { display: none; }
+.fam .fsl { grid-column: 3; font-size: var(--t1); color: var(--ink); white-space: nowrap; }
+.fam.on .fsl { color: var(--bone); }
+.fam .nyet { grid-column: 3 / 7; }
 .fam .fa { font-size: var(--t1); color: var(--grey); --m: .25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fam .fa .slip { color: var(--ink); margin-left: var(--sp2); }
 .fam .cnt { font-family: var(--mono); font-size: var(--t1); color: var(--grey); text-align: right; white-space: nowrap; }
@@ -261,8 +270,8 @@ sub, sup { font-size: .68em; line-height: 0; }
 .fam.on .fa .slip { color: var(--bone); }
 .fam.empty { cursor: default; }
 .fam.empty::after { display: none; }
-.fam.empty .fn { color: var(--grey); font-weight: 300; font-stretch: 68%; }
-.fam .nyet { grid-column: 4 / 7; font-size: var(--t1); color: var(--grey); text-align: right; white-space: nowrap; }
+.fam.empty .fn { color: var(--grey); font-weight: 300; font-stretch: 76%; }
+.fam .nyet { font-size: var(--t1); color: var(--grey); text-align: right; white-space: nowrap; }
 .mid .fam .nyet .sep, .mid .fam .nyet .nm { display: none; }
 .fam .delta, .ru .delta { font-family: var(--mono); font-size: var(--t1); font-weight: 500; margin-left: var(--sp2); opacity: 0; }
 .delta.show { opacity: 1; transition: opacity var(--mid) var(--ease); }
@@ -306,6 +315,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 .off .cat { padding-left: 0; grid-template-columns: 30px auto auto; }
 .offb { margin: 0 0 5px; font-size: var(--t2); color: var(--ink); max-width: 80ch; }
 .offl { grid-column: 1 / 3; list-style: none; margin: var(--sp2) 0 0; padding: 0 0 0 42px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--sp5); }
+@media (min-width: 1200px) { .offl { grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--sp3); padding-left: 42px; } .offl .ru .rq { grid-row: 2; grid-column: 1; } .offl .ru { grid-template-columns: minmax(0, 1fr); } .offl .ru .ra { grid-column: 1; } .offl .ru .rn { font-size: var(--t2); font-stretch: 78%; } }
 .offl li { border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
 .ru {
   width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp2); align-items: baseline;
@@ -617,7 +627,7 @@ sub, sup { font-size: .68em; line-height: 0; }
   .top { position: relative; z-index: 6; }
   .read { position: absolute; left: 0; right: 0; top: 100%; padding: var(--sp2) var(--gut); background: var(--ink); color: var(--bone); white-space: normal; font-size: var(--t1); line-height: 1.35; pointer-events: none; }
   .read:empty { display: none; }
-  .heads { height: 28px; font-size: var(--t1); }
+  .heads { position: relative; height: 28px; font-size: var(--t1); }
   .heads .h1 { left: calc(var(--xm0) - 4px); }
   .heads .h2 { left: calc(var(--xt) + 14px); }
   .end { font-size: var(--t2); font-stretch: 88%; padding: 3px 0; }
@@ -789,7 +799,7 @@ window.TAGS = {
 </script>
 <script>
 // Frozen Arrows map, generated once by make_layout.mjs. Do not regenerate casually: positions are memory places.
-window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid","y":0,"h":31},{"t":"f","id":"q1","g":"acid","y":31,"h":23},{"t":"h","g":"pinu","y":62,"h":31},{"t":"f","id":"epi","g":"pinu","y":93,"h":23},{"t":"f","id":"sear","g":"pinu","y":116,"h":23},{"t":"f","id":"enol","g":"pinu","y":139,"h":23},{"t":"f","id":"epox","g":"pinu","y":162,"h":23},{"t":"f","id":"taut","g":"pinu","y":185,"h":23},{"t":"f","id":"aldol","g":"pinu","y":208,"h":23},{"t":"h","g":"piel","y":239,"h":31},{"t":"f","id":"nuco","g":"piel","y":270,"h":23},{"t":"f","id":"conj","g":"piel","y":293,"h":23},{"t":"f","id":"coreact","g":"piel","y":316,"h":23},{"t":"f","id":"pg","g":"piel","y":339,"h":23},{"t":"f","id":"snar","g":"piel","y":362,"h":23},{"t":"h","g":"sigma","y":393,"h":31},{"t":"f","id":"sn2","g":"sigma","y":424,"h":23},{"t":"f","id":"sn1","g":"sigma","y":447,"h":23},{"t":"f","id":"sni","g":"sigma","y":470,"h":23},{"t":"f","id":"elim","g":"sigma","y":493,"h":23},{"t":"f","id":"epop","g":"sigma","y":516,"h":23}],"src":{"lp":{"cy":42.5,"h":5.18,"slots":{"q1":[39.91,45.09]}},"ar":{"cy":113.3,"h":1.5,"slots":{"sear":[112.52,114.02]}},"cc":{"cy":141.3,"h":3,"slots":{"epi":[139.77,141.27],"epox":[141.27,142.77]}},"enolate":{"cy":169.3,"h":16.82,"slots":{"enol":[160.86,174.15],"aldol":[174.15,177.68]}},"enol":{"cy":197.3,"h":1.5,"slots":{"taut":[196.52,198.02]}},"hm":{"cy":281.5,"h":9,"slots":{"nuco":[277,286]}},"nu":{"cy":333.4,"h":21.44,"slots":{"nuco":[322.65,331.65],"conj":[331.65,336.83],"snar":[336.83,338.59],"sn2":[338.59,342.59],"epop":[342.59,344.09]}},"roh":{"cy":373.3,"h":3.74,"slots":{"pg":[371.41,373.65],"sni":[373.65,375.15]}},"base":{"cy":504.5,"h":1.5,"slots":{"elim":[503.75,505.25]}}},"snk":{"hp":{"cy":42.5,"h":5.18,"slots":{"q1":[39.91,45.09]}},"ep":{"cy":149.1,"h":19.29,"slots":{"epi":[139.49,140.99],"sear":[140.99,142.49],"enol":[142.49,155.78],"epox":[155.78,157.28],"taut":[157.28,158.78]}},"co":{"cy":278.1,"h":25.27,"slots":{"aldol":[265.48,269.01],"nuco":[269.01,287.01],"coreact":[287.01,288.51],"pg":[288.51,290.75]}},"enone":{"cy":306.1,"h":5.18,"slots":{"conj":[303.52,308.7]}},"arlg":{"cy":373.5,"h":1.76,"slots":{"snar":[372.62,374.38]}},"clg":{"cy":436.8,"h":5.5,"slots":{"sn2":[434.03,438.03],"sn1":[438.03,439.53]}},"s":{"cy":476.5,"h":1.5,"slots":{"sni":[475.75,477.25]}},"hc":{"cy":504.5,"h":1.5,"slots":{"elim":[503.75,505.25]}},"cox":{"cy":532.5,"h":1.5,"slots":{"epop":[531.75,533.25]}}},"ends":{"q1":{"L":{"lp":[39.91,45.09]},"R":[39.91,45.09,"hp"]},"epi":{"L":{"cc":[103.75,105.25]},"R":[103.75,105.25,"ep"]},"sear":{"L":{"ar":[126.75,128.25]},"R":[126.75,128.25,"ep"]},"enol":{"L":{"enolate":[143.85,157.14]},"R":[143.85,157.15,"ep"]},"epox":{"L":{"cc":[172.75,174.25]},"R":[172.75,174.25,"ep"]},"taut":{"L":{"enol":[195.75,197.25]},"R":[195.75,197.25,"ep"]},"aldol":{"L":{"enolate":[217.74,221.27]},"R":[217.74,221.26,"co"]},"nuco":{"L":{"hm":[272.5,281.5],"nu":[281.5,290.5]},"R":[272.5,290.5,"co"]},"conj":{"L":{"nu":[301.91,307.09]},"R":[301.91,307.09,"enone"]},"coreact":{"L":{},"R":[326.75,328.25,"co"]},"pg":{"L":{"roh":[349.38,351.62]},"R":[349.38,351.62,"co"]},"snar":{"L":{"nu":[372.62,374.38]},"R":[372.62,374.38,"arlg"]},"sn2":{"L":{"nu":[433.5,437.5]},"R":[433.5,437.5,"clg"]},"sn1":{"L":{},"R":[457.75,459.25,"clg"]},"sni":{"L":{"roh":[480.75,482.25]},"R":[480.75,482.25,"s"]},"elim":{"L":{"base":[503.75,505.25]},"R":[503.75,505.25,"hc"]},"epop":{"L":{"nu":[526.75,528.25]},"R":[526.75,528.25,"cox"]}}},"phone":{"H":376,"k":0.098,"rows":[{"t":"f","id":"q1","g":"acid","y":0,"h":20},{"t":"f","id":"epi","g":"pinu","y":32,"h":20},{"t":"f","id":"sear","g":"pinu","y":52,"h":20},{"t":"f","id":"enol","g":"pinu","y":72,"h":20},{"t":"f","id":"epox","g":"pinu","y":92,"h":20},{"t":"f","id":"taut","g":"pinu","y":112,"h":20},{"t":"f","id":"aldol","g":"pinu","y":132,"h":20},{"t":"f","id":"nuco","g":"piel","y":164,"h":20},{"t":"f","id":"conj","g":"piel","y":184,"h":20},{"t":"f","id":"coreact","g":"piel","y":204,"h":20},{"t":"f","id":"pg","g":"piel","y":224,"h":20},{"t":"f","id":"snar","g":"piel","y":244,"h":20},{"t":"f","id":"sn2","g":"sigma","y":276,"h":20},{"t":"f","id":"sn1","g":"sigma","y":296,"h":20},{"t":"f","id":"sni","g":"sigma","y":316,"h":20},{"t":"f","id":"elim","g":"sigma","y":336,"h":20},{"t":"f","id":"epop","g":"sigma","y":356,"h":20}],"src":{"lp":{"cy":11,"h":4.31,"slots":{"q1":[8.85,13.16]}},"ar":{"cy":53.2,"h":1.2,"slots":{"sear":[52.6,53.8]}},"cc":{"cy":75.2,"h":2.4,"slots":{"epi":[74,75.2],"epox":[75.2,76.4]}},"enolate":{"cy":97.2,"h":14.02,"slots":{"enol":[90.19,101.27],"aldol":[101.27,104.21]}},"enol":{"cy":123,"h":1.2,"slots":{"taut":[122.4,123.6]}},"hm":{"cy":175,"h":7.5,"slots":{"nuco":[171.25,178.75]}},"nu":{"cy":215.1,"h":17.81,"slots":{"nuco":[206.21,213.71],"conj":[213.71,218.02],"snar":[218.02,219.49],"sn2":[219.49,222.82],"epop":[222.82,224.02]}},"roh":{"cy":251,"h":3.06,"slots":{"pg":[249.47,251.33],"sni":[251.33,252.53]}},"base":{"cy":347,"h":1.2,"slots":{"elim":[346.4,347.6]}}},"snk":{"hp":{"cy":11,"h":4.31,"slots":{"q1":[8.89,13.2]}},"ep":{"cy":81.9,"h":15.88,"slots":{"epi":[73.92,75.12],"sear":[75.12,76.32],"enol":[76.32,87.4],"epox":[87.4,88.6],"taut":[88.6,89.8]}},"co":{"cy":173.5,"h":21,"slots":{"aldol":[163.05,165.99],"nuco":[165.99,180.99],"coreact":[180.99,182.19],"pg":[182.19,184.05]}},"enone":{"cy":198.2,"h":4.31,"slots":{"conj":[196.05,200.36]}},"arlg":{"cy":255,"h":1.47,"slots":{"snar":[254.31,255.78]}},"clg":{"cy":288.2,"h":4.53,"slots":{"sn2":[285.89,289.22],"sn1":[289.22,290.42]}},"s":{"cy":325,"h":1.2,"slots":{"sni":[324.45,325.65]}},"hc":{"cy":347,"h":1.2,"slots":{"elim":[346.45,347.65]}},"cox":{"cy":369,"h":1.2,"slots":{"epop":[368.45,369.65]}}},"ends":{"q1":{"L":{"lp":[7.85,12.16]},"R":[7.85,12.15,"hp"]},"epi":{"L":{"cc":[41.4,42.6]},"R":[41.4,42.6,"ep"]},"sear":{"L":{"ar":[61.4,62.6]},"R":[61.4,62.6,"ep"]},"enol":{"L":{"enolate":[76.46,87.54]},"R":[76.46,87.54,"ep"]},"epox":{"L":{"cc":[101.4,102.6]},"R":[101.4,102.6,"ep"]},"taut":{"L":{"enol":[121.4,122.6]},"R":[121.4,122.6,"ep"]},"aldol":{"L":{"enolate":[140.53,143.47]},"R":[140.53,143.47,"co"]},"nuco":{"L":{"hm":[166.5,174],"nu":[174,181.5]},"R":[166.5,181.5,"co"]},"conj":{"L":{"nu":[191.84,196.16]},"R":[191.84,196.16,"enone"]},"coreact":{"L":{},"R":[213.4,214.6,"co"]},"pg":{"L":{"roh":[233.07,234.93]},"R":[233.07,234.93,"co"]},"snar":{"L":{"nu":[253.26,254.73]},"R":[253.26,254.74,"arlg"]},"sn2":{"L":{"nu":[284.33,287.66]},"R":[284.33,287.67,"clg"]},"sn1":{"L":{},"R":[305.4,306.6,"clg"]},"sni":{"L":{"roh":[325.4,326.6]},"R":[325.4,326.6,"s"]},"elim":{"L":{"base":[345.4,346.6]},"R":[345.4,346.6,"hc"]},"epop":{"L":{"nu":[365.4,366.6]},"R":[365.4,366.6,"cox"]}}}},"cm2041":{"desk":{"H":407,"k":0.2045,"rows":[{"t":"f","id":"T1","g":"T","y":0,"h":23},{"t":"f","id":"T2","g":"T","y":23,"h":23},{"t":"f","id":"T3","g":"T","y":46,"h":23},{"t":"f","id":"T4","g":"T","y":69,"h":23},{"t":"f","id":"T5","g":"T","y":92,"h":23},{"t":"f","id":"T6","g":"T","y":115,"h":23},{"t":"f","id":"K1","g":"K","y":146,"h":23},{"t":"f","id":"K2","g":"K","y":169,"h":23},{"t":"f","id":"K3","g":"K","y":192,"h":23},{"t":"f","id":"K4","g":"K","y":215,"h":23},{"t":"f","id":"K5","g":"K","y":238,"h":23},{"t":"f","id":"K6","g":"K","y":261,"h":23},{"t":"f","id":"K7","g":"K","y":284,"h":23},{"t":"f","id":"S1","g":"S","y":315,"h":23},{"t":"f","id":"S2","g":"S","y":338,"h":23},{"t":"f","id":"S3","g":"S","y":361,"h":23},{"t":"f","id":"S4","g":"S","y":384,"h":23}],"src":{"T":{"cy":60.5,"h":61.37,"slots":{"T1":[29.81,47.81],"T2":[47.81,56.61],"T3":[56.61,67.86],"T4":[67.86,75.02],"T5":[75.02,77.88],"T6":[77.88,91.17]}},"K":{"cy":223.4,"h":59.32,"slots":{"K1":[193.75,203.16],"K2":[203.16,212.98],"K3":[212.98,217.07],"K4":[217.07,225.87],"K5":[225.87,239.57],"K6":[239.57,249.8],"K7":[249.8,253.07]}},"S":{"cy":359.1,"h":12.28,"slots":{"S1":[352.94,357.03],"S2":[357.03,359.08],"S3":[359.08,362.15],"S4":[362.15,365.22]}}},"snk":{"computation":{"cy":78.1,"h":51.55,"slots":{"T1":[52.32,70.32],"T2":[70.32,79.12],"T4":[79.12,86.28],"K1":[86.28,95.69],"K3":[95.69,99.78],"S1":[99.78,103.87]}},"transfer":{"cy":117.3,"h":2.86,"slots":{"T5":[115.87,118.73]}},"explanation":{"cy":156.4,"h":16.37,"slots":{"T6":[148.19,161.49],"S3":[161.49,164.56]}},"data":{"cy":184.4,"h":9.82,"slots":{"K2":[179.46,189.28]}},"derivation":{"cy":225.9,"h":49.3,"slots":{"T3":[201.28,212.53],"K4":[212.53,221.33],"K5":[221.33,235.03],"K6":[235.03,245.26],"K7":[245.26,248.53],"S2":[248.53,250.58]}},"recall":{"cy":395.5,"h":3.07,"slots":{"S4":[393.96,397.03]}}},"ends":{"T1":{"L":{"T":[2.5,20.5]},"R":[2.5,20.5,"computation"]},"T2":{"L":{"T":[30.1,38.9]},"R":[30.1,38.9,"computation"]},"T3":{"L":{"T":[51.88,63.13]},"R":[51.88,63.13,"derivation"]},"T4":{"L":{"T":[76.92,84.08]},"R":[76.92,84.08,"computation"]},"T5":{"L":{"T":[102.07,104.93]},"R":[102.07,104.93,"transfer"]},"T6":{"L":{"T":[119.85,133.15]},"R":[119.85,133.15,"explanation"]},"K1":{"L":{"K":[152.79,162.2]},"R":[152.79,162.21,"computation"]},"K2":{"L":{"K":[175.59,185.41]},"R":[175.59,185.41,"data"]},"K3":{"L":{"K":[201.46,205.55]},"R":[201.46,205.54,"computation"]},"K4":{"L":{"K":[222.1,230.9]},"R":[222.1,230.9,"derivation"]},"K5":{"L":{"K":[242.65,256.35]},"R":[242.65,256.35,"derivation"]},"K6":{"L":{"K":[267.38,277.62]},"R":[267.38,277.62,"derivation"]},"K7":{"L":{"K":[293.87,297.13]},"R":[293.87,297.13,"derivation"]},"S1":{"L":{"S":[324.45,328.54]},"R":[324.45,328.55,"computation"]},"S2":{"L":{"S":[348.48,350.53]},"R":[348.48,350.52,"derivation"]},"S3":{"L":{"S":[370.96,374.03]},"R":[370.96,374.04,"explanation"]},"S4":{"L":{"S":[393.96,397.03]},"R":[393.96,397.04,"recall"]}}},"phone":{"H":364,"k":0.1705,"rows":[{"t":"f","id":"T1","g":"T","y":0,"h":20},{"t":"f","id":"T2","g":"T","y":20,"h":20},{"t":"f","id":"T3","g":"T","y":40,"h":20},{"t":"f","id":"T4","g":"T","y":60,"h":20},{"t":"f","id":"T5","g":"T","y":80,"h":20},{"t":"f","id":"T6","g":"T","y":100,"h":20},{"t":"f","id":"K1","g":"K","y":132,"h":20},{"t":"f","id":"K2","g":"K","y":152,"h":20},{"t":"f","id":"K3","g":"K","y":172,"h":20},{"t":"f","id":"K4","g":"K","y":192,"h":20},{"t":"f","id":"K5","g":"K","y":212,"h":20},{"t":"f","id":"K6","g":"K","y":232,"h":20},{"t":"f","id":"K7","g":"K","y":252,"h":20},{"t":"f","id":"S1","g":"S","y":284,"h":20},{"t":"f","id":"S2","g":"S","y":304,"h":20},{"t":"f","id":"S3","g":"S","y":324,"h":20},{"t":"f","id":"S4","g":"S","y":344,"h":20}],"src":{"T":{"cy":52.6,"h":51.15,"slots":{"T1":[27.03,42.03],"T2":[42.03,49.36],"T3":[49.36,58.74],"T4":[58.74,64.71],"T5":[64.71,67.1],"T6":[67.1,78.18]}},"K":{"cy":199.3,"h":49.43,"slots":{"K1":[174.6,182.44],"K2":[182.44,190.62],"K3":[190.62,194.03],"K4":[194.03,201.36],"K5":[201.36,212.78],"K6":[212.78,221.3],"K7":[221.3,224.03]}},"S":{"cy":322.3,"h":10.23,"slots":{"S1":[317.22,320.63],"S2":[320.63,322.33],"S3":[322.33,324.89],"S4":[324.89,327.45]}}},"snk":{"computation":{"cy":68.7,"h":42.96,"slots":{"T1":[47.2,62.2],"T2":[62.2,69.53],"T4":[69.53,75.5],"K1":[75.5,83.34],"K3":[83.34,86.75],"S1":[86.75,90.16]}},"transfer":{"cy":103.4,"h":2.39,"slots":{"T5":[102.16,104.55]}},"explanation":{"cy":140.5,"h":13.64,"slots":{"T6":[133.63,144.71],"S3":[144.71,147.27]}},"data":{"cy":163.4,"h":8.18,"slots":{"K2":[159.27,167.45]}},"derivation":{"cy":200,"h":41.08,"slots":{"T3":[179.45,188.83],"K4":[188.83,196.16],"K5":[196.16,207.58],"K6":[207.58,216.1],"K7":[216.1,218.83],"S2":[218.83,220.53]}},"recall":{"cy":354,"h":2.56,"slots":{"S4":[352.72,355.28]}}},"ends":{"T1":{"L":{"T":[2.5,17.5]},"R":[2.5,17.5,"computation"]},"T2":{"L":{"T":[26.34,33.66]},"R":[26.34,33.66,"computation"]},"T3":{"L":{"T":[45.31,54.69]},"R":[45.31,54.69,"derivation"]},"T4":{"L":{"T":[67.02,72.98]},"R":[67.02,72.98,"computation"]},"T5":{"L":{"T":[88.81,91.2]},"R":[88.81,91.19,"transfer"]},"T6":{"L":{"T":[104.46,115.54]},"R":[104.46,115.54,"explanation"]},"K1":{"L":{"K":[138.08,145.92]},"R":[138.08,145.92,"computation"]},"K2":{"L":{"K":[157.91,166.09]},"R":[157.91,166.09,"data"]},"K3":{"L":{"K":[180.29,183.7]},"R":[180.29,183.71,"computation"]},"K4":{"L":{"K":[198.34,205.67]},"R":[198.34,205.66,"derivation"]},"K5":{"L":{"K":[216.29,227.71]},"R":[216.29,227.71,"derivation"]},"K6":{"L":{"K":[237.74,246.26]},"R":[237.74,246.26,"derivation"]},"K7":{"L":{"K":[260.63,263.37]},"R":[260.63,263.37,"derivation"]},"S1":{"L":{"S":[292.3,295.71]},"R":[292.3,295.7,"computation"]},"S2":{"L":{"S":[313.15,314.85]},"R":[313.15,314.85,"derivation"]},"S3":{"L":{"S":[332.72,335.28]},"R":[332.72,335.28,"explanation"]},"S4":{"L":{"S":[352.72,355.28]},"R":[352.72,355.28,"recall"]}}}}};
+window.LAYOUT = {"cm2031":{"desk":{"H":631,"k":0.1373,"rows":[{"t":"h","g":"acid","y":0,"h":34},{"t":"f","id":"q1","g":"acid","y":34,"h":27},{"t":"h","g":"pinu","y":73,"h":34},{"t":"f","id":"epi","g":"pinu","y":107,"h":27},{"t":"f","id":"sear","g":"pinu","y":134,"h":27},{"t":"f","id":"enol","g":"pinu","y":161,"h":27},{"t":"f","id":"epox","g":"pinu","y":188,"h":27},{"t":"f","id":"taut","g":"pinu","y":215,"h":27},{"t":"f","id":"aldol","g":"pinu","y":242,"h":27},{"t":"h","g":"piel","y":281,"h":34},{"t":"f","id":"nuco","g":"piel","y":315,"h":27},{"t":"f","id":"conj","g":"piel","y":342,"h":27},{"t":"f","id":"coreact","g":"piel","y":369,"h":27},{"t":"f","id":"pg","g":"piel","y":396,"h":27},{"t":"f","id":"snar","g":"piel","y":423,"h":27},{"t":"h","g":"sigma","y":462,"h":34},{"t":"f","id":"sn2","g":"sigma","y":496,"h":27},{"t":"f","id":"sn1","g":"sigma","y":523,"h":27},{"t":"f","id":"sni","g":"sigma","y":550,"h":27},{"t":"f","id":"elim","g":"sigma","y":577,"h":27},{"t":"f","id":"epop","g":"sigma","y":604,"h":27}],"src":{"lp":{"cy":47.5,"h":6.04,"slots":{"q1":[44.48,50.52]}},"ar":{"cy":134,"h":1.5,"slots":{"sear":[133.21,134.71]}},"cc":{"cy":164,"h":3,"slots":{"epi":[162.46,163.96],"epox":[163.96,165.46]}},"enolate":{"cy":194,"h":19.63,"slots":{"enol":[184.15,199.66],"aldol":[199.66,203.78]}},"enol":{"cy":228.5,"h":1.5,"slots":{"taut":[227.75,229.25]}},"hm":{"cy":328.5,"h":10.5,"slots":{"nuco":[323.25,333.75]}},"nu":{"cy":389.4,"h":24.77,"slots":{"nuco":[377.06,387.56],"conj":[387.56,393.6],"snar":[393.6,395.66],"sn2":[395.66,400.33],"epop":[400.33,401.83]}},"roh":{"cy":436.3,"h":4.11,"slots":{"pg":[434.23,436.84],"sni":[436.84,438.34]}},"base":{"cy":590.5,"h":1.5,"slots":{"elim":[589.75,591.25]}}},"snk":{"hp":{"cy":47.5,"h":6.04,"slots":{"q1":[44.48,50.52]}},"ep":{"cy":172.9,"h":21.51,"slots":{"epi":[162.15,163.65],"sear":[163.65,165.15],"enol":[165.15,180.66],"epox":[180.66,182.16],"taut":[182.16,183.66]}},"co":{"cy":325.9,"h":29.23,"slots":{"aldol":[311.33,315.45],"nuco":[315.45,336.45],"coreact":[336.45,337.95],"pg":[337.95,340.56]}},"enone":{"cy":355.9,"h":6.04,"slots":{"conj":[352.92,358.96]}},"arlg":{"cy":436.5,"h":2.06,"slots":{"snar":[435.47,437.53]}},"clg":{"cy":511,"h":6.17,"slots":{"sn2":[507.92,512.59],"sn1":[512.59,514.09]}},"s":{"cy":560.5,"h":1.5,"slots":{"sni":[559.75,561.25]}},"hc":{"cy":590.5,"h":1.5,"slots":{"elim":[589.75,591.25]}},"cox":{"cy":620.5,"h":1.5,"slots":{"epop":[619.75,621.25]}}},"ends":{"q1":{"L":{"lp":[44.48,50.52]},"R":[44.48,50.52,"hp"]},"epi":{"L":{"cc":[119.75,121.25]},"R":[119.75,121.25,"ep"]},"sear":{"L":{"ar":[146.75,148.25]},"R":[146.75,148.25,"ep"]},"enol":{"L":{"enolate":[166.75,182.25]},"R":[166.75,182.25,"ep"]},"epox":{"L":{"cc":[200.75,202.25]},"R":[200.75,202.25,"ep"]},"taut":{"L":{"enol":[227.75,229.25]},"R":[227.75,229.25,"ep"]},"aldol":{"L":{"enolate":[253.44,257.56]},"R":[253.44,257.56,"co"]},"nuco":{"L":{"hm":[318,328.5],"nu":[328.5,339]},"R":[318,339,"co"]},"conj":{"L":{"nu":[352.48,358.52]},"R":[352.48,358.52,"enone"]},"coreact":{"L":{},"R":[381.75,383.25,"co"]},"pg":{"L":{"roh":[408.19,410.81]},"R":[408.19,410.81,"co"]},"snar":{"L":{"nu":[435.47,437.53]},"R":[435.47,437.53,"arlg"]},"sn2":{"L":{"nu":[507.17,511.84]},"R":[507.17,511.83,"clg"]},"sn1":{"L":{},"R":[535.75,537.25,"clg"]},"sni":{"L":{"roh":[562.75,564.25]},"R":[562.75,564.25,"s"]},"elim":{"L":{"base":[589.75,591.25]},"R":[589.75,591.25,"hc"]},"epop":{"L":{"nu":[616.75,618.25]},"R":[616.75,618.25,"cox"]}}},"phone":{"H":376,"k":0.098,"rows":[{"t":"f","id":"q1","g":"acid","y":0,"h":20},{"t":"f","id":"epi","g":"pinu","y":32,"h":20},{"t":"f","id":"sear","g":"pinu","y":52,"h":20},{"t":"f","id":"enol","g":"pinu","y":72,"h":20},{"t":"f","id":"epox","g":"pinu","y":92,"h":20},{"t":"f","id":"taut","g":"pinu","y":112,"h":20},{"t":"f","id":"aldol","g":"pinu","y":132,"h":20},{"t":"f","id":"nuco","g":"piel","y":164,"h":20},{"t":"f","id":"conj","g":"piel","y":184,"h":20},{"t":"f","id":"coreact","g":"piel","y":204,"h":20},{"t":"f","id":"pg","g":"piel","y":224,"h":20},{"t":"f","id":"snar","g":"piel","y":244,"h":20},{"t":"f","id":"sn2","g":"sigma","y":276,"h":20},{"t":"f","id":"sn1","g":"sigma","y":296,"h":20},{"t":"f","id":"sni","g":"sigma","y":316,"h":20},{"t":"f","id":"elim","g":"sigma","y":336,"h":20},{"t":"f","id":"epop","g":"sigma","y":356,"h":20}],"src":{"lp":{"cy":11,"h":4.31,"slots":{"q1":[8.85,13.16]}},"ar":{"cy":53.2,"h":1.2,"slots":{"sear":[52.6,53.8]}},"cc":{"cy":75.2,"h":2.4,"slots":{"epi":[74,75.2],"epox":[75.2,76.4]}},"enolate":{"cy":97.2,"h":14.02,"slots":{"enol":[90.19,101.27],"aldol":[101.27,104.21]}},"enol":{"cy":123,"h":1.2,"slots":{"taut":[122.4,123.6]}},"hm":{"cy":175,"h":7.5,"slots":{"nuco":[171.25,178.75]}},"nu":{"cy":215.1,"h":17.81,"slots":{"nuco":[206.21,213.71],"conj":[213.71,218.02],"snar":[218.02,219.49],"sn2":[219.49,222.82],"epop":[222.82,224.02]}},"roh":{"cy":251,"h":3.06,"slots":{"pg":[249.47,251.33],"sni":[251.33,252.53]}},"base":{"cy":347,"h":1.2,"slots":{"elim":[346.4,347.6]}}},"snk":{"hp":{"cy":11,"h":4.31,"slots":{"q1":[8.89,13.2]}},"ep":{"cy":81.9,"h":15.88,"slots":{"epi":[73.92,75.12],"sear":[75.12,76.32],"enol":[76.32,87.4],"epox":[87.4,88.6],"taut":[88.6,89.8]}},"co":{"cy":173.5,"h":21,"slots":{"aldol":[163.05,165.99],"nuco":[165.99,180.99],"coreact":[180.99,182.19],"pg":[182.19,184.05]}},"enone":{"cy":198.2,"h":4.31,"slots":{"conj":[196.05,200.36]}},"arlg":{"cy":255,"h":1.47,"slots":{"snar":[254.31,255.78]}},"clg":{"cy":288.2,"h":4.53,"slots":{"sn2":[285.89,289.22],"sn1":[289.22,290.42]}},"s":{"cy":325,"h":1.2,"slots":{"sni":[324.45,325.65]}},"hc":{"cy":347,"h":1.2,"slots":{"elim":[346.45,347.65]}},"cox":{"cy":369,"h":1.2,"slots":{"epop":[368.45,369.65]}}},"ends":{"q1":{"L":{"lp":[7.85,12.16]},"R":[7.85,12.15,"hp"]},"epi":{"L":{"cc":[41.4,42.6]},"R":[41.4,42.6,"ep"]},"sear":{"L":{"ar":[61.4,62.6]},"R":[61.4,62.6,"ep"]},"enol":{"L":{"enolate":[76.46,87.54]},"R":[76.46,87.54,"ep"]},"epox":{"L":{"cc":[101.4,102.6]},"R":[101.4,102.6,"ep"]},"taut":{"L":{"enol":[121.4,122.6]},"R":[121.4,122.6,"ep"]},"aldol":{"L":{"enolate":[140.53,143.47]},"R":[140.53,143.47,"co"]},"nuco":{"L":{"hm":[166.5,174],"nu":[174,181.5]},"R":[166.5,181.5,"co"]},"conj":{"L":{"nu":[191.84,196.16]},"R":[191.84,196.16,"enone"]},"coreact":{"L":{},"R":[213.4,214.6,"co"]},"pg":{"L":{"roh":[233.07,234.93]},"R":[233.07,234.93,"co"]},"snar":{"L":{"nu":[253.26,254.73]},"R":[253.26,254.74,"arlg"]},"sn2":{"L":{"nu":[284.33,287.66]},"R":[284.33,287.67,"clg"]},"sn1":{"L":{},"R":[305.4,306.6,"clg"]},"sni":{"L":{"roh":[325.4,326.6]},"R":[325.4,326.6,"s"]},"elim":{"L":{"base":[345.4,346.6]},"R":[345.4,346.6,"hc"]},"epop":{"L":{"nu":[365.4,366.6]},"R":[365.4,366.6,"cox"]}}}},"cm2041":{"desk":{"H":656,"k":0.3295,"rows":[{"t":"f","id":"T1","g":"T","y":0,"h":36},{"t":"f","id":"T2","g":"T","y":36,"h":36},{"t":"f","id":"T3","g":"T","y":72,"h":36},{"t":"f","id":"T4","g":"T","y":108,"h":36},{"t":"f","id":"T5","g":"T","y":144,"h":36},{"t":"f","id":"T6","g":"T","y":180,"h":36},{"t":"f","id":"K1","g":"K","y":238,"h":36},{"t":"f","id":"K2","g":"K","y":274,"h":36},{"t":"f","id":"K3","g":"K","y":310,"h":36},{"t":"f","id":"K4","g":"K","y":346,"h":36},{"t":"f","id":"K5","g":"K","y":382,"h":36},{"t":"f","id":"K6","g":"K","y":418,"h":36},{"t":"f","id":"K7","g":"K","y":454,"h":36},{"t":"f","id":"S1","g":"S","y":512,"h":36},{"t":"f","id":"S2","g":"S","y":548,"h":36},{"t":"f","id":"S3","g":"S","y":584,"h":36},{"t":"f","id":"S4","g":"S","y":620,"h":36}],"src":{"T":{"cy":94.7,"h":98.86,"slots":{"T1":[45.25,74.25],"T2":[74.25,88.42],"T3":[88.42,106.55],"T4":[106.55,118.08],"T5":[118.08,122.69],"T6":[122.69,144.11]}},"K":{"cy":359.2,"h":95.57,"slots":{"K1":[311.37,326.53],"K2":[326.53,342.35],"K3":[342.35,348.94],"K4":[348.94,363.11],"K5":[363.11,385.19],"K6":[385.19,401.67],"K7":[401.67,406.94]}},"S":{"cy":581,"h":19.77,"slots":{"S1":[571.12,577.71],"S2":[577.71,581],"S3":[581,585.95],"S4":[585.95,590.89]}}},"snk":{"computation":{"cy":127,"h":83.04,"slots":{"T1":[85.48,114.48],"T2":[114.48,128.65],"T4":[128.65,140.18],"K1":[140.18,155.34],"K3":[155.34,161.93],"S1":[161.93,168.52]}},"transfer":{"cy":182.8,"h":4.61,"slots":{"T5":[180.52,185.13]}},"data":{"cy":241.2,"h":15.82,"slots":{"K2":[233.28,249.1]}},"derivation":{"cy":300.8,"h":79.43,"slots":{"T3":[261.1,279.23],"K4":[279.23,293.4],"K5":[293.4,315.48],"K6":[315.48,331.96],"K7":[331.96,337.23],"S2":[337.23,340.53]}},"explanation":{"cy":365.7,"h":26.36,"slots":{"T6":[352.53,373.95],"S3":[373.95,378.89]}},"recall":{"cy":638,"h":4.94,"slots":{"S4":[635.53,640.47]}}},"ends":{"T1":{"L":{"T":[3.5,32.5]},"R":[3.5,32.5,"computation"]},"T2":{"L":{"T":[46.91,61.09]},"R":[46.91,61.09,"computation"]},"T3":{"L":{"T":[80.94,99.06]},"R":[80.94,99.06,"derivation"]},"T4":{"L":{"T":[120.23,131.76]},"R":[120.23,131.76,"computation"]},"T5":{"L":{"T":[159.69,164.31]},"R":[159.69,164.31,"transfer"]},"T6":{"L":{"T":[187.29,208.71]},"R":[187.29,208.71,"explanation"]},"K1":{"L":{"K":[248.42,263.58]},"R":[248.42,263.58,"computation"]},"K2":{"L":{"K":[284.09,299.91]},"R":[284.09,299.91,"data"]},"K3":{"L":{"K":[324.7,331.29]},"R":[324.7,331.3,"computation"]},"K4":{"L":{"K":[356.92,371.09]},"R":[356.92,371.08,"derivation"]},"K5":{"L":{"K":[388.96,411.04]},"R":[388.96,411.04,"derivation"]},"K6":{"L":{"K":[427.76,444.24]},"R":[427.76,444.24,"derivation"]},"K7":{"L":{"K":[469.37,474.63]},"R":[469.37,474.63,"derivation"]},"S1":{"L":{"S":[526.71,533.3]},"R":[526.71,533.29,"computation"]},"S2":{"L":{"S":[564.35,567.65]},"R":[564.35,567.65,"derivation"]},"S3":{"L":{"S":[599.53,604.47]},"R":[599.53,604.47,"explanation"]},"S4":{"L":{"S":[635.53,640.47]},"R":[635.53,640.47,"recall"]}}},"phone":{"H":364,"k":0.1705,"rows":[{"t":"f","id":"T1","g":"T","y":0,"h":20},{"t":"f","id":"T2","g":"T","y":20,"h":20},{"t":"f","id":"T3","g":"T","y":40,"h":20},{"t":"f","id":"T4","g":"T","y":60,"h":20},{"t":"f","id":"T5","g":"T","y":80,"h":20},{"t":"f","id":"T6","g":"T","y":100,"h":20},{"t":"f","id":"K1","g":"K","y":132,"h":20},{"t":"f","id":"K2","g":"K","y":152,"h":20},{"t":"f","id":"K3","g":"K","y":172,"h":20},{"t":"f","id":"K4","g":"K","y":192,"h":20},{"t":"f","id":"K5","g":"K","y":212,"h":20},{"t":"f","id":"K6","g":"K","y":232,"h":20},{"t":"f","id":"K7","g":"K","y":252,"h":20},{"t":"f","id":"S1","g":"S","y":284,"h":20},{"t":"f","id":"S2","g":"S","y":304,"h":20},{"t":"f","id":"S3","g":"S","y":324,"h":20},{"t":"f","id":"S4","g":"S","y":344,"h":20}],"src":{"T":{"cy":52.6,"h":51.15,"slots":{"T1":[27.03,42.03],"T2":[42.03,49.36],"T3":[49.36,58.74],"T4":[58.74,64.71],"T5":[64.71,67.1],"T6":[67.1,78.18]}},"K":{"cy":199.3,"h":49.43,"slots":{"K1":[174.6,182.44],"K2":[182.44,190.62],"K3":[190.62,194.03],"K4":[194.03,201.36],"K5":[201.36,212.78],"K6":[212.78,221.3],"K7":[221.3,224.03]}},"S":{"cy":322.3,"h":10.23,"slots":{"S1":[317.22,320.63],"S2":[320.63,322.33],"S3":[322.33,324.89],"S4":[324.89,327.45]}}},"snk":{"computation":{"cy":68.7,"h":42.96,"slots":{"T1":[47.2,62.2],"T2":[62.2,69.53],"T4":[69.53,75.5],"K1":[75.5,83.34],"K3":[83.34,86.75],"S1":[86.75,90.16]}},"transfer":{"cy":103.4,"h":2.39,"slots":{"T5":[102.16,104.55]}},"data":{"cy":130.4,"h":8.18,"slots":{"K2":[126.3,134.48]}},"derivation":{"cy":167,"h":41.08,"slots":{"T3":[146.48,155.86],"K4":[155.86,163.19],"K5":[163.19,174.61],"K6":[174.61,183.13],"K7":[183.13,185.86],"S2":[185.86,187.56]}},"explanation":{"cy":206.4,"h":13.64,"slots":{"T6":[199.56,210.64],"S3":[210.64,213.2]}},"recall":{"cy":354,"h":2.56,"slots":{"S4":[352.72,355.28]}}},"ends":{"T1":{"L":{"T":[2.5,17.5]},"R":[2.5,17.5,"computation"]},"T2":{"L":{"T":[26.34,33.66]},"R":[26.34,33.66,"computation"]},"T3":{"L":{"T":[45.31,54.69]},"R":[45.31,54.69,"derivation"]},"T4":{"L":{"T":[67.02,72.98]},"R":[67.02,72.98,"computation"]},"T5":{"L":{"T":[88.81,91.2]},"R":[88.81,91.19,"transfer"]},"T6":{"L":{"T":[104.46,115.54]},"R":[104.46,115.54,"explanation"]},"K1":{"L":{"K":[138.08,145.92]},"R":[138.08,145.92,"computation"]},"K2":{"L":{"K":[157.91,166.09]},"R":[157.91,166.09,"data"]},"K3":{"L":{"K":[180.29,183.7]},"R":[180.29,183.71,"computation"]},"K4":{"L":{"K":[198.34,205.67]},"R":[198.34,205.66,"derivation"]},"K5":{"L":{"K":[216.29,227.71]},"R":[216.29,227.71,"derivation"]},"K6":{"L":{"K":[237.74,246.26]},"R":[237.74,246.26,"derivation"]},"K7":{"L":{"K":[260.63,263.37]},"R":[260.63,263.37,"derivation"]},"S1":{"L":{"S":[292.3,295.71]},"R":[292.3,295.7,"computation"]},"S2":{"L":{"S":[313.15,314.85]},"R":[313.15,314.85,"derivation"]},"S3":{"L":{"S":[332.72,335.28]},"R":[332.72,335.28,"explanation"]},"S4":{"L":{"S":[352.72,355.28]},"R":[352.72,355.28,"recall"]}}}}};
 
 </script>
 <script>
@@ -986,6 +996,12 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
     if (!u.q) return `${u.name}: no questions yet, ${u.marks} marks in the audit`;
     return `${u.name}: ${u.q} question${u.q === 1 ? '' : 's'}, ${p.seen ? 'mastery ' + pct(p.m) + ', ' + p.n + ' attempts' : 'not practised yet'}`;
   }
+  function slipText(mod, u) {
+    const p = pr(mod, u.id);
+    if (mod !== 'cm2041' || !p.slip) return '';
+    for (const id of u.items) { const s = itemById[id].slips.find((x) => x.id === p.slip); if (s) return s.label; }
+    return '';
+  }
   function slipLabel(mod, u) {
     const p = pr(mod, u.id);
     if (mod !== 'cm2041' || !p.slip) return '';
@@ -1019,7 +1035,7 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
   function cols() {
     const W = $('#index').clientWidth;
     if (phone()) { const pad = 12, xs = pad + 96, xm0 = xs + 34, xm1 = xm0 + 38, xt = xm1 + 34; return { W, pad, xs, xm0, xm1, xt, wl: 7 }; }
-    const pad = 32, sw = clamp(W * 0.105, 118, 168), rl = clamp(W * 0.12, 96, 200), kw = clamp(W * 0.135, 150, 210);
+    const pad = 32, sw = clamp(W * 0.105, 118, 168), rl = clamp(W * 0.165, 96, 270), kw = clamp(W * 0.135, 150, 210);
     const xs = pad + sw + 14, xm0 = xs + rl, xt = W - pad - kw - 26, xm1 = xt - rl;
     return { W, pad, xs, xm0, xm1, xt, wl: 11 };
   }
@@ -1048,7 +1064,7 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
       aria-pressed="${on}"${empty ? ' aria-disabled="true"' : ''} aria-label="${esc(unitLabel(mod, u))}">
       <span class="code">${u.code}</span>
       <span class="fn">${ts(u.name)}<span class="delta"></span></span>
-      <span class="fa">${ts(u.arrow)}${slipLabel(mod, u)}</span>
+      <span class="fa">${ts(u.arrow)}${slipLabel(mod, u)}</span>${cls === 'fam' && pr(mod, u.id).slip && mod === 'cm2041' ? `<span class="fsl">${SVG.slip} open slip</span>` : ''}
       ${empty ? `<span class="nyet">no questions yet<span class="sep"> · </span><span class="nm">${u.marks} marks</span></span>` : `${ticks(p)}${ring(p)}<span class="cnt">${u.q} q</span>`}
     </button>`;
   }
@@ -1063,7 +1079,7 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
       if (r.t === 'h') return catHTML(mod, M[mod].gById[r.g], r.y, r.h);
       const u = U(mod, r.id);
       if (ph) { const p = pr(mod, u.id), on = S.sel[mod].has(u.id); return `<button type="button" class="pc${u.q ? '' : ' empty'}${on ? ' on' : ''}" data-act="unit" data-u="${u.id}" style="top:${r.y}px;--m:${p.m}" aria-pressed="${on}"${u.q ? '' : ' aria-disabled="true"'} aria-label="${esc(unitLabel(mod, u))}">${u.code}</button>`; }
-      return `<div class="slot" style="top:${r.y}px">${famHTML(mod, u)}</div>`;
+      return `<div class="slot" style="top:${r.y}px;height:${r.h}px">${famHTML(mod, u)}</div>`;
     }).join('');
   }
   function listHTML() { // phone: the families with their names, under the map
@@ -1085,7 +1101,7 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
   function renderIndex(entrance) {
     const ix = $('#index'), mod = S.mod, L = LY();
     ix.innerHTML = `<div class="heads" id="heads">${headsHTML()}</div><div class="sheet" id="sheet" style="height:${L.H}px">
-      <svg class="flows" id="flows" xmlns="${NS}"></svg><div class="ends">${endsHTML('src')}${endsHTML('snk')}</div><div class="mid">${midHTML()}</div><svg class="live" id="live" aria-hidden="true"></svg></div>
+      <svg class="flows" id="flows" xmlns="${NS}"></svg><div class="ends">${endsHTML('src')}${endsHTML('snk')}</div><div class="mid">${midHTML()}</div><svg class="live" id="draw" aria-hidden="true"></svg></div>
       ${phone() ? listHTML() : ''}${offHTML()}<div class="endpad"></div>`;
     ix.classList.toggle('m41', mod === 'cm2041');
     S.metric = metric();
@@ -1114,7 +1130,7 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
     for (const [id, n] of Object.entries(L.src)) nodes += `<rect class="nb" data-end="src:${esc(id)}" x="${f1(X.xs - 3)}" y="${f1(n.cy - Math.max(n.h, 3) / 2)}" width="3" height="${f1(Math.max(n.h, 3))}"/>`;
     for (const [id, n] of Object.entries(L.snk)) { const h = n.h + 6, l = wedgeLen(n.h); nodes += `<path class="wg" data-end="snk:${esc(id)}" d="M${f1(X.xt)} ${f1(n.cy - h / 2)}L${f1(X.xt + l)} ${f1(n.cy)}L${f1(X.xt)} ${f1(n.cy + h / 2)}Z"/>`; }
     sv.innerHTML = `<defs>${defs}<clipPath id="reveal"><rect id="revealr" x="0" y="-2" width="${X.W}" height="${L.H + 4}"/></clipPath></defs><g class="rbs">${body}</g><g class="nodes">${nodes}</g>`;
-    const lv = $('#live'); lv.setAttribute('viewBox', `0 0 ${X.W} ${L.H}`); lv.setAttribute('width', X.W); lv.setAttribute('height', L.H);
+    const lv = $('#draw'); lv.setAttribute('viewBox', `0 0 ${X.W} ${L.H}`); lv.setAttribute('width', X.W); lv.setAttribute('height', L.H);
   }
   // mastery ink: set or tween the two clip rects of a family
   function setInk(uid, m) {
@@ -1152,9 +1168,9 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
 
   /* ------------------------------------------------------------------ hover: light up what an element connects, and say it */
   let readT = 0;
-  function read(t) {
+  function read(t, html) { // html: already safe markup (slip labels carry rendered maths)
     const r = $('#read'); if (!r) return;
-    r.innerHTML = t ? ts(t) : (S.view === 'results' ? '' : esc(defaultRead()));
+    r.innerHTML = html || (t ? ts(t) : (S.view === 'results' ? '' : esc(defaultRead())));
     clearTimeout(readT); if (phone() && t) readT = setTimeout(() => { r.innerHTML = ''; }, 3200); // on a phone it is a passing note over the map
   }
   function defaultRead() {
@@ -1168,8 +1184,10 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
     if (el.matches('.cat')) { const g = mm.gById[el.dataset.g]; return { ids: g.units.map((u) => u.id), t: `${g.name}${g.arrow ? ': ' + g.arrow : ''} · ${g.marks} marks. Tap to take every ${mm.unitWord} in it with questions.` }; }
     const uid = el.dataset.u; if (!uid) return null;
     const u = U(mod, uid), src = u.src.map((s) => mm.srcById[s].name).join(' and '), snk = u.snk ? mm.snkById[u.snk].name : null;
-    const path = mod === 'cm2031' ? (u.src.length || snk ? `${src || 'no outside source'} → ${snk || 'no sink'}` : u.arrow) : `${mm.gById[u.g].name} → ${u.arrow}`;
-    return { ids: [uid], t: `${u.name}: ${path} · ${u.marks} marks · ${u.q ? `${u.q} question${u.q === 1 ? '' : 's'}` : 'no questions yet'}.${u.read ? ' ' + u.read : ''}` };
+    const path = mod === 'cm2031' ? u.arrow : `${mm.gById[u.g].name} → ${u.arrow}`;
+    const sl = slipText(mod, u);
+    const t = `${u.name}: ${path} · ${u.marks} marks · ${u.q ? `${u.q} question${u.q === 1 ? '' : 's'}` : 'no questions yet'}.${u.read ? ' ' + u.read : ''}`;
+    return { ids: [uid], t, html: sl ? `${ts(t)} <span class="rsl">${SVG.slip} open slip: ${sl}</span>` : null };
   }
   function lightUp(ids) {
     const sh = $('#sheet'), ix = $('#index'); if (!sh) return;
@@ -1185,7 +1203,7 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
     if (el === hovEl) return; hovEl = el;
     const r = relOf(el);
     if (!r) { lightUp(S.view === 'results' && S.results ? [...new Set(S.results.qs.map((q) => q.u))] : null); read(''); return; }
-    lightUp(r.ids); read(r.t);
+    lightUp(r.ids); read(r.t, r.html);
   }
 
   /* ------------------------------------------------------------------ selection */
@@ -1245,6 +1263,7 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
   function toggleEnd(side, id) {
     const x = (side === 'src' ? M[S.mod].srcById : M[S.mod].snkById)[id];
     toggleSet(x.units, `everything ${side === 'src' ? 'from' : 'into'} ${x.name}`, $(`.end[data-side="${side}"][data-id="${CSS.escape(id)}"]`));
+    if (side === 'src') ghostHint(id); // on touch the first tap is the first time a source is met
   }
   const pairIds = (a, b) => M[S.mod].order.filter((id) => { const u = U(S.mod, id); return u.src.includes(a) && u.snk === b; });
   function afterSel() {
@@ -1261,11 +1280,33 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
   const sheetPt = (e) => { const r = $('#sheet').getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   function nodePt(side, id) { const n = LY()[side][id], X = S.x; return side === 'src' ? [X.xs + 2, n.cy] : [X.xt + wedgeLen(n.h) + 2, n.cy]; }
   function liveArrow(p0, p1, snapped) {
-    const lv = $('#live'); if (!lv) return;
+    const lv = $('#draw'); if (!lv) return;
     const [x0, y0] = p0, [x1, y1] = p1, dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy) || 1;
     const lift = clamp(d * 0.34, 30, 300), cx = (x0 + x1) / 2 + (dy / d) * lift * (dx >= 0 ? 1 : -1), cy = (y0 + y1) / 2 - Math.abs(dx / d) * lift;
     const c = curly(x0, y0, cx, cy, x1, y1, 13);
     lv.innerHTML = `<g class="la${snapped ? ' snap' : ''}">${c.replace('class="cv"', 'class="halo"').replace(/<path class="hd"[^>]*>/, '')}${c}</g>`;
+  }
+  // First time a source is pointed at (or tapped, on touch): ghost arrows from it towards its sinks, once per browser.
+  function ghostHint(id) {
+    if (store.get('hinted', false) || drag) return;
+    const lv = $('#draw'), mm = M[S.mod], x = mm.srcById[id]; if (!lv || !x) return;
+    store.set('hinted', true);
+    const snks = [...new Set(x.units.map((u) => U(S.mod, u).snk).filter((k) => k && LY().snk[k]))];
+    const to = S.mod === 'cm2031' ? 'a sink' : 'a kind of question';
+    read(`Drag from here to ${to} to take that pair. Tap to take everything from ${x.name}.`);
+    if (!snks.length) return;
+    const p0 = nodePt('src', id);
+    const arcs = snks.map((k) => { const p1 = nodePt('snk', k), dx = p1[0] - p0[0], dy = p1[1] - p0[1], d = Math.hypot(dx, dy) || 1, lift = clamp(d * 0.22, 24, 140);
+      return curly(p0[0], p0[1], (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - lift, p1[0], p1[1], 11); });
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'gh');
+    g.innerHTML = arcs.join(''); // no halo: it would wipe the row names it passes over
+    lv.appendChild(g);
+    const gone = () => { if (g.isConnected) g.parentNode.removeChild(g); };
+    if (reduced()) { setTimeout(gone, 3200); return; }
+    $$('.cv, .halo', g).forEach((p, i) => { const L = p.getTotalLength(), j = i % arcs.length;
+      p.style.strokeDasharray = `${L} ${L}`; p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 900, delay: 120 * j, easing: EASE, fill: 'backwards' }); });
+    $$('.hd', g).forEach((h, j) => h.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 120 * j + 820, fill: 'backwards' }));
+    g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, delay: 2600 + 120 * arcs.length, fill: 'forwards' }).onfinish = gone;
   }
   function pointerDown(e) {
     if (S.view === 'q' || e.button > 0) return;
@@ -1310,7 +1351,7 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
     if (!d.moved) return;
     noClick = true; setTimeout(() => { noClick = false; }, 60);
     if (d.k === 'paint') { afterSel(); say(ticketText()); hovEl = null; return; }
-    const lv = $('#live');
+    const lv = $('#draw');
     if (d.target) {
       const srcId = d.side === 'src' ? d.id : d.target, snkId = d.side === 'src' ? d.target : d.id, mm = M[S.mod];
       const ids = pairIds(srcId, snkId);
@@ -1502,7 +1543,8 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
     setWheel((cur + 2) % ORD.length, true); wheel.offsetWidth; setWheel((cur + 1) % ORD.length); setTimeout(() => setWheel(ORD.findIndex((o) => o.id === S.order)), reduced() ? 0 : 90);
     if (!reduced()) wheel.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
     btn.setAttribute('aria-expanded', 'true');
-    wheel.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) { choose(+li.dataset.i); setTimeout(closeWheel, reduced() ? 0 : 380); } });
+    wheel.addEventListener('click', (e) => { // hit-test by the drawn rows: in the 3D drum the front word's box swallows clicks meant for its neighbours (fix from Lines)
+      const li = (e.clientY && $$('li', wheel).find((l) => { const r = l.getBoundingClientRect(); return +l.style.opacity > 0.1 && e.clientY >= r.top && e.clientY < r.bottom; })) || e.target.closest('li'); if (li) { choose(+li.dataset.i); setTimeout(closeWheel, reduced() ? 0 : 380); } });
     wheel.addEventListener('wheel', (e) => { e.preventDefault(); choose(ORD.findIndex((o) => o.id === S.order) + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
     wheel.addEventListener('keydown', (e) => {
       const i = ORD.findIndex((o) => o.id === S.order);
@@ -1935,13 +1977,13 @@ window.LAYOUT = {"cm2031":{"desk":{"H":539,"k":0.1176,"rows":[{"t":"h","g":"acid
     renderIndex(true);
   }));
   const ixEl = $('#index');
-  ixEl.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') hover(e.target.closest('.end, .cat, .fam, .pc, .ru, .rb')); });
+  ixEl.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const t = e.target.closest('.end, .cat, .fam, .pc, .ru, .rb'); hover(t); if (t && t.matches('.end.src')) ghostHint(t.dataset.id); });
   ixEl.addEventListener('pointerleave', () => hover(null));
   ixEl.addEventListener('focusin', (e) => { if (!phone() && e.target.matches(':focus-visible')) hover(e.target.closest('.end, .cat, .fam, .pc, .ru')); });
   ixEl.addEventListener('pointerdown', pointerDown);
   addEventListener('pointermove', pointerMove);
   addEventListener('pointerup', pointerUp);
-  addEventListener('pointercancel', () => { if (drag) { drag = null; $('#index').classList.remove('drawing'); const lv = $('#live'); if (lv) lv.innerHTML = ''; lightUp(null); } });
+  addEventListener('pointercancel', () => { if (drag) { drag = null; $('#index').classList.remove('drawing'); const lv = $('#draw'); if (lv) lv.innerHTML = ''; lightUp(null); } });
   let rz = 0;
   addEventListener('resize', () => {
     clearTimeout(rz); rz = setTimeout(() => {

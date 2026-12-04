@@ -49,10 +49,16 @@ async function run(b, w, h, tag, log) {
   await click(p, '.mod[data-mod="cm2041"]', 2600);
   await shot(p, `${tag}-home-cm2041`, log);
   await click(p, '.mod[data-mod="cm2031"]', 2600);
-  if (!ph) { // hover a source: its ribbons light up, the reading line says what it connects
-    const [x, y] = await center(p, '.end.src[data-id="enolate"]'); await p.mouse.move(x, y); await p.waitForTimeout(600);
+  if (!ph) { // hover a source: the first time, ghost arrows show the drag; then its ribbons light up and the top line says what it connects
+    const [x, y] = await center(p, '.end.src[data-id="enolate"]'); await p.mouse.move(x, y); await p.waitForTimeout(1000);
+    await shot(p, `${tag}-hint-ghost`, log);
+    await p.waitForTimeout(3400);
     await shot(p, `${tag}-hover-source`, log);
     await p.mouse.move(700, 20); await p.waitForTimeout(300);
+  } else { // touch: the first tap on a source takes it and shows the ghost arrows once
+    await click(p, '.end.src[data-id="base"]', 1000);
+    await shot(p, `${tag}-hint-ghost`, log);
+    await p.waitForTimeout(3000);
   }
   // one family, then a whole category
   await click(p, '.fam[data-u="enol"]', 900);
@@ -122,6 +128,24 @@ async function run(b, w, h, tag, log) {
   const log = [];
   await run(b, 1440, 900, 'd', log);
   await run(b, 390, 844, 'p', log);
+  // ordering wheel: a click on each drawn option picks that option (not the front one)
+  {
+    const { ctx, p } = await page(b, 1440, 900);
+    await click(p, '.fam[data-u="enol"]', 700);
+    const got = [];
+    for (let i = 0; i < 5; i++) {
+      await click(p, '.ord', 700);
+      const want = await p.evaluate((i) => document.querySelector(`.wheel li[data-i="${i}"]`).id.replace('ord-', ''), i);
+      const bb = await p.locator(`.wheel li[data-i="${i}"]`).boundingBox();
+      await p.mouse.click(bb.x + 30, bb.y + bb.height / 2); await p.waitForTimeout(700);
+      const now = await p.evaluate(() => window.__index.S.order);
+      got.push(`${want}:${now === want ? 'ok' : 'got ' + now}`);
+      await click(p, '.ord', 600); await click(p, '.wheel li[data-i="2"]', 700); // back to interleaved (front of the drum)
+      if (await p.evaluate(() => !!document.querySelector('.wheel'))) { await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
+    }
+    log.push('ordering wheel clicks: ' + got.join(' '));
+    await ctx.close();
+  }
   // reduced motion: a keyboard-only pass with no errors
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

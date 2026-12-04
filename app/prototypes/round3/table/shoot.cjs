@@ -19,9 +19,30 @@ async function page(b, w, h, extra = {}) {
   return { ctx, p };
 }
 const overflow = (p) => p.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth);
+// how much of the map is hidden (scrolled out under the dock); 0 = the whole sheet is visible
+const hidden = (p) => p.evaluate(() => { const m = document.querySelector('#map'); return m && !document.querySelector('#qv:not([hidden])') ? m.scrollHeight - m.clientHeight : 0; });
 async function shot(p, name, log) {
   await p.screenshot({ path: path.join(SHOTS, name + '.png') });
-  log.push(`${name}: overflow ${await overflow(p)}px${p.errs.length ? ' ERRORS ' + p.errs.join(' | ') : ''}`);
+  log.push(`${name}: overflow ${await overflow(p)}px, map hidden under dock ${await hidden(p)}px${p.errs.length ? ' ERRORS ' + p.errs.join(' | ') : ''}`);
+}
+// smallest rendered size of family labels and of heads
+const minSizes = (p) => p.evaluate(() => {
+  const vis = (sel) => [...document.querySelectorAll(sel)].filter((e) => e.offsetParent && getComputedStyle(e).display !== 'none');
+  const min = (sel) => { const v = vis(sel).map((e) => parseFloat(getComputedStyle(e).fontSize)); return v.length ? Math.min(...v) : null; };
+  return { labels: min('#map .seg .full'), heads: min('#map .hn, #map .brk .bn, #map .brk .bl, #map .dh') };
+});
+// click each ordering in the wheel and read back the choice
+async function wheelCheck(p, log, tag) {
+  const out = [];
+  for (let i = 0; i < 5; i++) {
+    await p.locator('.ord').first().click(); await p.waitForTimeout(700);
+    const want = await p.evaluate((i) => document.querySelectorAll('.wheel li')[i].textContent.split(' ')[0] + (document.querySelectorAll('.wheel li')[i].textContent.split(' ')[1] || ''), i);
+    await p.locator(`.wheel li[data-i="${i}"]`).click(); await p.waitForTimeout(700);
+    const got = await p.evaluate(() => window.__table.S.order);
+    out.push(`${i}:${got}`);
+    await p.mouse.click(5, 300); await p.waitForTimeout(300);
+  }
+  log.push(`${tag} wheel clicks (option index: order chosen): ${out.join(' ')}`);
 }
 const key = async (p, k, ms = 500) => { await p.keyboard.press(k); await p.waitForTimeout(ms); };
 const click = async (p, sel, ms = 700) => { await p.locator(sel).first().click(); await p.waitForTimeout(ms); };
@@ -55,8 +76,20 @@ async function run(b, w, h, tag, log) {
   const ph = tag === 'p';
   const { ctx, p } = await page(b, w, h, ph ? { hasTouch: true, isMobile: true } : {});
   await shot(p, `${tag}-home-cm2031`, log);
+  log.push(`${tag} min font sizes (px): ${JSON.stringify(await minSizes(p))}`);
+  if (ph) { // crowded cell: lone pair × C–LG opens a list of its families
+    const c = await cell(p, 'n', 'LG');
+    await p.touchscreen.tap(c.x, c.y - 30); await p.waitForTimeout(600);
+    log.push(`${tag} picker open: ${await p.evaluate(() => !!window.__table.picker())}`);
+    await shot(p, `${tag}-crowded-cell-picker`, log);
+    await p.locator('.pk[data-u="sn2"]').tap(); await p.waitForTimeout(700);
+    await shot(p, `${tag}-crowded-cell-picked`, log);
+    await p.locator('.pkx').tap(); await p.waitForTimeout(500);
+    await click(p, '[data-act="clear"]', 700);
+  }
   await click(p, '.mod[data-mod="cm2041"]', 2600);
   await shot(p, `${tag}-home-cm2041`, log);
+  log.push(`${tag} min font sizes CM2041 (px): ${JSON.stringify(await minSizes(p))}`);
   await click(p, '.mod[data-mod="cm2031"]', 2600);
   if (!ph) { const c = await cell(p, 'pi', 'E'); await p.mouse.move(c.x, c.y, { steps: 4 }); await p.waitForTimeout(400); await shot(p, `${tag}-hover-cell`, log); }
   // one family
@@ -78,6 +111,8 @@ async function run(b, w, h, tag, log) {
   await shot(p, `${tag}-ordering-wheel`, log);
   await click(p, '.wheel li[data-i="2"]', 900);
   await p.mouse.click(5, 300); await p.waitForTimeout(400);
+  await wheelCheck(p, log, tag);
+  await click(p, '.ord', 500); await click(p, '.wheel li[data-i="2"]', 900); await p.mouse.click(5, 300); await p.waitForTimeout(400);
   // a row from its head, on its own
   await click(p, '[data-act="clear"]', 900);
   await click(p, '.rh[data-r="en"]', 1000);

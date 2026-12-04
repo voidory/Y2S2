@@ -24,8 +24,15 @@ A periodic table of the CM2031 reactions:
   - organometallics "makes the C⁻ row";
   - aromaticity is "a property of the arene row".
 - **Carbonyl reactivity** is a property of the two C=O columns rather than a reaction, so it sits in a thin lane under their heads.
-- **The corner** explains the axes. On hover it reads out the cell under the pointer: "source ⌒→ sink" plus what is filed there, or "Nothing in this course sits here". On phone this read-out is a line under the table.
-- **CM2041** degrades to area (rows: T, K, S) × question type (columns: recall, explanation, computation, data, derivation, transfer, roughly in order of demand), using each chunk's `kind`. It has no brackets and no detached row. The corner says that physical chemistry has no source or sink, so the columns are question types.
+- **Heads are one bold word or formula** (desktop: "lone pair", "C–LG", "C=C–C=O"; phone: the short forms "n:", "C⁻", "β-C"). Their subtitles ("σ C–X, X leaves"), the "made by E4" references and the detached row's arrow texts are not printed; they appear in the corner read-out.
+- **The corner read-out** is the table's legend and explanation.
+  - Idle: the axes ("source ⌒ sink") and, on one line under them, the legend: weight = mastery, size = marks, a grey label = no questions yet, ▪ = one reaction with questions.
+  - Hover or keyboard focus on a cell: "source ⌒ sink", the families with questions there and their reaction counts, then the empty families as "… no questions yet", or "Nothing in this course sits here".
+  - Hover or focus on a row or column head: its name, its subtitle, any cross-reference to the detached row (the carbon-Nu row is "made by" organometallics; the arene row has aromaticity as a "property") and a count.
+  - Hover or focus on a bracket: letter · category, its arrow text, its marks.
+  - Hover or focus on a family: code · name, its arrow text, its coordinates (or "Outside the four: no coordinates") and its reaction count.
+  - On phone the read-out is a line under the table, and a one-line key ("weight = mastery …") stays below it, because there is no hover.
+- **CM2041** degrades to area (rows: T, K, S) × question type (columns: recall, explanation, computation, data, derivation, transfer, roughly in order of demand), using each chunk's `kind`. It has no brackets and no detached row. The corner's idle state says that physical chemistry has no source or sink, so the columns are question types.
 
 All coordinates are in `tags.js`, Claude's provisional filing, derived only from DATA's arrow texts, entry names, reagents and structures. Pixel positions are in `layout.js`: hand-set once and frozen. Nothing moves with data.
 
@@ -34,12 +41,12 @@ All coordinates are in `tags.js`, Claude's provisional filing, derived only from
 |---|---|
 | Position (row, column) | electron source × sink (CM2041: area × question type) |
 | Type weight of a family label (300 → 900) | mastery (Index's rule: `300 + 600·m`) |
-| Type size of a family label (4 steps) | audited marks: ≥100, 30–99, 10–29, <10 |
+| Type size of a family label (4 steps: 30 / 22 / 17 / 14 px) | audited marks: ≥100, 30–99, 10–29, <10. The scale was compressed from 12–40 px in the revision: nothing on desktop is below 14 px, and weight still carries mastery |
 | Grey, light, narrow label | no questions yet (visible, not selectable; hover says "no questions yet · N marks") |
 | 7 px square after a label, one per reaction | a reaction with questions. Filled = selected. After a session: filled = right, hollow with a slash = missed |
 | Dimension bracket inside a family | the family spans cells (horizontal: several sinks; vertical: several sources) |
 | Ink fill (inversion) | selected. A 4 px left bar = partly selected (a row or column cut through the family) |
-| Weight of row and column heads | marks-weighted mastery of the families in that row or column (Bertin-style margins) |
+| Weight of row and column heads (560 → 900) | marks-weighted mastery of the families in that row or column (Bertin-style margins). The floor is 560 so a head always reads as bold; heads are ≥15 px |
 | 3 px bar on a head | something in that row or column is selected |
 | Bracket label width / weight | category marks / category mastery (Index's rule) |
 | Heavy ink rules | block boundaries: σ sinks, then E⁺, then π sinks; σ and lone-pair sources, then π sources |
@@ -62,7 +69,9 @@ Colour stays as in Index: bone ground, ink for all information, and vermilion on
   - Tab reaches every family, head and bracket;
   - the arrow keys move focus by direction across the table;
   - Enter or Space toggles;
-  - Esc closes the list or leaves results.
+  - Esc closes the list or the picker, or leaves results.
+- **Phone, crowded cell:** if a tapped cell holds two or more families and any of them is under 32 px tall (lone pair × C–LG holds four), the tap opens a small inverted list of the cell's families instead of guessing: ink ground, 44 px rows, one per family with its code, name and state (added, part, or "no questions yet" for the greyed ones), the same ink style as the ordering popup. Tapping a row toggles that family (the table behind updates); "Done", a tap outside or Esc closes it. Cells with one family, or with families all 32 px or taller, toggle directly.
+- **Ordering wheel:** clicks are matched against the drawn rows (the visible `li` whose box contains the pointer), as in Lines. Before this, the front word's box in the 3D drum swallowed clicks meant for its neighbours, so "by group" picked the front option. Checked with a Playwright click on each of the five options at both sizes.
 - The ticket phrases a selection in the table's terms when it is exactly whole rows or columns ("every enol and enolate reaction and everything into C=O", "every computation"). Otherwise it uses categories, then families, then single reactions.
 
 ## Motion
@@ -95,9 +104,10 @@ Colour stays as in Index: bone ground, ink for all information, and vermilion on
     - protecting groups as lone pair → C=O.
   - Some places are not obvious from the axes: aldol is filed at enol × C=O, but Claisen (also in that family) is really enol × C=O + LG.
   - The feedback flags the filing as provisional.
-- **Lone pair × C–LG is crowded:** four families in one cell, three of them tiny and empty. It is honest (σ electrophiles really is mostly lone-pair nucleophiles) but hard to tap on phone.
+- **Lone pair × C–LG is crowded:** four families in one cell, three of them small and empty. It is honest (σ electrophiles really is mostly lone-pair nucleophiles). On phone the picker makes it tappable, at the cost of a second tap; on desktop the lanes are 28 px, which is fine for a pointer.
+- **Hidden text needs hover or focus.** Subtitles and arrow texts are now in the corner read-out only. A first-time reader on desktop has to hover to learn that C=C–C=O means attack at the β-carbon. On phone they are reachable only by tapping, which also selects.
 - **On phone, codes replace names.** Codes are less memorable than names, and the results animation on phone is weaker: weight change and outline only, no stamps.
-- **The table is wider than it is tall.** At 1440×900 the detached row slips under the dock once a selection is made; the map scrolls.
+- **The table is wider than it is tall**, and the vertical budget at 1440×900 is tight. To keep the whole sheet above the dock with a selection, the lanes were shortened (lone pair 28 px, C⁻ 40 + 22, enolate 40 + 24) and the detached row's cells to 48 px. Any new row or lane would need the dock to shrink or the map to scroll again.
 - **Two of the four categories are a single column** (acid–base, σ electrophiles). The table makes π electrophiles look large because it has four sinks, though in marks it is large anyway.
 - **CM2041's degraded table is thin.** Only T1 and T4 have items, so most of it is grey, and question type is a weaker memory axis than mechanism.
 - **The hairline grid is decorative** at 1.6:1. Anyone who cannot see it still has the heavy block rules, the heads and the read-out.
@@ -106,6 +116,10 @@ Colour stays as in Index: bone ground, ink for all information, and vermilion on
 ## Checks (last run)
 - **Console errors:** none at 1440×900 or 390×844. Every non-file request was aborted (0 attempted). All fonts loaded from the inlined file.
 - **Overflow:** 0 px on every shot at 390.
+- **Nothing under the dock:** `shoot.cjs` logs the map's hidden height (scrollHeight − clientHeight) per shot. It is 0 px on every shot at 1440×900 and 390×844, with and without a selection, in both modules.
+- **Minimum sizes** (`shoot.cjs`, rendered): desktop family labels ≥14 px and heads ≥15 px (CM2041: 17 and 18 px).
+- **Ordering wheel:** clicking each of the five options picks it (interleaved, by group, weakest first, due first, shuffled) at both sizes.
+- **Phone picker:** a tap on lone pair × C–LG opens it; choosing SN2 in it selects SN2; Done closes it.
 - **Contrast** (`contrast.cjs`): every role passes AA, and every rendered thinnest type passes 4.5:1.
   - Empty family labels were thickened (weight 440, 70 % wide) to pass at 12–15 px.
   - The span brackets (ink 55 %) give 3.99:1, which passes the 3:1 non-text minimum.

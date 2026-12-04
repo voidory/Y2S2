@@ -114,7 +114,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 
 /* ------------------------------------------------------------------ the map (network on wide screens) */
 .map { grid-area: 2 / 2; position: relative; overflow: hidden; min-height: 0; }
-.map.net { display: grid; place-items: center; }
+.map.net { display: grid; justify-items: center; align-content: start; padding-top: 8px; } /* top-aligned: the dock's height changes, the network does not move */
 .map.strip { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
 .net { position: relative; touch-action: none; --s: 1; }
 .netsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -165,9 +165,9 @@ sub, sup { font-size: .68em; line-height: 0; }
 .lname.on { background: var(--ink); color: var(--bone); }
 .lname.on .a { color: var(--ash); }
 .st { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; padding: 1px 5px; line-height: 1.1; }
-.st .code { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--grey); } /* 12px: the labels scale down with the network (to ~0.85 at 1440 × 900) */
-.st .fn { font-family: var(--display); font-size: var(--t3); font-stretch: 86%; font-weight: calc(300 + 600 * var(--m)); transition: --m var(--slow) var(--ease); }
-.st[data-al="c"] { flex-direction: column; align-items: center; gap: 0; white-space: normal; text-align: center; width: max-content; max-width: 132px; }
+.st .code { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--grey); }
+.st .fn { font-family: var(--display); font-size: 15px; font-stretch: 86%; /* fixed px: labels do not scale with the network */ font-weight: calc(300 + 600 * var(--m)); transition: --m var(--slow) var(--ease); }
+.st[data-al="c"] { flex-direction: column; align-items: center; gap: 0; white-space: normal; text-align: center; width: max-content; max-width: 108px; }
 .st .stops { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: -.02em; }
 .st .stops:empty, .xl .stops:empty { display: none; }
 .st:hover:not(.empty) .fn, .st.hov:not(.empty) .fn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
@@ -175,7 +175,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 .st.on .code, .st.on .meta { color: var(--ash); }
 .st.empty { cursor: default; }
 .st.empty::after { display: none; }
-.st.empty .fn { color: var(--grey); font-weight: 380; font-stretch: 72%; } /* 380, not 300: thin grey strokes fell under 4.5:1 once the labels scale down */
+.st.empty .fn { color: var(--grey); font-weight: 380; font-stretch: 72%; } /* 380, not 300: thin grey strokes fall under 4.5:1 */
 .st.pv, .xl.pv { outline: 1.5px dashed var(--ink); outline-offset: 2px; }
 .st .delta, .sr .delta { font-family: var(--mono); font-size: 11px; font-weight: 600; margin-left: 4px; opacity: 0; }
 .delta.show { opacity: 1; transition: opacity var(--mid) var(--ease); }
@@ -184,15 +184,15 @@ sub, sup { font-size: .68em; line-height: 0; }
 .xl:hover, .xl.hov { text-decoration: underline; text-underline-offset: .18em; }
 .xl.on { background: var(--ink); color: var(--bone); }
 
-.legend { font-size: var(--t1); color: var(--grey); text-align: right; pointer-events: none; }
-.legend p { margin: 0 0 5px; display: flex; gap: var(--sp2); justify-content: flex-end; align-items: center; }
+.legend { position: absolute; left: 0; right: 0; top: 100%; margin-top: 10px; display: flex; flex-wrap: wrap; column-gap: var(--sp5); row-gap: 4px; font-size: var(--t1); color: var(--grey); pointer-events: none; }
+.legend p { margin: 0; display: flex; gap: var(--sp2); align-items: center; white-space: nowrap; }
 .legend svg { flex: 0 0 auto; }
 .legend .lt { stroke: var(--grey); stroke-width: 4; }
 .legend .lc { fill: var(--bone); stroke: var(--ink); stroke-width: 1.4; }
 .legend .lc.d { stroke: var(--grey); stroke-dasharray: 3 2.6; }
 .legend .lf { fill: var(--grey); }
 .legend .lr { fill: var(--bone); stroke: var(--ink); stroke-width: 2.2; }
-.legend .lq { margin-top: var(--sp2); color: var(--grey); }
+.legend .lq { margin-left: auto; color: var(--grey); }
 body.dragging, body.dragging * { user-select: none; cursor: grabbing !important; }
 
 /* readout: one line of facts for what is under the pointer */
@@ -620,15 +620,9 @@ body.dragging, body.dragging * { user-select: none; cursor: grabbing !important;
   /* outlined type only at ≥36 px; on phone "Which pattern?" is solid graphite */
   .qhead .fn.hide { color: var(--grey); -webkit-text-stroke: 0; font-weight: 300; }
 }
-.legend { width: max-content; }
 .lname[data-al="r"] { align-items: flex-end; text-align: right; }
 .labs { pointer-events: none; }
 .labs > button { pointer-events: auto; }
 .net, .tk, .strips .sr { -webkit-user-select: none; user-select: none; }
 /* a long open-slip note must not run off a phone row: it ends in an ellipsis (the full slip is in the question view) */
 .sr:not(.xl) .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* labels scale with the network about their anchor point, so the frozen layout never collides at any size;
-   below s ≈ 0.78 the type would be too small, and mode() switches to the straightened strips instead */
-.labs > * { scale: var(--s); transform-origin: var(--ox, 0%) var(--oy, 50%); }
-.labs > [data-al="l"] { --ox: 0%; } .labs > [data-al="r"] { --ox: 100%; } .labs > [data-al="c"] { --ox: 50%; }
-.labs > [data-va="m"] { --oy: 50%; } .labs > [data-va="t"] { --oy: 0%; } .labs > [data-va="b"] { --oy: 100%; }

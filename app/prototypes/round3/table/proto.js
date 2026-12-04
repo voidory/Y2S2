@@ -276,7 +276,8 @@
     const st = `--wd:${(gr.marks / mm.max).toFixed(3)};--m:${groupM(mod, gr).toFixed(3)}`;
     let col = 1, heads = '', fams = '';
     t.detached.forEach((d) => {
-      heads += `<span class="dh" style="grid-row:1;grid-column:${col}/${col + d.fams.length}">${esc(d.name)}<span class="ln" aria-hidden="true"></span></span>`;
+      const dn = phone() && d.name === 'radical' ? 'rad.' : d.name; // one narrow column on phone
+      heads += `<span class="dh" style="grid-row:1;grid-column:${col}/${col + d.fams.length}" title="${esc(d.name)}">${esc(dn)}<span class="ln" aria-hidden="true"></span></span>`;
       d.fams.forEach((id) => {
         const u = U(mod, id), p = pr(mod, id), empty = !u.atoms.length;
         fams += `<button type="button" class="seg det-f s${sizeClass(u.marks)}${empty ? ' empty' : ''}" data-act="unit" data-u="${id}" style="grid-row:2;grid-column:${col};--m:${p.m}" aria-pressed="false"${empty ? ' aria-disabled="true"' : ''} aria-label="${esc(unitLabel(mod, u) + '. ' + u.arrow + (t.detNote[id] ? ', ' + t.detNote[id] : ''))}">
@@ -291,13 +292,13 @@
   const LEGEND = (mod) => `<span class="cx2 lg"><span><b class="kw">Weight</b> mastery · <b class="ks">Size</b> marks</span>${mod === 'cm2031' ? '<span><i class="km"></i> a reaction with questions</span>' : '<span><i class="km"></i> an item with questions</span>'}<span class="q">Grey: no questions yet</span></span>`;
   const CORNER = {
     cm2031: () => `<span class="cx1"><span class="src">source</span>${SVG.curl}<span class="snk">sink</span></span>${LEGEND('cm2031')}`,
-    cm2041: () => `<span class="cx1"><span class="src">area</span>${SVG.by}<span class="snk">question type</span></span><span class="cx2 q">No source or sink in physical chemistry, so the columns are question types.</span>${LEGEND('cm2041')}`,
+    cm2041: () => `<span class="cx1"><span class="src">area</span>${SVG.by}<span class="snk">question type</span></span><span class="cx2 q">Physical chemistry has no source or sink, so the columns are question types.</span>${LEGEND('cm2041')}`,
   };
   function renderMap(entrance) {
     const mod = S.mod, mm = M[mod]; G = geom(mod); const g = G, ly = g.ly;
     const colsT = mm.cols.map((c) => `minmax(0,${ly.cols[c.id][g.nar]}fr)`).join(' ');
     const lanes = mm.rows.flatMap((r) => ly.rows[r.id][g.nar].map((h) => h + 'px')).join(' ');
-    const head = phone() ? (mod === 'cm2031' ? '22px 30px 18px' : '0 34px 0') : (mod === 'cm2031' ? '32px 40px 22px' : '0 96px 0');
+    const head = phone() ? (mod === 'cm2031' ? '22px 30px 18px' : '0 34px 0') : (mod === 'cm2031' ? '32px 40px 22px' : '0 124px 0');
     const gut = mod === 'cm2031' ? (phone() ? '14px' : '36px') : '0', rh = phone() ? '42px' : (mod === 'cm2031' ? '160px' : '200px');
     const map = $('#map');
     map.innerHTML = `<div class="tabwrap" id="tabwrap">

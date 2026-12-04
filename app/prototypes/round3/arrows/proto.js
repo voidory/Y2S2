@@ -230,7 +230,7 @@
   function cols() {
     const W = $('#index').clientWidth;
     if (phone()) { const pad = 12, xs = pad + 96, xm0 = xs + 34, xm1 = xm0 + 38, xt = xm1 + 34; return { W, pad, xs, xm0, xm1, xt, wl: 7 }; }
-    const pad = 32, sw = clamp(W * 0.105, 118, 168), rl = clamp(W * 0.12, 96, 200), kw = clamp(W * 0.135, 150, 210);
+    const pad = 32, sw = clamp(W * 0.105, 118, 168), rl = clamp(W * 0.165, 96, 270), kw = clamp(W * 0.135, 150, 210);
     const xs = pad + sw + 14, xm0 = xs + rl, xt = W - pad - kw - 26, xm1 = xt - rl;
     return { W, pad, xs, xm0, xm1, xt, wl: 11 };
   }
@@ -494,7 +494,7 @@
     const arcs = snks.map((k) => { const p1 = nodePt('snk', k), dx = p1[0] - p0[0], dy = p1[1] - p0[1], d = Math.hypot(dx, dy) || 1, lift = clamp(d * 0.22, 24, 140);
       return curly(p0[0], p0[1], (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - lift, p1[0], p1[1], 11); });
     const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'gh');
-    g.innerHTML = arcs.map((c) => c.replace('class="cv"', 'class="halo"').replace(/<path class="hd"[^>]*>/, '')).join('') + arcs.join('');
+    g.innerHTML = arcs.join(''); // no halo: it would wipe the row names it passes over
     lv.appendChild(g);
     const gone = () => { if (g.isConnected) g.parentNode.removeChild(g); };
     if (reduced()) { setTimeout(gone, 3200); return; }

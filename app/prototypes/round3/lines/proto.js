@@ -51,10 +51,10 @@
     M.cm2031 = {
       code: 'CM2031', unitWord: 'station', unitsWord: 'stations',
       groups: a.categories.map((c, gi) => {
-        const order = TAGS.LINE_ORDER.cm2031[c.id], fams = order.map((id) => fam[id]);
+        const fams = a.families.filter((f) => f.cat === c.id); // DATA's order: a station's code is its position
         const ch = new Set(); fams.forEach((f) => f.chunks.forEach((x) => ch.add(x)));
         return {
-          id: c.id, letter: LET[gi], name: c.name, arrow: c.arrow, blurb: c.blurb, why: TAGS.LINE_WHY[c.id],
+          id: c.id, letter: LET[gi], name: c.name, arrow: c.arrow, blurb: c.blurb,
           marks: [...ch].reduce((s, x) => s + (cm[x] || 0), 0),
           units: fams.map((f, i) => ({ id: f.id, g: c.id, code: LET[gi] + (i + 1), name: f.name, arrow: f.arrow, marks: f.marks, note: f.note, q: f.entries.length * 2, entries: f.entries, sample: f.sample })),
         };
@@ -70,9 +70,9 @@
     M.cm2041 = {
       code: 'CM2041', unitWord: 'station', unitsWord: 'stations', xs: [],
       groups: b.areas.map((ar) => {
-        const cs = TAGS.LINE_ORDER.cm2041[ar.id].map((id) => ch[id]);
+        const cs = b.chunks.filter((c) => c.area === ar.id); // DATA's order
         return {
-          id: ar.id, letter: ar.id, name: ar.name, arrow: null, blurb: null, why: TAGS.LINE_WHY[ar.id], marks: cs.reduce((s, c) => s + c.marks, 0),
+          id: ar.id, letter: ar.id, name: ar.name, arrow: null, blurb: null, marks: cs.reduce((s, c) => s + c.marks, 0),
           units: cs.map((c) => ({ id: c.id, g: ar.id, code: c.id, name: c.name, arrow: c.kind, marks: c.marks, note: c.blurb, q: c.items.length, items: c.items, sample: c.sample })),
         };
       }),
@@ -227,9 +227,11 @@
   const lc = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
   /* ------------------------------------------------------------------ the map: network (wide screens) */
-  // the network needs its labels at ≥ 0.8 of their drawn size (they scale with it so the frozen layout never collides);
-  // estimate the scale with a typical dock (~190 px) and fall back to the straightened strips below that
-  const mode = () => (Math.min((innerWidth - 104) / 1400, (innerHeight - 64 - 190 - 24) / 700) >= 0.8 ? 'net' : 'strip');
+  // Geometry scales to the window; labels keep their px size (station names 15 px). collide.cjs checks the frozen
+  // layout down to scale 0.78, so below that (about 1000 px wide, or a short window) the straightened strips take over.
+  const DOCK = 210, LEG = 34; // room kept for the dock at its tallest, and for the legend row under the network
+  const netScale = (w, h, top) => { const L = M[S.mod].lay; return Math.min((w - 48) / L.W, (h - top - DOCK - 12 - LEG) / L.H, 1.6); };
+  const mode = () => (innerWidth >= 984 && netScale(innerWidth - 56, innerHeight, 50) >= 0.78 ? 'net' : 'strip');
   function stnG(u, p, L, cx, cy, ang, act) {
     const e = !u.q;
     return `<g class="stn${e ? ' empty' : ''}"${act ? ' data-act="unit"' : ''} data-u="${u.id}" transform="translate(${cx} ${cy}) rotate(${ang})" style="--m:${p.m}">
@@ -272,21 +274,22 @@
       const R = L.rings[x.key], on = sel.has(x.id);
       h += `<button type="button" class="xl${on ? ' on' : ''}" data-act="unit" data-u="${x.id}" style="${at(R.lab.x, R.lab.y, R.lab.al, R.lab.va)}" aria-pressed="${on}" aria-label="${esc(xLabel(mod, x))}"><span>${xNames(x)}</span><span class="stops" aria-hidden="true"></span></button>`;
     }
-    return h + legendHTML(mod);
+    return h;
   }
   function legendHTML(mod) {
     const L = M[mod].lay, cap = (w, f, dash) => `<svg viewBox="0 0 ${w + 4} 18" width="${w + 4}" height="18" aria-hidden="true"><path class="lt" d="M0 9H${w + 4}"/><rect class="lc${dash ? ' d' : ''}" x="2" y="2" width="${w}" height="14" rx="7"/>${f ? `<rect class="lf" x="5" y="5" width="${(w - 6) * f}" height="8" rx="4"/>` : ''}</svg>`;
-    return `<div class="legend" style="${at(L.legend.x, L.legend.y, 'r', 'b')}">
-      <p>${cap(20, 0)}${cap(60, 0)} platform length = audited marks</p>
+    return `<div class="legend">
+      <p>${cap(20, 0)}${cap(60, 0)} length = audited marks</p>
       <p>${cap(44, 0.6)} fill and name weight = mastery</p>
       <p>${cap(30, 0, true)} no questions yet</p>
-      ${M[mod].xs.length ? `<p><svg viewBox="0 0 44 18" width="44" height="18" aria-hidden="true"><path class="lt" d="M0 9H44"/><circle class="lr" cx="22" cy="9" r="6.5"/></svg> interchange: an entry filed on another line also counts here</p>` : `<p>No interchanges: no chunk is filed under two areas.</p>`}
-      <p class="lq">Station order is Claude's provisional filing · progress is sample data</p></div>`;
+      ${M[mod].xs.length ? `<p><svg viewBox="0 0 44 18" width="44" height="18" aria-hidden="true"><path class="lt" d="M0 9H44"/><circle class="lr" cx="22" cy="9" r="6.5"/></svg> interchange: filed elsewhere, also counts on this line</p>` : `<p>No interchanges: no chunk is filed under two areas.</p>`}
+      <p class="lq">stations in course-code order · progress is sample data</p></div>`;
   }
   function fitNet() {
     const host = $('#map'), net = $('.net', host); if (!net) return;
     const L = M[S.mod].lay;
-    const s = Math.min((host.clientWidth - 48) / L.W, (host.clientHeight - 24) / (L.H + 40), 1.25); // +40: the bottom line name and its subtitle hang below the frame
+    // from the window, not the map's current height, so the network does not jump when the dock grows or shrinks
+    const s = netScale(host.clientWidth, innerHeight, host.getBoundingClientRect().top);
     net.style.width = (L.W * s) + 'px'; net.style.height = (L.H * s) + 'px'; net.style.setProperty('--s', s);
   }
 
@@ -327,7 +330,7 @@
     const host = $('#map'), mod = S.mod;
     S.mode = mode();
     host.className = 'map ' + S.mode;
-    host.innerHTML = S.mode === 'net' ? `<div class="net">${netSVG(mod, false)}<div class="labs">${netLabels(mod)}</div></div>` : stripsHTML(mod, false);
+    host.innerHTML = S.mode === 'net' ? `<div class="net">${netSVG(mod, false)}<div class="labs">${netLabels(mod)}</div>${legendHTML(mod)}</div>` : stripsHTML(mod, false);
     if (S.mode === 'net') fitNet();
     $$('.mod').forEach((b) => b.setAttribute('aria-selected', b.dataset.mod === mod));
     renderRail(); if (!$('#outline').hidden) renderOutline();
@@ -374,7 +377,7 @@
   }
   function describeLine(gid, mod = S.mod) {
     const g = M[mod].gById[gid], n = lineItems(gid).length;
-    return `<b>${g.letter} ${ts(g.name)}</b> · ${g.units.length} stations, ${n} with questions${g.xs.length ? ` (${g.xs.length} interchange${g.xs.length > 1 ? 's' : ''})` : ''} · ${g.marks} marks · mastery ${pct(groupM(mod, g))} · ${esc(g.why)}`;
+    return `<b>${g.letter} ${ts(g.name)}</b> · ${g.units.length} stations, ${n} with questions${g.xs.length ? ` (${g.xs.length} interchange${g.xs.length > 1 ? 's' : ''})` : ''} · ${g.marks} marks · mastery ${pct(groupM(mod, g))}${g.blurb ? ' · ' + esc(g.blurb) : ''}`;
   }
   function readout(html) { const r = $('#readout'); if (!r) return; const t = html || describe(null); if (r.innerHTML !== t) r.innerHTML = t; }
   let hov = null;
