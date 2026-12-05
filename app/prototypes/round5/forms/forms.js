@@ -92,10 +92,12 @@
   function startTri() {
     const F = fam(), list = STEMS[F.id]; if (!list) return;
     S.mode = 'tri'; S.on = null;
-    S.tri = { order: shuffle(list.map((_, i) => i), Date.now() % 233280), i: 0, checked: false, right: 0, done: false, shown: false };
+    S.tri = { order: shuffle(list.map((_, i) => i), Date.now() % 233280), i: 0, checked: false, right: 0, done: false, shown: false, t0: Date.now() };
     S.sel = Object.fromEntries(groups(F).map((g) => [g.g, null]));
     renderAll(); say('Triage: read the situation, set the sentence, then check. No solving.');
   }
+  // the CM2041 chunk a stem belongs to: the family's, except that order-from-data stems (half-lives, initial rates) are K2
+  const chunkOf = (F, st) => (F.id === 'rate' ? (['half', 'init'].includes(st.ans.data) ? 'K2' : 'K1') : F.chunk);
   function stem() { const T = S.tri; return STEMS[fam().id][T.order[T.i]]; }
   const accepts = (a, v) => (Array.isArray(a) ? a.includes(v) : a === v);
   function renderTri() {
@@ -126,12 +128,15 @@
     const st = stem(), ok = groups(F).every((g) => accepts(st.ans[g.g], S.sel[g.g]));
     if (ok) T.right++;
     const log = store.get('triage', []); log.push({ t: Date.now(), fam: F.id, stem: T.order[T.i], ok, sel: { ...S.sel } }); store.set('triage', log);
+    // In the app: a triage attempt (names the form, solves nothing), so it measures selection and never moves mastery.
+    if (window.Y2) window.Y2.log({ chunk: 'CM2041/' + chunkOf(F, st), item: `forms/${F.id}/${T.order[T.i]}`, kind: 'triage', src: 'forms', score: ok ? 1 : 0,
+      stage: 2, secs: Math.round((Date.now() - (T.t0 || Date.now())) / 1000), err: ok ? null : 'selection', errBy: ok ? undefined : 'drill', answer: JSON.stringify(S.sel) });
     renderAll(); say(ok ? 'Read right.' : 'Not quite: the cue words are marked.');
   }
   function next() {
     const F = fam(), T = S.tri; if (!T) return;
     if (!T.checked) return check();
-    T.i++; T.checked = false; T.shown = false;
+    T.i++; T.checked = false; T.shown = false; T.t0 = Date.now();
     if (T.i >= T.order.length) T.done = true;
     S.sel = Object.fromEntries(groups(F).map((g) => [g.g, null]));
     renderAll();

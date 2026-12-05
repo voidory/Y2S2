@@ -241,6 +241,9 @@
     E.checked = true;
     const truth = nbr(E.focus, E.dir), hit = truth.filter((c) => E.picks.has(c)).length, wrong = [...E.picks].filter((c) => !truth.includes(c)).length;
     const rec = REC(), k = recKey(E.focus, E.dir); (rec[k] ||= []).push({ t: Date.now(), n: truth.length, hit, wrong }); store.set('recall', rec);
+    // class-map recall measures the graph, not one chunk: logged with kind 'map', which never moves chunk mastery
+    if (window.Y2) window.Y2.log({ chunk: 'CM2031/map', item: `atlas/map/${E.focus}/${E.dir}`, kind: 'map', score: truth.length ? Math.max(0, hit - wrong) / truth.length : 1,
+      stage: 2, err: hit === truth.length && !wrong ? null : 'recall', errBy: 'drill', answer: [...E.picks].join(' ') });
     render(); say(`${hit} of ${truth.length}${wrong ? ', ' + wrong + ' wrong' : ''}.`);
   }
   // next due: classes with at least two arrows this way; never tried first, then the weakest last score, then the oldest

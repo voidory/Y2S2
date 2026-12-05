@@ -34,6 +34,37 @@ Two registers; `DESIGN.md` says why.
   - Chunks: a gallery of plates. Each plate is developed by your attempts: numeric items redraw the exact problem you solved (its numbers are regenerated from the stored seed), self-marked items add one more member of the chunk's family. Right answers print in full ink, partly right ones in the mid tone, wrong ones faintly. The newest trace draws in once.
   - Chunk pages, the log and files share one two-column layout.
 
+## Atlas and Forms (embedded views)
+- **Atlas** (CM2031, `prototypes/round4/atlas/`) and **Forms** (CM2041, `prototypes/round5/forms/`) are built to single files (`tools/inline_html.py`). `build_app.py` inlines them, and the app shows each in an iframe on its own page (`#/atlas`, `#/forms`).
+- `prototypes/bridge.js` connects them:
+  - before a view's scripts run, the app writes `window.__Y2__` into it. For Atlas that is the mastery per reaction, computed by `model.js` (`refState`) from every attempt that names the reaction: Atlas drills, and practice items of its lexicon entry;
+  - each answer goes back with `Y2.log()` (postMessage) and joins the app's single attempt log.
+- Opened on its own, a view keeps its sample data and logs nothing.
+- **What each drill logs:**
+  - Atlas product, reagent and rule drills are self-marked on paper, so they log as independent. A miss is a recall error (product, reagent) or an explanation error (rule).
+  - Atlas choice drills (translate, disconnect, route) log as guided. A miss is a selection error.
+  - Atlas class-map recall logs with `kind: "map"`. Forms triage logs with `kind: "triage"`. Neither moves mastery, because they measure selection, not the chunk.
+
+## One attempt record
+Every view writes the same shape: `{id, t, chunk: "CODE/ID", item, score 0..1, stage 0..3, marks, secs, err, kind?, ref?, drill?, src?, errBy?, answer?}`. `store.addAttempt` rejects anything else.
+
+**errors.csv** (Log or Files page) has one row per attempt that lost marks, with its error class and who assigned it:
+- `drill`: the drill's default class;
+- `auto`: slip diagnosis;
+- `you`.
+
+## Scope
+The lattice's Scope menu limits what the scheduler picks; chunks outside the scope fade:
+- **an assessment** (CA1, CA2, final);
+- **an area.**
+
+`build_app.py` derives each chunk's assessments from the audits. The held-out blind audit is never used. The rules:
+- the final covers every chunk;
+- CM2041 goes by area: thermo is CA1, kinetics is CA2;
+- CM2031 goes by audit skill, plus a lecturer statement: CA2 covers Qiao's lectures 1–6, which are chunks Q1–Q8.
+
+Once `calendar.json` has dates, the next assessment is marked "(next)".
+
 ## Content pack format (`y2s2-content/1`)
 - `modules[]`: `{code, name, chunks[]: {id, name, short, marks, kind, blurb}}`. `kind` is one of computation, data, derivation, explanation, transfer, recall. `short` is the name shown on the lattice during triage (`|` breaks the line).
 - `items[]`: `{id, chunk: "CODE/ID", type: "numeric" | "self", marks, prompt, hint?, author, source}`.

@@ -42,14 +42,20 @@ function fresh() {
   return { a: 1, b: 1, h: PARAMS.h0, last: null, stage: 0, streak: 0, fails: 0, n: 0, lastErr: null, repeat: false, lastItem: {} };
 }
 
+// Attempt kinds that measure something other than the chunk, so they never move mastery:
+// 'triage' (naming a question's chunk or form without solving it: selection) and 'map' (Atlas class-graph recall).
+export const NO_MASTERY = new Set(['triage', 'map']);
+export const movesMastery = a => !NO_MASTERY.has(a.kind);
+
 // Replay all attempts in time order into per-chunk state.
-// Triage answers (kind 'triage': naming a question's chunk without solving it) measure selection,
-// not the chunk itself, so they never move mastery.
-export function replay(attempts) {
+// `keyOf` groups attempts; by default by chunk. Atlas groups them by reaction instead (see refState).
+export function replay(attempts, keyOf = a => a.chunk) {
   const st = {};
-  const sorted = attempts.filter(a => a.kind !== 'triage').sort((x, y) => x.t - y.t);
+  const sorted = attempts.filter(movesMastery).sort((x, y) => x.t - y.t);
   for (const at of sorted) {
-    const s = (st[at.chunk] ??= fresh());
+    const key = keyOf(at);
+    if (key == null) continue;
+    const s = (st[key] ??= fresh());
     if (s.last != null) {
       const d = (at.t - s.last) / DAY;
       const r = Math.pow(2, -d / s.h);
@@ -101,8 +107,24 @@ export function priority(v, weight, slip = false) {
   return weight * (gap + PARAMS.uncertaintyBonus * unc) * due * Math.max(v.repeat ? PARAMS.repeatBoost : 1, slip ? PARAMS.slipBoost : 1);
 }
 
+// Mastery per reference (e.g. per lexicon entry, which is one Atlas reaction), with the same model as chunks.
+// `refOf(attempt)` names the reference or returns null. Returns { ref: { m, n } } for every reference tried.
+export function refState(attempts, refOf, now = Date.now()) {
+  const st = replay(attempts, refOf);
+  return Object.fromEntries(Object.entries(st).map(([k, s]) => { const v = view(s, now); return [k, { m: Math.round(v.m * 100) / 100, n: v.n }]; }));
+}
+
+// Scope: which chunks the scheduler may pick. 'all'; an assessment id ('CA1', 'CA2', 'final'), which keeps chunks
+// whose `scope` list (from the audits, added at build time) names it; or 'area:X', which keeps chunks whose id starts with X.
+export function inScope(chunk, scope) {
+  if (!scope || scope === 'all') return true;
+  if (scope.startsWith('area:')) return chunk.id.startsWith(scope.slice(5));
+  return (chunk.scope || []).includes(scope);
+}
+
 // Rank every chunk that has items. `content` = { modules: [{code, chunks: [{id, marks}]}], items: [...] }.
-export function rank(content, attempts, now = Date.now(), moduleCode = null) {
+// Chunks outside `scope` are kept in the list (the lattice still draws them) but get out: true and are never picked.
+export function rank(content, attempts, now = Date.now(), moduleCode = null, scope = 'all') {
   const st = replay(attempts);
   const withItems = new Set(content.items.map(i => i.chunk));
   const slipGens = openGens(attempts, itemGens(content));
@@ -116,7 +138,8 @@ export function rank(content, attempts, now = Date.now(), moduleCode = null) {
       const v = view(st[key], now);
       const weight = Math.sqrt((c.marks || 1) / max);
       const slip = slipChunks.has(key);
-      out.push({ key, module: mod.code, chunk: c, v, weight, slip, hasItems: withItems.has(key), p: withItems.has(key) ? priority(v, weight, slip) : -1 });
+      const outOf = !inScope(c, scope);
+      out.push({ key, module: mod.code, chunk: c, v, weight, slip, out: outOf, hasItems: withItems.has(key), p: withItems.has(key) && !outOf ? priority(v, weight, slip) : -1 });
     }
   }
   return { list: out.sort((x, y) => y.p - x.p), state: st, slipGens };
@@ -125,11 +148,11 @@ export function rank(content, attempts, now = Date.now(), moduleCode = null) {
 // Choose the next chunk and item. Avoids repeating the previous chunk when there is another choice (interleaving).
 // `skipped` holds item ids skipped this session: they are set aside, and a chunk whose items were all skipped
 // is passed over, so repeated skips walk down the priority list instead of bouncing between two chunks.
-export function pickNext(content, attempts, { now = Date.now(), moduleCode = null, avoid = null, skipped = new Set() } = {}) {
-  const { list, state, slipGens } = rank(content, attempts, now, moduleCode);
+export function pickNext(content, attempts, { now = Date.now(), moduleCode = null, avoid = null, skipped = new Set(), scope = 'all' } = {}) {
+  const { list, state, slipGens } = rank(content, attempts, now, moduleCode, scope);
   const open = key => content.items.filter(i => i.chunk === key && !skipped.has(i.id));
-  let ready = list.filter(r => r.hasItems && open(r.key).length);
-  if (!ready.length) ready = list.filter(r => r.hasItems); // everything skipped: start over rather than stall
+  let ready = list.filter(r => r.hasItems && !r.out && open(r.key).length);
+  if (!ready.length) ready = list.filter(r => r.hasItems && !r.out); // everything skipped: start over rather than stall
   if (!ready.length) return null;
   const choice = ready.find(r => r.key !== avoid) || ready[0];
   const pool = open(choice.key);

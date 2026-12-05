@@ -270,7 +270,7 @@
   }
   function renderQ(animate = true) {
     const s = S.session, q = s.qs[s.i], r = R[q.r], lx = LX[q.r];
-    s.st = { done: false, revealed: false };
+    s.st = { done: false, revealed: false, t0: Date.now() };
     $$('.qline li').forEach((li, i) => { li.className = (i < s.i ? 'done' + (s.res[i] === false ? ' x' : '') : '') + (i === s.i ? ' now' : ''); });
     $('.qcount').textContent = `${s.i + 1} / ${s.qs.length}`;
     $('.qhead').innerHTML = headHTML(q, false);
@@ -453,7 +453,12 @@
   function record(ok) {
     const s = S.session, q = s.qs[s.i], p = P[q.r];
     s.res[s.i] = ok; s.st.done = true;
-    p.m = clamp(Math.round((p.m + (ok ? 0.1 : -0.05)) * 100) / 100, 0, 1); p.n++; p.seen = true; // prototype rule, not a model
+    p.m = clamp(Math.round((p.m + (ok ? 0.1 : -0.05)) * 100) / 100, 0, 1); p.n++; p.seen = true; // in-session display only; the app's model recomputes it
+    // one attempt in the app's log. Self-marked drills (drawn on paper) count as independent; choice drills as guided.
+    // A miss gets the error class the drill tests: recall (product, reagent), explanation (rule), selection (the rest).
+    if (window.Y2) window.Y2.log({ chunk: R[q.r].chunk, item: q.it || `atlas/${q.k}/${q.r}`, ref: q.r, kind: 'atlas', drill: q.k, score: ok ? 1 : 0,
+      stage: ['predict', 'reagent', 'rule'].includes(q.k) ? 2 : 1, secs: Math.round((Date.now() - (s.st.t0 || Date.now())) / 1000),
+      err: ok ? null : q.k === 'predict' || q.k === 'reagent' ? 'recall' : q.k === 'rule' ? 'explanation' : 'selection', errBy: ok ? undefined : 'drill' });
     const li = $$('.qline li')[s.i]; if (li) li.className = 'done' + (ok ? '' : ' x');
     const fn = $('.qhead .fn:not(.hide)');
     if (fn) { fn.style.setProperty('--m', p.m); const d = p.m - s.startM[q.r]; fn.insertAdjacentHTML('beforeend', `<span class="dl">${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(2)}</span>`); }

@@ -10,7 +10,7 @@ window.FORMS = (function () {
 
   const families = [
     {
-      id: 'first', word: 'first law', marks: 88 + 60 + 20, chunks: 'T1 first-law bookkeeping · rev. adiabatic · irrev. adiabatic',
+      id: 'first', chunk: 'T1', word: 'first law', marks: 88 + 60 + 20, chunks: 'T1 first-law bookkeeping · rev. adiabatic · irrev. adiabatic',
       given: SHEET_ALL, recall: false,
       parent: [T`\Delta U = q + w`, T`w = -\int p_\mathrm{ex}\,\dd V`, T`\Delta U = nC_{V,\mathrm{m}}\,\Delta T \ \ \text{(perfect gas, any change)}`],
       parentNote: 'The first two lines are printed. The third follows from the printed C<sub>V</sub> with (∂U/∂V)<sub>T</sub> = 0 for a perfect gas.',
@@ -50,7 +50,7 @@ window.FORMS = (function () {
       ],
     },
     {
-      id: 'entropy', word: 'entropy', marks: 43, chunks: 'T2 entropy of processes',
+      id: 'entropy', chunk: 'T2', word: 'entropy', marks: 43, chunks: 'T2 entropy of processes',
       given: SHEET_ALL, recall: false,
       parent: [T`\Delta S = \int_i^f \frac{\dd q_\mathrm{rev}}{T}`, T`\Delta S_\mathrm{univ} = \Delta S_\mathrm{sys} + \Delta S_\mathrm{surr}`],
       parentNote: 'S is a state function: for an irreversible change, compute ΔS along any reversible path between the same two states.',
@@ -86,7 +86,7 @@ window.FORMS = (function () {
       ],
     },
     {
-      id: 'rate', word: 'rate laws', marks: 46 + 48, chunks: 'K1 integrated laws · K2 order from data',
+      id: 'rate', chunk: 'K1', word: 'rate laws', marks: 46 + 48, chunks: 'K1 integrated laws · K2 order from data',
       given: NO_SHEET, recall: true,
       parent: [T`-\frac{\dd\conc{A}}{\dd t} = k\conc{A}^n`],
       parentNote: 'One reactant, order n. Integrate for each n; set [A] = [A]<sub>0</sub>/2 for the half-life.',
@@ -116,7 +116,7 @@ window.FORMS = (function () {
       ],
     },
     {
-      id: 'ssa', word: 'steady state', marks: 67 + 50 + 26 + 17, chunks: 'K4 single intermediate · K5 radical chains · (K6 enzyme uses the same labels)',
+      id: 'ssa', chunk: 'K5', word: 'steady state', marks: 67 + 50 + 26 + 17, chunks: 'K4 single intermediate · K5 radical chains · (K6 enzyme uses the same labels)',
       given: NO_SHEET, recall: true, ladder: true,
       sentence: [
         { t: 'Mechanism: ' },

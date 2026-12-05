@@ -1,7 +1,7 @@
-import { STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, rank, pickNext, targetSecs, itemGens } from './model.js';
+import { STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, rank, pickNext, targetSecs, itemGens, movesMastery, refState } from './model.js';
 import { generate, fill, blankFill, markNumeric, fmtNum, MATH_SPLIT, TEX_MACROS } from './gen.js';
 import { STEPS, cleanSeed, diagnose, slipState, slipInfo } from './slips.js';
-import { store, mergePacks, readFile, BUNDLED_PACKS } from './store.js';
+import { store, mergePacks, readFile, BUNDLED_PACKS, errorsCSV, download, validAttempt } from './store.js';
 import { plate } from './plates.js';
 
 // Two registers. The lattice is a toy (instrument, ring, counters, pill buttons, triage game).
@@ -20,7 +20,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-const isTriage = a => a.kind === 'triage';
+// Attempts that don't move mastery (lattice and Forms triage, Atlas class-map recall) are shown apart from the rest.
+const isTriage = a => !movesMastery(a);
 const KIND = { computation: 'Computation', data: 'Data to model', derivation: 'Derivation', explanation: 'Explanation', transfer: 'Transfer', recall: 'Recall',
   predict: 'Products and reagents', mechanism: 'Mechanism', synthesis: 'Synthesis' };
 const AREA_NAME = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
@@ -79,6 +80,18 @@ async function loadContent() {
   lexById = new Map(content.lexicon.map(e => [e.id, e]));
 }
 const currentModule = () => content.modules.find(m => m.code === store.prefs.module) || content.modules[0];
+// Scope (per module): which chunks the scheduler may pick. See inScope in model.js.
+const CALENDAR = globalThis.__Y2S2_CALENDAR__ || { assessments: [] };
+const scopeOf = code => store.prefs.scope?.[code] || 'all';
+function scopeOptions(mod) {
+  const has = k => mod.chunks.some(c => (c.scope || []).includes(k));
+  const dated = CALENDAR.assessments.filter(a => a.module === mod.code && a.date && new Date(a.date) >= new Date(new Date().toDateString())).sort((a, b) => a.date.localeCompare(b.date));
+  const next = dated[0]?.id;
+  const opts = [['all', 'Everything']];
+  for (const k of ['CA1', 'CA2', 'final']) if (has(k)) opts.push([k, `${k === 'final' ? 'Final' : k}${k === next ? ' (next)' : ''}`]);
+  for (const a of [...new Set(mod.chunks.map(c => c.id[0]))]) opts.push([`area:${a}`, areaName(mod, a)]);
+  return opts;
+}
 function chunkOf(key) {
   const [code, id] = String(key).split('/');
   const mod = content.modules.find(m => m.code === code);
@@ -161,7 +174,7 @@ function chunkHex(c, r, col, row, next, playing) {
   else if (ui.mode === 'errors') { subs = v.lastErr ? [v.lastErr.slice(0, 5)] : []; subCls = 'sub err'; }
   const idY = cy - (subs.length ? 4 + 5.5 * subs.length : 0);
   const selected = !playing && ui.selected === r.key;
-  const cls = ['hex', 'chunk', r.hasItems ? '' : 'empty', next ? 'next' : '', selected ? 'selected' : ''].join(' ');
+  const cls = ['hex', 'chunk', r.hasItems ? '' : 'empty', r.out && !playing ? 'out' : '', next ? 'next' : '', selected ? 'selected' : ''].join(' ');
   const label = playing ? `${c.id} ${c.name}` : `${c.id} ${c.name}, ${r.hasItems ? (v.seen ? `${Math.round(v.m * 100)} percent` : 'not yet tried') : 'no items yet'}${next ? ', next up' : ''}`;
   return `<g class="${cls}" data-act="select" data-key="${esc(r.key)}" tabindex="0" role="button" aria-label="${esc(label)}">
     <polygon class="shape" points="${pts(vs)}" style="${fillStyle}"/>
@@ -251,12 +264,13 @@ function renderLattice() {
   document.getElementById('wm-module').textContent = mod.code;
   const now = Date.now();
   const attempts = store.progress.attempts;
-  const { list } = rank(content, attempts, now, mod.code);
+  const scope = scopeOf(mod.code);
+  const { list } = rank(content, attempts, now, mod.code, scope);
   const max = Math.max(...mod.chunks.map(c => c.marks || 1));
   ui.byKey = Object.fromEntries(list.map(r => [r.key, { ...r, max }]));
   const playing = !!ui.game;
   const inPlay = ui.game?.phase === 'play';
-  const pn = inPlay ? null : pickNext(content, attempts, { now, moduleCode: mod.code, avoid: session.lastChunk });
+  const pn = inPlay ? null : pickNext(content, attempts, { now, moduleCode: mod.code, avoid: session.lastChunk, scope });
   const { pos, C, Rw } = layout(mod, window.innerWidth < 700);
 
   const used = new Set(Object.values(pos).map(p => p.join(',')));
@@ -284,6 +298,8 @@ function renderLattice() {
 
   const modes = [['mastery', 'Mastery'], ['due', 'Due'], ['marks', 'Marks'], ['errors', 'Errors']];
   const left = `${content.modules.length > 1 ? `<p class="cap">Module</p>${content.modules.map(m => `<button class="pill" data-act="module" data-code="${esc(m.code)}" aria-pressed="${m.code === mod.code}">${esc(m.code)}</button>`).join('')}` : ''}
+    <p class="cap">Scope</p>
+    <label class="scope-pick"><span class="sr">Practise only</span><select data-act="scope"${inPlay ? ' disabled' : ''}>${scopeOptions(mod).map(([k, l]) => `<option value="${esc(k)}"${k === scope ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
     <p class="cap">Colour by</p>
     ${modes.map(([k, l]) => `<button class="pill" data-act="mode" data-mode="${k}" aria-pressed="${ui.mode === k}"${inPlay ? ' disabled' : ''}>${l}</button>`).join('')}`;
   const right = `<p class="cap">${inPlay ? 'Triage in progress' : pn ? `Next: ${esc(pn.chunk.id)} ${esc(shortName(pn.key))}` : 'Nothing to practise'}</p>
@@ -418,7 +434,7 @@ function newRound() {
     pick = r && items.length ? { ...r, item: chosen, stage: r.v.stage } : null;
     session.forceChunk = null; session.forceItem = null;
   } else {
-    pick = pickNext(content, attempts, { moduleCode: currentModule()?.code, avoid: session.lastChunk, skipped: session.skipped });
+    pick = pickNext(content, attempts, { moduleCode: currentModule()?.code, avoid: session.lastChunk, skipped: session.skipped, scope: scopeOf(currentModule()?.code) });
   }
   if (!pick) { session.cur = null; return; }
   const it = pick.item;
@@ -589,7 +605,7 @@ function tracesFor(key, limit = 40) {
     const it = byId.get(a.item);
     let values = null;
     if (it?.gen && a.seed != null) { try { values = generate(it.gen, a.seed).values; } catch { values = null; } }
-    const ent = it?.entry ? lexById.get(it.entry) : null;
+    const ent = it?.entry ? lexById.get(it.entry) : a.ref ? lexById.get(a.ref) : null;
     return { id: a.id, score: a.score, gen: it?.gen || null, values, fresh: now - a.t < 15 * 60e3 && !ui.developed.has(a.id), mol: ent ? ent.p?.[0] || ent.r?.[0] || null : null };
   });
 }
@@ -785,6 +801,7 @@ function renderLog() {
       ${meta([['Attempts', done.length], ['Full marks', done.length ? `${full} (${Math.round(100 * full / done.length)}%)` : '–'],
         ...ERRORS.map(e => [`${e[0].toUpperCase() + e.slice(1)} errors`, done.filter(a => a.err === e).length]),
         tri.length && ['Triage', `${triRight} of ${tri.length} named`]])}
+      <div class="btns"><button class="btn ghost" data-act="errors-csv">Download errors.csv</button></div>
       <div class="seg" role="group" aria-label="Show"><button data-act="log-filter" data-err="" aria-pressed="${!ui.logFilter}">All</button>
       ${ERRORS.map(e => `<button data-act="log-filter" data-err="${e}" aria-pressed="${ui.logFilter === e}">${e[0].toUpperCase() + e.slice(1)}</button>`).join('')}</div>
     </div>
@@ -812,6 +829,9 @@ function renderFiles() {
       <p class="lede">Progress is kept in this browser. Save a progress file to keep a copy or to move to another device. Loading one merges it with what is here, so nothing is overwritten.</p>
       <h2 class="h2">Progress</h2>
       <div class="btns"><button class="btn" data-act="save">Save progress</button><button class="btn ghost" data-act="load-progress">Load progress</button></div>
+      <h2 class="h2">Error log</h2>
+      <p>Every attempt that lost marks, from every view (practice, triage, Atlas, Forms), with its error class: one row each.</p>
+      <div class="btns"><button class="btn ghost" data-act="errors-csv">Download errors.csv</button></div>
       <h2 class="h2">Content packs</h2>
       <p>Packs you load stay in this browser only, so past-paper items never have to be published with the site.</p>
       <ol class="cv">${bundled.map(b => `<li><span>${esc(b.name)}</span><span class="cv-num">Built in, ${plural(b.items.length, 'item')}</span></li>`).join('')}
@@ -864,6 +884,11 @@ const actions = {
   skip: () => { session.skipped.add(session.cur.it.id); session.lastChunk = session.cur.pick.key; session.cur = null; renderPractice(); },
   log: () => logAttempt(false),
   'log-stop': () => logAttempt(true),
+  'errors-csv': () => {
+    const csv = errorsCSV(store.progress.attempts, k => chunkOf(k).chunk?.name || '');
+    download(`errors-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv');
+    toast(`Saved ${plural(csv.trim().split('\n').length - 1, 'error row')}.`);
+  },
   'log-filter': el => { ui.logFilter = el.dataset.err || null; renderLog(); },
   'lex-topic': el => { ui.lex.topic = el.dataset.topic; renderLexicon(); },
   'lex-differs': () => { ui.lex.differs = !ui.lex.differs; renderLexicon(); },
@@ -890,6 +915,12 @@ $view.addEventListener('input', e => {
   clearTimeout(paintLexList.h); paintLexList.h = setTimeout(paintLexList, 120);
 });
 $view.addEventListener('change', e => {
+  if (e.target.matches('[data-act="scope"]')) {
+    const code = currentModule()?.code;
+    store.setPref('scope', { ...(store.prefs.scope || {}), [code]: e.target.value });
+    if (session.cur?.phase !== 'ask') session.cur = null;
+    renderLattice(); return;
+  }
   const c = session.cur;
   if (!c) return;
   if (e.target.matches('[data-tick]')) {
@@ -936,9 +967,52 @@ function route() {
   document.body.dataset.page = r;
   const wm = document.getElementById('wm-module');
   if (wm) wm.textContent = currentModule()?.code || '';
+  showEmbed(EMBEDS[r] ? r : null);
+  if (EMBEDS[r]) { $view.innerHTML = ''; return; }
   if (r === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
   ({ lattice: renderLattice, chunks: renderChunks, practice: renderPractice, lexicon: renderLexicon, log: renderLog, files: renderFiles }[r] || renderLattice)();
 }
+
+/* =========================== Embedded views: Atlas (CM2031) and Forms (CM2041) =========================== */
+// Each is a built single-file page in an iframe, kept alive between visits. The app writes window.__Y2__ (the state the
+// view needs) into it before its scripts run; the view sends attempts back by postMessage (app/prototypes/bridge.js),
+// and they join the one attempt log. Atlas shows mastery per reaction, so it is rebuilt when attempts from elsewhere
+// (the practice page, a loaded progress file) have changed it since it was built.
+const VIEWS = globalThis.__Y2S2_VIEWS__ || {};
+const EMBEDS = { atlas: { title: 'Atlas: CM2031 reactions', module: 'CM2031' }, forms: { title: 'Forms: CM2041 conditions and equations', module: 'CM2041' } };
+const embedHost = document.getElementById('embed');
+const frames = {};
+function viewState(name) {
+  if (name !== 'atlas') return {};
+  const items = new Map(content.items.map(i => [i.id, i]));
+  const refOf = a => (a.chunk.startsWith('CM2031/') ? a.ref || items.get(a.item)?.entry || null : null);
+  return { atlas: refState(store.progress.attempts, refOf) };
+}
+function buildFrame(name) {
+  frames[name]?.el.remove();
+  const html = VIEWS[name];
+  const el = document.createElement('iframe');
+  el.title = EMBEDS[name].title;
+  if (!html) { el.srcdoc = `<p style="font:16px sans-serif;padding:24px">This build has no ${name} view. Run python3 tools/build_app.py after building the prototype.</p>`; }
+  else el.srcdoc = html.replace('<head>', `<head><script>window.__Y2__ = ${JSON.stringify(viewState(name)).replace(/</g, '\\u003c')};<\/script>`);
+  embedHost.append(el);
+  frames[name] = { el, n: store.progress.attempts.length };
+}
+function showEmbed(name) {
+  embedHost.hidden = !name;
+  for (const [k, f] of Object.entries(frames)) f.el.hidden = k !== name;
+  if (!name) return;
+  if (!frames[name] || (name === 'atlas' && frames[name].n !== store.progress.attempts.length)) buildFrame(name);
+  if (EMBEDS[name].module && content.modules.some(m => m.code === EMBEDS[name].module)) store.setPref('module', EMBEDS[name].module);
+  const wm = document.getElementById('wm-module'); if (wm) wm.textContent = EMBEDS[name].module;
+}
+window.addEventListener('message', e => {
+  const d = e.data;
+  if (!d || d.y2s2 !== 'attempt') return;
+  const from = Object.entries(frames).find(([, f]) => f.el.contentWindow === e.source);
+  if (!from || !validAttempt(d.at)) return;
+  if (store.addAttempt(d.at)) { from[1].n = store.progress.attempts.length; updateSaveFlag(); }
+});
 
 window.addEventListener('hashchange', () => { route(); $view.focus({ preventScroll: true }); window.scrollTo(0, 0); });
 window.addEventListener('beforeunload', e => { if (!store.persistent && store.unsaved() > 0) { e.preventDefault(); e.returnValue = ''; } });

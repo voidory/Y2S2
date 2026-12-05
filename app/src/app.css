@@ -414,3 +414,17 @@ legend { font-weight: 650; padding: 0; margin-bottom: 6px; }
 .cv-err small, .cv.slips small { display: block; color: var(--ink-soft); font-size: var(--s-1); }
 .cv.slips li > span:nth-child(2) { flex: 1 1 22rem; }
 .cv.slips li.closed { opacity: 0.55; }
+
+/* Scope: chunks outside it fade and are never picked */
+.hex.out { opacity: .32; }
+.hex.out.selected { opacity: .7; }
+.scope-pick select { width: 100%; font: inherit; font-family: var(--mono); font-size: var(--s-1); color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 999px; padding: 7px 12px; }
+.scope-pick select:disabled { opacity: .4; }
+
+/* Embedded views (Atlas, Forms) fill the page under the header */
+body[data-page="atlas"], body[data-page="forms"] { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+body[data-page="atlas"] #view, body[data-page="forms"] #view { display: none; }
+.embed { flex: 1 1 auto; min-height: 0; margin-top: 12px; border-top: 1px solid var(--faint); }
+.embed[hidden] { display: none; }
+.embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+.embed iframe[hidden] { display: none; }

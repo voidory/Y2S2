@@ -77,8 +77,10 @@
   }
 
   /* ------------------------------------------------------------------ progress (sample, deterministic; in-memory copy) */
-  const P = {};
-  RX.forEach((r) => {
+  // In the app, mastery comes from its model (window.Y2.state.atlas: reaction id -> {m, n}); opened alone, it is sample data.
+  const P = {}, LIVE = window.Y2 && window.Y2.state && window.Y2.state.atlas;
+  if (LIVE) RX.forEach((r) => { const x = LIVE[r.id]; P[r.id] = x ? { m: x.m, n: x.n, seen: true } : { m: 0, n: 0, seen: false }; });
+  else RX.forEach((r) => {
     const h = hash('atlas:' + r.id), seen = h % 10 < 6;
     P[r.id] = seen ? { m: Math.round(((h >>> 8) % 100) * 0.0085 * 100) / 100, n: 1 + ((h >>> 4) % 7), seen: true } : { m: 0, n: 0, seen: false };
   });
@@ -94,6 +96,7 @@
     key: !store.get('visited', false), // the key column: open on the first visit, closed by default after that
   };
   store.set('visited', true);
+  if (LIVE) document.querySelectorAll('.sample').forEach((x) => x.remove());
   const ORD = [
     { id: 'inter', label: 'interleaved', note: 'reactions take turns' },
     { id: 'group', label: 'by group', note: 'in course order' },

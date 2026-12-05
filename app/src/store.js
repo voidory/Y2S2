@@ -21,8 +21,11 @@ export const store = {
   persistent: write('y2s2.probe', 1),
 
   addAttempt(at) {
+    if (!validAttempt(at)) return false;
+    if (this.progress.attempts.some(a => a.id === at.id)) return false;
     this.progress.attempts.push(at);
     write(KEY_PROGRESS, this.progress);
+    return true;
   },
   unsaved() { return this.progress.attempts.length - (this.progress.savedCount || 0); },
   setPref(k, v) { this.prefs[k] = v; write(KEY_PREFS, this.prefs); },
@@ -39,7 +42,7 @@ export const store = {
   importProgress(obj) {
     if (!obj || !Array.isArray(obj.attempts)) throw new Error('This file has no attempts list, so it is not a Y2S2 progress file.');
     const have = new Set(this.progress.attempts.map(a => a.id));
-    const added = obj.attempts.filter(a => a && a.id && a.chunk && typeof a.score === 'number' && !have.has(a.id));
+    const added = obj.attempts.filter(a => validAttempt(a) && !have.has(a.id));
     this.progress.attempts.push(...added);
     this.progress.savedCount = this.progress.attempts.length;
     write(KEY_PROGRESS, this.progress);
@@ -60,8 +63,28 @@ export const store = {
   },
 };
 
-export function download(name, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+// One shape for every attempt, whichever view made it (practice, lattice triage, Atlas, Forms).
+export const validAttempt = a => !!a && typeof a.id === 'string' && typeof a.chunk === 'string' && /^[A-Z]{2}\d{4}\//.test(a.chunk)
+  && typeof a.score === 'number' && a.score >= 0 && a.score <= 1 && typeof a.t === 'number';
+
+// errors.csv (the handoff's error log): one row per attempt that lost marks, newest last.
+// `nameOf(chunkKey)` gives the chunk's name. Columns are stable so the file can be appended to or diffed.
+export const ERROR_COLUMNS = ['date', 'time', 'module', 'chunk', 'chunk_name', 'item', 'source', 'kind', 'stage', 'score', 'marks', 'marks_lost', 'error', 'error_by', 'slip', 'secs', 'answer'];
+const SOURCE = a => a.kind === 'atlas' || a.kind === 'map' ? 'atlas' : a.src === 'forms' ? 'forms' : a.kind === 'triage' ? 'lattice' : 'practice';
+export function errorsCSV(attempts, nameOf = () => '') {
+  const q = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const rows = attempts.filter(a => a.score < 1).sort((a, b) => a.t - b.t).map(a => {
+    const d = new Date(a.t), [mod, id] = a.chunk.split('/');
+    const marks = a.marks ?? 1;
+    return [d.toISOString().slice(0, 10), d.toISOString().slice(11, 16), mod, id, nameOf(a.chunk), a.item, SOURCE(a), a.drill || a.kind || 'practice',
+      ['worked', 'guided', 'independent', 'timed'][a.stage] ?? '', a.score, marks, Math.round((1 - a.score) * marks * 10) / 10,
+      a.err || 'unclassified', a.err ? a.errBy || a.slipBy || 'you' : '', a.slip || '', a.secs ?? '', a.answer ?? ''].map(q).join(',');
+  });
+  return [ERROR_COLUMNS.join(','), ...rows].join('\n') + '\n';
+}
+
+export function download(name, text, type = 'application/json') {
+  const url = URL.createObjectURL(new Blob([text], { type }));
   const a = Object.assign(document.createElement('a'), { href: url, download: name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
