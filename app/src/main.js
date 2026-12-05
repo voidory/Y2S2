@@ -43,11 +43,18 @@ function route() {
   nav();
   showEmbed(EMBEDS[ui.page] ? ui.page : null);
   if (EMBEDS[ui.page]) return;
-  stage.scrollTop = 0; read.scrollTop = 0;
-  if (ui.page === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
-  if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
-  ({ practise: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve }[ui.page])();
+  const render = () => {
+    stage.scrollTop = 0; read.scrollTop = 0;
+    if (ui.page === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
+    if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
+    ({ practise: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve }[ui.page])();
+  };
+  // Swap the page. Behind the View Transitions API this cross-fades + slides; a missing API or reduced-motion
+  // falls straight through to the plain render so navigation is never blocked or queued behind an animation.
+  if (reduceMotion() || typeof document.startViewTransition !== 'function') render();
+  else document.startViewTransition(render);
 }
+const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 hooks.route = route;
 
 window.addEventListener('hashchange', route);

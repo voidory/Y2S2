@@ -10,6 +10,8 @@ import { $, app, areaName, beyondHTML, checkHTML, currentModule, differsHTML, do
 let S = null;            // the running session: { spec, ss, results, cur, tri, done }
 const TRIAGE_SECS = 20;
 export const resetSession = () => { S = null; };
+// Shake a dock element on a rejected or wrong answer. Retriggers on each call; CSS drops it under reduced-motion.
+function shake(el) { if (!el) return; el.classList.remove('refuse'); void el.offsetWidth; el.classList.add('refuse'); }
 export function startFix(f) { startSession(fixSpec(f, app.content)); }
 
 // A session object for a spec, or null (with a toast) when the spec can't be filled.
@@ -111,7 +113,7 @@ function renderQuestion() {
     dk = `<div class="ticket"><p class="sent" id="logsent">${logSentence(c)}</p><button type="button" class="quiet" data-a="s-log-stop">log and stop</button><button type="button" class="start" data-a="s-log">Log and next ${KC('Enter')}</button></div>`;
   }
   const v = pick.v;
-  stage.innerHTML = `<div class="pv">${ptop(S.results.length, S.results.map(r => r.score >= 1), timerText(c, secs, target))}
+  stage.innerHTML = `<div class="pv qin enter">${ptop(S.results.length, S.results.map(r => r.score >= 1), timerText(c, secs, target))}
     <div class="phead" style="--m:${v.seen ? v.m.toFixed(3) : 0}"><a class="code" href="#/chunk/${esc(pick.key)}">${esc(pick.chunk.id)}</a><h2 class="fn">${esc(pick.chunk.name)}</h2>
       <p class="stagew" role="group" aria-label="Stage for this question">${STAGES.map((s, i) => `<button type="button" data-a="s-stage" data-stage="${i}" aria-pressed="${i === st}"${c.phase === 'ask' ? '' : ' disabled'}>${s}</button>`).join('<span class="sl">/</span>')}</p>
       <p class="fa">${plural(marks, 'mark')} · ${source}</p></div>
@@ -169,7 +171,7 @@ function checkNumeric() {
   if (!inp || !inp.value.trim()) {
     const at = ins.indexOf(document.activeElement);
     if (at >= 0 && at < ins.length - 1) { ins[at + 1].focus(); return; } // Enter in a step moves on
-    toast('Type an answer first.'); inp?.focus(); return;
+    toast('Type an answer first.'); shake(dock.querySelector('.ticket')); inp?.focus(); return;
   }
   stopTimer();
   c.end = Date.now(); c.answer = inp.value;
@@ -179,6 +181,7 @@ function checkNumeric() {
   const m = c.diag?.matches;
   if (m?.length === 1) { c.slip = m[0].key; c.slip2 = m[0].also; c.err = m[0].slip.err; c.slipBy = 'auto'; }
   c.phase = 'mark'; renderQuestion();
+  if (!c.result.ok) shake(dock.querySelector('.ticket'));
 }
 
 function logAttempt(stop) {
@@ -255,7 +258,7 @@ function triageAnswer(key) {
   nav();
   const btn = k => (k ? stage.querySelector(`[data-a="t-pick"][data-key="${CSS.escape(k)}"]`) : null);
   if (right) btn(key)?.classList.add('hit');
-  else { btn(key)?.classList.add('miss'); btn(s.item.chunk)?.classList.add('reveal'); }
+  else { btn(key)?.classList.add('miss'); btn(s.item.chunk)?.classList.add('reveal'); shake(dock.querySelector('.ticket')); }
   const ans = `${idOf(s.item.chunk)} ${nameOf(s.item.chunk)}`;
   const el = $('trisay');
   if (el) { el.textContent = right ? 'Right.' : key ? `It was ${ans}.` : `Time ran out: it was ${ans}.`; el.className = `tri-say ${right ? '' : 'bad'}`; }
