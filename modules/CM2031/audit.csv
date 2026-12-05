@@ -127,7 +127,7 @@ final AY23/24,1(g) I,3,predict,org.sni,routine,reagents,Ito T1,ok,SOCl2/Et2O: re
 final AY23/24,1(g) J,3,predict,org.sn2,routine,reagents,Ito T1,ok,NaN3: inversion
 final AY23/24,1(h) K,3,predict,org.aldol-claisen,routine,product given,Qiao,ok,Identify acetone (Claisen–Schmidt)
 final AY23/24,1(i) L,3,predict,org.aldol-claisen,routine,reagents,Qiao,ok,Intramolecular aldol condensation → acetylcyclopentene
-final AY23/24,1(i) M,3,predict,org.reduction,routine,reagents,Ito T5 (reduction),"not checked (1,2 vs 1,4 in key unclear at scan resolution)",NaBH4 on enone
+final AY23/24,1(i) M,3,predict,org.reduction,routine,reagents,Ito T5 (reduction),"ok (saturated alcohol, as Ito T5 notes give for NaBH4 on an enone)",NaBH4 on enone
 final AY23/24,1(i) N,3,predict,org.michael-robinson,routine,reagents,Qiao,ok,Thia-Michael
 final AY23/24,1(i) O,3,predict,org.carbonyl-misc,routine,reagents,Qiao,ok,Wolff–Kishner
 final AY23/24,1(j) P,3,predict,org.carbonyl-misc,routine,product given,Qiao,ok,Wittig reagent

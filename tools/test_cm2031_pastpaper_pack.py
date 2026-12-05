@@ -98,13 +98,18 @@ def test_stereo_checks_bite():
     check(gen.display_key(mapped_h) == gen.display_key("C[C@@H]1CCCC[C@H]1C"), "mapped H drops out of the drawing key")
 
 
+def test_two_atom_radical_draws():
+    from molsvg import mol_svg
+    svg = mol_svg("C[CH2]")   # RDKit gives NaN here unless the Hs are drawn
+    check("nan" not in svg and "class=f" in svg, "ethyl radical draws with its dot")
+
+
 def test_committed_pack_is_current():
     pack, _, todo = gen.build_pack()
     committed = json.loads(gen.OUT.read_text())
     check(committed == pack, "app/content/cm2031-pastpapers.json is stale: rerun tools/build_cm2031_pastpaper_pack.py")
     audit = gen.load_audit()
-    done = [k for k in audit if k[0].startswith(("CA1", "CA2"))]
-    check(all(k not in todo for k in done), "every CA1 and CA2 audit row has an item")
+    check(not todo, "every audit row (CA1, CA2 and finals) has an item")
     for it in pack["items"]:
         row = audit[next(k for k in audit if gen.item_id(*k) == it["id"])]
         check(it["marks"] == int(float(row["marks"])), f"{it['id']}: marks differ from the audit")
@@ -114,4 +119,4 @@ if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
         t()
-    print(f"ok: {len(tests)} tests (held-out guard, stereo checks, committed pack current, CA1 and CA2 complete).")
+    print(f"ok: {len(tests)} tests (held-out guard, stereo checks, committed pack current, every audit row authored).")

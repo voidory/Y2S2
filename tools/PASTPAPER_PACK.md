@@ -96,8 +96,8 @@ from the rendered question and key pages into `modules/CM2031/pastpaper/<kind>-a
 - **App**: reaction schemes live in the pack's `schemes` (ids `<item>-<name>`; `<x-scheme e="@name">`
   in item files). `hide` takes one or more of `p`, `a`, `r`, `r0`, `r1`, separated by spaces (`hide="r p"` for a box on both sides of a chain step). `<x-mols s="smi smi" c="cap|cap">` draws a row of molecules.
 - **Tests**: `python3 tools/test_cm2031_pastpaper_pack.py` (guard refusals, stereo checks bite, pack
-  current, every CA1 row authored) and `app/test/cm2031-pastpaper.test.mjs` (merge, drawings, links, no
+  current, every audit row authored, two-atom radical drawing) and `app/test/cm2031-pastpaper.test.mjs` (merge, drawings, links, no
   held-out markers).
 
-Done: all 48 CA1 rows (AY20/21–AY24/25) and all 39 CA2 rows (AY21/22–AY23/24). To do: finals
-AY20/21–AY23/24 (94 rows). Run the generator to list them.
+Done: every non-held-out audit row: 48 CA1 (AY20/21–AY24/25), 39 CA2 (AY21/22–AY23/24) and 94 finals
+(AY20/21–AY23/24), 181 items. The generator prints any audit row added later that has no item.

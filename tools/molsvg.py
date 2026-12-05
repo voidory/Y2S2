@@ -17,10 +17,12 @@ def _num(m):
     return f"{float(m.group(0)):.1f}".rstrip("0").rstrip(".")
 
 
-def mol_svg(smiles):
+def mol_svg(smiles, _explicit_h=False):
     m = Chem.MolFromSmiles(smiles)
     if m is None:
         raise ValueError(f"RDKit cannot parse {smiles}")
+    if _explicit_h:
+        m = Chem.AddHs(m)
     rdDepictor.Compute2DCoords(m)
     d = rdMolDraw2D.MolDraw2DSVG(-1, -1, -1, -1, True)   # canvas sized to the molecule; text as <text>, not glyph paths
     o = d.drawOptions()
@@ -36,6 +38,9 @@ def mol_svg(smiles):
     d.FinishDrawing()
     raw = d.GetDrawingText()
     if "nan" in raw:
+        # RDKit cannot place the radical dot on a two-atom radical such as C[CH2]; drawing the Hs avoids it.
+        if not _explicit_h and m.GetNumAtoms() <= 2:
+            return mol_svg(smiles, True)
         raise ValueError(f"RDKit could not lay out {smiles} (NaN coordinates)")
     w, h = re.search(r"width='([\d.]+)px' height='([\d.]+)px'", raw).groups()
     out = []

@@ -61,7 +61,7 @@ Many PDFs are scans or structure images (`text` column). Render pages with `pdft
 - Hosting once the repo is private (Pages needs Pro / Student Pack; offline single HTML works now). User: no work on this until the main app is built and in use.
 - Assessment dates: `calendar.json`, all null until the semester starts. Fill in when known; mocks follow at 7 days before.
 - CM2062: exam format unresolved (AY24/25 paper is 70% MCQ on the nine experiments; AY25/26 outline describes article critique). Revisit when the format is known.
-- CM2031 past-paper pack: CA1 and CA2 batches done (87 rows; `reports/cm2031-pastpaper-ca1_v1_2026-12-05.md`, `reports/cm2031-pastpaper-ca2_v1_2026-12-05.md`). Finals (94 rows) still to do, same method. Needs RDKit (installed by the `Y2S2` cloud environment's setup script) and pdftoppm (in the base image).
+- CM2031 past-paper pack: complete, 181 rows (CA1 48, CA2 39, finals 94; reports `reports/cm2031-pastpaper-{ca1,ca2,finals}_v1_2026-12-05.md`). Open user decisions are listed in the finals report. Rebuilding needs RDKit (installed by the `Y2S2` cloud environment's setup script) and pdftoppm (in the base image).
 
 ## Decisions (2 Dec 2026, answers to the state report v1, §2)
 1. Platform: static site on GitHub Pages. Progress lives in localStorage and in a progress file the user downloads and re-uploads.

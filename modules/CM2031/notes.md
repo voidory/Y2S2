@@ -74,6 +74,8 @@ Answer keys are lecturer-made (CA1, finals, CA2 AY21/22–22/23), except CA2 AY2
 - Final AY21/22 Q1(b): BH3 drawn reducing an amide but sparing a ketone (doubtful). Q1(i) and Q2(a)ii have no answer; Q2/Q3 keys are swapped.
 - Final AY20/21: key's question numbering is shuffled; Q5(a)–(b) labelled (c)–(d).
 - Final AY23/24 Q4, Q5: keys give intermediates/products only, not the mechanisms asked for.
+- Final AY20/21 Q2(g) (Kharasch, CCl4/peroxide): key puts CCl3 on the CH3-bearing carbon; the course rule (•CCl3 adds to the less substituted carbon) puts Cl there instead. Audit row marked error (5 Dec); the item teaches the rule.
+- Final AY23/24 Q1(i) M: the key's saturated alcohol (NaBH4 on the enone) matches Ito T5's 0:100 figure, so the audit row is now ok. Q3(b): the key counts uracil as aromatic (weakly so at best); in this module it scores.
 - CA2 AY23/24 (handwritten): NaCN added 1,4 to an enal (aldehydes usually take 1,2). Q3a's target is heptane-2,6-dione, a 1,5-dione, so the script's acetoacetate + MVK route is right (an earlier note misread it as a 1,4-dione; corrected 5 Dec).
 - CA2 AY21/22 C(i): the key also accepted D > C > B > A > E, which puts the β-diketone H above the alcohol; the pKa values support only D > C > A > B > E.
 - CA1 AY23/24 Q3: aq H2SO4 on 3-methylbutan-1-ol drawn as giving the terminal alkene, and t-BuONa drawn as giving the trisubstituted alkene. Both are doubtful (primary alcohols dehydrate with rearrangement; bulky bases favour the less substituted alkene). The key accepts any reasonable route. In the exam, prefer a cleaner route.

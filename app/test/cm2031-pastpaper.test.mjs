@@ -17,7 +17,7 @@ test('past-paper items merge onto the bundled CM2031 chunks and are well-formed'
   const cm = content.modules.find(m => m.code === 'CM2031');
   assert.equal(cm.chunks.length, bundled.modules[0].chunks.length, 'no chunks added or lost');
   const chunkIds = new Set(cm.chunks.map(c => `CM2031/${c.id}`));
-  assert.ok(items.length >= 87);
+  assert.ok(items.length >= 181);
   for (const it of items) {
     assert.equal(it.type, 'self', `${it.id}: type`);
     assert.ok(chunkIds.has(it.chunk), `${it.id}: chunk ${it.chunk}`);
