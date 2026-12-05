@@ -1,8 +1,6 @@
 __pycache__/
 *.pyc
 node_modules/
-# Private content packs (real past-paper text; loaded on the Files page, never published)
-app/private/
 # Screenshots written by local browser checks
 app/shots/
 app/prototypes/*/shots/

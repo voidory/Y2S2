@@ -1,4 +1,4 @@
-"""Tests for tools/build_pastpaper_pack.py (the PRIVATE CM2041 past-paper generator).
+"""Tests for tools/build_pastpaper_pack.py (the CM2041 past-paper generator).
 
 Checks, per FEAT-002:
   (a) the held-out guard is MECHANICAL: handed a held-out paper identity, the tool ABORTS;

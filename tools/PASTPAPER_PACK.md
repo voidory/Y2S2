@@ -1,37 +1,40 @@
-# Private CM2041 past-paper pack
+# CM2041 past-paper pack
 
-`tools/build_pastpaper_pack.py` builds a PRIVATE content pack of real CM2041 past-paper
-question parts, authored from `modules/CM2041/audit.csv`. The output is **git-ignored** and
-**never published**: it holds real past-paper material, so it must stay out of the repo and out
-of the built site.
+`tools/build_pastpaper_pack.py` builds a content pack of real CM2041 past-paper
+question parts, authored from `modules/CM2041/audit.csv`. It is a normal committed, bundled
+content pack: the generated JSON is tracked under `app/content/` and inlined into the built
+`app/index.html` like the other packs.
 
 ## What it produces
 
-- Output: `app/private/cm2041-pastpapers.json` (a `y2s2-content/1` pack).
+- Output: `app/content/cm2041-pastpapers.json` (a `y2s2-content/1` pack), tracked in git.
 - 53 `self` items, one per non-held-out CM2041 audit row, attached to the existing bundled
   CM2041 chunks (T1-T6, K1-K7, S1-S4 defined in `app/content/cm2041.json`).
 - The pack carries a `modules` entry for `CM2041` with an empty `chunks` list. `store.mergePacks`
-  keeps the bundled chunk when a loaded pack repeats a code with no new chunk ids, and items
+  keeps the bundled chunk when a pack repeats a code with no new chunk ids, and items
   attach by their `chunk` string `CM2041/<id>`.
 
 ## How to run
 
 ```sh
-python3 tools/build_pastpaper_pack.py      # writes app/private/cm2041-pastpapers.json
+python3 tools/build_pastpaper_pack.py      # writes app/content/cm2041-pastpapers.json
 python3 tools/test_pastpaper_pack.py       # held-out guard + item-shape + no-leak checks
 cd app && npm test                         # app suite (includes app/test/pastpaper.test.mjs)
+python3 tools/build_app.py                 # rebuilds app/index.html with the pack inlined
 ```
 
-The `.mjs` test merges the bundled pack and the private pack through the real `store.mergePacks`
-and asserts every private item's chunk resolves. It **skips** when `app/private/` has not been
-generated (e.g. a fresh checkout), so `npm test` stays green with or without the private file.
+The `.mjs` test merges the bundled CM2041 pack and the past-paper pack through the real
+`store.mergePacks` and asserts every item's chunk resolves. It runs unconditionally against the
+committed `app/content/cm2041-pastpapers.json`.
 
-## Privacy
+## Bundling
 
-- The pack is written to `app/private/`, which is in `.gitignore`. It is never committed.
-- It is **not** added to the `PACKS` list in `tools/build_app.py`, so it is never inlined into
-  `app/index.html`. (`build_app.py` PACKS stays `cm2041.json` + `cm2031.json` only.)
-- The user loads it on the Files page; it stays in their browser.
+- The pack lives in `app/content/` (the bundled-pack directory) and is committed to the repo.
+- It is listed in the `PACKS` array in `tools/build_app.py` (`cm2041.json`,
+  `cm2041-pastpapers.json`, `cm2031.json`), so `build_app.py` inlines it into `app/index.html`.
+- It carries an empty `chunks` list for `CM2041`; because `cm2041.json` is listed first, the
+  bundled CM2041 module (with its chunks) seeds the merge and the past-paper pack only adds
+  items. No chunk collision, nothing lost.
 
 ## Held-out exclusion (mechanical, enforced in code)
 

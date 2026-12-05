@@ -1,4 +1,4 @@
-"""Build the PRIVATE CM2041 past-paper pack (app/private/cm2041-pastpapers.json) from modules/CM2041/audit.csv.
+"""Build the CM2041 past-paper pack (app/content/cm2041-pastpapers.json) from modules/CM2041/audit.csv.
 
 Each non-held-out audit row becomes one `self` item attached to an existing bundled CM2041 chunk
 (T1-T6, K1-K7, S1-S4 defined in app/content/cm2041.json). Items are PARAPHRASED from the audit's
@@ -6,9 +6,8 @@ coded scheme / taught_at / given / notes - the raw past-paper text is NOT in the
 never copy verbatim wording and never invent numbers we do not have. Where the audit records a wrong
 tutor/student solution, the item uses the corrected value and notes that the solution file is off.
 
-PRIVACY: the output names real past papers, so it is written under app/private/ (git-ignored) and is
-NEVER inlined into app/index.html (not added to tools/build_app.py PACKS). The user loads it on the
-Files page; it stays in their browser.
+BUNDLING: the pack is a normal committed content pack under app/content/, listed in
+tools/build_app.py PACKS, so it is inlined into app/index.html like the other bundled packs.
 
 HELD-OUT GUARD (mechanical): the tool reads manifest.csv, builds the set of held-out paper identities
 (held_out == 'yes', plus any CA1/CA1_*_Merged.pdf compilation), maps every audit row to the same
@@ -29,7 +28,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "manifest.csv"
 AUDIT = ROOT / "modules" / "CM2041" / "audit.csv"
-OUT = ROOT / "app" / "private" / "cm2041-pastpapers.json"
+OUT = ROOT / "app" / "content" / "cm2041-pastpapers.json"
 
 MODULE = "CM2041"
 
@@ -483,13 +482,12 @@ def build_pack(audit_path=AUDIT, manifest_path=MANIFEST):
     items = build_items(audit_rows, held_out)
     pack = {
         "format": "y2s2-content/1",
-        "name": "CM2041 past-paper pack (private)",
+        "name": "CM2041 past-paper pack",
         "note": (
-            "PRIVATE. Real past-paper question parts from non-held-out CM2041 papers "
+            "Real past-paper question parts from non-held-out CM2041 papers "
             "(CA1 AY22/23 & AY23/24; CA2 AY21/22, AY22/23, AY23/24; final AY22/23 & AY23/24), "
             "paraphrased from modules/CM2041/audit.csv (coded scheme, marks, taught_at and the "
-            "independently computed/corrected answers). Held-out papers are excluded in code. "
-            "Load on the Files page; this stays in your browser and is never published."
+            "independently computed/corrected answers). Held-out papers are excluded in code."
         ),
         "modules": [
             {
