@@ -73,6 +73,9 @@ function renderQuestion() {
   const secs = Math.round(((c.end || Date.now()) - c.start) / 1000);
   const source = it.author === 'claude' ? 'Claude-written' : esc(it.source || '');
   const e = it.entry ? app.lexById.get(it.entry) : null;
+  // While answering, only where it is taught (a pointer, not the answer); the rest can give the answer away, so it
+  // shows with the model answer (worked stage, or after Show answer).
+  const pointer = e ? taughtHTML(e) : '';
   const notes = e ? taughtHTML(e) + beyondHTML(e) + differsHTML(e) + checkHTML(e) : '';
   const model = `<h2>Model answer</h2><div class="ans">${rich(it.answer)}</div>`;
   const after = e ? `${notes}${e.key ? `<p class="open-h">How the keys mark it</p><p>${e.key}</p>` : ''}
@@ -94,7 +97,7 @@ function renderQuestion() {
       dk = `<div class="ticket"><p class="sent">Read it, then hide it and write it.</p><button type="button" class="quiet" data-a="s-skip">skip</button><button type="button" class="start" data-a="s-hide">Hide and answer ${KC('Enter')}</button></div>`;
     } else {
       main = `<p class="say">${it.ask === 'product' || it.ask === 'reagent' ? 'Draw it on paper.' : 'Write or draw your answer on paper.'} Then show the model answer and mark yourself point by point.</p>`;
-      aside = st === 1 && it.hint ? `<h2>Hint</h2><p>${rich(T(it.hint))}</p>${notes}` : st >= 2 ? noHelp : notes;
+      aside = st >= 2 ? noHelp : `${st === 1 && it.hint ? `<h2>Hint</h2><p>${rich(T(it.hint))}</p>` : ''}${pointer}`;
       dk = `<div class="ticket"><p class="sent">Done it on paper?</p><button type="button" class="quiet" data-a="s-skip">skip</button><button type="button" class="start" data-a="s-reveal">Show answer ${KC('Space')}</button></div>`;
     }
   } else {

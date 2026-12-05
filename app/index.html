@@ -140,7 +140,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 .stage { grid-area: 2 / 1; overflow-y: auto; min-height: 0; border-top: 2px solid var(--ink); padding: 0 var(--gut) var(--sp6); scrollbar-gutter: stable; }
 .read { grid-area: 2 / 2; overflow-y: auto; min-height: 0; border-top: 2px solid var(--ink); border-left: 1px solid var(--hair); padding: var(--sp4) var(--gut) var(--sp6); font-size: var(--t2); }
 .read h2 { font-family: var(--display); font-weight: 600; font-stretch: 92%; font-size: var(--t4); line-height: 1.1; margin: 0 0 var(--sp2); }
-.read .hd2 { font-family: var(--display); font-weight: 700; font-stretch: 92%; margin: var(--sp4) 0 var(--sp1); }
+.hd2 { font-family: var(--display); font-weight: 700; font-stretch: 92%; margin: var(--sp4) 0 var(--sp1); }
 .read dl { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--sp4); margin: var(--sp3) 0; }
 .read dt { color: var(--grey); }
 .read dd { margin: 0; font-family: var(--mono); font-size: 13px; }
@@ -340,7 +340,7 @@ a.start { text-decoration: none; }
 .dets .st { font-family: var(--mono); font-size: 11px; color: var(--grey); }
 .dets li.on .st { color: var(--ink); font-weight: 600; }
 .dets li.off b { color: var(--grey); font-weight: 500; }
-.nav .badge { font-family: var(--mono); font-size: 10px; background: var(--ink); color: var(--bone); padding: 0 4px; margin-left: 3px; vertical-align: .5em; }
+.nav .badge, .top .right .badge { font-family: var(--mono); font-size: 10px; background: var(--ink); color: var(--bone); padding: 0 4px; margin-left: 3px; vertical-align: .5em; }
 @media (max-width: 1100px) { .f { grid-template-columns: 5em minmax(0, 1fr); } .f .act { grid-column: 2; } .ru .cols { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .f { grid-template-columns: minmax(0, 1fr); gap: var(--sp2); } .f .act { grid-column: 1; } }
 
@@ -522,9 +522,12 @@ a.mark { color: inherit; text-decoration: none; }
 .iss-q { margin: var(--sp2) 0; }
 .iss-q summary, .iss-item summary { cursor: pointer; color: var(--grey); font-size: 13px; }
 .iss-item { border-left: 2px solid var(--hair); padding-left: var(--sp3); margin: var(--sp2) 0; }
-.iss-opts button { text-align: left; }
-.iss-opts small { font-size: 11px; }
-.iss-note textarea { width: 100%; max-width: 70ch; font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--hair); background: transparent; color: inherit; }
+.iss-opts { max-width: 64ch; }
+.iss-opts button { padding: 6px 8px; border-bottom: 1px solid var(--hair); }
+.iss-opts button:hover:not([aria-pressed="true"]) b { text-decoration: underline; }
+.iss .hd2 .link { font-family: var(--body); font-weight: 400; font-size: 13px; margin-left: var(--sp2); }
+.iss-note textarea { display: block; width: 100%; max-width: 64ch; margin-top: var(--sp2); font: inherit; font-size: 13px; padding: 4px 2px; border: 0; border-bottom: 1.5px solid var(--hair); background: transparent; color: inherit; resize: vertical; field-sizing: content; min-height: 1.8em; }
+.iss-note textarea:focus { outline: none; border-bottom-color: var(--act); }
 ul.plain { list-style: none; padding: 0; margin: 0; }
 
 /* =========================== Motion: page transitions and in-view animations ===========================
@@ -2047,6 +2050,9 @@ function renderQuestion() {
   const secs = Math.round(((c.end || Date.now()) - c.start) / 1000);
   const source = it.author === 'claude' ? 'Claude-written' : esc(it.source || '');
   const e = it.entry ? app.lexById.get(it.entry) : null;
+  // While answering, only where it is taught (a pointer, not the answer); the rest can give the answer away, so it
+  // shows with the model answer (worked stage, or after Show answer).
+  const pointer = e ? taughtHTML(e) : '';
   const notes = e ? taughtHTML(e) + beyondHTML(e) + differsHTML(e) + checkHTML(e) : '';
   const model = `<h2>Model answer</h2><div class="ans">${rich(it.answer)}</div>`;
   const after = e ? `${notes}${e.key ? `<p class="open-h">How the keys mark it</p><p>${e.key}</p>` : ''}
@@ -2068,7 +2074,7 @@ function renderQuestion() {
       dk = `<div class="ticket"><p class="sent">Read it, then hide it and write it.</p><button type="button" class="quiet" data-a="s-skip">skip</button><button type="button" class="start" data-a="s-hide">Hide and answer ${KC('Enter')}</button></div>`;
     } else {
       main = `<p class="say">${it.ask === 'product' || it.ask === 'reagent' ? 'Draw it on paper.' : 'Write or draw your answer on paper.'} Then show the model answer and mark yourself point by point.</p>`;
-      aside = st === 1 && it.hint ? `<h2>Hint</h2><p>${rich(T(it.hint))}</p>${notes}` : st >= 2 ? noHelp : notes;
+      aside = st >= 2 ? noHelp : `${st === 1 && it.hint ? `<h2>Hint</h2><p>${rich(T(it.hint))}</p>` : ''}${pointer}`;
       dk = `<div class="ticket"><p class="sent">Done it on paper?</p><button type="button" class="quiet" data-a="s-skip">skip</button><button type="button" class="start" data-a="s-reveal">Show answer ${KC('Space')}</button></div>`;
     }
   } else {
@@ -2740,7 +2746,7 @@ function renderResolve() {
   const held = app.allItems.length - app.content.items.length;
   const n = k => I.filter(i => st(i) === k).length;
   read.innerHTML = `<h2>How this works</h2>
-    <p class="sm">Pick an option for each problem. The option marked “as now” is what the questions already say: picking it puts them back into practice straight away. Any other choice waits until Claude rewrites the questions, so save your progress file afterwards: it carries your decisions and notes.</p>
+    <p class="sm">Pick an option for each problem. The option that matches what the questions already say puts them back into practice straight away. Any other choice waits until Claude rewrites the questions, so save your progress file afterwards: it carries your decisions and notes.</p>
     <p class="hd2">Show</p><p class="picks">${[['all', 'all'], ['open', 'open'], ['decided', 'decided']].map(([v, l]) => `<button type="button" data-a="iss-show" data-v="${v}" aria-pressed="${filt.show === v}">${l}</button>`).join('')}</p>
     <dl><dt>open</dt><dd>${n('open')}</dd><dt>waiting for Claude</dt><dd>${n('waiting')}</dd><dt>settled</dt><dd>${n('settled')}</dd><dt>questions held out</dt><dd>${held}</dd></dl>
     <p class="hd2">Kinds</p><ul class="plain">${[...new Set(I.map(i => i.category))].map(c => `<li><a class="link" href="#/resolve" data-a="iss-jump" data-cat="${esc(c)}">${esc(I.find(i => i.category === c).categoryName)}</a> <span class="sm">${I.filter(i => i.category === c).length}</span></li>`).join('')}</ul>`;
@@ -2762,9 +2768,9 @@ function issueHTML(i) {
     <p>${i.problem}</p>
     <dl class="lx-body">${row('Course', i.course)}${row('Key', i.key)}${row('Textbook', i.textbook)}${row('Claude’s take', i.take)}</dl>
     ${its.length ? `<details class="iss-q"><summary>Show the ${its.length === 1 ? 'question' : `${its.length} questions`}</summary>${its.map(it => `<div class="iss-item"><p class="sm">${esc(it.source || it.id)}</p>${rich(it.prompt)}<details><summary>Answer as written now</summary>${rich(it.answer)}</details></div>`).join('')}</details>` : ''}
-    <p class="hd2">Your decision</p>
-    <p class="picks iss-opts">${i.options.map(o => `<button type="button" data-a="iss-pick" data-id="${esc(i.id)}" data-opt="${esc(o.id)}" aria-pressed="${d.choice === o.id}">${esc(o.label)}${o.asIs ? ' <small>(as now)</small>' : ''}</button>`).join('')}${d.choice ? `<button type="button" data-a="iss-pick" data-id="${esc(i.id)}" data-opt="">undo</button>` : ''}</p>
-    <label class="iss-note"><span class="vh">Note on ${esc(i.id)}</span><textarea rows="2" data-iss-note="${esc(i.id)}" placeholder="A note for Claude (optional): why, or what to change">${esc(d.note || '')}</textarea></label>
+    <p class="hd2">Your decision${d.choice ? ` <button type="button" class="link" data-a="iss-pick" data-id="${esc(i.id)}" data-opt="">undo</button>` : ''}</p>
+    <div class="slipc iss-opts" role="group" aria-label="Options">${i.options.map(o => `<button type="button" data-a="iss-pick" data-id="${esc(i.id)}" data-opt="${esc(o.id)}" aria-pressed="${d.choice === o.id}"><b>${esc(o.label)}</b><small>${o.asIs ? 'As the questions say now: picking it puts them straight back into practice.' : 'Claude rewrites the questions to match.'}</small></button>`).join('')}</div>
+    <label class="iss-note"><span class="vh">Note on ${esc(i.id)}</span><textarea rows="1" data-iss-note="${esc(i.id)}" placeholder="A note for Claude (optional): why, or what to change">${esc(d.note || '')}</textarea></label>
     ${effect ? `<p class="sm">${effect}</p>` : ''}
   </article>`;
 }

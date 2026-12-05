@@ -21,7 +21,7 @@ export function renderResolve() {
   const held = app.allItems.length - app.content.items.length;
   const n = k => I.filter(i => st(i) === k).length;
   read.innerHTML = `<h2>How this works</h2>
-    <p class="sm">Pick an option for each problem. The option marked “as now” is what the questions already say: picking it puts them back into practice straight away. Any other choice waits until Claude rewrites the questions, so save your progress file afterwards: it carries your decisions and notes.</p>
+    <p class="sm">Pick an option for each problem. The option that matches what the questions already say puts them back into practice straight away. Any other choice waits until Claude rewrites the questions, so save your progress file afterwards: it carries your decisions and notes.</p>
     <p class="hd2">Show</p><p class="picks">${[['all', 'all'], ['open', 'open'], ['decided', 'decided']].map(([v, l]) => `<button type="button" data-a="iss-show" data-v="${v}" aria-pressed="${filt.show === v}">${l}</button>`).join('')}</p>
     <dl><dt>open</dt><dd>${n('open')}</dd><dt>waiting for Claude</dt><dd>${n('waiting')}</dd><dt>settled</dt><dd>${n('settled')}</dd><dt>questions held out</dt><dd>${held}</dd></dl>
     <p class="hd2">Kinds</p><ul class="plain">${[...new Set(I.map(i => i.category))].map(c => `<li><a class="link" href="#/resolve" data-a="iss-jump" data-cat="${esc(c)}">${esc(I.find(i => i.category === c).categoryName)}</a> <span class="sm">${I.filter(i => i.category === c).length}</span></li>`).join('')}</ul>`;
@@ -43,9 +43,9 @@ function issueHTML(i) {
     <p>${i.problem}</p>
     <dl class="lx-body">${row('Course', i.course)}${row('Key', i.key)}${row('Textbook', i.textbook)}${row('Claude’s take', i.take)}</dl>
     ${its.length ? `<details class="iss-q"><summary>Show the ${its.length === 1 ? 'question' : `${its.length} questions`}</summary>${its.map(it => `<div class="iss-item"><p class="sm">${esc(it.source || it.id)}</p>${rich(it.prompt)}<details><summary>Answer as written now</summary>${rich(it.answer)}</details></div>`).join('')}</details>` : ''}
-    <p class="hd2">Your decision</p>
-    <p class="picks iss-opts">${i.options.map(o => `<button type="button" data-a="iss-pick" data-id="${esc(i.id)}" data-opt="${esc(o.id)}" aria-pressed="${d.choice === o.id}">${esc(o.label)}${o.asIs ? ' <small>(as now)</small>' : ''}</button>`).join('')}${d.choice ? `<button type="button" data-a="iss-pick" data-id="${esc(i.id)}" data-opt="">undo</button>` : ''}</p>
-    <label class="iss-note"><span class="vh">Note on ${esc(i.id)}</span><textarea rows="2" data-iss-note="${esc(i.id)}" placeholder="A note for Claude (optional): why, or what to change">${esc(d.note || '')}</textarea></label>
+    <p class="hd2">Your decision${d.choice ? ` <button type="button" class="link" data-a="iss-pick" data-id="${esc(i.id)}" data-opt="">undo</button>` : ''}</p>
+    <div class="slipc iss-opts" role="group" aria-label="Options">${i.options.map(o => `<button type="button" data-a="iss-pick" data-id="${esc(i.id)}" data-opt="${esc(o.id)}" aria-pressed="${d.choice === o.id}"><b>${esc(o.label)}</b><small>${o.asIs ? 'As the questions say now: picking it puts them straight back into practice.' : 'Claude rewrites the questions to match.'}</small></button>`).join('')}</div>
+    <label class="iss-note"><span class="vh">Note on ${esc(i.id)}</span><textarea rows="1" data-iss-note="${esc(i.id)}" placeholder="A note for Claude (optional): why, or what to change">${esc(d.note || '')}</textarea></label>
     ${effect ? `<p class="sm">${effect}</p>` : ''}
   </article>`;
 }

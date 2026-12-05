@@ -72,7 +72,6 @@ Many PDFs are scans or structure images (`text` column). Render pages with `pdft
 4. Build order: CM2041 first (cheaper to build; tests the core). The RDKit/editor pipeline gets an early spike to retire risk.
 5. Targets and mocks: as recommended (one strict target per module on the held-out final; each CA mock about a week before the real CA).
 6. Diagnosis of the earlier failure (user's): fluency was not built concretely or measured. So every skill is tracked, and a scheduler picks the next work from estimated skill level × marks.
-7. Merge to main: hold off.
 8. Blind audit of held-out papers: yes, tags and marks only.
 
 ## Decisions (5 Dec 2026)
