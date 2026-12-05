@@ -1,0 +1,109 @@
+"""Build app/index.html: one self-contained file (CSS, JS and bundled content packs inlined).
+
+It runs from file://, from GitHub Pages, or as a download, because nothing is fetched and no ES modules are used.
+Usage: python3 tools/build_app.py
+"""
+import csv, json, re, pathlib, sys
+
+APP = pathlib.Path(__file__).resolve().parent.parent / "app"
+SRC = APP / "src"
+ORDER = ["gen", "slips", "model", "store", "detect", "plan", "core", "session", "home", "stats", "log", "lexicon", "chunk", "embed", "main"]
+PACKS = ["cm2041.json", "cm2031.json"]
+
+EXPORTS = {}  # module -> names it exports, filled in ORDER so each import can be checked against what came before
+
+def wrap(name, text):
+    # Supported subset of ES modules: one name per `export` line, single-line named imports from ./x.js. Every
+    # imported name is checked against the source module's exports, so a name the subset misses fails the build.
+    exports = re.findall(r"^export\s+(?:async\s+)?(?:function|const|let|class)\s+([\w$]+)", text, re.M)
+    EXPORTS[name] = set(exports)
+    text = re.sub(r"^export\s+", "", text, flags=re.M)
+    def imp(m):
+        src, names = m.group(2), [x.strip() for x in m.group(1).split(",") if x.strip()]
+        if src not in EXPORTS:
+            sys.exit(f"build_app: {name}.js imports {src}.js, which is not built before it (check ORDER, or an import cycle)")
+        missing = [x for x in names if x not in EXPORTS[src]]
+        if missing:
+            sys.exit(f"build_app: {name}.js imports {', '.join(missing)} from {src}.js, which does not export it")
+        return f"const {{{m.group(1)}}} = __m.{src};"
+    text = re.sub(r"^import\s*\{([^}]*)\}\s*from\s*'\./(\w+)\.js';", imp, text, flags=re.M)
+    if re.search(r"^\s*import\s", text, re.M):
+        sys.exit(f"build_app: {name}.js has an import the build cannot inline (only single-line named imports)")
+    return f"__m.{name} = (() => {{\n{text}\nreturn {{ {', '.join(exports)} }};\n}})();\n"
+
+ROOT = APP.parent
+# Embedded views: the built single-file prototypes, shown in iframes and wired to the app by app/prototypes/bridge.js.
+VIEWS = {"atlas": APP / "prototypes" / "round4" / "atlas.html", "forms": APP / "prototypes" / "round5" / "forms.html"}
+
+# Scope: the assessments each chunk has appeared in, from the audits (never from the held-out blind audit).
+# CM2031 chunks carry their audit skill. CM2041 chunks don't, so they go by area, and the audit shows that areas map
+# cleanly: thermo appears in CA1 and finals, kinetics in CA2 and finals, interactions and surfaces in finals only.
+CM2041_AREA = {"T": "thermo", "K": "kin", "S": ("int", "surf")}
+# Lecturer statements that widen a CA beyond what past papers show (modules/<code>/notes.md):
+# CM2031 CA2 AY25/26 covers Qiao's lectures 1-6 (his 2026 slides), which are chunks Q1-Q8.
+STATED = {("CM2031", f"Q{i}"): {"CA2"} for i in range(1, 9)}
+def add_scope(packs):
+    seen = {}
+    for code in ("CM2031", "CM2041"):
+        for r in csv.DictReader((ROOT / "modules" / code / "audit.csv").open()):
+            kind = r["paper"].split()[0]
+            seen.setdefault((code, r["skill"]), set()).add(kind)
+    order = ["CA1", "CA2", "final"]
+    for pack in packs:
+        for m in pack["modules"]:
+            for c in m["chunks"]:
+                if m["code"] == "CM2041":
+                    pre = CM2041_AREA.get(c["id"][0], ())
+                    pre = pre if isinstance(pre, tuple) else (pre,)
+                    kinds = set().union(*[v for (code, sk), v in seen.items() if code == "CM2041" and sk.split(".")[0] in pre])
+                else:
+                    kinds = seen.get((m["code"], c.get("skill")), set())
+                # The final examines the whole module, so every chunk is in it, audited there or not.
+                kinds = kinds | {"final"} | STATED.get((m["code"], c["id"]), set())
+                c["scope"] = [k for k in order if k in kinds]
+    return packs
+
+packs = add_scope([json.loads((APP / "content" / p).read_text()) for p in PACKS])
+calendar = json.loads((ROOT / "calendar.json").read_text())
+# KaTeX (MIT, app/vendor/katex) typesets the maths. Its fonts are the pinned jsDelivr copies named in katex.min.css, embedded below.
+katex_js = (APP / "vendor" / "katex" / "katex.min.js").read_text().replace("</script", "<\\/script")
+katex_css = (APP / "vendor" / "katex" / "katex.min.css").read_text()
+html = (SRC / "index.html").read_text()
+
+# Fonts go inside the file too, so the app looks right offline: the Google Fonts stylesheets linked in src/index.html
+# and KaTeX's fonts (named in katex.min.css) become data: URIs, with the same code as the prototypes
+# (tools/inline_html.py keeps only the latin, latin-ext, greek and symbols blocks). This needs the network at build
+# time; without it the links are kept, the app falls back to system fonts offline, and the build says so.
+sys.path.insert(0, str(ROOT / "tools"))
+from inline_html import inline_css, read  # noqa: E402
+missed = []
+def embed_link(m):
+    href = re.search(r'href="([^"]+)"', m.group(0)).group(1).replace("&amp;", "&")
+    try:
+        return "<style>\n" + inline_css(read(href, SRC).decode(), href, SRC) + "\n</style>"
+    except Exception as e:  # offline, or the font host refused
+        missed.append(f"{href[:60]}... ({e})")
+        return m.group(0)
+html = re.sub(r'<link[^>]+rel="stylesheet"[^>]*>', embed_link, html)
+try:
+    katex_css = inline_css(katex_css, "katex.min.css", APP / "vendor" / "katex")
+except Exception as e:
+    missed.append(f"KaTeX fonts ({e})")
+if not missed:
+    html = re.sub(r'<link[^>]+rel="preconnect"[^>]*>\s*', "", html)
+# The views carry the same fonts as the app (each prototype inlines its own). Drop each @font-face block the app
+# already has, and embed.js hands the app's @font-face rules into each view's frame: about 1.2 MB less.
+app_faces = set(re.findall(r"@font-face\s*\{[^}]*\}", katex_css + html))
+def slim(v):
+    return re.sub(r"@font-face\s*\{[^}]*\}", lambda m: "" if m.group(0) in app_faces else m.group(0), v)
+views = {k: slim(v.read_text()) for k, v in VIEWS.items() if v.exists()}
+js = "(() => {\n'use strict';\n"
+js += "window.__Y2S2_PACKS__ = " + json.dumps(packs, ensure_ascii=False).replace("</", "<\\/") + ";\n"
+js += "window.__Y2S2_CALENDAR__ = " + json.dumps(calendar, ensure_ascii=False).replace("</", "<\\/") + ";\n"
+js += "window.__Y2S2_VIEWS__ = " + json.dumps(views, ensure_ascii=False).replace("</", "<\\/") + ";\n"
+js += "const __m = {};\n" + "".join(wrap(n, (SRC / f"{n}.js").read_text()) for n in ORDER) + "})();\n"
+html = html.replace("/*CSS*/", katex_css + "\n" + (SRC / "app.css").read_text()).replace("/*KATEX*/", katex_js).replace("/*JS*/", js)
+(APP / "index.html").write_text(html)
+print(f"wrote {APP / 'index.html'} ({len(html) // 1024} KB)")
+for m in missed:
+    print(f"warning: not embedded, so it needs the network: {m}")

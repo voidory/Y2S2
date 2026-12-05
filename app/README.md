@@ -1,0 +1,75 @@
+# Y2S2 app
+
+`app/index.html` is the whole app in one file, with the CSS, JavaScript, fonts (including KaTeX's) and built-in content packs inlined, so it works with no network. The build fetches the fonts, so it needs the network; without it the build warns and the file falls back to system fonts offline. Open it straight from disk, put it on GitHub Pages, or send it as a download.
+
+Edit the files in `app/src/` and `app/content/`, then rebuild:
+
+```bash
+python3 tools/build_app.py
+```
+
+Tests (Node 20+): `npm test` from `app/`.
+
+## How it works
+- `src/model.js` is the skill model and scheduler, and has no DOM code. Each chunk keeps:
+  - a success estimate that fades with time since the last attempt;
+  - a memory half-life that grows with each spaced success and shrinks with each failure;
+  - a stage: worked, then guided, then independent, then timed.
+
+  The next chunk is the one with the highest marks weight × (gap to the 85% target + uncertainty) × how overdue it is × a boost for a repeated error. Triage answers are stored with `kind: "triage"` and never move mastery.
+- `src/gen.js` generates fresh numbers for computation items and computes the answers. It also applies the CM2041 rule that wrong significant figures cost 1 mark.
+- `src/detect.js` reads the attempt log for patterns (Stats): right with help but wrong without, right on the day but gone days later, can solve but can't name (or the reverse), two chunks mixed up, one slip in several chunks, right but too slow. Nothing runs below 40 attempts, and each comparison needs 3 attempts on each side; both are set in the Stats dock. These are proxies, to be kept or dropped after the mocks.
+- `src/plan.js` turns a spec into a session: which chunks, in what order, how many, at what stage. Each finding's fix is a spec (`fixSpec`), e.g. "Timed set" = four questions on the chunk at the timed stage.
+- `src/store.js` keeps progress in localStorage, saves and loads progress files (loading one merges by attempt id), and loads content packs.
+- The interface, one module per page: `src/core.js` (shared helpers, the loaded content as `app.content`, prefs, menus, Stats findings, the top line), `session.js` (practice and naming rounds), `home.js` (practise), `stats.js`, `log.js` (log and files), `lexicon.js`, `chunk.js`, `embed.js` (Atlas and Forms), and `main.js` (click dispatch over each page's actions, keys, the router). Pages import from `core.js` and `session.js` only; `core.js` reaches the router and the home spec through `hooks`, so there are no import cycles.
+- No ES modules at run time, on purpose (so the file opens from disk): `build_app.py` wraps each module in a function, in the order of its `ORDER` list. It supports one name per `export` line and single-line named imports, and fails the build if a module imports a name its source does not export. The tests in `test/` load the same files as real ES modules in Node.
+- Browser smoke test of the built file: `node tools/smoke.cjs [--shots <dir>]` from the repo root (every page at three sizes, the main flows, offline, fonts inside the embedded views). Needs Playwright.
+- `content/*.json` holds the content packs bundled with the site. Packs loaded on the Files page stay in that browser only. This is the place for anything that should not be published, such as past-paper items.
+
+## Interface
+One frame on every page (`DESIGN.md`): a top line of words (the nav), a stage, a readout column on the right, and a dock whose sentence words are the controls.
+
+- **practise** (home): the chunk index. Size = audited marks, weight = mastery, ▸ = the scheduler's pick, inversion = selected. The dock sentence sets the session: *Practise / Name* (name = triage: say which chunk each question belongs to, solve nothing), how many, from what (scope, or the chunks you clicked), in what order. The readout shows the top two Stats findings with their fix.
+- **session**: one question at a time. The question is the stage; help (worked example, hint, model answer, course ≠ textbook notes) is in the readout; the answer and the next action are in the dock. Numeric answers get slip diagnosis; self-marked ones a rubric. Naming rounds show the question over a board of chunk names; what you pick is logged (`picked`).
+- **atlas**, **forms**: the embedded views (below).
+- **stats**: the findings, each with its evidence (one dot per attempt), one fix that starts a session, and "not useful" (kept for the mock check); then mastery against the run-up, one column per assessment. Dates are placeholders until `calendar.json` has them, and say so.
+- **log**: every attempt by day, filtered by error class; open and closed slips; errors.csv.
+- Also: a chunk page (`#/chunk/CODE/ID`), the lexicon and files, linked from the top right.
+- Keys: 1–5 pages (Alt+1–5 inside Atlas and Forms, which keep 1–5 for themselves); on practise, S start, M module, T practise/name; in a session, Enter checks or logs, Space reveals, Esc goes back.
+
+## Atlas and Forms (embedded views)
+- **Atlas** (CM2031, `prototypes/round4/atlas/`) and **Forms** (CM2041, `prototypes/round5/forms/`) are built to single files (`tools/inline_html.py`). `build_app.py` inlines them, and the app shows each in an iframe on its own page (`#/atlas`, `#/forms`).
+- `prototypes/bridge.js` connects them:
+  - before a view's scripts run, the app writes `window.__Y2__` into it. For Atlas that is the mastery per reaction, computed by `model.js` (`refState`) from every attempt that names the reaction: Atlas drills, and practice items of its lexicon entry;
+  - each answer goes back with `Y2.log()` (postMessage) and joins the app's single attempt log.
+- Opened on its own, a view keeps its sample data and logs nothing. Embedded, it drops its own "sample data" label, gets the keyboard focus, and forwards Alt+1–5 to the app.
+- **What each drill logs:**
+  - Atlas product, reagent and rule drills are self-marked on paper, so they log as independent. A miss is a recall error (product, reagent) or an explanation error (rule).
+  - Atlas choice drills (translate, disconnect, route) log as guided. A miss is a selection error.
+  - Atlas class-map recall logs with `kind: "map"`. Forms triage logs with `kind: "triage"` and `picked` (the chunk its answer implies). Neither moves mastery, because they measure selection, not the chunk.
+
+## One attempt record
+Every view writes the same shape: `{id, t, chunk: "CODE/ID", item, score 0..1, stage 0..3, marks, secs, err, kind?, ref?, drill?, src?, errBy?, answer?, picked?, fix?}`. `picked` = the chunk a naming answer chose (null on time-out); `fix` = the Stats finding a session was set up for. `store.addAttempt` rejects anything else.
+
+**errors.csv** (Log or Files page) has one row per attempt that lost marks, with its error class and who assigned it:
+- `drill`: the drill's default class;
+- `auto`: slip diagnosis;
+- `you`.
+
+## Scope
+The scope word in the practise sentence limits what the scheduler picks; chunks outside the scope fade:
+- **an assessment** (CA1, CA2, final);
+- **an area.**
+
+`build_app.py` derives each chunk's assessments from the audits. The held-out blind audit is never used. The rules:
+- the final covers every chunk;
+- CM2041 goes by area: thermo is CA1, kinetics is CA2;
+- CM2031 goes by audit skill, plus a lecturer statement: CA2 covers Qiao's lectures 1–6, which are chunks Q1–Q8.
+
+Once `calendar.json` has dates, the next assessment is marked "(next)".
+
+## Content pack format (`y2s2-content/1`)
+- `modules[]`: `{code, name, chunks[]: {id, name, short, marks, kind, blurb}}`. `kind` is one of computation, data, derivation, explanation, transfer, recall. `short` is a short name (`|` marks a line break).
+- `items[]`: `{id, chunk: "CODE/ID", type: "numeric" | "self", marks, prompt, hint?, author, source}`.
+  - numeric items add: `gen`, `sf`, `unit`, `worked` (templates use `{param}`).
+  - self-marked items add: `answer`, `rubric[]`.

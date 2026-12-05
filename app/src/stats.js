@@ -1,0 +1,72 @@
+// Stats: the pattern findings (detect.js) with their fixes, and mastery against the run-up to each assessment.
+
+import { slipInfo } from './slips.js';
+import { PARAMS, rank } from './model.js';
+import { store } from './store.js';
+import { WORD, app, asName, assessments, currentModule, detectPrefs, dock, dot, esc, findings, idOf, modOf, nameOf, nav, noContent, openMenu, pct, read, rich, say, setDetect, stage, ui, when } from './core.js';
+
+export function renderStats() {
+  if (!app.content.modules.length) return noContent();
+  const F = findings(), p = detectPrefs();
+  const code = ui.statsCode && modOf(ui.statsCode) ? ui.statsCode : currentModule().code;
+  ui.statsCode = code;
+  stage.innerHTML = `<div class="sx">${findingsHTML(F, p)}${runupHTML(F, code)}</div>`;
+  read.innerHTML = `<h2>How it decides</h2>
+    <p>Nothing is looked for until the log holds <b>${p.minTotal}</b> attempts (${F.total} now). After that, each pattern compares two kinds of attempt on one chunk and needs <b>${p.minSide}</b> on each side.</p>
+    <ol class="dets">${F.status.map(s => `<li class="${!F.active ? 'off' : s.count ? 'on' : ''}"><b>${esc(s.name)}</b><span class="st">${!F.active ? 'warming up' : s.count ? `${s.count} found` : 'watching'}</span><small>needs ${esc(s.needs)}</small></li>`).join('')}</ol>
+    <p class="hd2">How sure</p><p class="sm">Each pattern is a proxy, chosen by Claude's judgement from general findings on scaffolding, spacing and overconfidence; none is checked against your marks yet. After each mock, the patterns that predicted lost marks stay and the rest are dropped. "Not useful" is recorded for the same check.</p>`;
+  const topF = F.flags[0];
+  dock.innerHTML = `<div class="ticket"><p class="sent">Look for patterns after <span class="w" data-a="st-min" aria-haspopup="menu">${p.minTotal}</span> attempts, with <span class="w" data-a="st-side" aria-haspopup="menu">${p.minSide}</span> on each side.</p>
+    ${topF ? `<button type="button" class="start" data-a="fix" data-key="${esc(topF.key)}"><span class="tri"></span>${esc(topF.fix.label)} · ${topF.chunks.map(idOf).join(', ')}</button>` : `<button type="button" class="start" data-a="start-default"><span class="tri"></span>Practise next</button>`}</div>`;
+}
+function findingsHTML(F, p) {
+  if (!F.active) {
+    return `<section class="warm"><p class="big">Not looking yet: <b>${F.total}</b> of ${F.need} attempts.</p>
+      <div class="meter" aria-hidden="true"><i style="width:${Math.min(100, 100 * F.total / F.need)}%"></i></div>
+      <p class="sm">Below ${F.need} attempts, a pattern is more likely to be chance than you. Keep practising; patterns appear here once there is enough to go on.</p></section>`;
+  }
+  const dis = p.dismissed.length ? `<span class="sm"> · ${p.dismissed.length} dismissed <button type="button" class="link" data-a="st-undismiss">restore</button></span>` : '';
+  if (!F.flags.length) return `<section class="warm"><p class="big">Watching ${F.total} attempts. <b>No patterns</b> yet.${dis}</p><p class="sm">Each pattern needs ${p.minSide} attempts on each side of its comparison on one chunk. The list on the right says what each one waits for.</p></section>`;
+  return `<section class="fl"><p class="big"><b>${F.flags.length}</b> pattern${F.flags.length > 1 ? 's' : ''} in ${F.total} attempts${dis}</p>
+    <ol>${F.flags.map((f, i) => `<li class="f${i === 0 ? ' top' : ''}">
+      <p class="cd">${f.chunks.map(k => esc(idOf(k))).join('<span class="amp">·</span>')}</p>
+      <div class="bd"><h3>${esc(f.name)}<span class="chn">${f.chunks.map(k => esc(nameOf(k))).join(' and ')}</span></h3>
+        <p class="says">${esc(f.says)}</p>
+        <p class="ev">${f.evidence.map(([l, xs]) => `<span class="evl">${esc(l)}</span><span class="dots">${xs.map(a => `<span title="${when(a.t)}${a.note ? `: ${esc(a.note)}` : ''}${a.secs && f.kind === 'slow' ? `: ${a.secs} s` : ''}">${['confusion', 'habit', 'slow'].includes(f.kind) ? '×' : dot(a)}</span>`).join('')}</span>`).join('')}</p>
+        ${f.kind === 'confusion' ? `<p class="sm">${f.evidence[0][1].map(a => `${when(a.t)}: ${esc(a.note)}`).join(' · ')}</p>` : ''}
+        ${f.kind === 'habit' ? `<p class="sm">${rich(slipInfo(f.slip)?.label || f.slip)} · ${f.evidence[0][1].map(a => `${when(a.t)} ${esc(idOf(a.chunk))}`).join(' · ')}</p>` : ''}
+      </div>
+      <div class="act"><button type="button" class="fixb" data-a="fix" data-key="${esc(f.key)}">▸ ${esc(f.fix.label)}</button><p class="sm">${esc(f.fix.plan)}</p><button type="button" class="link" data-a="st-dismiss" data-key="${esc(f.key)}">not useful</button></div></li>`).join('')}</ol></section>`;
+}
+function runupHTML(F, code) {
+  const DAY = 864e5, NOW = Date.now();
+  const mod = modOf(code);
+  const as = assessments(code).map(a => ({ ...a, t: Date.parse(a.when) })).filter(a => a.t > NOW).sort((x, y) => x.t - y.t);
+  const { list } = rank(app.content, store.progress.attempts, NOW, code);
+  const byId = Object.fromEntries(list.map(r => [r.chunk.id, r]));
+  const fmt = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const flagged = new Set(F.flags.flatMap(f => f.chunks));
+  const modsW = `<span class="mods">${app.content.modules.map(m => `<button type="button" data-a="st-mod" data-code="${esc(m.code)}" aria-pressed="${m.code === code}">${esc(WORD[m.code] || m.code)}</button>`).join('<span class="sl">/</span>')}</span>`;
+  const anyPh = as.some(a => a.placeholder);
+  if (!as.length) return `<section class="ru"><h2 class="sh">Mastery against the run-up ${modsW}</h2><p class="sm">No assessment dates ahead. Set them in calendar.json.</p></section>`;
+  const end = as.at(-1).t + 0.12 * (as.at(-1).t - NOW), span = end - NOW, x = t => `${(100 * (t - NOW) / span).toFixed(2)}%`;
+  const months = [];
+  for (let d = new Date(NOW); d.getTime() < end; d.setMonth(d.getMonth() + 1, 1)) months.push(new Date(d.getFullYear(), d.getMonth(), 1).getTime());
+  return `<section class="ru"><h2 class="sh">Mastery against the run-up ${modsW}<span class="ph">as of today${anyPh ? ' · * placeholder dates, not yet known' : ''}</span></h2>
+    <div class="ruler" aria-hidden="true">${months.filter(t => t > NOW).map(t => `<span class="mo" style="left:${x(t)}">${new Date(t).toLocaleDateString('en-GB', { month: 'short' })}</span>`).join('')}
+      <span class="today" style="left:0">today</span>${as.map(a => `<span class="mock" style="left:${x(a.t - 7 * DAY)}"></span><span class="as" style="left:${x(a.t)}"><b>${asName(a.id)}</b></span>`).join('')}</div>
+    <div class="cols" style="--n:${as.length}">${as.map(a => {
+      const cs = mod.chunks.filter(c => (c.scope || []).includes(a.id)).sort((p, q) => q.marks - p.marks);
+      const below = cs.filter(c => { const v = byId[c.id]?.v; return !v?.seen || v.m < PARAMS.target; }).length;
+      return `<section class="col"><p class="chd"><span class="an">${asName(a.id)}</span><span class="ad">${fmt(a.t)}${a.placeholder ? '*' : ''} · ${Math.round((a.t - NOW) / DAY)} days · mock ${fmt(a.t - 7 * DAY)}</span><span class="ab"><b>${below}</b> of ${cs.length} below target</span></p>
+        <ol>${cs.map(c => { const v = byId[c.id]?.v, m = v?.seen ? v.m : 0; return `<li class="row" style="--m:${m.toFixed(3)}"><span class="id">${esc(c.id)}${flagged.has(`${code}/${c.id}`) ? '<i class="fg" title="a pattern names this chunk">!</i>' : ''}</span><a class="nm" href="#/chunk/${esc(`${code}/${c.id}`)}">${esc(c.name)}</a><span class="mk">${v?.seen ? pct(m) : 'new'}</span><span class="bar"><i style="width:${(m * 100).toFixed(0)}%"></i><u style="left:${PARAMS.target * 100}%"></u></span></li>`; }).join('')}</ol></section>`;
+    }).join('')}</div></section>`;
+}
+
+export const statsActions = {
+  'st-mod': el => { ui.statsCode = el.dataset.code; renderStats(); },
+  'st-dismiss': el => { setDetect({ dismissed: [...detectPrefs().dismissed, { key: el.dataset.key, t: Date.now() }] }); nav(); renderStats(); say('Dismissed. It is kept for the mock check.'); },
+  'st-undismiss': () => { setDetect({ dismissed: [] }); nav(); renderStats(); },
+  'st-min': el => openMenu(el, [['20', '20', 'quick, more false alarms'], ['40', '40', 'default'], ['80', '80', 'cautious'], ['200', '200', 'very cautious']], String(detectPrefs().minTotal), v => { setDetect({ minTotal: +v }); nav(); renderStats(); }),
+  'st-side': el => openMenu(el, [['2', '2', 'quick, noisy'], ['3', '3', 'default'], ['4', '4', ''], ['5', '5', 'cautious']], String(detectPrefs().minSide), v => { setDetect({ minSide: +v }); nav(); renderStats(); }),
+};

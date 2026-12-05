@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+node_modules/
+# Screenshots written by local browser checks
+app/shots/
+app/prototypes/*/shots/
+app/prototypes/**/shots/
+app/prototypes/**/*.webm

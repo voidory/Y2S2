@@ -1,0 +1,48 @@
+sheet,exercise,chunk,asks,answer,solution_check,notes
+"1st-Law exercise sheet (Atkins 9e, modified)",2.1(a),T1,"work to climb 4.0 m, Earth and Moon",Earth 2.6 kJ; Moon 420 J (magnitudes),"matches (2.6 kJ, 420 J)",
+"1st-Law exercise sheet (Atkins 9e, modified)",2.2(a),T1,w for a piston pushed 10 cm against 1.0 atm,w = −101 J,matches (−1.0 × 10² J),
+"1st-Law exercise sheet (Atkins 9e, modified)",2.3(a),T1,"q, w, ΔU, ΔH: reversible / against p_final / free","(a) w = −1.57 kJ, q = +1.57 kJ; (b) w = −1.14 kJ, q = +1.14 kJ; (c) w = q = 0; ΔU = ΔH = 0 in all three","matches (−1.57, −1.13 kJ)",
+"1st-Law exercise sheet (Atkins 9e, modified)",2.4(a),T1,"final p, ΔU, q, w for constant-V heating 300 → 400 K",p = 1.33 atm; ΔU = q = +1.25 kJ; w = 0,matches,
+"1st-Law exercise sheet (Atkins 9e, modified)",2.5(a),T1,"w against 200 Torr, and reversibly, ΔV = 3.3 dm3",(a) −88 J; (b) −167 J,"matches (−88 J, −167 J)",
+"1st-Law exercise sheet (Atkins 9e, modified)",2.6(a),T1,"w, q, ΔU, ΔH for condensing 1 mol steam at 100 °C",q = ΔH = −40.66 kJ; w = +3.10 kJ; ΔU = −37.55 kJ,matches (−37.55 kJ),
+"1st-Law exercise sheet (Atkins 9e, modified)",2.9(a),T1,"final T, reversible adiabatic 1.0 → 3.0 dm3 from 273.15 K",T = 131 K,matches (131 K),
+"1st-Law exercise sheet (Atkins 9e, modified)",2.10(a),T1,"w, reversible adiabatic 500 cm3 → 3.00 dm3 from 27.0 °C",T2 = 179 K; w = −194 J,matches (−194 J),Reused word for word in CA1 AY22/23 (30 marks).
+"1st-Law exercise sheet (Atkins 9e, modified)",2.11(a),T1,"final p, reversible adiabatic doubling of V from 57.4 kPa (γ = 1.4)",p = 22 kPa (21.8 kPa),matches (22 kPa),
+"1st-Law exercise sheet (Atkins 9e, modified)",2.12(a),T1,"Cp,m and Cv,m from heat supplied and ΔT","Cp,m = 29.9 J K−1 mol−1; Cv,m = 21.6 J K−1 mol−1","matches to 2 sf (30, 22)","The solution rounds Cv,m to 22; to 3 sf it is 21.6."
+"1st-Law exercise sheet (Atkins 9e, modified)",2.13(a),T1,"q, w, ΔU, ΔH for heating O2 at constant p",q = ΔH = +2.2 kJ; w = −0.62 kJ; ΔU = +1.6 kJ,matches (w not written in the solution),
+"1st-Law exercise sheet (Atkins 9e, modified)",2.14(a),T1,"q, w, ΔT, ΔU, ΔH, final p: adiabatic against 600 Torr, V × 3",q = 0; w = ΔU = −3.20 kJ; ΔT = −38.0 K; ΔH = −4.46 kJ; final p = 129 kPa,"matches, but the solution never computes the final pressure","Final pressure = nRT2/V2 with T2 = 232 K; it is not 600 Torr, because the expansion is irreversible."
+"1st-Law exercise sheet (Atkins 9e, modified)",2.15(a),T1,"final V, T and w; reversible adiabatic 3.25 → 2.50 atm",V = 9.44 dm3; T = 288 K; w = −465 J,"V and T match (9.44 dm3, 288 K); the solution never computes w",Reused word for word in CA1 AY23/24 (30 marks).
+"1st-Law exercise sheet (Atkins 9e, modified)",2.18(a),T4 (thermochemistry),ΔcH of ethylbenzene from ΔfH values,−4564.7 kJ mol−1,final value matches,Typo in the solution's working: −395.51 for −393.51; its final number is right.
+"1st-Law exercise sheet (Atkins 9e, modified)",2.19(a),T4 (thermochemistry),ΔfH of cyclopropane; ΔH of isomerisation to propene,ΔfH = +53.0 kJ mol−1; ΔisomH = −32.6 kJ mol−1,"matches (53, −33)",
+"1st-Law exercise sheet (Atkins 9e, modified)",2.22(a),T4 (thermochemistry),ΔfH of H3NSO2 from its decomposition enthalpy,−383 kJ mol−1,matches,
+"1st-Law exercise sheet (Atkins 9e, modified)",2.23(a),T4 (thermochemistry),ΔrH of 4HCl + O2 → 2Cl2 + 2H2O; ΔfH of HCl and H2O(g),"ΔrH = −114.40 kJ mol−1; ΔfH(HCl) = −92.31; ΔfH(H2O,g) = −241.82 kJ mol−1",matches (the solution also gives ΔrU = −111.92),
+"2nd-Law exercise sheet (Atkins 9e, modified)",3.1(a),T2,ΔS of an iron block receiving 25 kJ reversibly at 0 °C and 100 °C,91.5 J K−1; 67.0 J K−1,no solution given,
+"2nd-Law exercise sheet (Atkins 9e, modified)",3.2(a),T2,Sm of Ne at 500 K at constant volume,152.67 J K−1 mol−1,no solution given,"Uses Cv,m = Cp,m − R, because the sample is at constant volume."
+"2nd-Law exercise sheet (Atkins 9e, modified)",3.3(a),T2,"ΔS for 25 °C, 1 atm → 125 °C, 5 atm; is a negative value forbidden?","ΔS = −22.1 J K−1; negative, but that does not forbid it: spontaneity needs ΔS_total, so the surroundings count too.",no solution given,
+"2nd-Law exercise sheet (Atkins 9e, modified)",3.4(a),T1/T2,"q, w, ΔU, ΔH, ΔS; reversible adiabatic compression 200 → 250 K",q = 0; w = ΔU = +4.13 kJ; ΔH = +5.37 kJ; ΔS = 0,no solution given,
+"2nd-Law exercise sheet (Atkins 9e, modified)",3.6(a),T1/T2,"q, w, ΔU, ΔT, ΔS: adiabatic expansion against 1.0 atm, piston 20 cm",q = 0; w = ΔU = −20.3 J; ΔT = −0.352 K; ΔS = +0.60 J K−1,no solution given,ΔS from a reversible path between the same states: nCv ln(T2/T1) + nR ln(V2/V1).
+"2nd-Law exercise sheet (Atkins 9e, modified)",3.8(a),Gibbs (not in audited papers),ΔrS° of three reactions,(a) −386.14; (b) +92.64; (c) −153.09 J K−1 mol−1,no solution given,
+"2nd-Law exercise sheet (Atkins 9e, modified)",3.9(a),Gibbs (not in audited papers),ΔrG° from ΔrH° and ΔrS°,(a) −521.49; (b) +25.78; (c) −178.66 kJ mol−1,no solution given,
+"2nd-Law exercise sheet (Atkins 9e, modified)",3.10(a),Gibbs (not in audited papers),ΔrG° from ΔfG° values,(a) −522.08; (b) +25.78; (c) −178.6 kJ mol−1,no solution given,"Agrees with 3.9(a) to within rounding, which is the point of the pair."
+"2nd-Law exercise sheet (Atkins 9e, modified)",3.13(a),T2,"ΔS sys, surr, total for doubling V: reversible isothermal, free, reversible adiabatic","(a) +2.88, −2.88, 0; (b) +2.88, 0, +2.88; (c) 0, 0, 0 (J K−1)",no solution given,
+"2nd-Law exercise sheet (Atkins 9e, modified)",3.15(a),T5,Carnot efficiency of two steam engines,(a) 0.107; (b) 0.384,no solution given,
+Tutorial I – Gases,Q1,gas maths,partial derivatives of the ideal gas law,(a) −nRT/p²; (b) RT/p; (c) p/(nR); (d) V/(nR),no solution given,
+Tutorial I – Gases,Q2,T3,partial derivatives of the vdW equation (use reciprocals),"(∂p/∂Vm)T = −RT/(Vm−b)² + 2a/Vm³, so (a) is its reciprocal; (∂T/∂Vm)p = [p + a/Vm² − 2a(Vm−b)/Vm³]/R is (c), and (b) is its reciprocal; (d) (∂T/∂p)Vm = (Vm − b)/R",no solution given,
+Tutorial I – Gases,Q3,gas law,"volume of H2 from 100.0 g HCl at 47.5 °C, 1.02 atm",35.4 L,matches to rounding (35.3 L with M = 36.5),
+Tutorial I – Gases,Q4,T3,Boyle temperature of a vdW gas,T_B = a/(bR) (expand 1/(1 − b/Vm); set B = b − a/RT = 0),matches,
+Tutorial I – Gases,Q5,gas maths,show κ = (T/p)α for a perfect gas,"κ = 1/p and α = 1/T, so κ = (T/p)α",no solution given,
+Tutorial I – Gases,Q6,gas maths,(∂d/∂T)p for d = M/Vm,−MR/(pVm²) (equivalently −M/(TVm)),no solution given,
+Tutorial I – Gases,Q7,T3,"Berthelot p for NH3 at Vm = 22.41 L, 273.15 K; difference from ideal",p = 0.9954 atm; ideal 1.000 atm; difference −0.0048 atm (−0.48%),matches (0.995 atm),
+Tutorial II – 1st Law,Q1,T1,"w for 0.77 → 2.00 L at 35.0 °C: against 0.455 atm, and reversibly",(a) −57 J; (b) −81 J,no solution given,
+Tutorial II – 1st Law,Q2,T1,"w, q, ΔU, ΔH: steam heated 35 K while expanding 2.00 → 8.00 L against 0.985 atm",Likely intended: w = −599 J; q = ΔH = nCpΔT = +472 J; ΔU = q + w = −127 J,no solution given,"The data are not self-consistent: the gas's own pressure is about 6 atm at the start, so the heat is not nCpΔT. For a perfect gas, ΔU = nCvΔT = +355 J and ΔH = +472 J whatever the path; then q = ΔU − w = +954 J. Ask which the tutor wants."
+Tutorial II – 1st Law,Q3,T6,dU and dH in terms of dp and dV,dU = (∂U/∂p)V dp + (∂U/∂V)p dV; dH = (∂H/∂p)V dp + (∂H/∂V)p dV,no solution given,
+Tutorial II – 1st Law,Q4,T1,"ΔU of 480 L of air cooled 22 → 4 °C (Cv,m = 12.47)",n = 19.8 mol; ΔU = −4.45 kJ,no solution given,
+Tutorial II – 1st Law,Q5,T1,work done by 1 mol water freezing at 0 °C,ΔV = +1.57 mL; w = −0.16 J at 1 bar (−0.16 J at 1 atm): the system does a tiny amount of work,no solution given,
+Tutorial II – 1st Law,Q6,T1,"w, q, ΔU, ΔH for burning 1.20 g benzoic acid in air (31,723 J released)","q = ΔH = −31.72 kJ (constant pressure); Δn(gas) = −0.5 per mol, so w = +12.2 J; ΔU = −31711 J",no solution given,Assumes liquid water as product.
+Tutorial II – 1st Law,Q7,T1/T3,work for reversible isothermal expansion of a vdW gas,w = −nRT ln[(V2 − nb)/(V1 − nb)] − an²(1/V2 − 1/V1). The b term means more work is done by the gas than for a perfect gas (repulsions); the a term means less (attractions hold the gas back).,no solution given,
+Tutorial II – 1st Law,Q8,T4,ΔrH at 450 °C for N2 + 3H2 → 2NH3 with T-dependent Cp,ΔrH(298) = −91.64 kJ mol−1; ∫ΔCp dT = −15.4 kJ mol−1; ΔrH(723 K) = −107.0 kJ mol−1,no solution given,ΔCp = −62.40 + 0.05760T + (−1.180e−05)T² J K−1 mol−1.
+Tutorial III – 2nd Law,Q1,T2,"ΔS of CHCl3 heated 273 → 300 K with Cp,m = 91.47 + 0.075T",10.65 J K−1,no solution given,
+Tutorial III – 2nd Law,Q2,T2,"q, w, ΔU, ΔH, ΔS, ΔS_sur, ΔS_tot: 3.00 → 1.00 atm at 27 °C, reversible and against 1.00 atm","(a) w = −2740 J, q = +2740 J, ΔS = +9.13, ΔS_sur = −9.13, ΔS_tot = 0; (b) w = −1660 J, q = +1660 J, ΔS = +9.13, ΔS_sur = −5.54, ΔS_tot = +3.59 J K−1; ΔU = ΔH = 0 in both",no solution given,
+Tutorial III – 2nd Law,Q3,T4/T2,ΔrH° and ΔrS° at 298 and 398 K for CO2 + H2 → CO + H2O(g),"298 K: ΔrH = +41.16 kJ mol−1, ΔrS = +42.08 J K−1 mol−1; 398 K: ΔrH = +40.84 kJ mol−1, ΔrS = +41.15 J K−1 mol−1",no solution given,
+Tutorial III – 2nd Law,Q6,Gibbs (not in audited papers),"equilibrium partial pressures and ΔrG°, ΔrG; K = 4.00 at 120 °C","x/(1 − x) = 2, so p(AcOH) = p(EtOH) = 0.667 bar and p(ester) = p(water) = 0.333 bar; ΔrG° = −4.53 kJ mol−1; ΔrG = 0 at equilibrium",no solution given,
+Tutorial III – 2nd Law,"Q4, Q5, Q7, Q8",—,derivations and two equilibrium items,Not computed: the text layer lost the symbols and data these need (Q7 needs ΔrH° or another K; Q8's given value is garbled). Check the sheet.,no solution given,

@@ -1,0 +1,12 @@
+{
+  "note": "Assessment dates. null = not known yet (semester not started). Mocks are scheduled 7 days before each date once it is set (decision 5). Last year's timing is a hint only, from modules/<code>/notes.md.",
+  "mockDaysBefore": 7,
+  "assessments": [
+    {"module": "CM2031", "id": "CA1", "date": null, "lastYear": "week 5 (9 Feb 2026), Ito, 1 h, 20 marks"},
+    {"module": "CM2031", "id": "CA2", "date": null, "lastYear": "7 Apr 2026, Qiao L1-6; format changes yearly, confirm in week 8"},
+    {"module": "CM2031", "id": "final", "date": null, "lastYear": "2 h, 100 marks"},
+    {"module": "CM2041", "id": "CA1", "date": null, "lastYear": null},
+    {"module": "CM2041", "id": "CA2", "date": null, "lastYear": null},
+    {"module": "CM2041", "id": "final", "date": null, "lastYear": null}
+  ]
+}

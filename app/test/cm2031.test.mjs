@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { mergePacks } from '../src/store.js';
+import { sessionPick } from '../src/plan.js';
+
+const pack = JSON.parse(readFileSync(new URL('../content/cm2031.json', import.meta.url)));
+const mod = pack.modules[0];
+const chunkKeys = new Set(mod.chunks.map(c => `${mod.code}/${c.id}`));
+const lex = new Map(pack.lexicon.map(e => [e.id, e]));
+
+test('every item points at a real chunk and lexicon entry, with a unique id', () => {
+  const ids = new Set();
+  for (const it of pack.items) {
+    assert.ok(!ids.has(it.id), `duplicate item ${it.id}`); ids.add(it.id);
+    assert.ok(chunkKeys.has(it.chunk), `${it.id}: unknown chunk ${it.chunk}`);
+    assert.ok(lex.has(it.entry), `${it.id}: unknown entry ${it.entry}`);
+    assert.equal(it.type, 'self');
+    assert.ok(it.rubric?.length >= 1, `${it.id}: no rubric`);
+    assert.ok(it.prompt && it.answer, `${it.id}: prompt or answer missing`);
+    assert.equal(lex.get(it.entry).chunk, it.chunk, `${it.id}: item and entry sit in different chunks`);
+  }
+});
+
+test('every scheme reference resolves to an entry with drawn molecules', () => {
+  const refs = pack.items.flatMap(it => [...`${it.prompt}${it.answer}`.matchAll(/<x-scheme e="([^"]+)"/g)].map(m => m[1]));
+  assert.ok(refs.length > 200);
+  for (const id of refs) {
+    const e = lex.get(id);
+    assert.ok(e?.r?.length && e?.p?.length, `${id}: scheme without reactants or products`);
+    for (const smi of [...e.r, ...e.p]) assert.match(pack.molecules[smi] || '', /^<svg class="mol" viewBox="0 0 [\d.]+ [\d.]+"/, `${id}: no drawing for ${smi}`);
+  }
+});
+
+test('course-vs-textbook notes are complete and say how strong the course evidence is', () => {
+  const notes = pack.lexicon.flatMap(e => (e.differs || []).map(d => ({ id: e.id, ...d })));
+  assert.ok(notes.length >= 8);
+  for (const d of notes) {
+    assert.ok(['notes', 'key', 'script'].includes(d.basis), `${d.id}: basis ${d.basis}`);
+    for (const k of ['source', 'course', 'textbook', 'use']) assert.ok(d[k], `${d.id}: ${k} missing`);
+  }
+});
+
+test('chunk marks come from the audit and every chunk with entries has drills', () => {
+  assert.equal(mod.chunks.length, 25);
+  assert.ok(mod.chunks.every(c => c.marks > 0 && /^[IQ]\d+$/.test(c.id)));
+  for (const c of mod.chunks) {
+    const key = `${mod.code}/${c.id}`;
+    if (pack.lexicon.some(e => e.chunk === key)) assert.ok(pack.items.some(i => i.chunk === key), `${key} has entries but no drills`);
+  }
+});
+
+test('mergePacks carries the lexicon, molecules and area names alongside another module', () => {
+  const other = { name: 'x', modules: [{ code: 'CM2041', chunks: [{ id: 'T1', name: 't', marks: 1 }] }], items: [] };
+  const c = mergePacks([other, pack]);
+  assert.equal(c.modules.length, 2);
+  assert.equal(c.lexicon.length, pack.lexicon.length);
+  assert.equal(Object.keys(c.molecules).length, Object.keys(pack.molecules).length);
+  assert.equal(c.modules.find(m => m.code === 'CM2031').areas.I, 'Ito: Topics 1–6');
+});
+
+test('the scheduler can pick a CM2031 drill', () => {
+  const c = mergePacks([pack]);
+  const pick = sessionPick(c, [], { code: 'CM2031' }, { picks: [] });
+  assert.ok(pick && pick.item.chunk.startsWith('CM2031/'));
+});

@@ -1,0 +1,712 @@
+{
+ "format": "y2s2-content/1",
+ "name": "CM2041 starter pack",
+ "note": "Chunk list and marks from the CM2041 audit (6 papers, 650 marks). Items are Claude-written; two follow lecture examples from the Chapter 2 notes, with Claude-written solutions. No past-paper text.",
+ "modules": [
+  {
+   "code": "CM2041",
+   "name": "Physical chemistry: thermodynamics, kinetics, surfaces",
+   "chunks": [
+    {
+     "id": "T1",
+     "name": "First-law bookkeeping",
+     "marks": 88,
+     "kind": "computation",
+     "blurb": "Work, heat, ΔU and ΔH for each leg of a process: reversible and irreversible, isothermal and adiabatic. The heaviest CM2041 chunk. CA1 reused a first-law tutorial exercise word for word in two of the audited years.",
+     "short": "First|law"
+    },
+    {
+     "id": "T2",
+     "name": "Entropy of processes",
+     "marks": 43,
+     "kind": "computation",
+     "blurb": "ΔS for heating, isothermal expansion, phase transitions, heat transfer between bodies, and two-chamber systems. The finals add versions not taught directly.",
+     "short": "Entropy"
+    },
+    {
+     "id": "T3",
+     "name": "Real gases: van der Waals to virial",
+     "marks": 55,
+     "kind": "derivation",
+     "blurb": "From the van der Waals equation to the virial series: Z, B = b − a/RT, and the Boyle temperature. In the CAs these are tutorial items with the numbers changed.",
+     "short": "Real|gases"
+    },
+    {
+     "id": "T4",
+     "name": "Kirchhoff's law",
+     "marks": 35,
+     "kind": "computation",
+     "blurb": "ΔrH° at a new temperature from ΔrCp°. Tutorial items with the numbers changed. The usual slip is J against kJ.",
+     "short": "Kirchhoff"
+    },
+    {
+     "id": "T5",
+     "name": "Cycle efficiency",
+     "marks": 14,
+     "kind": "transfer",
+     "blurb": "Efficiency of a heat-engine cycle, built from its legs. Seen only in a final, applied to a cycle that wasn't taught.",
+     "short": "Cycles"
+    },
+    {
+     "id": "T6",
+     "name": "Thermodynamics explanations",
+     "marks": 65,
+     "kind": "explanation",
+     "blurb": "Short explanations: state against path functions, what a and b mean, why real-gas pressure differs, internal energy and molecular structure. The expected answers are short and textbook-shaped.",
+     "short": "Thermo|explain"
+    },
+    {
+     "id": "K1",
+     "name": "Integrated rate laws and half-lives",
+     "marks": 46,
+     "kind": "computation",
+     "blurb": "Integrated rate laws and half-lives for zero, first and second order. These formulas are not printed on the paper.",
+     "short": "Rate|laws"
+    },
+    {
+     "id": "K2",
+     "name": "Reaction order from data",
+     "marks": 48,
+     "kind": "data",
+     "blurb": "Order and rate constant from data: initial rates, half-life trends, linear plots. A fixed CA2 slot.",
+     "short": "Order|from data"
+    },
+    {
+     "id": "K3",
+     "name": "Pressure stoichiometry at constant V",
+     "marks": 20,
+     "kind": "computation",
+     "blurb": "Partial and total pressures as a gas-phase reaction runs at constant volume.",
+     "short": "Pressure|stoich."
+    },
+    {
+     "id": "K4",
+     "name": "Single-intermediate steady state",
+     "marks": 43,
+     "kind": "derivation",
+     "blurb": "The steady-state approximation for one intermediate, then its limiting cases.",
+     "short": "Steady|state"
+    },
+    {
+     "id": "K5",
+     "name": "Radical chains by steady state",
+     "marks": 67,
+     "kind": "derivation",
+     "blurb": "Radical chain mechanisms by the steady-state approximation, the largest kinetics chunk and a CA2 slot every audited year. Adding the radical steady-state equations gives initiation rate = termination rate.",
+     "short": "Radical|chains"
+    },
+    {
+     "id": "K6",
+     "name": "Enzyme kinetics",
+     "marks": 50,
+     "kind": "derivation",
+     "blurb": "Michaelis–Menten kinetics and competitive inhibition, including Lineweaver–Burk plots. A fixed CA2 slot.",
+     "short": "Enzymes"
+    },
+    {
+     "id": "K7",
+     "name": "Consecutive reactions: maximum [B]",
+     "marks": 16,
+     "kind": "derivation",
+     "blurb": "A → B → C: concentration profiles and the time at which [B] peaks.",
+     "short": "A→B→C"
+    },
+    {
+     "id": "S1",
+     "name": "Young's equation and surface tension",
+     "marks": 20,
+     "kind": "computation",
+     "blurb": "Young's equation and surface-tension force balances. Young's equation is not printed on the paper.",
+     "short": "Young"
+    },
+    {
+     "id": "S2",
+     "name": "Charge–dipole and dipole–dipole derivations",
+     "marks": 10,
+     "kind": "derivation",
+     "blurb": "Charge–dipole and dipole–dipole interaction energies: the only Chapter 3 derivations the lecturer says may be examined.",
+     "short": "Dipoles"
+    },
+    {
+     "id": "S3",
+     "name": "Interaction power laws",
+     "marks": 15,
+     "kind": "explanation",
+     "blurb": "Power laws of intermolecular interactions, read off a graph, and where London forces come from.",
+     "short": "Power|laws"
+    },
+    {
+     "id": "S4",
+     "name": "Surfaces recall",
+     "marks": 15,
+     "kind": "recall",
+     "blurb": "Recall: the Stern and diffuse layers, the Langmuir isotherm sketch, why droplets are spherical.",
+     "short": "Surfaces"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "k1-first-order-time",
+   "chunk": "CM2041/K1",
+   "type": "numeric",
+   "gen": "firstOrderTime",
+   "marks": 3,
+   "sf": 3,
+   "unit": "s",
+   "prompt": "A reaction is first order in A, with $k = {=k}\\un{s^{-1}}$. How long does $\\conc{A}$ take to fall to {pct}% of its initial value?",
+   "hint": "Integrated first-order law: $\\ln\\dfrac{\\conc{A}_0}{\\conc{A}} = kt$.",
+   "worked": "$$\\ln\\frac{\\conc{A}_0}{\\conc{A}} = kt \\quad\\Rightarrow\\quad t = \\frac{\\ln {=ratio}}{k} = \\frac{{=ln}}{{=k}\\un{s^{-1}}}$$ So $t$ = <b>{ans} s</b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k1-second-order-conc",
+   "chunk": "CM2041/K1",
+   "type": "numeric",
+   "gen": "secondOrderConc",
+   "marks": 3,
+   "sf": 3,
+   "unit": "mol dm<sup>−3</sup>",
+   "prompt": "For $-\\dfrac{\\dd\\conc{A}}{\\dd t} = k\\conc{A}^2$ with $k = {=k}\\un{dm^3\\,mol^{-1}\\,s^{-1}}$ and $\\conc{A}_0 = {=A0}\\un{mol\\,dm^{-3}}$, find $\\conc{A}$ after {t} s.",
+   "hint": "Second-order integrated law: $\\dfrac{1}{\\conc{A}} = \\dfrac{1}{\\conc{A}_0} + kt$.",
+   "worked": "$$\\frac{1}{\\conc{A}} = \\frac{1}{\\conc{A}_0} + kt = {=inv0} + {=k} \\times {=t} = {=inv}\\un{dm^3\\,mol^{-1}}$$ So $\\conc{A}$ = <b>{ans} mol dm<sup>−3</sup></b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k1-half-lives",
+   "chunk": "CM2041/K1",
+   "type": "self",
+   "marks": 3,
+   "prompt": "For $-\\dfrac{\\dd\\conc{A}}{\\dd t} = k\\conc{A}^n$, write the half-life for $n = 0$, 1 and 2. Which one doesn't depend on $\\conc{A}_0$?",
+   "hint": "Set $\\conc{A} = \\conc{A}_0/2$ in each integrated law.",
+   "answer": "$$\\begin{aligned} n &= 0: & t_{1/2} &= \\frac{\\conc{A}_0}{2k} \\\\ n &= 1: & t_{1/2} &= \\frac{\\ln 2}{k} \\\\ n &= 2: & t_{1/2} &= \\frac{1}{k\\conc{A}_0} \\end{aligned}$$ Only the first-order half-life is independent of $\\conc{A}_0$.",
+   "rubric": [
+    "Zero order",
+    "First order, and that it is independent of $\\conc{A}_0$",
+    "Second order"
+   ],
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k2-order-from-rates",
+   "chunk": "CM2041/K2",
+   "type": "numeric",
+   "gen": "orderFromRates",
+   "marks": 2,
+   "unit": "",
+   "prompt": "With every other concentration held fixed, raising $\\conc{A}$ from {c1} to {c2} mol dm<sup>−3</sup> changes the initial rate from {v1} to {v2} (× 10<sup>−5</sup> mol dm<sup>−3</sup> s<sup>−1</sup>). What is the order in A?",
+   "hint": "$\\dfrac{v_2}{v_1} = \\left(\\dfrac{\\conc{A}_2}{\\conc{A}_1}\\right)^{\\!n}$; take logs.",
+   "worked": "$$n = \\frac{\\ln(v_2/v_1)}{\\ln(\\conc{A}_2/\\conc{A}_1)} = \\frac{\\ln({=v2}/{=v1})}{\\ln({=c2}/{=c1})}$$ So $n$ = <b>{ans}</b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k4-ssa-preequilibrium",
+   "chunk": "CM2041/K4",
+   "type": "self",
+   "marks": 6,
+   "prompt": "For $\\mathrm{A} \\rightleftharpoons \\mathrm{I}$ ($k_1$, $k_{-1}$), then $\\mathrm{I} \\to \\mathrm{P}$ ($k_2$): apply the steady-state approximation to I, derive $\\dd\\conc{P}/\\dd t$, and give its form when $k_2 \\gg k_{-1}$ and when $k_2 \\ll k_{-1}$.",
+   "hint": "Write $\\dd\\conc{I}/\\dd t$ with every term that makes or uses I, then set it to zero.",
+   "answer": "$$\\frac{\\dd\\conc{I}}{\\dd t} = k_1\\conc{A} - k_{-1}\\conc{I} - k_2\\conc{I} = 0 \\quad\\Rightarrow\\quad \\conc{I} = \\frac{k_1\\conc{A}}{k_{-1} + k_2}$$ $$\\frac{\\dd\\conc{P}}{\\dd t} = k_2\\conc{I} = \\frac{k_1 k_2\\conc{A}}{k_{-1} + k_2}$$ When $k_2 \\gg k_{-1}$: rate $= k_1\\conc{A}$ (formation of I limits). When $k_2 \\ll k_{-1}$: rate $= \\dfrac{k_1}{k_{-1}}\\,k_2\\conc{A} = Kk_2\\conc{A}$ (pre-equilibrium).",
+   "rubric": [
+    "$\\dd\\conc{I}/\\dd t$ with all three terms, set to zero",
+    "$\\conc{I}$ solved",
+    "Rate law",
+    "Both limiting cases, each interpreted"
+   ],
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k6-mm-competitive",
+   "chunk": "CM2041/K6",
+   "type": "numeric",
+   "gen": "mmInhibited",
+   "marks": 3,
+   "sf": 3,
+   "unit": "μmol dm<sup>−3</sup> s<sup>−1</sup>",
+   "prompt": "An enzyme has $V_\\mathrm{max} = {=Vmax}$ μmol dm<sup>−3</sup> s<sup>−1</sup> and $K_\\mathrm{M} = {=Km}\\un{mmol\\,dm^{-3}}$. A competitive inhibitor is present at $\\conc{I} = {=I}\\un{mmol\\,dm^{-3}}$ with $K_\\mathrm{I} = {=Ki}\\un{mmol\\,dm^{-3}}$. Find the initial rate at $\\conc{S} = {=S}\\un{mmol\\,dm^{-3}}$.",
+   "hint": "A competitive inhibitor scales $K_\\mathrm{M}$ by $(1 + \\conc{I}/K_\\mathrm{I})$ and leaves $V_\\mathrm{max}$ alone.",
+   "worked": "$$K_\\mathrm{M}^\\mathrm{app} = {=Km}\\left(1 + \\frac{{=I}}{{=Ki}}\\right) = {=Kapp}\\un{mmol\\,dm^{-3}}$$ $$v = \\frac{V_\\mathrm{max}\\conc{S}}{K_\\mathrm{M}^\\mathrm{app} + \\conc{S}}$$ So $v$ = <b>{ans} μmol dm<sup>−3</sup> s<sup>−1</sup></b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k6-lineweaver-competitive",
+   "chunk": "CM2041/K6",
+   "type": "self",
+   "marks": 2,
+   "prompt": "On a Lineweaver–Burk plot, what does a competitive inhibitor change, and what does it leave unchanged?",
+   "answer": "The intercept $1/V_\\mathrm{max}$ is unchanged. The slope $K_\\mathrm{M}/V_\\mathrm{max}$ is multiplied by $(1 + \\conc{I}/K_\\mathrm{I})$, so the lines meet on the $1/v$ axis.",
+   "rubric": [
+    "Intercept unchanged",
+    "Slope increased by $(1 + \\conc{I}/K_\\mathrm{I})$"
+   ],
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k7-consecutive-tmax",
+   "chunk": "CM2041/K7",
+   "type": "numeric",
+   "gen": "consecutiveTmax",
+   "marks": 3,
+   "sf": 3,
+   "unit": "s",
+   "prompt": "For $\\mathrm{A} \\to \\mathrm{B} \\to \\mathrm{C}$ with first-order constants $k_1 = {=k1}\\un{s^{-1}}$ and $k_2 = {=k2}\\un{s^{-1}}$, when is $\\conc{B}$ at its maximum?",
+   "hint": "Differentiate $\\conc{B}(t)$ and set it to zero.",
+   "worked": "$$t_\\mathrm{max} = \\frac{\\ln(k_1/k_2)}{k_1 - k_2} = \\frac{{=lnr}}{{=k1} - {=k2}}$$ So $t_\\mathrm{max}$ = <b>{ans} s</b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "t1-rev-adiabatic-work",
+   "chunk": "CM2041/T1",
+   "type": "numeric",
+   "gen": "revAdiabaticWork",
+   "marks": 4,
+   "sf": 3,
+   "unit": "kJ",
+   "prompt": "{n} mol of a monatomic perfect gas ($C_{V,\\mathrm{m}} = \\tfrac{3}{2}R$) at {T1} K is compressed reversibly and adiabatically from {V1} dm<sup>3</sup> to {V2} dm<sup>3</sup>. Find the work done on the gas.",
+   "hint": "$T_2 = T_1\\left(\\dfrac{V_1}{V_2}\\right)^{R/C_{V,\\mathrm{m}}}$; with $q = 0$, $w = \\Delta U$.",
+   "worked": "$$T_2 = {=T1} \\times \\left(\\frac{{=V1}}{{=V2}}\\right)^{2/3} = {=T2}\\un{K}$$ With $q = 0$: $$w = \\Delta U = nC_{V,\\mathrm{m}}(T_2 - T_1) = {=n} \\times {=Cv} \\times ({=T2} - {=T1})\\un{J}$$ So $w$ = <b>{ans} kJ</b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "t2-isothermal-entropy",
+   "chunk": "CM2041/T2",
+   "type": "numeric",
+   "gen": "isothermalEntropy",
+   "marks": 2,
+   "sf": 3,
+   "unit": "J K<sup>−1</sup>",
+   "prompt": "{n} mol of a perfect gas expands isothermally and reversibly from {V1} dm<sup>3</sup> to {f} times that volume. Find $\\Delta S$ of the gas.",
+   "hint": "$\\Delta S = nR\\ln(V_2/V_1)$.",
+   "worked": "$$\\Delta S = nR\\ln\\frac{V_2}{V_1} = {=n} \\times 8.314 \\times \\ln {=f}$$ So $\\Delta S$ = <b>{ans} J K<sup>−1</sup></b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "t3-vdw-virial",
+   "chunk": "CM2041/T3",
+   "type": "self",
+   "marks": 6,
+   "prompt": "Starting from the van der Waals equation, show that the second virial coefficient is $B = b - a/RT$, and derive the Boyle temperature.",
+   "hint": "Write $Z = pV_\\mathrm{m}/RT$, then expand $1/(1 - b/V_\\mathrm{m})$ for large $V_\\mathrm{m}$.",
+   "answer": "$$p = \\frac{RT}{V_\\mathrm{m} - b} - \\frac{a}{V_\\mathrm{m}^2} \\quad\\Rightarrow\\quad Z = \\frac{1}{1 - b/V_\\mathrm{m}} - \\frac{a}{RTV_\\mathrm{m}}$$ For large $V_\\mathrm{m}$, $1/(1 - x) \\approx 1 + x + x^2 + \\cdots$, so $$Z \\approx 1 + \\left(b - \\frac{a}{RT}\\right)\\frac{1}{V_\\mathrm{m}} + \\frac{b^2}{V_\\mathrm{m}^2} + \\cdots$$ Comparing with $Z = 1 + B/V_\\mathrm{m} + \\cdots$ gives $B = b - a/RT$. Boyle temperature: $B = 0$, so $T_\\mathrm{B} = a/Rb$.",
+   "rubric": [
+    "$Z$ written from the vdW equation",
+    "Series expansion stated",
+    "$B$ identified",
+    "$B = 0$ gives $T_\\mathrm{B} = a/Rb$"
+   ],
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "t4-kirchhoff",
+   "chunk": "CM2041/T4",
+   "type": "numeric",
+   "gen": "kirchhoff",
+   "marks": 3,
+   "sf": 4,
+   "unit": "kJ mol<sup>−1</sup>",
+   "prompt": "$\\Delta_\\mathrm{r}H^\\circ(298.15\\un{K}) = {=dH}\\un{kJ\\,mol^{-1}}$, and $\\Delta_\\mathrm{r}C_p^\\circ = {=dCp}\\un{J\\,K^{-1}\\,mol^{-1}}$, taken as constant. Find $\\Delta_\\mathrm{r}H^\\circ$ at {T2} K.",
+   "hint": "Kirchhoff: $\\Delta_\\mathrm{r}H^\\circ(T_2) = \\Delta_\\mathrm{r}H^\\circ(T_1) + \\Delta_\\mathrm{r}C_p^\\circ\\,(T_2 - T_1)$. Watch J against kJ.",
+   "worked": "$\\Delta T = {=dT}\\un{K}$, and $\\Delta_\\mathrm{r}C_p^\\circ\\,\\Delta T = {=corr}\\un{kJ\\,mol^{-1}}$. $$\\Delta_\\mathrm{r}H^\\circ = {=dH} + ({=corr})$$ So $\\Delta_\\mathrm{r}H^\\circ$ = <b>{ans} kJ mol<sup>−1</sup></b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "t6-state-path",
+   "chunk": "CM2041/T6",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Explain why internal energy is a state function while work is not. Give one example that shows the difference.",
+   "answer": "$U$ depends only on the state of the system, so $\\Delta U$ between two states is the same whatever route connects them. $w$ (and $q$) depend on the route. Example: a perfect gas expanding isothermally between the same two volumes has $\\Delta U = 0$ both reversibly and into a vacuum, but $w = -nRT\\ln(V_2/V_1)$ for the first and $w = 0$ for the second.",
+   "rubric": [
+    "State function defined",
+    "Work depends on path",
+    "A concrete example with two routes"
+   ],
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "s1-young-angle",
+   "chunk": "CM2041/S1",
+   "type": "numeric",
+   "gen": "young",
+   "marks": 3,
+   "sf": 3,
+   "unit": "°",
+   "prompt": "A liquid sits on a solid with $\\gamma_\\mathrm{SV} = {=gsv}\\un{mN\\,m^{-1}}$, $\\gamma_\\mathrm{SL} = {=gsl}\\un{mN\\,m^{-1}}$ and $\\gamma_\\mathrm{LV} = {=glv}\\un{mN\\,m^{-1}}$. Find the contact angle.",
+   "hint": "Young: $\\gamma_\\mathrm{SV} = \\gamma_\\mathrm{SL} + \\gamma_\\mathrm{LV}\\cos\\theta$. The paper doesn't print it.",
+   "worked": "$$\\cos\\theta = \\frac{\\gamma_\\mathrm{SV} - \\gamma_\\mathrm{SL}}{\\gamma_\\mathrm{LV}} = \\frac{{=gsv} - {=gsl}}{{=glv}} = {=cos}$$ So $\\theta$ = <b>{ans}°</b>.",
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "s4-spherical-droplets",
+   "chunk": "CM2041/S4",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Why are small liquid droplets spherical?",
+   "answer": "Surface tension makes surface area cost free energy, so the droplet minimises its area at fixed volume. A sphere has the smallest area for a given volume. For small droplets, surface forces outweigh gravity.",
+   "rubric": [
+    "Surface energy is minimised",
+    "A sphere has minimum area for its volume"
+   ],
+   "source": "Claude-written practice item",
+   "author": "claude"
+  },
+  {
+   "id": "k3-a2b-rate-constant",
+   "chunk": "CM2041/K3",
+   "type": "numeric",
+   "gen": "pressureA2B",
+   "marks": 4,
+   "sf": 3,
+   "unit": "s<sup>−1</sup>",
+   "prompt": "$\\mathrm{A(g)} \\to 2\\mathrm{B(g)}$ is first order and runs in a sealed vessel of fixed volume. The vessel starts with pure A at {p0} kPa; after {t} s the total pressure is {pt} kPa. Find the rate constant.",
+   "hint": "Each A that reacts adds one molecule, so $p_\\mathrm{total} = p_0 + (p_0 - p_\\mathrm{A})$. Then $\\ln(p_0/p_\\mathrm{A}) = kt$.",
+   "worked": "$$p_\\mathrm{A} = 2p_0 - p_\\mathrm{total} = {=pA}\\un{kPa}$$ $$k = \\frac{\\ln(p_0/p_\\mathrm{A})}{t} = \\frac{\\ln {=ratio}}{{=t}\\un{s}}$$ So $k$ = <b>{ans} s<sup>−1</sup></b>.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k3-peroxide-total",
+   "chunk": "CM2041/K3",
+   "type": "numeric",
+   "gen": "pressurePeroxide",
+   "marks": 3,
+   "sf": 3,
+   "unit": "kPa",
+   "prompt": "Di-<i>tert</i>-butyl peroxide decomposes by first-order kinetics in a vessel of fixed volume: $$\\mathrm{(CH_3)_3COOC(CH_3)_3(g)} \\to 2\\mathrm{(CH_3)_2CO(g)} + \\mathrm{C_2H_6(g)}$$ with $k = {=k}\\un{s^{-1}}$. The vessel starts with the pure peroxide at {p0} kPa. What is the total pressure after {t} s?",
+   "hint": "Each peroxide molecule that reacts is replaced by three, so $p_\\mathrm{total} = p_\\mathrm{A} + 3(p_0 - p_\\mathrm{A}) = 3p_0 - 2p_\\mathrm{A}$.",
+   "worked": "$$p_\\mathrm{A} = p_0\\,\\mathrm{e}^{-kt} = {=pA}\\un{kPa}$$ $$p_\\mathrm{total} = 3p_0 - 2p_\\mathrm{A}$$ So $p_\\mathrm{total}$ = <b>{ans} kPa</b>.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k3-total-pressure-law",
+   "chunk": "CM2041/K3",
+   "type": "self",
+   "marks": 3,
+   "prompt": "For the first-order gas reaction $\\mathrm{A(g)} \\to 3\\mathrm{B(g)}$ at constant volume, starting from pure A at $p_0$, express the total pressure as a function of time.",
+   "hint": "Write $p_\\mathrm{A}$ from the integrated law, then $p_\\mathrm{B}$ from the stoichiometry, and add.",
+   "answer": "$$p_\\mathrm{A} = p_0\\,\\mathrm{e}^{-kt}$$ Each A that reacts makes three B, so $p_\\mathrm{B} = 3(p_0 - p_\\mathrm{A})$. Then $$p_\\mathrm{total} = p_\\mathrm{A} + p_\\mathrm{B} = 3p_0 - 2p_\\mathrm{A} = p_0\\left(3 - 2\\,\\mathrm{e}^{-kt}\\right)$$",
+   "rubric": [
+    "$p_\\mathrm{A}$ from the integrated first-order law",
+    "$p_\\mathrm{B}$ from the stoichiometry",
+    "Sum simplified to $p_0(3 - 2\\,\\mathrm{e}^{-kt})$"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k5-halogenation-rate",
+   "chunk": "CM2041/K5",
+   "type": "numeric",
+   "gen": "chainHalogenation",
+   "marks": 3,
+   "sf": 3,
+   "unit": "mol dm<sup>−3</sup> s<sup>−1</sup>",
+   "prompt": "For the bromination chain from lectures, $$\\begin{aligned} \\mathrm{Br_2} &\\to 2\\mathrm{Br}\\rad && k_1 \\\\ \\mathrm{Br}\\rad + \\mathrm{RH} &\\to \\mathrm{R}\\rad + \\mathrm{HBr} && k_2 \\\\ \\mathrm{R}\\rad + \\mathrm{Br_2} &\\to \\mathrm{RBr} + \\mathrm{Br}\\rad && k_3 \\\\ 2\\mathrm{Br}\\rad &\\to \\mathrm{Br_2} && k_4 \\end{aligned}$$ with $k_1 = {=k1}\\un{s^{-1}}$, $k_2 = {=k2}\\un{dm^3\\,mol^{-1}\\,s^{-1}}$ and $k_4 = {=k4}\\un{dm^3\\,mol^{-1}\\,s^{-1}}$. Find the rate of consumption of RH when $\\conc{Br_2} = {=Br2}\\un{mol\\,dm^{-3}}$ and $\\conc{RH} = {=RH}\\un{mol\\,dm^{-3}}$.",
+   "hint": "Adding the steady-state equations for Br• and R• gives $2k_1\\conc{Br_2} = 2k_4\\conc{Br\\rad}^2$.",
+   "worked": "$$\\conc{Br\\rad} = \\left(\\frac{k_1\\conc{Br_2}}{k_4}\\right)^{1/2} = {=Br}\\un{mol\\,dm^{-3}}$$ $$-\\frac{\\dd\\conc{RH}}{\\dd t} = k_2\\conc{Br\\rad}\\conc{RH}$$ So the rate is <b>{ans} mol dm<sup>−3</sup> s<sup>−1</sup></b>.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k5-rice-herzfeld-rate",
+   "chunk": "CM2041/K5",
+   "type": "numeric",
+   "gen": "chainRiceHerzfeld",
+   "marks": 3,
+   "sf": 3,
+   "unit": "mol dm<sup>−3</sup> s<sup>−1</sup>",
+   "prompt": "In the Rice–Herzfeld mechanism for $\\mathrm{CH_3CHO} \\to \\mathrm{CH_4} + \\mathrm{CO}$, $$\\begin{aligned} \\mathrm{CH_3CHO} &\\to \\mathrm{CH_3}\\rad + \\mathrm{CHO}\\rad && k_1 \\\\ \\mathrm{CH_3}\\rad + \\mathrm{CH_3CHO} &\\to \\mathrm{CH_4} + \\mathrm{CH_2CHO}\\rad && k_2 \\\\ \\mathrm{CH_2CHO}\\rad &\\to \\mathrm{CO} + \\mathrm{CH_3}\\rad && k_3 \\\\ 2\\mathrm{CH_3}\\rad &\\to \\mathrm{C_2H_6} && k_4 \\end{aligned}$$ the termination step has rate $k_4\\conc{CH_3\\rad}^2$; $k_1 = {=k1}\\un{s^{-1}}$, $k_2 = {=k2}\\un{dm^3\\,mol^{-1}\\,s^{-1}}$ and $k_4 = {=k4}\\un{dm^3\\,mol^{-1}\\,s^{-1}}$. Find $\\dd\\conc{CH_4}/\\dd t$ when $\\conc{CH_3CHO} = {=A}\\un{mol\\,dm^{-3}}$.",
+   "hint": "Initiation makes one CH<sub>3</sub>•; termination removes two. Add the two steady-state equations.",
+   "worked": "Adding the steady-state equations for CH<sub>3</sub>• and CH<sub>2</sub>CHO• gives $$k_1\\conc{CH_3CHO} = 2k_4\\conc{CH_3\\rad}^2 \\quad\\Rightarrow\\quad \\conc{CH_3\\rad} = {=CH3}\\un{mol\\,dm^{-3}}$$ $$\\frac{\\dd\\conc{CH_4}}{\\dd t} = k_2\\conc{CH_3\\rad}\\conc{CH_3CHO}$$ So the rate is <b>{ans} mol dm<sup>−3</sup> s<sup>−1</sup></b>. The 2 matters: initiation makes one CH<sub>3</sub>• but termination removes two.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k5-chlorination-derive",
+   "chunk": "CM2041/K5",
+   "type": "self",
+   "marks": 8,
+   "prompt": "Methane chlorination: $$\\begin{aligned} \\mathrm{Cl_2} &\\to 2\\mathrm{Cl}\\rad && k_1 \\\\ \\mathrm{Cl}\\rad + \\mathrm{CH_4} &\\to \\mathrm{CH_3}\\rad + \\mathrm{HCl} && k_2 \\\\ \\mathrm{CH_3}\\rad + \\mathrm{Cl_2} &\\to \\mathrm{CH_3Cl} + \\mathrm{Cl}\\rad && k_3 \\\\ 2\\mathrm{Cl}\\rad &\\to \\mathrm{Cl_2} && k_4 \\end{aligned}$$ Using the steady-state approximation, derive the rate of consumption of CH<sub>4</sub>.",
+   "hint": "Write the rate from the step that uses CH<sub>4</sub>, then the steady-state equations for both radicals, counting radicals made or used in each step.",
+   "answer": "$$-\\frac{\\dd\\conc{CH_4}}{\\dd t} = k_2\\conc{Cl\\rad}\\conc{CH_4}$$ Steady state: $$\\begin{aligned} \\frac{\\dd\\conc{Cl\\rad}}{\\dd t} &= 2k_1\\conc{Cl_2} - k_2\\conc{Cl\\rad}\\conc{CH_4} \\\\ &\\quad + k_3\\conc{CH_3\\rad}\\conc{Cl_2} - 2k_4\\conc{Cl\\rad}^2 = 0 \\\\ \\frac{\\dd\\conc{CH_3\\rad}}{\\dd t} &= k_2\\conc{Cl\\rad}\\conc{CH_4} - k_3\\conc{CH_3\\rad}\\conc{Cl_2} = 0 \\end{aligned}$$ Adding them: $2k_1\\conc{Cl_2} = 2k_4\\conc{Cl\\rad}^2$, so $\\conc{Cl\\rad} = (k_1\\conc{Cl_2}/k_4)^{1/2}$. Hence $$-\\frac{\\dd\\conc{CH_4}}{\\dd t} = k_2\\left(\\frac{k_1}{k_4}\\right)^{1/2}\\conc{Cl_2}^{1/2}\\conc{CH_4}$$ First order in CH<sub>4</sub>, half order in Cl<sub>2</sub>.",
+   "rubric": [
+    "Rate written from the step that consumes CH<sub>4</sub>",
+    "Steady-state equation for Cl• with $2k_1$ and $2k_4$",
+    "Steady-state equation for CH<sub>3</sub>•",
+    "Adding them: initiation = termination",
+    "$\\conc{Cl\\rad}$ solved and substituted"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k5-rice-herzfeld-derive",
+   "chunk": "CM2041/K5",
+   "type": "self",
+   "marks": 8,
+   "author": "lecture",
+   "source": "Chapter 2 notes, Example 4 (solution Claude-written)",
+   "prompt": "The thermal decomposition of acetaldehyde follows the Rice–Herzfeld mechanism: $$\\begin{aligned} \\mathrm{CH_3CHO} &\\to \\mathrm{CH_3}\\rad + \\mathrm{CHO}\\rad && k_1 \\\\ \\mathrm{CH_3}\\rad + \\mathrm{CH_3CHO} &\\to \\mathrm{CH_4} + \\mathrm{CH_2CHO}\\rad && k_2 \\\\ \\mathrm{CH_2CHO}\\rad &\\to \\mathrm{CO} + \\mathrm{CH_3}\\rad && k_3 \\\\ 2\\mathrm{CH_3}\\rad &\\to \\mathrm{C_2H_6} && k_4 \\end{aligned}$$ Determine the rate law for $\\dd\\conc{CH_4}/\\dd t$.",
+   "hint": "Apply the steady-state approximation to CH<sub>3</sub>• and CH<sub>2</sub>CHO•, then add the two equations.",
+   "answer": "$$\\frac{\\dd\\conc{CH_4}}{\\dd t} = k_2\\conc{CH_3\\rad}\\conc{CH_3CHO}$$ Steady state: $$\\begin{aligned} \\frac{\\dd\\conc{CH_3\\rad}}{\\dd t} &= k_1\\conc{CH_3CHO} - k_2\\conc{CH_3\\rad}\\conc{CH_3CHO} \\\\ &\\quad + k_3\\conc{CH_2CHO\\rad} - 2k_4\\conc{CH_3\\rad}^2 = 0 \\\\ \\frac{\\dd\\conc{CH_2CHO\\rad}}{\\dd t} &= k_2\\conc{CH_3\\rad}\\conc{CH_3CHO} - k_3\\conc{CH_2CHO\\rad} = 0 \\end{aligned}$$ Adding: $k_1\\conc{CH_3CHO} = 2k_4\\conc{CH_3\\rad}^2$, so $\\conc{CH_3\\rad} = \\left(\\dfrac{k_1}{2k_4}\\right)^{1/2}\\conc{CH_3CHO}^{1/2}$. Hence $$\\frac{\\dd\\conc{CH_4}}{\\dd t} = k_2\\left(\\frac{k_1}{2k_4}\\right)^{1/2}\\conc{CH_3CHO}^{3/2}$$ Order 3/2.",
+   "rubric": [
+    "Rate from the CH<sub>4</sub>-forming step",
+    "Steady-state equation for CH<sub>3</sub>• (one made at initiation, two removed at termination)",
+    "Steady-state equation for CH<sub>2</sub>CHO•",
+    "Adding them and solving for $\\conc{CH_3\\rad}$",
+    "Rate law with the factor 2 and order 3/2"
+   ]
+  },
+  {
+   "id": "k5-hbr-derive",
+   "chunk": "CM2041/K5",
+   "type": "self",
+   "marks": 10,
+   "author": "lecture",
+   "source": "Chapter 2 notes, Example 5 (solution Claude-written)",
+   "prompt": "For $\\mathrm{H_2} + \\mathrm{Br_2} \\to 2\\mathrm{HBr}$: $$\\begin{aligned} \\mathrm{Br_2} &\\to 2\\mathrm{Br}\\rad && k_1 \\\\ \\mathrm{Br}\\rad + \\mathrm{H_2} &\\to \\mathrm{HBr} + \\mathrm{H}\\rad && k_2 \\\\ \\mathrm{H}\\rad + \\mathrm{Br_2} &\\to \\mathrm{HBr} + \\mathrm{Br}\\rad && k_3 \\\\ \\mathrm{HBr} + \\mathrm{H}\\rad &\\to \\mathrm{H_2} + \\mathrm{Br}\\rad && k_4 \\text{ (retardation)} \\\\ 2\\mathrm{Br}\\rad &\\to \\mathrm{Br_2} && k_5 \\end{aligned}$$ Show that $$\\text{rate} = \\frac{1}{2}\\frac{\\dd\\conc{HBr}}{\\dd t} = \\frac{k\\conc{H_2}\\conc{Br_2}^{1/2}}{1 + m\\conc{HBr}/\\conc{Br_2}}$$ and find $k$ and $m$.",
+   "hint": "After $\\conc{Br\\rad}$ and $\\conc{H\\rad}$, use the H• steady-state equation to simplify $\\dd\\conc{HBr}/\\dd t$ to $2k_3\\conc{H\\rad}\\conc{Br_2}$.",
+   "answer": "$$\\frac{\\dd\\conc{HBr}}{\\dd t} = k_2\\conc{Br\\rad}\\conc{H_2} + k_3\\conc{H\\rad}\\conc{Br_2} - k_4\\conc{HBr}\\conc{H\\rad}$$ Steady state for H•: $$k_2\\conc{Br\\rad}\\conc{H_2} - k_3\\conc{H\\rad}\\conc{Br_2} - k_4\\conc{HBr}\\conc{H\\rad} = 0$$ For Br•: $$\\begin{aligned} &2k_1\\conc{Br_2} - k_2\\conc{Br\\rad}\\conc{H_2} + k_3\\conc{H\\rad}\\conc{Br_2} \\\\ &\\quad + k_4\\conc{HBr}\\conc{H\\rad} - 2k_5\\conc{Br\\rad}^2 = 0 \\end{aligned}$$ Adding: $\\conc{Br\\rad} = (k_1\\conc{Br_2}/k_5)^{1/2}$. From the H• equation, $$\\conc{H\\rad} = \\frac{k_2\\conc{Br\\rad}\\conc{H_2}}{k_3\\conc{Br_2} + k_4\\conc{HBr}}$$ and $\\dd\\conc{HBr}/\\dd t = 2k_3\\conc{H\\rad}\\conc{Br_2}$. So $$\\text{rate} = \\frac{k_2(k_1/k_5)^{1/2}\\conc{H_2}\\conc{Br_2}^{1/2}}{1 + (k_4/k_3)\\conc{HBr}/\\conc{Br_2}}$$ with $k = k_2(k_1/k_5)^{1/2}$ and $m = k_4/k_3$.",
+   "rubric": [
+    "$\\dd\\conc{HBr}/\\dd t$ with all three steps that make or use HBr",
+    "Steady-state equations for H• and Br•",
+    "$\\conc{Br\\rad}$ from adding them",
+    "$\\conc{H\\rad}$ solved",
+    "$\\dd\\conc{HBr}/\\dd t$ simplified to $2k_3\\conc{H\\rad}\\conc{Br_2}$",
+    "$k$ and $m$ identified"
+   ]
+  },
+  {
+   "id": "k5-init-equals-term",
+   "chunk": "CM2041/K5",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Why does adding the steady-state equations of all the chain carriers leave rate of initiation = rate of termination?",
+   "answer": "Each propagation step uses up one chain carrier and makes another, so its terms appear once with + and once with − across the carriers' equations and cancel in the sum. Only initiation (which creates carriers, e.g. $2k_1\\conc{Br_2}$) and termination (which destroys them, e.g. $2k_4\\conc{Br\\rad}^2$) are left, and they must balance.",
+   "rubric": [
+    "Propagation conserves the number of carriers",
+    "Its terms cancel in the sum",
+    "What is left: initiation = termination, with the factors of 2"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "k5-termination-by-r",
+   "chunk": "CM2041/K5",
+   "type": "self",
+   "marks": 8,
+   "prompt": "In the bromination chain from lectures, suppose termination is $2\\mathrm{R}\\rad \\to \\mathrm{R_2}\\ (k_4)$ instead of $2\\mathrm{Br}\\rad \\to \\mathrm{Br_2}$. Derive the rate of formation of RBr and its order in RH.",
+   "hint": "Same method: the new termination term goes in the R• equation. Adding the two steady-state equations now gives $\\conc{R\\rad}$.",
+   "answer": "Steady state: $$\\begin{aligned} \\frac{\\dd\\conc{Br\\rad}}{\\dd t} &= 2k_1\\conc{Br_2} - k_2\\conc{Br\\rad}\\conc{RH} + k_3\\conc{R\\rad}\\conc{Br_2} = 0 \\\\ \\frac{\\dd\\conc{R\\rad}}{\\dd t} &= k_2\\conc{Br\\rad}\\conc{RH} - k_3\\conc{R\\rad}\\conc{Br_2} - 2k_4\\conc{R\\rad}^2 = 0 \\end{aligned}$$ Adding: $2k_1\\conc{Br_2} = 2k_4\\conc{R\\rad}^2$, so $\\conc{R\\rad} = (k_1\\conc{Br_2}/k_4)^{1/2}$. Then $$\\frac{\\dd\\conc{RBr}}{\\dd t} = k_3\\conc{R\\rad}\\conc{Br_2} = k_3\\left(\\frac{k_1}{k_4}\\right)^{1/2}\\conc{Br_2}^{3/2}$$ Zero order in RH and 3/2 order in Br<sub>2</sub>. (The rate of RH consumption, $2k_1\\conc{Br_2} + k_3(k_1/k_4)^{1/2}\\conc{Br_2}^{3/2}$, reduces to the same expression when chains are long.)",
+   "rubric": [
+    "Both steady-state equations with the new termination term",
+    "Adding them gives $\\conc{R\\rad}$",
+    "$\\dd\\conc{RBr}/\\dd t$ from the step that forms RBr",
+    "Orders: zero in RH, 3/2 in Br<sub>2</sub>"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "t5-carnot-max-work",
+   "chunk": "CM2041/T5",
+   "type": "numeric",
+   "gen": "carnotWork",
+   "marks": 2,
+   "sf": 3,
+   "unit": "J",
+   "prompt": "A reversible heat engine absorbs {qh} J from a hot source at {Th} K and rejects heat to a cold sink at {Tc} K. What is the maximum work it can do?",
+   "hint": "$\\eta = 1 - T_\\mathrm{c}/T_\\mathrm{h}$, and the work done is $\\eta q_\\mathrm{h}$.",
+   "worked": "$$\\eta = 1 - \\frac{T_\\mathrm{c}}{T_\\mathrm{h}} = 1 - \\frac{{=Tc}}{{=Th}} = {=eta}$$ The work done is $\\eta q_\\mathrm{h} = {=eta} \\times {=qh}\\un{J}$ = <b>{ans} J</b>.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "t5-carnot-irreversible",
+   "chunk": "CM2041/T5",
+   "type": "numeric",
+   "gen": "carnotIrreversible",
+   "marks": 6,
+   "sf": 3,
+   "unit": "",
+   "prompt": "{n} mol of a perfect gas runs a Carnot cycle between {Th} K and {Tc} K. The isothermal expansion at {Th} K, from {VA} dm<sup>3</sup> to {VB} dm<sup>3</sup>, is done irreversibly against a constant external pressure equal to the gas's final pressure. The other three steps are reversible. Find the efficiency of the cycle, as a fraction.",
+   "hint": "Step 1: $w = -p_\\mathrm{ex}\\Delta V$ and $q_\\mathrm{h} = -w$. The two adiabats' works cancel, and the reversible compression at $T_\\mathrm{c}$ has $V_\\mathrm{C}/V_\\mathrm{D} = V_\\mathrm{B}/V_\\mathrm{A}$.",
+   "worked": "$$q_\\mathrm{h} = p_\\mathrm{B}(V_\\mathrm{B} - V_\\mathrm{A}) = nRT_\\mathrm{h}\\left(1 - \\frac{V_\\mathrm{A}}{V_\\mathrm{B}}\\right) = {=qh}\\un{J}$$ Work done on the gas in the reversible compression at $T_\\mathrm{c}$: $$nRT_\\mathrm{c}\\ln\\frac{V_\\mathrm{B}}{V_\\mathrm{A}} = {=wc}\\un{J}$$ Net work done by the gas: ${=qh} - {=wc} = {=wnet}\\un{J}$. So $\\eta = {=wnet}/{=qh}$ = <b>{ans}</b>, below the reversible value of {etaRev}.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "t5-otto-efficiency",
+   "chunk": "CM2041/T5",
+   "type": "numeric",
+   "gen": "ottoEfficiency",
+   "marks": 2,
+   "sf": 3,
+   "unit": "",
+   "prompt": "An Otto cycle (adiabatic compression, heating at constant volume, adiabatic expansion, cooling at constant volume) runs on air treated as a perfect gas with $\\gamma = 1.40$. The compression ratio $V_\\mathrm{max}/V_\\mathrm{min}$ is {r}. Find its efficiency, as a fraction.",
+   "hint": "Heat enters and leaves only on the constant-volume legs. On the adiabats, $TV^{\\gamma-1}$ is constant.",
+   "worked": "$$\\eta = 1 - \\left(\\frac{V_\\mathrm{min}}{V_\\mathrm{max}}\\right)^{\\gamma-1} = 1 - {{=r}}^{-0.40}$$ So $\\eta$ = <b>{ans}</b>.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "t5-otto-derive",
+   "chunk": "CM2041/T5",
+   "type": "self",
+   "marks": 8,
+   "prompt": "An Otto cycle for a perfect gas with constant $C_V$: A→B adiabatic compression from $V_1$ to $V_2$; B→C heating at constant volume; C→D adiabatic expansion back to $V_1$; D→A cooling at constant volume. Show that its efficiency is $\\eta = 1 - r^{1-\\gamma}$, where $r = V_1/V_2$.",
+   "hint": "Find which legs exchange heat, write $q$ for each, then use the adiabats to relate the four temperatures.",
+   "answer": "Heat flows only on the constant-volume legs: $q_\\mathrm{h} = C_V(T_\\mathrm{C} - T_\\mathrm{B})$ and $q_\\mathrm{c} = C_V(T_\\mathrm{A} - T_\\mathrm{D})$. So $$\\eta = 1 + \\frac{q_\\mathrm{c}}{q_\\mathrm{h}} = 1 - \\frac{T_\\mathrm{D} - T_\\mathrm{A}}{T_\\mathrm{C} - T_\\mathrm{B}}$$ On the adiabats $TV^{\\gamma-1}$ is constant, so $T_\\mathrm{B} = T_\\mathrm{A}r^{\\gamma-1}$ and $T_\\mathrm{C} = T_\\mathrm{D}r^{\\gamma-1}$. Then $T_\\mathrm{C} - T_\\mathrm{B} = r^{\\gamma-1}(T_\\mathrm{D} - T_\\mathrm{A})$, and $$\\eta = 1 - r^{1-\\gamma}$$",
+   "rubric": [
+    "Heat flows only on the two constant-volume legs",
+    "$q = C_V\\Delta T$ on each",
+    "$\\eta$ written from the four temperatures",
+    "Adiabats relate $T_\\mathrm{B}$, $T_\\mathrm{C}$ to $T_\\mathrm{A}$, $T_\\mathrm{D}$",
+    "$\\eta = 1 - r^{1-\\gamma}$"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s2-charge-dipole-energy",
+   "chunk": "CM2041/S2",
+   "type": "numeric",
+   "gen": "chargeDipole",
+   "marks": 3,
+   "sf": 3,
+   "unit": "kJ mol<sup>−1</sup>",
+   "prompt": "A polar molecule with dipole moment {mu} D points along the line to an ion of charge $+{=z}e$, with its negative end nearer the ion. The ion is {r} nm from the centre of the dipole, in a vacuum. Using the point-dipole result, find the interaction energy per mole of such pairs. ($1\\,\\mathrm{D} = {3.336 \\times 10^{-30}}\\un{C\\,m}$; $e = {1.602 \\times 10^{-19}}\\un{C}$; $\\varepsilon_0 = {8.854 \\times 10^{-12}}\\un{C^2\\,J^{-1}\\,m^{-1}}$; $N_\\mathrm{A} = {6.022 \\times 10^{23}}\\un{mol^{-1}}$)",
+   "hint": "$V = -\\dfrac{\\mu q}{4\\pi\\varepsilon_0 r^2}$ per pair, in SI units. Then multiply by $N_\\mathrm{A}$.",
+   "worked": "$\\mu = {=muSI}\\un{C\\,m}$ and $q = {=q}\\un{C}$. $$V = -\\frac{\\mu q}{4\\pi\\varepsilon_0 r^2} = {=Vj}\\un{J}$$ per pair; multiplying by $N_\\mathrm{A}$ gives <b>{ans} kJ mol<sup>−1</sup></b>.",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s2-charge-dipole-derive",
+   "chunk": "CM2041/S2",
+   "type": "self",
+   "marks": 6,
+   "prompt": "A dipole ($+q_1$ and $-q_1$, separated by $l$) lies on a line with a point charge $q_2$, a distance $r$ from the dipole's centre on the side of $-q_1$. Show that for $r \\gg l$, $V = -\\dfrac{\\mu_1 q_2}{4\\pi\\varepsilon r^2}$.",
+   "hint": "Two charge–charge terms. Factor out $1/r$, set $x = l/2r$ and expand $1/(1 \\pm x)$.",
+   "answer": "$$\\begin{aligned} V &= \\frac{1}{4\\pi\\varepsilon}\\left[\\frac{q_1q_2}{r + l/2} - \\frac{q_1q_2}{r - l/2}\\right] \\\\ &= \\frac{q_1q_2}{4\\pi\\varepsilon r}\\left[\\frac{1}{1 + x} - \\frac{1}{1 - x}\\right], \\qquad x = \\frac{l}{2r} \\end{aligned}$$ For $x \\ll 1$, $\\dfrac{1}{1 + x} \\approx 1 - x + x^2$ and $\\dfrac{1}{1 - x} \\approx 1 + x + x^2$, so the bracket $\\approx -2x$. Then $$V \\approx -\\frac{2xq_1q_2}{4\\pi\\varepsilon r} = -\\frac{q_1q_2l}{4\\pi\\varepsilon r^2} = -\\frac{\\mu_1q_2}{4\\pi\\varepsilon r^2}$$ with $\\mu_1 = q_1l$.",
+   "rubric": [
+    "Both charge–charge terms with the right distances and signs",
+    "$1/r$ factored out and $x = l/2r$",
+    "Expansions of $1/(1 \\pm x)$",
+    "Leading term $-2x$",
+    "Result with $\\mu_1 = q_1l$, falling as $1/r^2$"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s2-dipole-dipole-derive",
+   "chunk": "CM2041/S2",
+   "type": "self",
+   "marks": 8,
+   "prompt": "Two dipoles lie head to tail on one line: $+q_1$ and $-q_1$ separated by $l$, then $+q_2$ and $-q_2$ separated by $\\alpha l$, with centres a distance $r$ apart. Show that for $r \\gg l$, $V = -\\dfrac{\\mu_1\\mu_2}{2\\pi\\varepsilon r^3}$.",
+   "hint": "Four charge pairs. With $x = l/r$, expand each to second order; the zero- and first-order terms cancel.",
+   "answer": "$$\\begin{aligned} V = \\frac{q_1q_2}{4\\pi\\varepsilon}\\biggl[ &-\\frac{1}{r + (1+\\alpha)l/2} + \\frac{1}{r + (1-\\alpha)l/2} \\\\ &+ \\frac{1}{r - (1-\\alpha)l/2} - \\frac{1}{r - (1+\\alpha)l/2}\\biggr] \\end{aligned}$$ With $x = l/r$, expand each term using $\\dfrac{1}{1 \\pm bx} \\approx 1 \\mp bx + b^2x^2$. The zero- and first-order terms cancel, leaving $$V \\approx -\\frac{q_1q_2}{4\\pi\\varepsilon r}\\cdot 2\\alpha x^2 = -\\frac{q_1q_2\\alpha l^2}{2\\pi\\varepsilon r^3} = -\\frac{\\mu_1\\mu_2}{2\\pi\\varepsilon r^3}$$ with $\\mu_1 = q_1l$ and $\\mu_2 = q_2\\alpha l$. It falls as $1/r^3$ because the charges of both dipoles appear to merge at large $r$.",
+   "rubric": [
+    "All four charge pairs with correct signs and distances",
+    "Expansion to second order in $x = l/r$",
+    "Zero- and first-order terms cancel",
+    "Result with $\\mu_1 = q_1l$ and $\\mu_2 = q_2\\alpha l$",
+    "Why it falls as $1/r^3$"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s2-dipole-reversed",
+   "chunk": "CM2041/S2",
+   "type": "self",
+   "marks": 4,
+   "prompt": "In the head-to-tail arrangement, reverse the second dipole so the charges read $+q_1$, $-q_1$, $-q_2$, $+q_2$. What is $V$ for $r \\gg l$, and is the interaction attractive or repulsive?",
+   "answer": "Reversing the second dipole flips the sign of every cross term, so $V = +\\dfrac{\\mu_1\\mu_2}{2\\pi\\varepsilon r^3}$: repulsive, because the two negative ends now face each other.",
+   "rubric": [
+    "Every term changes sign",
+    "$V = +\\mu_1\\mu_2/(2\\pi\\varepsilon r^3)$",
+    "Repulsive, with the reason"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s3-power-law-n",
+   "chunk": "CM2041/S3",
+   "type": "numeric",
+   "gen": "powerLaw",
+   "marks": 3,
+   "unit": "",
+   "prompt": "For a pair of molecules, the interaction energy is −{V1} kJ mol<sup>−1</sup> at {r1} nm and −{V2} kJ mol<sup>−1</sup> at {r2} nm. Assuming $V \\propto -1/r^n$, find $n$, then name the interaction.",
+   "hint": "$V_1/V_2 = (r_2/r_1)^n$; take logs.",
+   "worked": "$$n = \\frac{\\ln(V_1/V_2)}{\\ln(r_2/r_1)} = \\frac{{=lnV}}{{=lnr}}$$ So $n$ = <b>{ans}</b>. From the lecture summary: $1/r$ is charge–charge, $1/r^2$ charge–dipole, $1/r^3$ dipole–dipole in a solid, and $1/r^6$ van der Waals (rotating dipoles, dipole–induced dipole, London).",
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s3-charge-dipole-why",
+   "chunk": "CM2041/S3",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Why does the interaction between a charge and a dipole fall off as $1/r^2$ rather than $1/r$?",
+   "answer": "A dipole is two opposite charges. Seen from a distant charge they are at nearly the same distance, so their two contributions nearly cancel: the dipole's charges appear to merge as $r$ grows. The surviving difference carries an extra factor of $l/r$, so $V$ falls as $1/r^2$ rather than $1/r$.",
+   "rubric": [
+    "The dipole is two opposite partial charges",
+    "Their contributions nearly cancel at large $r$",
+    "The extra factor $l/r$ gives $1/r^2$"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s3-london-origin",
+   "chunk": "CM2041/S3",
+   "type": "self",
+   "marks": 4,
+   "prompt": "Explain how two xenon atoms, with no charge and no permanent dipole, attract each other, and how the attraction depends on distance.",
+   "answer": "Electron motion gives one atom an instantaneous dipole. It polarises the neighbour and induces a dipole there; the two fluctuate together with opposite partial charges close, so on average they attract. This dispersion (London) interaction acts even between non-polar species, and varies as $1/r^6$: a van der Waals interaction.",
+   "rubric": [
+    "Instantaneous dipole from electron motion",
+    "It induces a correlated dipole in the neighbour",
+    "Net attraction, even for non-polar species",
+    "$1/r^6$ dependence"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  },
+  {
+   "id": "s3-keesom-temperature",
+   "chunk": "CM2041/S3",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Why is the average interaction between freely rotating polar molecules weaker at higher temperature?",
+   "answer": "With completely free rotation the interaction would average to zero. Lower-energy orientations are slightly favoured, so the average is a weak attraction. More thermal motion at higher $T$ randomises the orientations, so the average $$\\langle V\\rangle = -\\frac{2\\mu_1^2\\mu_2^2}{3(4\\pi\\varepsilon_0)^2kTr^6}$$ falls as $1/T$.",
+   "rubric": [
+    "Free rotation alone averages to zero",
+    "Lower-energy orientations are slightly favoured",
+    "Higher $T$ randomises orientations, so $V \\propto 1/T$"
+   ],
+   "author": "claude",
+   "source": "Claude-written practice item"
+  }
+ ]
+}

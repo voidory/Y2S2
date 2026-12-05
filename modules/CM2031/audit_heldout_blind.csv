@@ -1,0 +1,50 @@
+paper,q,marks,type,skill,form,given,lecturer
+CA1 AY25/26,1(1) A,1,predict,org.sn1,routine,none,Ito
+CA1 AY25/26,1(1) B,1,predict,org.elimination,routine,none,Ito
+CA1 AY25/26,1(2) C,1,predict,org.alkene-addition,routine,none,Ito
+CA1 AY25/26,1(3) D,1,predict,org.snar,routine,none,Ito
+CA1 AY25/26,1(4) E,1,predict,org.sni,variant,none,Ito
+CA1 AY25/26,1(4) F,1,predict,org.sn2,variant,none,Ito
+CA1 AY25/26,2(1),2,explain,org.organometallic,variant,none,Ito
+CA1 AY25/26,2(2),3,predict,org.organometallic,twisted,none,Ito
+CA1 AY25/26,3(1),2,recall,org.aromaticity,variant,none,Ito
+CA1 AY25/26,3(2),2,explain,org.aromaticity,routine,none,Ito
+CA1 AY25/26,4,5,propose,org.synthesis,routine,none,Ito
+CA2 AY24/25,1(1) box 1,1,predict,org.organometallic,routine,none,Qiao
+CA2 AY24/25,1(1) box 2,1,predict,org.organometallic,routine,none,Qiao
+CA2 AY24/25,1(1) box 3,1,predict,org.michael-robinson,variant,none,Qiao
+CA2 AY24/25,1(1) box 4,1,predict,org.michael-robinson,routine,none,Qiao
+CA2 AY24/25,1(2) box 1,1,predict,org.carbonyl-misc,variant,none,Qiao
+CA2 AY24/25,1(2) box 2,1,predict,org.carbonyl-misc,variant,none,Qiao
+CA2 AY24/25,1(2) box 3,1,predict,org.enolate-alkylation,routine,none,Qiao
+CA2 AY24/25,1(3) box 1,1,predict,org.aldol-claisen,variant,none,Qiao
+CA2 AY24/25,1(3) box 2,1,predict,org.aldol-claisen,variant,none,Qiao
+CA2 AY24/25,1(3) box 3,1,predict,org.enolate-alkylation,routine,none,Qiao
+CA2 AY24/25,2(a),2,explain,org.acid-base-rank,variant,none,Qiao
+CA2 AY24/25,2(b),2,explain,org.acid-base-rank,variant,none,Qiao
+CA2 AY24/25,3 box A,1,predict,org.carbonyl-misc,routine,none,Qiao
+CA2 AY24/25,3 box B,1,predict,org.oxidation,routine,none,Qiao
+CA2 AY24/25,3 mechanism,4,mechanism,org.oxidation,routine,none,Qiao
+final AY24/25,1(1) A,4,predict,org.diazonium,variant,none,Ito
+final AY24/25,1(1) B,4,predict,org.diazonium,variant,none,Ito
+final AY24/25,1(2) C,4,predict,org.sni,routine,none,Ito
+final AY24/25,1(2) D,4,predict,org.sni,routine,none,Ito
+final AY24/25,1(3) E,4,predict,org.reduction,routine,none,Ito
+final AY24/25,1(4) F,4,predict,org.alkene-addition,variant,none,Ito
+final AY24/25,1(5) G,4,predict,org.reduction,variant,none,Ito
+final AY24/25,1(6) H,4,predict,org.oxidation,routine,none,Ito
+final AY24/25,1(7) I,4,predict,org.carbonyl-misc,routine,none,Qiao
+final AY24/25,1(8) J,4,predict,org.organometallic,routine,none,Qiao
+final AY24/25,1(8) K,4,predict,org.carbonyl-misc,routine,none,Qiao
+final AY24/25,1(9) L,4,predict,org.michael-robinson,variant,none,Qiao
+final AY24/25,1(10) M,4,predict,org.enolate-alkylation,routine,none,Qiao
+final AY24/25,1(11) N,4,predict,org.michael-robinson,variant,none,Qiao
+final AY24/25,1(12) O,4,predict,org.radical,variant,none,Qiao
+final AY24/25,2,10,mechanism,org.oxidation,routine,hint,Ito
+final AY24/25,3,10,propose,org.synthesis,variant,none,Ito
+final AY24/25,4 box,2,predict,org.radical,variant,hint,Qiao
+final AY24/25,4 mechanism,8,mechanism,org.radical,variant,hint,Qiao
+final AY24/25,5(1) box 1,2,predict,org.aldol-claisen,variant,none,Qiao
+final AY24/25,5(1) box 2,2,predict,org.carbonyl-misc,variant,none,Qiao
+final AY24/25,5(1) box 3,2,predict,org.carbonyl-misc,variant,none,Qiao
+final AY24/25,5(2),4,explain,org.organometallic,routine,none,Qiao

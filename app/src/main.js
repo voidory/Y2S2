@@ -1,0 +1,55 @@
+// Wires the pages together: one click dispatcher over every page's actions, the global keys, and the router.
+
+import { rank } from './model.js';
+import { store } from './store.js';
+import { PAGES, app, closeMenu, currentModule, go, hooks, loadContent, menuOpen, nav, read, stage, stopTimer, ui } from './core.js';
+import { renderSession, sessionKey, sessionActions } from './session.js';
+import { homeKey, renderHome, homeActions } from './home.js';
+import { renderStats, statsActions } from './stats.js';
+import { renderFiles, renderLog, logActions } from './log.js';
+import { renderLexicon, lexiconActions } from './lexicon.js';
+import { renderChunk, chunkActions } from './chunk.js';
+import { EMBEDS, showEmbed } from './embed.js';
+
+const A = { ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions };
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (!el || el.closest('.menu') || el.disabled) return;
+  const fn = A[el.dataset.a];
+  if (fn) { e.preventDefault(); fn(el, e); }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || menuOpen()) return;
+  if (e.altKey) { if (/^Digit[1-5]$/.test(e.code)) { e.preventDefault(); go(PAGES[+e.code.slice(5) - 1]); } return; }
+  const typing = !!e.target.matches?.('input, textarea, select');
+  if (ui.page === 'session') { sessionKey(e, typing); return; }
+  if (typing) return;
+  if (/^[1-5]$/.test(e.key)) { go(PAGES[+e.key - 1]); return; }
+  if (ui.page === 'practise') homeKey(e);
+});
+
+const ALIAS = { '': 'practise', lattice: 'practise', chunks: 'practise', practice: 'session' };
+function route() {
+  closeMenu(); stopTimer();
+  const parts = location.hash.replace(/^#\/?/, '').split('/');
+  const r = ALIAS[parts[0]] ?? parts[0];
+  const known = [...PAGES, 'session', 'chunk', 'lexicon', 'files'];
+  ui.page = known.includes(r) ? r : 'practise';
+  ui.hover = null;
+  document.body.dataset.page = ui.page;
+  nav();
+  showEmbed(EMBEDS[ui.page] ? ui.page : null);
+  if (EMBEDS[ui.page]) return;
+  stage.scrollTop = 0; read.scrollTop = 0;
+  if (ui.page === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
+  if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
+  ({ practise: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles }[ui.page])();
+}
+hooks.route = route;
+
+window.addEventListener('hashchange', route);
+window.addEventListener('beforeunload', e => { if (!store.persistent && store.unsaved() > 0) { e.preventDefault(); e.returnValue = ''; } });
+
+(async () => { await loadContent(); route(); })();
