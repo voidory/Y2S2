@@ -70,8 +70,8 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Rule:** A small base gives mainly the more substituted alkene (Zaitsev). A bulky base (t-BuOK, LDA) removes the most accessible H and gives the less substituted alkene (Hofmann).
 - **Example** (t-BuOK): `CCC(C)(C)Br>>CCC(C)=C`
 - **Seen:** CA1 AY20/21 1(1)B, CA1 AY23/24 3
-- **Course ≠ textbook** (CA1 AY23/24 Q3; lecturer's answer key). Course: The key has t-BuONa give the more substituted (trisubstituted) alkene. Textbook: A bulky base gives mainly the less substituted (Hofmann) alkene. **Write:** The textbook rule. The key accepts any reasonable route.
-- **Course ≠ textbook** (CA1 AY20/21 1(1)B; lecturer's answer key). Course: The key gives only the alkene from t-BuBr with NaOH in water. Textbook: A tertiary halide with hydroxide in water gives a mixture of substitution and elimination. **Write:** Draw the alkene, as the key does.
+- **Course ≠ textbook** (CA1 AY23/24 Q3; lecturer's answer key). Course: The key has t-BuONa give the more substituted (trisubstituted) alkene. Textbook: A bulky base gives mainly the less substituted (Hofmann) alkene. (Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): elimination (E2) regioselectivity with bulky bases; substitution against elimination at tertiary carbon. Standard account; chapter and page not checked, as neither book is in Sources.) **Write:** The key's step (t-BuONa → the more substituted alkene). The key accepts any reasonable route.
+- **Course ≠ textbook** (CA1 AY20/21 1(1)B; lecturer's answer key). Course: The key gives only the alkene from t-BuBr with NaOH in water. Textbook: A tertiary halide with hydroxide in water gives a mixture of substitution and elimination. (Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): elimination (E2) regioselectivity with bulky bases; substitution against elimination at tertiary carbon. Standard account; chapter and page not checked, as neither book is in Sources.) **Write:** Draw the alkene, as the key does.
 
 ### E2 in rings: anti-periplanar — Strong base on a cyclohexyl halide
 `e2-antiperiplanar` · skill `org.elimination`
@@ -87,7 +87,7 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Rule:** E1 through a carbocation: the more substituted alkene, and rearrangement if a more stable cation is one shift away. 3° > 2° alcohols; 1° alcohols are poor substrates and tend to rearrange.
 - **Example** (H2SO4, heat): `CCC(C)(C)O>>CC=C(C)C`
 - **Seen:** CA1 AY22/23 3, CA1 AY23/24 3
-- **Course ≠ textbook** (CA1 AY23/24 Q3; lecturer's answer key). Course: The key dehydrates a primary alcohol (aq H2SO4) straight to the terminal alkene. Textbook: Primary alcohols dehydrate poorly, and the alkene rearranges towards the more substituted one. **Write:** A route that avoids this step. The key accepts any reasonable route.
+- **Course ≠ textbook** (CA1 AY23/24 Q3; lecturer's answer key). Course: The key dehydrates a primary alcohol (aq H2SO4) straight to the terminal alkene. Textbook: Primary alcohols dehydrate poorly, and the alkene rearranges towards the more substituted one. (Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): acid-catalysed dehydration of alcohols. Standard account; chapter and page not checked, as neither book is in Sources.) **Write:** The key's step (aq H2SO4 → the terminal alkene). The key accepts any reasonable route.
 
 ### N-alkylation — Alkyl halide with an amine or pyridine
 `n-alkylation` · skill `org.sn2`
@@ -214,10 +214,10 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 ### Friedel–Crafts acylation — RCOCl, AlCl3
 `fc-acylation` · skill `org.sear`
 - **Change:** Ar–H → Ar–COR
-- **Rule:** The acylium ion does not rearrange, and the ketone deactivates the ring, so it acylates once. It fails on strongly deactivated rings (NO2) and on anilines, whose N binds AlCl3. Acylate, then reduce (Clemmensen or Wolff–Kishner), to put on a straight-chain alkyl group.
+- **Rule:** The acylium ion does not rearrange, and the ketone deactivates the ring, so it acylates once. Acylate, then reduce (Clemmensen or Wolff–Kishner), to put on a straight-chain alkyl group. The course key (final AY22/23 Q5) acylates an aniline; the textbook says it fails on anilines and strongly deactivated rings (see ≠).
 - **Example** (AlCl3): `c1ccccc1.CC(=O)Cl>>CC(=O)c1ccccc1`
 - **Seen:** final AY20/21 1(b)E, final AY22/23 5
-- **Course ≠ textbook** (final AY22/23 Q5; lecturer's answer key). Course: The key acylates aniline directly. Textbook: Friedel–Crafts fails on anilines: the NH2 binds AlCl3 and deactivates the ring. **Write:** Acylate benzene first, reduce, then nitrate and reduce.
+- **Course ≠ textbook** (final AY22/23 Q5; lecturer's answer key). Course: The key acylates aniline directly. Textbook: Friedel–Crafts fails on anilines: the NH2 binds AlCl3 and deactivates the ring. (Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): Friedel–Crafts reactions and their limits. Standard account; chapter and page not checked, as neither book is in Sources.) **Write:** The key's route (acylate the aniline). Label it as the course answer.
 
 ### Side-chain oxidation — KMnO4 (or K2Cr2O7, H2SO4), heat
 `benzylic-oxidation` · skill `org.oxidation`
@@ -332,6 +332,8 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Change:** Alkene → alkyl bromide
 - **Rule:** Ionic: Markovnikov, Br on the more substituted carbon, via the more stable carbocation. With peroxides (radical chain), Br adds to the less substituted carbon.
 - **Example** (HBr): `CC=C>>CC(C)Br`
+- **Seen:** CA1 AY23/24 3
+- **Course ≠ textbook** (CA1 AY23/24 Q3; lecturer's answer key). Course: HBr on 3-methylbut-1-ene gives 2-bromo-3-methylbutane (no shift). Textbook: The secondary cation shifts H to the tertiary one, so 2-bromo-2-methylbutane is the main product. (Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): electrophilic addition of HX; carbocation rearrangement. Standard account; chapter and page not checked, as neither book is in Sources.) **Write:** The key's product, in that route. The key accepts any reasonable route.
 
 ### mCPBA epoxidation — mCPBA
 `epoxidation` · skill `org.epoxidation`
@@ -418,7 +420,7 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Rule:** The acid reacts with BH3 first to form an acyloxyborane, which is reduced fast. Esters react only slowly.
 - **Example** (BH3·THF): `OC(=O)CCCC(=O)OC>>COC(=O)CCCCO`
 - **Seen:** final AY20/21 3(a), final AY21/22 1(b)B
-- **Course ≠ textbook** (final AY20/21 3(a); final AY21/22 1(b); lecturer's answer key). Course: BH3 reduces an acid and leaves an aldehyde (AY20/21); it reduces an amide and spares a ketone (AY21/22). Textbook: BH3 reduces acids and amides fastest but also reduces aldehydes and ketones quickly. Ito's own hydride table says so too. **Write:** The keys' pattern: BH3 goes for the acid or the amide.
+- **Course ≠ textbook** (final AY20/21 3(a); final AY21/22 1(b); lecturer's answer key). Course: BH3 reduces an acid and leaves an aldehyde (AY20/21); it reduces an amide and spares a ketone (AY21/22). Textbook: BH3 reduces acids and amides fastest but also reduces aldehydes and ketones quickly. Ito's own hydride table says so too. (Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): chemoselective reduction with borane. Standard account; chapter and page not checked, as neither book is in Sources.) **Write:** The keys' pattern: BH3 goes for the acid or the amide.
 
 ### DIBAL-H: ester to aldehyde — DIBAL-H (1 equiv), −78 °C; then H3O+
 `dibal` · skill `org.reduction`
@@ -457,7 +459,7 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Example** (NaBH4): `O=C1C=CCCC1>>OC1CCCCC1`
 - **Seen:** final AY22/23 1(h)J, final AY23/24 1(i)M
 - **Key:** Follow Ito's numbers. In the lab, NaBH4 on cyclohexenone gives a mixture; the notes' 0:100 is the version that scores.
-- **Course ≠ textbook** (Ito Topic 5 notes; lecturer's notes). Course: NaBH4 gives only the saturated alcohol (0:100); LiAlH4 gives mainly the allylic alcohol (85:15). Textbook: NaBH4 alone usually gives a mixture of 1,2 and 1,4 reduction. Luche conditions (NaBH4, CeCl3) give the allylic alcohol. **Write:** Ito's numbers.
+- **Course ≠ textbook** (Ito Topic 5 notes; lecturer's notes). Course: NaBH4 gives only the saturated alcohol (0:100); LiAlH4 gives mainly the allylic alcohol (85:15). Textbook: NaBH4 alone usually gives a mixture of 1,2 and 1,4 reduction. Luche conditions (NaBH4, CeCl3) give the allylic alcohol. (Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): reduction of α,β-unsaturated carbonyl compounds (Luche). Standard account; chapter and page not checked, as neither book is in Sources.) **Write:** Ito's numbers.
 
 ### Catalytic hydrogenation — H2, Pd/C
 `catalytic-hydrogenation` · skill `org.reduction`
@@ -828,7 +830,6 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Rule:** Soft, stabilised nucleophiles add 1,4. Hard ones (RLi, RMgBr, LiAlH4) add 1,2 to the C=O.
 - **Example** (NaOEt, EtOH): `O=C1C=CCCC1.CCOC(=O)CC(=O)OCC>>CCOC(=O)C(C1CCCC(=O)C1)C(=O)OCC`
 - **Seen:** CA2 AY22/23 i–j
-- **Course ≠ textbook** (CA2 AY23/24 3a (handwritten script); handwritten script, not the lecturer's). Course: The script makes a 1,4-dione with a Michael acceptor. Textbook: Michael addition gives 1,5-dicarbonyls. A 1,4-dicarbonyl needs an α-halo ketone (or an acyl anion equivalent). **Write:** The textbook disconnection.
 
 ### Aza-, thia- and nitro-Michael — Amine (R2NH), thiol or thiolate (RS⁻), nitronate
 `hetero-michael` · skill `org.michael-robinson`
@@ -843,7 +844,7 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Rule:** The lecture map shows cyanide adding 1,4 to cyclohexenone.
 - **Example** (NaCN): `O=C1C=CCCC1>>N#CC1CCCC(=O)C1`
 - **Seen:** CA2 AY23/24 1 box 6
-- **Course ≠ textbook** (CA2 AY23/24 (handwritten script); handwritten script, not the lecturer's). Course: The script adds cyanide 1,4 to an enal. Qiao's reaction map shows 1,4 addition to cyclohexenone, an enone. Textbook: Nucleophiles, cyanide included, tend to add 1,2 to α,β-unsaturated aldehydes; 1,4 addition of cyanide is more typical of enones. **Write:** 1,4 for enones, as Qiao draws. For an enal there is no lecturer evidence; the textbook answer is 1,2.
+- **Course ≠ textbook** (CA2 AY23/24 (handwritten script); handwritten script, not the lecturer's). Course: The script adds cyanide 1,4 to an enal. Qiao's reaction map shows 1,4 addition to cyclohexenone, an enone. Textbook: Nucleophiles, cyanide included, tend to add 1,2 to α,β-unsaturated aldehydes; 1,4 addition of cyanide is more typical of enones. (Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): conjugate (1,4) against direct (1,2) addition. Standard account; chapter and page not checked, as neither book is in Sources.) **Write:** 1,4 for enones, as Qiao draws. For an enal there is no lecturer evidence; the textbook answer is 1,2.
 
 ### Nucleophilic epoxidation — H2O2, NaOH (HOO⁻)
 `nucleophilic-epoxidation` · skill `org.michael-robinson`
@@ -948,9 +949,10 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 ### Kharasch addition — CCl4, light (or peroxide)
 `kharasch` · skill `org.radical`
 - **Change:** Alkene + CCl4 → Cl and CCl3 added across the C=C
-- **Rule:** •CCl3 adds to the less substituted carbon; the radical formed takes Cl from CCl4 and passes the chain on.
-- **Example** (CCl4, hν): `CCCCC=C>>CCCCC(Cl)CC(Cl)(Cl)Cl`
+- **Rule:** Course (Qiao revision 2 p35): the radical forms on the more substituted carbon, so CCl3 ends up there and Cl on the less substituted carbon. The textbook gives the reverse (see ≠).
+- **Example** (CCl4, hν): `CCCCC=C>>CCCCC(CCl)C(Cl)(Cl)Cl`
 - **Seen:** final AY20/21 2(g)R
+- **Course ≠ textbook** (Qiao revision 2 p35 (Question 9, handwritten answer B); final AY20/21 2(g) key; lecturer's notes). Course: Cl ends on the less substituted alkene carbon and CCl3 on the more substituted one. Qiao's note: the radical forms on the more substituted carbon (more stable). Textbook: •CCl3 adds first, to the less substituted carbon; the more substituted radical then takes Cl from CCl4, so Cl ends on the more substituted carbon and CCl3 on the less substituted one. (Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): radical addition to alkenes (anti-Markovnikov). Standard account; chapter and page not checked, as neither book is in Sources.) **Write:** The course version: CCl3 on the more substituted carbon.
 
 ### Cumene process — O2 (radical autoxidation, initiator); then H3O+
 `cumene-process` · skill `org.radical`
@@ -982,7 +984,7 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Rule:** Stable to acid, base and most reagents. Hydrogenolysis cuts the benzylic C–O bond and leaves the alcohol. The same H2/Pd-C also reduces C=C bonds.
 - **Example** (H2, Pd/C): `CCCCOCc1ccccc1>>CCCCO.Cc1ccccc1`
 - **Seen:** final AY20/21 2(h)S, final AY22/23 1(n)S
-- **Course ≠ textbook** (final AY20/21 2(h); final AY22/23 1(n); lecturer's answer key). Course: The keys draw hydrogenolysis inconsistently: OBn turned into H, an alkene kept under H2/Pd-C, a TMS ether removed. Textbook: H2/Pd-C turns R–OBn into R–OH (and toluene), reduces any C=C as well, and leaves silyl ethers alone. **Write:** The textbook outcome.
+- **Key:** The finals keys differ from the notes: final AY22/23 1(n) turns OBn into H; final AY20/21 2(h) keeps the C=C under H2/Pd-C and removes the TMS ether. Write the notes' outcome.
 
 ### THP ethers — Dihydropyran (DHP), TsOH; removed with H3O+
 `thp-ether` · skill `org.protecting-group`

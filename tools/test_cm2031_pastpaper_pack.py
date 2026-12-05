@@ -115,8 +115,23 @@ def test_committed_pack_is_current():
         check(it["marks"] == int(float(row["marks"])), f"{it['id']}: marks differ from the audit")
 
 
+def test_every_answer_is_labelled():
+    pack = json.loads(gen.OUT.read_text())
+    for it in pack["items"]:
+        a = it["answer"]
+        check(a.count('class="sm basis"') == 1, f"{it['id']}: answer must say what it rests on")
+        if "Textbook differs" in a:
+            check("Clayden" in a and "McMurry" in a, f"{it['id']}: a textbook note must name the book")
+    lex = json.loads((ROOT / "modules" / "CM2031" / "lexicon.json").read_text())
+    entries = lex if isinstance(lex, list) else lex.get("entries", [])
+    for e in entries:
+        for d in e.get("differs", []):
+            check("Clayden" in d["ref"], f"{e['id']}: differs note must name the textbook")
+    check(raises(ValueError, lambda: gen.basis_of({"paper": "x", "q": "1", "basis": {"kind": "claude"}})), "basis needs a ref")
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
         t()
-    print(f"ok: {len(tests)} tests (held-out guard, stereo checks, committed pack current, every audit row authored).")
+    print(f"ok: {len(tests)} tests (held-out guard, stereo checks, committed pack current, every audit row authored, every answer labelled).")

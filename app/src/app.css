@@ -359,6 +359,8 @@ body[data-embed] .stage, body[data-embed] .read, body[data-embed] .dock { displa
 .differs dl div:last-child dd { font-weight: 600; }
 .unsettled .qm { display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; border: 1.5px solid var(--ink); font-size: .85em; }
 .unsettled p { margin: 0; }
+.differs > p { margin: 0 0 6px; }
+.basis { color: var(--grey); }
 
 /* lexicon */
 .lx { border-top: 1px solid var(--hair); padding: var(--sp5) 0; scroll-margin-top: 12px; }

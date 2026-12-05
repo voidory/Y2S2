@@ -11,8 +11,9 @@
   "schemes": {"b": {"r": ["CC(C)(C)Br"], "above": "NaOH", "below": "H<sub>2</sub>O", "p": ["C=C(C)C"]}},
   "prompt": "Draw product <b>B</b>. Give the major product if a mixture forms.<x-scheme e=\"@b\" hide=\"p\"></x-scheme>",
   "answer": "<x-scheme e=\"@b\"></x-scheme><p>2-Methylpropene. Hydroxide is a strong base and a tertiary carbon cannot do S<sub>N</sub>2, so E2 wins.</p>",
-  "key": "The key draws the alkene only. In practice a tertiary bromide in aqueous NaOH gives some alcohol as well (via S<sub>N</sub>1); write the alkene.",
-  "rubric": ["2-Methylpropene (isobutene)"]
+  "key": "The key draws the alkene only.",
+  "rubric": ["2-Methylpropene (isobutene)"],
+  "textbook": {"says": "A tertiary bromide in aqueous NaOH also gives some alcohol (by S<sub>N</sub>1).", "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): substitution against elimination at a tertiary carbon. Standard account; chapter and page not checked, as neither book is in Sources."}
  },
  {
   "paper": "CA1 AY20/21", "q": "1(2)C", "lex": ["benzyne"],

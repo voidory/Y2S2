@@ -68,13 +68,13 @@ Caveat: "variant" here only counts repeats *between past papers*. Matching to le
 
 ## Chemistry flagged in answer keys
 Answer keys are lecturer-made (CA1, finals, CA2 AY21/22–22/23), except CA2 AY23/24, a photographed handwritten script.
-- Final AY22/23 Q5: **wrong.** Friedel–Crafts acylation on aniline fails (N binds AlCl3). Acylate benzene, reduce, then nitrate (para) and reduce.
-- Final AY22/23 Q1(n) and AY20/21 Q2(h): hydrogenolysis drawn inconsistently (OBn → H instead of OH; alkene kept under H2/Pd-C; TMS ether cleaved).
+- Final AY22/23 Q5: the key acylates aniline (Friedel–Crafts). Course answer, taught as such since 5 Dec; textbook: it fails (N binds AlCl3), so acylate benzene first.
+- Final AY22/23 Q1(n) and AY20/21 Q2(h): hydrogenolysis drawn inconsistently (OBn → H instead of OH; alkene kept under H2/Pd-C; TMS ether cleaved). Qiao L9 pp14–16 says OBn → OH and alkenes are reduced; the items follow the notes.
 - Final AY23/24 Q1(f): question has N-methyl anilide; key draws the N–H compound.
 - Final AY21/22 Q1(b): BH3 drawn reducing an amide but sparing a ketone (doubtful). Q1(i) and Q2(a)ii have no answer; Q2/Q3 keys are swapped.
 - Final AY20/21: key's question numbering is shuffled; Q5(a)–(b) labelled (c)–(d).
 - Final AY23/24 Q4, Q5: keys give intermediates/products only, not the mechanisms asked for.
-- Final AY20/21 Q2(g) (Kharasch, CCl4/peroxide): key puts CCl3 on the CH3-bearing carbon; the course rule (•CCl3 adds to the less substituted carbon) puts Cl there instead. Audit row marked error (5 Dec); the item teaches the rule.
+- Final AY20/21 Q2(g) (Kharasch, CCl4/hν): key puts CCl3 on the CH3-bearing carbon. Qiao's revision 2 p35 (Question 9) answers the same way, so this is the course version; the textbook gives the reverse. (Marked error earlier on 5 Dec, before the revision slide was found; corrected.)
 - Final AY23/24 Q1(i) M: the key's saturated alcohol (NaBH4 on the enone) matches Ito T5's 0:100 figure, so the audit row is now ok. Q3(b): the key counts uracil as aromatic (weakly so at best); in this module it scores.
 - CA2 AY23/24 (handwritten): NaCN added 1,4 to an enal (aldehydes usually take 1,2). Q3a's target is heptane-2,6-dione, a 1,5-dione, so the script's acetoacetate + MVK route is right (an earlier note misread it as a 1,4-dione; corrected 5 Dec).
 - CA2 AY21/22 C(i): the key also accepted D > C > B > A > E, which puts the β-diketone H above the alcohol; the pKa values support only D > C > A > B > E.

@@ -134,7 +134,11 @@
   "flag": "Not settled for this course. Qiao's map shows cyanide adding 1,4 to an enone; nothing in the notes covers an enal. The textbook answer for an enal is 1,2, and the lexicon entry follows it. If the lecturer's marking matches the script, 1,4 scores instead.",
   "rubric": [
    "Cyanohydrin: CN and OH on the former CHO carbon, ring C=C kept"
-  ]
+  ],
+  "basis": {
+   "kind": "textbook",
+   "ref": "nucleophiles, cyanide included, add 1,2 to α,β-unsaturated aldehydes. Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): conjugate against direct addition. Standard account; chapter and page not checked, as neither book is in Sources. The course shows cyanide adding 1,4 only to an enone (Qiao's reaction map)"
+  }
  },
  {
   "paper": "CA2 AY23/24",

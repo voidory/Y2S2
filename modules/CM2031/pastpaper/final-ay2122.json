@@ -43,12 +43,15 @@
    }
   },
   "prompt": "Give <b>B</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
-  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Borane is electrophilic and goes for the most electron-rich carbonyl, the amide: C=O → CH<sub>2</sub>, giving the benzylic dimethylamine. The key keeps the ketone.</p>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Borane is electrophilic and goes for the most electron-rich carbonyl, the amide: C=O → CH<sub>2</sub>, giving the benzylic dimethylamine.</p>",
   "rubric": [
    "Amide → CH<sub>2</sub>NMe<sub>2</sub>",
-   "Ketone kept (key's version)"
+   "Ketone kept"
   ],
-  "flag": "Mark-scheme version. BH<sub>3</sub> reduces ketones quickly too, so in practice the ketone would not survive; the lexicon (<i>bh3-acid</i>) says to write the key's pattern."
+  "textbook": {
+   "says": "Borane also reduces aldehydes and ketones quickly; Ito's own hydride reactivity table (Topic 5) agrees. Two finals keys (AY20/21 3(a), AY21/22 1(b)) still give this selectivity, so it is the version that scores.",
+   "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): chemoselective reduction with borane. Standard account; chapter and page not checked, as neither book is in Sources."
+  }
  },
  {
   "paper": "final AY21/22",
@@ -301,7 +304,6 @@
    "C=C between the former PhCHO carbon and C2 of butanal",
    "CHO kept; conjugated (<i>E</i>) enal"
   ],
-  "key": "No answer in the key. This item's answer is Claude-written.",
   "flag": "Butanal can also self-condense; the crossed product dominates when the non-enolisable PhCHO is in excess or the butanal is added slowly.",
   "checks": [
    {
@@ -310,7 +312,11 @@
      "1,2": "E"
     }
    }
-  ]
+  ],
+  "basis": {
+   "kind": "claude",
+   "ref": "the key gives no answer for this part"
+  }
  },
  {
   "paper": "final AY21/22",
@@ -453,7 +459,10 @@
    "More electrophilic C=O reacts faster",
    "Alkyl donation/sterics (ketone); OR resonance donation (ester); carboxylate after deprotonation (acid)"
   ],
-  "key": "No answer in the key. This item's answer is Claude-written."
+  "basis": {
+   "kind": "claude",
+   "ref": "the key gives no answer for this part"
+  }
  },
  {
   "paper": "final AY21/22",

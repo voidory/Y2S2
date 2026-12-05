@@ -28,14 +28,13 @@
  },
  {
   "paper": "CA1 AY21/22", "q": "1(3)D", "lex": ["epoxide-grignard"],
-  "schemes": {
-   "c": {"r": ["C=C(C)C1CC=C(C)CC1"], "above": "<i>m</i>CPBA (1.0 equiv)", "p": ["C=C(C)C1CCC2(C)OC2C1"]},
-   "d": {"r": ["C=C(C)C1CCC2(C)OC2C1"], "above": "PhMgBr", "p": ["C=C(C)C1CC[C@@](C)(O)[C@H](c2ccccc2)C1"]}},
+  "schemes": {"c": {"r": ["C=C(C)C1CC=C(C)CC1"], "above": "<i>m</i>CPBA (1.0 equiv)", "p": ["C=C(C)C1CCC2(C)OC2C1"]}, "d": {"r": ["C=C(C)C1CCC2(C)OC2C1"], "above": "PhMgBr", "p": ["C=C(C)C1CC[C@@](C)(O)[C@H](c2ccccc2)C1"]}},
   "prompt": "<b>C</b> is the product of the first step. Draw product <b>D</b>. Show relative stereochemistry.<x-scheme e=\"@c\" hide=\"p\"></x-scheme><x-scheme e=\"@d\" hide=\"p\"></x-scheme>",
   "answer": "<x-scheme e=\"@d\"></x-scheme><p>Phenyl attacks the less hindered (secondary) epoxide carbon by S<sub>N</sub>2, from the face opposite the epoxide O. So OH (on the tertiary carbon) and Ph end up <i>trans</i>.</p>",
-  "key": "The key draws OH and Ph <i>trans</i>, with no stereochemistry at the isopropenyl carbon. In practice Grignard reagents often rearrange trisubstituted epoxides (MgBr<sub>2</sub> acts as a Lewis acid), and cuprates are the usual choice; write the key's answer.",
+  "key": "The key draws OH and Ph trans, with no stereochemistry at the isopropenyl carbon.",
   "rubric": ["Ph on the less substituted epoxide carbon", "OH and Ph <i>trans</i>"],
-  "checks": [{"smiles": "C=C(C)C1CC[C@@:1](C)([OH:3])[C@H:2]([c:4]2ccccc2)C1", "rel": [[1, 3, 2, 4, "trans"]]}]
+  "checks": [{"smiles": "C=C(C)C1CC[C@@:1](C)([OH:3])[C@H:2]([c:4]2ccccc2)C1", "rel": [[1, 3, 2, 4, "trans"]]}],
+  "textbook": {"says": "Grignard reagents often rearrange trisubstituted epoxides (MgBr<sub>2</sub> acts as a Lewis acid); organocuprates are the usual choice for opening them.", "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): ring opening of epoxides by organometallics. Standard account; chapter and page not checked, as neither book is in Sources."}
  },
  {
   "paper": "CA1 AY21/22", "q": "1(4)E", "lex": ["halolactonisation"],

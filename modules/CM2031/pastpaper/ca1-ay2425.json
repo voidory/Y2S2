@@ -68,8 +68,8 @@
   "prompt": "Halide ions show opposite orders of nucleophilicity in different solvents: in water I<sup>−</sup> &gt; Br<sup>−</sup> &gt; Cl<sup>−</sup> &gt; F<sup>−</sup>; in benzene I<sup>−</sup> &lt; Br<sup>−</sup> &lt; Cl<sup>−</sup> &lt; F<sup>−</sup>. Briefly explain why. (4 marks)",
   "answer": "<p><b>Intrinsic order</b> (no solvent in the way): F<sup>−</sup> &gt; Cl<sup>−</sup> &gt; Br<sup>−</sup> &gt; I<sup>−</sup>. Basicity runs that way (H–F is the strongest H–X bond), and so does the strength of the C–X bond formed (C–F strongest). That order shows up in benzene, where nothing solvates the anions.</p><p><b>In water</b>, the anions are hydrogen-bonded, and the smaller the ion, the more tightly: F<sup>−</sup> most, I<sup>−</sup> least. Solvation lowers the anion's energy and hides its charge, so the order inverts and I<sup>−</sup> becomes the best nucleophile.</p>",
   "key": "The key argues from the H–X and C–X bond strengths for the intrinsic order, then from solvation (hydrogen bonding) of small anions in water.",
-  "flag": "Mark-scheme version. Halide salts barely dissolve in benzene; textbooks show the reversed order in polar aprotic solvents (DMSO, DMF) or the gas phase. Write the key's argument.",
-  "rubric": ["Intrinsic order F<sup>−</sup> &gt; … &gt; I<sup>−</sup> (basicity / C–X bond strength)", "Water hydrogen-bonds small anions most strongly", "Solvation lowers nucleophilicity, reversing the order", "Benzene: no hydrogen-bond solvation, so the intrinsic order shows"]
+  "rubric": ["Intrinsic order F<sup>−</sup> &gt; … &gt; I<sup>−</sup> (basicity / C–X bond strength)", "Water hydrogen-bonds small anions most strongly", "Solvation lowers nucleophilicity, reversing the order", "Benzene: no hydrogen-bond solvation, so the intrinsic order shows"],
+  "textbook": {"says": "Halide salts barely dissolve in benzene. Textbooks show the intrinsic order (F<sup>−</sup> best) in polar aprotic solvents such as DMSO or DMF, or in the gas phase.", "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): nucleophilicity and solvent effects. Standard account; chapter and page not checked, as neither book is in Sources."}
  },
  {
   "paper": "CA1 AY24/25", "q": "2(2)", "lex": ["smiles-rearrangement", "snar"],
@@ -87,15 +87,11 @@
  },
  {
   "paper": "CA1 AY24/25", "q": "3", "lex": ["oxymercuration", "tosylation", "tosylate-sn2", "sn2-cyanide", "nitrile-hydrolysis"],
-  "schemes": {
-   "s1": {"r": ["C=Cc1ccccc1"], "above": "H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O", "p": ["CC(O)c1ccccc1"]},
-   "s2": {"r": ["CC(O)c1ccccc1"], "above": "TsCl", "below": "pyridine", "p": ["CC(OS(=O)(=O)c1ccc(C)cc1)c1ccccc1"]},
-   "s3": {"r": ["CC(OS(=O)(=O)c1ccc(C)cc1)c1ccccc1"], "above": "NaCN", "p": ["CC(C#N)c1ccccc1"]},
-   "s4": {"r": ["CC(C#N)c1ccccc1"], "above": "H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O, heat", "p": ["CC(C(=O)O)c1ccccc1"]}},
+  "schemes": {"s1": {"r": ["C=Cc1ccccc1"], "above": "H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O", "p": ["CC(O)c1ccccc1"]}, "s2": {"r": ["CC(O)c1ccccc1"], "above": "TsCl", "below": "pyridine", "p": ["CC(OS(=O)(=O)c1ccc(C)cc1)c1ccccc1"]}, "s3": {"r": ["CC(OS(=O)(=O)c1ccc(C)cc1)c1ccccc1"], "above": "NaCN", "p": ["CC(C#N)c1ccccc1"]}, "s4": {"r": ["CC(C#N)c1ccccc1"], "above": "H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O, heat", "p": ["CC(C(=O)O)c1ccccc1"]}},
   "prompt": "Propose a synthesis of the target from the starting material. Show the retrosynthetic analysis first, then reagents and conditions. No mechanisms needed. (6 marks)<x-mols s=\"C=Cc1ccccc1 CC(C(=O)O)c1ccccc1\" c=\"starting material|target\"></x-mols>",
   "answer": "<p><b>Retrosynthesis.</b> CO<sub>2</sub>H ⇒ CN (FGI: hydrolysis) ⇒ C–CN disconnection to a cyanide and a tosylate (an alcohol with a leaving group) ⇒ 1-phenylethanol ⇒ styrene (Markovnikov hydration).</p><p><b>Synthesis.</b></p><x-scheme e=\"@s1\"></x-scheme><x-scheme e=\"@s2\"></x-scheme><x-scheme e=\"@s3\"></x-scheme><x-scheme e=\"@s4\"></x-scheme><p>Markovnikov hydration puts OH on the benzylic carbon. Tosylation makes it a leaving group, cyanide displaces it (S<sub>N</sub>2), and acid hydrolysis turns the nitrile into the acid. The new C–C bond is the one the target needs.</p>",
   "key": "The key's route is the one shown. The audit notes the same plan as final AY21/22 Q4, which starts from acetophenone.",
-  "flag": "Acid-catalysed hydration of styrene also polymerises it in practice. Oxymercuration (Hg(OAc)<sub>2</sub>, H<sub>2</sub>O; then NaBH<sub>4</sub>, as in CA1 AY22/23 Q3) is the cleaner Markovnikov hydration and should score as well.",
-  "rubric": ["Retrosynthesis: FGI CO<sub>2</sub>H ⇒ CN; C–CN disconnection to OTs", "Markovnikov hydration", "Tosylation", "Cyanide S<sub>N</sub>2", "Nitrile hydrolysis to the acid"]
+  "rubric": ["Retrosynthesis: FGI CO<sub>2</sub>H ⇒ CN; C–CN disconnection to OTs", "Markovnikov hydration", "Tosylation", "Cyanide S<sub>N</sub>2", "Nitrile hydrolysis to the acid"],
+  "textbook": {"says": "Acid-catalysed hydration of styrene also polymerises it. Oxymercuration (Hg(OAc)<sub>2</sub>, H<sub>2</sub>O; then NaBH<sub>4</sub>), which the course uses in CA1 AY22/23 Q3, is the cleaner Markovnikov hydration; whether this key would accept it is not known.", "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): hydration of alkenes. Standard account; chapter and page not checked, as neither book is in Sources."}
  }
 ]

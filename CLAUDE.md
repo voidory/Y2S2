@@ -83,3 +83,6 @@ Many PDFs are scans or structure images (`text` column). Render pages with `pdft
 
 ## Decisions (5 Dec 2026, round 7)
 13. App layout: round 7 (`app/prototypes/round7/`, `reports/design-round7_v1_2026-12-05.md`) rebuilt into the real app. Practise (the round 6 index) stays home; Stats holds the pattern detectors and the run-up. The lattice toy and the plates gallery are removed. Pattern detection starts only after a set number of attempts (default 40, adjustable).
+
+## Decisions (5 Dec 2026, labelling)
+14. Follow the course and label everything. Each answer states its basis (key, lecture notes, textbook where the course is silent, or Claude-written). Where the textbook differs from the course, teach the course and add a "textbook differs" note naming the book: Clayden, Greeves & Warren 2nd ed. and McMurry 8th ed. (recommended in the CM2031 Introduction). Neither book is in Sources, so no chapter or page is cited. Where a lecturer's key contradicts a worked example in the lecture notes, the item follows the notes and shows the key (hydrogenolysis, Qiao L9). Where the key conflicts only with a general table in the notes, the item follows the key, which shows the marking (BH3, Ito T5). This split is Claude's call and still needs the user's confirmation.

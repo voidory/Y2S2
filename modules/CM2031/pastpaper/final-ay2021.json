@@ -395,18 +395,21 @@
     "above": "CCl<sub>4</sub>",
     "below": "<i>hν</i>",
     "p": [
-     "CC1(Cl)CCCCC1C(Cl)(Cl)Cl"
+     "CC1(C(Cl)(Cl)Cl)CCCCC1Cl"
     ]
    }
   },
   "prompt": "Give product <b>R</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
-  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Kharasch addition, a radical chain. Light breaks a C–Cl bond to give •CCl<sub>3</sub>, which adds to the <b>less substituted</b> alkene carbon (the CH), because that leaves the more stable tertiary radical on the CH<sub>3</sub>-bearing carbon. That radical takes Cl from CCl<sub>4</sub>, passing on the chain. Product: 1-chloro-1-methyl-2-(trichloromethyl)cyclohexane.</p><x-mols s=\"CC1(C(Cl)(Cl)Cl)CCCCC1Cl\" c=\"the key's product\"></x-mols>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Radical addition of CCl<sub>4</sub> (Kharasch). The course puts CCl<sub>3</sub> on the more substituted, CH<sub>3</sub>-bearing carbon and Cl on the former CH: Qiao's revision 2 (p35, Question 9) answers the same way, and so does this paper's key. Qiao's reason: the radical forms on the more substituted carbon, which is more stable. Product: 2-chloro-1-methyl-1-(trichloromethyl)cyclohexane.</p><x-mols s=\"CC1(Cl)CCCCC1C(Cl)(Cl)Cl\" c=\"the textbook product\"></x-mols>",
   "rubric": [
-   "CCl<sub>3</sub> on the former CH carbon",
-   "Cl on the CH<sub>3</sub>-bearing (tertiary) carbon"
+   "CCl<sub>3</sub> on the CH<sub>3</sub>-bearing carbon",
+   "Cl on the former CH carbon"
   ],
-  "key": "The key draws the reverse: CCl<sub>3</sub> and CH<sub>3</sub> on the same carbon, and Cl on the CH.",
-  "flag": "The key's regiochemistry contradicts the course's own rule (•CCl<sub>3</sub> adds to the less substituted carbon to give the more stable radical; lexicon <i>kharasch</i>). The item teaches the rule. A marker following this key would expect the reverse."
+  "key": "The key draws this product.",
+  "textbook": {
+   "says": "•CCl<sub>3</sub> adds first, to the less substituted carbon (the CH); the tertiary radical then takes Cl from CCl<sub>4</sub>. So the textbook product has Cl on the CH<sub>3</sub>-bearing carbon and CCl<sub>3</sub> on its neighbour (drawn above).",
+   "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): radical addition to alkenes (anti-Markovnikov). Standard account; chapter and page not checked, as neither book is in Sources."
+  }
  },
  {
   "paper": "final AY20/21",
@@ -427,14 +430,17 @@
    }
   },
   "prompt": "Give product <b>S</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
-  "answer": "<x-scheme e=\"@a\"></x-scheme><p>H<sub>2</sub>/Pd-C does two things here: hydrogenolysis of the benzyl ether (the benzylic C–O bond breaks, leaving the free OH and toluene) and hydrogenation of the ring C=C. The ketone is not reduced under these conditions, and the silyl ether is not cut by hydrogen.</p><x-mols s=\"OC1CC2C(=O)CC(O)CC2C=C1\" c=\"the key's product\"></x-mols>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>H<sub>2</sub>/Pd-C does two things here, as Qiao's Lecture 9 says: hydrogenolysis of the benzyl ether (the benzylic C–O bond breaks, leaving the free OH and toluene) and hydrogenation of the ring C=C. The ketone is not reduced. The notes do not cover a TMS ether under H<sub>2</sub>; textbooks say hydrogen does not cut silyl ethers, so it is kept.</p><x-mols s=\"OC1CC2C(=O)CC(O)CC2C=C1\" c=\"the key's product\"></x-mols>",
   "rubric": [
    "OBn → OH",
    "Ring C=C reduced",
    "Ketone kept"
   ],
-  "key": "The key removes the TMS group too (two OH) and keeps the C=C.",
-  "flag": "Mark-scheme doubt, already recorded in the lexicon (<i>benzyl-ether</i>, which says to write the textbook outcome). A TMS ether is acid- and moisture-labile, so losing it on work-up is plausible; keeping the C=C under H<sub>2</sub>/Pd-C is not."
+  "key": "The key removes the TMS group too (two OH) and keeps the C=C, against the notes.",
+  "basis": {
+   "kind": "notes",
+   "ref": "Qiao, Lecture 9 pp14–16: H<sub>2</sub>, Pd/C removes a benzyl ether and leaves the alcohol; alkenes are reduced too"
+  }
  },
  {
   "paper": "final AY20/21",
@@ -460,7 +466,10 @@
    "BH<sub>3</sub>"
   ],
   "key": "The key's answer: BH<sub>3</sub> reduces the acid and spares the aldehyde.",
-  "flag": "Mark-scheme version. Borane also reduces aldehydes quickly (Ito's own hydride table says so); the lexicon (<i>bh3-acid</i>) says to write BH<sub>3</sub> here."
+  "textbook": {
+   "says": "Borane also reduces aldehydes and ketones quickly; Ito's own hydride reactivity table (Topic 5) agrees. Two finals keys (AY20/21 3(a), AY21/22 1(b)) still give this selectivity, so it is the version that scores.",
+   "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): chemoselective reduction with borane. Standard account; chapter and page not checked, as neither book is in Sources."
+  }
  },
  {
   "paper": "final AY20/21",
@@ -507,7 +516,7 @@
   "rubric": [
    "DIBAL-H (low temperature)"
   ],
-  "key": "The key gives DIBAL-H; the audit marks this as the mark-scheme version."
+  "key": "The key gives DIBAL-H."
  },
  {
   "paper": "final AY20/21",

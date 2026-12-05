@@ -448,14 +448,17 @@
    }
   },
   "prompt": "Give <b>S</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
-  "answer": "<x-scheme e=\"@a\"></x-scheme><p>H<sub>2</sub>/Pd-C: both benzyl ethers undergo hydrogenolysis (the benzylic C–O bond breaks), giving the free secondary alcohol and the phenol (plus toluene); both ring C=C are hydrogenated. The ketone is not reduced, and the CH<sub>2</sub>–OAr ether is not benzylic (its CH<sub>2</sub> is not on an aromatic ring), so it stays.</p><x-mols s=\"O=C1CCCC2CCC(COc3ccccc3)CC12\" c=\"the key's product\"></x-mols>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>H<sub>2</sub>/Pd-C, as Qiao's Lecture 9 says: both benzyl ethers undergo hydrogenolysis (the benzylic C–O bond breaks), giving the free secondary alcohol and the phenol (plus toluene), and both ring C=C are hydrogenated. The ketone is not reduced, and the CH<sub>2</sub>–OAr ether is not benzylic, so it stays. The notes do not cover aryl C–Cl under H<sub>2</sub>/Pd-C; textbooks say it is cut only slowly (faster with added base), so it is kept.</p><x-mols s=\"O=C1CCCC2CCC(COc3ccccc3)CC12\" c=\"the key's product\"></x-mols>",
   "rubric": [
    "Both OBn → OH (alcohol and phenol)",
    "Both C=C reduced",
    "Ketone and the aryl ether kept"
   ],
-  "key": "The key replaces both OBn groups and the Cl with H.",
-  "flag": "Mark-scheme doubt, recorded in the lexicon (<i>benzyl-ether</i>: write the textbook outcome). Hydrogenolysis leaves R–OH, not R–H. Aryl C–Cl can be hydrogenolysed over Pd/C, usually more slowly and helped by base, so losing the Cl is possible but not the expected answer."
+  "key": "The key replaces both OBn groups and the Cl with H, against the notes.",
+  "basis": {
+   "kind": "notes",
+   "ref": "Qiao, Lecture 9 pp14–16: H<sub>2</sub>, Pd/C removes a benzyl ether and leaves the alcohol; alkenes are reduced too"
+  }
  },
  {
   "paper": "final AY22/23",
@@ -616,52 +619,57 @@
   "schemes": {
    "s1": {
     "r": [
-     "c1ccccc1",
-     "CCC(=O)Cl"
+     "c1ccccc1"
     ],
-    "above": "AlCl<sub>3</sub>",
+    "above": "HNO<sub>3</sub>",
+    "below": "H<sub>2</sub>SO<sub>4</sub>",
     "p": [
-     "CCC(=O)c1ccccc1"
+     "O=[N+]([O-])c1ccccc1"
     ]
    },
    "s2": {
     "r": [
-     "CCC(=O)c1ccccc1"
+     "O=[N+]([O-])c1ccccc1"
     ],
-    "above": "Zn(Hg), HCl",
+    "above": "H<sub>2</sub>",
+    "below": "Pd/C",
     "p": [
-     "CCCc1ccccc1"
+     "Nc1ccccc1"
     ]
    },
    "s3": {
     "r": [
-     "CCCc1ccccc1"
+     "Nc1ccccc1",
+     "CCC(=O)Cl"
     ],
-    "above": "HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>",
-    "below": "(separate <i>para</i>)",
+    "above": "AlCl<sub>3</sub>",
     "p": [
-     "CCCc1ccc([N+](=O)[O-])cc1"
+     "CCC(=O)c1ccc(N)cc1"
     ]
    },
    "s4": {
     "r": [
-     "CCCc1ccc([N+](=O)[O-])cc1"
+     "CCC(=O)c1ccc(N)cc1"
     ],
-    "above": "H<sub>2</sub>, Pd/C",
+    "above": "reduction",
+    "below": "(e.g. Zn(Hg), HCl)",
     "p": [
      "CCCc1ccc(N)cc1"
     ]
    }
   },
   "prompt": "Propose an efficient multi-step synthesis of 4-propylaniline from benzene. No retrosynthesis needed. (10 marks)<x-mols s=\"c1ccccc1 CCCc1ccc(N)cc1\" c=\"starting material|target\"></x-mols>",
-  "answer": "<p>Two problems decide the order. A propyl group cannot go on by Friedel–Crafts alkylation (the cation rearranges to isopropyl), so acylate and reduce. And Friedel–Crafts fails on aniline (the NH<sub>2</sub> binds AlCl<sub>3</sub>), so put the carbon chain on first and the nitrogen last.</p><x-scheme e=\"@s1\"></x-scheme><x-scheme e=\"@s2\"></x-scheme><x-scheme e=\"@s3\"></x-scheme><x-scheme e=\"@s4\"></x-scheme><p>The propyl group is an <i>ortho</i>/<i>para</i> director, so nitration gives mainly <i>para</i> (with some <i>ortho</i>, separated). Reduce NO<sub>2</sub> to NH<sub>2</sub> last.</p>",
+  "answer": "<p>The key's route: nitrate, reduce to aniline, Friedel–Crafts acylation <i>para</i> to the NH<sub>2</sub>, then reduce the C=O to CH<sub>2</sub>. Acylation and reduction, rather than Friedel–Crafts alkylation, because a propyl cation would rearrange to isopropyl.</p><x-scheme e=\"@s1\"></x-scheme><x-scheme e=\"@s2\"></x-scheme><x-scheme e=\"@s3\"></x-scheme><x-scheme e=\"@s4\"></x-scheme><p>The key writes only “reduction” for the last step; Clemmensen (Zn(Hg), HCl) or Wolff–Kishner both turn the ketone into CH<sub>2</sub>.</p>",
   "rubric": [
-   "Acylation (not alkylation) to avoid rearrangement",
-   "Reduce C=O to CH<sub>2</sub> (Clemmensen or Wolff–Kishner)",
-   "Nitrate (<i>para</i>)",
-   "Reduce NO<sub>2</sub> to NH<sub>2</sub>"
+   "Nitration",
+   "NO<sub>2</sub> → NH<sub>2</sub> (H<sub>2</sub>, Pd/C)",
+   "Friedel–Crafts acylation <i>para</i> (propanoyl chloride, AlCl<sub>3</sub>)",
+   "C=O → CH<sub>2</sub>"
   ],
-  "key": "The key nitrates and reduces first, then does Friedel–Crafts acylation on aniline and reduces the ketone.",
-  "flag": "The key's route fails at the Friedel–Crafts step: aniline's NH<sub>2</sub> binds AlCl<sub>3</sub> and deactivates the ring. The lexicon (<i>fc-acylation</i>) says to write the route shown here."
+  "key": "The key draws this route, step for step.",
+  "textbook": {
+   "says": "Friedel–Crafts reactions fail on anilines: the NH<sub>2</sub> binds AlCl<sub>3</sub> and the ring is deactivated. A textbook route acylates benzene first (acylate, reduce, nitrate, reduce) or protects the amine as an acetanilide.",
+   "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): Friedel–Crafts reactions and their limits. Standard account; chapter and page not checked, as neither book is in Sources."
+  }
  }
 ]

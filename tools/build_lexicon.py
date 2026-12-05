@@ -17,7 +17,7 @@ RDLogger.DisableLog("rdApp.*")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "modules" / "CM2031" / "lexicon"
 REQUIRED = ["id", "name", "topic", "family", "skill", "reagent", "change", "rule", "seen"]
-DIFFERS_FIELDS = ["basis", "source", "course", "textbook", "use"]
+DIFFERS_FIELDS = ["basis", "source", "course", "textbook", "ref", "use"]
 BASIS = {"notes": "lecturer's notes", "key": "lecturer's answer key", "script": "handwritten script, not the lecturer's"}
 SKILLS = {line.split(",")[4] for line in (ROOT / "modules" / "CM2031" / "audit.csv").read_text().splitlines()[1:] if line.count(",") >= 4}
 TOPIC_ORDER = ["Ito 1", "Ito 2", "Ito 2.5", "Ito 3", "Ito 4", "Ito 5", "Ito 6",
@@ -137,7 +137,7 @@ def markdown(entries):
             if e.get("key"):
                 lines.append(f"- **Key:** {e['key']}")
             for d in e.get("differs", []):
-                lines.append(f"- **Course ≠ textbook** ({d['source']}; {BASIS[d['basis']]}). Course: {d['course']} Textbook: {d['textbook']} **Write:** {d['use']}")
+                lines.append(f"- **Course ≠ textbook** ({d['source']}; {BASIS[d['basis']]}). Course: {d['course']} Textbook: {d['textbook']} ({d['ref']}) **Write:** {d['use']}")
             if e.get("check"):
                 lines.append(f"- **Check:** {e['check']}")
             lines.append("")

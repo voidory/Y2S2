@@ -22,6 +22,8 @@ Item file format (one JSON list per paper):
    "prompt": "html with <x-scheme e=\"@a\" hide=\"p\"></x-scheme> and <x-mols s=\"smi smi\" c=\"cap|cap\"></x-mols>",
    "answer": "html", "rubric": ["..."],
    "key": "how the lecturer's key marks it (optional)",
+   "basis": {"kind": "notes|claude|textbook", "ref": "html"}  (optional; default: the paper's key),
+   "textbook": {"says": "html", "ref": "book and topic"}  (optional: where the textbook differs from the course),
    "flag": "chemistry not settled (optional)",
    "checks": [{"smiles": "mapped smiles", "rel": [[a, sa, b, sb, "cis"]], "cip": {"3": "R"}, "ez": {"2,3": "Z"}}]}
 
@@ -228,8 +230,42 @@ def lex_links(ids, lexicon):
     return f'<p class="sm">Lexicon: {links}.</p>' if ids else ""
 
 
+# Every answer says what it rests on (decision 11: the course first; the textbook only where the course is silent).
+SCRIPT_PAPERS = {"CA2 AY23/24"}   # the only "key" that is a handwritten, unofficial script
+BASIS_KINDS = ("key", "notes", "claude", "textbook")
+
+
+def basis_of(e):
+    b = e.get("basis") or {"kind": "key"}
+    if b.get("kind") not in BASIS_KINDS or (b["kind"] != "key" and not b.get("ref")):
+        raise ValueError(f"{e['paper']} Q{e['q']}: bad basis {b}")
+    t = e.get("textbook")
+    if t is not None and (set(t) != {"says", "ref"} or not all(t.values())):
+        raise ValueError(f"{e['paper']} Q{e['q']}: textbook needs exactly 'says' and 'ref'")
+    return b
+
+
+def source_html(e):
+    b = basis_of(e)
+    if b["kind"] == "key":
+        what = ("the handwritten script for this paper (unofficial, not the lecturer's)" if e["paper"] in SCRIPT_PAPERS
+                else "the lecturer's answer key")
+        text = f"Course answer: follows {what}."
+    elif b["kind"] == "notes":
+        text = f"Course answer: follows the lecture notes ({b['ref']}). The key differs; see below."
+    elif b["kind"] == "textbook":
+        text = f"Textbook answer, because the course does not cover this case: {b['ref']}."
+    else:
+        text = f"Claude-written: {b['ref']}."
+    return f'<p class="sm basis">{text}</p>'
+
+
 def answer_html(e, lexicon):
-    out = e["answer"]
+    out = e["answer"] + source_html(e)
+    if e.get("textbook"):
+        t = e["textbook"]
+        out += ('<section class="differs"><h3><span class="neq" aria-hidden="true">≠</span>Textbook differs</h3>'
+                f'<p>{t["says"]}</p><p class="sm">{t["ref"]}</p></section>')
     if e.get("key"):
         out += f'<p class="open-h">How the key marks it</p><p>{e["key"]}</p>'
     if e.get("flag"):
@@ -259,7 +295,8 @@ def build(entries, audit, held, lexicon, chunks):
             raise KeyError(f"{where}: no audit row")
         iid = item_id(paper, q)
         # Held-out guard first, on everything the item will show.
-        check_row(row, MODULE, held, emitted=(source_of(paper, q), e["prompt"], e["answer"], e.get("key", ""), e.get("flag", "")))
+        check_row(row, MODULE, held, emitted=(source_of(paper, q), e["prompt"], e["answer"], e.get("key", ""), e.get("flag", ""),
+                                                 json.dumps(e.get("basis", {})), json.dumps(e.get("textbook", {}))))
         if iid in seen_ids:
             raise ValueError(f"{where}: duplicate item {iid}")
         seen_ids.add(iid)
@@ -334,8 +371,9 @@ def build_pack(items_dir=ITEMS_DIR, audit_path=AUDIT, manifest_path=None):
         "format": "y2s2-content/1",
         "name": "CM2031 past-paper pack",
         "note": ("Real question parts from non-held-out CM2031 papers (" + ", ".join(papers) + "), with the "
-                 "structures transcribed from the papers as SMILES and checked by RDKit. Answers are worked out "
-                 "independently of the keys; doubts are flagged. Held-out papers are excluded in code."),
+                 "structures transcribed from the papers as SMILES and checked by RDKit. Each answer says what it rests "
+                 "on: the course (key or lecture notes), the textbook where the course is silent, or Claude. Where the "
+                 "textbook differs from the course, the item says so and names the book. Held-out papers are excluded in code."),
         "modules": [{"code": MODULE, "name": "Organic and bioorganic chemistry", "chunks": []}],
         "items": items,
         "schemes": schemes,

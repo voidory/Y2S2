@@ -84,7 +84,7 @@ export function differsHTML(e) {
   if (!e?.differs) return '';
   return `<section class="differs"><h3><span class="neq" aria-hidden="true">≠</span>Course and textbook differ</h3>${e.differs.map(d => `<dl>
     <div><dt>Course</dt><dd>${d.course} <small>${esc(d.source)}, ${BASIS[d.basis] || esc(d.basis)}</small></dd></div>
-    <div><dt>Textbook</dt><dd>${d.textbook}</dd></div>
+    <div><dt>Textbook</dt><dd>${d.textbook} <small>${d.ref}</small></dd></div>
     <div><dt>Write</dt><dd>${d.use}</dd></div></dl>`).join('')}</section>`;
 }
 export const checkHTML = e => (e?.check ? `<section class="unsettled"><h3><span class="qm" aria-hidden="true">?</span>Not settled</h3><p>${e.check}</p></section>` : '');

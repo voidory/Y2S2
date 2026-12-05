@@ -185,8 +185,11 @@
    "N–Ar bond where the Cl was",
    "N keeps its CH<sub>3</sub>"
   ],
-  "key": "The key's copy of the question has PhNH<sup>−</sup>Li<sup>+</sup> and draws 4-nitrodiphenylamine (N–H).",
-  "flag": "The exam paper has the <i>N</i>-methyl anilide, so the product keeps the CH<sub>3</sub>; the key answers a different version of the question."
+  "key": "The key draws 4-nitrodiphenylamine (N–H), for its own version of the question.",
+  "basis": {
+   "kind": "claude",
+   "ref": "the key's copy of the question has PhNH<sup>−</sup>Li<sup>+</sup>, not the <i>N</i>-methyl anilide on the exam paper, so its answer is adapted here by keeping the CH<sub>3</sub>"
+  }
  },
  {
   "paper": "final AY23/24",
@@ -343,10 +346,18 @@
    }
   },
   "prompt": "Give <b>M</b> (from <b>L</b>).<x-scheme e=\"@a\" hide=\"r p\"></x-scheme>",
-  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Ito's Topic 5 notes give NaBH<sub>4</sub> on an enone as the fully saturated alcohol (1,4- then 1,2-reduction): 1-cyclopentylethan-1-ol. This is the answer that scores in this module; textbooks usually say NaBH<sub>4</sub> gives a 1,2/1,4 mixture (lexicon <i>enone-reduction</i>).</p>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Ito's Topic 5 notes give NaBH<sub>4</sub> on an enone as the fully saturated alcohol (1,4- then 1,2-reduction; 0:100), and the key agrees: 1-cyclopentylethan-1-ol.</p>",
   "rubric": [
    "C=C and C=O both reduced (saturated alcohol)"
-  ]
+  ],
+  "basis": {
+   "kind": "notes",
+   "ref": "Ito, Topic 5 notes (NaBH<sub>4</sub> on an enone: 0:100, the saturated alcohol); the key agrees"
+  },
+  "textbook": {
+   "says": "NaBH<sub>4</sub> alone usually gives a mixture of 1,2- and 1,4-reduction; Luche conditions (NaBH<sub>4</sub>, CeCl<sub>3</sub>) give the allylic alcohol.",
+   "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): reduction of α,β-unsaturated carbonyl compounds. Standard account; chapter and page not checked, as neither book is in Sources."
+  }
  },
  {
   "paper": "final AY23/24",
@@ -583,7 +594,10 @@
    "π-electron count for each (2, 6, 6, 6, 10)",
    "Reason the others fail (4 π, 8 π, cross-conjugated)"
   ],
-  "flag": "Uracil is at most weakly aromatic (its C=O groups take π density out of the ring). The key counts it, so in this module it scores."
+  "textbook": {
+   "says": "Uracil is at most weakly aromatic: its C=O groups take π density out of the ring. The key counts it as aromatic, so in this module it scores.",
+   "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): aromaticity of heterocycles. Standard account; chapter and page not checked, as neither book is in Sources."
+  }
  },
  {
   "paper": "final AY23/24",
@@ -613,7 +627,7 @@
    "Alkoxyphosphonium ion",
    "S<sub>N</sub>2 by ArO<sup>−</sup>, Ph<sub>3</sub>P=O leaves"
   ],
-  "key": "The key draws the intermediate only. No mechanism in the key (it gives only the structure). The mechanism here is Claude-written.",
+  "key": "The key draws the intermediate only.",
   "checks": [
    {
     "smiles": "CCOC(=O)[C@H:1](C)O",
@@ -627,7 +641,11 @@
      "1": "R"
     }
    }
-  ]
+  ],
+  "basis": {
+   "kind": "claude",
+   "ref": "the structure is the key's; the key gives no mechanism, so the mechanism is the standard textbook one (Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends)), not checked against the lecture notes"
+  }
  },
  {
   "paper": "final AY23/24",
@@ -659,6 +677,10 @@
    "Intramolecular aldol closing the six-membered ring",
    "E1cB dehydration"
   ],
-  "key": "The key draws the product only. No mechanism in the key (it gives only the structure). The mechanism here is Claude-written."
+  "key": "The key draws the product only.",
+  "basis": {
+   "kind": "claude",
+   "ref": "the structure is the key's; the key gives no mechanism, so the mechanism is the standard textbook one (Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends)), not checked against the lecture notes"
+  }
  }
 ]

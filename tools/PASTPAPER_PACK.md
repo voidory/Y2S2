@@ -91,12 +91,17 @@ from the rendered question and key pages into `modules/CM2031/pastpaper/<kind>-a
   aborts (`ChemError`). Structures are drawn with `tools/molsvg.py`.
 - **Items** are `self` items with `marks` from the audit row and the chunk taken from the audit skill.
   `author` is the paper. `key` text appears under "How the key marks it". `flag` text appears as
-  "Not settled". Where a key is wrong or doubtful, the answer gives the corrected chemistry, says in
-  one line what the key wrote, and says which one to write.
+  "Not settled".
+- **Labels (decision 14)**: every answer ends with one line saying what it rests on. The default is
+  the paper's key (for CA2 AY23/24, the handwritten unofficial script). `basis` overrides it:
+  `notes` (the lecture notes, with page, where a key contradicts them), `textbook` (the course does
+  not cover the case) or `claude` (no key answer; say why). The answer follows the course. Where the
+  textbook differs, `textbook` {`says`, `ref`} adds a "Textbook differs" note naming the book
+  (Clayden 2nd ed. / McMurry 8th ed., the course's recommended texts; pages not checked).
 - **App**: reaction schemes live in the pack's `schemes` (ids `<item>-<name>`; `<x-scheme e="@name">`
   in item files). `hide` takes one or more of `p`, `a`, `r`, `r0`, `r1`, separated by spaces (`hide="r p"` for a box on both sides of a chain step). `<x-mols s="smi smi" c="cap|cap">` draws a row of molecules.
 - **Tests**: `python3 tools/test_cm2031_pastpaper_pack.py` (guard refusals, stereo checks bite, pack
-  current, every audit row authored, two-atom radical drawing) and `app/test/cm2031-pastpaper.test.mjs` (merge, drawings, links, no
+  current, every audit row authored, two-atom radical drawing, every answer labelled) and `app/test/cm2031-pastpaper.test.mjs` (merge, drawings, links, no
   held-out markers).
 
 Done: every non-held-out audit row: 48 CA1 (AY20/21–AY24/25), 39 CA2 (AY21/22–AY23/24) and 94 finals
