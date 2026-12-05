@@ -55,7 +55,18 @@
   // A class-table move, not a redox count (a C–C bond can move a class without any redox); dOx is not used for display.
   const lvOf = (id) => (FG[id] && FG[id].ox != null ? FG[id].ox : null);
   const mv = (r) => (hasEx(r) && lvOf(r.from[0]) != null && lvOf(r.to[0]) != null ? lvOf(r.to[0]) - lvOf(r.from[0]) : null);
-  const PW = LAY.pitch, PAD = LAY.pad;
+  const PW = LAY.pitch, PAD = LAY.pad, GAPX = LAY.gapx ?? 4, IW = LAY.iw || {};
+  const short = (r) => r.short || r.name;
+  // two frozen layouts (key open: 960 px of map; key closed: 1240 px); the page uses the widest that fits and stretches it
+  const SETS = LAY.sets || { [LAY.ref.w]: LAY.views }, REFS = Object.keys(SETS).map(Number).sort((a, b) => a - b);
+  let curRef = REFS[0];
+  function useRef(w) {
+    const r = [...REFS].reverse().find((x) => x <= w + 0.5) ?? REFS[0];
+    if (r === curRef) return false;
+    curRef = r; SETS[r].forEach((sv) => Object.assign(V[sv.id], sv));
+    VIEWS.forEach((v) => { REF[v.id] = slotsFor(v, { w: v.w || LAY.ref.w, h: v.h }); });
+    return true;
+  }
 
   /* ------------------------------------------------------------------ progress (sample, deterministic; in-memory copy) */
   const P = {};
@@ -72,7 +83,9 @@
     sel: new Set(store.get('sel', []).filter((id) => R[id])),
     order: store.get('order', 'inter'), cap: store.get('cap', 10),
     mode: 'map', session: null, results: null, runs: 0, focus: null,
+    key: !store.get('visited', false), // the key column: open on the first visit, closed by default after that
   };
+  store.set('visited', true);
   const ORD = [
     { id: 'inter', label: 'interleaved', note: 'reactions take turns' },
     { id: 'group', label: 'by group', note: 'in course order' },
@@ -107,7 +120,8 @@
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'gl'; b.dataset.r = r.id; b.dataset.act = 'glyph';
       b.style.setProperty('--m', P[r.id].m);
-      b.innerHTML = glyphSVG(r);
+      b.innerHTML = glyphSVG(r) + `<span class="nm">${esc(short(r))}</span>`;
+      if (IW[r.id]) b.style.width = IW[r.id] + 'px';
       b.setAttribute('aria-label', glyphLabel(r));
       b.setAttribute('aria-pressed', S.sel.has(r.id));
       if (S.sel.has(r.id)) b.classList.add('on');
@@ -116,30 +130,43 @@
   }
 
   /* ------------------------------------------------------------------ geometry: reference units -> px */
+  // x stretches to the box (never below the reference: the key column closes first); y stretches to fill a short view
+  // and stays 1 for a tall one, which then scrolls
   function geo(v, box) {
-    const sx = box.w / LAY.ref.w, sy = Math.min(box.h / v.h, 1.45);
+    const sx = box.w / (v.w || LAY.ref.w), sy = v.h <= box.h ? Math.min(box.h / v.h, 1.3) : 1;
     return { sx, sy, X: (x) => x * sx, Y: (y) => y * sy };
   }
-  // glyph slot positions (top-left of each 18 px glyph) for every reaction placed in view v
-  function slotsFor(v, box, pitch = PW, pad0 = null, gsize = 18) {
-    const g = geo(v, box), out = {}, pad = pad0 ?? v.pad ?? PAD;
+  // item positions (top-left of each glyph + label) for every reaction placed in view v: the packing rule of
+  // make_layout.mjs (left to right, wrap before the right padding), run on the stretched box
+  function slotsFor(v, box) {
+    const g = geo(v, box), out = {}, pad = v.pad ?? PAD;
     for (const [gid, gr] of Object.entries(v.groups)) {
-      if (!gr.members.length) continue;
-      if (gr.box) {
-        const bx = g.X(gr.box.x), by = g.Y(gr.box.y), bw = g.X(gr.box.w);
-        const cols = Math.max(1, Math.floor((bw - 2 * pad + (pitch - gsize)) / pitch));
-        gr.members.filter((id) => v.place[id] === gid).forEach((id, i) => { out[id] = { x: bx + pad + (i % cols) * pitch, y: by + pad + Math.floor(i / cols) * pitch, g: gid }; });
-      } else if (gr.bead) {
-        const cols = gr.bead.cols, rows = Math.ceil(gr.members.length / cols), cx = g.X(gr.bead.x), cy = g.Y(gr.bead.y);
-        gr.members.forEach((id, i) => { if (v.place[id] === gid) out[id] = { x: cx - (cols * pitch) / 2 + (i % cols) * pitch + (pitch - gsize) / 2, y: cy - (rows * pitch) / 2 + Math.floor(i / cols) * pitch + (pitch - gsize) / 2, g: gid }; });
-      }
+      if (!gr.members.length || !gr.box) continue;
+      const bx = g.X(gr.box.x), by = g.Y(gr.box.y), bw = g.X(gr.box.w);
+      let x = pad, y = pad;
+      gr.members.filter((id) => v.place[id] === gid).forEach((id) => {
+        const w = IW[id] || 18;
+        if (x > pad && x + w > bw - pad + 0.01) { x = pad; y += PW; }
+        out[id] = { x: bx + x, y: by + y, g: gid, w }; x += w + GAPX;
+      });
     }
     return out;
   }
   const scalePath = (d, g) => { let i = 0; return d.replace(/-?\d+(\.\d+)?/g, (n) => (i++ % 2 === 0 ? g.X(+n) : g.Y(+n)).toFixed(1)); };
 
   /* ------------------------------------------------------------------ map: desktop (frozen layout) */
-  const mapBox = () => { const s = $('.stage'); return { w: s.clientWidth, h: s.clientHeight }; };
+  const mapBox = () => {
+    const m = $('#map'), s = $('.stage'), cs = getComputedStyle(m);
+    return { w: s ? s.clientWidth : m.clientWidth, h: m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) };
+  };
+  // size the stage for a view: pick the reference layout by width, then height = the view's (scrolls when taller)
+  function fitStage(vid) {
+    const st = $('.stage'); if (!st) return;
+    useRef(mapBox().w);
+    const v = V[vid], g = geo(v, mapBox());
+    st.style.height = (v.h * g.sy).toFixed(0) + 'px';
+    const hd = $('.heads', st); if (hd) hd.style.height = ((v.head || 0) * g.sy).toFixed(0) + 'px';
+  }
   function groupState(gid, v = V[S.view]) {
     const gr = v.groups[gid]; if (!gr) return { cls: '', m: 0 };
     const mem = gr.members, n = mem.filter((id) => S.sel.has(id)).length;
@@ -157,38 +184,42 @@
       void all;
     }
     const n = mk.g && st.n != null && /rowh|colh|rch|tierh|bandh|detc/.test(mk.c) ? `<span class="n">${st.n}</span>` : '';
-    const maxw = mk.c.includes('vert') ? '' : `max-width:${Math.max(40, g.X(mk.w || 200) + 6).toFixed(0)}px;`;
-    return `<${tag} ${tag === 'button' ? 'type="button" data-act="group" ' : ''}class="lab ${mk.c} ${st.cls}" ${mk.g ? `data-g="${esc(mk.g)}"` : ''} style="left:${g.X(mk.x).toFixed(1)}px;top:${g.Y(mk.y).toFixed(1)}px;transform:${tr};--m:${st.m.toFixed(3)};${wd}${maxw}" ${mk.title ? `title="${esc(mk.title)}"` : ''}${mk.g ? ` aria-label="${esc(groupAria(mk.g, v))}"` : ''}>${bd(mk.s)}${n}</${tag}>`;
+    const maxw = mk.c.includes('vert') ? '' : `max-width:${Math.max(40, g.X(mk.w || 200) + 6).toFixed(0)}px;` + (mk.sub ? `width:${g.X(mk.w).toFixed(0)}px;` : '');
+    const sub = mk.sub ? `<span class="sub">${esc(mk.sub)}</span>` : '';
+    return `<${tag} ${tag === 'button' ? 'type="button" data-act="group" ' : ''}class="lab ${mk.c} ${st.cls}" ${mk.g ? `data-g="${esc(mk.g)}"` : ''} style="left:${g.X(mk.x).toFixed(1)}px;top:${g.Y(mk.y).toFixed(1)}px;transform:${tr};--m:${st.m.toFixed(3)};${wd}${maxw}" ${mk.title ? `title="${esc(mk.title)}"` : ''}${mk.g ? ` aria-label="${esc(groupAria(mk.g, v))}"` : ''}>${bd(mk.s)}${n}${sub}</${tag}>`;
   }
   function groupAria(gid, v) {
     const gr = v.groups[gid], st = groupState(gid, v);
     return `${gr.name}: ${gr.members.length ? gr.members.length + ' reaction' + (gr.members.length === 1 ? '' : 's') + (st.cls === 'on' ? ', selected' : st.cls === 'part' ? ', partly selected' : '') : 'nothing in this course sits here'}`;
   }
+  // one view's drawing, in two layers: the body (rules, labels, cell hit areas) and the head (column heads, brackets,
+  // band legend), which sticks to the top of the map while the body scrolls under it
   function buildLayer(vid) {
     const v = V[vid], box = mapBox(), g = geo(v, box);
-    const L = document.createElement('div'); L.className = 'vl'; L.dataset.v = vid;
-    let svg = `<svg class="rules" width="${box.w}" height="${box.h}" aria-hidden="true"><defs><marker id="ah-${vid}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path class="ehead" d="M0 0 10 5 0 10Z"/></marker></defs>`;
-    let labs = '', hits = '';
+    const parts = { 0: { svg: '', labs: '' }, 1: { svg: '', labs: '' } };
     for (const mk of v.marks) {
-      if (mk.t === 'line') svg += `<line class="${mk.c}" x1="${g.X(mk.x1).toFixed(1)}" y1="${g.Y(mk.y1).toFixed(1)}" x2="${g.X(mk.x2).toFixed(1)}" y2="${g.Y(mk.y2).toFixed(1)}"/>`;
-      else if (mk.t === 'bracket') { const x1 = g.X(mk.x1), x2 = g.X(mk.x2), y = g.Y(mk.y); svg += `<path class="brk" d="M${x1} ${y + 6}V${y}H${x2}V${y + 6}"/>`; }
-      else if (mk.t === 'vbracket') { const x = g.X(mk.x), y1 = g.Y(mk.y1), y2 = g.Y(mk.y2); svg += `<path class="brk" d="M${x + 6} ${y1}H${x}V${y2}H${x + 6}"/>`; }
-      else if (mk.t === 'path') {
-        const d = scalePath(mk.d, g), st = groupState(mk.g, v);
-        svg += `<path class="${mk.c}${st.cls === 'on' ? ' on' : ''}" data-g="${esc(mk.g)}" d="${d}" style="stroke-width:${mk.sw}px" ${mk.head ? `marker-end="url(#ah-${vid})"` : ''}/><path class="ehit" data-act="group" data-g="${esc(mk.g)}" d="${d}"><title>${esc(v.groups[mk.g].name)}</title></path>`;
-      } else if (mk.t === 'text') labs += labHTML(mk, v, g);
+      const P2 = parts[mk.hd ? 1 : 0];
+      if (mk.t === 'line') P2.svg += `<line class="${mk.c}" x1="${g.X(mk.x1).toFixed(1)}" y1="${g.Y(mk.y1).toFixed(1)}" x2="${g.X(mk.x2).toFixed(1)}" y2="${g.Y(mk.y2).toFixed(1)}"/>`;
+      else if (mk.t === 'bracket') { const x1 = g.X(mk.x1), x2 = g.X(mk.x2), y = g.Y(mk.y); P2.svg += `<path class="brk" d="M${x1} ${y + 6}V${y}H${x2}V${y + 6}"/>`; }
+      else if (mk.t === 'vbracket') { const x = g.X(mk.x), y1 = g.Y(mk.y1), y2 = g.Y(mk.y2); P2.svg += `<path class="brk" d="M${x + 6} ${y1}H${x}V${y2}H${x + 6}"/>`; }
+      else if (mk.t === 'text') P2.labs += labHTML(mk, v, g);
       else if (mk.t === 'motif') {
         const st = groupState(mk.g, v);
-        labs += `<button type="button" data-act="group" data-g="${esc(mk.g)}" class="motif ${st.cls}${v.groups[mk.g].members.length ? '' : ' empty'}" style="left:${g.X(mk.x).toFixed(1)}px;top:${g.Y(mk.y).toFixed(1)}px;max-width:${g.X(mk.w).toFixed(1)}px;--m:${st.m.toFixed(3)}" aria-label="${esc(groupAria(mk.g, v))}" title="${esc(mk.name || mk.s)}"><span class="nm">${bd(mk.s)}</span>${mk.glyph ? `<span class="sc">${esc(mk.glyph)}</span>` : ''}</button>`;
+        P2.labs += `<button type="button" data-act="group" data-g="${esc(mk.g)}" class="motif ${st.cls}${v.groups[mk.g].members.length ? '' : ' empty'}" style="left:${g.X(mk.x).toFixed(1)}px;top:${g.Y(mk.y).toFixed(1)}px;width:${g.X(mk.w).toFixed(1)}px;--m:${st.m.toFixed(3)}" aria-label="${esc(groupAria(mk.g, v))}" title="${esc(mk.name || mk.s)}"><span class="hl"><span class="nm">${bd(mk.s)}</span>${mk.glyph ? `<span class="sc">${esc(mk.glyph)}</span>` : ''}</span>${mk.line ? `<span class="ln">${mk.line}</span>` : ''}</button>`;
       }
     }
-    svg = svg.replace(/<path class="ehead"/, '<path class="ehead"') + '</svg>';
+    let hits = '';
     for (const [gid, gr] of Object.entries(v.groups)) {
       if (!gr.box) continue;
       const st = groupState(gid, v);
       hits += `<div class="hit ${st.cls}" data-act="group" data-g="${esc(gid)}" style="left:${g.X(gr.box.x).toFixed(1)}px;top:${g.Y(gr.box.y).toFixed(1)}px;width:${g.X(gr.box.w).toFixed(1)}px;height:${g.Y(gr.box.h).toFixed(1)}px">${gr.members.length ? '' : '<span class="gap">nothing in this course sits here</span>'}</div>`;
     }
-    L.innerHTML = svg + `<div class="hits">${hits}</div><div class="labs">${labs}</div>`;
+    const H = (v.h * g.sy).toFixed(0), HH = ((v.head || 0) * g.sy).toFixed(0);
+    const L = document.createElement('div'); L.className = 'vl'; L.dataset.v = vid;
+    L.innerHTML = `<svg class="rules" width="${box.w}" height="${H}" aria-hidden="true">${parts[0].svg}</svg><div class="hits">${hits}</div><div class="labs">${parts[0].labs}</div>`;
+    const Hd = document.createElement('div'); Hd.className = 'vh'; Hd.dataset.v = vid;
+    Hd.innerHTML = `<svg class="rules" width="${box.w}" height="${HH}" aria-hidden="true">${parts[1].svg}</svg><div class="labs">${parts[1].labs}</div>`;
+    L.head = Hd;
     return L;
   }
   function placeGlyphsDesktop(vid) {
@@ -224,15 +255,25 @@
   /* ------------------------------------------------------------------ render + switch (FLIP: every glyph flies to its new place) */
   function renderMap() {
     const map = $('#map');
-    map.innerHTML = '<div class="stage"><svg class="tracks" aria-hidden="true"></svg><div class="layers"></div><div class="slots"></div></div>';
+    map.innerHTML = '<div class="stage"><div class="heads"></div><svg class="tracks" aria-hidden="true"></svg><div class="layers"></div><div class="slots"></div></div>';
     if (phone()) {
       const st = $('.stage'); st.innerHTML = '';
       const ul = buildList(S.view); st.appendChild(ul); placeGlyphsPhone(ul);
     } else {
-      $('.layers').appendChild(buildLayer(S.view));
+      fitStage(S.view);
+      const L = buildLayer(S.view); $('.layers').appendChild(L); $('.heads').appendChild(L.head);
       placeGlyphsDesktop(S.view);
     }
     renderViews(); readIdle(); tracks(null);
+  }
+  // the key column opened or closed, or the window resized: same view, new width; the glyphs glide to their new places
+  function relayout() {
+    if (S.mode === 'q') return;
+    const first = {}; RX.forEach((r) => { const b = GL[r.id]; if (b.isConnected) first[r.id] = b.getBoundingClientRect(); });
+    const top = $('#map').scrollTop;
+    renderMap(); refreshSel(S.mode !== 'results');
+    $('#map').scrollTop = top;
+    if (!reduced() && !phone()) flip(first, S.view, 420);
   }
   function renderViews() {
     $('#views').innerHTML = '<span class="lead">Arrange by</span>' + VORDER.map((id, i) => `<button type="button" role="tab" class="vw" data-act="view" data-v="${id}" aria-selected="${id === S.view}" style="--m:${id === S.view ? 1 : 0.15}">${esc(V[id].word)}<span class="k" aria-hidden="true">${i + 1}</span></button>`).join('<span class="sl" aria-hidden="true">/</span>');
@@ -250,14 +291,15 @@
       map.scrollTop = Math.min(top, map.scrollHeight);
       if (!reduced()) $$('.ph, .lb', ul).forEach((x) => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 380, fill: 'backwards' }));
     } else {
-      const old = $('.vl'), nl = buildLayer(vid);
-      $('.layers').appendChild(nl);
+      const old = $('.layers .vl'), oldH = $('.heads .vh');
+      fitStage(vid); $('#map').scrollTop = 0;
+      const nl = buildLayer(vid);
+      $('.layers').appendChild(nl); $('.heads').appendChild(nl.head);
       placeGlyphsDesktop(vid);
-      if (reduced()) old.remove();
+      if (reduced()) { old.remove(); if (oldH) oldH.remove(); }
       else {
-        old.style.pointerEvents = 'none';
-        old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'linear', fill: 'forwards' }).onfinish = () => old.remove();
-        nl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, delay: 480, easing: 'linear', fill: 'backwards' });
+        [old, oldH].forEach((o) => { if (!o) return; o.style.pointerEvents = 'none'; o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'linear', fill: 'forwards' }).onfinish = () => o.remove(); });
+        [nl, nl.head].forEach((o) => o.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, delay: 480, easing: 'linear', fill: 'backwards' }));
       }
     }
     if (!reduced()) flip(first, vid);
@@ -267,7 +309,7 @@
     switching = true; setTimeout(() => { switching = false; }, reduced() ? 0 : 880);
     void from;
   }
-  function flip(first, vid) {
+  function flip(first, vid, dur = 560) {
     const v = V[vid], vh = innerHeight;
     // stagger by destination group, in reading order of the new view
     const last = {}; RX.forEach((r) => { if (GL[r.id].isConnected) last[r.id] = GL[r.id].getBoundingClientRect(); });
@@ -278,7 +320,7 @@
       const dx = a.left - b.left, dy = a.top - b.top;
       if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
       if ((a.bottom < -vh * 0.5 || a.top > vh * 1.5) && (b.bottom < -vh * 0.5 || b.top > vh * 1.5)) return; // phone: far off screen, jump
-      GL[id].animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 560, delay: 60 + (rank[v.place[id]] / n) * 240, easing: EASE, fill: 'backwards' });
+      GL[id].animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: dur, delay: 60 + (rank[v.place[id]] / n) * 240 * (dur / 560), easing: EASE, fill: 'backwards' });
     });
   }
 
@@ -289,7 +331,7 @@
     const t = $('.stage svg.tracks'); if (!t) return;
     if (S.view !== 'fg' || phone()) { t.innerHTML = ''; return; }
     const v = V.fg, box = mapBox(), g = geo(v, box), slots = slotsFor(v, box);
-    t.setAttribute('width', box.w); t.setAttribute('height', box.h);
+    t.setAttribute('width', box.w); t.setAttribute('height', $('.stage').clientHeight);
     const lab = {}; v.marks.forEach((m) => { if (m.t === 'text' && m.g && m.g.startsWith('node:')) lab[m.g.slice(5)] = { x: g.X(m.x) + g.X(m.w) / 2 - 4, y: g.Y(m.y) + 10, hw: g.X(m.w) / 2 + 2 }; });
     const one = (id, cls) => {
       const r = R[id], s = slots[id], b = r && hasEx(r) && lab[r.to[0]]; if (!s || !b) return '';
@@ -363,17 +405,19 @@
     const g = V.rea.groups[V.rea.place[r.id]];
     return `${esc(r.reagentClass && RC[r.reagentClass] ? RC[r.reagentClass].name : 'not classed')}${g ? ', ' + esc(g.name.split(' at ')[1] || '') : ''}${pv('reagentClass')}`;
   }
-  const REF = {}; VIEWS.forEach((v) => { REF[v.id] = slotsFor(v, { w: LAY.ref.w, h: v.h }); });
+  const REF = {}; VIEWS.forEach((v) => { REF[v.id] = slotsFor(v, { w: v.w || LAY.ref.w, h: v.h }); });
   // a small multiple: every reaction as a dot at its reference place; the subject filled; a group framed
   function miniMap(vid, { me = [], pick = null, frame = null, w = 124, cls = '' } = {}) {
-    const v = V[vid], k = w / LAY.ref.w, h = Math.max(30, Math.round(v.h * k)), S2 = REF[vid];
+    // tall views are squeezed vertically (at most 0.62 of the width): a map of where, not a picture
+    const v = V[vid], k = w / (v.w || LAY.ref.w), ky = Math.min(k, (w * 0.62) / v.h), h = Math.max(30, Math.round(v.h * ky)), S2 = REF[vid];
     const mine = new Set(me);
     let s = `<svg class="${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">`;
-    if (frame && v.groups[frame]) { const b = groupBounds(vid, frame); if (b) s += `<rect class="mf" x="${(b.x0 * k - 3).toFixed(1)}" y="${(b.y0 * k - 3).toFixed(1)}" width="${((b.x1 - b.x0) * k + 6).toFixed(1)}" height="${((b.y1 - b.y0) * k + 6).toFixed(1)}"/>`; }
-    if (pick && v.groups[pick]) { const b = groupBounds(vid, pick); if (b) s += `<rect class="pk" x="${(b.x0 * k - 4).toFixed(1)}" y="${(b.y0 * k - 4).toFixed(1)}" width="${((b.x1 - b.x0) * k + 8).toFixed(1)}" height="${((b.y1 - b.y0) * k + 8).toFixed(1)}"/>`; }
+    const rect = (b, c, d) => `<rect class="${c}" x="${(b.x0 * k - d).toFixed(1)}" y="${(b.y0 * ky - d).toFixed(1)}" width="${((b.x1 - b.x0) * k + 2 * d).toFixed(1)}" height="${((b.y1 - b.y0) * ky + 2 * d).toFixed(1)}"/>`;
+    if (frame && v.groups[frame]) { const b = groupBounds(vid, frame); if (b) s += rect(b, 'mf', 3); }
+    if (pick && v.groups[pick]) { const b = groupBounds(vid, pick); if (b) s += rect(b, 'pk', 4); }
     for (const [id, p] of Object.entries(S2)) {
       const on = mine.has(id), sz = on ? 6 : 2.4;
-      s += `<rect class="${on ? 'me' : 'd'}" x="${(p.x * k + 9 * k - sz / 2).toFixed(1)}" y="${(p.y * k + 9 * k - sz / 2).toFixed(1)}" width="${sz}" height="${sz}"/>`;
+      s += `<rect class="${on ? 'me' : 'd'}" x="${(p.x * k + 9 * k - sz / 2).toFixed(1)}" y="${(p.y * ky + 9 * ky - sz / 2).toFixed(1)}" width="${sz}" height="${sz}"/>`;
     }
     return s + '</svg>';
   }
@@ -395,7 +439,7 @@
   function provLine(r) {
     const f = (r.provisional || []).filter((x) => ['source', 'sink', 'cat', 'reagentClass', 'motif', 'from', 'to', 'dOx', 'cc'].includes(x));
     const stub = (r.flags || []).includes('stub');
-    return `<p class="sm">${f.length ? 'Filed by Claude, provisional: ' + esc(f.map((x) => ({ reagentClass: 'reagent class', cat: 'category', dOx: 'redox count', cc: 'C–C', from: 'classes in', to: 'classes out' }[x] || x)).join(', ')) + '.' : ''}${stub ? ' Stub tags (stage A not in yet).' : ''}${(r.flags || []).filter((x) => x !== 'stub' && !/^dOx\b/.test(x)).map((x) => ' ' + esc(/^axis:/.test(x) ? 'Flagged: this move between levels on the functional-group map is not the redox change at carbon' : x.replace(/^stub: /, '').replace(/\.$/, '')) + '.').join('')}</p>`;
+    return `<p class="sm">${f.length ? 'Filed by Claude, provisional: ' + esc(f.map((x) => ({ reagentClass: 'reagent class', cat: 'category', dOx: 'redox count', cc: 'C–C', from: 'classes in', to: 'classes out' }[x] || x)).join(', ')) + '.' : ''}${stub ? ' Stub tags (stage A not in yet).' : ''}${(r.flags || []).some((x) => /^axis:/.test(x)) ? ' Flagged: this move between levels on the functional-group map is not the redox change at carbon.' : ''}</p>`;
   }
   function readGlyph(id) {
     const r = R[id], lx = LX[id], p = P[id], el = $('#read'); el.classList.remove('idle');
@@ -405,8 +449,9 @@
       <p class="sm">${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '% · ' + p.n + ' attempts' : 'Not practised yet'} · ${(r.items || []).length} drill item${(r.items || []).length === 1 ? '' : 's'}${S.sel.has(id) ? ' · <b>selected</b>' : ''}</p>
       ${rxs}
       <div class="mults">${VORDER.map((vid) => `<div class="mult${vid === S.view ? ' cur' : ''}">${miniMap(vid, { me: [id] })}<span class="cap"><b>${esc(V[vid].word)}</b>${whereText(r, vid)}</span></div>`).join('')}</div>
-      ${provLine(r)}`;
+      ${provLine(r)}${dataNotes((r.flags || []).filter((x) => x !== 'stub' && !/^(dOx|axis:)/.test(x)).map((x) => x.replace(/^stub: /, '').replace(/\.?$/, '.')).join(' '))}`;
     $$('.gl.hov').forEach((g) => g.classList.remove('hov'));
+    peek(`<b>${nameHTML(r)}</b><span>${whereText(r, S.view)}</span><span class="q">${p.seen ? Math.round(p.m * 100) + '%' : 'not practised'}</span>`);
   }
   function readGroup(gid) {
     const v = V[S.view], gr = v.groups[gid], el = $('#read'); if (!gr) return; el.classList.remove('idle');
@@ -415,7 +460,17 @@
       ${gr.what ? `<p class="sm">${esc(gr.what)}</p>` : ''}
       ${mem.length ? `<p>${mem.length} reaction${mem.length === 1 ? '' : 's'} · ${Math.round(groupMarks(mem))} marks · mastery ${Math.round(groupM(mem) * 100)}%${sel ? ` · ${sel} selected` : ''}</p>
         <div class="mults">${VORDER.filter((x) => x !== S.view).map((vid) => `<div class="mult">${miniMap(vid, { me: mem })}<span class="cap"><b>${esc(V[vid].word)}</b>where these land</span></div>`).join('')}</div>
-        <p class="sm">Tap to ${sel === mem.length ? 'remove them from' : 'add them to'} the session.</p>` : '<p class="none">Nothing in this course sits here. The gap is shown, not hidden.</p>'}`;
+        <p class="sm">Tap to ${sel === mem.length ? 'remove them from' : 'add them to'} the session.</p>` : '<p class="none">Nothing in this course sits here. The gap is shown, not hidden.</p>'}${dataNotes(gr.notes)}`;
+    peek(`<b>${esc(gr.name)}</b><span>${mem.length ? mem.length + ' reaction' + (mem.length === 1 ? '' : 's') + ' · ' + Math.round(groupMarks(mem)) + ' marks' : 'nothing in this course sits here'}</span>${gr.line ? `<span>${gr.line}</span>` : ''}`);
+  }
+  // how a tag was computed (SMARTS, atom maps, what the code counts): kept, but behind a disclosure, not in the chemistry
+  const dataNotes = (t) => (t ? `<details class="dn"><summary>data notes</summary><p class="sm">${esc(t)}</p></details>` : '');
+  // with the key column closed, the top line names what the pointer is on
+  function peek(html) { const p = $('#peek'); if (p) p.innerHTML = html || ''; }
+  function setKey(on, quiet) {
+    S.key = on; $('#app').classList.toggle('keyoff', !on);
+    const b = $('#keyt'); if (b) { b.setAttribute('aria-expanded', on); b.textContent = on ? 'close key' : 'key'; }
+    if (!quiet) { relayout(); say(on ? 'Key open: axes, glyphs and the queue.' : 'Key closed: the map takes the width.'); }
   }
   function keyHTML() {
     const k = (r, t) => `<span>${glyphSVG(r)}</span><span>${t}</span>`;
@@ -428,7 +483,7 @@
     const go = () => {
       if (S.mode === 'results') return readResults();
       const v = V[S.view], el = $('#read'), pl = plan(); el.classList.add('idle');
-      S.focus = null;
+      S.focus = null; peek('');
       const q = pl.qs.length ? `<p class="hd2">Next in the session</p><ol class="queue" id="queue">${queueHTML(pl.qs)}</ol>` : '';
       el.innerHTML = `<ul class="ax">${v.axes.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>${pl.qs.length ? '' : keyHTML()}${q}
         ${A.stub ? '<p class="sm">Running on a stub of the atlas (13 lexicon entries, stub tags) until stage A lands.</p>' : ''}`;
@@ -449,6 +504,7 @@
   }
 
   window.__atlasParts = { A, C, LAY, R, RX, LX, ITEM, MOL, CHUNK, FG, SRC, SNK, CAT, RC, MOT, V, VORDER, P, S, ORD, CAPS, KIND, SVG, GL,
+    setKey, relayout, peek, dataNotes, short,
     $, $$, esc, bd, strip, clamp, wait, store, hash, rng, say, chem, reduced, phone, EASE, EASE_IO, hasEx, mv, lvOf, order, code, nameHTML, prov, groupM, groupMarks,
     glyphSVG, glyphLabel, makeGlyphs, tracks, renderMap, setView, refreshSel, toggleGlyph, toggleGroup, readGlyph, readGroup, readIdle, whereText, miniMap, groupBounds, REF, queueHTML, molsSmall, provLine, geo, slotsFor, scalePath, fitQueue };
   // part 2 (proto2.js) adds the ticket, sessions, drills and results, and starts the page

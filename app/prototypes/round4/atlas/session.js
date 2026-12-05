@@ -484,7 +484,7 @@
   }
   function routeMap(taken, alt, q) {
     // the functional-group view, small: every class a dot at its place; the route's classes named; levels as rules
-    const v = V.fg, w = 440, k = w / X.LAY.ref.w, h = Math.round(v.h * k);
+    const v = V.fg, w = 440, k = w / (v.w || X.LAY.ref.w), h = Math.round(v.h * k);
     let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">`;
     v.marks.filter((m) => m.t === 'line' && m.y1 === m.y2).forEach((m) => { s += `<path class="ln" d="M${(m.x1 * k).toFixed(1)} ${(m.y1 * k).toFixed(1)}H${(m.x2 * k).toFixed(1)}"/>`; });
     const node = {}; v.marks.filter((m) => m.t === 'text' && m.g && m.g.startsWith('node:')).forEach((m) => { node[m.g.slice(5)] = { x: (m.x + m.w / 2) * k, y: (m.y + 10) * k }; });
