@@ -12,11 +12,12 @@ const names = Object.fromEntries(ctx.window.ATLAS.reactions.map((r) => [r.id, r.
   const b = await chromium.launch(), p = await b.newPage();
   await p.route('**/*', (r) => (r.request().url().startsWith('file:') ? r.continue() : r.abort()));
   await p.goto('file://' + path.resolve(__dirname, '../atlas.html')); await p.waitForTimeout(1500);
+  // measured with the page's own CSS: a real .gl with its .nm (plus signs as the page sets them), at mastery 1 (heaviest)
   const w = await p.evaluate(async (names) => {
-    const s = document.createElement('span'); s.className = 'gl-measure';
-    s.style.cssText = "position:absolute;left:0;top:0;white-space:nowrap;font:680 13px 'Anybody','Noto Sans','Noto Sans Math',system-ui,sans-serif;font-stretch:80%";
-    document.body.appendChild(s); await document.fonts.ready;
-    const out = {}; for (const [id, t] of Object.entries(names)) { s.textContent = t; out[id] = Math.ceil(s.getBoundingClientRect().width * 10) / 10; }
+    const g = document.createElement('button'); g.className = 'gl'; g.style.cssText = 'position:absolute;left:0;top:0;width:auto;--m:1;transition:none';
+    document.body.appendChild(g); await document.fonts.ready;
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const out = {}; for (const [id, t] of Object.entries(names)) { g.innerHTML = `<span class="nm">${esc(t).replace(/ \+ /g, '<span class="op">+</span>')}</span>`; out[id] = Math.ceil(g.firstChild.getBoundingClientRect().width * 10) / 10; }
     return out;
   }, names);
   fs.writeFileSync(path.join(__dirname, 'data/labelw.json'), JSON.stringify(w, null, 0) + '\n');

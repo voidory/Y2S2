@@ -26,6 +26,21 @@ away from the plan or the brief.
 - Data fields read: `bands`, `detached`, `kind` (pseudo and overlay classes are never route ends), `note` (shown in
   the class readout), `provisional`, `flags`, `motif`, `glyph` (motif schematic text), `reagentClasses`.
 
+## Legibility pass (5 Dec, after the user's "no run-on words")
+- **Table cells (mechanism, reagent, the detached groups) are grids of aligned columns.**
+  - Column width = the cell's widest item; 20 px between columns.
+  - Two names can no longer sit side by side and read as one phrase ("Acetal → Imine", "Wittig HWE").
+  - Cost: mechanism is 1168 px tall and reagent 1310 at the 1200 layout (were 1014 and 982).
+- **Functional group: one line per class.** Its name sits in a class column and its reactions flow after it.
+  - Before, a class name could sit mid-line among the previous class's reactions ("NaIO₄ cleavage epoxide Epox. open, base").
+  - Classes that start no reaction share an "also here" line at the end of their level.
+- **Flowing cells (functional group, motifs, trays):** 16 px between items, against 3 px between a glyph and its own name.
+  - The page wraps at the reference width and stretches only the gaps, so the reserved lines always match.
+- **Smaller fixes:**
+  - row heads wrap inside their column;
+  - "+" in names is set full-size with space around it;
+  - label widths are measured with the page's own CSS.
+
 ## What each view encodes
 Every view places the same 130 items: an 18 px glyph plus the reaction's short name (13 px, 80% width; `make_data.mjs` makes the short names, all unique). Widths are measured in the browser (`measure.cjs` → `data/labelw.json`), and `make_layout.mjs` packs items into rows by those widths. Layouts are frozen at two reference widths of the map (940 px with the key open, 1200 px with it closed); the page picks the widest that fits and stretches x. A tall view scrolls under its sticky head (column heads, brackets, band legend).
 - **Glyph:**

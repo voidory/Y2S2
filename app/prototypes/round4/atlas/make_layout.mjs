@@ -32,14 +32,26 @@ let LW = {}; try { LW = JSON.parse(fs.readFileSync(path.join(here, 'data/labelw.
 const short = (r) => r.short || r.name;
 const IW = Object.fromEntries(R.map((r) => [r.id, Math.ceil(GH + 3 + (LW[r.id] != null ? LW[r.id] : tw(short(r), 13, 0.52)) + 4)]));
 // the packing rule (the page uses the same one): left to right, wrap when the next item would cross the right padding
-function flow(ids, w, pad = PAD) {
-  let x = pad, y = pad, lines = ids.length ? 1 : 0, maxx = 0;
-  for (const id of ids) { if (x > pad && x + IW[id] > w - pad + 0.01) { x = pad; y += P; lines++; } x += IW[id] + GAPX; maxx = Math.max(maxx, x - GAPX); }
+// Two packing styles. Table cells (mechanism, reagent, the detached groups) stack one item per line, so two names never
+// sit side by side and read as one phrase. Wide cells (functional-group rows, motifs, trays) flow, with a wide gap
+// (GAPF) between items against the 3 px between a glyph and its own name.
+// Table cells are a grid of aligned columns (column width = the cell's widest item, 20 px between columns), so a
+// name always starts at a column line and never reads on into its neighbour.
+const STACK = { stack: true, gap: 20 }, FLOW = { stack: false, gap: 16 };
+let CUR = STACK;
+function gridOf(ids, w, pad = PAD, G = STACK.gap) {
+  const cw = Math.max(18, ...ids.map((id) => IW[id])), k = Math.max(1, Math.floor((w - 2 * pad + G) / (cw + G)));
+  return { cw, k, rows: Math.ceil(ids.length / k) };
+}
+function flow(ids, w, pad = PAD, st = CUR) {
+  if (st.stack) { const g = gridOf(ids, w, pad, st.gap); return { lines: g.rows, h: g.rows ? (g.rows - 1) * P + GH + 2 * pad : 0, w: Math.min(ids.length, g.k) * (g.cw + st.gap) - st.gap + 2 * pad }; }
+  let x = pad, y = pad, lines = ids.length ? 1 : 0, maxx = 0; const G = st.gap;
+  for (const id of ids) { if (x > pad && x + IW[id] > w - pad + 0.01) { x = pad; y += P; lines++; } x += IW[id] + G; maxx = Math.max(maxx, x - G); }
   return { lines, h: lines ? (lines - 1) * P + GH + 2 * pad : 0, w: maxx + pad };
 }
 const cellH = (ids, w, min = 30, pad = PAD) => Math.max(min, flow(ids, w, pad).h);
 const minW = (ids, pad = PAD) => (ids.length ? Math.max(...ids.map((id) => IW[id])) + 2 * pad : 0);
-const sumW = (ids) => ids.reduce((s, id) => s + IW[id] + GAPX, 0) - (ids.length ? GAPX : 0);
+const sumW = (ids) => ids.reduce((s, id) => s + IW[id] + CUR.gap, 0) - (ids.length ? CUR.gap : 0);
 // order inside a group: by the substrate's level, then the change, then course order
 const courseIdx = Object.fromEntries(R.map((r, i) => [r.id, i]));
 const oxOf = (id) => (fgById[id] && fgById[id].ox != null ? fgById[id].ox : 9);
@@ -86,10 +98,11 @@ const xs = (x0, ws) => { const o = []; let x = x0; ws.forEach((w) => { o.push(x)
 // Two source rows read as the same thing (an enolate is a carbon nucleophile), so their heads list who is in them.
 // Written from the rows' members in atlas.json, not from general chemistry.
 const SRC_SUB = {
-  C: 'C–M, C≡C⁻, CN⁻, ylides, dithiane anion. Not enolates: they have their own row',
-  en: 'Enols, enolates, enamines: the nucleophilic C is α to C=O (or C≡N, NO₂)',
+  C: 'C–M, C≡C⁻, CN⁻, ylides, dithiane anion (enolates: own row)',
+  en: 'Enols, enolates, enamines: the nucleophilic C is α to C=O',
 };
 function mech(W) {
+  CUR = STACK;
   const HW = W < 1100 ? 106 : 184, top = 58, gap = 22;
   const srcs = A.sources, snks = A.sinks;
   const inGrid = (r) => r.source && r.sink && srcs.some((s) => s.id === r.source) && snks.some((s) => s.id === r.sink);
@@ -174,6 +187,7 @@ function mech(W) {
 /* ------------------------------------------------------------------ functional group: rows by oxidation level */
 const BAND_SHORT = { CH: 'C–H', pi: 'C=C, C≡C', arene: 'arene', X: 'leaving group', O: 'C–O', CO: 'carbonyl', N: 'nitrogen', S: 'sulfur', M: 'C–metal, C–P' };
 function fgv(W) {
+  CUR = FLOW;
   // Rows are oxidation levels (CO2 at the top), so "up = oxidation", the way the glyph tilts. Within a row the classes
   // run in band order, each followed by the reactions that start from it (its outgoing set), wrapping like text.
   const HW = 46, top = 34, SEP = 22;
@@ -185,22 +199,28 @@ function fgv(W) {
   Object.values(out).forEach(sortIn);
   const unplaced = sortIn(R.filter((r) => !hasEx(r)).map((r) => r.id));
   const avail = W - HW - 2 * PAD;
+  // One line per class that has reactions: the class name in its own column, then its reactions flowing to the right,
+  // so a class name never sits mid-line among reactions. Classes that start nothing share one line at the end of
+  // their level ("also here"), spaced as a list.
+  const CW = Math.ceil(Math.max(...A.fg.filter((f) => (out[f.id] || []).length).map((f) => tw(f.short, 15, 0.66)))) + 16;
   function flowRow(o) {
-    let x = 0, y = 0, lineH = P, prevBand = null; const blocks = [], seps = [];
+    let y = 0; const blocks = [], seps = [], idle = [];
+    let prevBand = null;
     for (const b of bands) for (const f of A.fg.filter((q) => q.band === b && (q.ox ?? null) === o)) {
-      const ids = out[f.id] || [], lw = Math.ceil(tw(f.short, 15, 0.66)) + 10;
-      let gap = prevBand == null || x === 0 ? 0 : prevBand !== b ? SEP : 14;
-      const one = lw + (ids.length ? sumW(ids) : 0);
-      if (x > 0 && x + gap + one > avail) {
-        const rem = avail - x - gap - lw; // wrap inside what is left of the line, if that is a fair share
-        if (!(ids.length && rem >= Math.max(minW(ids, 0), avail * 0.45))) { x = 0; y += lineH; lineH = P; gap = 0; }
-      } else if (x > 0 && prevBand !== b) seps.push({ x: x + SEP / 2, y });
-      const bx = x + gap, wa = avail - bx - lw, fl = ids.length ? flow(ids, wa, 0) : { lines: 1, w: 2 };
-      if (x > 0 && gap === SEP) seps.push({ x: x + SEP / 2, y, h: fl.lines * P });
-      blocks.push({ f: f.id, x: bx, y, lw, wa, n: ids.length, lines: fl.lines, bw: lw + fl.w, bh: fl.lines * P });
-      x = bx + lw + fl.w; lineH = Math.max(lineH, fl.lines * P); prevBand = b;
+      const ids = out[f.id] || [];
+      if (!ids.length) { idle.push(f); continue; }
+      if (prevBand && prevBand !== b) y += 4; // a little air between families
+      const wa = avail - CW, fl = flow(ids, wa, 0);
+      blocks.push({ f: f.id, x: 0, y, lw: CW, wa, n: ids.length, lines: fl.lines, bw: CW + fl.w, bh: fl.lines * P });
+      y += fl.lines * P; prevBand = b;
     }
-    return { blocks, seps: seps.filter((s) => s.h), h: y + lineH };
+    if (idle.length) {
+      let x = CW; const ly = y;
+      idle.forEach((f) => { const lw = Math.ceil(tw(f.short, 15, 0.66)) + 10; if (x > CW && x + lw > avail) { x = CW; y += P; } blocks.push({ f: f.id, x, y, lw, wa: 0, n: 0, lines: 1, bw: lw, bh: P }); x += lw + 18; });
+      blocks.push({ also: true, x: 0, y: ly });
+      y += P;
+    }
+    return { blocks, seps, h: Math.max(y, P) };
   }
   const flows = Object.fromEntries(oxs.map((o) => [String(o), flowRow(o)]));
   const rh = oxs.map((o) => flows[String(o)].h + 2 * PAD);
@@ -213,7 +233,7 @@ function fgv(W) {
     const ids = A.fg.filter((f) => f.band === b).map((f) => f.id);
     const mem = R.filter((r) => hasEx(r) && ids.includes(r.from[0])).map((r) => r.id);
     groups['band:' + b] = { name: bandName[b] || b, what: 'a family of compounds: everything that starts from one of its classes', members: sortIn(mem) };
-    marks.push({ t: 'text', x, y: 4, s: BAND_SHORT[b] || b, c: 'bandh', g: 'band:' + b, a: 'start', w, title: bandName[b] + ': left to right in every row, in this order', hd: 1 });
+    marks.push({ t: 'text', x, y: 4, s: BAND_SHORT[b] || b, c: 'bandh', g: 'band:' + b, a: 'start', w, title: bandName[b] + ': its classes come in this order within every level', hd: 1 });
     x += w + 18;
   }); if (x > W + 4) warn.push('functional group: band legend ' + Math.round(x) + ' wide at ' + W); }
   marks.push({ t: 'line', x1: 0, y1: top, x2: W, y2: top, c: 'heavy' });
@@ -224,6 +244,7 @@ function fgv(W) {
     const { blocks, seps } = flows[String(o)];
     seps.forEach((sp) => marks.push({ t: 'line', x1: HW + PAD + sp.x, y1: rowY[o] + PAD + sp.y + 1, x2: HW + PAD + sp.x, y2: rowY[o] + PAD + sp.y + sp.h - 3, c: 'rule' }));
     blocks.forEach((bl) => {
+      if (bl.also) { marks.push({ t: 'text', x: HW + PAD + bl.x, y: rowY[o] + PAD + bl.y + 2, s: 'also here', c: 'axis', a: 'start', w: CW - 8, title: 'classes at this level that no reaction in the course starts from' }); return; }
       const f = fgById[bl.f], x0 = HW + PAD + bl.x, y0 = rowY[o] + PAD + bl.y, mem = out[f.id] || [];
       const gid = 'node:' + f.id;
       groups[gid] = { name: f.name, what: 'what ' + f.name + ' can become (reactions that start from it)' + (f.note ? '. ' + f.note : ''), notes: f.notes || null, band: f.band, members: mem,
@@ -246,20 +267,21 @@ function fgv(W) {
   const list = bands.map((b) => ({ head: BAND_SHORT[b] || b, g: 'band:' + b, items: A.fg.filter((f) => f.band === b).sort((p, q) => (q.ox ?? -1) - (p.ox ?? -1)).map((f) => ({ label: f.short + (f.short !== f.name ? ' · ' + f.name : ''), g: 'node:' + f.id })) }));
   if (unplaced.length) list.push({ head: 'No example reaction', items: [{ label: 'no class change', g: 'tray' }] });
   return { id: 'fg', word: 'functional group', w: W, h, head: top, marks, groups, place, tray: unplaced, list,
-    axes: ['Up: the oxidation level of the functional carbon, 0 to 4. A move up is an oxidation.', 'Across: families of compounds.', 'Each reaction sits after the class it starts from. Its glyph tilts with the redox change at carbon; its track runs to the class it makes. The two can differ (NaBH₄ on a keto ester: down a level, but the track runs to the lactone row).', 'Select or point at a reaction to draw its track to the class it makes: straight keeps the skeleton, an arc makes a C–C bond.',
+    axes: ['Up: the oxidation level of the functional carbon, 0 to 4. A move up is an oxidation.', 'Each class has a line: its name, then the reactions that start from it. Classes follow the family order of the legend above (C–H, C=C, arene, …); those that start no reaction share an "also here" line.', 'A glyph tilts with the redox change at carbon; its track runs to the class it makes. The two can differ (NaBH₄ on a keto ester: down a level, but the track runs to the lactone row).', 'Select or point at a reaction to draw its track to the class it makes: straight keeps the skeleton, an arc makes a C–C bond.',
       "Levels: Claude's table; check. Choices flagged in the data: " + A.fg.filter((f) => /^Choice/.test(f.note || '')).map((f) => f.short + ' at ' + f.ox).join(', ') + '.'] };
 }
 function addTray(W, groups, place, marks, ids, y, label) {
   marks.push({ t: 'line', x1: 0, y1: y, x2: W, y2: y, c: 'rule' });
   marks.push({ t: 'text', x: 0, y: y + 6, s: label, c: 'trayl', g: 'tray', a: 'start', w: W });
-  const by = y + 26, bh = flow(ids, W).h;
-  groups.tray = { name: label, members: ids, box: { x: 0, y: by, w: W, h: bh } };
+  const by = y + 26, bh = flow(ids, W, PAD, FLOW).h;
+  groups.tray = { name: label, members: ids, flow: true, box: { x: 0, y: by, w: W, h: bh } };
   ids.forEach((m) => { place[m] = 'tray'; });
   return by + bh;
 }
 
 /* ------------------------------------------------------------------ disconnection: the motif made */
 function dis(W) {
+  CUR = FLOW;
   // Tiers: motifs with two groups 1,n apart (by n), the other motifs, then no motif. Each cell is headed by the motif's
   // short form, its schematic, and one line of what the reactions do (a member's own `change` text from the lexicon).
   const HW = 132, gap = 8;
@@ -327,6 +349,7 @@ function dis(W) {
 
 /* ------------------------------------------------------------------ reagent: family x the highest ox level touched */
 function rea(W) {
+  CUR = STACK;
   const HW = 196, top = 44, cols = [0, 1, 2, 3, 4, null], RP = 4;
   const lvl = (r) => { const v = [...(r.from || []), ...(r.to || [])].map((f) => fgById[f] && fgById[f].ox).filter((o) => o != null); return v.length ? Math.max(...v) : null; };
   const rows = [...A.reagentClasses]; if (R.some((r) => !r.reagentClass)) rows.push({ id: '__none', name: 'Not classed' });
@@ -367,12 +390,13 @@ function rea(W) {
 const sets = {};
 for (const W of REFS) {
   const views = [mech(W), fgv(W), dis(W), rea(W)];
+  views.forEach((v) => { v.stack = v.id === 'mech' || v.id === 'rea'; v.gapx = v.stack ? STACK.gap : FLOW.gap; v.gapf = FLOW.gap; });
   for (const v of views) {
     const missing = R.filter((r) => !v.place[r.id]).map((r) => r.id);
     if (missing.length) warn.push(`${v.id} at ${W}: unplaced ${missing.join(', ')}`);
     // check the packing: every group's members fit its box at the reference width
     for (const [gid, gr] of Object.entries(v.groups)) if (gr.box && gr.members.length) {
-      const f = flow(gr.members.filter((id) => v.place[id] === gid), gr.box.w, v.pad ?? PAD);
+      const f = flow(gr.members.filter((id) => v.place[id] === gid), gr.box.w, v.pad ?? PAD, gr.flow ? FLOW : v.stack ? STACK : FLOW);
       if (f.h > gr.box.h + 0.5) warn.push(`${v.id} at ${W}: ${gid} needs ${Math.round(f.h)} px, box ${Math.round(gr.box.h)}`);
     }
   }

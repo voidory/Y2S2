@@ -124,7 +124,7 @@
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'gl'; b.dataset.r = r.id; b.dataset.act = 'glyph';
       b.style.setProperty('--m', P[r.id].m);
-      b.innerHTML = glyphSVG(r) + `<span class="nm">${esc(short(r))}</span>`;
+      b.innerHTML = glyphSVG(r) + `<span class="nm">${esc(short(r)).replace(/ \+ /g, '<span class="op">+</span>')}</span>`;
       if (IW[r.id]) b.style.width = IW[r.id] + 'px';
       b.setAttribute('aria-label', glyphLabel(r));
       b.setAttribute('aria-pressed', S.sel.has(r.id));
@@ -147,11 +147,20 @@
     for (const [gid, gr] of Object.entries(v.groups)) {
       if (!gr.members.length || !gr.box) continue;
       const bx = g.X(gr.box.x), by = g.Y(gr.box.y), bw = g.X(gr.box.w);
+      // make_layout's packing: table cells stack one item per line; trays and wide cells flow with a wide gap
+      const stack = v.stack && !gr.flow, G = stack ? (v.gapx ?? GAPX) : (v.gapf ?? v.gapx ?? GAPX);
+      const ids = gr.members.filter((id) => v.place[id] === gid);
+      if (stack) { // aligned columns: column width = the widest item at the reference width; the stretch spreads the columns
+        const cw = Math.max(18, ...ids.map((id) => IW[id] || 18)), k = Math.max(1, Math.floor((gr.box.w - 2 * pad + G) / (cw + G)));
+        ids.forEach((id, i) => { out[id] = { x: bx + pad + (i % k) * g.X(cw + G), y: by + pad + Math.floor(i / k) * PW, g: gid, w: IW[id] || 18 }; });
+        continue;
+      }
+      // wrap where make_layout wrapped (reference units), so the reserved lines match; the stretch only widens gaps
       let x = pad, y = pad;
-      gr.members.filter((id) => v.place[id] === gid).forEach((id) => {
+      ids.forEach((id) => {
         const w = IW[id] || 18;
-        if (x > pad && x + w > bw - pad + 0.01) { x = pad; y += PW; }
-        out[id] = { x: bx + x, y: by + y, g: gid, w }; x += w + GAPX;
+        if (x > pad && x + w > gr.box.w - pad + 0.01) { x = pad; y += PW; }
+        out[id] = { x: bx + pad + g.X(x - pad), y: by + y, g: gid, w }; x += w + G;
       });
     }
     return out;

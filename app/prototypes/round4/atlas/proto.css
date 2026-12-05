@@ -121,6 +121,7 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 .lab.on { background: var(--ink); color: var(--bone); }
 .lab.part { box-shadow: inset 0 -3px 0 var(--ink); }
 .lab.empty { color: var(--grey); }
+.lab.rowh { white-space: normal; line-height: 1.12; }
 .lab.rowh, .lab.colh { font-size: var(--t3); font-weight: calc(560 + 340 * var(--m)); font-stretch: 92%; }
 .lab.colh { font-size: 16px; }
 .lab.brkl { font-size: var(--t2); font-weight: calc(300 + 600 * var(--m)); font-stretch: calc(60% + 60% * var(--wd)); }
@@ -174,6 +175,8 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 }
 .gl svg { width: 18px; height: 18px; display: block; overflow: visible; flex: none; }
 /* the reaction's short name: 13 px, 80 % width; weight follows mastery like the stroke (measure.cjs measures at 680) */
+/* a full-size plus with room either side: 'RMgX + C=O', never 'RMgX·C=O' */
+.gl .nm .op { font-family: var(--body); font-weight: 500; font-stretch: 100%; padding: 0 .28em; }
 .gl .nm { font-family: var(--display); font-size: 13px; line-height: 18px; font-stretch: 80%; font-weight: calc(380 + 300 * var(--m)); }
 .gl path, .gl circle { fill: none; stroke: currentColor; stroke-width: calc(1.25px + 2.15px * var(--m)); stroke-linecap: round; stroke-linejoin: round; }
 .gl .hd { fill: currentColor; stroke-width: 1px; }
