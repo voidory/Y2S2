@@ -41,6 +41,16 @@ away from the plan or the brief.
   - "+" in names is set full-size with space around it;
   - label widths are measured with the page's own CSS.
 
+## Routes (5 Dec, after the user's question about a freer map)
+A fifth tab, `routes` (key 5), in `explore.js`. The layout is frozen by `routes(W)` in `make_layout.mjs` (`LAYOUT.routes`).
+- **Why this shape, not a free graph.** The research I gave pointed to fixed positions (spatial memory needs stable places), arrows only near the focus (node-link diagrams of 40+ nodes are illegible all at once, but they suit path finding), and generation over viewing (building a map from memory beats studying one). So:
+  - **grid:** compound classes sit in fixed places, with families across and oxidation level up, the same axes as the functional-group view;
+  - **explore:** click a class. Its one-step arrows are drawn solid and its two-step arrows faint, in either direction ("what it becomes" or "what makes it"). Stroke width grows with the number of reactions. The readout lists each step with its reactions and reagents. "Practise its N" selects those reactions and returns to the functional-group view;
+  - **route:** click a start, then a target. Every class path of up to 3 steps is listed with its reagents (12 at most), and pointing at a route in the list lights it alone on the map;
+  - **recall (the quiz):** the arrows are hidden. Click every class you think the focus becomes (or comes from) in one step, then check. Hits are inverted, misses get a dashed box and their arrows are drawn dashed, and wrong picks are struck through. Scores are stored per class and direction (localStorage `recall`). "Next class due" takes classes never tried first, then the weakest last score, then the oldest.
+- **Phone:** classes are listed by level, with a sticky panel above the list.
+- **Checks:** routes nodes and heads were checked for overlap at 4 window sizes, key open and closed: none. Overflow: none at 390 px.
+
 ## What each view encodes
 Every view places the same 130 items: an 18 px glyph plus the reaction's short name (13 px, 80% width; `make_data.mjs` makes the short names, all unique). Widths are measured in the browser (`measure.cjs` → `data/labelw.json`), and `make_layout.mjs` packs items into rows by those widths. Layouts are frozen at two reference widths of the map (940 px with the key open, 1200 px with it closed); the page picks the widest that fits and stretches x. A tall view scrolls under its sticky head (column heads, brackets, band legend).
 - **Glyph:**
@@ -137,6 +147,7 @@ orders.
     the prompt says so. But routes can still be class-level odd ("amide → lactone").
   - The data note says `from` lists the partner's lost groups, but in this version `from` holds only the
     substrate's groups (`fromPartner` is separate), so the code uses `from[0]` directly.
+- **Recall marks against that same graph.** So it inherits both gaps. Missing arrows mean a correct pick is marked wrong (aldehyde → alcohol). Substrate-specific examples become class-level truths: "carboxylic acid → ketone" is expected because the decarboxylation example is a β-keto acid. The readout names the reaction behind every expected arrow, so you can see why, but the score still counts it. The fix belongs in the data: either `from` tags that name the real substrate class (β-keto acid as its own class or overlay), or extra examples (NaBH₄ on an aldehyde).
 - **Translate distractors can be synthetic class pairs** ("RCHO → (RCO)₂O, C–C bond made"). They are only ever
   offered as wrong answers, and never when the reaction's own from/to includes them. They are not claims about
   chemistry, but they are not lexicon reactions either.

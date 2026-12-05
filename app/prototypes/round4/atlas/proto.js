@@ -284,6 +284,7 @@
   // the key column opened or closed, or the window resized: same view, new width; the glyphs glide to their new places
   function relayout() {
     if (S.mode === 'q') return;
+    if (S.mode === 'routes') { if (window.__atlasRoutes) window.__atlasRoutes.render(false); return; }
     const first = {}; RX.forEach((r) => { const b = GL[r.id]; if (b.isConnected) first[r.id] = b.getBoundingClientRect(); });
     const top = $('#map').scrollTop;
     renderMap(); refreshSel(S.mode !== 'results');
@@ -291,7 +292,8 @@
     if (!reduced() && !phone()) flip(first, S.view, 420);
   }
   function renderViews() {
-    $('#views').innerHTML = '<span class="lead">Arrange by</span>' + VORDER.map((id, i) => `<button type="button" role="tab" class="vw" data-act="view" data-v="${id}" aria-selected="${id === S.view}" style="--m:${id === S.view ? 1 : 0.15}">${esc(V[id].word)}<span class="k" aria-hidden="true">${i + 1}</span></button>`).join('<span class="sl" aria-hidden="true">/</span>');
+    $('#views').innerHTML = '<span class="lead">Arrange by</span>' + VORDER.map((id, i) => `<button type="button" role="tab" class="vw" data-act="view" data-v="${id}" aria-selected="${id === S.view && S.mode !== 'routes'}" style="--m:${id === S.view && S.mode !== 'routes' ? 1 : 0.15}">${esc(V[id].word)}<span class="k" aria-hidden="true">${i + 1}</span></button>`).join('<span class="sl" aria-hidden="true">/</span>')
+      + `<span class="sl" aria-hidden="true">·</span><button type="button" role="tab" class="vw rtab" data-act="routes" aria-selected="${S.mode === 'routes'}" style="--m:${S.mode === 'routes' ? 1 : 0.15}">routes<span class="k" aria-hidden="true">5</span></button>`;
   }
   let switching = false;
   function setView(vid) {
@@ -496,6 +498,7 @@
   function readIdle(soon) {
     clearTimeout(idleT);
     const go = () => {
+      if (S.mode === 'routes') return;
       if (S.mode === 'results') return readResults();
       const v = V[S.view], el = $('#read'), pl = plan(); el.classList.add('idle');
       S.focus = null; peek('');

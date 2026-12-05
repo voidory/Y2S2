@@ -99,7 +99,7 @@
   function ticketText() { const pl = plan(); if (!pl.ids.length) return 'Nothing selected.'; return `${joinAnd(whatParts())}: ${pl.qs.length} questions, ${ORD.find((o) => o.id === S.order).label}.`; }
   window.__atlasTicketText = ticketText;
   function updateTicket() {
-    if (S.mode === 'results') return;
+    if (S.mode === 'results' || S.mode === 'routes') return;
     const t = $('#ticket'), pl = plan();
     if (!pl.ids.length) {
       t.innerHTML = `<p class="sent"><span class="quiet">${phone() ? 'Tap a group or a glyph to practise it.' : 'Pick a group (a head, a cell, a class, a motif, a family) or single glyphs.'}</span></p><button type="button" class="start" disabled>${SVG.tri}Start</button>`;
@@ -598,7 +598,7 @@
     if (!typing && !wheel && /^[1-4]$/.test(k) && !(e.target.closest && e.target.closest('.len'))) { e.preventDefault(); setView(VORDER[+k - 1]); }
   });
   let rz = 0;
-  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (S.mode !== 'q') { renderMap(); refreshSel(); } }, 120); });
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (S.mode !== 'q' && S.mode !== 'routes') { renderMap(); refreshSel(); } }, 120); });
 
   /* ------------------------------------------------------------------ go: the entrance builds the view, then the glyphs drop into place */
   function hintOnce() {
