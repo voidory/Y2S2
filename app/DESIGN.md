@@ -1,25 +1,23 @@
 # Design notes
 
-Reference: yifanzhuang.com, matched in spirit, not in letter. Read this before changing the look.
+The app follows the round 7 shell (`app/prototypes/round7/`, `reports/design-round7_v1_2026-12-05.md`), which is the Atlas and Forms language (rounds 4 and 5) applied to the whole app. Read this before changing the look.
 
-## The spirit we kept
-- **The front door is a toy you actually play.** Hers is a game; ours is a triage round on the lattice: tap the hexagon a question belongs to. It is played in place, with no navigation.
-- **The frame stays quiet so the work can be loud.** On her site the work is what she made. Here the work is what *you* made: plates are developed by your attempts, one trace each.
-- **It is a self-portrait, with small wit.** The ring reacts in chemistry's own vocabulary: radical on a streak, cation (unstable) after misses, aromatic after a strong round.
-- **One voice, two registers, each kept in its place.** The toy register (instrument, counters, Courier pill buttons) lives only on the lattice. Every other page is calm: Archivo only, quiet buttons, sentence case.
+## The language
+- Bone ground (#f1ede4), ink type (#111), one action colour (vermilion #b82a10), grey and ash for secondary text. No pills, cards, shadows, gradients, eyebrows or emoji.
+- Fonts: Anybody (display, with its width axis), Hanken Grotesk (body), JetBrains Mono (codes, numbers, keys). Noto Sans and Noto Sans Math fill glyphs the others lack.
+- Weight = mastery (`font-weight: calc(250 + 650 * var(--m))`), size = exam marks, inversion = selected. The page darkens as you learn.
+- The nav is a sentence of words with their key numbers. Each page's dock is a sentence whose underlined words open menus; the single vermilion button is the next action.
+- One frame on every page: top line, stage, readout column (right), dock (bottom). On phones they stack and the dock sticks to the bottom.
 
 ## Rules
-- Pink means "act here" in both registers. Area colours (bromothymol blue, methyl orange, chlorophyll green; crystal violet and malachite green for CM2031) belong to plates only.
-- On a task page, the task is the largest thing. No hero image above a question.
-- An untouched plate shows only a faint outline. Colour and density come from attempts, never from a locked or grey filter.
-- Counters count the game. No dashboard numbers styled as game counters.
-- Monospace (IBM Plex Mono) appears only on the lattice. No monospace captions or capitalised micro-labels on calm pages.
-- Course ≠ textbook is marked in ink (a black ≠ badge and a left rule), never pink: it is information, not an action. It shows on the lexicon entry and in practice at the worked and guided stages and after reveal, with how strong the course evidence is (notes, answer key, handwritten script).
-- CM2031 plates are contact sheets: each chunk's molecules sit latent at low opacity, one common scale per plate; an attempt develops its entry's product, toned by score.
-- A slip diagnosis is information, so it is set in ink (a left rule), like the course ≠ textbook marker. It says "fits", never "you did", and always offers "Not this one".
+- Vermilion means "act here": the primary button, the scheduler's ▸, the top fix. Never decoration.
+- On a task page, the task is the largest thing. Help sits in the readout column.
+- Course ≠ textbook is marked in ink (a black ≠ and a left rule), never vermilion: it is information, not an action. It shows on the lexicon entry and in practice at the worked and guided stages and after reveal, with how strong the course evidence is (notes, answer key, handwritten script).
+- A slip diagnosis is information, so it is set in ink (a left rule). It says "fits", never "you did", and always offers "Not this one".
+- A Stats finding shows its evidence (one dot per attempt) and says it is a proxy. Placeholder dates carry an asterisk and say so.
 
 ## Typography
-- Prose is IBM Plex Sans; maths is KaTeX (vendored in `app/vendor/katex/`, inlined by the build). Body line height 1.55. HTML sub/sup are shrunk and kept off the line box so they don't open up line spacing.
+- Prose is Hanken Grotesk; maths is KaTeX (vendored in `app/vendor/katex/`, inlined by the build). Body line height 1.55. HTML sub/sup are shrunk and kept off the line box so they don't open up line spacing.
 - In content, equations, symbols and quantities with symbols are TeX: `$...$` inline, `$$...$$` display. Bare values with units in prose stay prose ("at {T1} K").
 - Species in running prose stay HTML (CH<sub>4</sub>, Br•). Inside TeX they are upright: `\mathrm{CH_4}`, `\conc{Br_2}` for [Br₂], `\rad` for the radical dot. Multi-step mechanisms are an `aligned` display with the rate constants in a right-hand column.
 - Upright d, e and units: `\dd t`, `\mathrm{e}^{-kt}`, `\un{mol\,dm^{-3}}`. Placeholders inside TeX are `{=name}`; a × 10ⁿ number is filled in as one group so it never breaks across lines. Final answers stay HTML (`<b>{ans} unit</b>`).
@@ -27,6 +25,8 @@ Reference: yifanzhuang.com, matched in spirit, not in letter. Read this before c
 - `npm test` renders every TeX segment in every pack with KaTeX in strict mode (filled with generated numbers, and blanked as in the chunk list).
 
 ## Tried and dropped (so they don't come back)
+- The lattice toy (hexagons, LCD counters, reacting ring) and the plates gallery (round 1–3): replaced by the round 7 index and Stats. Naming rounds now run on the index's own chunk list.
+- Round 6 Bench (a workbench layout): the user didn't take to it.
 - Film contact sheet with exposure and focus as mastery: a costume, and the first screen was the darkest.
 - Pages copied from her templates: full-bleed overlay header, capitalised project titles, slash-separated captions, the project-page layout reused for practice.
 - Greyscale "locked" plates that come into colour with mastery: the gallery looked worst on day one.

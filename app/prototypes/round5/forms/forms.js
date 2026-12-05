@@ -130,6 +130,7 @@
     const log = store.get('triage', []); log.push({ t: Date.now(), fam: F.id, stem: T.order[T.i], ok, sel: { ...S.sel } }); store.set('triage', log);
     // In the app: a triage attempt (names the form, solves nothing), so it measures selection and never moves mastery.
     if (window.Y2) window.Y2.log({ chunk: 'CM2041/' + chunkOf(F, st), item: `forms/${F.id}/${T.order[T.i]}`, kind: 'triage', src: 'forms', score: ok ? 1 : 0,
+      picked: 'CM2041/' + chunkOf(F, { ans: S.sel }),
       stage: 2, secs: Math.round((Date.now() - (T.t0 || Date.now())) / 1000), err: ok ? null : 'selection', errBy: ok ? undefined : 'drill', answer: JSON.stringify(S.sel) });
     renderAll(); say(ok ? 'Read right.' : 'Not quite: the cue words are marked.');
   }

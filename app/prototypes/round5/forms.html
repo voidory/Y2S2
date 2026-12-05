@@ -286,6 +286,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     },
   };
   window.Y2 = Y2;
+  if (embedded) {
+    // In the app: the app's top line is the page header, so the view drops its own "sample data" / prototype labels;
+    // Alt+1-5 goes to the app (the view keeps 1-5 for itself).
+    document.documentElement.classList.add('y2-embedded');
+    const st = document.createElement('style');
+    st.textContent = '.y2-embedded .sample, .y2-embedded .top .proto { display: none !important; }';
+    (document.head || document.documentElement).appendChild(st);
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey && !e.metaKey && !e.ctrlKey && /^Digit[1-5]$/.test(e.code)) {
+        e.preventDefault(); e.stopPropagation();
+        try { window.parent.postMessage({ y2s2: 'key', code: e.code }, '*'); } catch (err) { /* parent gone */ }
+      }
+    }, true);
+  }
 })();
 
 </script>
@@ -620,6 +634,7 @@ window.FORMS = (function () {
     const log = store.get('triage', []); log.push({ t: Date.now(), fam: F.id, stem: T.order[T.i], ok, sel: { ...S.sel } }); store.set('triage', log);
     // In the app: a triage attempt (names the form, solves nothing), so it measures selection and never moves mastery.
     if (window.Y2) window.Y2.log({ chunk: 'CM2041/' + chunkOf(F, st), item: `forms/${F.id}/${T.order[T.i]}`, kind: 'triage', src: 'forms', score: ok ? 1 : 0,
+      picked: 'CM2041/' + chunkOf(F, { ans: S.sel }),
       stage: 2, secs: Math.round((Date.now() - (T.t0 || Date.now())) / 1000), err: ok ? null : 'selection', errBy: ok ? undefined : 'drill', answer: JSON.stringify(S.sel) });
     renderAll(); say(ok ? 'Read right.' : 'Not quite: the cue words are marked.');
   }

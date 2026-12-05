@@ -18,35 +18,35 @@ Tests (Node 20+): `npm test` from `app/`.
 
   The next chunk is the one with the highest marks weight × (gap to the 85% target + uncertainty) × how overdue it is × a boost for a repeated error. Triage answers are stored with `kind: "triage"` and never move mastery.
 - `src/gen.js` generates fresh numbers for computation items and computes the answers. It also applies the CM2041 rule that wrong significant figures cost 1 mark.
-- `src/plates.js` draws each chunk's plate: a faint outline of the chunk's territory, plus one trace per logged attempt (see below).
+- `src/detect.js` reads the attempt log for patterns (Stats): right with help but wrong without, right on the day but gone days later, can solve but can't name (or the reverse), two chunks mixed up, one slip in several chunks, right but too slow. Nothing runs below 40 attempts, and each comparison needs 3 attempts on each side; both are set in the Stats dock. These are proxies, to be kept or dropped after the mocks.
+- `src/plan.js` turns a spec into a session: which chunks, in what order, how many, at what stage. Each finding's fix is a spec (`fixSpec`), e.g. "Timed set" = four questions on the chunk at the timed stage.
 - `src/store.js` keeps progress in localStorage, saves and loads progress files (loading one merges by attempt id), and loads content packs.
 - `content/*.json` holds the content packs bundled with the site. Packs loaded on the Files page stay in that browser only. This is the place for anything that should not be published, such as past-paper items.
 
 ## Interface
-Two registers; `DESIGN.md` says why.
+One frame on every page (`DESIGN.md`): a top line of words (the nav), a stage, a readout column on the right, and a dock whose sentence words are the controls.
 
-- **Lattice (the home page) is the toy.**
-  - Each hexagon is a chunk. Its six bonds close as mastery rises, and an aromatic ring appears at the 85% target (independent stage or later). The pink cell is the scheduler's pick.
-  - The pink ring starts a **triage round**: ten questions, twenty seconds each. You name each question's chunk by tapping its hexagon. The counters show the seconds left and the number named. The ring reacts: a radical dot on a streak of three, a "+" (unstable) after two misses in a row, aromatic after nine or more of ten.
-  - The left buttons recolour the lattice by mastery, due date, exam marks or last error.
-- **Everything else is calm.**
-  - Practice: the question is the largest thing on the page. Worked examples, hints and model answers sit in a side column.
-  - Chunks: a gallery of plates. Each plate is developed by your attempts: numeric items redraw the exact problem you solved (its numbers are regenerated from the stored seed), self-marked items add one more member of the chunk's family. Right answers print in full ink, partly right ones in the mid tone, wrong ones faintly. The newest trace draws in once.
-  - Chunk pages, the log and files share one two-column layout.
+- **practise** (home): the chunk index. Size = audited marks, weight = mastery, ▸ = the scheduler's pick, inversion = selected. The dock sentence sets the session: *Practise / Name* (name = triage: say which chunk each question belongs to, solve nothing), how many, from what (scope, or the chunks you clicked), in what order. The readout shows the top two Stats findings with their fix.
+- **session**: one question at a time. The question is the stage; help (worked example, hint, model answer, course ≠ textbook notes) is in the readout; the answer and the next action are in the dock. Numeric answers get slip diagnosis; self-marked ones a rubric. Naming rounds show the question over a board of chunk names; what you pick is logged (`picked`).
+- **atlas**, **forms**: the embedded views (below).
+- **stats**: the findings, each with its evidence (one dot per attempt), one fix that starts a session, and "not useful" (kept for the mock check); then mastery against the run-up, one column per assessment. Dates are placeholders until `calendar.json` has them, and say so.
+- **log**: every attempt by day, filtered by error class; open and closed slips; errors.csv.
+- Also: a chunk page (`#/chunk/CODE/ID`), the lexicon and files, linked from the top right.
+- Keys: 1–5 pages (Alt+1–5 inside Atlas and Forms, which keep 1–5 for themselves); on practise, S start, M module, T practise/name; in a session, Enter checks or logs, Space reveals, Esc goes back.
 
 ## Atlas and Forms (embedded views)
 - **Atlas** (CM2031, `prototypes/round4/atlas/`) and **Forms** (CM2041, `prototypes/round5/forms/`) are built to single files (`tools/inline_html.py`). `build_app.py` inlines them, and the app shows each in an iframe on its own page (`#/atlas`, `#/forms`).
 - `prototypes/bridge.js` connects them:
   - before a view's scripts run, the app writes `window.__Y2__` into it. For Atlas that is the mastery per reaction, computed by `model.js` (`refState`) from every attempt that names the reaction: Atlas drills, and practice items of its lexicon entry;
   - each answer goes back with `Y2.log()` (postMessage) and joins the app's single attempt log.
-- Opened on its own, a view keeps its sample data and logs nothing.
+- Opened on its own, a view keeps its sample data and logs nothing. Embedded, it drops its own "sample data" label, gets the keyboard focus, and forwards Alt+1–5 to the app.
 - **What each drill logs:**
   - Atlas product, reagent and rule drills are self-marked on paper, so they log as independent. A miss is a recall error (product, reagent) or an explanation error (rule).
   - Atlas choice drills (translate, disconnect, route) log as guided. A miss is a selection error.
-  - Atlas class-map recall logs with `kind: "map"`. Forms triage logs with `kind: "triage"`. Neither moves mastery, because they measure selection, not the chunk.
+  - Atlas class-map recall logs with `kind: "map"`. Forms triage logs with `kind: "triage"` and `picked` (the chunk its answer implies). Neither moves mastery, because they measure selection, not the chunk.
 
 ## One attempt record
-Every view writes the same shape: `{id, t, chunk: "CODE/ID", item, score 0..1, stage 0..3, marks, secs, err, kind?, ref?, drill?, src?, errBy?, answer?}`. `store.addAttempt` rejects anything else.
+Every view writes the same shape: `{id, t, chunk: "CODE/ID", item, score 0..1, stage 0..3, marks, secs, err, kind?, ref?, drill?, src?, errBy?, answer?, picked?, fix?}`. `picked` = the chunk a naming answer chose (null on time-out); `fix` = the Stats finding a session was set up for. `store.addAttempt` rejects anything else.
 
 **errors.csv** (Log or Files page) has one row per attempt that lost marks, with its error class and who assigned it:
 - `drill`: the drill's default class;
@@ -54,7 +54,7 @@ Every view writes the same shape: `{id, t, chunk: "CODE/ID", item, score 0..1, s
 - `you`.
 
 ## Scope
-The lattice's Scope menu limits what the scheduler picks; chunks outside the scope fade:
+The scope word in the practise sentence limits what the scheduler picks; chunks outside the scope fade:
 - **an assessment** (CA1, CA2, final);
 - **an area.**
 
@@ -66,7 +66,7 @@ The lattice's Scope menu limits what the scheduler picks; chunks outside the sco
 Once `calendar.json` has dates, the next assessment is marked "(next)".
 
 ## Content pack format (`y2s2-content/1`)
-- `modules[]`: `{code, name, chunks[]: {id, name, short, marks, kind, blurb}}`. `kind` is one of computation, data, derivation, explanation, transfer, recall. `short` is the name shown on the lattice during triage (`|` breaks the line).
+- `modules[]`: `{code, name, chunks[]: {id, name, short, marks, kind, blurb}}`. `kind` is one of computation, data, derivation, explanation, transfer, recall. `short` is a short name (`|` marks a line break).
 - `items[]`: `{id, chunk: "CODE/ID", type: "numeric" | "self", marks, prompt, hint?, author, source}`.
   - numeric items add: `gen`, `sf`, `unit`, `worked` (templates use `{param}`).
   - self-marked items add: `answer`, `rubric[]`.

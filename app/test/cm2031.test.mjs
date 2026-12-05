@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { mergePacks } from '../src/store.js';
 import { pickNext } from '../src/model.js';
-import { plate } from '../src/plates.js';
 
 const pack = JSON.parse(readFileSync(new URL('../content/cm2031.json', import.meta.url)));
 const mod = pack.modules[0];
@@ -64,13 +63,4 @@ test('the scheduler can pick a CM2031 drill', () => {
   const c = mergePacks([pack]);
   const pick = pickNext(c, [], { now: Date.now(), moduleCode: 'CM2031' });
   assert.ok(pick && pick.item.chunk.startsWith('CM2031/'));
-});
-
-test('a contact-sheet plate develops only the molecules attempted', () => {
-  const key = 'CM2031/I13';
-  const mols = [...new Set(pack.lexicon.filter(e => e.chunk === key && e.p?.length).map(e => e.p[0]))].map(smi => ({ smi, svg: pack.molecules[smi] }));
-  const fresh = plate('I13', 600, 470, { mols });
-  assert.equal((fresh.match(/<svg class="mol"/g) || []).length, Math.min(15, mols.length));
-  const developed = plate('I13', 600, 470, { mols, traces: [{ id: 'a', score: 1, mol: mols[0].smi }] });
-  assert.match(developed, /<g opacity="0.92"><svg class="mol"/);
 });

@@ -63,14 +63,14 @@ export const store = {
   },
 };
 
-// One shape for every attempt, whichever view made it (practice, lattice triage, Atlas, Forms).
+// One shape for every attempt, whichever view made it (practice, naming rounds, Atlas, Forms).
 export const validAttempt = a => !!a && typeof a.id === 'string' && typeof a.chunk === 'string' && /^[A-Z]{2}\d{4}\//.test(a.chunk)
   && typeof a.score === 'number' && a.score >= 0 && a.score <= 1 && typeof a.t === 'number';
 
 // errors.csv (the handoff's error log): one row per attempt that lost marks, newest last.
 // `nameOf(chunkKey)` gives the chunk's name. Columns are stable so the file can be appended to or diffed.
 export const ERROR_COLUMNS = ['date', 'time', 'module', 'chunk', 'chunk_name', 'item', 'source', 'kind', 'stage', 'score', 'marks', 'marks_lost', 'error', 'error_by', 'slip', 'secs', 'answer'];
-const SOURCE = a => a.kind === 'atlas' || a.kind === 'map' ? 'atlas' : a.src === 'forms' ? 'forms' : a.kind === 'triage' ? 'lattice' : 'practice';
+const SOURCE = a => a.kind === 'atlas' || a.kind === 'map' ? 'atlas' : a.src === 'forms' ? 'forms' : a.kind === 'triage' ? 'triage' : 'practice';
 export function errorsCSV(attempts, nameOf = () => '') {
   const q = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const rows = attempts.filter(a => a.score < 1).sort((a, b) => a.t - b.t).map(a => {
