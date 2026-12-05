@@ -60,7 +60,7 @@ final AY20/21,2(c) M–N,6,predict,org.carbonyl-misc,routine,reagents (product g
 final AY20/21,2(d) O,3,predict,org.carbonyl-misc,routine,reagents,Qiao,ok,Beckmann: aryl migrates
 final AY20/21,2(e) P,3,predict,org.carbonyl-misc,routine,reagents,Qiao,ok,Wittig
 final AY20/21,2(f) Q,3,predict,org.carbonyl-misc,routine,reagents,Qiao,ok,"Corey–Chaykovsky epoxide, then Grignard. Reused in final AY22/23"
-final AY20/21,2(g) R,3,predict,org.radical,routine,reagents,Qiao (radicals),ok,CCl4/hν addition
+final AY20/21,2(g) R,3,predict,org.radical,routine,reagents,Qiao (radicals),"error: key puts CCl3 on the CH3-bearing carbon and Cl on the CH; •CCl3 adds to the less substituted carbon (tertiary radical), so Cl goes on the tertiary carbon",CCl4/hν addition
 final AY20/21,2(h) S,3,predict,org.protecting-group,routine,reagents,Qiao (protecting groups),doubtful: key keeps the alkene under H2/Pd-C and cleaves the TMS ether,Hydrogenolysis of OBn
 final AY20/21,3(a),2,predict,org.reduction,routine,start + product,Ito T5 (reduction),ok (mark-scheme version),"BH3 reduces COOH, leaves CHO"
 final AY20/21,3(b),2,predict,org.reduction,routine,start + product,Ito T5 (reduction),ok,NaBH4: CHO only

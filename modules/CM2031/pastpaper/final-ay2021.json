@@ -1,0 +1,737 @@
+[
+ {
+  "paper": "final AY20/21",
+  "q": "1(a) A–C",
+  "lex": [
+   "kmno4-cleavage",
+   "ozonolysis-reductive"
+  ],
+  "schemes": {
+   "k": {
+    "r": [
+     "C=C(C)CC"
+    ],
+    "above": "1) KMnO<sub>4</sub>",
+    "below": "2) H<sub>3</sub>O<sup>+</sup>",
+    "p": [
+     "CCC(C)=O",
+     "O=C=O"
+    ]
+   },
+   "o": {
+    "r": [
+     "C=C(C)CC"
+    ],
+    "above": "1) O<sub>3</sub>",
+    "below": "2) Me<sub>2</sub>S",
+    "p": [
+     "CCC(C)=O",
+     "C=O"
+    ]
+   }
+  },
+  "prompt": "Give <b>A</b> + <b>B</b> (KMnO<sub>4</sub>) and <b>A</b> + <b>C</b> (ozonolysis) from 2-methylbut-1-ene.<x-scheme e=\"@k\" hide=\"p\"></x-scheme><x-scheme e=\"@o\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@k\"></x-scheme><x-scheme e=\"@o\"></x-scheme><p>Both cut the C=C and turn each alkene carbon into a carbonyl carbon. The disubstituted end gives butan-2-one (<b>A</b>) either way. The terminal CH<sub>2</sub> becomes formaldehyde (<b>C</b>) under ozonolysis with a reductive (Me<sub>2</sub>S) work-up, but hot KMnO<sub>4</sub> oxidises it on through formic acid to CO<sub>2</sub> (<b>B</b>).</p>",
+  "rubric": [
+   "<b>A</b>: butan-2-one",
+   "<b>B</b>: CO<sub>2</sub>",
+   "<b>C</b>: formaldehyde"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "1(b) D",
+  "lex": [
+   "fc-alkylation"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "c1ccccc1",
+     "CCCCl"
+    ],
+    "above": "AlCl<sub>3</sub>",
+    "p": [
+     "CC(C)c1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Give product <b>D</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Friedel–Crafts alkylation goes through a carbocation. The primary propyl cation (or its AlCl<sub>3</sub> complex) undergoes a 1,2-hydride shift to the secondary isopropyl cation, so the product is cumene (isopropylbenzene), not propylbenzene.</p>",
+  "rubric": [
+   "Isopropylbenzene (cumene): the rearranged product"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "1(b) E",
+  "lex": [
+   "fc-acylation"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "c1ccccc1",
+     "CCC(=O)Cl"
+    ],
+    "above": "AlCl<sub>3</sub>",
+    "p": [
+     "CCC(=O)c1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Give product <b>E</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Friedel–Crafts acylation: the acylium ion is resonance-stabilised and does not rearrange. Propiophenone (1-phenylpropan-1-one).</p>",
+  "rubric": [
+   "Propiophenone (PhCOCH<sub>2</sub>CH<sub>3</sub>)"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "1(b) F",
+  "lex": [
+   "clemmensen"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CCC(=O)c1ccccc1"
+    ],
+    "above": "Zn(Hg)",
+    "below": "HCl",
+    "p": [
+     "CCCc1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Give product <b>F</b> (from <b>E</b>, propiophenone).<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Clemmensen reduction: C=O → CH<sub>2</sub> in acid. Propylbenzene. Acylation then reduction is how you get the straight chain that direct alkylation (<b>D</b>) cannot give.</p>",
+  "rubric": [
+   "Propylbenzene (straight chain)"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "1(c) G",
+  "lex": [
+   "snar"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "O=[N+]([O-])c1cc(Cl)ccc1Cl"
+    ],
+    "above": "Me<sub>2</sub>NH",
+    "p": [
+     "CN(C)c1ccc(Cl)cc1[N+](=O)[O-]"
+    ]
+   }
+  },
+  "prompt": "Give product <b>G</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>S<sub>N</sub>Ar. Only the Cl <i>ortho</i> to NO<sub>2</sub> is activated: the Meisenheimer anion from attack there puts its negative charge on the nitro group. The other Cl is <i>meta</i> to NO<sub>2</sub>, so it stays.</p>",
+  "rubric": [
+   "NMe<sub>2</sub> replaces the Cl <i>ortho</i> to NO<sub>2</sub>",
+   "The <i>meta</i> Cl is kept"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "1(d) H",
+  "lex": [
+   "pbr3"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CCC[C@H](C)O"
+    ],
+    "above": "PBr<sub>3</sub>",
+    "p": [
+     "CCC[C@@H](C)Br"
+    ]
+   }
+  },
+  "prompt": "Give product <b>H</b>, with stereochemistry.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>PBr<sub>3</sub> turns the OH into a good leaving group on phosphorus; bromide then attacks from the back (S<sub>N</sub>2). Inversion: (<i>S</i>)-pentan-2-ol gives (<i>R</i>)-2-bromopentane.</p>",
+  "rubric": [
+   "2-Bromopentane with inverted configuration ((<i>R</i>))"
+  ],
+  "checks": [
+   {
+    "smiles": "CCC[C@H:1](C)O",
+    "cip": {
+     "1": "S"
+    }
+   },
+   {
+    "smiles": "CCC[C@@H:1](C)Br",
+    "cip": {
+     "1": "R"
+    }
+   }
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "1(e) I",
+  "lex": [
+   "bromohydrin"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "C1=CCCCC1"
+    ],
+    "above": "NBS",
+    "below": "H<sub>2</sub>O",
+    "p": [
+     "O[C@@H]1CCCC[C@H]1Br"
+    ]
+   }
+  },
+  "prompt": "Give product <b>I</b>, with relative stereochemistry.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>NBS supplies Br<sup>+</sup>: a bromonium ion forms, and water opens it from the opposite face. Anti addition gives <i>trans</i>-2-bromocyclohexanol (racemic).</p>",
+  "rubric": [
+   "<i>trans</i>-2-Bromocyclohexanol (Br and OH on opposite faces)"
+  ],
+  "checks": [
+   {
+    "smiles": "[OH:3][C@@H:1]1CCCC[C@H:2]1[Br:4]",
+    "rel": [
+     [
+      1,
+      3,
+      2,
+      4,
+      "trans"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "2(a) J",
+  "lex": [
+   "grignard-co2"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "O=C=O"
+    ],
+    "above": "1) PhMgBr",
+    "below": "2) H<sub>3</sub>O<sup>+</sup>",
+    "p": [
+     "O=C(O)c1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Give product <b>J</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>The Grignard adds to CO<sub>2</sub> to give the magnesium carboxylate; acid work-up gives benzoic acid. The carboxylate is too unreactive for a second addition.</p>",
+  "rubric": [
+   "Benzoic acid"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "2(b) K–L",
+  "lex": [
+   "enolate-alkylation",
+   "decarboxylation"
+  ],
+  "schemes": {
+   "k": {
+    "r": [
+     "CCOC(=O)C1CCCCC1=O"
+    ],
+    "above": "1) NaOEt, EtOH",
+    "below": "2) allyl bromide",
+    "p": [
+     "C=CCC1(C(=O)OCC)CCCCC1=O"
+    ]
+   },
+   "l": {
+    "r": [
+     "C=CCC1(C(=O)OCC)CCCCC1=O"
+    ],
+    "above": "1) NaOH",
+    "below": "2) H<sub>3</sub>O<sup>+</sup>, heat",
+    "p": [
+     "C=CCC1CCCCC1=O"
+    ]
+   }
+  },
+  "prompt": "Give <b>K</b> and <b>L</b>.<x-scheme e=\"@k\" hide=\"p\"></x-scheme><x-scheme e=\"@l\" hide=\"r p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@k\"></x-scheme><x-scheme e=\"@l\"></x-scheme><p><b>K</b>: ethoxide removes the H between the ketone and the ester (the most acidic one), and the enolate is allylated there (S<sub>N</sub>2). <b>L</b>: hydrolysis gives the β-keto acid, which loses CO<sub>2</sub> on heating: 2-allylcyclohexanone.</p>",
+  "rubric": [
+   "<b>K</b>: allyl on the carbon between ketone and ester",
+   "<b>L</b>: 2-allylcyclohexanone (ester gone as CO<sub>2</sub>)"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "2(c) M–N",
+  "lex": [
+   "imine",
+   "reductive-amination"
+  ],
+  "schemes": {
+   "m": {
+    "r": [
+     "CC(=O)CCCCN"
+    ],
+    "above": "cat. H<sup>+</sup>",
+    "p": [
+     "CC1=NCCCC1"
+    ]
+   },
+   "n": {
+    "r": [
+     "CC1=NCCCC1"
+    ],
+    "above": "NaBH<sub>4</sub>",
+    "p": [
+     "CC1CCCCN1"
+    ]
+   }
+  },
+  "prompt": "Give the starting material <b>M</b> and the product <b>N</b>.<x-scheme e=\"@m\" hide=\"r\"></x-scheme><x-scheme e=\"@n\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@m\"></x-scheme><x-scheme e=\"@n\"></x-scheme><p><b>M</b>: undo the C=N. The ring carbon was a ketone C=O and the ring N was a primary amine on the same chain: 6-aminohexan-2-one. Acid catalyses the intramolecular imine formation (six-membered ring). <b>N</b>: NaBH<sub>4</sub> reduces the C=N to 2-methylpiperidine.</p>",
+  "rubric": [
+   "<b>M</b>: 6-aminohexan-2-one (amine and ketone on one chain)",
+   "<b>N</b>: 2-methylpiperidine"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "2(d) O",
+  "lex": [
+   "beckmann"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CCC(=O)c1ccccc1"
+    ],
+    "above": "1) H<sub>2</sub>NOH",
+    "below": "2) H<sub>2</sub>SO<sub>4</sub>",
+    "p": [
+     "CCC(=O)Nc1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Give product <b>O</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>The oxime forms with OH anti to the larger phenyl group; in the Beckmann rearrangement the anti group migrates to N. So phenyl ends up on N: <i>N</i>-phenylpropanamide (propananilide).</p>",
+  "rubric": [
+   "<i>N</i>-Phenylpropanamide (Ph on N)"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "2(e) P",
+  "lex": [
+   "wittig"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC(C)CCCl",
+     "CC(C)(C)C1CCC(=O)CC1"
+    ],
+    "above": "1) PPh<sub>3</sub>; 2) NaNH<sub>2</sub>",
+    "below": "3) the ketone",
+    "p": [
+     "CC(C)CC=C1CCC(C(C)(C)C)CC1",
+     "O=P(c1ccccc1)(c1ccccc1)c1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Give product <b>P</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>PPh<sub>3</sub> displaces Cl (S<sub>N</sub>2) to give the phosphonium salt; NaNH<sub>2</sub> removes the CH<sub>2</sub> next to P to give the ylide Ph<sub>3</sub>P=CH–CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub>. Wittig with the ketone puts C=CH–CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub> exactly where the C=O was, and Ph<sub>3</sub>P=O is formed.</p>",
+  "rubric": [
+   "New C=C at the old C=O carbon, carrying CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub>",
+   "Ph<sub>3</sub>P=O by-product"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "2(f) Q",
+  "lex": [
+   "corey-chaykovsky",
+   "epoxide-grignard"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "O=C1CCCCC1"
+    ],
+    "above": "1) CH<sub>2</sub>=SMe<sub>2</sub>",
+    "below": "2) allylMgBr; 3) H<sub>3</sub>O<sup>+</sup>",
+    "p": [
+     "C=CCCC1(O)CCCCC1"
+    ]
+   }
+  },
+  "prompt": "Give product <b>Q</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>The sulfur ylide adds to C=O and Me<sub>2</sub>S leaves, giving the spiro-epoxide (one extra carbon). The allyl Grignard opens it at the unhindered CH<sub>2</sub>, so the OH ends up on the ring carbon and the chain is CH<sub>2</sub>–CH<sub>2</sub>CH=CH<sub>2</sub>: 1-(but-3-enyl)cyclohexan-1-ol.</p>",
+  "rubric": [
+   "Tertiary alcohol on the ring carbon",
+   "Chain CH<sub>2</sub>CH<sub>2</sub>CH=CH<sub>2</sub> (epoxide CH<sub>2</sub> + allyl)"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "2(g) R",
+  "lex": [
+   "kharasch",
+   "radical-stability"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC1=CCCCC1"
+    ],
+    "above": "CCl<sub>4</sub>",
+    "below": "<i>hν</i>",
+    "p": [
+     "CC1(Cl)CCCCC1C(Cl)(Cl)Cl"
+    ]
+   }
+  },
+  "prompt": "Give product <b>R</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Kharasch addition, a radical chain. Light breaks a C–Cl bond to give •CCl<sub>3</sub>, which adds to the <b>less substituted</b> alkene carbon (the CH), because that leaves the more stable tertiary radical on the CH<sub>3</sub>-bearing carbon. That radical takes Cl from CCl<sub>4</sub>, passing on the chain. Product: 1-chloro-1-methyl-2-(trichloromethyl)cyclohexane.</p><x-mols s=\"CC1(C(Cl)(Cl)Cl)CCCCC1Cl\" c=\"the key's product\"></x-mols>",
+  "rubric": [
+   "CCl<sub>3</sub> on the former CH carbon",
+   "Cl on the CH<sub>3</sub>-bearing (tertiary) carbon"
+  ],
+  "key": "The key draws the reverse: CCl<sub>3</sub> and CH<sub>3</sub> on the same carbon, and Cl on the CH.",
+  "flag": "The key's regiochemistry contradicts the course's own rule (•CCl<sub>3</sub> adds to the less substituted carbon to give the more stable radical; lexicon <i>kharasch</i>). The item teaches the rule. A marker following this key would expect the reverse."
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "2(h) S",
+  "lex": [
+   "benzyl-ether",
+   "catalytic-hydrogenation"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "C[Si](C)(C)OC1CC2C(=O)CC(OCc3ccccc3)CC2C=C1"
+    ],
+    "above": "H<sub>2</sub>, Pd/C",
+    "p": [
+     "C[Si](C)(C)OC1CC2C(=O)CC(O)CC2CC1"
+    ]
+   }
+  },
+  "prompt": "Give product <b>S</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>H<sub>2</sub>/Pd-C does two things here: hydrogenolysis of the benzyl ether (the benzylic C–O bond breaks, leaving the free OH and toluene) and hydrogenation of the ring C=C. The ketone is not reduced under these conditions, and the silyl ether is not cut by hydrogen.</p><x-mols s=\"OC1CC2C(=O)CC(O)CC2C=C1\" c=\"the key's product\"></x-mols>",
+  "rubric": [
+   "OBn → OH",
+   "Ring C=C reduced",
+   "Ketone kept"
+  ],
+  "key": "The key removes the TMS group too (two OH) and keeps the C=C.",
+  "flag": "Mark-scheme doubt, already recorded in the lexicon (<i>benzyl-ether</i>, which says to write the textbook outcome). A TMS ether is acid- and moisture-labile, so losing it on work-up is plausible; keeping the C=C under H<sub>2</sub>/Pd-C is not."
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "3(a)",
+  "lex": [
+   "bh3-acid",
+   "hydride-ladder"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "O=Cc1ccc(C(=O)O)cc1"
+    ],
+    "above": "BH<sub>3</sub>",
+    "p": [
+     "O=Cc1ccc(CO)cc1"
+    ]
+   }
+  },
+  "prompt": "Give the reagent.<x-scheme e=\"@a\" hide=\"a\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p><b>BH<sub>3</sub></b> (BH<sub>3</sub>·THF). Borane is electrophilic: the acid reacts with it first (acyloxyborane, H<sub>2</sub> released) and is then reduced fast, while the aldehyde is left.</p>",
+  "rubric": [
+   "BH<sub>3</sub>"
+  ],
+  "key": "The key's answer: BH<sub>3</sub> reduces the acid and spares the aldehyde.",
+  "flag": "Mark-scheme version. Borane also reduces aldehydes quickly (Ito's own hydride table says so); the lexicon (<i>bh3-acid</i>) says to write BH<sub>3</sub> here."
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "3(b)",
+  "lex": [
+   "nabh4"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "O=Cc1ccc(C(=O)O)cc1"
+    ],
+    "above": "NaBH<sub>4</sub>",
+    "p": [
+     "O=C(O)c1ccc(CO)cc1"
+    ]
+   }
+  },
+  "prompt": "Give the reagent.<x-scheme e=\"@a\" hide=\"a\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p><b>NaBH<sub>4</sub></b>: reduces the aldehyde and leaves the acid (deprotonated to the unreactive carboxylate).</p>",
+  "rubric": [
+   "NaBH<sub>4</sub>"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "3(c)",
+  "lex": [
+   "dibal"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "COC(=O)c1ccc(C=O)cc1"
+    ],
+    "above": "DIBAL-H",
+    "p": [
+     "O=Cc1ccc(CO)cc1"
+    ]
+   }
+  },
+  "prompt": "Give the reagent.<x-scheme e=\"@a\" hide=\"a\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p><b>DIBAL-H</b> (2 equiv, −78 °C). The aldehyde is reduced to CH<sub>2</sub>OH; the ester stops at the tetrahedral aluminium intermediate, which only collapses to the aldehyde on work-up. The two groups have swapped oxidation levels.</p>",
+  "rubric": [
+   "DIBAL-H (low temperature)"
+  ],
+  "key": "The key gives DIBAL-H; the audit marks this as the mark-scheme version."
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "3(e)",
+  "lex": [
+   "bulky-hydride-equatorial",
+   "small-hydride-axial"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC(C)(C)C1CCC(=O)CC1"
+    ],
+    "above": "LiEt<sub>3</sub>BH",
+    "p": [
+     "CC(C)(C)[C@H]1CC[C@@H](O)CC1"
+    ]
+   }
+  },
+  "prompt": "Give the reagent. The product has the OH axial.<x-scheme e=\"@a\" hide=\"a\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>A <b>bulky hydride</b>, here LiEt<sub>3</sub>BH (Super-Hydride). The axial approach is blocked by the 3,5-axial hydrogens, so the hydride comes in equatorially and the OH ends up axial: <i>cis</i>-4-<i>tert</i>-butylcyclohexanol. A small hydride (NaBH<sub>4</sub>) attacks axially and gives mainly the equatorial (<i>trans</i>) alcohol.</p>",
+  "rubric": [
+   "A bulky hydride (LiEt<sub>3</sub>BH)",
+   "Reason: equatorial attack → axial OH"
+  ],
+  "key": "The key gives LiEt<sub>3</sub>BH, following Ito's notes (96:4 axial OH).",
+  "checks": [
+   {
+    "smiles": "C[C:3](C)(C)[C@H:1]1CC[C@@H:2]([OH:4])CC1",
+    "rel": [
+     [
+      1,
+      3,
+      2,
+      4,
+      "cis"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "3(d)",
+  "lex": [
+   "mitsunobu"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "C[C@@H](O)Cc1ccccc1"
+    ],
+    "above": "DEAD, PPh<sub>3</sub>",
+    "below": "MeCO<sub>2</sub>H",
+    "p": [
+     "C[C@H](OC(C)=O)Cc1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Give the reagents. (<i>R</i>)-alcohol to (<i>S</i>)-acetate.<x-scheme e=\"@a\" hide=\"a\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p><b>Mitsunobu</b>: RO<sub>2</sub>C–N=N–CO<sub>2</sub>R (DEAD or DIAD), PPh<sub>3</sub> and acetic acid. The OH becomes an alkoxyphosphonium leaving group and acetate displaces it by S<sub>N</sub>2, so the carbon inverts: (<i>R</i>) → (<i>S</i>). Plain acetylation (Ac<sub>2</sub>O, pyridine) would keep the configuration.</p>",
+  "rubric": [
+   "DEAD (or DIAD) + PPh<sub>3</sub>",
+   "Acetic acid as the nucleophile",
+   "Inversion"
+  ],
+  "checks": [
+   {
+    "smiles": "C[C@@H:1](O)Cc1ccccc1",
+    "cip": {
+     "1": "R"
+    }
+   },
+   {
+    "smiles": "C[C@H:1](OC(C)=O)Cc1ccccc1",
+    "cip": {
+     "1": "S"
+    }
+   }
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "4",
+  "lex": [
+   "acetal-protection",
+   "acetylide-formation",
+   "acetylide-alkylation",
+   "lindlar",
+   "acetal-hydrolysis"
+  ],
+  "schemes": {
+   "s1": {
+    "r": [
+     "C#CCCC(C)=O",
+     "OCCO"
+    ],
+    "above": "TsOH",
+    "p": [
+     "C#CCCC1(C)OCCO1"
+    ]
+   },
+   "s2": {
+    "r": [
+     "C#CCCC1(C)OCCO1"
+    ],
+    "above": "1) NaNH<sub>2</sub>",
+    "below": "2) PrBr",
+    "p": [
+     "CCCC#CCCC1(C)OCCO1"
+    ]
+   },
+   "s3": {
+    "r": [
+     "CCCC#CCCC1(C)OCCO1"
+    ],
+    "above": "H<sub>2</sub>",
+    "below": "Lindlar catalyst",
+    "p": [
+     "CCC/C=C\\CCC1(C)OCCO1"
+    ]
+   },
+   "s4": {
+    "r": [
+     "CCC/C=C\\CCC1(C)OCCO1"
+    ],
+    "above": "H<sub>3</sub>O<sup>+</sup>",
+    "p": [
+     "CCC/C=C\\CCC(C)=O"
+    ]
+   }
+  },
+  "prompt": "Propose a synthesis of the target from the starting material (no retrosynthesis needed). (15 marks)<x-mols s=\"C#CCCC(C)=O CCC/C=C\\CCC(C)=O\" c=\"starting material|target\"></x-mols>",
+  "answer": "<p>Three needs: add three carbons to the alkyne end, make a <i>Z</i> alkene, and keep the ketone out of the way of the strongly basic acetylide (it would be deprotonated or attacked).</p><x-scheme e=\"@s1\"></x-scheme><x-scheme e=\"@s2\"></x-scheme><x-scheme e=\"@s3\"></x-scheme><x-scheme e=\"@s4\"></x-scheme><p>Protect the ketone as the ethylene acetal. Deprotonate the terminal alkyne with NaNH<sub>2</sub> and alkylate with 1-bromopropane (a primary halide, so S<sub>N</sub>2 rather than E2). Lindlar hydrogenation gives the <i>Z</i> alkene. Aqueous acid removes the acetal.</p>",
+  "rubric": [
+   "Ketone protected (acetal) before the acetylide step",
+   "NaNH<sub>2</sub> (or <i>n</i>-BuLi), then 1-bromopropane",
+   "H<sub>2</sub>, Lindlar: <i>Z</i> alkene",
+   "H<sub>3</sub>O<sup>+</sup> deprotection"
+  ],
+  "checks": [
+   {
+    "smiles": "CCC/[CH:1]=[CH:2]\\CCC(C)=O",
+    "ez": {
+     "1,2": "Z"
+    }
+   },
+   {
+    "smiles": "CCC/[CH:1]=[CH:2]\\CCC1(C)OCCO1",
+    "ez": {
+     "1,2": "Z"
+    }
+   }
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "5(a)",
+  "lex": [
+   "base-vs-nucleophile",
+   "pka-ladder"
+  ],
+  "prompt": "Arrange MeLi, <i>n</i>-BuLi, <i>s</i>-BuLi and <i>t</i>-BuLi in decreasing order of basicity. Explain.<x-mols s=\"C[Li] CCCC[Li] CCC(C)[Li] CC(C)(C)[Li]\" c=\"MeLi|<i>n</i>-BuLi|<i>s</i>-BuLi|<i>t</i>-BuLi\"></x-mols>",
+  "answer": "<p><b><i>t</i>-BuLi &gt; <i>s</i>-BuLi &gt; <i>n</i>-BuLi &gt; MeLi.</b></p><p>Treat each as a carbanion. Alkyl groups donate electron density, which destabilises a carbanion, so the more alkyl groups on the carbanion carbon, the less stable the anion and the stronger the base. The conjugate acids' pKa values in the key run methane 48, butane (C1) 50, butane (C2) 51, isobutane (C2) about 53.</p>",
+  "rubric": [
+   "Order <i>t</i>-Bu &gt; <i>s</i>-Bu &gt; <i>n</i>-Bu &gt; Me",
+   "Alkyl groups donate electrons and destabilise the carbanion"
+  ],
+  "key": "The key writes the same order with &lt; signs (MeLi &lt; … &lt; <i>t</i>-BuLi) and gives those pKa values."
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "5(b)",
+  "lex": [
+   "base-vs-nucleophile"
+  ],
+  "prompt": "Is the trend in basicity of MeLi, <i>n</i>-BuLi, <i>s</i>-BuLi and <i>t</i>-BuLi the same as, or opposite to, their trend in nucleophilicity? Explain.",
+  "answer": "<p><b>Opposite.</b> Nucleophilicity is attack on carbon and is sensitive to steric hindrance; attack on a small proton is not. The bulkier the alkyl group, the stronger the base but the poorer the nucleophile, so <i>t</i>-BuLi is the strongest base and the weakest nucleophile, and MeLi the reverse.</p>",
+  "rubric": [
+   "Opposite",
+   "Steric hindrance lowers nucleophilicity, not basicity"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "6(a)",
+  "lex": [
+   "intramolecular-aldol",
+   "aldol"
+  ],
+  "prompt": "In polyketide biosynthesis a heptaketone is cyclised to intermediate <b>A</b>. Show the mechanism. Use B: for a base and H–B<sup>+</sup> for an acid. (* = the rest of the chain, a thioester.)<x-mols s=\"CC(=O)CC(=O)CC(=O)CC(=O)CC(=O)CC(=O)CC(=O)* CC(=O)C1C(=O)CC(=O)C=C1CC(=O)CC(=O)CC(=O)*\" c=\"heptaketone precursor|intermediate A\"></x-mols>",
+  "answer": "<p>An intramolecular aldol condensation. Number the chain from the methyl end (C1 = CH<sub>3</sub>, C2 = first C=O).</p><ol><li>B: removes an H from C3, the CH<sub>2</sub> between the C2 and C4 carbonyls; the enolate forms (arrows: C–H bond to C=C, C=O onto O).</li><li>The enolate carbon C3 attacks the C8 carbonyl carbon: a six-membered ring (C3–C4–C5–C6–C7–C8). The C=O π electrons go onto O.</li><li>H–B<sup>+</sup> protonates the alkoxide: the aldol (a tertiary alcohol at C8).</li><li>Dehydration by E1cB: B: removes the H on C7 (α to the C6 ketone), and the enolate expels OH⁻ (as water after protonation), making the C7=C8 double bond conjugated with the C6 carbonyl.</li></ol><p>The acetyl group (C1–C2) ends up on the ring carbon C3, and the chain continues from C8.</p>",
+  "rubric": [
+   "Enolate formed at the CH<sub>2</sub> next to the terminal acetyl group",
+   "Ring closure onto the C=O five carbons along: six-membered ring",
+   "Protonation to the β-hydroxy ketone",
+   "Dehydration (E1cB) to the conjugated C=C"
+  ],
+  "key": "The key draws these steps with the chain on an ACP thioester; it continues to the final pyrone, which this part does not ask for."
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "6(b)",
+  "lex": [
+   "aldol"
+  ],
+  "prompt": "Intermediate <b>A</b> is converted to intermediate <b>B</b>. What is the relationship between them?<x-mols s=\"CC(=O)C1C(=O)CC(=O)C=C1CC(=O)CC(=O)CC(=O)* CC(=O)c1c(O)cc(O)cc1CC(=O)CC(=O)CC(=O)*\" c=\"intermediate A|intermediate B\"></x-mols>",
+  "answer": "<p><b>Tautomers.</b> Same atoms, connected the same way apart from where H atoms and double bonds sit: two keto groups in <b>A</b> become enol OH groups in <b>B</b>, which makes the ring aromatic (the driving force).</p>",
+  "rubric": [
+   "Tautomers (keto–enol)"
+  ]
+ },
+ {
+  "paper": "final AY20/21",
+  "q": "6(c)",
+  "lex": [
+   "aldol"
+  ],
+  "prompt": "Draw a mechanism for the conversion of <b>A</b> into <b>B</b>.<x-mols s=\"CC(=O)C1C(=O)CC(=O)C=C1CC(=O)CC(=O)CC(=O)* CC(=O)c1c(O)cc(O)cc1CC(=O)CC(=O)CC(=O)*\" c=\"intermediate A|intermediate B\"></x-mols>",
+  "answer": "<p>Two keto→enol tautomerisations, base-catalysed (B: and H–B<sup>+</sup>):</p><ol><li>B: removes the ring H on the carbon carrying the acetyl group (α to the ring C=O next to it); the enolate's O<sup>−</sup> is protonated by H–B<sup>+</sup>: the first enol OH and a ring C=C.</li><li>B: removes an H from the ring CH<sub>2</sub> between the two former carbonyls; protonating that enolate's O gives the second OH.</li></ol><p>The ring now has three C=C bonds in a row: it is a benzene ring, a resorcinol.</p>",
+  "rubric": [
+   "Deprotonation α to a ring C=O, enolate, O-protonation (first enol)",
+   "Same again at the other ring C=O: aromatic ring"
+  ],
+  "key": "The key gives the full biosynthetic scheme rather than separate arrows for this step."
+ }
+]
