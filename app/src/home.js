@@ -1,6 +1,6 @@
 // Practise (home): the chunk index, its readout, and the dock sentence that sets up a session.
 
-import { PARAMS, STAGES, rank } from './model.js';
+import { PARAMS, STAGES, rank, reviewQueue, doneToday } from './model.js';
 import { store } from './store.js';
 import { ORDERS } from './plan.js';
 import { KC, KIND, WORD, app, areaName, asName, currentModule, dock, esc, findings, homePrefs, hooks, idOf, noContent, openMenu, pct, plural, read, say, scopeOf, scopeWord, scopes, setHome, setScope, stage, ui } from './core.js';
@@ -38,6 +38,19 @@ export function renderHome() {
   homeDock(mod, pick);
 }
 
+// Due-for-review readout: in-scope chunks whose half-life has elapsed (model.reviewQueue). Spacing is derived from the
+// attempt log, so this follows export/import and other-device attempts. The link starts a session over exactly those
+// chunks, most overdue first, reusing the ordinary scope/order plumbing.
+function reviewRead(mod) {
+  const q = reviewQueue(app.content, store.progress.attempts, Date.now(), mod.code, scopeOf(mod.code));
+  if (!q.length) return '';
+  const top = q.slice(0, 4).map(r => esc(r.chunk.id)).join(' · ');
+  const more = q.length > 4 ? ` +${q.length - 4} more` : '';
+  return `<h2 style="margin-top:var(--sp5)">Due for review</h2>
+    <p class="sm">${plural(q.length, 'chunk')} past due in ${esc(mod.code)}: ${top}${more}. Spacing follows the memory model, so a spaced success pushes the next review further out.</p>
+    <p><a class="link" href="#" data-a="review">▸ Review ${q.length === 1 ? 'it' : 'them'} now →</a></p>`;
+}
+
 function homeRead() {
   const mod = currentModule();
   const id = ui.hover || (H.sel.size === 1 ? [...H.sel][0] : null);
@@ -48,7 +61,7 @@ function homeRead() {
     const head = !F.active ? `<p class="hd2" style="margin-top:0">Stats</p><p class="sm">Patterns are looked for after ${F.need} attempts; ${F.total} so far.</p>`
       : fl.length ? `<h2>From Stats</h2>${fl.map(f => `<div class="fx"><p class="fxn">${f.chunks.map(idOf).join(' · ')}: ${esc(f.name.toLowerCase())}</p><p class="sm">${esc(f.says.split('. ')[0].replace(/\.$/, ''))}.</p><button type="button" class="fxb" data-a="fix" data-key="${esc(f.key)}">▸ ${esc(f.fix.label)}</button></div>`).join('')}<p><a class="link" href="#/stats">All ${plural(F.flags.length, 'pattern')}, with the evidence →</a></p>`
       : `<p class="hd2" style="margin-top:0">Stats</p><p class="sm">No patterns in ${esc(mod.code)} right now (${F.total} attempts read).</p>`;
-    read.innerHTML = `${head}<h2 style="margin-top:var(--sp5)">How to read it</h2><p>Each line is a chunk. <b>Size</b> is the marks it carried in past papers; <b>weight</b> is your mastery, so the page darkens as you learn.</p>
+    read.innerHTML = `${head}${reviewRead(mod)}<h2 style="margin-top:var(--sp5)">How to read it</h2><p>Each line is a chunk. <b>Size</b> is the marks it carried in past papers; <b>weight</b> is your mastery, so the page darkens as you learn.</p>
       <p>The <span style="color:var(--act)">▸</span> marks what the scheduler would give you next. Faded chunks are outside the scope set in the sentence below.</p>
       <p>Click chunks to practise only those; click again to clear.</p>
       <p class="hd2">Keys</p><p class="sm">1–5 pages · M module · S start · T practise or name</p>`;
@@ -57,7 +70,7 @@ function homeRead() {
   const c = r.chunk, v = r.v, key = r.key;
   const tri = store.progress.attempts.filter(a => a.chunk === key && a.kind === 'triage');
   read.innerHTML = `<h2>${esc(c.id)} ${esc(c.name)}</h2><dl><dt>marks</dt><dd>${c.marks}</dd><dt>mastery</dt><dd>${v.seen ? pct(v.m) : 'untried'}</dd>
-    <dt>stage</dt><dd>${v.seen ? STAGES[v.stage] : '–'}</dd><dt>last</dt><dd>${v.seen ? (v.elapsed < 1 ? 'today' : `${Math.round(v.elapsed)} d ago`) : '–'}</dd>
+    <dt>stage</dt><dd>${v.seen ? STAGES[v.stage] : '–'}</dd><dt>last</dt><dd>${v.seen ? (doneToday(v) ? 'today — come back tomorrow' : v.due >= 1 ? `${Math.round(v.elapsed)} d ago, due for review` : `${Math.round(v.elapsed)} d ago`) : '–'}</dd>
     ${v.lastErr ? `<dt>last error</dt><dd>${esc(v.lastErr)}${v.repeat ? ', twice' : ''}</dd>` : ''}${tri.length ? `<dt>triage</dt><dd>${tri.filter(a => a.score >= 1).length} of ${tri.length} named</dd>` : ''}
     <dt>in</dt><dd>${esc((c.scope || []).map(asName).join(', ') || '–')}</dd></dl>
     <p class="sm">${esc(KIND[c.kind] || c.kind || '')} · ${v.seen ? plural(v.n, 'attempt') : 'no attempts yet'}</p>
@@ -88,6 +101,15 @@ function homeSpec() {
 }
 hooks.homeSpec = homeSpec;
 
+// A solve session over exactly the chunks due for review now, most overdue first. Built here (not in model.inScope)
+// because "due" is a time predicate over the attempt log, not chunk membership. Returns null when nothing is due.
+function reviewSpec() {
+  const mod = currentModule(), scope = scopeOf(mod.code);
+  const q = reviewQueue(app.content, store.progress.attempts, Date.now(), mod.code, scope);
+  if (!q.length) return null;
+  return { mode: 'solve', code: mod.code, scope, chunks: q.map(r => r.key), order: 'due', n: q.length, review: true };
+}
+
 const flagByKey = k => findings().flags.find(f => f.key === k);
 export const homeActions = {
   mod: el => { store.setPref('module', el.dataset.code); renderHome(); },
@@ -98,6 +120,7 @@ export const homeActions = {
   len: el => openMenu(el, LEN.map(([v, l]) => [String(v), l]), String(homePrefs().len), v => { setHome({ len: v === 'all' ? 'all' : +v }); renderHome(); }),
   mode: el => openMenu(el, MODES, homePrefs().mode, v => { setHome({ mode: v }); renderHome(); }),
   start: () => startSession(homeSpec()),
+  review: () => { const s = reviewSpec(); if (s) startSession(s); else say('Nothing is due for review.'); },
   'start-default': () => { if (!currentModule()) return; startSession({ ...homeSpec(), mode: 'solve', chunks: null }); },
   fix: el => { const f = flagByKey(el.dataset.key); if (f) startFix(f); },
 };

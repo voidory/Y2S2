@@ -9,7 +9,7 @@
 //   n      questions (Infinity = until stopped); stage = fixed stage, or a list (one per question), or null (the chunk's own)
 //   items  item ids allowed (null = all); label, plan = what Stats set it up for (shown as a banner)
 
-import { rank } from './model.js';
+import { rank, doneToday } from './model.js';
 
 export const ORDERS = [
   ['sched', 'the scheduler’s order', 'marks × gap to target × how overdue'],
@@ -50,7 +50,14 @@ export function sessionPick(content, attempts, spec, ss, now = Date.now()) {
   for (const p of ss.picks) counts[p.key] = (counts[p.key] || 0) + 1;
   const last = ss.picks.at(-1)?.key;
   const sorted = ordered(rows, spec.order || 'sched', counts);
-  const choice = sorted.find(r => r.key !== last) || sorted[0];
+  // Same-day guard (soft): on scheduler/scope-driven sessions, de-prioritise chunks already attempted today so the
+  // scheduler does not hand the same chunk twice in a day while another in-scope chunk is free. Not applied when the
+  // user picked the chunks explicitly (spec.chunks) or a fix fixed the sequence (spec.seq): that choice is a hard
+  // override. "Today" = v.elapsed < 1, the same attempt-timestamp test view()/home.js use. Timezone-independent.
+  const guard = !spec.seq && !spec.chunks;
+  const fresh = guard ? sorted.filter(r => !doneToday(r.v)) : sorted;
+  const pool = fresh.length ? fresh : sorted; // if everything was done today, pick anyway rather than stall
+  const choice = pool.find(r => r.key !== last) || pool[0];
   const used = new Set(ss.picks.map(p => p.item));
   const seen = state[choice.key]?.lastItem || {};
   // Within the chunk: not yet used this session, then items that can show an open slip, then least recently seen.
@@ -96,7 +103,7 @@ export function neighbours(content, key, n = 2) {
 // The fix each finding offers (detect.js): a label, the plan in words, and the session spec that carries it out.
 export const FIXES = {
   scaffold: { label: 'Drill it without help', plan: 'five questions at the independent stage, no hints, mixed with two neighbouring chunks' },
-  decay: { label: 'Space it out', plan: 'one question now, then one a day for three more days, never twice on the same day' },
+  decay: { label: 'Space it out', plan: 'one question now; it then returns to your due reviews each following day until the spacing sticks' },
   'spot:spot': { label: 'Triage drill', plan: 'ten question stems from this chunk and its neighbours; name the chunk, solve nothing' },
   'spot:solve': { label: 'Back to worked, then guided', plan: 'two worked examples, then three guided questions with the intermediate steps' },
   confusion: { label: 'Contrast drill', plan: 'six stems, three from each chunk; name which one each belongs to' },
@@ -112,7 +119,10 @@ export function fixSpec(f, content) {
   const nb = neighbours(content, k);
   switch (f.kind === 'spot' ? `spot:${f.sub}` : f.kind) {
     case 'scaffold': return { ...base, mode: 'solve', seq: [k, nb[0] || k, k, nb[1] || k, k], n: 5, stage: 2 };
-    case 'decay': return { ...base, mode: 'solve', seq: [k], n: 1, stage: null };
+    // One question now; the follow-ups are derived, not stored — the chunk resurfaces in reviewQueue (model.js) on
+    // each later day (elapsed >= 1) until spaced successes grow its half-life. `review: true` tags the session so the
+    // UI can say "come back tomorrow". Stays n:1 (the app cannot act in the background).
+    case 'decay': return { ...base, mode: 'solve', seq: [k], n: 1, stage: null, review: true };
     case 'spot:spot': return { ...base, mode: 'triage', chunks: [k, ...neighbours(content, k, 3)], weight: k, n: 10 };
     case 'spot:solve': return { ...base, mode: 'solve', seq: [k], n: 5, stage: [0, 0, 1, 1, 1] };
     case 'confusion': return { ...base, mode: 'triage', chunks: f.chunks, n: 6 };
