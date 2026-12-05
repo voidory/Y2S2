@@ -3,7 +3,7 @@
 It runs from file://, from GitHub Pages, or as a download, because nothing is fetched and no ES modules are used.
 Usage: python3 tools/build_app.py
 """
-import csv, json, re, pathlib
+import csv, json, re, pathlib, sys
 
 APP = pathlib.Path(__file__).resolve().parent.parent / "app"
 SRC = APP / "src"
@@ -58,10 +58,34 @@ js += "window.__Y2S2_PACKS__ = " + json.dumps(packs, ensure_ascii=False).replace
 js += "window.__Y2S2_CALENDAR__ = " + json.dumps(calendar, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 js += "window.__Y2S2_VIEWS__ = " + json.dumps(views, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 js += "const __m = {};\n" + "".join(wrap(n, (SRC / f"{n}.js").read_text()) for n in ORDER) + "})();\n"
-# KaTeX (MIT, app/vendor/katex) typesets the maths. Its fonts load from the pinned jsDelivr copy named in katex.min.css.
+# KaTeX (MIT, app/vendor/katex) typesets the maths. Its fonts are the pinned jsDelivr copies named in katex.min.css, embedded below.
 katex_js = (APP / "vendor" / "katex" / "katex.min.js").read_text().replace("</script", "<\\/script")
 katex_css = (APP / "vendor" / "katex" / "katex.min.css").read_text()
 html = (SRC / "index.html").read_text()
+
+# Fonts go inside the file too, so the app looks right offline: the Google Fonts stylesheets linked in src/index.html
+# and KaTeX's fonts (named in katex.min.css) become data: URIs, with the same code as the prototypes
+# (tools/inline_html.py keeps only the latin, latin-ext, greek and symbols blocks). This needs the network at build
+# time; without it the links are kept, the app falls back to system fonts offline, and the build says so.
+sys.path.insert(0, str(ROOT / "tools"))
+from inline_html import inline_css, read  # noqa: E402
+missed = []
+def embed_link(m):
+    href = re.search(r'href="([^"]+)"', m.group(0)).group(1).replace("&amp;", "&")
+    try:
+        return "<style>\n" + inline_css(read(href, SRC).decode(), href, SRC) + "\n</style>"
+    except Exception as e:  # offline, or the font host refused
+        missed.append(f"{href[:60]}... ({e})")
+        return m.group(0)
+html = re.sub(r'<link[^>]+rel="stylesheet"[^>]*>', embed_link, html)
+try:
+    katex_css = inline_css(katex_css, "katex.min.css", APP / "vendor" / "katex")
+except Exception as e:
+    missed.append(f"KaTeX fonts ({e})")
+if not missed:
+    html = re.sub(r'<link[^>]+rel="preconnect"[^>]*>\s*', "", html)
 html = html.replace("/*CSS*/", katex_css + "\n" + (SRC / "app.css").read_text()).replace("/*KATEX*/", katex_js).replace("/*JS*/", js)
 (APP / "index.html").write_text(html)
 print(f"wrote {APP / 'index.html'} ({len(html) // 1024} KB)")
+for m in missed:
+    print(f"warning: not embedded, so it needs the network: {m}")

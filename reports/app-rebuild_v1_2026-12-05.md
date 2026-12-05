@@ -19,4 +19,4 @@ The real app (`app/index.html`, built from `app/src/`) now uses the round 7 shel
 - "Space it out" gives one question now; nothing yet stops a second try the same day or reminds you tomorrow.
 - Assessment dates are placeholders until `calendar.json` is filled; the run-up marks them with `*`.
 - The detectors are proxies (Claude's judgement), not validated on your marks. Plan: after each mock, check which findings predicted lost marks.
-- Fonts load from Google Fonts; offline, the app falls back to system fonts (as before).
+- Fonts: fixed the same day. The build now embeds the fonts and KaTeX's maths fonts (4.0 → 4.6 MB), so the app renders fully offline (checked with every network request blocked).

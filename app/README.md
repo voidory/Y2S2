@@ -1,6 +1,6 @@
 # Y2S2 app
 
-`app/index.html` is the whole app in one file, with the CSS, JavaScript and built-in content pack inlined. Open it straight from disk, put it on GitHub Pages, or send it as a download.
+`app/index.html` is the whole app in one file, with the CSS, JavaScript, fonts (including KaTeX's) and built-in content packs inlined, so it works with no network. The build fetches the fonts, so it needs the network; without it the build warns and the file falls back to system fonts offline. Open it straight from disk, put it on GitHub Pages, or send it as a download.
 
 Edit the files in `app/src/` and `app/content/`, then rebuild:
 
