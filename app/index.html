@@ -112,7 +112,7 @@
   --t5: clamp(24px, 1.6vw + 13px, 36px); --t6: clamp(34px, 3vw + 14px, 58px);
   --sp1: 4px; --sp2: 8px; --sp3: 12px; --sp4: 16px; --sp5: 24px; --sp6: 32px; --sp7: 48px;
   --gut: var(--sp5); --readw: 320px;
-  --ease: cubic-bezier(.2, .7, .1, 1); --fast: 180ms; --mid: 420ms;
+  --ease: cubic-bezier(.2, .7, .1, 1); --ease-io: cubic-bezier(.65, 0, .35, 1); --fast: 180ms; --mid: 420ms; --slow: 760ms;
   color-scheme: light;
 }
 @media (max-width: 1365px) { :root { --readw: 290px; --gut: 20px; } }
@@ -526,6 +526,38 @@ a.mark { color: inherit; text-decoration: none; }
 .iss-opts small { font-size: 11px; }
 .iss-note textarea { width: 100%; max-width: 70ch; font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--hair); background: transparent; color: inherit; }
 ul.plain { list-style: none; padding: 0; margin: 0; }
+
+/* =========================== Motion: page transitions and in-view animations ===========================
+   Page-to-page: a cross-fade with a short directional slide via the View Transitions API (main.js wraps the
+   render in document.startViewTransition when available and motion is allowed). In-view: the question card
+   slides in between questions (.qin.enter) and shakes on a rejected or wrong answer (.refuse). Lifted from
+   the round2/round3 prototypes. All of it is disabled under prefers-reduced-motion. */
+
+/* View Transitions: name the two live regions so the page swap cross-fades + slides rather than snapping. */
+.stage { view-transition-name: stage; }
+.read { view-transition-name: read; }
+::view-transition-old(stage), ::view-transition-new(stage),
+::view-transition-old(read), ::view-transition-new(read) { animation-duration: 220ms; animation-timing-function: var(--ease); }
+::view-transition-old(root) { animation: vt-out 180ms var(--ease-io) both; }
+::view-transition-new(root) { animation: vt-in 240ms var(--ease) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateX(-18px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateX(28px); } }
+
+/* Question card: slides in as a new question appears, out as it leaves. */
+.qin.enter { animation: qenter 520ms var(--ease) both; }
+.qin.leave { animation: qleave 260ms var(--ease-io) both; }
+@keyframes qenter { from { opacity: 0; transform: translateX(60px); } }
+@keyframes qleave { to { opacity: 0; transform: translateX(-40px); } }
+
+/* Rejected or wrong input: a short shake on the dock ticket. */
+.refuse { animation: refuse 360ms var(--ease-io); }
+@keyframes refuse { 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .qin.enter, .qin.leave, .refuse { animation: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  * { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-delay: 0ms !important; }
+}
 </style>
 </head>
 <body>
@@ -1952,6 +1984,8 @@ const { $, app, areaName, beyondHTML, checkHTML, currentModule, differsHTML, doc
 let S = null;            // the running session: { spec, ss, results, cur, tri, done }
 const TRIAGE_SECS = 20;
 const resetSession = () => { S = null; };
+// Shake a dock element on a rejected or wrong answer. Retriggers on each call; CSS drops it under reduced-motion.
+function shake(el) { if (!el) return; el.classList.remove('refuse'); void el.offsetWidth; el.classList.add('refuse'); }
 function startFix(f) { startSession(fixSpec(f, app.content)); }
 
 // A session object for a spec, or null (with a toast) when the spec can't be filled.
@@ -2053,7 +2087,7 @@ function renderQuestion() {
     dk = `<div class="ticket"><p class="sent" id="logsent">${logSentence(c)}</p><button type="button" class="quiet" data-a="s-log-stop">log and stop</button><button type="button" class="start" data-a="s-log">Log and next ${KC('Enter')}</button></div>`;
   }
   const v = pick.v;
-  stage.innerHTML = `<div class="pv">${ptop(S.results.length, S.results.map(r => r.score >= 1), timerText(c, secs, target))}
+  stage.innerHTML = `<div class="pv qin enter">${ptop(S.results.length, S.results.map(r => r.score >= 1), timerText(c, secs, target))}
     <div class="phead" style="--m:${v.seen ? v.m.toFixed(3) : 0}"><a class="code" href="#/chunk/${esc(pick.key)}">${esc(pick.chunk.id)}</a><h2 class="fn">${esc(pick.chunk.name)}</h2>
       <p class="stagew" role="group" aria-label="Stage for this question">${STAGES.map((s, i) => `<button type="button" data-a="s-stage" data-stage="${i}" aria-pressed="${i === st}"${c.phase === 'ask' ? '' : ' disabled'}>${s}</button>`).join('<span class="sl">/</span>')}</p>
       <p class="fa">${plural(marks, 'mark')} · ${source}</p></div>
@@ -2111,7 +2145,7 @@ function checkNumeric() {
   if (!inp || !inp.value.trim()) {
     const at = ins.indexOf(document.activeElement);
     if (at >= 0 && at < ins.length - 1) { ins[at + 1].focus(); return; } // Enter in a step moves on
-    toast('Type an answer first.'); inp?.focus(); return;
+    toast('Type an answer first.'); shake(dock.querySelector('.ticket')); inp?.focus(); return;
   }
   stopTimer();
   c.end = Date.now(); c.answer = inp.value;
@@ -2121,6 +2155,7 @@ function checkNumeric() {
   const m = c.diag?.matches;
   if (m?.length === 1) { c.slip = m[0].key; c.slip2 = m[0].also; c.err = m[0].slip.err; c.slipBy = 'auto'; }
   c.phase = 'mark'; renderQuestion();
+  if (!c.result.ok) shake(dock.querySelector('.ticket'));
 }
 
 function logAttempt(stop) {
@@ -2197,7 +2232,7 @@ function triageAnswer(key) {
   nav();
   const btn = k => (k ? stage.querySelector(`[data-a="t-pick"][data-key="${CSS.escape(k)}"]`) : null);
   if (right) btn(key)?.classList.add('hit');
-  else { btn(key)?.classList.add('miss'); btn(s.item.chunk)?.classList.add('reveal'); }
+  else { btn(key)?.classList.add('miss'); btn(s.item.chunk)?.classList.add('reveal'); shake(dock.querySelector('.ticket')); }
   const ans = `${idOf(s.item.chunk)} ${nameOf(s.item.chunk)}`;
   const el = $('trisay');
   if (el) { el.textContent = right ? 'Right.' : key ? `It was ${ans}.` : `Time ran out: it was ${ans}.`; el.className = `tri-say ${right ? '' : 'bad'}`; }
@@ -2867,11 +2902,18 @@ function route() {
   nav();
   showEmbed(EMBEDS[ui.page] ? ui.page : null);
   if (EMBEDS[ui.page]) return;
-  stage.scrollTop = 0; read.scrollTop = 0;
-  if (ui.page === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
-  if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
-  ({ practise: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve }[ui.page])();
+  const render = () => {
+    stage.scrollTop = 0; read.scrollTop = 0;
+    if (ui.page === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
+    if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
+    ({ practise: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve }[ui.page])();
+  };
+  // Swap the page. Behind the View Transitions API this cross-fades + slides; a missing API or reduced-motion
+  // falls straight through to the plain render so navigation is never blocked or queued behind an animation.
+  if (reduceMotion() || typeof document.startViewTransition !== 'function') render();
+  else document.startViewTransition(render);
 }
+const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 hooks.route = route;
 
 window.addEventListener('hashchange', route);
