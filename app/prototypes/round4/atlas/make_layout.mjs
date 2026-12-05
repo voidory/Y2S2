@@ -18,7 +18,7 @@ const load = (f) => { const ctx = { window: {} }; vm.runInNewContext(fs.readFile
 const A = load(src).ATLAS;
 const LXS = Object.fromEntries((load('data/cm2031.js').CM2031.lexicon || []).map((e) => [e.id, e]));
 
-const REFS = [960, 1200], P = 22, PAD = 6, GH = 18, GAPX = 6;   // reference widths; row pitch; cell padding; glyph; gap
+const REFS = [940, 1200], P = 22, PAD = 6, GH = 18, GAPX = 6;   // reference widths; row pitch; cell padding; glyph; gap
 const warn = [];
 const R = A.reactions;
 const byId = Object.fromEntries(R.map((r) => [r.id, r]));
@@ -86,11 +86,11 @@ const xs = (x0, ws) => { const o = []; let x = x0; ws.forEach((w) => { o.push(x)
 // Two source rows read as the same thing (an enolate is a carbon nucleophile), so their heads list who is in them.
 // Written from the rows' members in atlas.json, not from general chemistry.
 const SRC_SUB = {
-  C: 'C–M, C≡C⁻, CN⁻, ylides, dithiane anion: not α to a C=O',
+  C: 'C–M, C≡C⁻, CN⁻, ylides, dithiane anion. Not enolates: they have their own row',
   en: 'Enols, enolates, enamines: the nucleophilic C is α to C=O (or C≡N, NO₂)',
 };
 function mech(W) {
-  const HW = W < 1100 ? 124 : 184, top = 58, gap = 22;
+  const HW = W < 1100 ? 106 : 184, top = 58, gap = 22;
   const srcs = A.sources, snks = A.sinks;
   const inGrid = (r) => r.source && r.sink && srcs.some((s) => s.id === r.source) && snks.some((s) => s.id === r.sink);
   const cell = {}; const det = {};
@@ -246,7 +246,7 @@ function fgv(W) {
   const list = bands.map((b) => ({ head: BAND_SHORT[b] || b, g: 'band:' + b, items: A.fg.filter((f) => f.band === b).sort((p, q) => (q.ox ?? -1) - (p.ox ?? -1)).map((f) => ({ label: f.short + (f.short !== f.name ? ' · ' + f.name : ''), g: 'node:' + f.id })) }));
   if (unplaced.length) list.push({ head: 'No example reaction', items: [{ label: 'no class change', g: 'tray' }] });
   return { id: 'fg', word: 'functional group', w: W, h, head: top, marks, groups, place, tray: unplaced, list,
-    axes: ['Up: the oxidation level of the functional carbon, 0 to 4. A move up is an oxidation.', 'Across: families of compounds.', 'Each reaction sits after the class it starts from. Its glyph tilts the way it moves.', 'Select or point at a reaction to draw its track to the class it makes: straight keeps the skeleton, an arc makes a C–C bond.',
+    axes: ['Up: the oxidation level of the functional carbon, 0 to 4. A move up is an oxidation.', 'Across: families of compounds.', 'Each reaction sits after the class it starts from. Its glyph tilts with the redox change at carbon; its track runs to the class it makes. The two can differ (NaBH₄ on a keto ester: down a level, but the track runs to the lactone row).', 'Select or point at a reaction to draw its track to the class it makes: straight keeps the skeleton, an arc makes a C–C bond.',
       "Levels: Claude's table; check. Choices flagged in the data: " + A.fg.filter((f) => /^Choice/.test(f.note || '')).map((f) => f.short + ' at ' + f.ox).join(', ') + '.'] };
 }
 function addTray(W, groups, place, marks, ids, y, label) {

@@ -52,9 +52,13 @@
   const nameHTML = (r) => (LX[r.id] && LX[r.id].nameHTML) || esc(r.name);
   const prov = (r, f) => (r.provisional || []).includes(f);
   // the move a reaction's track makes on the functional-group map: level of its first class out minus first class in.
-  // A class-table move, not a redox count (a C–C bond can move a class without any redox); dOx is not used for display.
+  // mv: the class-table move (first class in to first class out), which the functional-group tracks draw.
+  // tilt: what the glyph shows. The redox change at carbon (dOx, RDKit) where it is computed; where a C–C bond is made or
+  // broken dOx is null, and the class move stands in. The two disagree in sign for 16 reactions (Pinnick, NaBH₄ on a
+  // keto ester, Birch, …) because the first class in and out are different carbons, so the tilt must not be the class move.
   const lvOf = (id) => (FG[id] && FG[id].ox != null ? FG[id].ox : null);
   const mv = (r) => (hasEx(r) && lvOf(r.from[0]) != null && lvOf(r.to[0]) != null ? lvOf(r.to[0]) - lvOf(r.from[0]) : null);
+  const tilt = (r) => (r.dOx != null ? r.dOx : mv(r));
   const PW = LAY.pitch, PAD = LAY.pad, GAPX = LAY.gapx ?? 4, IW = LAY.iw || {};
   const short = (r) => r.short || r.name;
   // two frozen layouts (key open: 960 px of map; key closed: 1240 px); the page uses the widest that fits and stretches it
@@ -101,7 +105,7 @@
   /* ------------------------------------------------------------------ the glyph: tilt = change in oxidation level, bar = C–C bond made, ring = no example */
   function glyphSVG(r) {
     if (!hasEx(r)) return '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="4.2"/></svg>';
-    const d = r.mv !== undefined ? r.mv : mv(r), ang = d == null || d === 0 ? 0 : (d > 0 ? 1 : -1) * (Math.abs(d) >= 2 ? 50 : 28);
+    const d = r.mv !== undefined ? r.mv : tilt(r), ang = d == null || d === 0 ? 0 : (d > 0 ? 1 : -1) * (Math.abs(d) >= 2 ? 50 : 28);
     const a = (ang * Math.PI) / 180, L = 13, x0 = 9 - (Math.cos(a) * L) / 2, y0 = 9 + (Math.sin(a) * L) / 2, x1 = 9 + (Math.cos(a) * L) / 2, y1 = 9 - (Math.sin(a) * L) / 2;
     const ux = Math.cos(a), uy = -Math.sin(a), hx = x1 - ux * 4.6, hy = y1 - uy * 4.6, nx = -uy * 3, ny = ux * 3;
     const head = `<path class="hd${d == null ? ' open' : ''}" d="M${x1.toFixed(2)} ${y1.toFixed(2)}L${(hx + nx).toFixed(2)} ${(hy + ny).toFixed(2)}L${(hx - nx).toFixed(2)} ${(hy - ny).toFixed(2)}Z"/>`;
@@ -111,8 +115,8 @@
   }
   function glyphLabel(r) {
     const p = P[r.id];
-    const d = mv(r);
-    return `${r.name}. ${hasEx(r) ? (d > 0 ? 'moves up ' + d + ' level' + (d > 1 ? 's' : '') : d < 0 ? 'moves down ' + -d + ' level' + (d < -1 ? 's' : '') : d === 0 ? 'stays on its level' : 'no level for one of its classes') + (r.cc ? ', C–C bond made' : '') : 'no example reaction'}. ${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '%' : 'Not practised yet'}.`;
+    const d = tilt(r);
+    return `${r.name}. ${hasEx(r) ? (d > 0 ? 'an oxidation, ' + d + ' level' + (d > 1 ? 's' : '') : d < 0 ? 'a reduction, ' + -d + ' level' + (d < -1 ? 's' : '') : d === 0 ? 'no change in oxidation level' : 'no level for one of its classes') + (r.cc ? ', C–C bond made' : '') : 'no example reaction'}. ${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '%' : 'Not practised yet'}.`;
   }
   const GL = {};
   function makeGlyphs() {
@@ -165,7 +169,9 @@
     useRef(mapBox().w);
     const v = V[vid], g = geo(v, mapBox());
     st.style.height = (v.h * g.sy).toFixed(0) + 'px';
-    const hd = $('.heads', st); if (hd) hd.style.height = ((v.head || 0) * g.sy).toFixed(0) + 'px';
+    const hh = (v.head || 0) * g.sy, hd = $('.heads', st); if (hd) hd.style.height = hh.toFixed(0) + 'px';
+    // focus and scrollIntoView stop below the sticky head, not under it
+    $('#map').style.scrollPaddingTop = (hh + 8).toFixed(0) + 'px';
   }
   function groupState(gid, v = V[S.view]) {
     const gr = v.groups[gid]; if (!gr) return { cls: '', m: 0 };
@@ -217,7 +223,7 @@
     const H = (v.h * g.sy).toFixed(0), HH = ((v.head || 0) * g.sy).toFixed(0);
     const L = document.createElement('div'); L.className = 'vl'; L.dataset.v = vid;
     L.innerHTML = `<svg class="rules" width="${box.w}" height="${H}" aria-hidden="true">${parts[0].svg}</svg><div class="hits">${hits}</div><div class="labs">${parts[0].labs}</div>`;
-    const Hd = document.createElement('div'); Hd.className = 'vh'; Hd.dataset.v = vid;
+    const Hd = document.createElement('div'); Hd.className = 'vhd'; Hd.dataset.v = vid;
     Hd.innerHTML = `<svg class="rules" width="${box.w}" height="${HH}" aria-hidden="true">${parts[1].svg}</svg><div class="labs">${parts[1].labs}</div>`;
     L.head = Hd;
     return L;
@@ -291,7 +297,7 @@
       map.scrollTop = Math.min(top, map.scrollHeight);
       if (!reduced()) $$('.ph, .lb', ul).forEach((x) => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 380, fill: 'backwards' }));
     } else {
-      const old = $('.layers .vl'), oldH = $('.heads .vh');
+      const old = $('.layers .vl'), oldH = $('.heads .vhd');
       fitStage(vid); $('#map').scrollTop = 0;
       const nl = buildLayer(vid);
       $('.layers').appendChild(nl); $('.heads').appendChild(nl.head);
@@ -475,7 +481,7 @@
   function keyHTML() {
     const k = (r, t) => `<span>${glyphSVG(r)}</span><span>${t}</span>`;
     const g = (m, cc) => ({ ex: 1, from: [1], to: [1], mv: m, cc });
-    return `<div class="key">${k(g(1), 'tilts up: its class sits a level higher (functional-group map)')}${k(g(-1), 'tilts down: a level lower. A move is not always a redox step')}${k(g(0, true), 'cross-bar: a C–C bond is made')}${k({}, 'ring: no example reaction')}<span class="inv">${glyphSVG(g(0))}</span><span>selected · stroke weight = mastery</span></div>`;
+    return `<div class="key">${k(g(1), 'tilts up: an oxidation at carbon (steeper: 2 or more levels)')}${k(g(-1), 'tilts down: a reduction. Where a C–C bond is made or broken: the move between class levels')}${k(g(0, true), 'cross-bar: a C–C bond is made')}${k({}, 'ring: no example reaction')}<span class="inv">${glyphSVG(g(0))}</span><span>selected · stroke weight = mastery</span></div>`;
   }
   let idleT = 0;
   function readIdle(soon) {

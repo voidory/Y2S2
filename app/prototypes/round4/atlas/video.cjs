@@ -38,7 +38,10 @@ function capInit([strip, size]) {
   await p.goto(FILE);
   await p.evaluate(capInit, [40, 18]);
   await cap('1 · The 130 reactions of CM2031 as glyphs. Arranged by mechanism: rows = where the electron pair comes from, columns = what takes it');
-  await wait(3600);
+  await wait(3000);
+  await cap('1 · A glyph tilts with the redox change (up = oxidation); a cross-bar means a C–C bond is made. Tall views scroll under their heads');
+  await go(600, 500, 8); for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, 90); await wait(160); } await wait(900);
+  for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, -90); await wait(110); } await wait(500);
   await cap('2 · Point at a glyph: the readout draws the reaction and shows where it sits in all four arrangements');
   await hover('.gl[data-r="aldol"]', 2600);
   await cap('3 · Select in one view: here the whole enol/enolate row');
@@ -52,7 +55,9 @@ function capInit([strip, size]) {
   await cap('5 · By disconnection: the motif each reaction leaves in its product');
   await tap('.vw[data-v="dis"]', 2500);
   await cap('5 · By reagent: families × the highest level they touch (the selectivity ladders)');
-  await tap('.vw[data-v="rea"]', 2500);
+  await tap('.vw[data-v="rea"]', 2300);
+  await cap('Close the key and the map takes the width: the same glyphs glide to a wider layout');
+  await tap('#keyt', 2000); await tap('#keyt', 1200);
   await tap('.vw[data-v="mech"]', 1600);
   // a short session with one drill of each new kind (built from the same functions the ticket uses)
   await p.evaluate(() => {

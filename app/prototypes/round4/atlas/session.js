@@ -336,46 +336,13 @@
     return e.differs.map((d) => `<div class="diff"><p><b>≠ ${d.basis === 'key' ? 'The key' : d.basis === 'script' ? 'A marked script' : 'The notes'} (${esc(d.source)}):</b> ${d.course}</p><p>Textbook: ${d.textbook}</p><p><b>Write:</b> ${d.use}</p></div>`).join('');
   }
 
-  /* ---- translate: place the reaction in another view */
-  function translateOpts(q) {
-    const r = R[q.r], v = V[q.to], ans = q.to === 'fg' ? 'edge:' + r.from[0] + '>' + r.to[0] + (r.cc ? '|cc' : '') : v.place[q.r], rr = rng(hash(q.r + q.to + S.runs));
-    let cands = [];
-    if (q.to === 'mech') {
-      const [src, snk] = (ans.startsWith('cell:') ? ans.slice(5).split('|') : [null, null]);
-      cands = Object.keys(v.groups).filter((g) => (g.startsWith('cell:') || g.startsWith('det:')) && g !== ans).map((g) => {
-        const [a, b] = g.startsWith('cell:') ? g.slice(5).split('|') : [null, null];
-        const d = src ? (a === src ? 0 : 1) + (b === snk ? 0 : 1) + (v.groups[g].members.length ? 0 : 0.3) : (g.startsWith('det:') ? 0 : 1.5);
-        return { g, d: d + rr() * 0.5 };
-      });
-    } else if (q.to === 'fg') {
-      const a = r.from[0], b = r.to[0];
-      cands = Object.keys(v.groups).filter((g) => g.startsWith('edge:') && g !== ans && !(r.from.includes(g.slice(5).split('>')[0]) && r.to.includes(g.slice(5).split('|')[0].split('>')[1]) && (g.endsWith('|cc') === !!r.cc))).map((g) => {
-        const [pa, cc] = g.slice(5).split('|'), [x, y] = pa.split('>');
-        return { g, d: (x === a ? 0 : 1) + (y === b ? 0 : 1) + (!!cc === !!r.cc ? 0 : 0.5) + rr() * 0.5 };
-      });
-      // the same move with the C–C reading flipped is the most useful distractor; add it if no reaction draws it
-      const twin = 'syn:' + a + '>' + b + (r.cc ? '' : '|cc');
-      cands.push({ g: twin, d: 0.2, label: `${FG[a].short} → ${FG[b].short}${r.cc ? '' : ', C–C bond made'}` });
-      [...new Set(A.fg.filter((f) => f.id !== b && f.id !== a && FG[b] && (f.band === FG[b].band || f.ox === FG[b].ox)).map((f) => f.id))].slice(0, 6).forEach((y) => cands.push({ g: 'syn:' + a + '>' + y + (r.cc ? '|cc' : ''), d: 1 + rr(), label: `${FG[a].short} → ${FG[y].short}${r.cc ? ', C–C bond made' : ''}` }));
-    } else if (q.to === 'rea') {
-      const col = ans.split('|')[1];
-      cands = Object.keys(v.groups).filter((g) => g.startsWith('rc:') && 'rc:' + (r.reagentClass || '__none') !== g).map((g) => ({ g, d: (v.groups['rcell:' + g.slice(3) + '|' + col] || { members: [] }).members.length ? 0 : 1 + rr() }));
-    } else {
-      const tier = (g) => (g.startsWith('nomotif') ? 3 : (V.dis.marks.find((m) => m.g === g) || {}).y || 0);
-      cands = Object.keys(v.groups).filter((g) => (g.startsWith('motif:') || g.startsWith('nomotif:')) && g !== ans).map((g) => ({ g, d: Math.abs(tier(g) - tier(ans)) / 100 + rr() }));
-    }
-    const seen = new Set(); cands = cands.sort((a, b) => a.d - b.d).filter((c) => { const l = optLabel(q.to, c); if (seen.has(l)) return false; seen.add(l); return true; });
-    const right = q.to === 'rea' ? 'rc:' + (r.reagentClass || '__none') : ans; // fg: the arrow (class in -> class out)
-    const opts = [{ g: right, right: true }, ...cands.slice(0, 4)].map((o) => ({ ...o, label: optLabel(q.to, o) }));
-    const r2 = rng(hash('o' + q.r + S.runs)); for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r2() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
-    return opts;
-  }
-  function optLabel(vid, o) {
-    if (o.label) return o.label;
-    const g = V[vid].groups[o.g]; if (!g) return o.g;
-    if (vid === 'fg') { const [pa, cc] = o.g.slice(5).split('|'), [x, y] = pa.split('>'); return `${FG[x].short} → ${FG[y].short}${cc ? ', C–C bond made' : ''}`; }
-    return g.name;
-  }
+  /* ---- translate and disconnect options come from drills.js (tested in node: no distractor shares the asked value) */
+  const DR = window.AtlasDrills.make({ A, V, nameHTML: X.nameHTML, esc });
+  const translateOpts = (q) => DR.translateOpts(q, S.runs);
+  const motifOpts = (q) => DR.motifOpts(q, S.runs);
+  const rxnOpts = (q) => DR.rxnOpts(q, S.runs);
+  // the two carbon-nucleophile rows read alike, so a translate to mechanism says which is which
+  const ENOL_NOTE = '<p class="sm">Two rows hold carbon nucleophiles. <b>Enol, enolate</b> (with enamines): the nucleophilic carbon is α to a C=O. <b>Carbon nucleophile</b>: C–M, C≡C⁻, CN⁻, ylides, dithiane anions, with no C=O next to the carbon.</p>';
   function pick(i) {
     const s = S.session, q = s.qs[s.i]; if (s.st.done) return;
     if (q.k === 'translate') {
@@ -386,7 +353,7 @@
       const pf = q.to === 'rea' ? null : (V[q.to].groups[o.g] && !o.right ? o.g : null);
       feedback(`<p class="vd">${ok ? 'Right.' : 'Missed.'}</p><p>By ${esc(V[q.to].word)}, ${X.nameHTML(r)} sits at <b>${esc(right.label)}</b>.</p>
         <div class="fmap">${miniMap(q.to, { me: [q.r], frame, pick: pf, w: 260 })}<p class="cap sm">${esc(V[q.to].axes[0])}${pf ? ' Your pick is ringed with a dashed line.' : ''}</p></div>
-        <p class="sm">${provField(q.to, r)}</p>`);
+        ${q.to === 'mech' && ['C', 'en'].includes(r.source) ? ENOL_NOTE : ''}<p class="sm">${provField(q.to, r)}</p>`);
     } else if (q.k === 'disconnect') {
       if (!s.st.p1) {
         const o = q.opts[i]; if (!o) return;
@@ -406,7 +373,7 @@
     $('.qhead').innerHTML = headHTML(q, true);
     feedback(`<p class="vd">${ok ? 'Right.' : s.st.p1.ok || ok2 ? 'Half right.' : 'Missed.'}</p>
       <p><b>${esc(m.name)}</b>, made by <b>${X.nameHTML(r)}</b> (${lx.above || ''}). ${m.disconnection ? 'Disconnect: ' + esc(m.disconnection.replace(/\.+$/, '')) + '.' : ''}</p>
-      <p>${lx.change || ''}.</p><p class="sm">Both parts must be right to count. ${provField('dis', r)}</p>`);
+      <p>${lx.change || ''}.</p>${(() => { const o = DR.sameMotif(q.r).filter((id) => id !== q.r); return o.length ? `<p class="sm">Also makes this motif: ${o.map((id) => X.nameHTML(R[id])).join(', ')}. They are never offered as wrong answers.</p>` : ''; })()}<p class="sm">Both parts must be right to count. ${provField('dis', r)}</p>`);
   }
   function provField(vid, r) {
     const f = { mech: ['source', 'sink'], fg: ['from', 'to', 'cc'], dis: ['motif'], rea: ['reagentClass'] }[vid].filter((x) => prov(r, x));
@@ -420,22 +387,6 @@
       if (opts[j].right) { b.classList.add('right'); if (j !== i) v.innerHTML = `${SVG.yes} right`; }
     });
   }
-  function motifOpts(q) {
-    const r = R[q.r], rr = rng(hash('m' + q.r + S.runs));
-    const others = A.motifs.filter((m) => m.id !== r.motif).map((m) => ({ g: 'motif:' + m.id, d: rr() }));
-    const opts = [{ g: 'motif:' + r.motif, right: true }, ...others.sort((a, b) => a.d - b.d).slice(0, 3), { g: 'nomotif:cc' }].slice(0, 5)
-      .map((o) => { const m = o.g.startsWith('motif:') ? MOT[o.g.slice(6)] : null; return { ...o, label: m ? m.name : V.dis.groups[o.g].name, sc: m && m.glyph ? esc(m.glyph) : '' }; });
-    const r2 = rng(hash('mo' + q.r)); for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r2() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
-    return opts;
-  }
-  function rxnOpts(q) {
-    const r = R[q.r], rr = rng(hash('x' + q.r + S.runs));
-    const pool = RX.filter((x) => x.id !== r.id && hasEx(x) && x.name !== r.name).map((x) => ({ id: x.id, d: (x.motif === r.motif ? 0 : x.cc ? 1 : 2) + rr() }));
-    const opts = [{ id: r.id, right: true }, ...pool.sort((a, b) => a.d - b.d).slice(0, 4)].map((o) => ({ ...o, html: X.nameHTML(R[o.id]) }));
-    const r2 = rng(hash('xo' + q.r)); for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r2() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
-    return opts;
-  }
-
   /* ---- route: start class -> target class, one reagent per step; marked against every path */
   function routeSentence() {
     const s = S.session, q = s.qs[s.i], st = s.st;
@@ -655,8 +606,10 @@
     store.set('hinted', true);
     const v = $('#views'), r = v.getBoundingClientRect(), h = document.createElement('div');
     h.className = 'hint'; h.textContent = 'Switch the arrangement: every reaction flies to its place in the new view. Keys 1–4.';
-    h.style.left = (r.left + 120) + 'px'; h.style.top = (r.bottom + 6) + 'px';
-    document.body.appendChild(h);
+    // at the foot of the map, just above the ticket, so it never covers the view's heads
+    const m = $('#map').getBoundingClientRect();
+    h.style.left = (r.left + 120) + 'px'; document.body.appendChild(h);
+    h.style.top = (m.bottom - h.offsetHeight - 10) + 'px';
     if (!reduced()) h.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 1600, fill: 'backwards' });
     const off = () => { if (!h.isConnected) return; if (reduced()) h.remove(); else h.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = () => h.remove(); };
     setTimeout(off, 6500); document.addEventListener('click', off, { once: true });

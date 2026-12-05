@@ -37,6 +37,9 @@ for (const [t, role, min] of [[0.5, 'functional-group tracks of selected reactio
     [1366, 660, 'fg', '.lab.axis', 'axis word "level" (graphite, t1)'],
     [1366, 660, 'fg', '.lab.trayl', 'tray label (graphite)'],
     [1366, 660, 'dis', '.motif .sc', 'motif schematic (mono 13 px)'],
+    [1366, 660, 'fg', '.gl .nm', 'reaction short name, low mastery (13 px, wght 380)'],
+    [1366, 660, 'mech', '.lab .sub', 'row-head subtitle (graphite, 13 px)'],
+    [1366, 660, 'dis', '.motif .ln', 'motif change line (13 px)'],
     [1366, 660, 'rea', '.lab.rch', 'reagent family (16 px, wght 300 + 600m)'],
     [1366, 660, 'mech', '.read .key span:nth-child(2)', 'readout key (t1)'],
     [390, 844, 'mech', '.lb', 'phone: cell line'],
@@ -49,7 +52,7 @@ for (const [t, role, min] of [[0.5, 'functional-group tracks of selected reactio
     await p.evaluate((v) => window.__atlas.setView(v), vid); await p.waitForTimeout(1300);
     // the lightest state: mastery 0
     await p.evaluate((sel) => document.querySelectorAll(sel).forEach((e) => { e.style.setProperty('--m', 0); e.style.transition = 'none'; }), sel);
-    const el = p.locator(sel).first();
+    const el = p.locator(sel).first(); await el.scrollIntoViewIfNeeded(); await p.waitForTimeout(150);
     const box = await el.boundingBox(); const fs_ = await el.evaluate((e) => getComputedStyle(e).fontSize + ' wght ' + getComputedStyle(e).fontWeight);
     const buf = await p.screenshot({ clip: box });
     const px = await p.evaluate(async (b64) => { const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d'); x.drawImage(img, 0, 0); return Array.from(x.getImageData(0, 0, c.width, c.height).data); }, buf.toString('base64'));

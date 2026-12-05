@@ -18,18 +18,18 @@ away from the plan or the brief.
 - `stub-atlas.js` (13 lexicon entries, stub tags) is kept. Swapping back is the one line in `index.html`:
   `<script src="data/atlas.js">` → `<script src="stub-atlas.js">`. Then rerun `make_layout.mjs` and the build.
 - Content (items, lexicon, molecule SVGs) is the full `app/content/cm2031.json`.
-- Not used for display: `dOx`. Per the data agent it is null whenever a C–C bond forms or breaks, and the
-  functional-group view must place nodes by their own `ox` only. The glyph's tilt is now the class move on the map
-  (level of the first class out minus the first class in). Flags about dOx are not shown. An `axis` flag (the map
-  move differs from the redox count) is shown as "Flagged: this move between levels … is not the redox change at
-  carbon".
+- `dOx` drives the glyph's tilt (revision, 5 Dec). Where a C–C bond is made or broken, dOx is null and the class
+  move on the functional-group map (first class out minus first class in) stands in. The first build tilted every
+  glyph by the class move, which points the wrong way for 16 reactions: Pinnick tilted down two levels, NaBH₄ (keto
+  ester → lactone) and both Birch reductions tilted up, because the first class in and out are different carbons. The
+  functional-group tracks still draw the class move, and the readout's `axis` flag says when the two differ.
 - Data fields read: `bands`, `detached`, `kind` (pseudo and overlay classes are never route ends), `note` (shown in
   the class readout), `provisional`, `flags`, `motif`, `glyph` (motif schematic text), `reagentClasses`.
 
 ## What each view encodes
-Every view places the same 130 glyphs, 18 px each.
+Every view places the same 130 items: an 18 px glyph plus the reaction's short name (13 px, 80% width; `make_data.mjs` makes the short names, all unique). Widths are measured in the browser (`measure.cjs` → `data/labelw.json`), and `make_layout.mjs` packs items into rows by those widths. Layouts are frozen at two reference widths of the map (940 px with the key open, 1200 px with it closed); the page picks the widest that fits and stretches x. A tall view scrolls under its sticky head (column heads, brackets, band legend).
 - **Glyph:**
-  - the tilt is the class move on the functional-group map (up = a higher level);
+  - the tilt is the redox change at carbon (up = oxidation; steeper = 2 or more levels), or the class move where a C–C bond is made or broken;
   - a cross-bar means a C–C bond is made;
   - a ring means no example reaction;
   - an open head means one of its classes has no level;
@@ -85,6 +85,13 @@ orders.
   - The feedback draws your path (and a shortest one, if you missed) on a small copy of the functional-group map.
   - It is labelled "Generic route, at the class level".
 - **disconnect:** given the product, pick the motif, then the reaction that makes it. Both must be right.
+  - Part 2 offers only one reaction with the key motif (the asked one). Every distractor makes another motif or none,
+    so aldol, Knoevenagel and Henry can never be marked wrong for each other. The feedback lists the other reactions
+    that make the motif.
+- **Options are built in `drills.js`**, a pure module. `node drills.test.mjs` runs all 2328 translate and disconnect
+  questions over 4 seeds and checks: one key, no distractor true in the asked dimension, no two options that read the
+  same, no disconnect distractor with the key's motif. It fails with 123 breaches on the first build's rule.
+- **Translate to mechanism** feedback explains the two carbon-nucleophile rows when the reaction sits in either.
 
 ## Deviations from the brief
 1. **Functional-group view transposed:** levels are rows (y, up = oxidation), not x.
@@ -121,8 +128,11 @@ orders.
 - **Busy tracks:** a large selection in the functional-group view (20+ reactions) draws many tracks across labels.
   Labels sit on the ground colour above the tracks, so they stay legible, but the picture is busy.
 - **Mastery is sample data**, hashed from the id; answers move an in-memory copy by the stated prototype rule.
-- **Motif disconnection texts come from the data and can be technical** ("The SMARTS also accepts …").
-- **Text width estimates in `make_layout.mjs`.** Label widths are estimated per character. `collide.cjs` measures
-  the real fonts at six window sizes and is clean, but a font change needs a rerun.
+- **Implementation text is kept out of the readout.** `make_data.mjs` moves sentences about SMARTS, RDKit, atom maps and counts out of 14 motif and class texts into a closed "data notes" disclosure.
+- **Label widths are measured once** (`measure.cjs`). A font or short-name change needs `measure.cjs`, then
+  `make_layout.mjs`, then the build. `collide.cjs` checks the result with real fonts at six window sizes (vertical
+  scroll allowed, nothing outside the map across) and is clean.
+- **Tall views scroll.** At 1366×660 mechanism is about 2.3 screens tall with the key open and reagent about 2.2.
+  The heads stay; the rows below the fold do not. Closing the key (1200 px layout) shortens every view by 20–35%.
 - **Phone question view:** after answering, the scroll that keeps the options in view can push the question's top
   under the header. This is inherited from Index.

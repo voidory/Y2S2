@@ -68,6 +68,12 @@ sub, sup { font-size: .68em; line-height: 0; }
   grid-area: 1 / 1 / 2 / 3; display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp5);
   padding: var(--sp3) var(--gut) var(--sp2); min-height: 48px;
 }
+/* the peek: one line in the header naming what is under the pointer, for when the key column is closed. It never
+   wraps or grows, so pointing at a glyph cannot move the map */
+.peek { flex: 1 1 0; min-width: 0; margin: 0; height: 1.3em; line-height: 1.3em; font-size: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; visibility: hidden; }
+.peek > * + * { margin-left: var(--sp3); }
+.peek .q { color: var(--grey); }
+.keyoff .peek { visibility: visible; }
 /* "Arrange by mechanism / functional group / disconnection / reagent": the words are the switch */
 .arr { margin: 0; font-family: var(--display); font-size: var(--t4); line-height: 1.1; font-stretch: 92%; font-weight: 400; }
 .arr .lead { color: var(--grey); font-weight: 400; margin-right: .3em; }
@@ -82,7 +88,13 @@ sub, sup { font-size: .68em; line-height: 0; }
 .sample { font-size: var(--t1); color: var(--grey); white-space: nowrap; }
 
 /* ------------------------------------------------------------------ map */
-.map { grid-area: 2 / 1; position: relative; overflow: hidden; padding: var(--sp2) var(--gut) var(--sp3); }
+.map { grid-area: 2 / 1; position: relative; overflow-x: hidden; overflow-y: auto; padding: var(--sp2) var(--gut) var(--sp3); scrollbar-gutter: stable; }
+/* the view's head (column heads, brackets, band legend) sticks to the top while the body scrolls under it */
+.heads { position: sticky; top: calc(-1 * var(--sp2)); z-index: 5; background: var(--bone); pointer-events: none; }
+.vhd { position: absolute; inset: 0; }
+.vhd svg.rules { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.vhd .lab, .vhd .motif { pointer-events: auto; }
+.lab .sub { display: block; white-space: normal; font-size: 13px; line-height: 17px; font-weight: 400; font-stretch: 88%; color: var(--grey); margin-top: 2px; }
 .stage { position: relative; width: 100%; height: 100%; }
 .vl { position: absolute; inset: 0; }
 .vl svg.rules { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
@@ -133,6 +145,9 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 .motif { position: absolute; display: flex; flex-direction: column; gap: 1px; align-items: flex-start; text-align: left; padding: 2px 3px; margin: -2px -3px; }
 .motif .nm { font-family: var(--display); font-size: var(--t2); line-height: 1.1; font-weight: calc(400 + 500 * var(--m)); font-stretch: 90%; white-space: nowrap; }
 .motif .sc { font-family: var(--mono); font-size: 13px; line-height: 1.2; color: inherit; white-space: nowrap; letter-spacing: -.02em; }
+.motif .hl { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; line-height: 19px; }
+/* the cell's change line: at most two lines (make_layout reserves two); the full text is in the readout */
+.motif .ln { font-size: 13px; line-height: 16px; font-weight: 400; font-stretch: 88%; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .motif.empty .nm, .motif.empty .sc { color: var(--grey); }
 .motif:hover .nm { text-decoration: underline; text-underline-offset: .14em; }
 .motif.on { background: var(--ink); color: var(--bone); }
@@ -153,10 +168,13 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 .tracks .tkh.sel { fill: color-mix(in srgb, var(--ink) 50%, var(--bone)); }
 .slot { position: absolute; width: 18px; height: 18px; }
 .gl {
-  position: absolute; left: 0; top: 0; width: 18px; height: 18px; display: block; pointer-events: auto; color: var(--ink);
+  position: absolute; left: 0; top: 0; width: 18px; height: 18px; display: flex; align-items: center; gap: 3px; pointer-events: auto; color: var(--ink);
+  white-space: nowrap; padding: 0 4px 0 0; text-align: left;
   --m: 0; transition: --m var(--slow) var(--ease), background var(--fast), color var(--fast);
 }
-.gl svg { width: 18px; height: 18px; display: block; overflow: visible; }
+.gl svg { width: 18px; height: 18px; display: block; overflow: visible; flex: none; }
+/* the reaction's short name: 13 px, 80 % width; weight follows mastery like the stroke (measure.cjs measures at 680) */
+.gl .nm { font-family: var(--display); font-size: 13px; line-height: 18px; font-stretch: 80%; font-weight: calc(380 + 300 * var(--m)); }
 .gl path, .gl circle { fill: none; stroke: currentColor; stroke-width: calc(1.25px + 2.15px * var(--m)); stroke-linecap: round; stroke-linejoin: round; }
 .gl .hd { fill: currentColor; stroke-width: 1px; }
 .gl .hd.open { fill: none; stroke-width: calc(1.1px + 1px * var(--m)); }
@@ -413,17 +431,20 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 .plist .pl .lb { font-size: 14px; line-height: 1.25; padding: 7px 4px; margin-left: -4px; text-align: left; font-weight: calc(400 + 400 * var(--m)); }
 .plist .pl .lb.on { background: var(--ink); color: var(--bone); }
 .plist .pl .lb.empty { color: var(--grey); }
-.plist .pl .gs { display: flex; flex-wrap: wrap; gap: 0; min-height: 34px; align-items: center; }
-.plist .pl .gs .slot { position: relative; width: 34px; height: 34px; }
-.plist .pl .gs .slot .gl { left: 8px; top: 8px; }
-.plist .pl .gs .slot .gl::before { content: ''; position: absolute; inset: -8px; }
+/* phone: each item (glyph + name) flows at its own width; 34 px rows keep the touch target */
+.plist .pl .gs { display: flex; flex-wrap: wrap; gap: 0 10px; min-height: 34px; align-items: center; }
+.plist .pl .gs .slot { position: relative; width: auto; height: 34px; display: flex; align-items: center; }
+.plist .pl .gs .slot .gl { position: relative; left: 0; top: 0; width: auto !important; }
+.plist .pl .gs .slot .gl::before { content: ''; position: absolute; inset: -8px -5px; }
 .plist .pl.empty-line .gs::before { content: 'nothing here'; font-size: var(--t1); color: var(--grey); }
 .pread { display: none; }
 
 @media (max-width: 760px) {
   :root { --gut: var(--sp4); }
   .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; }
-  .top { grid-area: 1 / 1; flex-direction: column; gap: 2px; padding: var(--sp2) var(--gut) var(--sp2); border-bottom: 1px solid var(--ink); }
+  .peek { display: none; }
+  .top .arr { flex: 1 0 100%; }
+  .top { grid-area: 1 / 1; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: var(--sp4); row-gap: 2px; padding: var(--sp2) var(--gut) var(--sp2); border-bottom: 1px solid var(--ink); }
   .arr { font-size: var(--t3); line-height: 1.3; }
   .arr .vw { padding: 6px 0; }
   .arr .vw .k { display: none; }

@@ -3,7 +3,8 @@
 //   - labels against labels (heads, class names, motif heads, counts);
 //   - labels against glyphs, and glyphs against glyphs;
 //   - glyphs outside their group's cell (packing overflow);
-//   - everything against the map area (nothing clipped, nothing under the readout or the dock).
+//   - everything against the map area: inside it across (nothing clipped, nothing under the key column); down, inside
+//     the stage, since a tall view scrolls under its sticky head. Measured at scroll 0, heads included.
 // Run from the repo root after building ../atlas.html:  node app/prototypes/round4/atlas/collide.cjs
 const { chromium } = require('playwright');
 const path = require('path');
@@ -23,11 +24,12 @@ const SIZES = [[1280, 700], [1366, 660], [1366, 768], [1440, 900], [1536, 730], 
       const res = await p.evaluate(() => {
         document.querySelectorAll('#map .lab, #map .motif').forEach((el) => { el.style.setProperty('--m', 1); el.style.setProperty('--wd', 1); el.style.transition = 'none'; });
         document.querySelectorAll('#map .gl').forEach((el) => { el.style.setProperty('--m', 1); });
-        const pad = 1, map = document.querySelector('#map').getBoundingClientRect();
+        const pad = 1, M = document.querySelector('#map'), mr = M.getBoundingClientRect(), sr = document.querySelector('.stage').getBoundingClientRect();
+        const map = { left: mr.left, right: mr.left + M.clientWidth, top: sr.top, bottom: sr.bottom };
         const R = (el) => { const r = el.getBoundingClientRect(); return { x0: r.left + pad, y0: r.top + pad, x1: r.right - pad, y1: r.bottom - pad }; };
         const hit = (a, c) => a.x0 < c.x1 && c.x0 < a.x1 && a.y0 < c.y1 && c.y0 < a.y1;
         const nm = (el) => (el.dataset.g || el.className).replace(/^(lab|motif) /, '');
-        const labs = [...document.querySelectorAll('#map .vl .labs > *')].map((el) => ({ n: nm(el) + ' "' + el.textContent.slice(0, 18) + '"', r: R(el), vert: el.classList.contains('vert') }));
+        const labs = [...document.querySelectorAll('#map .vl .labs > *, #map .vhd .labs > *')].map((el) => ({ n: nm(el) + ' "' + el.textContent.slice(0, 18) + '"', r: R(el), vert: el.classList.contains('vert') }));
         const gls = [...document.querySelectorAll('#map .gl')].map((el) => ({ n: 'glyph ' + el.dataset.r, id: el.dataset.r, r: R(el) }));
         const out = [];
         for (let i = 0; i < labs.length; i++) for (let j = i + 1; j < labs.length; j++) if (hit(labs[i].r, labs[j].r)) out.push(`${labs[i].n} × ${labs[j].n}`);
