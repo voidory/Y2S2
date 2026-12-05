@@ -69,3 +69,7 @@ Many PDFs are scans or structure images (`text` column). Render pages with `pdft
 ## Decisions (5 Dec 2026)
 9. CM2031 UI direction locked: Atlas (round 4; `app/prototypes/round4/atlas/`), including the routes view. Port it when the app work resumes.
 10. CM2041: Forms prototype (round 5; `app/prototypes/round5/forms/`, report `reports/design-round5_v1_2026-12-05.md`) is under review: conditions-first families, triage by situation sentence, subgoal-labelled derivation ladders.
+
+## Decisions (5 Dec 2026, answers to the problems-and-fixes report)
+11. Canon = the module. What the CM2031 notes, tutorial answers and keys teach is what counts; the textbook only fills a gap the module leaves open, and is labelled `textbook`. New lexicon entries carry `taught` (notes file + page). Where tutor-made solutions disagree with the notes, the notes win.
+12. Build as if the repo is private: past-paper and tutorial text may live in the repo (no second repo). A bank file the user uploads in the browser is also fine. Held-out papers stay held out (mock mode only).

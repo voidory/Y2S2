@@ -79,6 +79,23 @@ Answer keys are lecturer-made (CA1, finals, CA2 AY21/22–22/23), except CA2 AY2
 - CA1 AY23/24 Q1(3): key gives the product without saying whether it's SNAr or benzyne.
 - CA1 AY20/21 Q1(1)B and AY24/25 Q2(1): mark-scheme versions (simplified).
 
+## Class-graph gaps (5 Dec 2026)
+On 5 Dec, 17 of 39 functional-group classes had no outgoing arrow in the Atlas graph. Checked against the notes (pages viewed as images):
+- **Our graph, not the module (6):** acyl chloride, CO2, ylide, phosphonate, imine and 1,3-dicarbonyl took part only as partners. Fixed: partner → product now counts as a move (`moves()` in Atlas `proto.js`).
+- **Taught but missing from the lexicon (now added, 14 entries, each with `taught`):**
+  - nitrile → acid (Qiao L1 p47), → amine with LiAlH4, → aldehyde with DIBAL (Topic 5 answer p21);
+  - tosylate SN2 and azide → amine (Zn/HCl), acid chloride + amine (Topic 2 answer p12 chart);
+  - TBAF (L9 p21), SOCl2 then ROH/NEt3 (L9 p37), Boc/TFA and Cbz/H2 (L9 p47);
+  - acetal off with H3O+, Raney Ni (protecting summary p3), and LiOH ester hydrolysis (summary p4).
+- **Still without an outgoing arrow (6):**
+  - phenol;
+  - thiol, thioether: the lexicon has no entry that consumes them;
+  - lactone: L4 p15 alkylates a lactone with LDA, which is lactone → lactone and not drawn;
+  - anhydride: no text hit in the notes;
+  - azo: an end product.
+  - Not yet checked page by page.
+- **Graph limits that remain:** Boc and Cbz carbamates are detected as `amide` (no carbamate class). 75 of 109 arrows rest on one reaction.
+
 ## Next
 - Match items to Ito's and Qiao's worked examples and tutorials (page images), to settle routine vs variant.
 - Build the reagent lexicon from the audit: every reagent/condition seen, its transformation and its selectivity rule.

@@ -148,6 +148,7 @@ orders.
   - The data note says `from` lists the partner's lost groups, but in this version `from` holds only the
     substrate's groups (`fromPartner` is separate), so the code uses `from[0]` directly.
 - **Recall marks against that same graph.** So it inherits both gaps. Missing arrows mean a correct pick is marked wrong (aldehyde → alcohol). Substrate-specific examples become class-level truths: "carboxylic acid → ketone" is expected because the decarboxylation example is a β-keto acid. The readout names the reaction behind every expected arrow, so you can see why, but the score still counts it. The fix belongs in the data: either `from` tags that name the real substrate class (β-keto acid as its own class or overlay), or extra examples (NaBH₄ on an aldehyde).
+- **Partners count since 5 Dec.** `moves(r)` in `proto.js` adds partner → product to substrate → product, so CO₂, ylides, phosphonates, imines and acyl chlorides have outgoing arrows. With 14 entries added from the notes, 6 classes are left without one (phenol, thiol, thioether, lactone, anhydride, azo). Routes still chain class moves blindly: "R₂CO → R–X → ROH" through α-bromination and SN1 is a class path, not a synthesis.
 - **Translate distractors can be synthetic class pairs** ("RCHO → (RCO)₂O, C–C bond made"). They are only ever
   offered as wrong answers, and never when the reaction's own from/to includes them. They are not claims about
   chemistry, but they are not lexicon reactions either.

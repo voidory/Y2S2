@@ -15,12 +15,11 @@
 
   /* ---------------------------------------------------------------- the class graph */
   const OUT = {}, IN = {}, SAME = {};
-  RX.filter(hasEx).forEach((r) => {
-    const a = r.from[0], b = r.to[0];
+  RX.forEach((r) => X.moves(r).forEach(([a, b]) => {
     if (a === b) { (SAME[a] ||= []).push(r.id); return; }
     ((OUT[a] ||= {})[b] ||= []).push(r.id);
     ((IN[b] ||= {})[a] ||= []).push(r.id);
-  });
+  }));
   const nbr = (c, dir) => Object.keys((dir === 'out' ? OUT : IN)[c] || {});
   const rxns = (a, b) => (OUT[a] && OUT[a][b]) || [];
   const degree = (c) => nbr(c, 'out').length + nbr(c, 'in').length;

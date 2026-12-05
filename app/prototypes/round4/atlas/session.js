@@ -7,7 +7,7 @@
     makeGlyphs, renderMap, setView, refreshSel, toggleGlyph, toggleGroup, readGlyph, readGroup, readIdle, whereText, miniMap, queueHTML, glyphLabel } = X;
 
   /* ------------------------------------------------------------------ the class graph (functional-group view's drawn edges) */
-  const EDGES = RX.filter((r) => hasEx(r) && r.from[0] !== r.to[0]).map((r) => ({ a: r.from[0], b: r.to[0], r: r.id, rg: reagentText(r) }));
+  const EDGES = RX.flatMap((r) => X.moves(r).filter(([a, b]) => a !== b).map(([a, b]) => ({ a, b, r: r.id, rg: reagentText(r) })));
   const OUT = {}; EDGES.forEach((e) => (OUT[e.a] ||= []).push(e));
   function reagentText(r) { return r.exReagent ? chem(r.exReagent) : LX[r.id] && LX[r.id].above ? LX[r.id].above : esc(r.name); }
   function dist(a, b, max = 3) { // BFS steps from a to b

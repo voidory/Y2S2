@@ -965,7 +965,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.78,
+   "marks": 3.4,
    "from": [
     "alkylhalide"
    ],
@@ -1021,7 +1021,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.78,
+   "marks": 3.4,
    "from": [
     "alkylhalide"
    ],
@@ -1083,7 +1083,7 @@
    "catAccept": [],
    "catNote": "The O attacks S, not C: a σ electrophile at sulfur.",
    "chunk": "CM2031/I1",
-   "marks": 3.78,
+   "marks": 3.4,
    "from": [
     "alcohol"
    ],
@@ -1141,7 +1141,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.78,
+   "marks": 3.4,
    "from": [
     "alcohol"
    ],
@@ -1205,7 +1205,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.78,
+   "marks": 3.4,
    "from": [
     "alcohol"
    ],
@@ -1605,7 +1605,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.78,
+   "marks": 3.4,
    "from": [
     "amine"
    ],
@@ -1670,7 +1670,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.78,
+   "marks": 3.4,
    "from": [
     "alkylhalide"
    ],
@@ -1733,7 +1733,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.78,
+   "marks": 3.4,
    "from": [],
    "to": [],
    "fromPartner": [],
@@ -1766,6 +1766,176 @@
    "flags": [
     "cat: derived from family (Nu → sp³ C–LG), not filed in round 2",
     "explain-type: no example reaction; from/to, dOx, cc and motif left empty"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "tosylate-sn2",
+   "name": "Sulfonate SN2 (NaN3, NaCN, NaX)",
+   "family": "Nu → sp3 C–LG",
+   "fam": "sn2",
+   "skill": "org.sn2",
+   "cat": "sigma",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/I1",
+   "marks": 3.4,
+   "from": [
+    "sulfonate"
+   ],
+   "to": [
+    "azide"
+   ],
+   "fromPartner": [],
+   "dOx": 0,
+   "cc": false,
+   "ccBroken": false,
+   "source": null,
+   "sink": null,
+   "sink2": null,
+   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
+   "ssBasis": "Table seed (detached)",
+   "reagentClass": "nucleophile",
+   "reagentRule": "'NaN3' in exReagent",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "C[C@@H](OS(=O)(=O)c1ccc(C)cc1)CC>>C[C@H](N=[N+]=[N-])CC",
+   "exReagent": "NaN3, DMF",
+   "reactants": [
+    "CC[C@@H](C)OS(=O)(=O)c1ccc(C)cc1"
+   ],
+   "products": [
+    "CC[C@H](C)N=[N+]=[N-]"
+   ],
+   "substrate": "CC[C@@H](C)OS(=O)(=O)c1ccc(C)cc1",
+   "partners": [],
+   "mainProduct": "CC[C@H](C)N=[N+]=[N-]",
+   "oxShift": 0,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Nu → sp³ C–LG), not filed in round 2"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "azide-reduction",
+   "name": "Azide to amine",
+   "family": "Reduction",
+   "fam": "red",
+   "skill": "org.reduction",
+   "cat": "out",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/I13",
+   "marks": 2.55,
+   "from": [
+    "azide"
+   ],
+   "to": [
+    "amine"
+   ],
+   "fromPartner": [],
+   "dOx": 0,
+   "cc": false,
+   "ccBroken": false,
+   "source": null,
+   "sink": null,
+   "sink2": null,
+   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
+   "ssBasis": "Table seed (detached)",
+   "reagentClass": "acid",
+   "reagentRule": "'HCl' in exReagent",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "[N-]=[N+]=NCCc1ccccc1>>NCCc1ccccc1",
+   "exReagent": "Zn, HCl",
+   "reactants": [
+    "[N-]=[N+]=NCCc1ccccc1"
+   ],
+   "products": [
+    "NCCc1ccccc1"
+   ],
+   "substrate": "[N-]=[N+]=NCCc1ccccc1",
+   "partners": [],
+   "mainProduct": "NCCc1ccccc1",
+   "oxShift": 0,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Reduction (H₂, metal)), not filed in round 2"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "acyl-chloride-amide",
+   "name": "Acid chloride + amine",
+   "family": "Nu → C=O",
+   "fam": "nuco",
+   "skill": "org.carbonyl-misc",
+   "cat": "piel",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/Q4",
+   "marks": 4.4,
+   "from": [
+    "acylchloride"
+   ],
+   "to": [
+    "amide"
+   ],
+   "fromPartner": [
+    "amine"
+   ],
+   "dOx": 0,
+   "cc": false,
+   "ccBroken": false,
+   "source": null,
+   "sink": null,
+   "sink2": null,
+   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
+   "ssBasis": "Table seed (detached)",
+   "reagentClass": "other",
+   "reagentRule": "no keyword matched",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "ClC(=O)c1ccccc1.CNC>>CN(C)C(=O)c1ccccc1",
+   "exReagent": "Me2NH",
+   "reactants": [
+    "O=C(Cl)c1ccccc1",
+    "CNC"
+   ],
+   "products": [
+    "CN(C)C(=O)c1ccccc1"
+   ],
+   "substrate": "O=C(Cl)c1ccccc1",
+   "partners": [
+    "CNC"
+   ],
+   "mainProduct": "CN(C)C(=O)c1ccccc1",
+   "oxShift": 0,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Nu → C=O), not filed in round 2"
    ],
    "provisional": [
     "source",
@@ -1844,7 +2014,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.78,
+   "marks": 3.4,
    "from": [
     "alkyne"
    ],
@@ -1983,7 +2153,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "alkyne"
    ],
@@ -2039,7 +2209,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "alkyne"
    ],
@@ -3885,7 +4055,7 @@
    ],
    "catNote": "Hydride is the nucleophile, C=O the sink. It is also a reduction, so \"outside\" is accepted.",
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "ketone",
     "ester"
@@ -3946,7 +4116,7 @@
    ],
    "catNote": "Hydride is the nucleophile, C=O the sink. It is also a reduction, so \"outside\" is accepted.",
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "amide"
    ],
@@ -4004,7 +4174,7 @@
    ],
    "catNote": "Hydride is the nucleophile, C=O the sink. It is also a reduction, so \"outside\" is accepted. (Round 2's rule for nabh4/lialh4, extended.)",
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "acid",
     "ester"
@@ -4065,7 +4235,7 @@
    ],
    "catNote": "Hydride is the nucleophile, C=O the sink. It is also a reduction, so \"outside\" is accepted. (Round 2's rule for nabh4/lialh4, extended.)",
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "ester"
    ],
@@ -4125,7 +4295,7 @@
    ],
    "catNote": "Hydride is the nucleophile, C=O the sink. It is also a reduction, so \"outside\" is accepted. (Round 2's rule for nabh4/lialh4, extended.)",
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "acid"
    ],
@@ -4185,7 +4355,7 @@
    ],
    "catNote": "Hydride is the nucleophile, C=O the sink. It is also a reduction, so \"outside\" is accepted. (Round 2's rule for nabh4/lialh4, extended.)",
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "ester"
    ],
@@ -4245,7 +4415,7 @@
    ],
    "catNote": "Hydride is the nucleophile, C=O the sink. It is also a reduction, so \"outside\" is accepted. (Round 2's rule for nabh4/lialh4, extended.)",
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "ketone"
    ],
@@ -4305,7 +4475,7 @@
    ],
    "catNote": "Hydride is the nucleophile, C=O the sink. It is also a reduction, so \"outside\" is accepted. (Round 2's rule for nabh4/lialh4, extended.)",
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "ketone"
    ],
@@ -4365,7 +4535,7 @@
    ],
    "catNote": "Hydride is the nucleophile, C=O the sink. It is also a reduction, so \"outside\" is accepted. (Round 2's rule for nabh4/lialh4, extended.)",
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "ketone"
    ],
@@ -4425,7 +4595,7 @@
    ],
    "catNote": "Hydride is the nucleophile, C=O the sink. It is also a reduction, so \"outside\" is accepted. (Round 2's rule for nabh4/lialh4, extended.)",
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "enone"
    ],
@@ -4483,7 +4653,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "enone"
    ],
@@ -4541,7 +4711,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "arene"
    ],
@@ -4600,7 +4770,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "arene"
    ],
@@ -4659,7 +4829,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "ketone"
    ],
@@ -4718,7 +4888,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I13",
-   "marks": 3.0,
+   "marks": 2.55,
    "from": [
     "nitro"
    ],
@@ -4760,6 +4930,116 @@
    "flags": [
     "cat: derived from family (Reduction (H₂, metal)), not filed in round 2",
     "dOx 0 at carbon with a redox reagent (dissolving): the change is at a heteroatom, or carbon levels cancel"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "nitrile-lialh4",
+   "name": "LiAlH4: nitrile to amine",
+   "family": "Reduction",
+   "fam": "red",
+   "skill": "org.reduction",
+   "cat": "out",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/I13",
+   "marks": 2.55,
+   "from": [
+    "nitrile"
+   ],
+   "to": [
+    "amine"
+   ],
+   "fromPartner": [],
+   "dOx": -2,
+   "cc": false,
+   "ccBroken": false,
+   "source": null,
+   "sink": null,
+   "sink2": null,
+   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
+   "ssBasis": "Table seed (detached)",
+   "reagentClass": "hydride",
+   "reagentRule": "'LiAlH4' in exReagent",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "N#CCc1ccccc1>>NCCc1ccccc1",
+   "exReagent": "LiAlH4; H3O+",
+   "reactants": [
+    "N#CCc1ccccc1"
+   ],
+   "products": [
+    "NCCc1ccccc1"
+   ],
+   "substrate": "N#CCc1ccccc1",
+   "partners": [],
+   "mainProduct": "NCCc1ccccc1",
+   "oxShift": -2,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Reduction (H₂, metal)), not filed in round 2"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "dibal-nitrile",
+   "name": "DIBAL-H: nitrile to aldehyde",
+   "family": "Reduction",
+   "fam": "red",
+   "skill": "org.reduction",
+   "cat": "out",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/I13",
+   "marks": 2.55,
+   "from": [
+    "nitrile"
+   ],
+   "to": [
+    "aldehyde"
+   ],
+   "fromPartner": [],
+   "dOx": -1,
+   "cc": false,
+   "ccBroken": false,
+   "source": null,
+   "sink": null,
+   "sink2": null,
+   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
+   "ssBasis": "Table seed (detached)",
+   "reagentClass": "hydride",
+   "reagentRule": "'DIBAL' in exReagent",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "N#CCc1ccccc1>>O=CCc1ccccc1",
+   "exReagent": "DIBAL-H, −78 °C; H3O+",
+   "reactants": [
+    "N#CCc1ccccc1"
+   ],
+   "products": [
+    "O=CCc1ccccc1"
+   ],
+   "substrate": "N#CCc1ccccc1",
+   "partners": [],
+   "mainProduct": "O=CCc1ccccc1",
+   "oxShift": -1,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Reduction (H₂, metal)), not filed in round 2"
    ],
    "provisional": [
     "source",
@@ -5875,6 +6155,61 @@
    "motifCandidate": "betasub"
   },
   {
+   "id": "nitrile-hydrolysis",
+   "name": "Nitrile hydrolysis (acid)",
+   "family": "Nu → C=O",
+   "fam": "nuco",
+   "skill": "org.carbonyl-misc",
+   "cat": "piel",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/Q4",
+   "marks": 4.4,
+   "from": [
+    "nitrile"
+   ],
+   "to": [
+    "acid"
+   ],
+   "fromPartner": [],
+   "dOx": 0,
+   "cc": false,
+   "ccBroken": false,
+   "source": null,
+   "sink": null,
+   "sink2": null,
+   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
+   "ssBasis": "Table seed (detached)",
+   "reagentClass": "other",
+   "reagentRule": "no keyword matched",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "N#CCc1ccccc1>>OC(=O)Cc1ccccc1",
+   "exReagent": "H3O+, heat",
+   "reactants": [
+    "N#CCc1ccccc1"
+   ],
+   "products": [
+    "O=C(O)Cc1ccccc1"
+   ],
+   "substrate": "N#CCc1ccccc1",
+   "partners": [],
+   "mainProduct": "O=C(O)Cc1ccccc1",
+   "oxShift": 0,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Nu → C=O), not filed in round 2"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
    "id": "acetal",
    "name": "Acetal formation",
    "family": "Nu → C=O",
@@ -5884,7 +6219,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "ketone"
    ],
@@ -5949,7 +6284,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "ketone"
    ],
@@ -6012,7 +6347,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "ketone"
    ],
@@ -6075,7 +6410,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "ketone"
    ],
@@ -6134,7 +6469,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "ketone"
    ],
@@ -6193,7 +6528,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "ketone"
    ],
@@ -6315,7 +6650,7 @@
    ],
    "catNote": "The enolate attacks Br₂; then hydroxide attacks the C=O to cleave off CBr₃⁻.",
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "ketone"
    ],
@@ -6513,7 +6848,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "ketone"
    ],
@@ -7453,7 +7788,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "ketone"
    ],
@@ -7903,7 +8238,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "ketone"
    ],
@@ -7971,7 +8306,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "aldehyde"
    ],
@@ -8040,7 +8375,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "ketone"
    ],
@@ -8104,7 +8439,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "thioacetal"
    ],
@@ -8174,7 +8509,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "thioacetal"
    ],
@@ -8232,7 +8567,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
-   "marks": 5.87,
+   "marks": 4.4,
    "from": [
     "enamine"
    ],
@@ -8715,7 +9050,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q10",
-   "marks": 4.75,
+   "marks": 2.11,
    "from": [
     "ketone"
    ],
@@ -8780,7 +9115,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q10",
-   "marks": 4.75,
+   "marks": 2.11,
    "from": [
     "alcohol"
    ],
@@ -8838,7 +9173,7 @@
    "catAccept": [],
    "catNote": "Its example is the removal (H2, Pd/C hydrogenolysis), not a Nu → C=O step: filed outside, not with protecting groups' π-electrophile category.",
    "chunk": "CM2031/Q10",
-   "marks": 4.75,
+   "marks": 2.11,
    "from": [
     "ether"
    ],
@@ -8898,7 +9233,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q10",
-   "marks": 4.75,
+   "marks": 2.11,
    "from": [
     "alcohol"
    ],
@@ -8946,6 +9281,456 @@
    "flags": [
     "cat: derived from family (Protecting groups), not filed in round 2",
     "axis: from → to moves +1 on the oxidation axis but dOx (per carbon) is +0"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "tbaf-desilylation",
+   "name": "TBAF: silyl ether off",
+   "family": "Protecting group",
+   "fam": "pg",
+   "skill": "org.protecting-group",
+   "cat": "piel",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/Q10",
+   "marks": 2.11,
+   "from": [
+    "silylether"
+   ],
+   "to": [
+    "alcohol"
+   ],
+   "fromPartner": [],
+   "dOx": 0,
+   "cc": false,
+   "ccBroken": false,
+   "source": "n",
+   "sink": "CO",
+   "sink2": null,
+   "ssNote": null,
+   "ssBasis": "Table seed (family)",
+   "reagentClass": "base",
+   "reagentRule": "'NaOMe' in reagent",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "CCCCO[Si](C)(C)C(C)(C)C>>CCCCO",
+   "exReagent": "TBAF, aq. THF",
+   "reactants": [
+    "CCCCO[Si](C)(C)C(C)(C)C"
+   ],
+   "products": [
+    "CCCCO"
+   ],
+   "substrate": "CCCCO[Si](C)(C)C(C)(C)C",
+   "partners": [],
+   "mainProduct": "CCCCO",
+   "oxShift": 0,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Protecting groups), not filed in round 2"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "acid-chloride",
+   "name": "SOCl2: acid to acid chloride",
+   "family": "Nu → C=O",
+   "fam": "nuco",
+   "skill": "org.carbonyl-misc",
+   "cat": "piel",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/Q4",
+   "marks": 4.4,
+   "from": [
+    "acid"
+   ],
+   "to": [
+    "acylchloride"
+   ],
+   "fromPartner": [],
+   "dOx": 0,
+   "cc": false,
+   "ccBroken": false,
+   "source": null,
+   "sink": null,
+   "sink2": null,
+   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
+   "ssBasis": "Table seed (detached)",
+   "reagentClass": "electrophile",
+   "reagentRule": "'SOCl2' in exReagent",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "OC(=O)c1ccccc1>>ClC(=O)c1ccccc1",
+   "exReagent": "SOCl2",
+   "reactants": [
+    "O=C(O)c1ccccc1"
+   ],
+   "products": [
+    "O=C(Cl)c1ccccc1"
+   ],
+   "substrate": "O=C(O)c1ccccc1",
+   "partners": [],
+   "mainProduct": "O=C(Cl)c1ccccc1",
+   "oxShift": 0,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Nu → C=O), not filed in round 2"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "acyl-chloride-ester",
+   "name": "Acid chloride + alcohol",
+   "family": "Nu → C=O",
+   "fam": "nuco",
+   "skill": "org.carbonyl-misc",
+   "cat": "piel",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/Q4",
+   "marks": 4.4,
+   "from": [
+    "acylchloride"
+   ],
+   "to": [
+    "ester"
+   ],
+   "fromPartner": [
+    "alcohol"
+   ],
+   "dOx": 0,
+   "cc": false,
+   "ccBroken": false,
+   "source": null,
+   "sink": null,
+   "sink2": null,
+   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
+   "ssBasis": "Table seed (detached)",
+   "reagentClass": "base",
+   "reagentRule": "'Et3N' in reagent",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "ClC(=O)c1ccccc1.CCO>>CCOC(=O)c1ccccc1",
+   "exReagent": "EtOH, NEt3",
+   "reactants": [
+    "O=C(Cl)c1ccccc1",
+    "CCO"
+   ],
+   "products": [
+    "CCOC(=O)c1ccccc1"
+   ],
+   "substrate": "O=C(Cl)c1ccccc1",
+   "partners": [
+    "CCO"
+   ],
+   "mainProduct": "CCOC(=O)c1ccccc1",
+   "oxShift": 0,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Nu → C=O), not filed in round 2"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "ester-hydrolysis",
+   "name": "Ester hydrolysis (LiOH)",
+   "family": "Nu → C=O",
+   "fam": "nuco",
+   "skill": "org.protecting-group",
+   "cat": "piel",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/Q10",
+   "marks": 2.11,
+   "from": [
+    "ester"
+   ],
+   "to": [
+    "acid"
+   ],
+   "fromPartner": [],
+   "dOx": 0,
+   "cc": false,
+   "ccBroken": false,
+   "source": null,
+   "sink": null,
+   "sink2": null,
+   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
+   "ssBasis": "Table seed (detached)",
+   "reagentClass": "other",
+   "reagentRule": "no keyword matched",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "CCOC(=O)c1ccccc1>>OC(=O)c1ccccc1",
+   "exReagent": "LiOH; H3O+",
+   "reactants": [
+    "CCOC(=O)c1ccccc1"
+   ],
+   "products": [
+    "O=C(O)c1ccccc1"
+   ],
+   "substrate": "CCOC(=O)c1ccccc1",
+   "partners": [],
+   "mainProduct": "O=C(O)c1ccccc1",
+   "oxShift": 0,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Nu → C=O), not filed in round 2"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "acetal-hydrolysis",
+   "name": "Acetal off (H3O+)",
+   "family": "Protecting group",
+   "fam": "pg",
+   "skill": "org.protecting-group",
+   "cat": "piel",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/Q10",
+   "marks": 2.11,
+   "from": [
+    "acetal"
+   ],
+   "to": [
+    "ketone"
+   ],
+   "fromPartner": [],
+   "dOx": 0,
+   "cc": false,
+   "ccBroken": false,
+   "source": "n",
+   "sink": "CO",
+   "sink2": null,
+   "ssNote": null,
+   "ssBasis": "Table seed (family)",
+   "reagentClass": "other",
+   "reagentRule": "no keyword matched",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "CC1(c2ccccc2)OCCO1>>CC(=O)c1ccccc1.OCCO",
+   "exReagent": "H3O+",
+   "reactants": [
+    "CC1(c2ccccc2)OCCO1"
+   ],
+   "products": [
+    "CC(=O)c1ccccc1",
+    "OCCO"
+   ],
+   "substrate": "CC1(c2ccccc2)OCCO1",
+   "partners": [],
+   "mainProduct": "CC(=O)c1ccccc1",
+   "oxShift": 0,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Protecting groups), not filed in round 2"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "boc-deprotection",
+   "name": "Boc off (TFA)",
+   "family": "Protecting group",
+   "fam": "pg",
+   "skill": "org.protecting-group",
+   "cat": "piel",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/Q10",
+   "marks": 2.11,
+   "from": [
+    "amide"
+   ],
+   "to": [
+    "amine"
+   ],
+   "fromPartner": [],
+   "dOx": 0,
+   "cc": false,
+   "ccBroken": false,
+   "source": "n",
+   "sink": "CO",
+   "sink2": null,
+   "ssNote": null,
+   "ssBasis": "Table seed (family)",
+   "reagentClass": "other",
+   "reagentRule": "no keyword matched",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "CC(C)(C)OC(=O)NCc1ccccc1>>NCc1ccccc1",
+   "exReagent": "TFA",
+   "reactants": [
+    "CC(C)(C)OC(=O)NCc1ccccc1"
+   ],
+   "products": [
+    "NCc1ccccc1"
+   ],
+   "substrate": "CC(C)(C)OC(=O)NCc1ccccc1",
+   "partners": [],
+   "mainProduct": "NCc1ccccc1",
+   "oxShift": -2,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Protecting groups), not filed in round 2",
+    "axis: from → to moves -2 on the oxidation axis but dOx (per carbon) is +0"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "cbz-deprotection",
+   "name": "Cbz off (H2, Pd/C)",
+   "family": "Protecting group",
+   "fam": "pg",
+   "skill": "org.protecting-group",
+   "cat": "piel",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/Q10",
+   "marks": 2.11,
+   "from": [
+    "amide"
+   ],
+   "to": [
+    "amine"
+   ],
+   "fromPartner": [],
+   "dOx": -1,
+   "cc": false,
+   "ccBroken": false,
+   "source": "n",
+   "sink": "CO",
+   "sink2": null,
+   "ssNote": null,
+   "ssBasis": "Table seed (family)",
+   "reagentClass": "h2metal",
+   "reagentRule": "'H2, Pd' in exReagent",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "O=C(NCCCC)OCc1ccccc1>>NCCCC.Cc1ccccc1",
+   "exReagent": "H2, Pd/C",
+   "reactants": [
+    "CCCCNC(=O)OCc1ccccc1"
+   ],
+   "products": [
+    "CCCCN",
+    "Cc1ccccc1"
+   ],
+   "substrate": "CCCCNC(=O)OCc1ccccc1",
+   "partners": [],
+   "mainProduct": "CCCCN",
+   "oxShift": -2,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Protecting groups), not filed in round 2",
+    "axis: from → to moves -2 on the oxidation axis but dOx (per carbon) is -1"
+   ],
+   "provisional": [
+    "source",
+    "sink",
+    "reagentClass"
+   ]
+  },
+  {
+   "id": "raney-ni",
+   "name": "Raney Ni: dithioacetal to CH2",
+   "family": "Reduction",
+   "fam": "red",
+   "skill": "org.carbonyl-misc",
+   "cat": "out",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/Q4",
+   "marks": 4.4,
+   "from": [
+    "thioacetal"
+   ],
+   "to": [
+    "ch"
+   ],
+   "fromPartner": [],
+   "dOx": -2,
+   "cc": false,
+   "ccBroken": false,
+   "source": null,
+   "sink": null,
+   "sink2": null,
+   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
+   "ssBasis": "Table seed (detached)",
+   "reagentClass": "other",
+   "reagentRule": "no keyword matched",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [],
+   "ex": "CC1(c2ccccc2)SCCCS1>>CCc1ccccc1",
+   "exReagent": "H2, Raney Ni",
+   "reactants": [
+    "CC1(c2ccccc2)SCCCS1"
+   ],
+   "products": [
+    "CCc1ccccc1"
+   ],
+   "substrate": "CC1(c2ccccc2)SCCCS1",
+   "partners": [],
+   "mainProduct": "CCc1ccccc1",
+   "oxShift": -2,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Reduction (H₂, metal)), not filed in round 2",
+    "to: nothing gained; the group is replaced by H, so C–H"
    ],
    "provisional": [
     "source",

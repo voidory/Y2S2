@@ -110,6 +110,28 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Rule:** Backside attack has to reach the σ* orbital from the face opposite the leaving group. In a locked chair, an axial leaving group is open to backside attack; an equatorial one has its backside blocked by the ring. Explain with the chair drawn.
 - **Seen:** CA1 AY22/23 2(2)
 
+## Ito 2
+
+### Sulfonate SN2 (NaN3, NaCN, NaX) — NaN3 (or NaCN, NaX) on R–OTs / R–OMs, polar aprotic solvent
+`tosylate-sn2` · skill `org.sn2`
+- **Change:** R–OTs → R–N3 (or R–CN, R–X), with inversion
+- **Rule:** The tosylate is the leaving group made from an alcohol, so OH → OTs → Nu is the two-step way to replace OH by a nucleophile with inversion (the tosylation itself keeps the configuration).
+- **Example** (NaN3, DMF): `C[C@@H](OS(=O)(=O)c1ccc(C)cc1)CC>>C[C@H](N=[N+]=[N-])CC`
+- **Seen:** CA1 AY24/25 3
+
+### Azide to amine — Zn/HCl (the chart's reagent; LiAlH4 or H2, Pd/C also reduce azides)
+`azide-reduction` · skill `org.reduction`
+- **Change:** R–N3 → R–NH2
+- **Rule:** With azide SN2 this makes a primary amine from a halide or tosylate without over-alkylation (the azide cannot react twice).
+- **Example** (Zn, HCl): `[N-]=[N+]=NCCc1ccccc1>>NCCc1ccccc1`
+- **Check:** The chart shows Zn/HCl only; other reductants are my addition, not the notes'.
+
+### Acid chloride + amine — HNR2 (2 equiv, or 1 equiv + NEt3)
+`acyl-chloride-amide` · skill `org.carbonyl-misc`
+- **Change:** R–COCl → R–CONR2
+- **Rule:** Addition–elimination: the amine adds to C=O and chloride leaves. The extra base takes up the HCl.
+- **Example** (Me2NH): `ClC(=O)c1ccccc1.CNC>>CN(C)C(=O)c1ccccc1`
+
 ## Ito 2.5
 
 ### Making acetylides — NaNH2 (or n-BuLi, or EtMgBr) on a terminal alkyne
@@ -471,6 +493,18 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Example** (Sn, HCl): `CCCc1ccc([N+](=O)[O-])cc1>>CCCc1ccc(N)cc1`
 - **Seen:** final AY22/23 5
 
+### LiAlH4: nitrile to amine — LiAlH4; then H3O+ (BH3 also works)
+`nitrile-lialh4` · skill `org.reduction`
+- **Change:** R–C≡N → R–CH2–NH2
+- **Rule:** Two hydrides add to C≡N (imine anion, then the N,N-dialuminium amide), and work-up gives the primary amine. NaBH4 and NaBH3CN do not reduce nitriles; DIBAL-H at low T stops at the imine, which hydrolyses to the aldehyde.
+- **Example** (LiAlH4; H3O+): `N#CCc1ccccc1>>NCCc1ccccc1`
+
+### DIBAL-H: nitrile to aldehyde — DIBAL-H, −78 °C; then H3O+
+`dibal-nitrile` · skill `org.reduction`
+- **Change:** R–C≡N → R–CHO
+- **Rule:** One hydride gives the Al-bound imine, which survives at −78 °C; H3O+ hydrolyses it (via the iminium) to the aldehyde. LiAlH4 instead goes on to the amine.
+- **Example** (DIBAL-H, −78 °C; H3O+): `N#CCc1ccccc1>>O=CCc1ccccc1`
+
 ## Ito 6
 
 ### PCC or PDC, dry: aldehyde — PCC or PDC in dry CH2Cl2 (also Swern or Dess–Martin)
@@ -599,6 +633,13 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Change:** R adds to the β-carbon of an enone
 - **Rule:** Soft organocuprates add 1,4; hard RLi and RMgBr add 1,2 to the C=O.
 - **Example** (Me2CuLi; H3O+): `O=C1C=CCCC1.[Li+].C[Cu-]C>>CC1CCCC(=O)C1`
+
+### Nitrile hydrolysis (acid) — H3O+, heat
+`nitrile-hydrolysis` · skill `org.carbonyl-misc`
+- **Change:** R–C≡N → R–COOH (+ NH4+)
+- **Rule:** Protonate N, water adds to C, tautomerise to the amide, then the amide hydrolyses: acid plus 1 equiv NH4+. One extra carbon from cyanide ends as COOH, so RX → RCN → RCOOH adds one carbon.
+- **Example** (H3O+, heat): `N#CCc1ccccc1>>OC(=O)Cc1ccccc1`
+- **Seen:** CA1 AY24/25 3
 
 ## Qiao L3
 
@@ -948,3 +989,53 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Change:** R–OH → R–OTHP (an acetal)
 - **Rule:** An acetal, so stable to base and nucleophiles and removed by aqueous acid. Creates a new stereocentre, giving diastereomers.
 - **Example** (DHP, TsOH): `CCCCO.C1=COCCC1>>CCCCOC1CCCCO1`
+
+### TBAF: silyl ether off — Bu4N+ F− (TBAF), aq. THF (aq. HCl or NaOMe/MeOH also remove it)
+`tbaf-desilylation` · skill `org.protecting-group`
+- **Change:** R–O–SiR3 → R–OH
+- **Rule:** F⁻ attacks silicon (coordination), the alkoxide leaves (elimination) and is protonated. Specific for silyl ethers; the strong F–Si bond drives it. Rate of removal: TMS > TBS > TBDPS.
+- **Example** (TBAF, aq. THF): `CCCCO[Si](C)(C)C(C)(C)C>>CCCCO`
+
+### SOCl2: acid to acid chloride — SOCl2 (− SO2, − HCl)
+`acid-chloride` · skill `org.carbonyl-misc`
+- **Change:** R–COOH → R–COCl
+- **Rule:** Turns the acid into its most reactive derivative, which then reacts with an alcohol (ester) or amine (amide).
+- **Example** (SOCl2): `OC(=O)c1ccccc1>>ClC(=O)c1ccccc1`
+
+### Acid chloride + alcohol — R′OH, NEt3 (− Et3NHCl)
+`acyl-chloride-ester` · skill `org.carbonyl-misc`
+- **Change:** R–COCl → R–COOR′
+- **Rule:** Addition–elimination; NEt3 removes HCl. The notes file it as a way to protect an acid as an ester (removed with LiOH).
+- **Example** (EtOH, NEt3): `ClC(=O)c1ccccc1.CCO>>CCOC(=O)c1ccccc1`
+
+### Ester hydrolysis (LiOH) — LiOH (aq.); then H3O+
+`ester-hydrolysis` · skill `org.protecting-group`
+- **Change:** R–COOR′ → R–COOH
+- **Rule:** The deprotection the notes give for methyl or ethyl esters. Other ester protecting groups come off differently: benzyl ester with H2, Pd/C; t-butyl ester with CF3COOH.
+- **Example** (LiOH; H3O+): `CCOC(=O)c1ccccc1>>OC(=O)c1ccccc1`
+
+### Acetal off (H3O+) — H3O+
+`acetal-hydrolysis` · skill `org.protecting-group`
+- **Change:** Acetal → ketone or aldehyde (+ the diol)
+- **Rule:** The reverse of acetal formation: water in excess and acid. Acetals are stable to base, hydride and Grignards, so this is the last step after those.
+- **Example** (H3O+): `CC1(c2ccccc2)OCCO1>>CC(=O)c1ccccc1.OCCO`
+- **Seen:** final AY20/21 4, final AY22/23 4(b)
+
+### Boc off (TFA) — CF3COOH (excess)
+`boc-deprotection` · skill `org.protecting-group`
+- **Change:** R–NH–Boc → R–NH3+ CF3COO− (amine after base)
+- **Rule:** Protonate the carbonyl O; the t-butyl cation leaves, then the carbamic acid loses CO2. By-products: t-Bu cation and CO2 (1 equiv each).
+- **Example** (TFA): `CC(C)(C)OC(=O)NCc1ccccc1>>NCc1ccccc1`
+
+### Cbz off (H2, Pd/C) — H2, Pd/C (5–10%), MeOH or EtOAc
+`cbz-deprotection` · skill `org.protecting-group`
+- **Change:** R–NH–Cbz → R–NH2 (+ toluene, CO2)
+- **Rule:** Hydrogenolysis of the benzylic C–O gives toluene and the carbamic acid, which loses CO2 to the free amine.
+- **Example** (H2, Pd/C): `O=C(NCCCC)OCc1ccccc1>>NCCCC.Cc1ccccc1`
+
+### Raney Ni: dithioacetal to CH2 — H2, Raney Ni
+`raney-ni` · skill `org.carbonyl-misc`
+- **Change:** C(SR)2 → CH2
+- **Rule:** Desulfurisation. After dithiane umpolung it turns the former C=O carbon into CH2; HgCl2/H3O+ instead gives the C=O back.
+- **Example** (H2, Raney Ni): `CC1(c2ccccc2)SCCCS1>>CCc1ccccc1`
+- **Seen:** final AY22/23 1(j) N–O

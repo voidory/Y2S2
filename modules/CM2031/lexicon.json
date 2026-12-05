@@ -362,6 +362,75 @@
   ]
  },
  {
+  "id": "tosylate-sn2",
+  "name": "Sulfonate SN2 (NaN3, NaCN, NaX)",
+  "topic": "Ito 2",
+  "family": "Nu → sp3 C–LG",
+  "skill": "org.sn2",
+  "reagent": "NaN3 (or NaCN, NaX) on R–OTs / R–OMs, polar aprotic solvent",
+  "change": "R–OTs → R–N3 (or R–CN, R–X), with inversion",
+  "rule": "The tosylate is the leaving group made from an alcohol, so OH → OTs → Nu is the two-step way to replace OH by a nucleophile with inversion (the tosylation itself keeps the configuration).",
+  "ex": "C[C@@H](OS(=O)(=O)c1ccc(C)cc1)CC>>C[C@H](N=[N+]=[N-])CC",
+  "exReagent": "NaN3, DMF",
+  "seen": [
+   "CA1 AY24/25 3"
+  ],
+  "taught": "Topic 2 answer p12 (summary chart)",
+  "reactants": [
+   "CC[C@@H](C)OS(=O)(=O)c1ccc(C)cc1"
+  ],
+  "products": [
+   "CC[C@H](C)N=[N+]=[N-]"
+  ],
+  "cip": {
+   "CC[C@H](C)N=[N+]=[N-]": [
+    "1S"
+   ]
+  }
+ },
+ {
+  "id": "azide-reduction",
+  "name": "Azide to amine",
+  "topic": "Ito 2",
+  "family": "Reduction",
+  "skill": "org.reduction",
+  "reagent": "Zn/HCl (the chart's reagent; LiAlH4 or H2, Pd/C also reduce azides)",
+  "change": "R–N3 → R–NH2",
+  "rule": "With azide SN2 this makes a primary amine from a halide or tosylate without over-alkylation (the azide cannot react twice).",
+  "ex": "[N-]=[N+]=NCCc1ccccc1>>NCCc1ccccc1",
+  "exReagent": "Zn, HCl",
+  "seen": [],
+  "taught": "Topic 2 answer p12 (summary chart)",
+  "check": "The chart shows Zn/HCl only; other reductants are my addition, not the notes'.",
+  "reactants": [
+   "[N-]=[N+]=NCCc1ccccc1"
+  ],
+  "products": [
+   "NCCc1ccccc1"
+  ]
+ },
+ {
+  "id": "acyl-chloride-amide",
+  "name": "Acid chloride + amine",
+  "topic": "Ito 2",
+  "family": "Nu → C=O",
+  "skill": "org.carbonyl-misc",
+  "reagent": "HNR2 (2 equiv, or 1 equiv + NEt3)",
+  "change": "R–COCl → R–CONR2",
+  "rule": "Addition–elimination: the amine adds to C=O and chloride leaves. The extra base takes up the HCl.",
+  "ex": "ClC(=O)c1ccccc1.CNC>>CN(C)C(=O)c1ccccc1",
+  "exReagent": "Me2NH",
+  "seen": [],
+  "taught": "Topic 2 answer p12 (summary chart)",
+  "reactants": [
+   "O=C(Cl)c1ccccc1",
+   "CNC"
+  ],
+  "products": [
+   "CN(C)C(=O)c1ccccc1"
+  ]
+ },
+ {
   "id": "acetylide-formation",
   "name": "Making acetylides",
   "topic": "Ito 2.5",
@@ -1553,6 +1622,46 @@
   ]
  },
  {
+  "id": "nitrile-lialh4",
+  "name": "LiAlH4: nitrile to amine",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "skill": "org.reduction",
+  "reagent": "LiAlH4; then H3O+ (BH3 also works)",
+  "change": "R–C≡N → R–CH2–NH2",
+  "rule": "Two hydrides add to C≡N (imine anion, then the N,N-dialuminium amide), and work-up gives the primary amine. NaBH4 and NaBH3CN do not reduce nitriles; DIBAL-H at low T stops at the imine, which hydrolyses to the aldehyde.",
+  "ex": "N#CCc1ccccc1>>NCCc1ccccc1",
+  "exReagent": "LiAlH4; H3O+",
+  "seen": [],
+  "taught": "Topic 5 notes (revised) p20; Topic 5 answer p21",
+  "reactants": [
+   "N#CCc1ccccc1"
+  ],
+  "products": [
+   "NCCc1ccccc1"
+  ]
+ },
+ {
+  "id": "dibal-nitrile",
+  "name": "DIBAL-H: nitrile to aldehyde",
+  "topic": "Ito 5",
+  "family": "Reduction",
+  "skill": "org.reduction",
+  "reagent": "DIBAL-H, −78 °C; then H3O+",
+  "change": "R–C≡N → R–CHO",
+  "rule": "One hydride gives the Al-bound imine, which survives at −78 °C; H3O+ hydrolyses it (via the iminium) to the aldehyde. LiAlH4 instead goes on to the amine.",
+  "ex": "N#CCc1ccccc1>>O=CCc1ccccc1",
+  "exReagent": "DIBAL-H, −78 °C; H3O+",
+  "seen": [],
+  "taught": "Topic 5 answer p21",
+  "reactants": [
+   "N#CCc1ccccc1"
+  ],
+  "products": [
+   "O=CCc1ccccc1"
+  ]
+ },
+ {
   "id": "pcc-pdc-dry",
   "name": "PCC or PDC, dry: aldehyde",
   "topic": "Ito 6",
@@ -1947,6 +2056,28 @@
     "1?"
    ]
   }
+ },
+ {
+  "id": "nitrile-hydrolysis",
+  "name": "Nitrile hydrolysis (acid)",
+  "topic": "Qiao L1-2",
+  "family": "Nu → C=O",
+  "skill": "org.carbonyl-misc",
+  "reagent": "H3O+, heat",
+  "change": "R–C≡N → R–COOH (+ NH4+)",
+  "rule": "Protonate N, water adds to C, tautomerise to the amide, then the amide hydrolyses: acid plus 1 equiv NH4+. One extra carbon from cyanide ends as COOH, so RX → RCN → RCOOH adds one carbon.",
+  "ex": "N#CCc1ccccc1>>OC(=O)Cc1ccccc1",
+  "exReagent": "H3O+, heat",
+  "seen": [
+   "CA1 AY24/25 3"
+  ],
+  "taught": "Qiao L1 p47",
+  "reactants": [
+   "N#CCc1ccccc1"
+  ],
+  "products": [
+   "O=C(O)Cc1ccccc1"
+  ]
  },
  {
   "id": "acetal",
@@ -3098,5 +3229,173 @@
     "5?"
    ]
   }
+ },
+ {
+  "id": "tbaf-desilylation",
+  "name": "TBAF: silyl ether off",
+  "topic": "Qiao L9",
+  "family": "Protecting group",
+  "skill": "org.protecting-group",
+  "reagent": "Bu4N+ F− (TBAF), aq. THF (aq. HCl or NaOMe/MeOH also remove it)",
+  "change": "R–O–SiR3 → R–OH",
+  "rule": "F⁻ attacks silicon (coordination), the alkoxide leaves (elimination) and is protonated. Specific for silyl ethers; the strong F–Si bond drives it. Rate of removal: TMS > TBS > TBDPS.",
+  "ex": "CCCCO[Si](C)(C)C(C)(C)C>>CCCCO",
+  "exReagent": "TBAF, aq. THF",
+  "seen": [],
+  "taught": "Qiao L9 p21; protecting summary p2",
+  "reactants": [
+   "CCCCO[Si](C)(C)C(C)(C)C"
+  ],
+  "products": [
+   "CCCCO"
+  ]
+ },
+ {
+  "id": "acid-chloride",
+  "name": "SOCl2: acid to acid chloride",
+  "topic": "Qiao L9",
+  "family": "Nu → C=O",
+  "skill": "org.carbonyl-misc",
+  "reagent": "SOCl2 (− SO2, − HCl)",
+  "change": "R–COOH → R–COCl",
+  "rule": "Turns the acid into its most reactive derivative, which then reacts with an alcohol (ester) or amine (amide).",
+  "ex": "OC(=O)c1ccccc1>>ClC(=O)c1ccccc1",
+  "exReagent": "SOCl2",
+  "seen": [],
+  "taught": "Qiao L9 p37; protecting summary p4",
+  "reactants": [
+   "O=C(O)c1ccccc1"
+  ],
+  "products": [
+   "O=C(Cl)c1ccccc1"
+  ]
+ },
+ {
+  "id": "acyl-chloride-ester",
+  "name": "Acid chloride + alcohol",
+  "topic": "Qiao L9",
+  "family": "Nu → C=O",
+  "skill": "org.carbonyl-misc",
+  "reagent": "R′OH, NEt3 (− Et3NHCl)",
+  "change": "R–COCl → R–COOR′",
+  "rule": "Addition–elimination; NEt3 removes HCl. The notes file it as a way to protect an acid as an ester (removed with LiOH).",
+  "ex": "ClC(=O)c1ccccc1.CCO>>CCOC(=O)c1ccccc1",
+  "exReagent": "EtOH, NEt3",
+  "seen": [],
+  "taught": "Qiao L9 p37; protecting summary p4",
+  "reactants": [
+   "O=C(Cl)c1ccccc1",
+   "CCO"
+  ],
+  "products": [
+   "CCOC(=O)c1ccccc1"
+  ]
+ },
+ {
+  "id": "ester-hydrolysis",
+  "name": "Ester hydrolysis (LiOH)",
+  "topic": "Qiao L9",
+  "family": "Nu → C=O",
+  "skill": "org.protecting-group",
+  "reagent": "LiOH (aq.); then H3O+",
+  "change": "R–COOR′ → R–COOH",
+  "rule": "The deprotection the notes give for methyl or ethyl esters. Other ester protecting groups come off differently: benzyl ester with H2, Pd/C; t-butyl ester with CF3COOH.",
+  "ex": "CCOC(=O)c1ccccc1>>OC(=O)c1ccccc1",
+  "exReagent": "LiOH; H3O+",
+  "seen": [],
+  "taught": "protecting summary p4",
+  "reactants": [
+   "CCOC(=O)c1ccccc1"
+  ],
+  "products": [
+   "O=C(O)c1ccccc1"
+  ]
+ },
+ {
+  "id": "acetal-hydrolysis",
+  "name": "Acetal off (H3O+)",
+  "topic": "Qiao L9",
+  "family": "Protecting group",
+  "skill": "org.protecting-group",
+  "reagent": "H3O+",
+  "change": "Acetal → ketone or aldehyde (+ the diol)",
+  "rule": "The reverse of acetal formation: water in excess and acid. Acetals are stable to base, hydride and Grignards, so this is the last step after those.",
+  "ex": "CC1(c2ccccc2)OCCO1>>CC(=O)c1ccccc1.OCCO",
+  "exReagent": "H3O+",
+  "seen": [
+   "final AY20/21 4",
+   "final AY22/23 4(b)"
+  ],
+  "taught": "protecting summary p3",
+  "reactants": [
+   "CC1(c2ccccc2)OCCO1"
+  ],
+  "products": [
+   "CC(=O)c1ccccc1",
+   "OCCO"
+  ]
+ },
+ {
+  "id": "boc-deprotection",
+  "name": "Boc off (TFA)",
+  "topic": "Qiao L9",
+  "family": "Protecting group",
+  "skill": "org.protecting-group",
+  "reagent": "CF3COOH (excess)",
+  "change": "R–NH–Boc → R–NH3+ CF3COO− (amine after base)",
+  "rule": "Protonate the carbonyl O; the t-butyl cation leaves, then the carbamic acid loses CO2. By-products: t-Bu cation and CO2 (1 equiv each).",
+  "ex": "CC(C)(C)OC(=O)NCc1ccccc1>>NCc1ccccc1",
+  "exReagent": "TFA",
+  "seen": [],
+  "taught": "Qiao L9 p47",
+  "reactants": [
+   "CC(C)(C)OC(=O)NCc1ccccc1"
+  ],
+  "products": [
+   "NCc1ccccc1"
+  ]
+ },
+ {
+  "id": "cbz-deprotection",
+  "name": "Cbz off (H2, Pd/C)",
+  "topic": "Qiao L9",
+  "family": "Protecting group",
+  "skill": "org.protecting-group",
+  "reagent": "H2, Pd/C (5–10%), MeOH or EtOAc",
+  "change": "R–NH–Cbz → R–NH2 (+ toluene, CO2)",
+  "rule": "Hydrogenolysis of the benzylic C–O gives toluene and the carbamic acid, which loses CO2 to the free amine.",
+  "ex": "O=C(NCCCC)OCc1ccccc1>>NCCCC.Cc1ccccc1",
+  "exReagent": "H2, Pd/C",
+  "seen": [],
+  "taught": "Qiao L9 p47",
+  "reactants": [
+   "CCCCNC(=O)OCc1ccccc1"
+  ],
+  "products": [
+   "CCCCN",
+   "Cc1ccccc1"
+  ]
+ },
+ {
+  "id": "raney-ni",
+  "name": "Raney Ni: dithioacetal to CH2",
+  "topic": "Qiao L9",
+  "family": "Reduction",
+  "skill": "org.carbonyl-misc",
+  "reagent": "H2, Raney Ni",
+  "change": "C(SR)2 → CH2",
+  "rule": "Desulfurisation. After dithiane umpolung it turns the former C=O carbon into CH2; HgCl2/H3O+ instead gives the C=O back.",
+  "ex": "CC1(c2ccccc2)SCCCS1>>CCc1ccccc1",
+  "exReagent": "H2, Raney Ni",
+  "seen": [
+   "final AY22/23 1(j) N–O"
+  ],
+  "taught": "protecting summary p3",
+  "reactants": [
+   "CC1(c2ccccc2)SCCCS1"
+  ],
+  "products": [
+   "CCc1ccccc1"
+  ]
  }
 ]

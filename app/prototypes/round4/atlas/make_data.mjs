@@ -42,6 +42,10 @@ const OVERRIDE = {
   'dithiane': 'Dithiane + RX', 'dithiane-hydrolysis': 'Dithiane off', 'stork-enamine': 'Stork enamine', 'giese': 'Giese', 'weinreb-ketone': 'Weinreb', 'tin-hydride': 'Bu₃SnH (–X)', 'radical-stability': 'Radical stability',
   'hbr-peroxide': 'HBr, ROOR', 'nbs-allylic': 'NBS allylic', 'acetal-protection': 'Acetal (PG)', 'silyl-ether': 'TBS ether', 'benzyl-ether': 'Bn ether', 'thp-ether': 'THP ether',
   'decarboxylation': 'Decarboxylation', 'sn1': 'SN1', 'hydride-ladder': 'H⁻ ladder', 'balz-schiemann': 'Balz–Schiemann',
+  'nitrile-lialh4': 'RCN + LiAlH₄', 'dibal-nitrile': 'RCN + DIBAL', 'tosylate-sn2': 'ROTs + Nu', 'azide-reduction': 'N₃ → NH₂',
+  'acyl-chloride-amide': 'RCOCl + amine', 'nitrile-hydrolysis': 'RCN + H₃O⁺', 'tbaf-desilylation': 'TBAF (Si off)', 'acid-chloride': 'SOCl₂ (acid)',
+  'acyl-chloride-ester': 'RCOCl + ROH', 'ester-hydrolysis': 'LiOH (ester)', 'acetal-hydrolysis': 'Acetal off', 'boc-deprotection': 'Boc off (TFA)',
+  'cbz-deprotection': 'Cbz off (H₂)', 'raney-ni': 'Raney Ni',
 };
 function shortNames(R) {
   const out = {}, used = {}, bad = [];

@@ -47,6 +47,10 @@
   const VIEWS = LAY.views, V = byId(VIEWS);
   const VORDER = ['mech', 'fg', 'dis', 'rea'];
   const hasEx = (r) => !!(r.ex && r.from && r.from.length && r.to && r.to.length);
+  // class moves a reaction makes: the substrate's lost group -> the product's gained group, and each partner's lost
+  // group -> the same product group (CO2 + RMgX -> acid also says what CO2 becomes). The C–H pseudo-group never counts.
+  const moves = (r) => { if (!hasEx(r)) return []; const b = r.to[0], out = [[r.from[0], b]];
+    (r.fromPartner || []).forEach((p) => { if (p !== b && p !== 'ch' && !out.some((m) => m[0] === p)) out.push([p, b]); }); return out; };
   const order = Object.fromEntries(RX.map((r, i) => [r.id, i]));
   const code = (r) => (r.chunk || '').split('/')[1] || '';
   const nameHTML = (r) => (LX[r.id] && LX[r.id].nameHTML) || esc(r.name);
@@ -521,7 +525,7 @@
     }).join('') + (qs.length > 14 ? `<li class="more">+${qs.length - 14} more</li>` : '');
   }
 
-  window.__atlasParts = { A, C, LAY, R, RX, LX, ITEM, MOL, CHUNK, FG, SRC, SNK, CAT, RC, MOT, V, VORDER, P, S, ORD, CAPS, KIND, SVG, GL,
+  window.__atlasParts = { moves, A, C, LAY, R, RX, LX, ITEM, MOL, CHUNK, FG, SRC, SNK, CAT, RC, MOT, V, VORDER, P, S, ORD, CAPS, KIND, SVG, GL,
     setKey, relayout, peek, dataNotes, short,
     $, $$, esc, bd, strip, clamp, wait, store, hash, rng, say, chem, reduced, phone, EASE, EASE_IO, hasEx, mv, lvOf, order, code, nameHTML, prov, groupM, groupMarks,
     glyphSVG, glyphLabel, makeGlyphs, tracks, renderMap, setView, refreshSel, toggleGlyph, toggleGroup, readGlyph, readGroup, readIdle, whereText, miniMap, groupBounds, REF, queueHTML, molsSmall, provLine, geo, slotsFor, scalePath, fitQueue };
