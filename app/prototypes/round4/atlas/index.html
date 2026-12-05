@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<!-- Glyphs Anybody and Hanken lack (Greek, super/subscripts; arrows), as small text subsets. Noto Sans keeps its weight axis. -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wdth,wght@62.5..100,100..900&text=%CF%80%CE%B1%CE%B2%CE%B3%CF%83%CE%94%E2%81%BA%E2%81%BB%E2%82%82%E2%82%83%E2%82%84%E2%89%A0%E2%80%B2%C2%B3&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&text=%E2%86%92%E2%87%8C%E2%8C%92%E2%86%90%E2%86%91%E2%86%93%E2%89%A1%E2%86%B5%E2%88%98%E2%86%97%E2%86%98&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<div id="app" class="app">
+  <header class="top">
+    <p class="arr" id="views" role="tablist" aria-label="Arrange the reactions by"></p>
+    <span class="sample" title="Progress on this page is made up for the prototype">sample data</span>
+  </header>
+  <main class="map" id="map" aria-label="The reactions of CM2031, arranged"></main>
+  <aside class="read" id="read" aria-live="polite" aria-label="Readout"></aside>
+  <section class="dock" id="dock" aria-label="Session">
+    <div class="ticket" id="ticket"></div>
+  </section>
+</div>
+<div class="qv" id="qv" hidden></div>
+<div class="ink" id="ink" aria-hidden="true"></div>
+<p class="vh" id="live" aria-live="polite"></p>
+<script src="data/cm2031.js"></script>
+<script src="stub-atlas.js"></script>
+<script src="layout.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>
