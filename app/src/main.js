@@ -9,9 +9,10 @@ import { renderStats, statsActions } from './stats.js';
 import { renderFiles, renderLog, logActions } from './log.js';
 import { renderLexicon, lexiconActions } from './lexicon.js';
 import { renderChunk, chunkActions } from './chunk.js';
+import { renderResolve, resolveActions } from './resolve.js';
 import { EMBEDS, showEmbed } from './embed.js';
 
-const A = { ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions };
+const A = { ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions, ...resolveActions };
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
@@ -35,7 +36,7 @@ function route() {
   closeMenu(); stopTimer();
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   const r = ALIAS[parts[0]] ?? parts[0];
-  const known = [...PAGES, 'session', 'chunk', 'lexicon', 'files'];
+  const known = [...PAGES, 'session', 'chunk', 'lexicon', 'files', 'resolve'];
   ui.page = known.includes(r) ? r : 'practise';
   ui.hover = null;
   document.body.dataset.page = ui.page;
@@ -45,7 +46,7 @@ function route() {
   stage.scrollTop = 0; read.scrollTop = 0;
   if (ui.page === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
   if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
-  ({ practise: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles }[ui.page])();
+  ({ practise: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve }[ui.page])();
 }
 hooks.route = route;
 

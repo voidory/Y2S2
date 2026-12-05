@@ -178,7 +178,7 @@ Entries with no source/sink are grouped by the Table's detached groups: redox (r
 | `lindlar` | out | — → — | h2metal | alkyne → alkene | -1 | ✗ |  | 2.55 | 2 |
 | `dissolving-metal-alkyne` | out | — → — | dissolving | alkyne → alkene | -1 | ✗ |  | 2.55 | 2 |
 | `alkyne-hydration` | pinu | pi → E | electrophile | alkyne → ketone | 0 | ✗ |  | 0.75 | 2 |
-| `alkyne-hydroboration` | pinu | pi → E | electrophile | alkyne → aldehyde | 0 | ✗ |  | 0.75 | 2 |
+| `alkyne-hydroboration` | pinu | pi → E | electrophile | alkyne → ketone | 0 | ✗ |  | 0.75 | 2 |
 | `sear-directing` | pinu | ar → E | electrophile | arene → arylhalide | 1 | ✗ |  | 1.33 | 2 |
 | `nitration` | pinu | ar → E | electrophile | arene → nitro | 1 | ✗ |  | 1.33 | 2 |
 | `halogenation-arene` | pinu | ar → E | electrophile | arene → arylhalide | 1 | ✗ |  | 1.33 | 2 |
@@ -318,7 +318,7 @@ No unconfirmed candidates.
 
 C–C bond formed, no motif assigned:
 
-- `kharasch` (Kharasch addition): `CCCCC=C>>CCCCC(Cl)CC(Cl)(Cl)Cl`
+- `kharasch` (Kharasch addition): `CCCCC=C>>CCCCC(CCl)C(Cl)(Cl)Cl`
 
 Confirmed, and the product also shows other motifs at a new bond (`motifsMatched`; only the candidate is tagged):
 

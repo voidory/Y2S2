@@ -64,3 +64,19 @@ test('the scheduler can pick a CM2031 drill', () => {
   const pick = sessionPick(c, [], { code: 'CM2031' }, { picks: [] });
   assert.ok(pick && pick.item.chunk.startsWith('CM2031/'));
 });
+
+test('every lexicon entry says where the course teaches it, and labels what the notes do not say', () => {
+  for (const e of pack.lexicon) {
+    assert.ok(e.taught, `${e.id}: no taught pages`);
+    if (e.taught.startsWith('not in the notes')) assert.ok(['key', 'textbook'].includes(e.basis), `${e.id}: not in the notes, so it needs a basis`);
+    for (const b of e.beyond || []) {
+      assert.ok(b.says && ['textbook', 'claude'].includes(b.kind), `${e.id}: malformed beyond note`);
+      if (b.kind === 'textbook') assert.match(b.ref, /Clayden/, `${e.id}: a textbook claim names the book`);
+    }
+  }
+  // Rule items mark only the rule (the course version), never the beyond-the-notes claims.
+  for (const it of pack.items.filter(i => i.ask === 'rule')) {
+    const e = lex.get(it.entry);
+    for (const b of e.beyond || []) assert.ok(!it.answer.includes(b.says), `${it.id}: answer includes a beyond-the-notes claim`);
+  }
+});

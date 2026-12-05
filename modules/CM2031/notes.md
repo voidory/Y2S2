@@ -3,7 +3,7 @@
 ## What exists (supersedes the handoff's "no past papers")
 - CA1 (Ito): AY20/21–AY25/26, all with answers. 1 h, 20 marks. Week 5 (9 Feb 2026).
 - CA2 (Qiao): AY22/23–AY24/25 question papers; answers AY21/22–AY24/25 (AY21/22 question paper missing; AY23/24 answers are a scan). AY24/25 sat 7 Apr 2025, 1 h. AY25/26 (from Qiao's 2026 lecture slides): 7 Apr 2026, covers lectures 1–6, listed as a 30-min test ("TBD"). So the format can change year to year; confirm this year's in week 8.
-- Qiao's lectures (2026 slides): L1 acid/base, electrophiles and nucleophiles, Grignards; L2 organolithium and Grignard reagents; L3 carbonyl additions (acetal, imine/enamine, reductive amination, Wolff–Kishner, Beckmann, Baeyer–Villiger); L4 α-alkylation (LDA, malonic and acetoacetic esters, selenation); L5 aldol, Claisen, Henry, Mannich; L6 Michael, Robinson; L7 Wittig, HWE, Corey–Chaykovsky, dithiane, Stork enamine; L8 radicals; L9 protecting groups. `CA2/All Reactions.docx` holds his reaction maps for L1–6.
+- Qiao's lectures (2026 slides): L1 acid/base, electrophiles and nucleophiles, Grignards; L2 organolithium and Grignard reagents; L3 carbonyl additions (acetal, imine/enamine, reductive amination, Wolff–Kishner, Beckmann, Baeyer–Villiger); L4 α-alkylation (LDA, malonic and acetoacetic esters, selenation); L5 aldol, Claisen, Henry, Mannich; L6 Michael, Robinson; L7 Wittig, HWE, Corey–Chaykovsky, dithiane, Stork enamine; L8 radicals; L9 protecting groups. `CA2/All Reactions.docx` holds Qiao's reaction maps for L1–6.
 - Finals: AY20/21–AY24/25 with answers; AY24/25 is 2 h, 5 questions.
 - Notes: Ito Introduction, Topics 1–6 (several with answer versions), cyclohexane (Japanese), cycloalkane stereochemistry; Qiao Lectures 1–9, protecting alcohols, Revision 2; Review 1 + key; five tutorials.
 - Ito's topic list: 1 nucleophilic substitution (revision of CM1002); 2 retrosynthesis; 2.5 alkynes; 3 aromatic compounds (aromaticity, SEAr, SNAr, diazonium, benzyne); 4 alkenes and epoxides; 5 reduction; 6 oxidation. (One outline numbers alkynes 4.5.)
@@ -68,13 +68,16 @@ Caveat: "variant" here only counts repeats *between past papers*. Matching to le
 
 ## Chemistry flagged in answer keys
 Answer keys are lecturer-made (CA1, finals, CA2 AY21/22–22/23), except CA2 AY23/24, a photographed handwritten script.
-- Final AY22/23 Q5: **wrong.** Friedel–Crafts acylation on aniline fails (N binds AlCl3). Acylate benzene, reduce, then nitrate (para) and reduce.
-- Final AY22/23 Q1(n) and AY20/21 Q2(h): hydrogenolysis drawn inconsistently (OBn → H instead of OH; alkene kept under H2/Pd-C; TMS ether cleaved).
+- Final AY22/23 Q5: the key acylates aniline (Friedel–Crafts). Course answer, taught as such since 5 Dec; textbook: it fails (N binds AlCl3), so acylate benzene first.
+- Final AY22/23 Q1(n) and AY20/21 Q2(h): hydrogenolysis drawn inconsistently (OBn → H instead of OH; alkene kept under H2/Pd-C; TMS ether cleaved). Qiao L9 pp14–16 says OBn → OH and alkenes are reduced; the items follow the notes.
 - Final AY23/24 Q1(f): question has N-methyl anilide; key draws the N–H compound.
 - Final AY21/22 Q1(b): BH3 drawn reducing an amide but sparing a ketone (doubtful). Q1(i) and Q2(a)ii have no answer; Q2/Q3 keys are swapped.
 - Final AY20/21: key's question numbering is shuffled; Q5(a)–(b) labelled (c)–(d).
 - Final AY23/24 Q4, Q5: keys give intermediates/products only, not the mechanisms asked for.
-- CA2 AY23/24 (handwritten): NaCN added 1,4 to an enal (aldehydes usually take 1,2); 1,4-dione drawn via a Michael acceptor (needs an α-haloketone).
+- Final AY20/21 Q2(g) (Kharasch, CCl4/hν): key puts CCl3 on the CH3-bearing carbon. Qiao's revision 2 p35 (Question 9) answers the same way, so this is the course version; the textbook gives the reverse. (Marked error earlier on 5 Dec, before the revision slide was found; corrected.)
+- Final AY23/24 Q1(i) M: the key's saturated alcohol (NaBH4 on the enone) matches Ito T5's 0:100 figure, so the audit row is now ok. Q3(b): the key counts uracil as aromatic (weakly so at best); in this module it scores.
+- CA2 AY23/24 (handwritten): NaCN added 1,4 to an enal (aldehydes usually take 1,2). Q3a's target is heptane-2,6-dione, a 1,5-dione, so the script's acetoacetate + MVK route is right (an earlier note misread it as a 1,4-dione; corrected 5 Dec).
+- CA2 AY21/22 C(i): the key also accepted D > C > B > A > E, which puts the β-diketone H above the alcohol; the pKa values support only D > C > A > B > E.
 - CA1 AY23/24 Q3: aq H2SO4 on 3-methylbutan-1-ol drawn as giving the terminal alkene, and t-BuONa drawn as giving the trisubstituted alkene. Both are doubtful (primary alcohols dehydrate with rearrangement; bulky bases favour the less substituted alkene). The key accepts any reasonable route. In the exam, prefer a cleaner route.
 - CA1 AY23/24 Q1(3): key gives the product without saying whether it's SNAr or benzyne.
 - CA1 AY20/21 Q1(1)B and AY24/25 Q2(1): mark-scheme versions (simplified).

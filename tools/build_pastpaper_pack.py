@@ -14,8 +14,7 @@ HELD-OUT GUARD (mechanical): the tool reads manifest.csv, builds the set of held
 (module, kind, year) identity, and ABORTS if a row it is about to emit belongs to a held-out paper.
 The CM2041 audit already excludes held-out rows, but the guard still runs so the mechanism is proven.
 
-CM2031 is deferred: its questions need structures read from page images and this environment has no
-PDF tooling. No CM2031 content is fabricated.
+CM2031 has its own generator: tools/build_cm2031_pastpaper_pack.py.
 
 Usage: python3 tools/build_pastpaper_pack.py
 """
@@ -33,53 +32,14 @@ OUT = ROOT / "app" / "content" / "cm2041-pastpapers.json"
 MODULE = "CM2041"
 
 
-class HeldOutError(Exception):
-    """Raised when the generator is asked to emit an item from a held-out paper."""
-
-
-# ---------------------------------------------------------------------------
-# Held-out identities (from manifest.csv) and paper-identity parsing.
-# ---------------------------------------------------------------------------
-
-# manifest `kind` values carry suffixes (ca1+soln, ca2-soln, final+soln). Reduce to a base
-# assessment kind so a (module, kind, year) identity matches an audit paper like "CA1 AY22/23".
-def base_kind(kind):
-    k = kind.strip().lower()
-    for sep in ("+", "-", " "):
-        k = k.split(sep)[0]
-    return k  # 'ca1' | 'ca2' | 'final' | 'compilation' | ...
-
-
-def paper_identity(module, kind, year):
-    """A normalised (module, kind, year) tuple used both for held-out rows and for audit rows."""
-    return (module.strip().upper(), base_kind(kind), (year or "").strip())
-
-
-# An audit `paper` is e.g. "final AY22/23", "CA1 AY22/23", "CA2 AY21/22".
-AUDIT_PAPER = re.compile(r"^(?P<kind>final|CA1|CA2)\s+(?P<year>AY\d{2}/\d{2})$", re.IGNORECASE)
+from heldout_guard import (  # noqa: E402  shared with the CM2031 generator
+    AUDIT_PAPER, HeldOutError, base_kind, check_row, load_held_out, paper_identity,
+    audit_identity as _audit_identity,
+)
 
 
 def audit_identity(paper):
-    m = AUDIT_PAPER.match(paper.strip())
-    if not m:
-        raise ValueError(f"audit paper {paper!r} does not match 'final|CA1|CA2 AYyy/yy'")
-    return paper_identity(MODULE, m.group("kind"), m.group("year"))
-
-
-def load_held_out(manifest_path=MANIFEST):
-    """Build the set of held-out (module, kind, year) identities from manifest.csv.
-
-    A row is held out when its held_out column == 'yes', OR when its path is a CA1_*_Merged.pdf
-    compilation (those bundle the held-out year, so they are off-limits whatever the flag says).
-    """
-    held = set()
-    with open(manifest_path, newline="") as fh:
-        for row in csv.DictReader(fh):
-            path = (row.get("path") or "").strip()
-            is_merged = re.search(r"CA1/CA1_.*_Merged\.pdf$", path) is not None
-            if (row.get("held_out") or "").strip().lower() == "yes" or is_merged:
-                held.add(paper_identity(row["module"], row["kind"], row.get("year", "")))
-    return held
+    return _audit_identity(paper, MODULE)
 
 
 # ---------------------------------------------------------------------------
@@ -440,13 +400,8 @@ def build_items(audit_rows, held_out, content=CONTENT):
     seen_ids = set()
     for r in audit_rows:
         paper, q = r["paper"].strip(), r["q"].strip()
-        ident = audit_identity(paper)
-        # Mechanical held-out guard: refuse to emit any held-out paper.
-        if ident in held_out:
-            raise HeldOutError(
-                f"refusing to emit a held-out paper: {paper} Q{q} maps to {ident}. "
-                "Held-out papers must never become items."
-            )
+        # Mechanical held-out guard (identity + provenance references): see tools/heldout_guard.py.
+        check_row(r, MODULE, held_out, emitted=(source_of(paper, q),))
         skill = r["skill"].strip()
         if skill not in SKILL_TO_CHUNK:
             raise KeyError(f"audit skill {skill!r} has no chunk mapping (see app/content/cm2041.json)")

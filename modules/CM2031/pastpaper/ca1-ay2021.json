@@ -1,0 +1,84 @@
+[
+ {
+  "paper": "CA1 AY20/21", "q": "1(1)A", "lex": ["sn1"],
+  "schemes": {"a": {"r": ["CC(C)(C)Br"], "above": "H<sub>2</sub>O", "p": ["CC(C)(C)O"]}},
+  "prompt": "Draw product <b>A</b>. Show relative stereochemistry where appropriate; give the major product if a mixture forms.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p><i>tert</i>-Butanol. Water is a weak nucleophile and a weak base, so the tertiary bromide ionises (S<sub>N</sub>1) and water traps the cation.</p>",
+  "rubric": ["<i>tert</i>-Butanol"]
+ },
+ {
+  "paper": "CA1 AY20/21", "q": "1(1)B", "lex": ["e2-zaitsev-hofmann"],
+  "schemes": {"b": {"r": ["CC(C)(C)Br"], "above": "NaOH", "below": "H<sub>2</sub>O", "p": ["C=C(C)C"]}},
+  "prompt": "Draw product <b>B</b>. Give the major product if a mixture forms.<x-scheme e=\"@b\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@b\"></x-scheme><p>2-Methylpropene. Hydroxide is a strong base and a tertiary carbon cannot do S<sub>N</sub>2, so E2 wins.</p>",
+  "key": "The key draws the alkene only.",
+  "rubric": ["2-Methylpropene (isobutene)"],
+  "textbook": {"says": "A tertiary bromide in aqueous NaOH also gives some alcohol (by S<sub>N</sub>1).", "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): substitution against elimination at a tertiary carbon. Standard account; chapter and page not checked, as neither book is in Sources."}
+ },
+ {
+  "paper": "CA1 AY20/21", "q": "1(2)C", "lex": ["benzyne"],
+  "schemes": {"c": {"r": ["CN(C)c1cccc(Br)c1"], "above": "LiNH<sub>2</sub>", "below": "NH<sub>3</sub>", "p": ["CN(C)c1cccc(N)c1"]}},
+  "prompt": "Draw product <b>C</b>. Give the major product if a mixture forms.<x-scheme e=\"@c\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@c\"></x-scheme><p>3-(Dimethylamino)aniline. Amide removes an H ortho to Br and bromide leaves: a benzyne. The 2,3-benzyne (next to NMe<sub>2</sub>) is attacked at C3, so the new carbanion sits at C2, beside the inductively withdrawing N. That puts NH<sub>2</sub> meta to NMe<sub>2</sub>.</p>",
+  "key": "Meta product; the para isomer (from the 3,4-benzyne) is also accepted.",
+  "rubric": ["Meta amine (para also accepted)"]
+ },
+ {
+  "paper": "CA1 AY20/21", "q": "1(3)D", "lex": ["diazotisation"],
+  "schemes": {"d": {"r": ["Nc1cccc2ccccc12"], "above": "NaNO<sub>2</sub>, HCl", "p": ["N#[N+]c1cccc2ccccc12.[Cl-]"]}},
+  "prompt": "Draw product <b>D</b>.<x-scheme e=\"@d\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@d\"></x-scheme><p>Naphthalene-1-diazonium chloride. Nitrous acid (from NaNO<sub>2</sub> and HCl) turns the aryl amine into the diazonium salt.</p>",
+  "rubric": ["Ar–N<sub>2</sub><sup>+</sup> Cl<sup>−</sup> on C1 of naphthalene"]
+ },
+ {
+  "paper": "CA1 AY20/21", "q": "1(3)E", "lex": ["azo-coupling"],
+  "schemes": {
+   "d": {"r": ["Nc1cccc2ccccc12"], "above": "NaNO<sub>2</sub>, HCl", "p": ["N#[N+]c1cccc2ccccc12.[Cl-]"]},
+   "e": {"r": ["COc1ccccc1"], "above": "<b>D</b>", "p": ["COc1ccc(/N=N/c2cccc3ccccc23)cc1"]}},
+  "prompt": "<b>D</b> is the product of the first step. Draw product <b>E</b>.<x-scheme e=\"@d\" hide=\"p\"></x-scheme><x-scheme e=\"@e\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@e\"></x-scheme><p>An azo dye: the diazonium ion is a weak electrophile and attacks the activated ring of anisole para to OMe (ortho is more hindered). The N=N is drawn <i>E</i>.</p>",
+  "rubric": ["Azo link Ar–N=N–Ar′ para to OMe"],
+  "checks": [{"smiles": "COc1ccc(/[N:1]=[N:2]/c2cccc3ccccc23)cc1", "ez": {"1,2": "E"}}]
+ },
+ {
+  "paper": "CA1 AY20/21", "q": "1(4)F", "lex": ["bromohydrin"],
+  "schemes": {"f": {"r": ["C1=CCCCC1"], "above": "Br<sub>2</sub>", "below": "H<sub>2</sub>O", "p": ["O[C@@H]1CCCC[C@H]1Br"]}},
+  "prompt": "Draw product <b>F</b>. Show relative stereochemistry.<x-scheme e=\"@f\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@f\"></x-scheme><p><i>trans</i>-2-Bromocyclohexanol (racemic). Br<sub>2</sub> forms a bromonium ion; water, the solvent, opens it from the opposite face: anti addition.</p>",
+  "rubric": ["Bromohydrin (OH and Br on adjacent carbons)", "<i>trans</i> (anti addition)"],
+  "checks": [{"smiles": "[OH:3][C@@H:1]1CCCC[C@H:2]1[Br:4]", "rel": [[1, 3, 2, 4, "trans"]]}]
+ },
+ {
+  "paper": "CA1 AY20/21", "q": "1(5)G", "lex": ["henbest"],
+  "schemes": {"g": {"r": ["OC1CCCC=C1"], "above": "<i>m</i>CPBA", "below": "NaH<sub>2</sub>PO<sub>4</sub>", "p": ["O[C@@H]1CCC[C@@H]2O[C@H]12"]}},
+  "prompt": "Draw product <b>G</b> from racemic cyclohex-2-en-1-ol. Show relative stereochemistry.<x-scheme e=\"@g\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@g\"></x-scheme><p>The epoxide forms <i>cis</i> (syn) to the OH: the allylic OH hydrogen-bonds to the peracid and delivers it to its own face (Henbest).</p>",
+  "rubric": ["Epoxide of the ring alkene", "Epoxide <i>cis</i> to OH"],
+  "checks": [{"smiles": "[OH:3][C@@H:1]1CCC[C@@H]2[O:4][C@H:2]12", "rel": [[1, 3, 2, 4, "cis"]]}]
+ },
+ {
+  "paper": "CA1 AY20/21", "q": "2(1)", "lex": ["aromaticity"],
+  "prompt": "Which of these compounds are aromatic? Choose them and briefly explain why. (4 marks)<x-mols s=\"c1cc[nH]c1 N1C=CC=CC=C1 B1C=CC=CC=C1 O1C=CC=CC=C1\" c=\"(1)|(2)|(3)|(4)\"></x-mols>",
+  "answer": "<p><b>(1) pyrrole and (3) borepin are aromatic.</b> Both are cyclic, planar and fully conjugated with 6 π electrons (4<i>n</i>+2, <i>n</i> = 1). Pyrrole: two C=C (4 π) plus the N lone pair in a p orbital. Borepin: three C=C (6 π); boron's empty p orbital completes the conjugated ring.</p><p>(2) 1<i>H</i>-azepine and (4) oxepin would have 8 π electrons (two from the N or O lone pair), which is 4<i>n</i>, so they are not aromatic.</p>",
+  "rubric": ["Picks (1) and (3) only", "Criteria: cyclic, planar, fully conjugated, 4<i>n</i>+2 π electrons", "π count: 6 for (1) and (3), 8 for (2) and (4)", "Says where the electrons come from (N lone pair; empty p on B)"]
+ },
+ {
+  "paper": "CA1 AY20/21", "q": "2(2)", "lex": ["epoxide-opening-basic", "epoxide-opening-acidic"],
+  "schemes": {
+   "b": {"r": ["CC1CO1"], "above": "MeONa", "below": "basic", "p": ["COCC(C)O"]},
+   "a": {"r": ["CC1CO1"], "above": "MeOH", "below": "acidic", "p": ["COC(C)CO"]}},
+  "prompt": "Ring-opening of methyloxirane gives different products under the two conditions. Show both products and briefly explain the mechanism. (4 marks)<x-scheme e=\"@b\" hide=\"p\"></x-scheme><x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@b\"></x-scheme><x-scheme e=\"@a\"></x-scheme><p><b>Basic:</b> methoxide attacks by S<sub>N</sub>2 at the less hindered CH<sub>2</sub>, giving 1-methoxypropan-2-ol.</p><p><b>Acidic:</b> the epoxide O is protonated first. The C–O bond to the more substituted carbon is weaker and that carbon carries more positive charge (S<sub>N</sub>1-like), so methanol attacks it, giving 2-methoxypropan-1-ol.</p>",
+  "rubric": ["Basic product: OMe on CH<sub>2</sub>", "Acidic product: OMe on CH(CH<sub>3</sub>)", "Basic: S<sub>N</sub>2 at the less hindered C", "Acidic: protonation, then attack at the carbon best able to carry + charge"]
+ },
+ {
+  "paper": "CA1 AY20/21", "q": "3", "lex": ["nitration", "halogenation-arene", "sear-directing", "benzylic-oxidation"],
+  "schemes": {
+   "s1": {"r": ["Cc1ccccc1"], "above": "HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>", "p": ["Cc1ccc([N+](=O)[O-])cc1"]},
+   "s2": {"r": ["Cc1ccc([N+](=O)[O-])cc1"], "above": "Br<sub>2</sub>, FeBr<sub>3</sub>", "p": ["Cc1ccc([N+](=O)[O-])cc1Br"]},
+   "s3": {"r": ["Cc1ccc([N+](=O)[O-])cc1Br"], "above": "KMnO<sub>4</sub>, heat", "below": "then H<sub>3</sub>O<sup>+</sup>", "p": ["O=C(O)c1ccc([N+](=O)[O-])cc1Br"]}},
+  "prompt": "Propose a synthesis of arene <b>B</b> from toluene <b>A</b>. Show the retrosynthetic analysis first, then the synthesis with reagents and conditions. No mechanisms needed. (5 marks)<x-mols s=\"Cc1ccccc1 O=C(O)c1ccc([N+](=O)[O-])cc1Br\" c=\"A|B\"></x-mols>",
+  "answer": "<p><b>Retrosynthesis.</b> CO<sub>2</sub>H ⇒ CH<sub>3</sub> (FGI, oxidation), so that during the substitutions the ring carries the <i>o,p</i>-directing methyl. Then disconnect C–Br (ortho to CH<sub>3</sub> and meta to NO<sub>2</sub>: both groups direct there), then C–NO<sub>2</sub> (para to CH<sub>3</sub>).</p><p><b>Synthesis.</b></p><x-scheme e=\"@s1\"></x-scheme><x-scheme e=\"@s2\"></x-scheme><x-scheme e=\"@s3\"></x-scheme><p>Nitration also gives 2-nitrotoluene; separate the para isomer. Oxidise last: CO<sub>2</sub>H is meta-directing and would send the bromine elsewhere.</p>",
+  "rubric": ["Retrosynthesis: FGI CO<sub>2</sub>H ⇒ CH<sub>3</sub>, then C–Br and C–NO<sub>2</sub> disconnections", "Nitration of toluene → 4-nitrotoluene", "Bromination ortho to CH<sub>3</sub> (meta to NO<sub>2</sub>)", "KMnO<sub>4</sub> oxidation of CH<sub>3</sub> to CO<sub>2</sub>H, last", "Order justified by directing effects"]
+ }
+]

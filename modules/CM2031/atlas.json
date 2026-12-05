@@ -1448,17 +1448,17 @@
     "lx-e2-zaitsev-hofmann-p",
     "lx-e2-zaitsev-hofmann-r"
    ],
-   "ex": "CCC(C)(C)Br>>CCC(C)=C",
+   "ex": "CCCCI>>CCC=C",
    "exReagent": "t-BuOK",
    "reactants": [
-    "CCC(C)(C)Br"
+    "CCCCI"
    ],
    "products": [
-    "C=C(C)CC"
+    "C=CCC"
    ],
-   "substrate": "CCC(C)(C)Br",
+   "substrate": "CCCCI",
    "partners": [],
-   "mainProduct": "C=C(C)CC",
+   "mainProduct": "C=CCC",
    "oxShift": 0,
    "ccHeuristic": false,
    "ccMapped": false,
@@ -2298,7 +2298,7 @@
     "alkyne"
    ],
    "to": [
-    "aldehyde"
+    "ketone"
    ],
    "fromPartner": [],
    "dOx": 0,
@@ -2318,17 +2318,17 @@
     "lx-alkyne-hydroboration-p",
     "lx-alkyne-hydroboration-r"
    ],
-   "ex": "CCCCC#C>>CCCCCC=O",
-   "exReagent": "9-BBN; H2O2, NaOH",
+   "ex": "CCC#CCC>>CCCC(=O)CC",
+   "exReagent": "BH3; H2O2, NaOH",
    "reactants": [
-    "C#CCCCC"
+    "CCC#CCC"
    ],
    "products": [
-    "CCCCCC=O"
+    "CCCC(=O)CC"
    ],
-   "substrate": "C#CCCCC",
+   "substrate": "CCC#CCC",
    "partners": [],
-   "mainProduct": "CCCCCC=O",
+   "mainProduct": "CCCC(=O)CC",
    "oxShift": 0,
    "ccHeuristic": false,
    "ccMapped": false,
@@ -2739,7 +2739,7 @@
     "lx-diazotisation-r"
    ],
    "ex": "Nc1cccc2ccccc12>>N#[N+]c1cccc2ccccc12",
-   "exReagent": "NaNO2, HCl, 0 °C",
+   "exReagent": "NaNO2, HCl, below 0 °C",
    "reactants": [
     "Nc1cccc2ccccc12"
    ],
@@ -3464,17 +3464,17 @@
     "lx-hydroboration-p",
     "lx-hydroboration-r"
    ],
-   "ex": "CC1=CCCCC1>>C[C@@H]1CCCC[C@H]1O",
+   "ex": "CC1=CCCCC1>>CC1CCCCC1O",
    "exReagent": "BH3·THF; H2O2, NaOH",
    "reactants": [
     "CC1=CCCCC1"
    ],
    "products": [
-    "C[C@@H]1CCCC[C@H]1O"
+    "CC1CCCCC1O"
    ],
    "substrate": "CC1=CCCCC1",
    "partners": [],
-   "mainProduct": "C[C@@H]1CCCC[C@H]1O",
+   "mainProduct": "CC1CCCCC1O",
    "oxShift": 0,
    "ccHeuristic": false,
    "ccMapped": false,
@@ -7519,7 +7519,7 @@
    "ssNote": "\"Using malonate as the Nu⁻\"",
    "ssBasis": "notes: Q5 p15",
    "reagentClass": "base",
-   "reagentRule": "'piperidine' in exReagent",
+   "reagentRule": "'NaOEt' in exReagent",
    "motif": "abunsat",
    "motifStatus": "confirmed",
    "motifsMatched": [
@@ -7531,7 +7531,7 @@
     "lx-knoevenagel-r"
    ],
    "ex": "O=Cc1ccccc1.CCOC(=O)CC(=O)OCC>>CCOC(=O)C(=Cc1ccccc1)C(=O)OCC",
-   "exReagent": "piperidine",
+   "exReagent": "NaOEt",
    "reactants": [
     "O=Cc1ccccc1",
     "CCOC(=O)CC(=O)OCC"
@@ -7868,7 +7868,7 @@
     "lx-cyanide-conjugate-r"
    ],
    "ex": "O=C1C=CCCC1>>N#CC1CCCC(=O)C1",
-   "exReagent": "NaCN",
+   "exReagent": "NaCN, CH3CO2H",
    "reactants": [
     "O=C1C=CCCC1"
    ],
@@ -8779,17 +8779,17 @@
     "lx-kharasch-p",
     "lx-kharasch-r"
    ],
-   "ex": "CCCCC=C>>CCCCC(Cl)CC(Cl)(Cl)Cl",
+   "ex": "CCCCC=C>>CCCCC(CCl)C(Cl)(Cl)Cl",
    "exReagent": "CCl4, hν",
    "reactants": [
     "C=CCCCC"
    ],
    "products": [
-    "CCCCC(Cl)CC(Cl)(Cl)Cl"
+    "CCCCC(CCl)C(Cl)(Cl)Cl"
    ],
    "substrate": "C=CCCCC",
    "partners": [],
-   "mainProduct": "CCCCC(Cl)CC(Cl)(Cl)Cl",
+   "mainProduct": "CCCCC(CCl)C(Cl)(Cl)Cl",
    "oxShift": 1,
    "ccHeuristic": true,
    "ccMapped": true,

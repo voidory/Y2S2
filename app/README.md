@@ -35,6 +35,7 @@ One frame on every page (`DESIGN.md`): a top line of words (the nav), a stage, a
 - **stats**: the findings, each with its evidence (one dot per attempt), one fix that starts a session, and "not useful" (kept for the mock check); then mastery against the run-up, one column per assessment. Dates are placeholders until `calendar.json` has them, and say so.
 - **log**: every attempt by day, filtered by error class; open and closed slips; errors.csv.
 - Also: a chunk page (`#/chunk/CODE/ID`), the lexicon and files, linked from the top right.
+- **resolve** (top right, with a count of open problems): the content problems parked by `modules/CM2031/issues.json`, by kind. Items and lexicon drills tied to an unsettled problem are left out of `app.content.items` (so out of practice, naming and the chunk pages; `app.allItems` keeps them) and out of Atlas drills (`__Y2__.parked`). Decisions and notes live in `progress.decisions` and go into the progress file.
 - Keys: 1–5 pages (Alt+1–5 inside Atlas and Forms, which keep 1–5 for themselves); on practise, S start, M module, T practise/name; in a session, Enter checks or logs, Space reveals, Esc goes back.
 
 ## Atlas and Forms (embedded views)

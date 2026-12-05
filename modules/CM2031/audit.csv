@@ -20,7 +20,7 @@ CA1 AY21/22,1(7)H,1,predict,org.sear,routine,reagents,Topic 3,ok,Azo coupling at
 CA1 AY21/22,2(1),4,explain,org.acid-base-rank,routine,structures,Topic 1 / 3,ok,"Basicity: pyrrole (lone pair in aromatic sextet) < pyridine < 2,6-lutidine (EDG)"
 CA1 AY21/22,2(2),3,mechanism,org.snar,routine,reagents,Topic 3,ok,Addition–elimination; Meisenheimer resonance onto NO2
 CA1 AY21/22,3,5,mechanism,org.benzyne,routine,reagents,Topic 3,ok (mark-scheme version),"2-Bromonaphthalene + NaNH2: products, mechanism, which is major (sterics)"
-CA1 AY22/23,1(1)A,1,predict,org.sni,routine,reagents,Topic 1,not checked,SOCl2 on allylic alcohol; key labels it SNi′ (allylic transposition)
+CA1 AY22/23,1(1)A,1,predict,org.sni,routine,reagents,Topic 1,ok,SOCl2 on cyclohex-2-enol: SNi with retention (key's label); an allylic shift would give the same compound
 CA1 AY22/23,1(1)B,1,predict,org.epoxidation,variant,reagents,Topic 4; key cites CA1 AY20/21 Q1(5) and AY20/21 sem1 final Q1(e),ok,Henbest: syn to OH
 CA1 AY22/23,1(2)C,1,predict,org.alkene-addition,variant,reagents,Topic 4; key cites CA1 AY21/22 Q1(4),ok,Bromolactonisation (β-lactone drawn; dibromide also accepted)
 CA1 AY22/23,1(3)D,1,predict,org.snar,routine,reagents,Topic 3,ok,"SNAr ortho to acyl; key warns the typical wrong answer is SEAr thinking"
@@ -31,13 +31,13 @@ CA1 AY22/23,2(2),4,explain,org.sn2,twisted,"formula C11H21BrS",Topic 1 + cycloal
 CA1 AY22/23,3,6,propose,org.synthesis,routine,start + target,Topic 2 + Topic 4,ok,"Methylenecyclohexane → trans-1-methylcyclohexane-1,2-diol: oxymercuration, dehydration, mCPBA, NaOH (anti opening)"
 CA1 AY23/24,1(1)A,1,predict,org.sn2,routine,reagents,Topic 1,ok,Double N-alkylation → N-phenylpyrrolidine (open-chain also accepted)
 CA1 AY23/24,1(2)B,1,predict,org.sn2,routine,reagents,Topic 1,ok,Tosylation keeps configuration
-CA1 AY23/24,1(2)C,1,predict,org.sn2,routine,reagents,Topic 1,ok,Azide SN2: inversion → axial N3
+CA1 AY23/24,1(2)C,1,predict,org.sn2,routine,reagents,Topic 1,ok,Azide SN2: inversion → trans azide (N3 equatorial)
 CA1 AY23/24,1(3)D,1,predict,org.snar,routine,reagents,Topic 3 (provisional),mechanism class not stated in key,Anilide replaces Cl ortho to the imine; SNAr vs benzyne unclear
 CA1 AY23/24,1(4)E,1,predict,org.diazonium,routine,reagents,Topic 3,ok,Diazonium tetrafluoroborate
 CA1 AY23/24,1(4)F,1,predict,org.diazonium,routine,reagents,Topic 3,ok,Balz–Schiemann: ArF
 CA1 AY23/24,2(1),4,explain,org.acid-base-rank,routine,structures,Topic 1,ok,Carboxylate < tertiary alkoxide (sterics) < primary alkoxide < thiolate
 CA1 AY23/24,2(2),4,explain,org.aromaticity,routine,pKa values,Topic 3,ok,"Low pKa ← stable conjugate base ← aromatic Cp⁻ (6π) vs antiaromatic C7H7⁻ (8π); key stresses the chain of reasoning"
-CA1 AY23/24,3,6,propose,org.synthesis,routine,start + target,Topic 2 + Topic 4,"doubtful: aq H2SO4 on a primary alcohol would not give the terminal alkene cleanly; t-BuONa should favour the less substituted alkene, not the one drawn. Key accepts other reasonable routes",3-Methylbutan-1-ol → 3-methoxy-2-cyano target via trisubstituted alkene → epoxide → NaCN at less hindered C → MeI
+CA1 AY23/24,3,6,propose,org.synthesis,routine,start + target,Topic 2 + Topic 4,"ok (course answer; key accepts other reasonable routes); textbook doubts three steps: aq H2SO4 on a primary alcohol, HBr without the hydride shift, t-BuONa giving the more substituted alkene",3-Methylbutan-1-ol → 3-methoxy-2-cyano target via trisubstituted alkene → epoxide → NaCN at less hindered C → MeI
 CA1 AY24/25,1(1)A,1,predict,org.elimination,routine,reagents,Topic 1 (key) + cycloalkane stereochemistry,ok,E2 needs axial Br: ring flip; anti-periplanar H gives the less substituted alkene (Zaitsev alkene 0.5)
 CA1 AY24/25,1(1)B,1,predict,org.epoxidation,routine,reagents,Topic 4 (key),face selectivity not checked,mCPBA anti to the isopropyl group (other face 0.5)
 CA1 AY24/25,1(2)C,1,predict,org.organometallic,routine,reagents,Topic 2.5 (key),ok,NaNH2 → sodium acetylide
@@ -60,11 +60,11 @@ final AY20/21,2(c) M–N,6,predict,org.carbonyl-misc,routine,reagents (product g
 final AY20/21,2(d) O,3,predict,org.carbonyl-misc,routine,reagents,Qiao,ok,Beckmann: aryl migrates
 final AY20/21,2(e) P,3,predict,org.carbonyl-misc,routine,reagents,Qiao,ok,Wittig
 final AY20/21,2(f) Q,3,predict,org.carbonyl-misc,routine,reagents,Qiao,ok,"Corey–Chaykovsky epoxide, then Grignard. Reused in final AY22/23"
-final AY20/21,2(g) R,3,predict,org.radical,routine,reagents,Qiao (radicals),ok,CCl4/hν addition
+final AY20/21,2(g) R,3,predict,org.radical,routine,reagents,Qiao (radicals); Qiao revision 2 p35,"ok (course: matches Qiao revision 2 p35, CCl3 on the more substituted carbon); textbook gives the reverse (Cl on the tertiary carbon)",CCl4/hν addition
 final AY20/21,2(h) S,3,predict,org.protecting-group,routine,reagents,Qiao (protecting groups),doubtful: key keeps the alkene under H2/Pd-C and cleaves the TMS ether,Hydrogenolysis of OBn
 final AY20/21,3(a),2,predict,org.reduction,routine,start + product,Ito T5 (reduction),ok (mark-scheme version),"BH3 reduces COOH, leaves CHO"
 final AY20/21,3(b),2,predict,org.reduction,routine,start + product,Ito T5 (reduction),ok,NaBH4: CHO only
-final AY20/21,3(c),2,predict,org.reduction,routine,start + product,Ito T5 (reduction),ok (mark-scheme version),"DIBAL-H: ester → CHO, CHO → CH2OH"
+final AY20/21,3(c),2,predict,org.reduction,routine,start + product,Ito T5 (reduction),ok,"DIBAL-H: ester → CHO, CHO → CH2OH"
 final AY20/21,3(e),2,predict,org.reduction,routine,start + product,Ito T5 (reduction),face not checked,LiEt3BH on 4-t-Bu-cyclohexanone; reused in final AY21/22
 final AY20/21,3(d),3,predict,org.sn2,routine,start + product,Ito T1,ok,Mitsunobu with AcOH: inversion
 final AY20/21,4,15,propose,org.synthesis,routine,start + target,Qiao + Ito,ok,Protect ketone as acetal → acetylide alkylation → Lindlar → deprotect
@@ -108,7 +108,7 @@ final AY22/23,1(j) N–O,6,predict,org.carbonyl-misc,variant,reagents,Qiao; fina
 final AY22/23,1(k) P,3,predict,org.aldol-claisen,routine,reagents,Qiao,ok,Knoevenagel
 final AY22/23,1(l) Q,3,predict,org.enolate-alkylation,routine,reagents,Qiao,ok,LDA alkylation of nitrile
 final AY22/23,1(m) R,3,predict,org.radical,routine,reagents,Qiao,ok,Giese addition (AIBN/Bu3SnH)
-final AY22/23,1(n) S,3,predict,org.protecting-group,routine,reagents,Qiao,doubtful: key's S loses the O of both OBn groups; hydrogenolysis should leave OH,H2/Pd-C on benzyl ethers
+final AY22/23,1(n) S,3,predict,org.protecting-group,routine,reagents,Qiao,doubtful: key's S loses the O of both OBn groups; hydrogenolysis should leave OH (its loss of the aryl Cl matches Qiao L9 p16),H2/Pd-C on benzyl ethers
 final AY22/23,1(o) T,3,predict,org.protecting-group,routine,reagents (1.0 equiv),Qiao,ok,TBS on primary OH
 final AY22/23,2(a),3,explain,org.acid-base-rank,routine,structures,Qiao / Ito T3,ok,Pyridine > pyrazine > pyrrole
 final AY22/23,2(b),5,explain,org.acid-base-rank,routine,—,Qiao,ok,Electronegative second N; lone pair in aromatic sextet
@@ -116,7 +116,7 @@ final AY22/23,3(a),6,explain,org.carbonyl-misc,routine,pKa values given,Qiao,ok,
 final AY22/23,3(b),6,mechanism,org.carbonyl-misc,routine,reagents,Qiao,ok,Stabilised ylide → E-enone
 final AY22/23,4(a),5,explain,org.protecting-group,routine,proposed retrosynthesis,Qiao,ok,Critique: Grignard incompatible with ketone
 final AY22/23,4(b),5,propose,org.protecting-group,routine,—,Qiao,ok,Acetal-protected Grignard
-final AY22/23,5,10,propose,org.synthesis,routine,start + target,Ito T3 + Ito T5 (reduction),"wrong: Friedel–Crafts acylation of aniline fails (N binds AlCl3). Acylate benzene, reduce, nitrate, reduce",Benzene → 4-propylaniline
+final AY22/23,5,10,propose,org.synthesis,routine,start + target,Ito T3 + Ito T5 (reduction),"ok (course answer); textbook: Friedel–Crafts fails on aniline (N binds AlCl3), so acylate benzene first",Benzene → 4-propylaniline
 final AY23/24,1(a) A–B,6,predict,org.reduction,routine,reagents,Ito T5 (reduction),ok,LiAlH4 reduces both; LiBH4 ester only
 final AY23/24,1(b) C,3,predict,org.reduction,routine,reagents,Ito T5 (reduction),ok,Birch
 final AY23/24,1(c) D,3,predict,org.oxidation,routine,reagents,Ito T6 (oxidation),ok,Baeyer–Villiger with retention
@@ -127,7 +127,7 @@ final AY23/24,1(g) I,3,predict,org.sni,routine,reagents,Ito T1,ok,SOCl2/Et2O: re
 final AY23/24,1(g) J,3,predict,org.sn2,routine,reagents,Ito T1,ok,NaN3: inversion
 final AY23/24,1(h) K,3,predict,org.aldol-claisen,routine,product given,Qiao,ok,Identify acetone (Claisen–Schmidt)
 final AY23/24,1(i) L,3,predict,org.aldol-claisen,routine,reagents,Qiao,ok,Intramolecular aldol condensation → acetylcyclopentene
-final AY23/24,1(i) M,3,predict,org.reduction,routine,reagents,Ito T5 (reduction),"not checked (1,2 vs 1,4 in key unclear at scan resolution)",NaBH4 on enone
+final AY23/24,1(i) M,3,predict,org.reduction,routine,reagents,Ito T5 (reduction),"ok (saturated alcohol, as Ito T5 notes give for NaBH4 on an enone)",NaBH4 on enone
 final AY23/24,1(i) N,3,predict,org.michael-robinson,routine,reagents,Qiao,ok,Thia-Michael
 final AY23/24,1(i) O,3,predict,org.carbonyl-misc,routine,reagents,Qiao,ok,Wolff–Kishner
 final AY23/24,1(j) P,3,predict,org.carbonyl-misc,routine,product given,Qiao,ok,Wittig reagent
@@ -152,7 +152,7 @@ CA2 AY21/22,A6,2,predict,org.carbonyl-misc,routine,reagents,Qiao,ok,Iminium; Man
 CA2 AY21/22,B(i),1,predict,org.enolate-alkylation,routine,reagents,Qiao,ok,LDA: kinetic enolate alkylation
 CA2 AY21/22,B(ii),1,recall,org.enolate-alkylation,routine,—,Qiao,ok,Kinetic enolate
 CA2 AY21/22,B(iii),3,mechanism,org.enolate-alkylation,routine,—,Qiao,ok,
-CA2 AY21/22,C(i),3,explain,org.acid-base-rank,routine,structure,Qiao,ok (two orders accepted),pKa of labelled H
+CA2 AY21/22,C(i),3,explain,org.acid-base-rank,routine,structure,Qiao,"ok; the second accepted order (D > C > B > A > E) puts the β-diketone H above the alcohol, against the pKa values",pKa of labelled H
 CA2 AY21/22,C(ii),2,explain,org.aldol-claisen,routine,structures,Qiao,ok,No α-H → no Claisen
 CA2 AY22/23,a–b,2,predict,org.organometallic,routine,reagents,Qiao,ok,Acetylide; alkylation
 CA2 AY22/23,c,1,predict,org.organometallic,routine,reagents,Qiao,ok,Acetylide + aldehyde
@@ -178,5 +178,5 @@ CA2 AY23/24,1 box 9,1,predict,org.michael-robinson,routine,reagents,Qiao,unoffic
 CA2 AY23/24,1 box 10,1,predict,org.oxidation,routine,reagents,Qiao / Ito T6 (oxidation),unofficial (handwritten photo); ok,Baeyer–Villiger
 CA2 AY23/24,2a,2,explain,org.acid-base-rank,routine,structures,Qiao,unofficial (handwritten photo); ok,α-H pKa: amide > ester > ketone > β-diketone
 CA2 AY23/24,2b,2,explain,org.acid-base-rank,routine,structures,Qiao,unofficial (handwritten photo); ok,Alkene < enol < enamine < enolate
-CA2 AY23/24,3a,3,propose,org.enolate-alkylation,routine,start + target,Qiao,"unofficial (handwritten photo); doubtful: a 1,4-dione needs an α-haloketone; a Michael acceptor gives a 1,5-dione",Acetoacetic ester synthesis
+CA2 AY23/24,3a,3,propose,org.enolate-alkylation,routine,start + target,Qiao,unofficial (handwritten photo); ok,"Acetoacetic ester + MVK (Michael), then hydrolysis and decarboxylation → heptane-2,6-dione, a 1,5-dione (an earlier note misread it as a 1,4-dione)"
 CA2 AY23/24,3b,3,propose,org.aldol-claisen,routine,partial retrosynthesis,Qiao,unofficial (handwritten photo); ok,Henry reaction

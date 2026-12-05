@@ -1,0 +1,318 @@
+[
+ {
+  "paper": "CA2 AY21/22",
+  "q": "A1",
+  "lex": [
+   "grignard-ester"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "COC(=O)CC"
+    ],
+    "above": "1) EtMgBr (excess)",
+    "below": "2) H<sub>3</sub>O<sup>+</sup>",
+    "p": [
+     "CCC(O)(CC)CC"
+    ]
+   }
+  },
+  "prompt": "Fill in the box.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>The first EtMgBr adds to the ester C=O and MeO⁻ leaves, giving pentan-3-one. A ketone is more reactive than the ester, so a second EtMgBr adds at once. Work-up gives 3-ethylpentan-3-ol: three ethyls on the carbinol carbon, two from the Grignard and one from the ester.</p>",
+  "rubric": [
+   "Tertiary alcohol with three ethyl groups (3-ethylpentan-3-ol)"
+  ]
+ },
+ {
+  "paper": "CA2 AY21/22",
+  "q": "A2",
+  "lex": [
+   "epoxide-grignard",
+   "organometallic-formation"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "Br[Mg]Cc1ccccc1",
+     "CC1CO1"
+    ],
+    "above": "",
+    "below": "then H<sub>3</sub>O<sup>+</sup>",
+    "p": [
+     "CC(O)CCc1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Which Grignard reagent goes in the box?<x-scheme e=\"@a\" hide=\"r0\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Count back from the OH: the product is PhCH<sub>2</sub>–CH<sub>2</sub>CH(OH)CH<sub>3</sub>. The epoxide supplies CH<sub>2</sub>CH(OH)CH<sub>3</sub>, with the Grignard attacking the less hindered CH<sub>2</sub> (S<sub>N</sub>2-like). What is left, PhCH<sub>2</sub>, is the Grignard: benzylmagnesium bromide.</p>",
+  "rubric": [
+   "PhCH<sub>2</sub>MgBr (benzylmagnesium bromide)"
+  ]
+ },
+ {
+  "paper": "CA2 AY21/22",
+  "q": "A3",
+  "lex": [
+   "haloform"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC(=O)c1ccccc1"
+    ],
+    "above": "NaOH",
+    "below": "Br<sub>2</sub> (excess)",
+    "p": [
+     "O=C([O-])c1ccccc1.[Na+]",
+     "BrC(Br)Br"
+    ]
+   }
+  },
+  "prompt": "Fill in the box.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Haloform reaction. In base the CH<sub>3</sub> is brominated three times (each Br makes the next H more acidic). Hydroxide then adds to the C=O and expels CBr<sub>3</sub><sup>−</sup>, which takes a proton to become bromoform. The organic product is sodium benzoate.</p>",
+  "key": "The key draws sodium benzoate only.",
+  "rubric": [
+   "Sodium benzoate (PhCO<sub>2</sub><sup>−</sup> Na<sup>+</sup>); CHBr<sub>3</sub> is the by-product"
+  ]
+ },
+ {
+  "paper": "CA2 AY21/22",
+  "q": "A4",
+  "lex": [
+   "baeyer-villiger"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC(C)C(C)=O"
+    ],
+    "above": "<i>m</i>CPBA",
+    "p": [
+     "CC(=O)OC(C)C"
+    ]
+   }
+  },
+  "prompt": "Fill in the box.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Baeyer–Villiger: O goes in next to the C=O on the side of the group that migrates better. Secondary (isopropyl) beats methyl, so the product is isopropyl acetate, not methyl isobutyrate.</p>",
+  "rubric": [
+   "Isopropyl acetate: O inserted on the isopropyl side"
+  ]
+ },
+ {
+  "paper": "CA2 AY21/22",
+  "q": "A5 box 1",
+  "lex": [
+   "dieckmann"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "COC(=O)CCCCCC(=O)OC"
+    ],
+    "above": "1) NaOMe",
+    "below": "2) H<sub>3</sub>O<sup>+</sup>",
+    "p": [
+     "COC(=O)C1CCCCC1=O"
+    ]
+   }
+  },
+  "prompt": "Fill in the box (first step of a four-step sequence).<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Dieckmann condensation. The enolate α to one ester attacks the other ester's C=O; MeO⁻ leaves. A 1,7-diester gives a six-membered ring: methyl 2-oxocyclohexane-1-carboxylate. The doubly activated CH is deprotonated by the base, which drives the reaction; acid work-up returns the neutral β-keto ester.</p>",
+  "rubric": [
+   "Six-membered cyclic β-keto ester (CO<sub>2</sub>Me next to the ring C=O)"
+  ]
+ },
+ {
+  "paper": "CA2 AY21/22",
+  "q": "A5 boxes 2–3",
+  "lex": [
+   "enolate-alkylation",
+   "decarboxylation"
+  ],
+  "schemes": {
+   "b": {
+    "r": [
+     "COC(=O)C1CCCCC1=O"
+    ],
+    "above": "1) NaOMe",
+    "below": "2) CH<sub>3</sub>CH<sub>2</sub>I",
+    "p": [
+     "CCC1(C(=O)OC)CCCCC1=O"
+    ]
+   },
+   "c": {
+    "r": [
+     "CCC1(C(=O)OC)CCCCC1=O"
+    ],
+    "above": "1) NaOH (aq)",
+    "below": "2) H<sub>3</sub>O<sup>+</sup>, heat",
+    "p": [
+     "CCC1CCCCC1=O"
+    ]
+   }
+  },
+  "prompt": "Fill in both boxes.<x-scheme e=\"@b\" hide=\"p\"></x-scheme><x-scheme e=\"@c\" hide=\"r p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@b\"></x-scheme><x-scheme e=\"@c\"></x-scheme><p>NaOMe removes the H between the two C=O groups (pKa about 11) and the enolate is ethylated there, making a quaternary carbon. NaOH hydrolyses the ester; the β-keto acid loses CO<sub>2</sub> on heating through a six-membered cyclic transition state. The product is 2-ethylcyclohexanone.</p>",
+  "rubric": [
+   "Ethyl on the carbon between the ketone and the ester",
+   "2-Ethylcyclohexanone after hydrolysis and decarboxylation"
+  ]
+ },
+ {
+  "paper": "CA2 AY21/22",
+  "q": "A5 box 4",
+  "lex": [
+   "wolff-kishner"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CCC1CCCCC1=O"
+    ],
+    "above": "1) NH<sub>2</sub>NH<sub>2</sub>",
+    "below": "2) KOH, heat",
+    "p": [
+     "CCC1CCCCC1"
+    ]
+   }
+  },
+  "prompt": "Fill in the box.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Wolff–Kishner: the hydrazone loses N<sub>2</sub> in hot base and C=O becomes CH<sub>2</sub>. Ethylcyclohexane.</p>",
+  "rubric": [
+   "Ethylcyclohexane (C=O → CH<sub>2</sub>)"
+  ]
+ },
+ {
+  "paper": "CA2 AY21/22",
+  "q": "A6",
+  "lex": [
+   "mannich",
+   "imine"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "C=O",
+     "C1COCCN1"
+    ],
+    "above": "H<sup>+</sup>",
+    "p": [
+     "C=[N+]1CCOCC1"
+    ]
+   },
+   "b": {
+    "r": [
+     "C=[N+]1CCOCC1",
+     "CC(C)=O"
+    ],
+    "above": "",
+    "p": [
+     "CC(=O)CCN1CCOCC1"
+    ]
+   }
+  },
+  "prompt": "Fill in both boxes: the intermediate, then the product with acetone.<x-scheme e=\"@a\" hide=\"p\"></x-scheme><x-scheme e=\"@b\" hide=\"r0 p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><x-scheme e=\"@b\"></x-scheme><p>Mannich reaction. Morpholine (a secondary amine) and formaldehyde condense in acid to the iminium ion CH<sub>2</sub>=N<sup>+</sup>. The enol of acetone attacks the iminium carbon, giving the β-amino ketone 4-morpholinobutan-2-one.</p>",
+  "rubric": [
+   "Iminium CH<sub>2</sub>=N<sup>+</sup> of morpholine",
+   "β-Amino ketone: CH<sub>3</sub>COCH<sub>2</sub>CH<sub>2</sub>–N(morpholine)"
+  ]
+ },
+ {
+  "paper": "CA2 AY21/22",
+  "q": "B(i)",
+  "lex": [
+   "kinetic-enolate",
+   "enolate-alkylation"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CCCC(=O)C(C)C"
+    ],
+    "above": "1) LDA, THF",
+    "below": "2) <i>n</i>-PrBr",
+    "p": [
+     "CCCC(CC)C(=O)C(C)C"
+    ]
+   }
+  },
+  "prompt": "Fill in the box.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>LDA is bulky and strong and works at low temperature, so it removes the more accessible α-H: on the CH<sub>2</sub> of the propyl side, not the CH of the isopropyl side. The enolate is propylated there.</p>",
+  "rubric": [
+   "Propyl added on the CH<sub>2</sub> side (not the isopropyl CH)"
+  ]
+ },
+ {
+  "paper": "CA2 AY21/22",
+  "q": "B(ii)",
+  "lex": [
+   "kinetic-enolate",
+   "thermodynamic-enolate"
+  ],
+  "prompt": "In the reaction of 2-methylhexan-3-one with 1) LDA, THF; 2) <i>n</i>-PrBr, what kind of enolate intermediate is formed?<x-mols s=\"CCCC(=O)C(C)C\" c=\"2-methylhexan-3-one\"></x-mols>",
+  "answer": "<p><b>The kinetic enolate</b>: the less substituted one, formed fastest. LDA is a strong, hindered base and deprotonation at low temperature is irreversible, so the enolate does not equilibrate to the more substituted (thermodynamic) one.</p>",
+  "rubric": [
+   "Kinetic enolate"
+  ]
+ },
+ {
+  "paper": "CA2 AY21/22",
+  "q": "B(iii)",
+  "lex": [
+   "kinetic-enolate",
+   "enolate-alkylation"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CCCC(=O)C(C)C"
+    ],
+    "above": "1) LDA, THF",
+    "below": "2) <i>n</i>-PrBr",
+    "p": [
+     "CCCC(CC)C(=O)C(C)C"
+    ]
+   }
+  },
+  "prompt": "Write the arrow-pushing mechanism for this reaction.<x-scheme e=\"@a\"></x-scheme>",
+  "answer": "<p><b>Step 1, deprotonation.</b> Arrow from the N lone pair of (<i>i</i>-Pr)<sub>2</sub>N<sup>−</sup> to the α-H on the CH<sub>2</sub>; arrow from that C–H bond to make C=C; arrow from C=O onto O. The lithium enolate forms (O<sup>−</sup> Li<sup>+</sup>, C=C toward the propyl side).</p><x-mols s=\"CCC=C([O-])C(C)C\" c=\"kinetic enolate\"></x-mols><p><b>Step 2, S<sub>N</sub>2 alkylation.</b> Arrow from the O<sup>−</sup> lone pair back to reform C=O; arrow from the C=C to the CH<sub>2</sub> of <i>n</i>-PrBr; arrow from the C–Br bond onto Br, which leaves.</p>",
+  "rubric": [
+   "Amide base takes the α-H from the CH<sub>2</sub> side (three arrows to the enolate)",
+   "Enolate drawn (O<sup>−</sup>, C=C on the less substituted side)",
+   "Enolate carbon attacks CH<sub>2</sub>–Br with Br<sup>−</sup> leaving"
+  ]
+ },
+ {
+  "paper": "CA2 AY21/22",
+  "q": "C(i)",
+  "lex": [
+   "pka-ladder"
+  ],
+  "prompt": "Rank the indicated protons in order of <b>decreasing</b> pKa. A: the OH. B: the ring CH<sub>2</sub> between the two ring C=O groups. C: the ring CH<sub>2</sub> next to only one C=O. D: a ring CH<sub>2</sub> next to no functional group. E: the CO<sub>2</sub>H.<x-mols s=\"O=C1CC(=O)CC2CCC3C(CC(O)C4CC(C(=O)O)CC34)C12\" c=\"\"></x-mols>",
+  "answer": "<p><b>D &gt; C &gt; A &gt; B &gt; E.</b></p><p>D, an alkane C–H (about 50). C, α to one ketone (about 19–20). A, an alcohol O–H (about 16–18). B, between two C=O groups (about 9 for an open-chain β-diketone; cyclic 1,3-diones are near 5): the anion spreads over both oxygens. E, the carboxylic acid (about 4–5).</p>",
+  "key": "The key gives D &gt; C &gt; A &gt; B &gt; E and also accepted D &gt; C &gt; B &gt; A &gt; E.",
+  "rubric": [
+   "D highest (alkane C–H)",
+   "C next (α to one C=O), then A (alcohol)",
+   "B (β-dicarbonyl) above E (CO<sub>2</sub>H), E lowest"
+  ],
+  "textbook": {
+   "says": "Only the first order fits the pKa values: the second puts the β-diketone H (about 9) above the alcohol O–H (16–18). Write the first; both scored.",
+   "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): acidity (pKa) of C–H and O–H acids. Standard account; chapter and page not checked, as neither book is in Sources."
+  }
+ },
+ {
+  "paper": "CA2 AY21/22",
+  "q": "C(ii)",
+  "lex": [
+   "claisen"
+  ],
+  "prompt": "Which of these esters cannot undergo a Claisen condensation, and why?<x-mols s=\"CCOC(=O)C(C)(C)C CCC(=O)OC(C)(C)C\" c=\"ethyl pivalate|<i>tert</i>-butyl propanoate\"></x-mols>",
+  "answer": "<p><b>Ethyl pivalate</b> (ethyl 2,2-dimethylpropanoate). Its α-carbon is quaternary: there is no α-H, so it cannot form an enolate and cannot act as the nucleophilic partner. <i>tert</i>-Butyl propanoate has two α-H on its CH<sub>2</sub>; the bulky <i>t</i>-Bu is on the oxygen side, not the α-carbon.</p>",
+  "rubric": [
+   "Ethyl pivalate (the ester with the C(CH<sub>3</sub>)<sub>3</sub> on the C=O)",
+   "No α-H, so no enolate"
+  ]
+ }
+]

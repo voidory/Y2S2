@@ -1,0 +1,336 @@
+[
+ {
+  "paper": "CA2 AY23/24",
+  "q": "1 box 1–2",
+  "lex": [
+   "li-halogen-exchange",
+   "grignard-co2"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "Brc1ccccc1"
+    ],
+    "above": "<i>t</i>-BuLi",
+    "below": "THF, −78 °C",
+    "p": [
+     "[Li]c1ccccc1"
+    ]
+   },
+   "b": {
+    "r": [
+     "[Li]c1ccccc1"
+    ],
+    "above": "1) CO<sub>2</sub>",
+    "below": "2) acid work-up",
+    "p": [
+     "O=C(O)c1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Draw the major product in each box.<x-scheme e=\"@a\" hide=\"p\"></x-scheme><x-scheme e=\"@b\" hide=\"r p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><x-scheme e=\"@b\"></x-scheme><p>Lithium–halogen exchange runs toward the more stable carbanion: the sp<sup>2</sup> aryl anion over the tertiary alkyl one, giving phenyllithium (and <i>t</i>-BuBr). Phenyllithium adds to CO<sub>2</sub>; acid work-up protonates the carboxylate: benzoic acid.</p>",
+  "key": "This paper's key is an unofficial handwritten script.",
+  "rubric": [
+   "PhLi",
+   "Benzoic acid"
+  ]
+ },
+ {
+  "paper": "CA2 AY23/24",
+  "q": "1 box 3",
+  "lex": [
+   "beckmann"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CCC1CCCCC1=O"
+    ],
+    "above": "1) NH<sub>2</sub>OH",
+    "below": "2) H<sub>2</sub>SO<sub>4</sub>",
+    "p": [
+     "CCC1CCCCC(=O)N1"
+    ]
+   }
+  },
+  "prompt": "Draw the major product.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Beckmann rearrangement: the group anti to the oxime OH migrates to N. The oxime forms with OH anti to the more substituted ring carbon (the CH bearing the ethyl), so that carbon moves onto N. The ring grows by one: a seven-membered lactam with the ethyl on the carbon next to N.</p>",
+  "rubric": [
+   "Seven-membered lactam (caprolactam)",
+   "N next to the ethyl-bearing carbon"
+  ]
+ },
+ {
+  "paper": "CA2 AY23/24",
+  "q": "1 box 4",
+  "lex": [
+   "alpha-halogenation-acid"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CCC1CCCCC1=O"
+    ],
+    "above": "Cl<sub>2</sub> (1 equiv)",
+    "below": "H<sub>3</sub>O<sup>+</sup>",
+    "p": [
+     "CCC1(Cl)CCCCC1=O"
+    ]
+   }
+  },
+  "prompt": "Draw the major product.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Acid-catalysed: through the enol, and the more substituted enol (C=C toward the ethyl-bearing carbon) is favoured. Cl ends up on that carbon: 2-chloro-2-ethylcyclohexanone.</p>",
+  "rubric": [
+   "Cl on the ethyl-bearing α-carbon"
+  ]
+ },
+ {
+  "paper": "CA2 AY23/24",
+  "q": "1 box 5",
+  "lex": [
+   "intramolecular-aldol"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "O=CCCCCC=O"
+    ],
+    "above": "NaOH, heat",
+    "below": "−H<sub>2</sub>O",
+    "p": [
+     "O=CC1=CCCC1"
+    ]
+   }
+  },
+  "prompt": "What starting material gives this product?<x-scheme e=\"@a\" hide=\"r\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Work back from the enal. The C=C was made by dehydrating an aldol, so the ring carbon at the far end of the C=C was a C=O (an aldehyde), and the carbon carrying the CHO was its enolate partner. Opening that bond gives a six-carbon chain with a CHO at each end: hexanedial. Its intramolecular aldol forms the five-membered ring.</p>",
+  "rubric": [
+   "Hexanedial (OHC(CH<sub>2</sub>)<sub>4</sub>CHO)"
+  ]
+ },
+ {
+  "paper": "CA2 AY23/24",
+  "q": "1 box 6",
+  "lex": [
+   "cyanide-conjugate",
+   "hard-soft-addition"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "O=CC1=CCCC1"
+    ],
+    "above": "NaCN",
+    "below": "H<sub>2</sub>O",
+    "p": [
+     "N#CC(O)C1=CCCC1"
+    ]
+   }
+  },
+  "prompt": "Draw the major product.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>An aldehyde C=O is very electrophilic, and cyanide adds there directly (1,2) to give the cyanohydrin. With enones the course shows cyanide adding 1,4 instead.</p><x-mols s=\"N#CC1CCCC1C=O\" c=\"the script's 1,4 product\"></x-mols>",
+  "key": "The handwritten script draws the 1,4 adduct, 2-formylcyclopentane-1-carbonitrile. It is unofficial.",
+  "flag": "Not settled for this course. Qiao's map shows cyanide adding 1,4 to an enone; nothing in the notes covers an enal. The textbook answer for an enal is 1,2, and the lexicon entry follows it. If the lecturer's marking matches the script, 1,4 scores instead.",
+  "rubric": [
+   "Cyanohydrin: CN and OH on the former CHO carbon, ring C=C kept"
+  ],
+  "basis": {
+   "kind": "textbook",
+   "ref": "nucleophiles, cyanide included, add 1,2 to α,β-unsaturated aldehydes. Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): conjugate against direct addition. Standard account; chapter and page not checked, as neither book is in Sources. The course shows cyanide adding 1,4 only to an enone (Qiao's reaction map)"
+  }
+ },
+ {
+  "paper": "CA2 AY23/24",
+  "q": "1 box 7",
+  "lex": [
+   "dieckmann"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CCOC(=O)CCc1ccccc1C(=O)OCC"
+    ],
+    "above": "1) NaOEt, EtOH",
+    "below": "2) H<sub>3</sub>O<sup>+</sup>",
+    "p": [
+     "CCOC(=O)C1Cc2ccccc2C1=O"
+    ]
+   }
+  },
+  "prompt": "Draw the major product.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Dieckmann. Only the propanoate has α-H (the aryl ester has none), so its enolate attacks the aryl ester's C=O and EtO⁻ leaves. The new ring is five-membered: ethyl 1-oxoindane-2-carboxylate (an indanone).</p>",
+  "rubric": [
+   "Five-membered ring fused to the benzene (1-indanone)",
+   "CO<sub>2</sub>Et on the carbon next to the ketone"
+  ]
+ },
+ {
+  "paper": "CA2 AY23/24",
+  "q": "1 box 8",
+  "lex": [
+   "robinson"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "C=CC(C)=O",
+     "O=C1CCCC1"
+    ],
+    "above": "NaOH",
+    "below": "H<sub>2</sub>O",
+    "p": [
+     "O=C1C=C2CCCC2CC1"
+    ]
+   }
+  },
+  "prompt": "Draw the major product.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Robinson annulation. The cyclopentanone enolate adds 1,4 to methyl vinyl ketone (Michael). The CH<sub>3</sub> of the new methyl ketone then forms an enolate and attacks the ring C=O (intramolecular aldol), and dehydration gives a cyclohexenone fused to the five-membered ring.</p>",
+  "rubric": [
+   "Bicyclic enone: new six-membered ring fused to the cyclopentane",
+   "C=C at the ring fusion carbon, conjugated with the C=O"
+  ]
+ },
+ {
+  "paper": "CA2 AY23/24",
+  "q": "1 box 9",
+  "lex": [
+   "nucleophilic-epoxidation"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "O=C1C=C2CCCC2CC1"
+    ],
+    "above": "NaOOH",
+    "p": [
+     "O=C1CCC2CCCC23OC13"
+    ]
+   }
+  },
+  "prompt": "Draw the major product.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Nucleophilic epoxidation. HOO<sup>−</sup> adds 1,4 to the β-carbon (the ring-fusion carbon); the enolate then closes the epoxide by displacing HO<sup>−</sup> from the O–O bond. The C=O stays. An electron-poor C=C like this one needs a nucleophilic oxidant; <i>m</i>CPBA would prefer an electron-rich alkene.</p>",
+  "rubric": [
+   "Epoxide across the former C=C (α,β-epoxy ketone)",
+   "C=O kept"
+  ]
+ },
+ {
+  "paper": "CA2 AY23/24",
+  "q": "1 box 10",
+  "lex": [
+   "baeyer-villiger"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "O=C1CC2CCCCC12"
+    ],
+    "above": "<i>m</i>CPBA",
+    "p": [
+     "O=C1CC2CCCCC2O1"
+    ]
+   }
+  },
+  "prompt": "Draw the major product.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Baeyer–Villiger. The ring-fusion CH (secondary) migrates in preference to the CH<sub>2</sub> (primary), so O is inserted between the C=O and the fusion carbon. The four-membered ketone becomes a five-membered lactone (γ-butyrolactone) fused to the cyclohexane, and the fusion keeps its configuration.</p>",
+  "rubric": [
+   "Five-membered lactone",
+   "O on the ring-fusion carbon (not on the CH<sub>2</sub> side)"
+  ]
+ },
+ {
+  "paper": "CA2 AY23/24",
+  "q": "2a",
+  "lex": [
+   "pka-ladder"
+  ],
+  "prompt": "Rank in order of <b>decreasing</b> pKa for the α-H shown in bold: the acetyl CH<sub>3</sub> of the amide, the ketone and the ester, and the central CH<sub>2</sub> of the diketone.<x-mols s=\"CCNC(C)=O CC(C)=O CC(=O)CC(C)=O CCOC(C)=O\" c=\"<i>N</i>-ethylacetamide|acetone|pentane-2,4-dione (central CH<sub>2</sub>)|ethyl acetate\"></x-mols>",
+  "answer": "<p><b>Amide &gt; ester &gt; ketone &gt; β-diketone</b> (highest pKa first).</p><p>The α-H is more acidic the better the C=O can take the negative charge of the enolate. In an amide the N lone pair already feeds the C=O strongly (α-H pKa about 30), in an ester the OR does so less (about 25), and a ketone has no such donor (about 19–20). With two C=O groups the charge spreads over both (about 9).</p>",
+  "rubric": [
+   "Amide highest, then ester",
+   "Ketone, then β-diketone lowest"
+  ]
+ },
+ {
+  "paper": "CA2 AY23/24",
+  "q": "2b",
+  "lex": [
+   "base-vs-nucleophile",
+   "enamine"
+  ],
+  "prompt": "Rank in order of <b>increasing</b> nucleophilicity.<x-mols s=\"C=C(C)C C=C(C)O C=C(C)[O-] C=C(C)N\" c=\"alkene|enol|enolate|enamine\"></x-mols>",
+  "answer": "<p><b>Alkene &lt; enol &lt; enamine &lt; enolate.</b></p><p>The more electron density the substituent pushes into the C=C, the more nucleophilic the terminal carbon. An alkene has no donor. In an enol, O donates but is electronegative. N is less electronegative than O and donates better, so an enamine beats an enol. A full negative charge on O (the enolate) donates best of all.</p>",
+  "rubric": [
+   "Alkene weakest, enolate strongest",
+   "Enol &lt; enamine (N donates better than OH)"
+  ]
+ },
+ {
+  "paper": "CA2 AY23/24",
+  "q": "3a",
+  "lex": [
+   "acetoacetic-ester",
+   "michael",
+   "decarboxylation"
+  ],
+  "schemes": {
+   "m": {
+    "r": [
+     "CCOC(=O)CC(C)=O",
+     "C=CC(C)=O"
+    ],
+    "above": "NaOEt (catalytic), EtOH",
+    "p": [
+     "CCOC(=O)C(CCC(C)=O)C(C)=O"
+    ]
+   },
+   "d": {
+    "r": [
+     "CCOC(=O)C(CCC(C)=O)C(C)=O"
+    ],
+    "above": "1) NaOH",
+    "below": "2) H<sub>3</sub>O<sup>+</sup>, heat",
+    "p": [
+     "CC(=O)CCCC(C)=O"
+    ]
+   }
+  },
+  "prompt": "Give the retrosynthesis of the target from ethyl acetoacetate, with reaction conditions. No mechanisms.<x-mols s=\"CC(=O)CCCC(C)=O CCOC(=O)CC(C)=O\" c=\"target: heptane-2,6-dione|from ethyl acetoacetate\"></x-mols>",
+  "answer": "<p><b>Retrosynthesis.</b> The target is a 1,5-dione: the two C=O carbons are four bonds apart. That is the Michael pattern. Disconnect C3–C4: an acetone enolate synthon (CH<sub>3</sub>COCH<sub>2</sub><sup>−</sup>) and a +CH<sub>2</sub>CH<sub>2</sub>COCH<sub>3</sub> synthon. Their equivalents are ethyl acetoacetate (the ester makes the CH<sub>2</sub> acidic and comes off later) and methyl vinyl ketone.</p><p><b>Synthesis.</b></p><x-scheme e=\"@m\"></x-scheme><x-scheme e=\"@d\"></x-scheme><p>Hydrolysis gives the β-keto acid, which loses CO<sub>2</sub> on heating.</p>",
+  "key": "The script gives this route: Michael addition to methyl vinyl ketone, then NaOH; H<sub>3</sub>O<sup>+</sup>, heat.",
+  "flag": "Keep the Michael step mild (catalytic base, no heating). With more base and heat the 1,5-dicarbonyl adduct can go on to an intramolecular aldol (a Robinson annulation) and give a cyclohexenone instead.",
+  "rubric": [
+   "Identify the 1,5-dione: Michael disconnection",
+   "Ethyl acetoacetate + methyl vinyl ketone, base",
+   "Ester hydrolysis, then decarboxylation on heating"
+  ]
+ },
+ {
+  "paper": "CA2 AY23/24",
+  "q": "3b",
+  "lex": [
+   "henry"
+  ],
+  "schemes": {
+   "h": {
+    "r": [
+     "CCC[N+](=O)[O-]",
+     "O=Cc1ccccc1"
+    ],
+    "above": "NaOH",
+    "below": "H<sub>2</sub>O",
+    "p": [
+     "CCC([N+](=O)[O-])C(O)c1ccccc1"
+    ]
+   }
+  },
+  "prompt": "The α-hydroxy ketone can be made from the β-hydroxy nitro compound. Give the retrosynthesis of the β-hydroxy nitro compound, with conditions.<x-mols s=\"CCC(=O)C(O)c1ccccc1 CCC([N+](=O)[O-])C(O)c1ccccc1\" c=\"α-hydroxy ketone|β-hydroxy nitro compound\"></x-mols>",
+  "answer": "<p><b>Retrosynthesis.</b> A β-hydroxy nitro compound is a Henry (nitro-aldol) product. Disconnect the C–C bond between the CH(NO<sub>2</sub>) and the CH(OH): a nitronate synthon (from 1-nitropropane) and a +CH(OH)Ph synthon (benzaldehyde).</p><p><b>Synthesis.</b></p><x-scheme e=\"@h\"></x-scheme><p>The nitro group makes its α-H acidic (pKa about 10), so hydroxide forms the nitronate, which adds to the aldehyde like an enolate.</p>",
+  "rubric": [
+   "Disconnect C(NO<sub>2</sub>)–C(OH) (Henry)",
+   "1-Nitropropane + benzaldehyde",
+   "Base (NaOH)"
+  ]
+ }
+]

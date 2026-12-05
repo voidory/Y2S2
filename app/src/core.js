@@ -6,7 +6,7 @@
 
 import { TEX_MACROS } from './gen.js';
 import { movesMastery } from './model.js';
-import { BUNDLED_PACKS, mergePacks, store } from './store.js';
+import { BUNDLED_PACKS, issueState, mergePacks, store, unparked } from './store.js';
 import { detect } from './detect.js';
 import { fixOf } from './plan.js';
 
@@ -16,7 +16,7 @@ export const stage = $('stage');
 export const read = $('read');
 export const dock = $('dock');
 // Loaded content, replaced by loadContent (pages read app.content, never a copy).
-export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {} }, lexById: new Map() };
+export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {}, schemes: {}, issues: [] }, lexById: new Map(), allItems: [] };
 export const ui = { page: 'practise', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null };
 // Set by main.js and home.js, so that modules loaded earlier can call them without an import cycle.
 export const hooks = { route: () => {}, homeSpec: () => null };
@@ -47,12 +47,20 @@ export const KIND = { computation: 'Computation', data: 'Data to model', derivat
 
 const molHTML = smi => app.content.molecules[smi] || `<code class="smiles">${esc(smi)}</code>`;
 const UNKNOWN = '<span class="unknown" role="img" aria-label="unknown">?</span>';
+// hide: 'p' products, 'a' reagents above the arrow, 'r' all reactants, 'r1' (etc.) one reactant by index.
+// hide: one or more of p (products), a (reagents above the arrow), r (all reactants), r0/r1 (one reactant),
+// separated by spaces ("r p" for a box on both sides of a chain step).
 export function schemeHTML(e, { hide = '', main = false } = {}) {
-  const side = list => (list.length ? list.map(molHTML).join('<span class="plus">+</span>') : '');
+  const H = new Set(hide.split(/\s+/).filter(Boolean));
+  const side = (list, which) => (list.length ? list.map((s, i) => (H.has(which) || H.has(`${which}${i}`) ? UNKNOWN : molHTML(s))).join('<span class="plus">+</span>') : '');
   const r = main ? e.r.slice(0, 1) : e.r, p = main ? e.p.slice(0, 1) : e.p;
-  return `<figure class="scheme"><span class="side">${side(r)}</span>
-    <span class="arrow"><span class="above">${hide === 'a' ? UNKNOWN : e.above || ''}</span><span class="shaft"></span></span>
-    <span class="side">${hide === 'p' ? UNKNOWN : side(p)}</span></figure>`;
+  return `<figure class="scheme"><span class="side">${side(r, 'r')}</span>
+    <span class="arrow"><span class="above">${H.has('a') ? UNKNOWN : e.above || ''}</span><span class="shaft"></span>${e.below ? `<span class="below">${e.below}</span>` : ''}</span>
+    <span class="side">${H.has('p') ? UNKNOWN : side(p, 'p')}</span></figure>`;
+}
+// A row of molecules with optional captions: <x-mols s="smiles smiles" c="cap|cap"></x-mols>.
+export function molsHTML(smiles, caps = []) {
+  return `<figure class="mols">${smiles.map((s, i) => `<span class="m">${molHTML(s)}${caps[i] ? `<small>${caps[i]}</small>` : ''}</span>`).join('')}</figure>`;
 }
 // Maths: $...$ inline and $$...$$ display, typeset by KaTeX (inlined in the built page).
 function math(s) {
@@ -66,17 +74,25 @@ function math(s) {
 export function rich(s) {
   if (!s) return '';
   return math(String(s)).replace(/<x-scheme e="([^"]+)"((?: \w+="[^"]*")*)><\/x-scheme>/g, (m, id, attrs) => {
-    const e = app.lexById.get(id);
+    // Lexicon entries first; past-paper packs carry their own reactions in `schemes`.
+    const e = app.lexById.get(id) || app.content.schemes?.[id];
     if (!e || !e.r) return '';
-    return schemeHTML(e, { hide: (attrs.match(/hide="(\w*)"/) || [])[1] || '', main: /main="1"/.test(attrs) });
-  });
+    return schemeHTML(e, { hide: (attrs.match(/hide="([\w ]*)"/) || [])[1] || '', main: /main="1"/.test(attrs) });
+  }).replace(/<x-mols s="([^"]+)"(?: c="([^"]*)")?><\/x-mols>/g, (m, smi, caps) => molsHTML(smi.split(' '), caps ? caps.split('|') : []));
 }
 export function differsHTML(e) {
   if (!e?.differs) return '';
   return `<section class="differs"><h3><span class="neq" aria-hidden="true">≠</span>Course and textbook differ</h3>${e.differs.map(d => `<dl>
     <div><dt>Course</dt><dd>${d.course} <small>${esc(d.source)}, ${BASIS[d.basis] || esc(d.basis)}</small></dd></div>
-    <div><dt>Textbook</dt><dd>${d.textbook}</dd></div>
+    <div><dt>Textbook</dt><dd>${d.textbook} <small>${d.ref}</small></dd></div>
     <div><dt>Write</dt><dd>${d.use}</dd></div></dl>`).join('')}</section>`;
+}
+// Where the course teaches an entry, and the claims in it that the notes don't make (labelled; never marked as answers).
+const ENTRY_BASIS = { key: 'not in the notes; rests on a lecturer’s answer key', textbook: 'not in the notes and not examined; textbook only' };
+export const taughtHTML = e => (e?.taught ? `<p class="taught"><b>Taught:</b> ${e.taught}${e.basis ? ` <span class="basis">(${ENTRY_BASIS[e.basis] || esc(e.basis)})</span>` : ''}</p>` : '');
+export function beyondHTML(e) {
+  if (!e?.beyond?.length) return '';
+  return `<section class="beyond"><h3>Beyond the notes</h3><ul>${e.beyond.map(b => `<li>${b.says} <small>${b.kind === 'textbook' ? `Textbook: ${b.ref}` : 'Claude-written reasoning or example; not in the notes.'}</small></li>`).join('')}</ul></section>`;
 }
 export const checkHTML = e => (e?.check ? `<section class="unsettled"><h3><span class="qm" aria-hidden="true">?</span>Not settled</h3><p>${e.check}</p></section>` : '');
 export const neqBadge = e => (e?.differs ? '<span class="neq-badge" title="Course and textbook differ"><span class="neq" aria-hidden="true">≠</span>Course ≠ textbook</span>' : '');
@@ -93,6 +109,12 @@ export async function loadContent() {
   }
   app.content = mergePacks([...app.bundled, ...store.packs]);
   app.lexById = new Map(app.content.lexicon.map(e => [e.id, e]));
+  app.allItems = app.content.items;
+  applyParking();
+}
+// Items tied to an unsettled issue (Resolve page) are left out of everything that practises.
+export function applyParking() {
+  app.content.items = unparked(app.allItems, app.content.issues, store.progress.decisions);
 }
 export const currentModule = () => app.content.modules.find(m => m.code === store.prefs.module) || app.content.modules[0];
 export const modOf = code => app.content.modules.find(m => m.code === code);
@@ -177,9 +199,10 @@ export const when = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric
 export const PAGES = ['practise', 'atlas', 'forms', 'stats', 'log'];
 export function nav() {
   const cur = { session: 'practise', chunk: 'practise' }[ui.page] || ui.page;
-  const n = findings().flags.length, un = store.unsaved();
+  const n = findings().flags.length, un = store.unsaved(), ud = store.unsavedDecisions();
+  const open = app.content.issues.filter(i => issueState(i, store.progress.decisions) === 'open').length;
   top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a><p class="nav" role="navigation" aria-label="Pages">${PAGES.map((p, i) => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>${p}${p === 'stats' && n ? `<span class="badge" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
-    <span class="right">${un > 0 ? `<a class="unsaved" href="#/files">${plural(un, 'attempt')} not saved to a file</a>` : ''}<a href="#/lexicon"${cur === 'lexicon' ? ' aria-current="page"' : ''}>lexicon</a><a href="#/files"${cur === 'files' ? ' aria-current="page"' : ''}>files</a></span>`;
+    <span class="right">${un > 0 || ud > 0 ? `<a class="unsaved" href="#/files">${[un && plural(un, 'attempt'), ud && plural(ud, 'decision')].filter(Boolean).join(' and ')} not saved to a file</a>` : ''}${app.content.issues.length ? `<a href="#/resolve"${cur === 'resolve' ? ' aria-current="page"' : ''}>resolve${open ? `<span class="badge" title="${plural(open, 'open problem')}">${open}</span>` : ''}</a>` : ''}<a href="#/lexicon"${cur === 'lexicon' ? ' aria-current="page"' : ''}>lexicon</a><a href="#/files"${cur === 'files' ? ' aria-current="page"' : ''}>files</a></span>`;
 }
 export const noContent = () => {
   stage.innerHTML = '<div class="pg"><h1>No content loaded</h1><p class="lede">Load a content pack on the Files page.</p></div>';

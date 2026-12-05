@@ -45,8 +45,11 @@
 
   /* ------------------------------------------------------------------ session pool */
   const RANK = { predict: 0, reagent: 1, rule: 1, translate: 2, disconnect: 3, route: 4 };
+  // Reactions held out by an open issue in the app (Resolve page): no questions until it is settled.
+  const PARKED = new Set((window.Y2 && window.Y2.state && window.Y2.state.parked) || []);
   function qsFor(rid) {
     const r = R[rid], lx = LX[rid], out = [];
+    if (PARKED.has(rid)) return out;
     (r.items || []).forEach((iid) => {
       const it = ITEM[iid]; if (!it) return;
       if (it.ask === 'product' && lx && lx.r && lx.r.length) out.push({ k: 'predict', r: rid, it: iid, key: 'p:' + rid });

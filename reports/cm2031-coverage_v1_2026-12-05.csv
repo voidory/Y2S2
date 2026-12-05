@@ -1,0 +1,182 @@
+paper,q,type,marks,skill,bucket,match,lexicon_ids
+CA1 AY20/21,1(1)A,predict,1,org.sn1,a_exact,exact,sn1
+CA1 AY20/21,1(1)B,predict,1,org.elimination,a_exact,exact,e2-zaitsev-hofmann
+CA1 AY20/21,1(2)C,predict,1,org.benzyne,a_exact,exact,benzyne
+CA1 AY20/21,1(3)D,predict,1,org.diazonium,a_exact,exact,diazotisation
+CA1 AY20/21,1(3)E,predict,1,org.sear,a_exact,exact,azo-coupling
+CA1 AY20/21,1(4)F,predict,1,org.alkene-addition,a_exact,exact,bromohydrin
+CA1 AY20/21,1(5)G,predict,1,org.epoxidation,a_exact,exact,henbest
+CA1 AY20/21,2(1),explain,4,org.aromaticity,b,exact,aromaticity
+CA1 AY20/21,2(2),predict,4,org.epoxide-opening,a_exact,exact,epoxide-opening-acidic epoxide-opening-basic
+CA1 AY20/21,3,propose,5,org.synthesis,b,exact,benzylic-oxidation halogenation-arene nitration sear-directing
+CA1 AY21/22,1(1)A,predict,1,org.sn1,a_exact,exact,sn1
+CA1 AY21/22,1(2)B,predict,1,org.sn2,a_exact,exact,n-alkylation
+CA1 AY21/22,1(3)C,predict,1,org.epoxidation,a_exact,exact,epoxidation
+CA1 AY21/22,1(3)D,predict,1,org.epoxide-opening,a_exact,exact,epoxide-grignard
+CA1 AY21/22,1(4)E,predict,1,org.alkene-addition,a_exact,exact,halolactonisation
+CA1 AY21/22,1(5)F,predict,1,org.sn2,a_exact,exact,sn2-inversion
+CA1 AY21/22,1(6)G,predict,1,org.sn2,a_exact,exact,mitsunobu
+CA1 AY21/22,1(7)H,predict,1,org.sear,a_exact,exact,azo-coupling
+CA1 AY21/22,2(1),explain,4,org.acid-base-rank,b,exact,heteroaromatic-basicity
+CA1 AY21/22,2(2),mechanism,3,org.snar,a_exact,exact,snar
+CA1 AY21/22,3,mechanism,5,org.benzyne,a_exact,exact,benzyne
+CA1 AY22/23,1(1)A,predict,1,org.sni,a_exact,exact,socl2-allylic
+CA1 AY22/23,1(1)B,predict,1,org.epoxidation,a_exact,exact,henbest
+CA1 AY22/23,1(2)C,predict,1,org.alkene-addition,a_exact,exact,halolactonisation
+CA1 AY22/23,1(3)D,predict,1,org.snar,a_exact,exact,snar
+CA1 AY22/23,1(4)E,predict,1,org.benzyne,a_exact,exact,benzyne
+CA1 AY22/23,1(5)F,predict,1,org.sn2,a_exact,exact,sn2-chemoselectivity
+CA1 AY22/23,2(1),explain,4,org.aromaticity,b,exact,aromaticity
+CA1 AY22/23,2(2),explain,4,org.sn2,b,exact,sn2-cyclohexane
+CA1 AY22/23,3,propose,6,org.synthesis,b,exact,anti-diol e1-dehydration epoxidation oxymercuration
+CA1 AY23/24,1(1)A,predict,1,org.sn2,a_exact,exact,n-alkylation
+CA1 AY23/24,1(2)B,predict,1,org.sn2,a_exact,exact,tosylation
+CA1 AY23/24,1(2)C,predict,1,org.sn2,a_exact,exact,sn2-inversion
+CA1 AY23/24,1(3)D,predict,1,org.snar,a_exact,exact,snar
+CA1 AY23/24,1(4)E,predict,1,org.diazonium,a_exact,exact,diazotisation
+CA1 AY23/24,1(4)F,predict,1,org.diazonium,a_exact,exact,balz-schiemann
+CA1 AY23/24,2(1),explain,4,org.acid-base-rank,b,exact,base-vs-nucleophile
+CA1 AY23/24,2(2),explain,4,org.aromaticity,b,exact,aromaticity
+CA1 AY23/24,3,propose,6,org.synthesis,b,exact,e1-dehydration e2-zaitsev-hofmann epoxidation epoxide-opening-basic sn2-cyanide
+CA1 AY24/25,1(1)A,predict,1,org.elimination,a_exact,exact,e2-antiperiplanar
+CA1 AY24/25,1(1)B,predict,1,org.epoxidation,a_exact,exact,epoxidation
+CA1 AY24/25,1(2)C,predict,1,org.organometallic,a_exact,exact,acetylide-formation
+CA1 AY24/25,1(2)D,predict,1,org.epoxide-opening,a_exact,exact,epoxide-opening-basic
+CA1 AY24/25,1(2)E,predict,1,org.sn2,a_exact,exact,mitsunobu
+CA1 AY24/25,1(3)F,predict,1,org.benzyne,a_exact,exact,benzyne
+CA1 AY24/25,2(1),explain,4,org.acid-base-rank,b,,
+CA1 AY24/25,2(2),mechanism,4,org.snar,a_exact,exact,smiles-rearrangement
+CA1 AY24/25,3,propose,6,org.synthesis,b,exact,nitrile-hydrolysis sn2-cyanide tosylate-sn2 tosylation
+final AY20/21,1(a) A–C,predict,6,org.oxidation,a_exact,exact,kmno4-cleavage ozonolysis-reductive
+final AY20/21,1(b) D,predict,3,org.sear,a_exact,exact,fc-alkylation
+final AY20/21,1(b) E,predict,3,org.sear,a_exact,exact,fc-acylation
+final AY20/21,1(b) F,predict,3,org.reduction,a_exact,exact,clemmensen
+final AY20/21,1(c) G,predict,3,org.snar,a_exact,exact,snar
+final AY20/21,1(d) H,predict,3,org.sn2,a_exact,exact,pbr3
+final AY20/21,1(e) I,predict,3,org.alkene-addition,a_exact,exact,bromohydrin
+final AY20/21,2(a) J,predict,3,org.organometallic,a_exact,exact,grignard-co2
+final AY20/21,2(b) K–L,predict,6,org.enolate-alkylation,a_loose,loose,acetoacetic-ester decarboxylation
+final AY20/21,2(c) M–N,predict,6,org.carbonyl-misc,a_loose,loose,reductive-amination
+final AY20/21,2(d) O,predict,3,org.carbonyl-misc,a_exact,exact,beckmann
+final AY20/21,2(e) P,predict,3,org.carbonyl-misc,a_exact,exact,wittig
+final AY20/21,2(f) Q,predict,3,org.carbonyl-misc,a_exact,exact,corey-chaykovsky grignard-carbonyl
+final AY20/21,2(g) R,predict,3,org.radical,a_exact,exact,kharasch
+final AY20/21,2(h) S,predict,3,org.protecting-group,a_exact,exact,benzyl-ether
+final AY20/21,3(a),predict,2,org.reduction,a_exact,exact,bh3-acid hydride-ladder
+final AY20/21,3(b),predict,2,org.reduction,a_exact,exact,hydride-ladder nabh4
+final AY20/21,3(c),predict,2,org.reduction,a_exact,exact,dibal hydride-ladder
+final AY20/21,3(e),predict,2,org.reduction,a_exact,exact,bulky-hydride-equatorial
+final AY20/21,3(d),predict,3,org.sn2,a_exact,exact,mitsunobu
+final AY20/21,4,propose,15,org.synthesis,b,exact,acetal acetal-hydrolysis acetal-protection acetylide-alkylation lindlar
+final AY20/21,5(a),explain,4,org.acid-base-rank,b,exact,pka-ladder
+final AY20/21,5(b),explain,4,org.acid-base-rank,b,exact,base-vs-nucleophile
+final AY20/21,6(a),mechanism,8,org.aldol-claisen,c,,
+final AY20/21,6(b),recall,2,org.enol-keto,b,,
+final AY20/21,6(c),mechanism,2,org.enol-keto,c,,
+final AY21/22,1(a) A,predict,3,org.reduction,a_exact,exact,nabh4
+final AY21/22,1(b) B,predict,3,org.reduction,a_exact,exact,bh3-acid lialh4
+final AY21/22,1(c) C–D,predict,6,org.diazonium,a_loose,loose,diazotisation sandmeyer
+final AY21/22,1(d) E,predict,3,org.oxidation,a_exact,exact,baeyer-villiger
+final AY21/22,1(e) F,predict,3,org.reduction,a_exact,exact,birch-edg
+final AY21/22,1(e) G,predict,3,org.oxidation,a_exact,exact,selective-ozonolysis
+final AY21/22,1(f) H,predict,3,org.reduction,a_exact,exact,bulky-hydride-equatorial
+final AY21/22,1(g) I–J,predict,6,org.carbonyl-misc,a_loose,loose,reductive-amination
+final AY21/22,1(h) K–L,predict,6,org.carbonyl-misc,a_loose,loose,beckmann
+final AY21/22,1(i) M,predict,3,org.aldol-claisen,a_exact,exact,crossed-aldol
+final AY21/22,1(j) N–O,predict,6,org.carbonyl-misc,a_loose,loose,wittig
+final AY21/22,1(k) P–R,predict,9,org.carbonyl-misc,a_loose,loose,dithiane dithiane-hydrolysis
+final AY21/22,1(l) S–T,predict,6,org.radical,a_exact,exact,cumene-process
+final AY21/22,2(a)i,explain,2,org.carbonyl-reactivity,b,exact,hydride-ladder
+final AY21/22,2(a)ii,explain,2,org.carbonyl-reactivity,b,loose,hydride-ladder
+final AY21/22,2(b),explain,2,org.radical,b,exact,radical-stability
+final AY21/22,2(c),explain,4,org.acid-base-rank,b,exact,pka-ladder
+final AY21/22,3,explain,8,org.oxidation,b,exact,pcc-pdc-dry pdc-wet
+final AY21/22,4,propose,10,org.synthesis,b,exact,sn2-cyanide tosylation
+final AY21/22,5,mechanism,10,org.michael-robinson,a_exact,exact,robinson
+final AY22/23,1(a) A,predict,3,org.reduction,a_exact,exact,norbornanone
+final AY22/23,1(b) B,predict,3,org.enolate-alkylation,a_exact,exact,thermodynamic-enolate
+final AY22/23,1(b) C,predict,3,org.oxidation,a_exact,exact,baeyer-villiger
+final AY22/23,1(c) D–E,predict,6,org.diazonium,a_loose,loose,balz-schiemann
+final AY22/23,1(d) F,predict,3,org.oxidation,a_exact,exact,lemieux-johnson
+final AY22/23,1(e) G,predict,3,org.reduction,a_exact,exact,birch-edg
+final AY22/23,1(f) H,predict,3,org.benzyne,a_exact,exact,benzyne
+final AY22/23,1(g) I,predict,3,org.oxidation,a_exact,exact,pinnick
+final AY22/23,1(h) J,predict,3,org.reduction,a_exact,exact,enone-reduction
+final AY22/23,1(h) K,predict,3,org.sn2,a_exact,exact,mitsunobu
+final AY22/23,1(i) L–M,predict,6,org.carbonyl-misc,a_loose,loose,corey-chaykovsky grignard-carbonyl
+final AY22/23,1(j) N–O,predict,6,org.carbonyl-misc,a_exact,exact,dithiane raney-ni
+final AY22/23,1(k) P,predict,3,org.aldol-claisen,a_exact,exact,knoevenagel
+final AY22/23,1(l) Q,predict,3,org.enolate-alkylation,a_exact,exact,nitrile-alkylation
+final AY22/23,1(m) R,predict,3,org.radical,a_exact,exact,giese
+final AY22/23,1(n) S,predict,3,org.protecting-group,a_exact,exact,benzyl-ether
+final AY22/23,1(o) T,predict,3,org.protecting-group,a_exact,exact,silyl-ether
+final AY22/23,2(a),explain,3,org.acid-base-rank,b,exact,heteroaromatic-basicity
+final AY22/23,2(b),explain,5,org.acid-base-rank,b,exact,heteroaromatic-basicity
+final AY22/23,3(a),explain,6,org.carbonyl-misc,b,exact,hwe
+final AY22/23,3(b),mechanism,6,org.carbonyl-misc,a_exact,exact,hwe
+final AY22/23,4(a),explain,5,org.protecting-group,b,exact,acetal-protection
+final AY22/23,4(b),propose,5,org.protecting-group,b,exact,acetal acetal-hydrolysis acetal-protection
+final AY22/23,5,propose,10,org.synthesis,b,exact,fc-acylation nitration nitro-reduction
+final AY23/24,1(a) A–B,predict,6,org.reduction,a_exact,exact,hydride-ladder lialh4 lialh4-acid-ester libh4
+final AY23/24,1(b) C,predict,3,org.reduction,a_exact,exact,birch-edg
+final AY23/24,1(c) D,predict,3,org.oxidation,a_exact,exact,baeyer-villiger
+final AY23/24,1(d) E–F,predict,6,org.oxidation,a_loose,loose,naio4-cleavage oso4-diol
+final AY23/24,1(e) G,predict,3,org.carbonyl-misc,a_exact,exact,reductive-amination
+final AY23/24,1(f) H,predict,3,org.snar,a_exact,exact,snar
+final AY23/24,1(g) I,predict,3,org.sni,a_exact,exact,socl2-sni
+final AY23/24,1(g) J,predict,3,org.sn2,a_exact,exact,sn2-inversion
+final AY23/24,1(h) K,predict,3,org.aldol-claisen,a_exact,exact,crossed-aldol
+final AY23/24,1(i) L,predict,3,org.aldol-claisen,a_exact,exact,intramolecular-aldol
+final AY23/24,1(i) M,predict,3,org.reduction,a_exact,exact,enone-reduction
+final AY23/24,1(i) N,predict,3,org.michael-robinson,a_exact,exact,hetero-michael
+final AY23/24,1(i) O,predict,3,org.carbonyl-misc,a_exact,exact,wolff-kishner
+final AY23/24,1(j) P,predict,3,org.carbonyl-misc,a_exact,exact,wittig
+final AY23/24,1(j) Q,predict,3,org.reduction,a_exact,exact,catalytic-hydrogenation
+final AY23/24,1(k) R,predict,3,org.radical,a_exact,exact,giese
+final AY23/24,1(l) S,predict,3,org.organometallic,a_exact,exact,acetylide-carbonyl
+final AY23/24,1(l) T,predict,3,org.reduction,a_exact,exact,dissolving-metal-alkyne
+final AY23/24,2(a),explain,5,org.acid-base-rank,b,exact,pka-ladder
+final AY23/24,2(b),explain,5,org.radical,b,exact,radical-stability
+final AY23/24,3(a),explain,4,org.aromaticity,b,exact,aromaticity
+final AY23/24,3(b),explain,6,org.aromaticity,b,exact,aromaticity
+final AY23/24,4,mechanism,10,org.sn2,a_exact,exact,mitsunobu
+final AY23/24,5,mechanism,10,org.michael-robinson,a_exact,exact,robinson
+CA2 AY21/22,A1,predict,1,org.organometallic,a_exact,exact,grignard-ester
+CA2 AY21/22,A2,predict,1,org.organometallic,a_exact,exact,epoxide-grignard
+CA2 AY21/22,A3,predict,1,org.carbonyl-misc,a_exact,exact,haloform
+CA2 AY21/22,A4,predict,1,org.oxidation,a_exact,exact,baeyer-villiger
+CA2 AY21/22,A5 box 1,predict,1,org.aldol-claisen,a_exact,exact,decarboxylation dieckmann
+CA2 AY21/22,A5 boxes 2–3,predict,2,org.enolate-alkylation,a_loose,loose,decarboxylation
+CA2 AY21/22,A5 box 4,predict,1,org.carbonyl-misc,a_exact,exact,decarboxylation wolff-kishner
+CA2 AY21/22,A6,predict,2,org.carbonyl-misc,a_exact,exact,mannich
+CA2 AY21/22,B(i),predict,1,org.enolate-alkylation,a_exact,exact,kinetic-enolate
+CA2 AY21/22,B(ii),recall,1,org.enolate-alkylation,b,exact,kinetic-enolate
+CA2 AY21/22,B(iii),mechanism,3,org.enolate-alkylation,a_exact,exact,kinetic-enolate
+CA2 AY21/22,C(i),explain,3,org.acid-base-rank,b,exact,pka-ladder
+CA2 AY21/22,C(ii),explain,2,org.aldol-claisen,b,exact,claisen
+CA2 AY22/23,a–b,predict,2,org.organometallic,a_exact,exact,acetylide-alkylation acetylide-formation
+CA2 AY22/23,c,predict,1,org.organometallic,a_exact,exact,acetylide-carbonyl
+CA2 AY22/23,d,predict,1,org.reduction,a_exact,exact,lindlar
+CA2 AY22/23,e,predict,1,org.carbonyl-misc,a_exact,exact,wolff-kishner
+CA2 AY22/23,f,predict,1,org.carbonyl-misc,a_exact,exact,beckmann
+CA2 AY22/23,g,predict,1,org.carbonyl-misc,a_exact,exact,alpha-halogenation-acid
+CA2 AY22/23,h,predict,1,org.enolate-alkylation,a_exact,exact,selenoxide-elimination
+CA2 AY22/23,i–j,predict,2,org.michael-robinson,a_exact,exact,hard-soft-addition hetero-michael michael
+CA2 AY22/23,k–l,predict,2,org.enolate-alkylation,a_exact,exact,decarboxylation malonic-ester
+CA2 AY22/23,m–n,predict,2,org.carbonyl-misc,a_exact,exact,imine
+CA2 AY22/23,o–p,predict,2,org.carbonyl-misc,a_exact,exact,mannich reductive-amination
+CA2 AY22/23,B ring A,propose,2,org.aldol-claisen,b,exact,dieckmann
+CA2 AY22/23,B ring B,propose,2,org.michael-robinson,b,exact,robinson
+CA2 AY23/24,1 box 1–2,predict,2,org.organometallic,a_exact,exact,grignard-co2 li-halogen-exchange
+CA2 AY23/24,1 box 3,predict,1,org.carbonyl-misc,a_exact,exact,beckmann
+CA2 AY23/24,1 box 4,predict,1,org.carbonyl-misc,a_exact,exact,alpha-halogenation-acid
+CA2 AY23/24,1 box 5,predict,1,org.aldol-claisen,a_exact,exact,intramolecular-aldol
+CA2 AY23/24,1 box 6,predict,1,org.michael-robinson,a_exact,exact,cyanide-conjugate hard-soft-addition
+CA2 AY23/24,1 box 7,predict,1,org.aldol-claisen,a_exact,exact,dieckmann
+CA2 AY23/24,1 box 8,predict,1,org.michael-robinson,a_exact,exact,robinson
+CA2 AY23/24,1 box 9,predict,1,org.michael-robinson,a_exact,exact,nucleophilic-epoxidation
+CA2 AY23/24,1 box 10,predict,1,org.oxidation,a_exact,exact,baeyer-villiger
+CA2 AY23/24,2a,explain,2,org.acid-base-rank,b,exact,pka-ladder
+CA2 AY23/24,2b,explain,2,org.acid-base-rank,b,exact,base-vs-nucleophile
+CA2 AY23/24,3a,propose,3,org.enolate-alkylation,b,exact,acetoacetic-ester
+CA2 AY23/24,3b,propose,3,org.aldol-claisen,b,exact,henry

@@ -1,0 +1,92 @@
+[
+ {
+  "paper": "CA1 AY22/23", "q": "1(1)A", "lex": ["socl2-sni"],
+  "schemes": {"a": {"r": ["O[C@@H]1CCCC=C1"], "above": "SOCl<sub>2</sub>", "below": "Et<sub>2</sub>O", "p": ["Cl[C@@H]1CCCC=C1"]}},
+  "prompt": "Draw product <b>A</b>. Show stereochemistry where appropriate.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>3-Chlorocyclohexene, with retention. With no added base, SOCl<sub>2</sub> forms the chlorosulfite, and Cl is delivered from the same face as the C–O bond leaves (S<sub>N</sub><i>i</i>). (<i>R</i>) stays (<i>R</i>).</p><p class=\"sm\">An allylic shift (S<sub>N</sub><i>i</i>′) would give the same compound here, because the ring is symmetric about the allyl unit.</p>",
+  "key": "The key labels it S<sub>N</sub><i>i</i> and draws Cl on the same carbon and face as the OH.",
+  "rubric": ["3-Chlorocyclohexene with retention of configuration"],
+  "checks": [
+   {"smiles": "[OH:2][C@@H:1]1CCCC=C1", "cip": {"1": "R"}},
+   {"smiles": "[Cl:2][C@@H:1]1CCCC=C1", "cip": {"1": "R"}}]
+ },
+ {
+  "paper": "CA1 AY22/23", "q": "1(1)B", "lex": ["henbest"],
+  "schemes": {"b": {"r": ["O[C@@H]1CCCC=C1"], "above": "<i>m</i>CPBA", "below": "(Henbest rule)", "p": ["O[C@@H]1CCC[C@@H]2O[C@H]12"]}},
+  "prompt": "Draw product <b>B</b>. Show relative stereochemistry.<x-scheme e=\"@b\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@b\"></x-scheme><p>The epoxide forms <i>cis</i> to the OH: the allylic OH hydrogen-bonds to the peracid and directs it to its own face.</p>",
+  "key": "The key cites CA1 AY20/21 Q1(5): the same reaction.",
+  "rubric": ["Epoxide <i>cis</i> to OH"],
+  "checks": [
+   {"smiles": "[OH:2][C@@H:1]1CCCC=C1", "cip": {"1": "R"}},
+   {"smiles": "[OH:3][C@@H:1]1CCC[C@@H]2[O:4][C@H:2]12", "rel": [[1, 3, 2, 4, "cis"]], "cip": {"1": "R"}}]
+ },
+ {
+  "paper": "CA1 AY22/23", "q": "1(2)C", "lex": ["halolactonisation"],
+  "schemes": {"c": {"r": ["C[C@H]1CCC=C[C@@H]1C(=O)O"], "above": "Br<sub>2</sub>", "below": "NaHCO<sub>3</sub>", "p": ["C[C@H]1CC[C@@H](Br)[C@@H]2OC(=O)[C@H]12"]}},
+  "prompt": "Draw product <b>C</b>. Show relative stereochemistry.<x-scheme e=\"@c\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@c\"></x-scheme><p>Bromolactonisation, as in CA1 AY21/22 Q1(4). The carboxylate opens the bromonium ion from the opposite face. Here the carboxylate sits on the carbon next to the alkene, so the ring formed is a four-membered β-lactone, <i>cis</i>-fused, with Br <i>trans</i> to the lactone O. The methyl keeps its place, <i>trans</i> to the lactone carbonyl.</p>",
+  "key": "The key draws the β-lactone. It also accepts the <i>trans</i>-dibromide (Br<sub>2</sub> addition without lactonisation).",
+  "rubric": ["β-Lactone (or the accepted dibromide)", "<i>cis</i> fusion; Br <i>trans</i> to the lactone O"],
+  "checks": [{"smiles": "[CH3:7][C@H:6]1CCC=C[C@@H:1]1[C:10](=O)O", "rel": [[1, 10, 6, 7, "trans"]]}, {"smiles": "[CH3:7][C@H:6]1CC[C@@H:3]([Br:8])[C@@H:2]2[O:9][C:10](=O)[C@H:1]12", "rel": [[1, 10, 2, 9, "cis"], [2, 9, 3, 8, "trans"], [1, 10, 6, 7, "trans"]]}],
+  "textbook": {"says": "Five-membered (γ) lactones usually form most easily. Whether the four-membered β-lactone really beats a bridged γ-lactone or the dibromide here is doubtful; the lexicon entry carries the same doubt.", "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): halolactonisation. Standard account; chapter and page not checked, as neither book is in Sources."}
+ },
+ {
+  "paper": "CA1 AY22/23", "q": "1(3)D", "lex": ["snar"],
+  "schemes": {"d": {"r": ["CC(=O)c1ccc(C(C)C)cc1Br"], "above": "NaSMe", "below": "(S<sub>N</sub>Ar)", "p": ["CSc1cc(C(C)C)ccc1C(C)=O"]}},
+  "prompt": "Draw product <b>D</b>.<x-scheme e=\"@d\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@d\"></x-scheme><p>Thiolate replaces Br at the same carbon (ipso). The acetyl group ortho to Br withdraws electrons and takes the negative charge of the Meisenheimer intermediate as an enolate, so the substitution is S<sub>N</sub>Ar.</p>",
+  "key": "The key warns that the typical wrong answer puts SMe on the ring by electrophilic substitution (S<sub>E</sub>Ar thinking).",
+  "rubric": ["SMe replaces Br ipso; nothing else changes"]
+ },
+ {
+  "paper": "CA1 AY22/23", "q": "1(4)E", "lex": ["benzyne"],
+  "schemes": {
+   "e": {"r": ["CNCCCc1cccc(Br)c1"], "above": "NaNH<sub>2</sub>", "p": ["CN1CCCc2ccccc21"]},
+   "i": {"r": ["CNCCCc1cccc(Br)c1"], "above": "NaNH<sub>2</sub>", "p": ["C[N-]CCCC1=CC=CC#C1"]}},
+  "prompt": "Draw product <b>E</b>. Give the major product if a mixture forms.<x-scheme e=\"@e\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@e\"></x-scheme><p>1-Methyl-1,2,3,4-tetrahydroquinoline. NaNH<sub>2</sub> removes the H between the chain and Br, and bromide leaves: a benzyne next to the chain. The side-chain N (as its amide anion) adds to the near end of the triple bond, closing a six-membered ring, which beats intermolecular attack by NH<sub>2</sub><sup>−</sup>.</p><x-scheme e=\"@i\"></x-scheme>",
+  "key": "The intermolecular product (NH<sub>2</sub> on the ring, side chain intact) earns 0.5.",
+  "rubric": ["Ring closure by the side-chain N onto the benzyne: tetrahydroquinoline"]
+ },
+ {
+  "paper": "CA1 AY22/23", "q": "1(5)F", "lex": ["sn2-chemoselectivity"],
+  "schemes": {"f": {"r": ["BrC/C=C(\\Br)CCBr"], "above": "NaN<sub>3</sub> (1.0 equiv)", "p": ["[N-]=[N+]=NC/C=C(\\Br)CCBr"]}},
+  "prompt": "Draw product <b>F</b>.<x-scheme e=\"@f\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@f\"></x-scheme><p>Of three C–Br bonds, only the allylic one reacts with one equivalent of azide. S<sub>N</sub>2 at an allylic carbon is fastest (the adjacent π system stabilises the transition state). A vinylic C–Br does not do S<sub>N</sub>2, and the other primary C–Br is slower. The alkene geometry is untouched.</p>",
+  "key": "The key cites AY19/20 sem 1 CA1 Q1(5) (not in Sources).",
+  "rubric": ["N<sub>3</sub> at the allylic carbon only; both other Br kept; alkene geometry kept"],
+  "checks": [
+   {"smiles": "Br[CH2:5]/[CH:2]=[C:3](\\[Br:6])CCBr", "ez": {"2,3": "Z"}},
+   {"smiles": "[N-]=[N+]=N[CH2:5]/[CH:2]=[C:3](\\[Br:6])CCBr", "ez": {"2,3": "Z"}}]
+ },
+ {
+  "paper": "CA1 AY22/23", "q": "2(1)", "lex": ["aromaticity"],
+  "prompt": "Choose all the aromatic compounds in this list and briefly explain why. (4 marks)<x-mols s=\"c1ccc2cccc2cc1 C1=CC2=CC=CC2=C1 C1=C[CH-]C=C1 c1cocn1 CB1C=NC=C1 C1=COC=CC=C1\" c=\"(1)|(2)|(3)|(4)|(5)|(6)\"></x-mols>",
+  "answer": "<p><b>Aromatic: (1) azulene, (3) the cyclopentadienide anion and (4) oxazole.</b> Each is cyclic, planar and fully conjugated with 4<i>n</i>+2 π electrons: azulene 10, cyclopentadienide 6 (two C=C plus the lone pair), oxazole 6 (C=C, C=N and one O lone pair).</p><p>Not aromatic: (2) pentalene has 8 π, (5) the azaborole has 4 π (boron contributes an empty p orbital), and (6) oxepin has 8 π. All three counts are 4<i>n</i>.</p>",
+  "rubric": ["Picks (1), (3) and (4) only", "Criteria: cyclic, planar, conjugated, 4<i>n</i>+2", "π counts: 10, 8, 6, 6, 4, 8"]
+ },
+ {
+  "paper": "CA1 AY22/23", "q": "2(2)", "lex": ["sn2-cyclohexane"],
+  "schemes": {"s": {"r": ["CC(C)(C)[C@H]1C[C@@H](Br)[C@@H](Br)CC1"], "above": "NaSMe (1.0 equiv)", "p": ["CC(C)(C)[C@H]1C[C@@H](Br)[C@H](SC)CC1"]}},
+  "prompt": "With 1.0 equivalent of NaSMe this dibromide gives a product of formula C<sub>11</sub>H<sub>21</sub>BrS. Draw the product and explain why it forms. (4 marks)<x-scheme e=\"@s\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@s\"></x-scheme><p>C<sub>11</sub>H<sub>21</sub>BrS means one Br has been replaced by SMe. The <i>tert</i>-butyl group locks the chair with itself equatorial. The Br <i>cis</i>-1,3 to it is then equatorial, and the Br <i>cis</i>-1,4 to it is axial.</p><p>S<sub>N</sub>2 needs backside attack. Behind an axial C–Br the approach along the axis is open; behind an equatorial C–Br it is blocked by the ring. So only the axial Br is displaced. The reaction inverts that carbon: SMe ends up equatorial, <i>trans</i> to <i>t</i>-Bu, and the other Br is untouched.</p>",
+  "flag": "The audit marks the chemistry here as provisional: Topic 1 plus the cycloalkane stereochemistry notes.",
+  "rubric": ["Product: one Br replaced by SMe (from the formula)", "<i>t</i>-Bu equatorial locks the chair; identifies the axial Br", "S<sub>N</sub>2 needs backside attack, possible only at the axial C–Br", "Inversion: SMe <i>trans</i> to <i>t</i>-Bu"],
+  "checks": [
+   {"smiles": "C[C:11](C)(C)[C@H:1]1C[C@@H:3]([Br:13])[C@@H:4]([Br:14])CC1", "rel": [[1, 11, 3, 13, "cis"], [1, 11, 4, 14, "cis"]]},
+   {"smiles": "C[C:11](C)(C)[C@H:1]1C[C@@H:3]([Br:13])[C@H:4]([S:14]C)CC1", "rel": [[1, 11, 3, 13, "cis"], [1, 11, 4, 14, "trans"]]}]
+ },
+ {
+  "paper": "CA1 AY22/23", "q": "3", "lex": ["oxymercuration", "e1-dehydration", "epoxidation", "epoxide-opening-basic", "anti-diol"],
+  "schemes": {
+   "s1": {"r": ["C=C1CCCCC1"], "above": "1) Hg(OAc)<sub>2</sub>, H<sub>2</sub>O", "below": "2) NaBH<sub>4</sub>", "p": ["CC1(O)CCCCC1"]},
+   "s2": {"r": ["CC1(O)CCCCC1"], "above": "H<sub>2</sub>SO<sub>4</sub>, heat", "p": ["CC1=CCCCC1"]},
+   "s3": {"r": ["CC1=CCCCC1"], "above": "<i>m</i>CPBA", "p": ["CC12CCCCC1O2"]},
+   "s4": {"r": ["CC12CCCCC1O2"], "above": "NaOH, H<sub>2</sub>O", "p": ["O[C@@]1(C)CCCC[C@@H]1O"]}},
+  "prompt": "Propose a synthesis of the target from the starting material. Show the retrosynthetic analysis first, then reagents and conditions. No mechanisms needed. (6 marks)<x-mols s=\"C=C1CCCCC1 O[C@@]1(C)CCCC[C@@H]1O\" c=\"starting material|target (racemic)\"></x-mols>",
+  "answer": "<p><b>Retrosynthesis.</b> <i>trans</i>-1,2-Diol ⇒ epoxide (anti opening) ⇒ 1-methylcyclohexene ⇒ 1-methylcyclohexanol (dehydration) ⇒ methylenecyclohexane (Markovnikov hydration).</p><p><b>Synthesis.</b></p><x-scheme e=\"@s1\"></x-scheme><x-scheme e=\"@s2\"></x-scheme><x-scheme e=\"@s3\"></x-scheme><x-scheme e=\"@s4\"></x-scheme><p>Oxymercuration gives the Markovnikov alcohol without rearrangement. E1 dehydration of the tertiary alcohol gives the more substituted, endocyclic alkene (Zaitsev). Hydroxide opens the epoxide by S<sub>N</sub>2 at the less hindered carbon, with inversion: <i>trans</i> diol. (OsO<sub>4</sub> would give the <i>cis</i> diol: wrong.)</p>",
+  "rubric": ["Retrosynthesis through the epoxide and 1-methylcyclohexene", "Markovnikov hydration (oxymercuration)", "Dehydration to the endocyclic alkene", "Epoxidation (<i>m</i>CPBA)", "Anti opening (NaOH, H<sub>2</sub>O) → <i>trans</i> diol", "Stereochemistry of the target explained"],
+  "checks": [{"smiles": "[OH:3][C@@:1]1([CH3:5])CCCC[C@@H:2]1[OH:4]", "rel": [[1, 3, 2, 4, "trans"]]}]
+ }
+]

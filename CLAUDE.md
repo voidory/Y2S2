@@ -21,9 +21,13 @@ This file condenses it and records working decisions. Where they differ, this fi
 - `app/prototypes/bridge.js` — wires the embedded Atlas (CM2031) and Forms (CM2041) views into the app: state in via `window.__Y2__`, attempts out via `Y2.log()`. After editing a prototype, rebuild it with `tools/inline_html.py`, then run `build_app.py`. Scope per chunk (CA1/CA2/final) is derived from the audits at build time. errors.csv is exported from the Log page.
 - `app/src/slips.js` — slip diagnosis for CM2041 numeric items. Each generator has named slips (plausible mistakes) computed from the same parameters as the answer; a wrong number is matched against them (alone, or with a sign or ×1000 slip), using guided-stage step values as extra evidence. Questions are drawn so that slips give distinct numbers. A matched slip fills in the error class; open slips (not yet followed by two right answers at independent/timed) boost their chunk in the scheduler. The slips are Claude-written guesses: `node tools/unmatched.mjs <progress.json>` lists wrong answers no slip explains, to grow the list from real errors.
 - `modules/CM2031/lexicon/*.json` — the reagent lexicon (source of truth). `python3 tools/build_lexicon.py` validates every example reaction with RDKit (stereo checked in 3D) and writes `lexicon.json` and `lexicon.md`.
-  - Each entry has `name`, `skill` (an audit slug) and optionally `differs` (course against textbook: `basis` notes | key | script, `source`, `course`, `textbook`, `use` = what to write) and `check` (a doubt not yet settled).
+  - Each entry has `name`, `skill` (an audit slug), `taught` (the notes pages, or "not in the notes" plus `basis` key | textbook), and optionally `beyond` (claims the notes don't make, each `kind` textbook (with `ref`) or claude), `differs` (course against textbook: `basis` notes | key | script, `source`, `course`, `textbook`, `ref`, `use` = what to write) and `check` (a doubt not yet settled).
+  - `rule` holds the course version only; textbook extras go in `beyond`, which the app shows labelled and never marks. Checked line by line against the notes on 5 Dec (`reports/cm2031-lexicon-audit_v1_2026-12-05.md`).
   - `python3 tools/build_cm2031_pack.py` then writes `app/content/cm2031.json`: chunks from the audit, drills from the lexicon, and RDKit drawings (`tools/molsvg.py`). Rebuild the app afterwards.
 - `modules/CM2041/exercises.csv` and `exercises.md` — thermodynamics tutorial and exercise sheets with answers computed by `tools/compute_exercises.py`.
+- `modules/CM2031/pastpaper/*.json` — CM2031 past-paper items, transcribed from the rendered pages, one file per paper. `python3 tools/build_cm2031_pastpaper_pack.py` checks every stereo claim with RDKit and writes `app/content/cm2031-pastpapers.json` (pack key `schemes`; tags `<x-scheme>` and `<x-mols>` in `app/src/core.js`). See `tools/PASTPAPER_PACK.md`.
+- `modules/CM2031/issues.json` — open problems (key against notes, course against textbook, no key answer, not checked), parked until the user decides (decision 15). Validated by `tools/cm2031_issues.py`; both CM2031 generators mark the affected items and lexicon drills `parked`. The app's **resolve** page (`app/src/resolve.js`, top right) lists them by kind; decisions and notes are stored in the progress file (`decisions`). Picking the option marked "as now" puts the items back into practice; any other choice waits for Claude to rewrite the items and then remove or update the issue.
+- `tools/heldout_guard.py` — the held-out guard both past-paper generators use (identity plus file references). Keep it in any new generator.
 - `tools/rdkit_spike.cjs` — RDKit.js feasibility check (see `reports/rdkit-spike_v1_2026-12-02.md`).
 - Later, per module: `chunks.md` (chunk library), `errors.csv` (error log). Code does bookkeeping; Claude does judgement.
 - Chemistry rule: every structure with stereo goes through RDKit, never hand-checked only. Hand-written stereo was wrong in 3 of about 20 cases on 2 Dec.
@@ -41,7 +45,7 @@ This file condenses it and records working decisions. Where they differ, this fi
 ## Held-out papers (mock exams)
 Rows with `held_out=yes` in `manifest.csv`. Do not open them for study, auditing, or examples.
 They may be audited blind later (report only tags and marks). The `CA1/CA1_*_Merged.pdf`
-compilations probably contain the held-out CM2031 AY25/26 CA1, so treat them as held-out too.
+compilations contain the held-out CM2031 AY25/26 CA1 (pp17–19; `reports/cm2031-investigation_v1_2026-12-05.md` §1) and are flagged `held_out=yes`.
 
 ## Audit schema (`audit.csv`)
 `paper, q, marks, type, skill, form, given, taught_at, solution_check, notes`
@@ -59,7 +63,7 @@ Many PDFs are scans or structure images (`text` column). Render pages with `pdft
 - Hosting once the repo is private (Pages needs Pro / Student Pack; offline single HTML works now). User: no work on this until the main app is built and in use.
 - Assessment dates: `calendar.json`, all null until the semester starts. Fill in when known; mocks follow at 7 days before.
 - CM2062: exam format unresolved (AY24/25 paper is 70% MCQ on the nine experiments; AY25/26 outline describes article critique). Revisit when the format is known.
-- CM2031 past-paper pack: deferred (needs PDF/RDKit tooling). Plan in `reports/plan-cm2031-pack_v1_2026-12-05.md`; resolve the held-out-boundary and tooling questions in `reports/cm2031-investigation-brief_v1_2026-12-05.md` BEFORE authoring any CM2031 item.
+- CM2031 past-paper pack: complete, 181 rows (CA1 48, CA2 39, finals 94; reports `reports/cm2031-pastpaper-{ca1,ca2,finals}_v1_2026-12-05.md`). Open user decisions are listed in the finals report. Rebuilding needs RDKit (installed by the `Y2S2` cloud environment's setup script) and pdftoppm (in the base image).
 
 ## Decisions (2 Dec 2026, answers to the state report v1, §2)
 1. Platform: static site on GitHub Pages. Progress lives in localStorage and in a progress file the user downloads and re-uploads.
@@ -81,3 +85,9 @@ Many PDFs are scans or structure images (`text` column). Render pages with `pdft
 
 ## Decisions (5 Dec 2026, round 7)
 13. App layout: round 7 (`app/prototypes/round7/`, `reports/design-round7_v1_2026-12-05.md`) rebuilt into the real app. Practise (the round 6 index) stays home; Stats holds the pattern detectors and the run-up. The lattice toy and the plates gallery are removed. Pattern detection starts only after a set number of attempts (default 40, adjustable).
+
+## Decisions (5 Dec 2026, labelling)
+14. Follow the course and label everything. Each answer states its basis (key, lecture notes, textbook where the course is silent, or Claude-written). Where the textbook differs from the course, teach the course and add a "textbook differs" note naming the book: Clayden, Greeves & Warren 2nd ed. and McMurry 8th ed. (recommended in the CM2031 Introduction). Neither book is in Sources, so no chapter or page is cited. Where a lecturer's key contradicts a worked example in the lecture notes, the item follows the notes and shows the key (hydrogenolysis, Qiao L9). Where the key conflicts only with a general table in the notes, the item follows the key, which shows the marking (BH3, Ito T5). This split is Claude's call and still needs the user's confirmation.
+
+## Decisions (5 Dec 2026, parking)
+15. Park every open problem instead of deciding it now. Each goes in `modules/CM2031/issues.json` with what is wrong, what the course, key and textbook say, Claude's take and the options; its items stay out of the bank (practice, naming rounds, Atlas drills) until the user decides on the resolve page. New problems found later are added there too. When the user's progress file carries decisions, Claude applies them: rewrite the items where needed, then drop the issue.

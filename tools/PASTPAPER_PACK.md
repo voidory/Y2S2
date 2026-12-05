@@ -76,8 +76,40 @@ exact paper and question part. Where the audit records a solution-file error, th
 Uncertain chemistry is flagged where the audit flags it (e.g. whether final AY22/23 Q4 uses equal
 dipole lengths; whether final AY23/24 Q2a's `Cv` is stated on the paper).
 
-## CM2031 is deferred
+## CM2031 (`tools/build_cm2031_pastpaper_pack.py`)
 
-CM2031 questions need structures read from page images, and this environment has no PDF tooling
-(`pdftoppm` / poppler / PyMuPDF) and a read-only filesystem (no `pip`). No CM2031 past-paper
-content is fabricated. CM2031 is a follow-up once PDF/structure tooling is available.
+Option 2 of `reports/plan-cm2031-pack_v1_2026-12-05.md`: each question part is transcribed by hand
+from the rendered question and key pages into `modules/CM2031/pastpaper/<kind>-ay<yy><yy>.json`
+(one file per paper; format in the generator's docstring). The generator writes
+`app/content/cm2031-pastpapers.json`, which `build_app.py` bundles after `cm2031.json`.
+
+- **Held-out guard**: shared with the CM2041 generator (`tools/heldout_guard.py`). It checks the
+  paper identity and also the `taught_at`, `notes` and every emitted string (prompt, answer, key,
+  flag, source) for held-out file paths, basenames or `_Merged`. Any hit aborts the build.
+- **Chemistry**: every SMILES is parsed with RDKit. Every molecule with stereo must be covered by a
+  `checks` entry whose claims (ring cis/trans from 3D embeddings, R/S, E/Z; a mapped explicit H such as `[H:5]` can be named, e.g. a ring-fusion H) all hold, or the build
+  aborts (`ChemError`). Structures are drawn with `tools/molsvg.py`.
+- **Items** are `self` items with `marks` from the audit row and the chunk taken from the audit skill.
+  `author` is the paper. `key` text appears under "How the key marks it". `flag` text appears as
+  "Not settled".
+- **Labels (decision 14)**: every answer ends with one line saying what it rests on. The default is
+  the paper's key (for CA2 AY23/24, the handwritten unofficial script). `basis` overrides it:
+  `notes` (the lecture notes, with page, where a key contradicts them), `textbook` (the course does
+  not cover the case) or `claude` (no key answer; say why). The answer follows the course. Where the
+  textbook differs, `textbook` {`says`, `ref`} adds a "Textbook differs" note naming the book
+  (Clayden 2nd ed. / McMurry 8th ed., the course's recommended texts; pages not checked).
+- **App**: reaction schemes live in the pack's `schemes` (ids `<item>-<name>`; `<x-scheme e="@name">`
+  in item files). `hide` takes one or more of `p`, `a`, `r`, `r0`, `r1`, separated by spaces (`hide="r p"` for a box on both sides of a chain step). `<x-mols s="smi smi" c="cap|cap">` draws a row of molecules.
+- **Tests**: `python3 tools/test_cm2031_pastpaper_pack.py` (guard refusals, stereo checks bite, pack
+  current, every audit row authored, two-atom radical drawing, every answer labelled) and `app/test/cm2031-pastpaper.test.mjs` (merge, drawings, links, no
+  held-out markers).
+
+Done: every non-held-out audit row: 48 CA1 (AY20/21–AY24/25), 39 CA2 (AY21/22–AY23/24) and 94 finals
+(AY20/21–AY23/24), 181 items. The generator prints any audit row added later that has no item.
+
+## Parked problems (decision 15)
+`modules/CM2031/issues.json` lists every open problem; `tools/cm2031_issues.py` validates it (ids, categories, one
+`asIs` option, items and lexicon ids that exist, no held-out paper or file) and the generator marks the affected items
+`parked: [issue ids]` and ships the issues in the pack (`issues`). The app keeps parked items out of practice until
+every issue that parks them is settled on the resolve page. To apply a user's decision: read `decisions` in their
+progress file, rewrite the items to match if the choice was not `asIs`, then remove the issue (or set `park: false`).

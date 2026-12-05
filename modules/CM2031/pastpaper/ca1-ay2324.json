@@ -1,0 +1,79 @@
+[
+ {
+  "paper": "CA1 AY23/24", "q": "1(1)A", "lex": ["n-alkylation"],
+  "schemes": {"a": {"r": ["Nc1ccccc1", "BrCCCCBr"], "above": "K<sub>2</sub>CO<sub>3</sub>", "p": ["c1ccc(N2CCCC2)cc1"]}},
+  "prompt": "Draw product <b>A</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>1-Phenylpyrrolidine. Aniline N-alkylates once by S<sub>N</sub>2. The second alkylation is intramolecular and closes a five-membered ring, which is fast. K<sub>2</sub>CO<sub>3</sub> mops up the HBr.</p>",
+  "key": "The open-chain <i>N</i>,<i>N</i>′-diphenylbutane-1,4-diamine (one aniline on each end) is also accepted.",
+  "rubric": ["N-phenylpyrrolidine (open-chain diamine also accepted)"]
+ },
+ {
+  "paper": "CA1 AY23/24", "q": "1(2)B", "lex": ["tosylation"],
+  "schemes": {"b": {"r": ["O[C@H]1CC[C@@H](C(C)(C)C)CC1"], "above": "TsCl", "below": "pyridine", "p": ["Cc1ccc(S(=O)(=O)O[C@H]2CC[C@@H](C(C)(C)C)CC2)cc1"]}},
+  "prompt": "Draw product <b>B</b>. Show relative stereochemistry.<x-scheme e=\"@b\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@b\"></x-scheme><p>The <i>cis</i> tosylate. The O–H oxygen attacks sulfur; the C–O bond is not broken, so the configuration is kept.</p>",
+  "rubric": ["Tosylate, still <i>cis</i> (retention)"],
+  "checks": [
+   {"smiles": "[OH:3][C@H:1]1CC[C@@H:2]([C:4](C)(C)C)CC1", "rel": [[1, 3, 2, 4, "cis"]]},
+   {"smiles": "Cc1ccc(S(=O)(=O)[O:3][C@H:1]2CC[C@@H:2]([C:4](C)(C)C)CC2)cc1", "rel": [[1, 3, 2, 4, "cis"]]}]
+ },
+ {
+  "paper": "CA1 AY23/24", "q": "1(2)C", "lex": ["sn2-inversion", "sn2-cyclohexane"],
+  "schemes": {
+   "b": {"r": ["O[C@H]1CC[C@@H](C(C)(C)C)CC1"], "above": "TsCl", "below": "pyridine", "p": ["Cc1ccc(S(=O)(=O)O[C@H]2CC[C@@H](C(C)(C)C)CC2)cc1"]},
+   "c": {"r": ["Cc1ccc(S(=O)(=O)O[C@H]2CC[C@@H](C(C)(C)C)CC2)cc1"], "above": "NaN<sub>3</sub>", "p": ["[N-]=[N+]=N[C@H]1CC[C@H](C(C)(C)C)CC1"]}},
+  "prompt": "<b>B</b> is the product of the first step. Draw product <b>C</b>. Show relative stereochemistry.<x-scheme e=\"@b\" hide=\"p\"></x-scheme><x-scheme e=\"@c\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@c\"></x-scheme><p>Azide displaces tosylate by S<sub>N</sub>2 with inversion: the <i>cis</i> tosylate (OTs axial, <i>t</i>-Bu equatorial) gives the <i>trans</i> azide, with N<sub>3</sub> equatorial.</p>",
+  "rubric": ["Azide <i>trans</i> to <i>t</i>-Bu (inversion)"],
+  "checks": [
+   {"smiles": "[OH:3][C@H:1]1CC[C@@H:2]([C:4](C)(C)C)CC1", "rel": [[1, 3, 2, 4, "cis"]]},
+   {"smiles": "Cc1ccc(S(=O)(=O)[O:3][C@H:1]2CC[C@@H:2]([C:4](C)(C)C)CC2)cc1", "rel": [[1, 3, 2, 4, "cis"]]},
+   {"smiles": "[N-]=[N+]=[N:3][C@H:1]1CC[C@H:2]([C:4](C)(C)C)CC1", "rel": [[1, 3, 2, 4, "trans"]]}]
+ },
+ {
+  "paper": "CA1 AY23/24", "q": "1(3)D", "lex": ["snar"],
+  "schemes": {"d": {"r": ["Nc1ccccc1", "CC(=Nc1ccccc1)c1ccccc1Cl"], "above": "BuLi", "below": "THF", "p": ["CC(=Nc1ccccc1)c1ccccc1Nc1ccccc1"]}},
+  "prompt": "Draw product <b>D</b>.<x-scheme e=\"@d\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@d\"></x-scheme><p>BuLi deprotonates aniline to the lithium anilide, PhNHLi, a strong N-nucleophile. It replaces the Cl ortho to the imine at the same carbon. Read it as S<sub>N</sub>Ar, with the C=N group taking the negative charge like a carbonyl would.</p>",
+  "flag": "The key does not name the mechanism. The audit files this under S<sub>N</sub>Ar provisionally. A benzyne route (strong base, aryl chloride) would also give some of the meta isomer; the key's ipso product points to S<sub>N</sub>Ar.",
+  "rubric": ["PhNH replaces Cl ipso, ortho to the imine"]
+ },
+ {
+  "paper": "CA1 AY23/24", "q": "1(4)E", "lex": ["diazotisation"],
+  "schemes": {"e": {"r": ["Nc1cccc2c1CCCC2"], "above": "NaNO<sub>2</sub>, HBF<sub>4</sub>", "p": ["N#[N+]c1cccc2c1CCCC2.F[B-](F)(F)F"]}},
+  "prompt": "Draw product <b>E</b>.<x-scheme e=\"@e\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@e\"></x-scheme><p>The aryl diazonium tetrafluoroborate. With HBF<sub>4</sub> as the acid, the counter-ion is BF<sub>4</sub><sup>−</sup>, and these salts are stable enough to isolate.</p>",
+  "rubric": ["ArN<sub>2</sub><sup>+</sup> BF<sub>4</sub><sup>−</sup>"]
+ },
+ {
+  "paper": "CA1 AY23/24", "q": "1(4)F", "lex": ["balz-schiemann"],
+  "schemes": {
+   "e": {"r": ["Nc1cccc2c1CCCC2"], "above": "NaNO<sub>2</sub>, HBF<sub>4</sub>", "p": ["N#[N+]c1cccc2c1CCCC2.F[B-](F)(F)F"]},
+   "f": {"r": ["N#[N+]c1cccc2c1CCCC2.F[B-](F)(F)F"], "above": "heat", "p": ["Fc1cccc2c1CCCC2"]}},
+  "prompt": "<b>E</b> is the product of the first step. Draw product <b>F</b>.<x-scheme e=\"@e\" hide=\"p\"></x-scheme><x-scheme e=\"@f\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@f\"></x-scheme><p>Balz–Schiemann: heating the diazonium tetrafluoroborate releases N<sub>2</sub> and BF<sub>3</sub>, and fluoride ends up on the ring carbon that carried N<sub>2</sub>. It is the classic way to make an aryl fluoride.</p>",
+  "rubric": ["Ar–F at the former diazonium carbon"]
+ },
+ {
+  "paper": "CA1 AY23/24", "q": "2(1)", "lex": ["base-vs-nucleophile"],
+  "prompt": "Rank these in order of nucleophilicity and briefly explain the differences from their structures. (4 marks)<x-mols s=\"CC(C)([O-])c1ccccc1 O=C([O-])c1ccccc1 [O-]Cc1ccccc1 [S-]Cc1ccccc1\" c=\"(1)|(2)|(3)|(4)\"></x-mols>",
+  "answer": "<p><b>Benzoate (2) &lt; tertiary alkoxide (1) &lt; benzyl alkoxide (3) &lt; benzyl thiolate (4).</b></p><p>(2) The charge is shared over two O atoms by resonance: a weak nucleophile. (1) A strong base, but the tertiary carbon crowds the O, so it is a poor nucleophile (sterics). (3) A localised charge on an unhindered primary O. (4) S is larger and more polarisable than O and holds its charge less tightly, so it is the best nucleophile, though it is a weaker base than an alkoxide.</p>",
+  "rubric": ["Order (2) &lt; (1) &lt; (3) &lt; (4)", "Carboxylate: delocalised charge", "Tertiary alkoxide: hindered", "Thiolate: larger, polarisable S"]
+ },
+ {
+  "paper": "CA1 AY23/24", "q": "2(2)", "lex": ["aromaticity", "pka-ladder"],
+  "prompt": "The p<i>K</i><sub>a</sub> of cyclopentadiene is 16, while that of cycloheptatriene is 36. Briefly explain why the difference is so large. (4 marks)<x-mols s=\"C1=CCC=C1 C1=CC=CCC=C1\" c=\"cyclopentadiene, pKa 16|cycloheptatriene, pKa 36\"></x-mols>",
+  "answer": "<p>Reason in a chain: a lower p<i>K</i><sub>a</sub> means a stronger acid; a stronger acid means a more stable conjugate base. So compare the anions.</p><x-mols s=\"C1=C[CH-]C=C1 C1=CC=C[CH-]C=C1\" c=\"6π, aromatic|8π, antiaromatic if planar\"></x-mols><p>Deprotonating cyclopentadiene gives the cyclopentadienide anion: cyclic, planar and conjugated with 6 π electrons (4<i>n</i>+2), so it is aromatic and very stable. Cycloheptatrienide has 8 π electrons (4<i>n</i>); planar it would be antiaromatic, so it is not stabilised (it puckers). Its parent is therefore a far weaker acid.</p>",
+  "key": "The key stresses the chain of reasoning: small p<i>K</i><sub>a</sub> → high acidity → stable conjugate base, then 6π aromatic versus 8π.",
+  "rubric": ["Links p<i>K</i><sub>a</sub> to the stability of the conjugate base", "Cyclopentadienide: 6π, aromatic", "Cycloheptatrienide: 8π, antiaromatic/not aromatic", "Draws or names both anions"]
+ },
+ {
+  "paper": "CA1 AY23/24", "q": "3", "lex": ["e1-dehydration", "e2-zaitsev-hofmann", "hx-addition", "epoxidation", "epoxide-opening-basic", "sn2-cyanide", "tosylation"],
+  "schemes": {"s1": {"r": ["CC(C)CCO"], "above": "aq. H<sub>2</sub>SO<sub>4</sub>", "p": ["C=CC(C)C"]}, "s2": {"r": ["C=CC(C)C"], "above": "HBr", "p": ["CC(Br)C(C)C"]}, "s3": {"r": ["CC(Br)C(C)C"], "above": "<i>t</i>-BuONa", "p": ["CC=C(C)C"]}, "s4": {"r": ["CC=C(C)C"], "above": "<i>m</i>CPBA", "p": ["CC1OC1(C)C"]}, "s5": {"r": ["CC1OC1(C)C"], "above": "NaCN", "p": ["CC(C#N)C(C)(C)O"]}, "s6": {"r": ["CC(C#N)C(C)(C)O"], "above": "MeI", "p": ["COC(C)(C)C(C)C#N"]}},
+  "prompt": "Propose a synthesis of the target from the starting material. Show the retrosynthetic analysis first, then reagents and conditions. No mechanisms needed. (6 marks)<x-mols s=\"CC(C)CCO COC(C)(C)C(C)C#N\" c=\"starting material|target\"></x-mols>",
+  "answer": "<p><b>Retrosynthesis.</b> Target ⇒ (C–O, methyl ether) tertiary alcohol ⇒ (C–CN) cyanide opening of 2,2,3-trimethyloxirane at its less hindered carbon ⇒ 2-methylbut-2-ene ⇒ 2-bromo-3-methylbutane (E2) ⇒ 3-methylbut-1-ene ⇒ 3-methylbutan-1-ol.</p><p><b>Synthesis</b> (the key's route):</p><x-scheme e=\"@s1\"></x-scheme><x-scheme e=\"@s2\"></x-scheme><x-scheme e=\"@s3\"></x-scheme><x-scheme e=\"@s4\"></x-scheme><x-scheme e=\"@s5\"></x-scheme><x-scheme e=\"@s6\"></x-scheme><p>Cyanide opens the epoxide by S<sub>N</sub>2 at the less hindered (secondary) carbon; the tertiary alcohol is then methylated.</p>",
+  "key": "The key draws this route and accepts other reasonable routes.",
+  "rubric": ["Retrosynthesis through the epoxide of 2-methylbut-2-ene", "Dehydration, HBr addition, elimination to the trisubstituted alkene", "Epoxidation", "Cyanide opening at the less hindered carbon", "O-Methylation (MeI)"],
+  "textbook": {"says": "Three steps are doubtful in the textbook account. A primary alcohol does not dehydrate cleanly by E1, and any cation formed rearranges. HBr on 3-methylbut-1-ene goes through a secondary cation that shifts H, giving mainly 2-bromo-2-methylbutane. The bulky <i>t</i>-BuONa gives mainly the less substituted (Hofmann) alkene. Methylating the alcohol needs a base first (NaH, then MeI). A textbook route: TsCl, pyridine, then <i>t</i>-BuOK → 3-methylbut-1-ene; HBr → 2-bromo-2-methylbutane; NaOEt, heat → 2-methylbut-2-ene; then the same epoxide steps. The key accepts any reasonable route, so this one should score too.", "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): dehydration, carbocation rearrangement, E2 regioselectivity with bulky bases. Standard account; chapter and page not checked, as neither book is in Sources."}
+ }
+]
