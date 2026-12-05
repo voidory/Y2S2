@@ -55,17 +55,17 @@ test('every chunk has at least one item', () => {
 });
 
 test('repeated skipping walks through every item instead of bouncing between two', async () => {
-  const { pickNext } = await import('../src/model.js');
+  const { sessionPick } = await import('../src/plan.js');
   const { mergePacks } = await import('../src/store.js');
   const content = mergePacks([pack]);
   const skipped = new Set(), seen = new Set();
   let last = null;
   for (let i = 0; i < content.items.length; i++) {
-    const pick = pickNext(content, [], { avoid: last, skipped });
+    const pick = sessionPick(content, [], {}, { picks: last ? [{ key: last }] : [], skipped });
     seen.add(pick.item.id);
     skipped.add(pick.item.id);
     last = pick.key;
   }
   assert.equal(seen.size, content.items.length);
-  assert.ok(pickNext(content, [], { skipped }), 'with everything skipped it starts over instead of stalling');
+  assert.ok(sessionPick(content, [], {}, { picks: [], skipped }), 'with everything skipped it starts over instead of stalling');
 });

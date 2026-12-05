@@ -1,7 +1,8 @@
 // The port: shared attempt shape, scope filter, per-reaction mastery and errors.csv.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rank, pickNext, inScope, refState, replay } from '../src/model.js';
+import { rank, inScope, refState, replay } from '../src/model.js';
+import { sessionPick } from '../src/plan.js';
 import { errorsCSV, validAttempt, ERROR_COLUMNS } from '../src/store.js';
 
 const content = {
@@ -18,12 +19,12 @@ test('scope keeps chunks whose audit scope or area matches', () => {
   assert.ok(!inScope({ id: 'T3' }, 'area:K'));
 });
 
-test('the scheduler never picks a chunk outside the scope, but the lattice still lists it', () => {
+test('the scheduler never picks a chunk outside the scope, but the index still lists it', () => {
   const { list } = rank(content, [], Date.now(), null, 'CA2');
   assert.equal(list.length, 2);
   assert.equal(list.find((r) => r.key === 'CM2041/T1').out, true);
-  for (let i = 0; i < 5; i++) assert.equal(pickNext(content, [], { scope: 'CA2' }).key, 'CM2041/K1');
-  assert.equal(pickNext(content, [], { scope: 'CA1' }).key, 'CM2041/T1');
+  for (let i = 0; i < 5; i++) assert.equal(sessionPick(content, [], { scope: 'CA2' }, { picks: [] }).key, 'CM2041/K1');
+  assert.equal(sessionPick(content, [], { scope: 'CA1' }, { picks: [] }).key, 'CM2041/T1');
 });
 
 test('triage and class-map recall never move mastery', () => {

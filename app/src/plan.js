@@ -28,16 +28,23 @@ function ordered(rows, order, counts) {
 }
 
 // The next question of a solve session, or null when the session is complete or nothing fits.
-// `ss` = { picks: [{ key, item }], skipped: Set of item ids }.
+// `ss` = { picks: [{ key, item }] made so far, skipped?: Set of item ids }. The last pick's chunk is avoided when
+// there is another choice (interleaving).
 export function sessionPick(content, attempts, spec, ss, now = Date.now()) {
   const done = ss.picks.length;
   if (done >= (spec.n ?? Infinity)) return null;
   const { list, state, slipGens } = rank(content, attempts, now, spec.code || null, spec.chunks || spec.seq ? 'all' : spec.scope || 'all');
-  const allowed = it => (!spec.items || spec.items.includes(it.id)) && !ss.skipped?.has(it.id);
-  const itemsOf = key => content.items.filter(i => i.chunk === key && allowed(i));
-  let rows = list.filter(r => r.hasItems && !r.out && itemsOf(r.key).length);
-  if (spec.seq) rows = rows.filter(r => r.key === spec.seq[done % spec.seq.length]);
-  else if (spec.chunks) rows = rows.filter(r => spec.chunks.includes(r.key));
+  const skipped = ss.skipped || new Set();
+  const itemsOf = (key, skip) => content.items.filter(i => i.chunk === key && (!spec.items || spec.items.includes(i.id)) && !(skip && skipped.has(i.id)));
+  const candidates = skip => {
+    let rows = list.filter(r => r.hasItems && !r.out && itemsOf(r.key, skip).length);
+    if (spec.seq) rows = rows.filter(r => r.key === spec.seq[done % spec.seq.length]);
+    else if (spec.chunks) rows = rows.filter(r => spec.chunks.includes(r.key));
+    return rows;
+  };
+  // Skipped items are set aside, so repeated skips walk down the list; when everything is skipped, start over.
+  let skip = true, rows = candidates(true);
+  if (!rows.length && skipped.size) { skip = false; rows = candidates(false); }
   if (!rows.length) return null;
   const counts = {};
   for (const p of ss.picks) counts[p.key] = (counts[p.key] || 0) + 1;
@@ -47,7 +54,7 @@ export function sessionPick(content, attempts, spec, ss, now = Date.now()) {
   const used = new Set(ss.picks.map(p => p.item));
   const seen = state[choice.key]?.lastItem || {};
   // Within the chunk: not yet used this session, then items that can show an open slip, then least recently seen.
-  const items = itemsOf(choice.key).sort((x, y) => (used.has(x.id) - used.has(y.id)) || (slipGens.has(y.gen) - slipGens.has(x.gen)) || (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
+  const items = itemsOf(choice.key, skip).sort((x, y) => (used.has(x.id) - used.has(y.id)) || (slipGens.has(y.gen) - slipGens.has(x.gen)) || (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
   const st = Array.isArray(spec.stage) ? spec.stage[Math.min(done, spec.stage.length - 1)] : spec.stage ?? choice.v.stage;
   return { ...choice, item: items[0], stage: st };
 }

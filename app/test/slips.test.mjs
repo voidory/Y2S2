@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GENS, generate } from '../src/gen.js';
 import { SLIPS, GENERIC, STEPS, candidates, isClean, cleanSeed, diagnose, slipState, slipInfo } from '../src/slips.js';
-import { rank, pickNext, itemGens } from '../src/model.js';
+import { rank, itemGens } from '../src/model.js';
+import { sessionPick } from '../src/plan.js';
 
 const pack = JSON.parse(readFileSync(new URL('../content/cm2041.json', import.meta.url)));
 const content = { modules: pack.modules, items: pack.items };
@@ -94,7 +95,7 @@ test('an open slip pulls its chunk forward and its generator\'s items first', ()
   const after = rank(content, attempts, now, 'CM2041');
   assert.ok(after.slipGens.has('kirchhoff'));
   assert.ok(after.list.find(r => r.key === it.chunk).slip && base && !base.slip);
-  const pick = pickNext(content, attempts, { now, moduleCode: 'CM2041' });
+  const pick = sessionPick(content, attempts, { code: 'CM2041' }, { picks: [] }, now);
   if (pick.key === it.chunk) assert.equal(pick.item.gen, 'kirchhoff');
   assert.deepEqual(Object.keys(itemGens(content)).length, pack.items.filter(i => i.gen).length);
 });

@@ -12,7 +12,6 @@ import { openGens } from './slips.js';
 // Evidence is weighted by stage: success with the worked example in view counts for less.
 
 export const STAGES = ['worked', 'guided', 'independent', 'timed'];
-export const STAGE_LABEL = ['Worked', 'Guided', 'Independent', 'Timed'];
 export const ERRORS = ['selection', 'execution', 'recall', 'explanation', 'time'];
 export const ERROR_HINT = {
   selection: 'Picked the wrong method or chunk',
@@ -123,7 +122,7 @@ export function inScope(chunk, scope) {
 }
 
 // Rank every chunk that has items. `content` = { modules: [{code, chunks: [{id, marks}]}], items: [...] }.
-// Chunks outside `scope` are kept in the list (the lattice still draws them) but get out: true and are never picked.
+// Chunks outside `scope` are kept in the list (the index still shows them, faded) but get out: true and are never picked.
 export function rank(content, attempts, now = Date.now(), moduleCode = null, scope = 'all') {
   const st = replay(attempts);
   const withItems = new Set(content.items.map(i => i.chunk));
@@ -143,24 +142,6 @@ export function rank(content, attempts, now = Date.now(), moduleCode = null, sco
     }
   }
   return { list: out.sort((x, y) => y.p - x.p), state: st, slipGens };
-}
-
-// Choose the next chunk and item. Avoids repeating the previous chunk when there is another choice (interleaving).
-// `skipped` holds item ids skipped this session: they are set aside, and a chunk whose items were all skipped
-// is passed over, so repeated skips walk down the priority list instead of bouncing between two chunks.
-export function pickNext(content, attempts, { now = Date.now(), moduleCode = null, avoid = null, skipped = new Set(), scope = 'all' } = {}) {
-  const { list, state, slipGens } = rank(content, attempts, now, moduleCode, scope);
-  const open = key => content.items.filter(i => i.chunk === key && !skipped.has(i.id));
-  let ready = list.filter(r => r.hasItems && !r.out && open(r.key).length);
-  if (!ready.length) ready = list.filter(r => r.hasItems && !r.out); // everything skipped: start over rather than stall
-  if (!ready.length) return null;
-  const choice = ready.find(r => r.key !== avoid) || ready[0];
-  const pool = open(choice.key);
-  const items = pool.length ? pool : content.items.filter(i => i.chunk === choice.key);
-  const seen = state[choice.key]?.lastItem || {};
-  // Within the chunk: items that can show an open slip first, then the least recently seen.
-  items.sort((x, y) => (slipGens.has(y.gen) - slipGens.has(x.gen)) || (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
-  return { ...choice, item: items[0], stage: choice.v.stage };
 }
 
 export const itemGens = content => Object.fromEntries(content.items.filter(i => i.gen).map(i => [i.id, i.gen]));

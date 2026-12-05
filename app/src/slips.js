@@ -12,7 +12,7 @@ import { generate, parseNum } from './gen.js';
 
 const R = 8.314;
 const { log: ln, log10: lg, sqrt, exp, acos, PI } = Math;
-export const TOL = 0.01;   // a match is within 1%, the same tolerance as the marking
+const TOL = 0.01;      // a match is within 1%, the same tolerance as the marking
 const SEP = 0.03;          // in a clean question, no two slips (or a slip and the answer) are within 3%
 
 // Intermediate values asked for at the guided stage. Each `key` is a value the generator computes.
@@ -272,7 +272,7 @@ export function cleanSeed(genName, nextSeed, tries = 40) {
 }
 
 // Steps: how each entered intermediate compares with the right value.
-export function markSteps(genName, values, entered = {}) {
+function markSteps(genName, values, entered = {}) {
   return (STEPS[genName] || []).filter(st => String(entered[st.key] ?? '').trim()).map(st => {
     const x = parseNum(entered[st.key]);
     return { ...st, input: entered[st.key], x, want: values[st.key], ok: close(x, values[st.key]) };
@@ -329,4 +329,3 @@ export function openGens(attempts, itemGen) {
   return new Set(Object.values(slipState(attempts, itemGen)).filter(s => s.open && s.gen).map(s => s.gen));
 }
 
-export const hasSlips = genName => !!SLIPS[genName];

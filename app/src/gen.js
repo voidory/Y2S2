@@ -155,7 +155,7 @@ export function fmtNum(x, sf = 4) {
 }
 
 // Parameters print as drawn (no padding zeros), in × 10^n form when very small or large.
-export function fmtParam(x) {
+function fmtParam(x) {
   const a = Math.abs(x);
   if (a !== 0 && (a < 1e-2 || a >= 1e6)) {
     const [m, e] = x.toExponential().split('e');
@@ -168,7 +168,7 @@ export function fmtParam(x) {
 export const TEX_MACROS = { '\\conc': '[\\mathrm{#1}]', '\\dd': '\\mathrm{d}', '\\un': '\\,\\mathrm{#1}', '\\rad': '{}^{\\bullet}' };
 
 // The same number as TeX, for placeholders inside $...$. A × 10^n number is one group, so KaTeX never breaks a line inside it.
-export const toTex = html => html.replace(/−/g, '-').replace(/^(.*) × 10<sup>(-?\d+)<\/sup>$/, '{$1\\times 10^{$2}}');
+const toTex = html => html.replace(/−/g, '-').replace(/^(.*) × 10<sup>(-?\d+)<\/sup>$/, '{$1\\times 10^{$2}}');
 
 // Fill placeholders. In prose a placeholder is {name}; inside TeX ($...$ or $$...$$) it is {=name}, so TeX groups such as \frac{1}{k} are left alone.
 // Params print as drawn; computed values print at 4 sf; {ans} at the item's sf.

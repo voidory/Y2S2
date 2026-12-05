@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { mergePacks } from '../src/store.js';
-import { pickNext } from '../src/model.js';
+import { sessionPick } from '../src/plan.js';
 
 const pack = JSON.parse(readFileSync(new URL('../content/cm2031.json', import.meta.url)));
 const mod = pack.modules[0];
@@ -61,6 +61,6 @@ test('mergePacks carries the lexicon, molecules and area names alongside another
 
 test('the scheduler can pick a CM2031 drill', () => {
   const c = mergePacks([pack]);
-  const pick = pickNext(c, [], { now: Date.now(), moduleCode: 'CM2031' });
+  const pick = sessionPick(c, [], { code: 'CM2031' }, { picks: [] });
   assert.ok(pick && pick.item.chunk.startsWith('CM2031/'));
 });

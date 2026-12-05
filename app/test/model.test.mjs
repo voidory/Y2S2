@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { replay, view, pickNext, rank } from '../src/model.js';
+import { replay, view, rank } from '../src/model.js';
+import { sessionPick } from '../src/plan.js';
 import { generate, GENS, markNumeric, sigFigs, fill, unfilled } from '../src/gen.js';
 import { mergePacks } from '../src/store.js';
 
@@ -47,10 +48,10 @@ test('same error class twice is flagged as a repeat', () => {
 test('scheduler prefers a weak, heavy chunk and interleaves', () => {
   const t0 = 1e12;
   const strong = [0, 2, 5, 9].map(d => A('CM2041/T4', t0 + d * DAY, 1));
-  const first = pickNext(content, strong, { now: t0 + 9 * DAY });
+  const first = sessionPick(content, strong, {}, { picks: [] }, t0 + 9 * DAY);
   assert.notEqual(first.key, 'CM2041/T4');
   assert.equal(first.key, 'CM2041/T1'); // heaviest unseen chunk with items
-  const second = pickNext(content, strong, { now: t0 + 9 * DAY, avoid: first.key });
+  const second = sessionPick(content, strong, {}, { picks: [{ key: first.key }] }, t0 + 9 * DAY);
   assert.notEqual(second.key, first.key);
 });
 

@@ -770,7 +770,7 @@ function markNumeric(input, ans, { marks, sf, tol = 0.01 }) {
   return { ok: true, score: 1, note: 'Correct.' };
 }
 
-return { GENS, rng, generate, fmtNum, fmtParam, TEX_MACROS, toTex, MATH_SPLIT, fill, blankFill, unfilled, sigFigs, parseNum, markNumeric };
+return { GENS, rng, generate, fmtNum, TEX_MACROS, MATH_SPLIT, fill, blankFill, unfilled, sigFigs, parseNum, markNumeric };
 })();
 __m.slips = (() => {
 // Slips: named, plausible mistakes for each number generator, each computed from the same parameters as the answer.
@@ -787,7 +787,7 @@ const { generate, parseNum } = __m.gen;
 
 const R = 8.314;
 const { log: ln, log10: lg, sqrt, exp, acos, PI } = Math;
-const TOL = 0.01;   // a match is within 1%, the same tolerance as the marking
+const TOL = 0.01;      // a match is within 1%, the same tolerance as the marking
 const SEP = 0.03;          // in a clean question, no two slips (or a slip and the answer) are within 3%
 
 // Intermediate values asked for at the guided stage. Each `key` is a value the generator computes.
@@ -1104,9 +1104,8 @@ function openGens(attempts, itemGen) {
   return new Set(Object.values(slipState(attempts, itemGen)).filter(s => s.open && s.gen).map(s => s.gen));
 }
 
-const hasSlips = genName => !!SLIPS[genName];
 
-return { TOL, STEPS, SLIPS, GENERIC, slipKey, slipInfo, candidates, isClean, cleanSeed, markSteps, diagnose, slipState, openGens, hasSlips };
+return { STEPS, SLIPS, GENERIC, slipKey, slipInfo, candidates, isClean, cleanSeed, diagnose, slipState, openGens };
 })();
 __m.model = (() => {
 // Skill model and scheduler. Pure functions, no DOM: tested in app/test/model.test.mjs.
@@ -1123,7 +1122,6 @@ const { openGens } = __m.slips;
 // Evidence is weighted by stage: success with the worked example in view counts for less.
 
 const STAGES = ['worked', 'guided', 'independent', 'timed'];
-const STAGE_LABEL = ['Worked', 'Guided', 'Independent', 'Timed'];
 const ERRORS = ['selection', 'execution', 'recall', 'explanation', 'time'];
 const ERROR_HINT = {
   selection: 'Picked the wrong method or chunk',
@@ -1234,7 +1232,7 @@ function inScope(chunk, scope) {
 }
 
 // Rank every chunk that has items. `content` = { modules: [{code, chunks: [{id, marks}]}], items: [...] }.
-// Chunks outside `scope` are kept in the list (the lattice still draws them) but get out: true and are never picked.
+// Chunks outside `scope` are kept in the list (the index still shows them, faded) but get out: true and are never picked.
 function rank(content, attempts, now = Date.now(), moduleCode = null, scope = 'all') {
   const st = replay(attempts);
   const withItems = new Set(content.items.map(i => i.chunk));
@@ -1256,29 +1254,11 @@ function rank(content, attempts, now = Date.now(), moduleCode = null, scope = 'a
   return { list: out.sort((x, y) => y.p - x.p), state: st, slipGens };
 }
 
-// Choose the next chunk and item. Avoids repeating the previous chunk when there is another choice (interleaving).
-// `skipped` holds item ids skipped this session: they are set aside, and a chunk whose items were all skipped
-// is passed over, so repeated skips walk down the priority list instead of bouncing between two chunks.
-function pickNext(content, attempts, { now = Date.now(), moduleCode = null, avoid = null, skipped = new Set(), scope = 'all' } = {}) {
-  const { list, state, slipGens } = rank(content, attempts, now, moduleCode, scope);
-  const open = key => content.items.filter(i => i.chunk === key && !skipped.has(i.id));
-  let ready = list.filter(r => r.hasItems && !r.out && open(r.key).length);
-  if (!ready.length) ready = list.filter(r => r.hasItems && !r.out); // everything skipped: start over rather than stall
-  if (!ready.length) return null;
-  const choice = ready.find(r => r.key !== avoid) || ready[0];
-  const pool = open(choice.key);
-  const items = pool.length ? pool : content.items.filter(i => i.chunk === choice.key);
-  const seen = state[choice.key]?.lastItem || {};
-  // Within the chunk: items that can show an open slip first, then the least recently seen.
-  items.sort((x, y) => (slipGens.has(y.gen) - slipGens.has(x.gen)) || (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
-  return { ...choice, item: items[0], stage: choice.v.stage };
-}
-
 const itemGens = content => Object.fromEntries(content.items.filter(i => i.gen).map(i => [i.id, i.gen]));
 
 function targetSecs(marks) { return Math.round(marks * PARAMS.secsPerMark); }
 
-return { STAGES, STAGE_LABEL, ERRORS, ERROR_HINT, PARAMS, NO_MASTERY, movesMastery, replay, view, priority, refState, inScope, rank, pickNext, itemGens, targetSecs };
+return { STAGES, ERRORS, ERROR_HINT, PARAMS, NO_MASTERY, movesMastery, replay, view, priority, refState, inScope, rank, itemGens, targetSecs };
 })();
 __m.store = (() => {
 // Progress and content storage: localStorage when available, plus files the user downloads and loads.
@@ -1584,16 +1564,23 @@ function ordered(rows, order, counts) {
 }
 
 // The next question of a solve session, or null when the session is complete or nothing fits.
-// `ss` = { picks: [{ key, item }], skipped: Set of item ids }.
+// `ss` = { picks: [{ key, item }] made so far, skipped?: Set of item ids }. The last pick's chunk is avoided when
+// there is another choice (interleaving).
 function sessionPick(content, attempts, spec, ss, now = Date.now()) {
   const done = ss.picks.length;
   if (done >= (spec.n ?? Infinity)) return null;
   const { list, state, slipGens } = rank(content, attempts, now, spec.code || null, spec.chunks || spec.seq ? 'all' : spec.scope || 'all');
-  const allowed = it => (!spec.items || spec.items.includes(it.id)) && !ss.skipped?.has(it.id);
-  const itemsOf = key => content.items.filter(i => i.chunk === key && allowed(i));
-  let rows = list.filter(r => r.hasItems && !r.out && itemsOf(r.key).length);
-  if (spec.seq) rows = rows.filter(r => r.key === spec.seq[done % spec.seq.length]);
-  else if (spec.chunks) rows = rows.filter(r => spec.chunks.includes(r.key));
+  const skipped = ss.skipped || new Set();
+  const itemsOf = (key, skip) => content.items.filter(i => i.chunk === key && (!spec.items || spec.items.includes(i.id)) && !(skip && skipped.has(i.id)));
+  const candidates = skip => {
+    let rows = list.filter(r => r.hasItems && !r.out && itemsOf(r.key, skip).length);
+    if (spec.seq) rows = rows.filter(r => r.key === spec.seq[done % spec.seq.length]);
+    else if (spec.chunks) rows = rows.filter(r => spec.chunks.includes(r.key));
+    return rows;
+  };
+  // Skipped items are set aside, so repeated skips walk down the list; when everything is skipped, start over.
+  let skip = true, rows = candidates(true);
+  if (!rows.length && skipped.size) { skip = false; rows = candidates(false); }
   if (!rows.length) return null;
   const counts = {};
   for (const p of ss.picks) counts[p.key] = (counts[p.key] || 0) + 1;
@@ -1603,7 +1590,7 @@ function sessionPick(content, attempts, spec, ss, now = Date.now()) {
   const used = new Set(ss.picks.map(p => p.item));
   const seen = state[choice.key]?.lastItem || {};
   // Within the chunk: not yet used this session, then items that can show an open slip, then least recently seen.
-  const items = itemsOf(choice.key).sort((x, y) => (used.has(x.id) - used.has(y.id)) || (slipGens.has(y.gen) - slipGens.has(x.gen)) || (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
+  const items = itemsOf(choice.key, skip).sort((x, y) => (used.has(x.id) - used.has(y.id)) || (slipGens.has(y.gen) - slipGens.has(x.gen)) || (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
   const st = Array.isArray(spec.stage) ? spec.stage[Math.min(done, spec.stage.length - 1)] : spec.stage ?? choice.v.stage;
   return { ...choice, item: items[0], stage: st };
 }
