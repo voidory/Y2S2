@@ -1,0 +1,667 @@
+[
+ {
+  "paper": "final AY21/22",
+  "q": "1(a) A",
+  "lex": [
+   "nabh4"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "COC(=O)CCC(C)=O"
+    ],
+    "above": "NaBH<sub>4</sub>",
+    "p": [
+     "CC1CCC(=O)O1"
+    ],
+    "below": "MeOH"
+   }
+  },
+  "prompt": "Give <b>A</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>NaBH<sub>4</sub> reduces the ketone, not the ester. The new alkoxide/OH sits four carbons from the ester C=O and attacks it, expelling MeO⁻: a five-membered lactone, γ-valerolactone (5-methyldihydrofuran-2-one).</p>",
+  "rubric": [
+   "Ketone reduced, ester not",
+   "Cyclises to the γ-lactone"
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "1(b) B",
+  "lex": [
+   "bh3-acid",
+   "hydride-ladder"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC(=O)c1ccc(C(=O)N(C)C)cc1"
+    ],
+    "above": "BH<sub>3</sub>",
+    "p": [
+     "CC(=O)c1ccc(CN(C)C)cc1"
+    ]
+   }
+  },
+  "prompt": "Give <b>B</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Borane is electrophilic and goes for the most electron-rich carbonyl, the amide: C=O → CH<sub>2</sub>, giving the benzylic dimethylamine. The key keeps the ketone.</p>",
+  "rubric": [
+   "Amide → CH<sub>2</sub>NMe<sub>2</sub>",
+   "Ketone kept (key's version)"
+  ],
+  "flag": "Mark-scheme version. BH<sub>3</sub> reduces ketones quickly too, so in practice the ketone would not survive; the lexicon (<i>bh3-acid</i>) says to write the key's pattern."
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "1(c) C–D",
+  "lex": [
+   "diazotisation",
+   "sandmeyer"
+  ],
+  "schemes": {
+   "c": {
+    "r": [
+     "Nc1cccc(Br)c1"
+    ],
+    "above": "NaNO<sub>2</sub>",
+    "below": "HCl",
+    "p": [
+     "Brc1cccc([N+]#N)c1.[Cl-]"
+    ]
+   },
+   "d": {
+    "r": [
+     "Brc1cccc([N+]#N)c1.[Cl-]"
+    ],
+    "above": "CuCN",
+    "p": [
+     "N#Cc1cccc(Br)c1"
+    ]
+   }
+  },
+  "prompt": "Give <b>C</b> and <b>D</b>.<x-scheme e=\"@c\" hide=\"p\"></x-scheme><x-scheme e=\"@d\" hide=\"r p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@c\"></x-scheme><x-scheme e=\"@d\"></x-scheme><p><b>C</b>: NaNO<sub>2</sub>/HCl makes HONO, which converts the ArNH<sub>2</sub> to the diazonium chloride (0–5 °C). <b>D</b>: Sandmeyer reaction with CuCN replaces N<sub>2</sub> by CN. The Br is untouched.</p>",
+  "rubric": [
+   "<b>C</b>: 3-bromobenzenediazonium chloride",
+   "<b>D</b>: 3-bromobenzonitrile"
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "1(d) E",
+  "lex": [
+   "baeyer-villiger"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC1CCCCC1=O"
+    ],
+    "above": "<i>m</i>CPBA",
+    "p": [
+     "CC1CCCCC(=O)O1"
+    ]
+   }
+  },
+  "prompt": "Give <b>E</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Baeyer–Villiger: the more substituted carbon (the CH bearing CH<sub>3</sub>) migrates, so O goes in between the C=O and that carbon: 7-methyloxepan-2-one, a seven-membered lactone (with retention at the migrating carbon).</p>",
+  "rubric": [
+   "Seven-membered lactone",
+   "O next to the CH(CH<sub>3</sub>) carbon"
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "1(e) F",
+  "lex": [
+   "birch-edg"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "COc1ccc(C)cc1"
+    ],
+    "above": "Li, liquid NH<sub>3</sub>",
+    "p": [
+     "COC1=CCC(C)=CC1"
+    ],
+    "below": "<i>t</i>-BuOH"
+   }
+  },
+  "prompt": "Give <b>F</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Birch reduction. With electron-donating groups (OMe, CH<sub>3</sub>) the new sp<sup>3</sup> CH<sub>2</sub> groups go at the other ring positions, so OMe and CH<sub>3</sub> both stay on C=C: 1-methoxy-4-methylcyclohexa-1,4-diene.</p>",
+  "rubric": [
+   "1,4-Diene (non-conjugated)",
+   "OMe and CH<sub>3</sub> on C=C carbons"
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "1(e) G",
+  "lex": [
+   "selective-ozonolysis",
+   "nabh4"
+  ],
+  "schemes": {
+   "g": {
+    "r": [
+     "COC1=CCC(C)=CC1"
+    ],
+    "above": "1) O<sub>3</sub> (1.0 equiv)",
+    "below": "2) NaBH<sub>4</sub>",
+    "p": [
+     "COC(=O)C/C=C(/C)CCO"
+    ]
+   }
+  },
+  "prompt": "Give <b>G</b> from <b>F</b>.<x-scheme e=\"@g\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@g\"></x-scheme><p>One equivalent of O<sub>3</sub> attacks the more electron-rich alkene, the enol ether. Cleaving it gives a methyl ester at the C(OMe) end and an aldehyde at the other; NaBH<sub>4</sub> reduces the aldehyde to CH<sub>2</sub>OH and leaves the ester. The other C=C survives with its ring geometry: the two chain arms were <i>cis</i> in the ring, so the alkene is <i>Z</i>.</p>",
+  "rubric": [
+   "Enol-ether C=C cleaved: methyl ester + CH<sub>2</sub>OH",
+   "Trisubstituted C=C kept (<i>Z</i>)"
+  ],
+  "checks": [
+   {
+    "smiles": "COC(=O)C/[CH:1]=[C:2](/C)CCO",
+    "ez": {
+     "1,2": "Z"
+    }
+   }
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "1(f) H",
+  "lex": [
+   "bulky-hydride-equatorial"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC(C)(C)C1CCC(=O)CC1"
+    ],
+    "above": "LiBHEt<sub>3</sub>",
+    "p": [
+     "CC(C)(C)[C@H]1CC[C@@H](O)CC1"
+    ]
+   }
+  },
+  "prompt": "Give <b>H</b>, with stereochemistry.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>LiBHEt<sub>3</sub> is a bulky hydride. It attacks equatorially (the axial approach is blocked by the 3,5-axial H atoms), so the OH ends up axial: <i>cis</i>-4-<i>tert</i>-butylcyclohexanol. Same question as final AY20/21 Q3(e).</p>",
+  "rubric": [
+   "Axial OH: <i>cis</i>-4-<i>tert</i>-butylcyclohexanol"
+  ],
+  "key": "The key draws the axial alcohol, following Ito's notes (96:4).",
+  "checks": [
+   {
+    "smiles": "C[C:3](C)(C)[C@H:1]1CC[C@@H:2]([OH:4])CC1",
+    "rel": [
+     [
+      1,
+      3,
+      2,
+      4,
+      "cis"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "1(g) I–J",
+  "lex": [
+   "imine",
+   "reductive-amination"
+  ],
+  "schemes": {
+   "i": {
+    "r": [
+     "CC(=O)CCCCN"
+    ],
+    "above": "H<sup>+</sup>",
+    "p": [
+     "CC1=NCCCC1"
+    ]
+   },
+   "j": {
+    "r": [
+     "CC1=NCCCC1"
+    ],
+    "above": "NaBH<sub>4</sub>",
+    "p": [
+     "CC1CCCCN1"
+    ]
+   }
+  },
+  "prompt": "Give the starting material <b>I</b> and the product <b>J</b>.<x-scheme e=\"@i\" hide=\"r\"></x-scheme><x-scheme e=\"@j\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@i\"></x-scheme><x-scheme e=\"@j\"></x-scheme><p><b>I</b>: 6-aminohexan-2-one; acid catalyses the intramolecular imine formation. <b>J</b>: NaBH<sub>4</sub> reduces C=N to 2-methylpiperidine. The same question as final AY20/21 Q2(c).</p>",
+  "rubric": [
+   "<b>I</b>: 6-aminohexan-2-one",
+   "<b>J</b>: 2-methylpiperidine"
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "1(h) K–L",
+  "lex": [
+   "imine",
+   "beckmann"
+  ],
+  "schemes": {
+   "k": {
+    "r": [
+     "O=C1CCCC1",
+     "NO"
+    ],
+    "above": "H<sup>+</sup>",
+    "p": [
+     "ON=C1CCCC1"
+    ]
+   },
+   "l": {
+    "r": [
+     "ON=C1CCCC1"
+    ],
+    "above": "H<sub>2</sub>SO<sub>4</sub>",
+    "below": "heat",
+    "p": [
+     "O=C1CCCCN1"
+    ]
+   }
+  },
+  "prompt": "Give reagent <b>K</b> and product <b>L</b>.<x-scheme e=\"@k\" hide=\"r1\"></x-scheme><x-scheme e=\"@l\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@k\"></x-scheme><x-scheme e=\"@l\"></x-scheme><p><b>K</b>: hydroxylamine, NH<sub>2</sub>OH, condenses with the ketone to the oxime. <b>L</b>: Beckmann rearrangement; a ring carbon migrates to N and the ring grows by one: piperidin-2-one (δ-valerolactam).</p>",
+  "rubric": [
+   "<b>K</b>: NH<sub>2</sub>OH",
+   "<b>L</b>: six-membered lactam (piperidin-2-one)"
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "1(i) M",
+  "lex": [
+   "crossed-aldol",
+   "aldol"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CCCC=O",
+     "O=Cc1ccccc1"
+    ],
+    "above": "NaOEt, EtOH",
+    "p": [
+     "CC/C(C=O)=C\\c1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Give <b>M</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Crossed aldol condensation (Claisen–Schmidt). Benzaldehyde has no α-H, so it can only be the electrophile; ethoxide makes the enolate of butanal at C2, which adds to PhCHO. Dehydration (E1cB) gives the conjugated enal, (<i>E</i>)-2-ethyl-3-phenylprop-2-enal (Ph <i>trans</i> to CHO).</p>",
+  "rubric": [
+   "C=C between the former PhCHO carbon and C2 of butanal",
+   "CHO kept; conjugated (<i>E</i>) enal"
+  ],
+  "key": "No answer in the key. This item's answer is Claude-written.",
+  "flag": "Butanal can also self-condense; the crossed product dominates when the non-enolisable PhCHO is in excess or the butanal is added slowly.",
+  "checks": [
+   {
+    "smiles": "CC/[C:1](C=O)=[CH:2]\\c1ccccc1",
+    "ez": {
+     "1,2": "E"
+    }
+   }
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "1(j) N–O",
+  "lex": [
+   "wittig"
+  ],
+  "schemes": {
+   "n": {
+    "r": [
+     "CCCBr"
+    ],
+    "above": "1) Ph<sub>3</sub>P",
+    "below": "2) BuLi",
+    "p": [
+     "CC[CH-][P+](c1ccccc1)(c1ccccc1)c1ccccc1"
+    ]
+   },
+   "o": {
+    "r": [
+     "CC[CH-][P+](c1ccccc1)(c1ccccc1)c1ccccc1",
+     "CC(C)=O"
+    ],
+    "above": "",
+    "p": [
+     "CCC=C(C)C"
+    ]
+   }
+  },
+  "prompt": "Give <b>N</b> and <b>O</b>.<x-scheme e=\"@n\" hide=\"p\"></x-scheme><x-scheme e=\"@o\" hide=\"r0 p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@n\"></x-scheme><x-scheme e=\"@o\"></x-scheme><p><b>N</b>: Ph<sub>3</sub>P displaces Br (S<sub>N</sub>2) to the phosphonium salt; BuLi removes the H on the carbon next to P: the ylide. <b>O</b>: Wittig with acetone puts the C=C where the C=O was: 2-methylpent-2-ene (plus Ph<sub>3</sub>P=O). No <i>E</i>/<i>Z</i> here, because one alkene carbon carries two methyls.</p>",
+  "rubric": [
+   "<b>N</b>: ylide Ph<sub>3</sub>P<sup>+</sup>–CH<sup>−</sup>CH<sub>2</sub>CH<sub>3</sub>",
+   "<b>O</b>: 2-methylpent-2-ene"
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "1(k) P–R",
+  "lex": [
+   "dithiane",
+   "dithiane-hydrolysis"
+  ],
+  "schemes": {
+   "p": {
+    "r": [
+     "CC=O",
+     "SCCCS"
+    ],
+    "above": "H<sup>+</sup>",
+    "p": [
+     "CC1SCCCS1"
+    ]
+   },
+   "q": {
+    "r": [
+     "CC1SCCCS1"
+    ],
+    "above": "1) BuLi",
+    "below": "2) BnBr",
+    "p": [
+     "CC1(Cc2ccccc2)SCCCS1"
+    ]
+   },
+   "r": {
+    "r": [
+     "CC1(Cc2ccccc2)SCCCS1"
+    ],
+    "above": "HgCl<sub>2</sub>, H<sub>2</sub>O",
+    "p": [
+     "CC(=O)Cc1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Give <b>P</b>, <b>Q</b> and the reagent <b>R</b>.<x-scheme e=\"@p\" hide=\"p\"></x-scheme><x-scheme e=\"@q\" hide=\"r p\"></x-scheme><x-scheme e=\"@r\" hide=\"r a\"></x-scheme>",
+  "answer": "<x-scheme e=\"@p\"></x-scheme><x-scheme e=\"@q\"></x-scheme><x-scheme e=\"@r\"></x-scheme><p><b>P</b>: acetaldehyde + propane-1,3-dithiol give the dithiane (a thioacetal). <b>Q</b>: BuLi removes the C–H between the two S atoms (umpolung: the former carbonyl carbon is now nucleophilic), and it is benzylated. <b>R</b>: HgCl<sub>2</sub>, H<sub>2</sub>O hydrolyses the dithiane back to C=O: phenylacetone.</p>",
+  "rubric": [
+   "<b>P</b>: 2-methyl-1,3-dithiane",
+   "<b>Q</b>: 2-benzyl-2-methyl-1,3-dithiane",
+   "<b>R</b>: HgCl<sub>2</sub>, H<sub>2</sub>O"
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "1(l) S–T",
+  "lex": [
+   "cumene-process"
+  ],
+  "schemes": {
+   "s": {
+    "r": [
+     "CC(C)c1ccccc1"
+    ],
+    "above": "cat. initiator",
+    "below": "O<sub>2</sub>",
+    "p": [
+     "CC(C)(OO)c1ccccc1"
+    ]
+   },
+   "t": {
+    "r": [
+     "CC(C)(OO)c1ccccc1"
+    ],
+    "above": "H<sub>3</sub>O<sup>+</sup>",
+    "p": [
+     "Oc1ccccc1",
+     "CC(C)=O"
+    ]
+   }
+  },
+  "prompt": "Give the catalytic initiator <b>S</b> and the product <b>T</b>.<x-scheme e=\"@s\" hide=\"a\"></x-scheme><x-scheme e=\"@t\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@s\"></x-scheme><x-scheme e=\"@t\"></x-scheme><p><b>S</b>: a radical initiator, e.g. benzoyl peroxide, whose weak O–O bond breaks to start the chain:</p><x-mols s=\"O=C(OOC(=O)c1ccccc1)c1ccccc1\" c=\"benzoyl peroxide\"></x-mols><p>The benzylic tertiary C–H is abstracted, O<sub>2</sub> traps the radical, and the peroxyl radical takes H from the next cumene: cumene hydroperoxide. <b>T</b>: in acid, phenyl migrates from C to O (loss of water), and hydrolysis gives phenol and acetone (the cumene process).</p>",
+  "rubric": [
+   "<b>S</b>: a radical initiator (benzoyl peroxide)",
+   "<b>T</b>: phenol"
+  ],
+  "key": "The key draws benzoyl peroxide for <b>S</b>."
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "2(a)i",
+  "lex": [
+   "hydride-ladder"
+  ],
+  "prompt": "List these in order of reactivity towards hydride reductants (LiAlH<sub>4</sub>, NaBH<sub>4</sub>).<x-mols s=\"O=Cc1ccccc1 CC(=O)c1ccccc1 O=C(O)c1ccccc1 COC(=O)c1ccccc1\" c=\"benzaldehyde|acetophenone|benzoic acid|methyl benzoate\"></x-mols>",
+  "answer": "<p><b>PhCHO &gt; PhCOMe &gt; PhCO<sub>2</sub>Me &gt; PhCO<sub>2</sub>H</b> (most reactive first).</p>",
+  "rubric": [
+   "Aldehyde &gt; ketone &gt; ester &gt; acid"
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "2(a)ii",
+  "lex": [
+   "hydride-ladder"
+  ],
+  "prompt": "Briefly explain what causes the difference in reactivity of PhCHO, PhCOMe, PhCO<sub>2</sub>Me and PhCO<sub>2</sub>H towards hydride reductants.",
+  "answer": "<p>Hydride is a nucleophile, so the more electrophilic (and less hindered) the C=O carbon, the faster it reacts.</p><ul><li>Aldehyde: only one carbon substituent, so the least electron donation and least hindrance.</li><li>Ketone: a second alkyl group donates electron density and adds steric hindrance.</li><li>Ester: the OMe lone pair donates into the C=O by resonance, lowering its electrophilicity a lot.</li><li>Acid: a basic hydride first deprotonates it; the carboxylate's negative charge makes it the least electrophilic of all.</li></ul>",
+  "rubric": [
+   "More electrophilic C=O reacts faster",
+   "Alkyl donation/sterics (ketone); OR resonance donation (ester); carboxylate after deprotonation (acid)"
+  ],
+  "key": "No answer in the key. This item's answer is Claude-written."
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "2(b)",
+  "lex": [
+   "radical-stability"
+  ],
+  "prompt": "Rank these radicals from most stable to least stable.<x-mols s=\"[CH]1C=Cc2ccccc21 [c]1ccccc1 [CH2]c1ccccc1 C[CH]c1ccccc1\" c=\"A|B|C|D\"></x-mols>",
+  "answer": "<p><b>A &gt; D &gt; C &gt; B.</b></p><p><b>A</b> (1-indenyl) is both benzylic and allylic, delocalised over the five-membered ring and the benzene. <b>D</b> is a secondary benzylic radical (resonance plus an extra alkyl group). <b>C</b> is a primary benzylic radical. <b>B</b>, the phenyl radical, has its electron in an sp<sup>2</sup> orbital in the ring plane, which cannot overlap with the π system: no resonance help at all.</p>",
+  "rubric": [
+   "A most stable (allylic + benzylic)",
+   "D (2° benzylic) &gt; C (1° benzylic)",
+   "B (phenyl, σ radical) least stable"
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "2(c)",
+  "lex": [
+   "pka-ladder",
+   "base-vs-nucleophile"
+  ],
+  "prompt": "Rank these from most basic to least basic.<x-mols s=\"CCO[Li] CC(C)N([Li])C(C)C CC(=O)O[Li] O\" c=\"A|B|C|D\"></x-mols>",
+  "answer": "<p><b>B &gt; A &gt; C &gt; D.</b></p><p>Compare the conjugate acids: diisopropylamine (pKa about 36), ethanol (about 16), acetic acid (about 4.8), and for water the conjugate acid H<sub>3</sub>O<sup>+</sup> (about −1.7). The weaker the conjugate acid, the stronger the base. LDA's N<sup>−</sup> is less electronegative than O<sup>−</sup>; the acetate charge is spread over two O atoms; water is neutral.</p>",
+  "rubric": [
+   "Order B (LDA) &gt; A (EtOLi) &gt; C (AcOLi) &gt; D (H<sub>2</sub>O)",
+   "Reasoning by conjugate-acid pKa"
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "3",
+  "lex": [
+   "pcc-pdc-dry",
+   "pdc-wet"
+  ],
+  "schemes": {
+   "d": {
+    "r": [
+     "CC(C)[C@H]1C[C@@](C)(CO)c2ccccc21"
+    ],
+    "above": "PDC",
+    "below": "dry CH<sub>2</sub>Cl<sub>2</sub>",
+    "p": [
+     "CC(C)[C@H]1C[C@@](C)(C=O)c2ccccc21"
+    ]
+   },
+   "w": {
+    "r": [
+     "CC(C)[C@H]1C[C@@](C)(CO)c2ccccc21"
+    ],
+    "above": "PDC",
+    "below": "wet DMF",
+    "p": [
+     "CC(C)[C@H]1C[C@@](C)(C(=O)O)c2ccccc21"
+    ]
+   }
+  },
+  "prompt": "Oxidising this primary alcohol with PDC in dry CH<sub>2</sub>Cl<sub>2</sub> gives the aldehyde; in wet DMF it gives the carboxylic acid. Explain the difference, using structures. (8 marks)<x-scheme e=\"@d\"></x-scheme><x-scheme e=\"@w\"></x-scheme>",
+  "answer": "<p><b>Both start the same way.</b> The alcohol O attacks Cr and forms a chromate ester R–CH<sub>2</sub>–O–CrO<sub>3</sub><sup>−</sup>. A base removes the H on the carbinol carbon and Cr leaves with the electrons (an E2-like elimination): R–CHO.</p><p><b>Dry CH<sub>2</sub>Cl<sub>2</sub>.</b> There is no water, so the aldehyde has no OH to make a new chromate ester. It stops at the aldehyde.</p><p><b>Wet DMF.</b> Water adds to the aldehyde to give the hydrate, R–CH(OH)<sub>2</sub>. The hydrate has an OH on the same carbon as an H, just like an alcohol, so it forms a second chromate ester, which eliminates to R–CO<sub>2</sub>H.</p><x-mols s=\"CC(C)[C@H]1C[C@@](C)(C(O)O)c2ccccc21\" c=\"the hydrate (gem-diol)\"></x-mols>",
+  "rubric": [
+   "Chromate ester, then elimination gives the aldehyde",
+   "Dry: no water, so no hydrate; stops at CHO",
+   "Wet: hydrate R–CH(OH)<sub>2</sub> forms",
+   "The hydrate is oxidised like an alcohol to the acid"
+  ],
+  "key": "The key restates the two reactions without an explanation.",
+  "checks": [
+   {
+    "smiles": "c1ccc2c(c1)[C@:1](C)([CH2:3]O)C[C@@H:2]2[CH:4](C)C",
+    "rel": [
+     [
+      1,
+      3,
+      2,
+      4,
+      "cis"
+     ]
+    ]
+   },
+   {
+    "smiles": "c1ccc2c(c1)[C@:1](C)([CH:3]=O)C[C@@H:2]2[CH:4](C)C",
+    "rel": [
+     [
+      1,
+      3,
+      2,
+      4,
+      "cis"
+     ]
+    ]
+   },
+   {
+    "smiles": "c1ccc2c(c1)[C@:1](C)([C:3](=O)O)C[C@@H:2]2[CH:4](C)C",
+    "rel": [
+     [
+      1,
+      3,
+      2,
+      4,
+      "cis"
+     ]
+    ]
+   },
+   {
+    "smiles": "c1ccc2c(c1)[C@:1](C)([CH:3](O)O)C[C@@H:2]2[CH:4](C)C",
+    "rel": [
+     [
+      1,
+      3,
+      2,
+      4,
+      "cis"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "4",
+  "lex": [
+   "nabh4",
+   "tosylation",
+   "tosylate-sn2",
+   "sn2-cyanide",
+   "nitrile-hydrolysis"
+  ],
+  "schemes": {
+   "s1": {
+    "r": [
+     "CC(=O)c1ccccc1"
+    ],
+    "above": "NaBH<sub>4</sub>, MeOH",
+    "p": [
+     "CC(O)c1ccccc1"
+    ]
+   },
+   "s2": {
+    "r": [
+     "CC(O)c1ccccc1"
+    ],
+    "above": "TsCl",
+    "below": "pyridine",
+    "p": [
+     "CC(OS(=O)(=O)c1ccc(C)cc1)c1ccccc1"
+    ]
+   },
+   "s3": {
+    "r": [
+     "CC(OS(=O)(=O)c1ccc(C)cc1)c1ccccc1"
+    ],
+    "above": "NaCN",
+    "below": "DMSO",
+    "p": [
+     "CC(C#N)c1ccccc1"
+    ]
+   },
+   "s4": {
+    "r": [
+     "CC(C#N)c1ccccc1"
+    ],
+    "above": "H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O",
+    "below": "heat",
+    "p": [
+     "CC(C(=O)O)c1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Propose a synthesis of the carboxylic acid from the ketone. No retrosynthesis or mechanisms needed. (10 marks)<x-mols s=\"CC(=O)c1ccccc1 CC(C(=O)O)c1ccccc1\" c=\"starting material|target\"></x-mols>",
+  "answer": "<p>The target has one more carbon than the ketone, attached where the C=O was: a C–CN bond made by S<sub>N</sub>2, then hydrolysis.</p><x-scheme e=\"@s1\"></x-scheme><x-scheme e=\"@s2\"></x-scheme><x-scheme e=\"@s3\"></x-scheme><x-scheme e=\"@s4\"></x-scheme><p>Reduce the ketone to the secondary alcohol, make it a leaving group (tosylate), displace with cyanide, and hydrolyse the nitrile to the acid.</p>",
+  "rubric": [
+   "Reduce C=O to the alcohol",
+   "Convert OH to a leaving group (OTs)",
+   "Cyanide S<sub>N</sub>2",
+   "Hydrolyse CN to CO<sub>2</sub>H"
+  ],
+  "key": "The key draws the same intermediates (alcohol, tosylate, nitrile) without reagents; the reagents shown are the standard ones. Reused as CA1 AY24/25 Q3."
+ },
+ {
+  "paper": "final AY21/22",
+  "q": "5",
+  "lex": [
+   "robinson",
+   "michael",
+   "intramolecular-aldol"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "C=CC(C)=O",
+     "O=C1CCCCC1"
+    ],
+    "above": "NaOEt",
+    "below": "EtOH, heat",
+    "p": [
+     "O=C1CCC2CCCCC2=C1"
+    ]
+   }
+  },
+  "prompt": "Predict the product and give the mechanism. (10 marks)<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Robinson annulation: a Michael addition followed by an intramolecular aldol condensation. Product: the octalone, 4,4a,5,6,7,8-hexahydronaphthalen-2(3<i>H</i>)-one.</p><ol><li><b>Enolate.</b> EtO⁻ removes an α-H of cyclohexanone.</li><li><b>Michael (1,4-addition).</b> The enolate carbon attacks the terminal CH<sub>2</sub> of methyl vinyl ketone; the electrons move onto its O (a new enolate).</li><li><b>Proton transfer.</b> EtOH protonates that enolate: the 1,5-diketone, 2-(3-oxobutyl)cyclohexanone.</li><li><b>Second enolate.</b> EtO⁻ removes an H from the CH<sub>3</sub> of the side-chain methyl ketone (the enolates equilibrate; this is the one that can close a six-membered ring).</li><li><b>Aldol.</b> That enolate attacks the ring C=O: the new six-membered ring; EtOH protonates the alkoxide.</li><li><b>Dehydration (E1cB).</b> EtO⁻ removes the H α to the ketone, and the enolate expels HO⁻: the conjugated enone.</li></ol>",
+  "rubric": [
+   "Product: the bicyclic enone (octalone)",
+   "Enolate + Michael 1,4-addition to MVK",
+   "Proton transfer; enolate from the side-chain CH<sub>3</sub>",
+   "Intramolecular aldol forming the six-membered ring",
+   "E1cB dehydration to the conjugated enone"
+  ]
+ }
+]
