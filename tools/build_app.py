@@ -65,12 +65,6 @@ def add_scope(packs):
 
 packs = add_scope([json.loads((APP / "content" / p).read_text()) for p in PACKS])
 calendar = json.loads((ROOT / "calendar.json").read_text())
-views = {k: v.read_text() for k, v in VIEWS.items() if v.exists()}
-js = "(() => {\n'use strict';\n"
-js += "window.__Y2S2_PACKS__ = " + json.dumps(packs, ensure_ascii=False).replace("</", "<\\/") + ";\n"
-js += "window.__Y2S2_CALENDAR__ = " + json.dumps(calendar, ensure_ascii=False).replace("</", "<\\/") + ";\n"
-js += "window.__Y2S2_VIEWS__ = " + json.dumps(views, ensure_ascii=False).replace("</", "<\\/") + ";\n"
-js += "const __m = {};\n" + "".join(wrap(n, (SRC / f"{n}.js").read_text()) for n in ORDER) + "})();\n"
 # KaTeX (MIT, app/vendor/katex) typesets the maths. Its fonts are the pinned jsDelivr copies named in katex.min.css, embedded below.
 katex_js = (APP / "vendor" / "katex" / "katex.min.js").read_text().replace("</script", "<\\/script")
 katex_css = (APP / "vendor" / "katex" / "katex.min.css").read_text()
@@ -97,6 +91,17 @@ except Exception as e:
     missed.append(f"KaTeX fonts ({e})")
 if not missed:
     html = re.sub(r'<link[^>]+rel="preconnect"[^>]*>\s*', "", html)
+# The views carry the same fonts as the app (each prototype inlines its own). Drop each @font-face block the app
+# already has, and embed.js hands the app's @font-face rules into each view's frame: about 1.2 MB less.
+app_faces = set(re.findall(r"@font-face\s*\{[^}]*\}", katex_css + html))
+def slim(v):
+    return re.sub(r"@font-face\s*\{[^}]*\}", lambda m: "" if m.group(0) in app_faces else m.group(0), v)
+views = {k: slim(v.read_text()) for k, v in VIEWS.items() if v.exists()}
+js = "(() => {\n'use strict';\n"
+js += "window.__Y2S2_PACKS__ = " + json.dumps(packs, ensure_ascii=False).replace("</", "<\\/") + ";\n"
+js += "window.__Y2S2_CALENDAR__ = " + json.dumps(calendar, ensure_ascii=False).replace("</", "<\\/") + ";\n"
+js += "window.__Y2S2_VIEWS__ = " + json.dumps(views, ensure_ascii=False).replace("</", "<\\/") + ";\n"
+js += "const __m = {};\n" + "".join(wrap(n, (SRC / f"{n}.js").read_text()) for n in ORDER) + "})();\n"
 html = html.replace("/*CSS*/", katex_css + "\n" + (SRC / "app.css").read_text()).replace("/*KATEX*/", katex_js).replace("/*JS*/", js)
 (APP / "index.html").write_text(html)
 print(f"wrote {APP / 'index.html'} ({len(html) // 1024} KB)")

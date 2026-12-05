@@ -76,6 +76,11 @@ function seeded() {
   await p.keyboard.press('Alt+Digit4'); await p.waitForTimeout(400);
   check(await p.evaluate(() => location.hash) === '#/stats', 'forms: Alt+4 did not switch to stats');
   await visit(p, 'atlas'); await p.waitForTimeout(1500); await shot(p, 'new-atlas');
+  // The views get their fonts from the app (build_app.py strips the copies): check they load inside both frames.
+  for (const f of p.frames().filter(x => x !== p.mainFrame())) {
+    const ok = await f.evaluate(async () => (await document.fonts.load('700 20px Anybody')).length > 0 && (await document.fonts.load('16px KaTeX_Main')).length > 0 && (await document.fonts.load('16px "Hanken Grotesk"')).length > 0);
+    check(ok, `embedded view: fonts not loaded (${await f.title()})`);
+  }
   await p.context().close();
 
   // A seeded history: Stats finds the patterns, dismiss works, a fix starts its session.

@@ -19,4 +19,10 @@ The real app (`app/index.html`, built from `app/src/`) now uses the round 7 shel
 - "Space it out" gives one question now; nothing yet stops a second try the same day or reminds you tomorrow.
 - Assessment dates are placeholders until `calendar.json` is filled; the run-up marks them with `*`.
 - The detectors are proxies (Claude's judgement), not validated on your marks. Plan: after each mock, check which findings predicted lost marks.
-- Fonts: fixed the same day. The build now embeds the fonts and KaTeX's maths fonts (4.0 → 4.6 MB), so the app renders fully offline (checked with every network request blocked).
+- Fonts: fixed the same day. The build now embeds the fonts and KaTeX's maths fonts (4.0 → 4.6 MB), so the app renders fully offline (checked with every network request blocked). Atlas and Forms no longer carry their own copies of the shared fonts; the app hands its fonts to them (4.6 → 3.4 MB).
+
+## Clean-up before the code review (same day)
+- `main.js` (909 lines) split into one module per page: `core`, `session`, `home`, `stats`, `log`, `lexicon`, `chunk`, `embed`, and `main` (events and router). No import cycles. The build now fails if a module imports a name its source does not export.
+- One scheduler: the old `pickNext` folded into `plan.js` `sessionPick`; unused exports dropped.
+- `app.css`: dead rules removed, duplicates merged, two class clashes fixed (the triage board's revealed chunk picked up the old reveal-toggle style; the finding's chunk names shared `.ch` with the chunk buttons).
+- Browser smoke test committed: `node tools/smoke.cjs [--shots dir]` (not part of `npm test`, since it needs Playwright).

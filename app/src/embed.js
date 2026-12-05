@@ -16,13 +16,16 @@ function viewState(name) {
   const refOf = a => (a.chunk.startsWith('CM2031/') ? a.ref || items.get(a.item)?.entry || null : null);
   return { atlas: refState(store.progress.attempts, refOf) };
 }
+// The build strips from each view the @font-face rules the app already has (build_app.py); hand them in here.
+let faces = null;
+const fontFaces = () => (faces ??= [...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r instanceof CSSFontFaceRule).map(r => r.cssText).join('\n'));
 function buildFrame(name) {
   frames[name]?.el.remove();
   const html = VIEWS[name];
   const el = document.createElement('iframe');
   el.title = EMBEDS[name].title;
   if (!html) el.srcdoc = `<p style="font:16px sans-serif;padding:24px">This build has no ${name} view. Run python3 tools/build_app.py after building the prototype.</p>`;
-  else el.srcdoc = html.replace('<head>', `<head><script>window.__Y2__ = ${JSON.stringify(viewState(name)).replace(/</g, '\\u003c')};<\/script>`);
+  else el.srcdoc = html.replace('<head>', `<head><style>${fontFaces()}</style><script>window.__Y2__ = ${JSON.stringify(viewState(name)).replace(/</g, '\\u003c')};<\/script>`);
   el.addEventListener('load', () => { if (ui.page === name) focusFrame(name); });
   embedHost.append(el);
   frames[name] = { el, n: store.progress.attempts.length };
