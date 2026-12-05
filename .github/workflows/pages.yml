@@ -1,0 +1,68 @@
+name: Deploy app to GitHub Pages
+
+# Builds the single-file app (app/index.html) and publishes ONLY that file as the
+# Pages site root. Nothing else in the repo is published — not the course sources,
+# the tooling, the audits, or the test files.
+#
+# The build (tools/build_app.py) fetches web fonts over the network; the GitHub
+# Actions runner has network access, so the deployed index.html has its fonts
+# embedded (unlike an offline build, which falls back to system fonts).
+#
+# PRIVACY: enabling Pages on a PUBLIC repo would make the published app (and the
+# past-paper content baked into it) public. Keep this repo private and only enable
+# Pages once the account can serve Pages from a private repo (GitHub Pro / Student).
+
+on:
+  # Deploy on every push to main...
+  push:
+    branches: [main]
+  # ...and allow a manual run from the Actions tab.
+  workflow_dispatch:
+
+# Least-privilege token: read the repo, write the Pages deployment, mint an id-token.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; don't cancel an in-flight deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build app/index.html
+        # Pure stdlib build; no dependencies to install. Fails the job on a non-zero exit.
+        run: python3 tools/build_app.py
+
+      - name: Assemble the site (only the built index.html)
+        run: |
+          mkdir -p _site
+          cp app/index.html _site/index.html
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
