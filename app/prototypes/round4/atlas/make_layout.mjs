@@ -22,7 +22,7 @@ const fgById = Object.fromEntries(A.fg.map((f) => [f.id, f]));
 const hasEx = (r) => !!(r.ex && r.from && r.from.length && r.to && r.to.length);
 const r2 = (x) => Math.round(x * 10) / 10;
 const lines = (n, w) => (n ? Math.ceil(n / Math.max(1, Math.floor((w - 2 * PAD + (P - 18)) / P))) : 0);
-const cellH = (n, w, min = 30) => Math.max(min, lines(n, w) * P + 2 * PAD);
+const cellH = (n, w, min = 30, pad = PAD) => Math.max(min, (n ? Math.ceil(n / Math.max(1, Math.floor((w - 2 * pad + (P - 18)) / P))) : 0) * P + 2 * pad);
 // order inside a group: by the substrate's oxidation level, then the change, then course order
 const courseIdx = Object.fromEntries(R.map((r, i) => [r.id, i]));
 const oxOf = (id) => (fgById[id] && fgById[id].ox != null ? fgById[id].ox : 9);
@@ -38,9 +38,12 @@ function mech() {
   const srcs = A.sources, snks = A.sinks;
   const inGrid = (r) => r.source && r.sink && srcs.some((s) => s.id === r.source) && snks.some((s) => s.id === r.sink);
   const cell = {}; const det = {};
+  // reactions with no single source and sink: grouped by the families stage A lists as detached (else "not filed")
+  const detOf = {}; (A.detached || []).forEach((d, i) => (d.fams || []).forEach((f) => { detOf[f] = 'd' + i; }));
+  const detName = Object.fromEntries((A.detached || []).map((d, i) => ['d' + i, d.name]));
   for (const r of R) {
     if (inGrid(r)) (cell[r.source + '|' + r.sink] ||= []).push(r.id);
-    else (det[r.cat || 'none'] ||= []).push(r.id);
+    else (det[detOf[r.fam] || (A.detached ? 'none' : (r.cat || 'none'))] ||= []).push(r.id);
   }
   const colCount = snks.map((k) => srcs.reduce((s, q) => s + (cell[q.id + '|' + k.id] || []).length, 0));
   // column widths: equal share plus a share by sqrt(count); min fits the head
@@ -50,7 +53,8 @@ function mech() {
   const rh = srcs.map((q) => Math.max(...snks.map((s, j) => cellH((cell[q.id + '|' + s.id] || []).length, cw[j], 30))));
   const ry = []; let y = top; rh.forEach((h) => { ry.push(y); y += h; });
   const gridBot = y;
-  const detCats = A.cats.map((c) => c.id).filter((c) => det[c]).concat(det.none ? ['none'] : []);
+  const detCats = (A.detached ? Object.keys(detName) : A.cats.map((c) => c.id)).filter((c) => det[c]).concat(det.none ? ['none'] : []);
+  const dName = (c) => (c === 'none' ? 'not filed' : detName[c] || catName[c]);
   const dw = detCats.length ? avail / detCats.length : 0;
   const dy = gridBot + gap + 18;
   const dh = detCats.length ? Math.max(...detCats.map((c) => cellH(det[c].length, dw, 28))) : 0;
@@ -102,112 +106,114 @@ function mech() {
     marks.push({ t: 'text', x: 0, y: gridBot + gap - 6, s: 'No single source and sink', c: 'deth', a: 'start', w: HW + 200 });
     detCats.forEach((c, j) => {
       const id = 'det:' + c, x0 = HW + j * dw, mem = sortIn(det[c]);
-      groups[id] = { name: c === 'none' ? 'not filed' : catName[c], what: 'no source or no sink filed', members: mem, box: { x: x0, y: dy, w: dw, h: dh } };
+      groups[id] = { name: dName(c), what: c === 'none' ? 'no source or sink filed, and no family listed as detached' : 'no single source and sink: ' + dName(c), members: mem, box: { x: x0, y: dy, w: dw, h: dh } };
       mem.forEach((m) => { place[m] = id; });
-      marks.push({ t: 'text', x: x0 + PAD, y: dy - 18, s: c === 'none' ? 'not filed' : catName[c], c: 'detc', g: id, a: 'start', w: dw - 2 * PAD });
+      marks.push({ t: 'text', x: x0 + PAD, y: dy - 18, s: dName(c), c: 'detc', g: id, a: 'start', w: dw - 2 * PAD });
       marks.push({ t: 'line', x1: x0 + 2, y1: dy, x2: x0 + dw - 4, y2: dy, c: 'rule' });
     });
   }
   // phone list: rows, then cells with something in them or empty
   const list = srcs.map((q) => ({ head: q.name, g: 'row:' + q.id, items: snks.map((s) => ({ label: '→ ' + s.name, g: 'cell:' + q.id + '|' + s.id })) }));
-  if (detCats.length) list.push({ head: 'No single source and sink', items: detCats.map((c) => ({ label: c === 'none' ? 'not filed' : catName[c], g: 'det:' + c })) });
+  if (detCats.length) list.push({ head: 'No single source and sink', items: detCats.map((c) => ({ label: dName(c), g: 'det:' + c })) });
   return { id: 'mech', word: 'mechanism', h: total, marks, groups, place, tray: [], list,
     axes: ['Rows: where the electron pair comes from (source).', 'Columns: what takes it (sink).', 'Brackets: the Flynn & Ogilvie category that fills a column or row.', 'Under the table: reactions with no single source and sink.'] };
 }
 
-/* ------------------------------------------------------------------ functional group: ox level (x) x band (y) */
+/* ------------------------------------------------------------------ functional group: ox level (x) x band (y)
+   Each class is a label in its band (row) and oxidation-level column; the reactions that start from it sit after the
+   label (a node's outgoing set). Arrows from class to class are drawn as tracks (width = marks); a straight track keeps
+   the skeleton, an arc makes a C–C bond, a loop stays in the same class. Column widths are fitted to the content. */
+const BAND_SHORT = { CH: 'C–H', pi: 'C=C, C≡C', arene: 'arene', X: 'leaving group', O: 'C–O', CO: 'carbonyl', N: 'nitrogen', S: 'sulfur', M: 'C–metal, C–P' };
+const tw = (s, px = 15, k = 0.56) => [...String(s)].reduce((a, ch) => a + (/[₀-₉⁰-⁹⁺⁻]/.test(ch) ? 0.62 : /[–—→≡=]/.test(ch) ? 1.05 : /[il.,:()'’ ]/.test(ch) ? 0.55 : /[A-Z]/.test(ch) ? 1.18 : 1) * px * k, 0);
 function fgv() {
-  const HW = 84, top = 34, trayH = 40;
-  const BANDS = ['CH', 'pi', 'O', 'N', 'X', 'S', 'arene'];
-  const bandName = { CH: 'C–H', pi: 'C=C, C≡C', O: 'oxygen', N: 'nitrogen', X: 'halogen', S: 'sulfur', arene: 'arene' };
-  const bands = [...BANDS.filter((b) => A.fg.some((f) => f.band === b)), ...[...new Set(A.fg.map((f) => f.band))].filter((b) => !BANDS.includes(b))];
-  const oxs = [0, 1, 2, 3, 4], hasNull = A.fg.some((f) => f.ox == null);
-  const ncol = oxs.length + (hasNull ? 0.6 : 0), cw = (W - HW) / ncol;
-  const colX = (ox) => (ox == null ? HW + 5 * cw + 0.3 * cw : HW + (ox + 0.5) * cw);
-  const stack = {}; A.fg.forEach((f) => { const k = f.band + '|' + f.ox; (stack[k] ||= []).push(f.id); });
-  const bandRows = bands.map((b) => Math.max(1, ...[...oxs, null].map((o) => (stack[b + '|' + o] || []).length)));
+  // Rows are oxidation levels (CO2 at the top), so "up = oxidation", the way the glyph tilts. Within a row the classes
+  // run in band order (a family of compounds per stretch, split by a rule), each followed by the reactions that start
+  // from it. A grid with aligned band columns was tried first: 39 classes needed 530-780 px of height for 500.
+  const HW = 58, top = 34, trayH = 34, LH = P, SEP = 18;
+  const bandsMeta = A.bands && A.bands.length ? A.bands : [...new Set(A.fg.map((f) => f.band))].map((id) => ({ id, name: id }));
+  const bands = bandsMeta.map((b) => b.id).filter((b) => A.fg.some((f) => f.band === b));
+  const bandName = Object.fromEntries(bandsMeta.map((b) => [b.id, b.name]));
+  const oxs = [4, 3, 2, 1, 0, null].filter((o) => A.fg.some((f) => (f.ox ?? null) === o));
+  const out = {}; R.filter(hasEx).forEach((r) => { (out[r.from[0]] ||= []).push(r.id); });
   const unplaced = R.filter((r) => !hasEx(r)).map((r) => r.id);
-  const availH = H - top - (unplaced.length ? trayH : 0);
-  const rowH = availH / bandRows.reduce((a, b) => a + b, 0);
-  const node = {}; let y = top; const bandY = {};
-  bands.forEach((b, bi) => {
-    bandY[b] = { y0: y, y1: y + bandRows[bi] * rowH };
-    [...oxs, null].forEach((o) => (stack[b + '|' + o] || []).forEach((id, k, arr) => {
-      // stacked classes spread vertically in the band; and alternate a little sideways so labels clear
-      const yy = y + (k + 0.5) * (bandRows[bi] * rowH) / arr.length;
-      node[id] = { x: colX(o), y: yy };
-    }));
-    y += bandRows[bi] * rowH;
-  });
-  const marks = [], groups = {}, place = {};
-  // column heads and faint column rules
-  oxs.forEach((o) => { marks.push({ t: 'text', x: colX(o), y: 4, s: String(o), c: 'oxh', a: 'middle', w: 30 }); marks.push({ t: 'line', x1: colX(o), y1: top - 6, x2: colX(o), y2: y, c: 'faint' }); });
-  if (hasNull) marks.push({ t: 'text', x: colX(null), y: 4, s: '—', c: 'oxh', a: 'middle', w: 30 });
-  marks.push({ t: 'text', x: HW, y: 4, s: 'oxidation level →', c: 'axis', a: 'start', w: 140 });
-  bands.forEach((b, i) => {
-    if (i) marks.push({ t: 'line', x1: 0, y1: bandY[b].y0, x2: W, y2: bandY[b].y0, c: 'hair' });
+  const avail = W - HW - 2 * PAD;
+  function flowRow(o) {
+    let x = 0, y = 0, lineH = LH, prevBand = null; const blocks = [], seps = [];
+    for (const b of bands) for (const f of A.fg.filter((q) => q.band === b && (q.ox ?? null) === o)) {
+      const n = (out[f.id] || []).length, lw = Math.ceil(tw(f.short)) + 8;
+      const k = Math.max(1, Math.floor((avail - lw + (P - 18)) / P)), rows = n ? Math.ceil(n / k) : 0;
+      const bw = lw + (n ? Math.min(n, k) * P : 2), bh = LH * Math.max(1, rows);
+      const gap = prevBand == null ? 0 : prevBand !== b ? SEP : 12;
+      if (x > 0 && x + gap + bw > avail) { x = 0; y += lineH; lineH = LH; }
+      else if (x > 0 && prevBand !== b) seps.push({ x: x + SEP / 2, y, h: Math.max(lineH, bh) });
+      if (x > 0) x += gap;
+      blocks.push({ f: f.id, b, x, y, lw, k, n, rows, bw, bh });
+      x += bw; lineH = Math.max(lineH, bh); prevBand = b;
+    }
+    return { blocks, seps, h: y + lineH };
+  }
+  const flows = Object.fromEntries(oxs.map((o) => [String(o), flowRow(o)]));
+  const rh = oxs.map((o) => flows[String(o)].h + 2 * PAD);
+  const marks = [], groups = {}, place = {}, anchor = {};
+  let y = top; const rowY = {};
+  oxs.forEach((o, i) => { rowY[o] = y; y += rh[i]; });
+  const gridBot = y;
+  // band legend: the order every row follows; each name selects the family
+  marks.push({ t: 'text', x: 0, y: 4, s: 'level', c: 'axis', a: 'start', w: HW - 6 });
+  { let x = HW + PAD; bands.forEach((b, j) => {
+    const w = Math.ceil(tw(BAND_SHORT[b] || b)) + 10;
     const ids = A.fg.filter((f) => f.band === b).map((f) => f.id);
-    const mem = R.filter((r) => hasEx(r) && r.from.some((f) => ids.includes(f))).map((r) => r.id);
-    groups['band:' + b] = { name: bandName[b] || b, what: 'everything that starts from a ' + (bandName[b] || b) + ' class (a family of compounds)', members: mem };
-    marks.push({ t: 'text', x: 0, y: bandY[b].y0 + 6, s: bandName[b] || b, c: 'bandh', g: 'band:' + b, a: 'start', w: HW - 6 });
+    const mem = R.filter((r) => hasEx(r) && ids.includes(r.from[0])).map((r) => r.id);
+    groups['band:' + b] = { name: bandName[b] || b, what: 'a family of compounds: everything that starts from one of its classes', members: sortIn(mem) };
+    if (j) marks.push({ t: 'text', x: x - 14, y: 4, s: '·', c: 'axis', a: 'start', w: 10 });
+    marks.push({ t: 'text', x, y: 2, s: BAND_SHORT[b] || b, c: 'bandh', g: 'band:' + b, a: 'start', w, title: bandName[b] + ': left to right in every row, in this order' });
+    x += w + 18;
+  }); if (x > W + 4) warn.push('functional group: band legend ' + Math.round(x) + ' wide'); }
+  marks.push({ t: 'line', x1: 0, y1: top, x2: W, y2: top, c: 'heavy' });
+  oxs.forEach((o, i) => {
+    if (i) marks.push({ t: 'line', x1: 0, y1: rowY[o], x2: W, y2: rowY[o], c: o == null ? 'heavy' : 'hair' });
+    marks.push({ t: 'text', x: 0, y: rowY[o] + PAD, s: o == null ? '—' : String(o), c: 'oxh', a: 'start', w: HW - 8, title: o == null ? 'no single oxidation level' : 'oxidation level ' + o });
+    const { blocks, seps } = flows[String(o)];
+    seps.forEach((sp) => marks.push({ t: 'line', x1: HW + PAD + sp.x, y1: rowY[o] + PAD + sp.y + 2, x2: HW + PAD + sp.x, y2: rowY[o] + PAD + sp.y + sp.h - 2, c: 'rule' }));
+    blocks.forEach((bl) => {
+      const f = fgById[bl.f], x0 = HW + PAD + bl.x, y0 = rowY[o] + PAD + bl.y;
+      const mem2 = sortIn([...(out[f.id] || [])]);
+      const gid = 'node:' + f.id, gx = x0 + bl.lw, gy = y0;
+      groups[gid] = { name: f.name, what: 'what ' + f.name + ' can become (reactions that start from it)' + (f.note ? '. ' + f.note : ''), band: f.band, members: mem2,
+        box: { x: gx - PAD, y: gy - PAD + (P - 18) / 2, w: bl.k * P + 2 * PAD - (P - 18), h: Math.max(1, bl.rows) * P + 2 * PAD - (P - 18) }, nobox: true };
+      mem2.forEach((m) => { place[m] = gid; });
+      anchor[f.id] = { x: x0 + bl.lw / 2 - 4, y: y0 + 11, hw: bl.lw / 2 };
+      marks.push({ t: 'text', x: x0, y: y0 + 1, s: f.short, c: 'node' + (mem2.length ? '' : ' none'), g: gid, a: 'start', w: bl.lw, title: f.name });
+    });
   });
-  // edges: first from -> first to; straight (no C–C), arc (C–C made), loop (same class)
+  // edges: first class in -> first class out, drawn class label to class label
   const edges = {};
   R.filter(hasEx).forEach((r) => { const k = r.from[0] + '>' + r.to[0] + (r.cc ? '|cc' : ''); (edges[k] ||= []).push(r.id); });
-  const labelBox = (id) => { const n = node[id], w = (fgById[id].short.length * 8.2 + 12); return { x0: n.x - w / 2, x1: n.x + w / 2, y0: n.y - 11, y1: n.y + 11 }; };
-  const boxes = A.fg.map((f) => labelBox(f.id));
-  const hit = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
-  const bead = (n) => { const c = Math.min(n, 3), rr = Math.ceil(n / 3); return { w: c * P, h: rr * P }; };
-  Object.entries(edges).sort((a, b) => b[1].length - a[1].length).forEach(([k, ids]) => {
-    const [pair, cc] = k.split('|'); const [f, t] = pair.split('>'); const a = node[f], b = node[t];
+  Object.entries(edges).sort((a, b) => a[1].length - b[1].length).forEach(([k, ids]) => {
+    const [pair, cc] = k.split('|'); const [f, t] = pair.split('>'); const a = anchor[f], b = anchor[t];
     if (!a || !b) { warn.push('fg: unknown class in ' + k); return; }
-    const mk = ids.reduce((s, i) => s + (byId[i].marks || 0), 0), sw = Math.max(1.5, Math.min(9, mk * 0.45));
-    let d, pt; // pt(t) -> point on the edge
-    if (f === t) {
-      const r0 = 15, cx0 = a.x, cy0 = a.y - 11 - r0;
-      d = `M${r2(a.x - 8)} ${r2(a.y - 11)}C${r2(a.x - 34)} ${r2(a.y - 52)} ${r2(a.x + 34)} ${r2(a.y - 52)} ${r2(a.x + 8)} ${r2(a.y - 11)}`;
-      pt = (tt) => ({ x: cx0 + (tt - 0.5) * 30, y: cy0 - 12 });
-    } else {
+    const mk = ids.reduce((s, i) => s + (byId[i].marks || 0), 0), sw = Math.max(1.2, Math.min(7, mk * 0.4));
+    let d;
+    if (f === t) d = `M${r2(a.x - 6)} ${r2(a.y - 10)}C${r2(a.x - 26)} ${r2(a.y - 40)} ${r2(a.x + 26)} ${r2(a.y - 40)} ${r2(a.x + 6)} ${r2(a.y - 10)}`;
+    else {
       const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-      const rev = edges[t + '>' + f + (cc ? '|cc' : '')] ? 5 : 0; // two-way pairs sit side by side
-      const nx = -uy * rev, ny = ux * rev;
-      const pad0 = 13 + Math.abs(ux) * (fgById[f].short.length * 4.1), pad1 = 13 + Math.abs(ux) * (fgById[t].short.length * 4.1);
-      const sx = a.x + ux * pad0 + nx, sy = a.y + uy * pad0 + ny, ex = b.x - ux * pad1 + nx, ey = b.y - uy * pad1 + ny;
-      if (!cc) { d = `M${r2(sx)} ${r2(sy)}L${r2(ex)} ${r2(ey)}`; pt = (tt) => ({ x: sx + (ex - sx) * tt, y: sy + (ey - sy) * tt }); }
-      else {
-        const bulge = Math.max(30, L * 0.28), mx = (sx + ex) / 2, my = (sy + ey) / 2;
-        // bulge upwards (towards smaller y); perpendicular of the chord
-        let px = -uy, py = ux; if (py > 0) { px = -px; py = -py; } if (Math.abs(py) < 0.2) { px = 0; py = -1; }
-        const qx = mx + px * bulge * 2 * 0.5, qy = my + py * bulge;
-        d = `M${r2(sx)} ${r2(sy)}Q${r2(qx)} ${r2(qy)} ${r2(ex)} ${r2(ey)}`;
-        pt = (tt) => ({ x: (1 - tt) ** 2 * sx + 2 * (1 - tt) * tt * qx + tt ** 2 * ex, y: (1 - tt) ** 2 * sy + 2 * (1 - tt) * tt * qy + tt ** 2 * ey });
-      }
+      const off = (q) => Math.min(Math.abs(ux) > 1e-6 ? (q.hw + 2) / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-6 ? 12 / Math.abs(uy) : 1e9);
+      const rev = edges[t + '>' + f + (cc ? '|cc' : '')] ? 4 : 0, nx = -uy * rev, ny = ux * rev;
+      const sx = a.x + ux * off(a) + nx, sy = a.y + uy * off(a) + ny, ex = b.x - ux * (off(b) + 3) + nx, ey = b.y - uy * (off(b) + 3) + ny;
+      if (!cc) d = `M${r2(sx)} ${r2(sy)}L${r2(ex)} ${r2(ey)}`;
+      else { const bulge = Math.max(18, L * 0.22); let px = -uy, py = ux; if (py > 0) { px = -px; py = -py; } d = `M${r2(sx)} ${r2(sy)}Q${r2((sx + ex) / 2 + px * bulge)} ${r2((sy + ey) / 2 + py * bulge)} ${r2(ex)} ${r2(ey)}`; }
     }
-    // bead cluster: first spot along the edge that clears labels and other clusters
-    const bs = bead(ids.length); let best = null;
-    for (const tt of [0.5, 0.42, 0.58, 0.34, 0.66, 0.27, 0.73, 0.2, 0.8]) {
-      const c = pt(tt), bx = { x0: c.x - bs.w / 2, x1: c.x + bs.w / 2, y0: c.y - bs.h / 2, y1: c.y + bs.h / 2 };
-      if (bx.x0 < 0 || bx.x1 > W || bx.y0 < top - 4 || bx.y1 > H) continue;
-      if (!boxes.some((o) => hit(o, bx))) { best = { c, bx }; break; }
-    }
-    if (!best) { const c = pt(0.5); best = { c, bx: { x0: c.x - bs.w / 2, x1: c.x + bs.w / 2, y0: c.y - bs.h / 2, y1: c.y + bs.h / 2 } }; warn.push('fg: beads of ' + k + ' overlap something'); }
-    boxes.push(best.bx);
-    const gid = 'edge:' + k, mem = sortIn([...ids]);
-    groups[gid] = { name: fgById[f].name + ' → ' + fgById[t].name + (cc ? ', C–C bond made' : ''), members: mem, bead: { x: r2(best.c.x), y: r2(best.c.y), cols: Math.min(mem.length, 3) } };
-    mem.forEach((m) => { place[m] = gid; });
+    const gid = 'edge:' + k;
+    groups[gid] = { name: fgById[f].name + ' → ' + fgById[t].name + (cc ? ', C–C bond made' : ''), what: 'the arrow from one class to the other', members: sortIn([...ids]) };
     marks.push({ t: 'path', d, c: cc ? 'edge cc' : 'edge', sw: r2(sw), g: gid, head: f !== t });
   });
-  A.fg.forEach((f) => {
-    const mem = R.filter((r) => hasEx(r) && r.from.includes(f.id)).map((r) => r.id);
-    groups['node:' + f.id] = { name: f.name, what: 'what ' + f.name + ' can become: its outgoing arrows', members: mem };
-    const n = node[f.id];
-    marks.push({ t: 'text', x: n.x, y: n.y - 10, s: f.short, c: 'node' + (mem.length ? '' : ' none'), g: 'node:' + f.id, a: 'middle', w: f.short.length * 8.2 + 12, title: f.name });
-  });
-  if (unplaced.length) addTray(groups, place, marks, unplaced, H - trayH + 6, 'No example reaction, so no class change');
-  const list = bands.map((b) => ({ head: bandName[b] || b, g: 'band:' + b, items: A.fg.filter((f) => f.band === b).sort((p, q) => (p.ox ?? 9) - (q.ox ?? 9)).flatMap((f) => Object.keys(edges).filter((k) => k.startsWith(f.id + '>')).map((k) => { const [pr, cc] = k.split('|'); const t = pr.split('>')[1]; return { label: f.short + ' → ' + fgById[t].short + (cc ? ' (C–C)' : ''), g: 'edge:' + k, node: 'node:' + f.id }; })) }));
+  let h = gridBot;
+  if (unplaced.length) { addTray(groups, place, marks, unplaced, gridBot + 12, 'No example reaction, so no class change'); h = gridBot + trayH + 10; }
+  if (h > H) warn.push(`functional group: ${Math.round(h)} > ${H} tall`);
+  const list = bands.map((b) => ({ head: BAND_SHORT[b] || b, g: 'band:' + b, items: A.fg.filter((f) => f.band === b).sort((p, q) => (q.ox ?? -1) - (p.ox ?? -1)).map((f) => ({ label: f.short + (f.short !== f.name ? ' · ' + f.name : ''), g: 'node:' + f.id })) }));
   if (unplaced.length) list.push({ head: 'No example reaction', items: [{ label: 'no class change', g: 'tray' }] });
-  return { id: 'fg', word: 'functional group', h: H, marks, groups, place, tray: unplaced, list,
-    axes: ['Across: the oxidation level of the functional carbon, 0 to 4. A move to the right is an oxidation.', 'Down: bands of classes (C–H, C=C, O, N, halogen …).', 'Straight arrow: the skeleton stays. Arc: a C–C bond is made. Loop: same class, new skeleton.', 'Track width: audited marks.'] };
+  return { id: 'fg', word: 'functional group', h, marks, groups, place, tray: unplaced, list,
+    axes: ['Up: the oxidation level of the functional carbon, 0 to 4. A move up is an oxidation.', 'Across: families of compounds.', 'Each reaction sits after the class it starts from. Its glyph tilts the way it moves.', 'Tracks show where a class goes: straight keeps the skeleton, an arc makes a C–C bond. Width: audited marks.'] };
 }
 function addTray(groups, place, marks, ids, y, label) {
   const x0 = W * 0.46;
@@ -262,14 +268,47 @@ function dis() {
 }
 
 /* ------------------------------------------------------------------ reagent: family x the highest ox level touched */
+function fitCols(n, minW, avail, total) {
+  // heights are step functions of width, so local moves stall: a seeded random search, then 4 px moves
+  let seed = 11; const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const spare = avail - minW.reduce((a, b) => a + b, 0);
+  let cw = minW.map((m) => m + spare / n), bestH = total(cw);
+  for (let it = 0; it < 6000; it++) {
+    const wts = minW.map(() => -Math.log(rnd() + 1e-9)), sw = wts.reduce((a, b) => a + b, 0);
+    const t = wts.map((x, j) => minW[j] + spare * x / sw), v = total(t);
+    if (v < bestH - 0.01) { bestH = v; cw = t; }
+  }
+  for (let it = 0; it < 300; it++) {
+    const base = total(cw); let best = null;
+    for (let a = 0; a < n; a++) for (let c = 0; c < n; c++) {
+      if (a === c || cw[a] - 4 < minW[a]) continue;
+      const t = cw.slice(); t[a] -= 4; t[c] += 4; const v = total(t);
+      if (v < base - 0.01 && (!best || v < best.v)) best = { v, t };
+    }
+    if (!best) break; cw = best.t;
+  }
+  // even out: move width towards equal shares wherever that costs no height
+  for (let it = 0; it < 200; it++) {
+    const base = total(cw), mean = avail / n; let moved = false;
+    for (let a = 0; a < n && !moved; a++) for (let c = 0; c < n && !moved; c++) {
+      if (cw[a] <= mean || cw[c] >= mean || cw[a] - 4 < minW[a]) continue;
+      const t = cw.slice(); t[a] -= 4; t[c] += 4; if (total(t) <= base + 0.01) { cw = t; moved = true; }
+    }
+    if (!moved) break;
+  }
+  return cw;
+}
 function rea() {
-  const HW = 220, top = 40, cols = [0, 1, 2, 3, 4, null];
-  const avail = W - HW, cw = avail / (cols.length - 0.4), colW = (o) => (o == null ? cw * 0.6 : cw);
-  const colX = (o) => HW + (o == null ? 5 * cw : o * cw);
+  const HW = 196, top = 40, cols = [0, 1, 2, 3, 4, null];
   const lvl = (r) => { const v = [...(r.from || []), ...(r.to || [])].map((f) => fgById[f] && fgById[f].ox).filter((o) => o != null); return v.length ? Math.max(...v) : null; };
   const rows = [...A.reagentClasses]; if (R.some((r) => !r.reagentClass)) rows.push({ id: '__none', name: 'Not classed' });
   const cell = {}; R.forEach((r) => { const k = (r.reagentClass || '__none') + '|' + lvl(r); (cell[k] ||= []).push(r.id); });
-  const rh = rows.map((q) => Math.max(...cols.map((o) => cellH((cell[q.id + '|' + o] || []).length, colW(o), 34))));
+  const RP = 3; // tighter cell padding: 13 families in 500 px
+  const rhOf = (cwv) => rows.map((q) => Math.max(...cols.map((o, j) => cellH((cell[q.id + '|' + o] || []).length, cwv[j], 28, RP))));
+  const cwArr = fitCols(cols.length, cols.map(() => 2 * RP + P + 24), W - HW, (t) => rhOf(t).reduce((a, b) => a + b, 0));
+  const cxArr = []; { let x = HW; cwArr.forEach((w) => { cxArr.push(x); x += w; }); }
+  const colW = (o) => cwArr[cols.indexOf(o)], colX = (o) => cxArr[cols.indexOf(o)];
+  const rh = rhOf(cwArr);
   const marks = [], groups = {}, place = {};
   let y = top; const ry = rh.map((h) => { const v = y; y += h; return v; });
   if (y > H) warn.push(`reagent: ${Math.round(y)} > ${H} tall`);
@@ -285,7 +324,7 @@ function rea() {
     if (i) marks.push({ t: 'line', x1: 0, y1: ry[i], x2: W, y2: ry[i], c: 'hair' });
     const mem = cols.flatMap((o) => cell[q.id + '|' + o] || []);
     groups['rc:' + q.id] = { name: q.name, what: 'the reagent family', members: mem };
-    marks.push({ t: 'text', x: 0, y: ry[i] + 4, s: q.name, c: 'rch', g: 'rc:' + q.id, a: 'start', w: HW - 12, h: rh[i] });
+    marks.push({ t: 'text', x: 0, y: ry[i] + 4, s: q.name.replace(/\s*\(.*\)$/, ''), c: 'rch', g: 'rc:' + q.id, a: 'start', w: HW - 12, h: rh[i], title: q.name });
     cols.forEach((o) => {
       const id = 'rcell:' + q.id + '|' + o, m2 = sortIn(cell[q.id + '|' + o] || []);
       groups[id] = { name: q.name + ' at level ' + (o == null ? '—' : o), members: m2, box: { x: colX(o), y: ry[i], w: colW(o), h: rh[i] } };
@@ -293,7 +332,7 @@ function rea() {
     });
   });
   const list = rows.map((q) => ({ head: q.name, g: 'rc:' + q.id, items: cols.map((o) => ({ label: o == null ? 'level —' : 'level ' + o, g: 'rcell:' + q.id + '|' + o })) }));
-  return { id: 'rea', word: 'reagent', h: y, marks, groups, place, tray: [], list,
+  return { id: 'rea', word: 'reagent', h: y, pad: RP, marks, groups, place, tray: [], list,
     axes: ['Rows: reagent families.', 'Across: the highest oxidation level the reaction touches. For hydrides, where they can start; for oxidants, where they stop. Reading along a row reads the selectivity ladder.'] };
 }
 
