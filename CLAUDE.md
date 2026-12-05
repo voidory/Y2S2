@@ -24,6 +24,8 @@ This file condenses it and records working decisions. Where they differ, this fi
   - Each entry has `name`, `skill` (an audit slug) and optionally `differs` (course against textbook: `basis` notes | key | script, `source`, `course`, `textbook`, `use` = what to write) and `check` (a doubt not yet settled).
   - `python3 tools/build_cm2031_pack.py` then writes `app/content/cm2031.json`: chunks from the audit, drills from the lexicon, and RDKit drawings (`tools/molsvg.py`). Rebuild the app afterwards.
 - `modules/CM2041/exercises.csv` and `exercises.md` — thermodynamics tutorial and exercise sheets with answers computed by `tools/compute_exercises.py`.
+- `modules/CM2031/pastpaper/*.json` — CM2031 past-paper items, transcribed from the rendered pages, one file per paper. `python3 tools/build_cm2031_pastpaper_pack.py` checks every stereo claim with RDKit and writes `app/content/cm2031-pastpapers.json` (pack key `schemes`; tags `<x-scheme>` and `<x-mols>` in `app/src/core.js`). See `tools/PASTPAPER_PACK.md`.
+- `tools/heldout_guard.py` — the held-out guard both past-paper generators use (identity plus file references). Keep it in any new generator.
 - `tools/rdkit_spike.cjs` — RDKit.js feasibility check (see `reports/rdkit-spike_v1_2026-12-02.md`).
 - Later, per module: `chunks.md` (chunk library), `errors.csv` (error log). Code does bookkeeping; Claude does judgement.
 - Chemistry rule: every structure with stereo goes through RDKit, never hand-checked only. Hand-written stereo was wrong in 3 of about 20 cases on 2 Dec.
@@ -41,7 +43,7 @@ This file condenses it and records working decisions. Where they differ, this fi
 ## Held-out papers (mock exams)
 Rows with `held_out=yes` in `manifest.csv`. Do not open them for study, auditing, or examples.
 They may be audited blind later (report only tags and marks). The `CA1/CA1_*_Merged.pdf`
-compilations probably contain the held-out CM2031 AY25/26 CA1, so treat them as held-out too.
+compilations contain the held-out CM2031 AY25/26 CA1 (pp17–19; `reports/cm2031-investigation_v1_2026-12-05.md` §1) and are flagged `held_out=yes`.
 
 ## Audit schema (`audit.csv`)
 `paper, q, marks, type, skill, form, given, taught_at, solution_check, notes`
@@ -59,7 +61,7 @@ Many PDFs are scans or structure images (`text` column). Render pages with `pdft
 - Hosting once the repo is private (Pages needs Pro / Student Pack; offline single HTML works now). User: no work on this until the main app is built and in use.
 - Assessment dates: `calendar.json`, all null until the semester starts. Fill in when known; mocks follow at 7 days before.
 - CM2062: exam format unresolved (AY24/25 paper is 70% MCQ on the nine experiments; AY25/26 outline describes article critique). Revisit when the format is known.
-- CM2031 past-paper pack: deferred (needs PDF/RDKit tooling). Plan in `reports/plan-cm2031-pack_v1_2026-12-05.md`; resolve the held-out-boundary and tooling questions in `reports/cm2031-investigation-brief_v1_2026-12-05.md` BEFORE authoring any CM2031 item.
+- CM2031 past-paper pack: CA1 batch done (48 rows; `reports/cm2031-pastpaper-ca1_v1_2026-12-05.md`). CA2 and finals (133 rows) still to do, same method. Needs RDKit (installed by the `Y2S2` cloud environment's setup script) and pdftoppm (in the base image).
 
 ## Decisions (2 Dec 2026, answers to the state report v1, §2)
 1. Platform: static site on GitHub Pages. Progress lives in localStorage and in a progress file the user downloads and re-uploads.

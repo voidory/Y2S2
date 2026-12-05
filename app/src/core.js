@@ -16,7 +16,7 @@ export const stage = $('stage');
 export const read = $('read');
 export const dock = $('dock');
 // Loaded content, replaced by loadContent (pages read app.content, never a copy).
-export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {} }, lexById: new Map() };
+export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {}, schemes: {} }, lexById: new Map() };
 export const ui = { page: 'practise', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null };
 // Set by main.js and home.js, so that modules loaded earlier can call them without an import cycle.
 export const hooks = { route: () => {}, homeSpec: () => null };
@@ -47,12 +47,17 @@ export const KIND = { computation: 'Computation', data: 'Data to model', derivat
 
 const molHTML = smi => app.content.molecules[smi] || `<code class="smiles">${esc(smi)}</code>`;
 const UNKNOWN = '<span class="unknown" role="img" aria-label="unknown">?</span>';
+// hide: 'p' products, 'a' reagents above the arrow, 'r' all reactants, 'r1' (etc.) one reactant by index.
 export function schemeHTML(e, { hide = '', main = false } = {}) {
-  const side = list => (list.length ? list.map(molHTML).join('<span class="plus">+</span>') : '');
+  const side = (list, which) => (list.length ? list.map((s, i) => (which === hide || `${which}${i}` === hide ? UNKNOWN : molHTML(s))).join('<span class="plus">+</span>') : '');
   const r = main ? e.r.slice(0, 1) : e.r, p = main ? e.p.slice(0, 1) : e.p;
-  return `<figure class="scheme"><span class="side">${side(r)}</span>
-    <span class="arrow"><span class="above">${hide === 'a' ? UNKNOWN : e.above || ''}</span><span class="shaft"></span></span>
-    <span class="side">${hide === 'p' ? UNKNOWN : side(p)}</span></figure>`;
+  return `<figure class="scheme"><span class="side">${side(r, 'r')}</span>
+    <span class="arrow"><span class="above">${hide === 'a' ? UNKNOWN : e.above || ''}</span><span class="shaft"></span>${e.below ? `<span class="below">${e.below}</span>` : ''}</span>
+    <span class="side">${hide === 'p' ? UNKNOWN : side(p, 'p')}</span></figure>`;
+}
+// A row of molecules with optional captions: <x-mols s="smiles smiles" c="cap|cap"></x-mols>.
+export function molsHTML(smiles, caps = []) {
+  return `<figure class="mols">${smiles.map((s, i) => `<span class="m">${molHTML(s)}${caps[i] ? `<small>${caps[i]}</small>` : ''}</span>`).join('')}</figure>`;
 }
 // Maths: $...$ inline and $$...$$ display, typeset by KaTeX (inlined in the built page).
 function math(s) {
@@ -66,10 +71,11 @@ function math(s) {
 export function rich(s) {
   if (!s) return '';
   return math(String(s)).replace(/<x-scheme e="([^"]+)"((?: \w+="[^"]*")*)><\/x-scheme>/g, (m, id, attrs) => {
-    const e = app.lexById.get(id);
+    // Lexicon entries first; past-paper packs carry their own reactions in `schemes`.
+    const e = app.lexById.get(id) || app.content.schemes?.[id];
     if (!e || !e.r) return '';
     return schemeHTML(e, { hide: (attrs.match(/hide="(\w*)"/) || [])[1] || '', main: /main="1"/.test(attrs) });
-  });
+  }).replace(/<x-mols s="([^"]+)"(?: c="([^"]*)")?><\/x-mols>/g, (m, smi, caps) => molsHTML(smi.split(' '), caps ? caps.split('|') : []));
 }
 export function differsHTML(e) {
   if (!e?.differs) return '';

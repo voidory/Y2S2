@@ -27,6 +27,10 @@ HELD_OUT = {
     "CA1/CM2031_AY2526_Sem2_CA1_Answer.pdf",
     "CA2/2025-CA2-Qns.pdf",
     "CA2/2025-CA2-Ans.pdf",
+    # Compilations: pp. 1-16 copy CA1 AY20/21-AY24/25; pp. 17-19 are images that match the held-out
+    # AY25/26 CA1 (fingerprinted, never read: reports/cm2031-investigation_v1_2026-12-05.md §1.3).
+    "CA1/CA1_Questions_Merged.pdf",
+    "CA1/CA1_Answers_Merged.pdf",
 }
 
 def ay(s):
@@ -71,7 +75,7 @@ def classify(p):
     if p.startswith("Qiao Yuan Materials/"):
         return "CM2031", "revision" if "revision" in b.lower() else "notes", "Qiao"
     if p.startswith("CA1/CA1_") and "Merged" in b:
-        return "CM2031", "compilation", "Ito (contains held-out AY25/26?)"
+        return "CM2031", "compilation", "Ito (contains held-out AY25/26)"
     if p.startswith("CA1/CM2031"):
         return "CM2031", "ca1-soln" if "Answer" in b else "ca1", "Ito"
     if re.match(r"CA2/20\d\d-CA2", p):
