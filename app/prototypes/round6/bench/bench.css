@@ -1,0 +1,47 @@
+/* Design B, Bench */
+.bn { padding-top: var(--sp3); }
+.bhead { display: flex; align-items: center; justify-content: space-between; gap: var(--sp5); flex-wrap: wrap; }
+.mods { margin: 0; font-family: var(--display); font-size: var(--t5); font-stretch: 86%; line-height: 1; }
+.mods button { font-weight: 250; }
+.mods button[aria-pressed="true"] { font-weight: 800; }
+.mods button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; }
+.mods .sl { color: var(--grey); font-weight: 100; padding: 0 .14em; }
+.inst { display: flex; align-items: center; gap: var(--sp5); }
+.ctr { margin: 0; display: grid; justify-items: end; line-height: 1; }
+.ctr span { font-family: var(--mono); font-size: var(--t5); font-variant-numeric: tabular-nums; font-weight: 500; }
+.ctr small { font-size: var(--t1); color: var(--grey); margin-top: 2px; }
+.ring { display: grid; justify-items: center; gap: 2px; }
+.ring svg { width: 64px; height: 64px; overflow: visible; }
+.ring .hexa { fill: none; stroke: var(--act); stroke-width: 3; transition: stroke var(--fast); }
+.ring .in { fill: none; stroke: var(--act); stroke-width: 2.2; }
+.ring .dot { fill: var(--ink); }
+.ring .plus { stroke: var(--ink); stroke-width: 3; }
+.ring .halo { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.ring:hover .hexa { stroke: var(--ink); }
+.ring span { font-family: var(--mono); font-size: 10px; color: var(--grey); height: 1.2em; }
+.stem { margin: 0 0 var(--sp4); border-left: 3px solid var(--ink); padding: var(--sp1) 0 var(--sp1) var(--sp4); }
+.stem[hidden] { display: none; }
+.stem .sc { font-family: var(--mono); font-size: var(--t1); color: var(--grey); margin: 0; }
+.stem .sq { font-family: var(--display); font-stretch: 92%; font-size: var(--t4); line-height: 1.2; margin: 6px 0; }
+.stem .ss { font-size: 13px; color: var(--grey); margin: 0; }
+.lat { display: block; width: 100%; max-width: 1060px; height: auto; margin-top: var(--sp3); overflow: visible; }
+.lat .al { font-family: var(--display); font-weight: 700; font-stretch: 92%; font-size: 13px; fill: var(--ink); }
+.lat .al .mk { font-family: var(--mono); font-weight: 400; fill: var(--grey); font-size: 11px; }
+.hx { cursor: pointer; transition: opacity var(--mid) var(--ease); }
+.hx .sh { fill: var(--bone); stroke: none; }
+.hx line.op { stroke: var(--hair); stroke-width: 1; }
+.hx line.bd { stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
+.hx .ar { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.hx .id { font-family: var(--display); font-weight: 700; font-stretch: 90%; font-size: 15px; text-anchor: middle; fill: var(--ink); }
+.hx .sn { font-family: var(--mono); font-size: 10px; text-anchor: middle; fill: var(--grey); }
+.hx .rim { fill: none; stroke: var(--act); stroke-width: 3; }
+.hx:hover .sh, .hx:focus-visible .sh { fill: var(--ink); }
+.hx:hover .id, .hx:focus-visible .id { fill: var(--bone); }
+.hx:hover .sn, .hx:focus-visible .sn { fill: var(--ash); }
+.hx:hover line.bd, .hx:focus-visible line.bd { stroke: var(--bone); }
+.hx:hover .ar { stroke: var(--bone); }
+.hx:focus-visible { outline: none; }
+.hx.out { opacity: .28; }
+.hx.out:hover { opacity: .7; }
+.hx .sn.nm { font-family: var(--display); font-stretch: 86%; font-size: 11.5px; fill: var(--ink); }
+.hx:hover .sn.nm { fill: var(--bone); }
