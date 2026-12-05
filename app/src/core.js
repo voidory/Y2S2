@@ -1,0 +1,187 @@
+// Shared by every page: helpers, the loaded content, prefs, the frame's regions, menus, Stats findings and the top line.
+// The app in the round 7 layout (app/prototypes/round7, reports/design-round7_v1_2026-12-05.md): one frame of a top
+// line (nav as words), a stage, a readout column and a dock whose sentence words are the controls.
+// Pages: practise (home.js), atlas and forms (embed.js), stats (stats.js), log (log.js). Also: session (session.js),
+// chunk (chunk.js), lexicon (lexicon.js), files (log.js). main.js wires the events and the router.
+
+import { TEX_MACROS } from './gen.js';
+import { movesMastery } from './model.js';
+import { BUNDLED_PACKS, mergePacks, store } from './store.js';
+import { detect } from './detect.js';
+import { fixOf } from './plan.js';
+
+export const $ = id => document.getElementById(id);
+export const top = $('top');
+export const stage = $('stage');
+export const read = $('read');
+export const dock = $('dock');
+// Loaded content, replaced by loadContent (pages read app.content, never a copy).
+export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {} }, lexById: new Map() };
+export const ui = { page: 'practise', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null };
+// Set by main.js and home.js, so that modules loaded earlier can call them without an import cycle.
+export const hooks = { route: () => {}, homeSpec: () => null };
+// One interval at a time (the session clock); the router stops it.
+let timer = null;
+export const setTimer = (fn, ms) => { clearInterval(timer); timer = setInterval(fn, ms); };
+export const stopTimer = () => clearInterval(timer);
+
+
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+export const rand32 = () => (Math.random() * 2 ** 32) >>> 0;
+export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+export const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+export const pct = m => `${Math.round(m * 100)}%`;
+export const isTriage = a => !movesMastery(a);
+export const KC = k => `<span class="kc" style="color:inherit;border-color:currentColor">${k}</span>`;
+export const WORD = { CM2041: 'physical', CM2031: 'organic' };
+export const AREA_NAME = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
+export const areaName = (mod, a) => mod?.areas?.[a] || AREA_NAME[a] || a;
+export const ASK = { product: 'Product', reagent: 'Reagents', rule: 'Rule' };
+export const BASIS = { notes: "lecturer's notes", key: "lecturer's answer key", script: "handwritten script, not the lecturer's" };
+export const KIND = { computation: 'Computation', data: 'Data to model', derivation: 'Derivation', explanation: 'Explanation', transfer: 'Transfer', recall: 'Recall',
+  predict: 'Products and reagents', mechanism: 'Mechanism', synthesis: 'Synthesis' };
+
+
+/* =========================== Rich content =========================== */
+
+const molHTML = smi => app.content.molecules[smi] || `<code class="smiles">${esc(smi)}</code>`;
+const UNKNOWN = '<span class="unknown" role="img" aria-label="unknown">?</span>';
+export function schemeHTML(e, { hide = '', main = false } = {}) {
+  const side = list => (list.length ? list.map(molHTML).join('<span class="plus">+</span>') : '');
+  const r = main ? e.r.slice(0, 1) : e.r, p = main ? e.p.slice(0, 1) : e.p;
+  return `<figure class="scheme"><span class="side">${side(r)}</span>
+    <span class="arrow"><span class="above">${hide === 'a' ? UNKNOWN : e.above || ''}</span><span class="shaft"></span></span>
+    <span class="side">${hide === 'p' ? UNKNOWN : side(p)}</span></figure>`;
+}
+// Maths: $...$ inline and $$...$$ display, typeset by KaTeX (inlined in the built page).
+function math(s) {
+  const K = globalThis.katex;
+  if (!K || !s.includes('$')) return s;
+  return s.replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, (m, disp, inl) => {
+    try { return K.renderToString(disp ?? inl, { displayMode: disp != null, throwOnError: false, strict: 'ignore', macros: { ...TEX_MACROS } }); }
+    catch { return esc(m); }
+  });
+}
+export function rich(s) {
+  if (!s) return '';
+  return math(String(s)).replace(/<x-scheme e="([^"]+)"((?: \w+="[^"]*")*)><\/x-scheme>/g, (m, id, attrs) => {
+    const e = app.lexById.get(id);
+    if (!e || !e.r) return '';
+    return schemeHTML(e, { hide: (attrs.match(/hide="(\w*)"/) || [])[1] || '', main: /main="1"/.test(attrs) });
+  });
+}
+export function differsHTML(e) {
+  if (!e?.differs) return '';
+  return `<section class="differs"><h3><span class="neq" aria-hidden="true">≠</span>Course and textbook differ</h3>${e.differs.map(d => `<dl>
+    <div><dt>Course</dt><dd>${d.course} <small>${esc(d.source)}, ${BASIS[d.basis] || esc(d.basis)}</small></dd></div>
+    <div><dt>Textbook</dt><dd>${d.textbook}</dd></div>
+    <div><dt>Write</dt><dd>${d.use}</dd></div></dl>`).join('')}</section>`;
+}
+export const checkHTML = e => (e?.check ? `<section class="unsettled"><h3><span class="qm" aria-hidden="true">?</span>Not settled</h3><p>${e.check}</p></section>` : '');
+export const neqBadge = e => (e?.differs ? '<span class="neq-badge" title="Course and textbook differ"><span class="neq" aria-hidden="true">≠</span>Course ≠ textbook</span>' : '');
+
+/* =========================== Content, prefs, small helpers =========================== */
+
+export async function loadContent() {
+  app.bundled = [];
+  if (BUNDLED_PACKS.length) app.bundled = BUNDLED_PACKS.map(p => ({ ...p, bundled: true }));
+  else {
+    for (const n of ['cm2041', 'cm2031']) {
+      try { const r = await fetch(`../content/${n}.json`); if (r.ok) app.bundled.push({ ...(await r.json()), bundled: true }); } catch { /* no bundled pack */ }
+    }
+  }
+  app.content = mergePacks([...app.bundled, ...store.packs]);
+  app.lexById = new Map(app.content.lexicon.map(e => [e.id, e]));
+}
+export const currentModule = () => app.content.modules.find(m => m.code === store.prefs.module) || app.content.modules[0];
+export const modOf = code => app.content.modules.find(m => m.code === code);
+export function chunkOf(key) {
+  const [code, id] = String(key).split('/');
+  const mod = modOf(code);
+  return { mod, code, id, chunk: mod?.chunks.find(c => c.id === id) };
+}
+export const nameOf = key => chunkOf(key).chunk?.name || key;
+export const idOf = key => String(key).split('/')[1] || key;
+export const homePrefs = () => ({ order: 'sched', len: 10, mode: 'solve', ...(store.prefs.home || {}) });
+export const setHome = patch => store.setPref('home', { ...homePrefs(), ...patch });
+export const scopeOf = code => store.prefs.scope?.[code] || 'all';
+export const setScope = (code, v) => store.setPref('scope', { ...(store.prefs.scope || {}), [code]: v });
+
+// Assessment dates: calendar.json when set; until then PLACEHOLDERS, labelled as such wherever shown.
+// CM2031's CAs follow last year's timing (week 5; 7 Apr); every other date is a guess.
+const CALENDAR = globalThis.__Y2S2_CALENDAR__ || { assessments: [] };
+const PLACEHOLDER = { 'CM2031/CA1': '2027-02-08', 'CM2031/CA2': '2027-04-06', 'CM2031/final': '2027-05-04', 'CM2041/CA1': '2027-02-15', 'CM2041/CA2': '2027-04-12', 'CM2041/final': '2027-05-07' };
+export const assessments = code => CALENDAR.assessments.filter(a => a.module === code).map(a => ({ ...a, when: a.date || PLACEHOLDER[`${code}/${a.id}`], placeholder: !a.date })).filter(a => a.when);
+export const asName = id => (id === 'final' ? 'Final' : id);
+
+export function scopes(mod) {
+  const has = k => mod.chunks.some(c => (c.scope || []).includes(k));
+  const next = assessments(mod.code).filter(a => !a.placeholder && new Date(a.when) >= new Date(new Date().toDateString())).sort((a, b) => a.when.localeCompare(b.when))[0]?.id;
+  const o = [['all', 'everything', 'every chunk']];
+  for (const k of ['CA1', 'CA2', 'final']) if (has(k)) o.push([k, k === 'final' ? 'the final' : k, `${mod.chunks.filter(c => (c.scope || []).includes(k)).length} chunks${k === next ? ', next up' : ''}`]);
+  for (const a of [...new Set(mod.chunks.map(c => c.id[0]))]) o.push([`area:${a}`, areaName(mod, a).replace(/^\w/, ch => ch.toLowerCase()).replace(/^(ito|qiao)/, w => w[0].toUpperCase() + w.slice(1)), `the ${a} chunks`]);
+  return o;
+}
+export const scopeWord = (mod, s) => (scopes(mod).find(x => x[0] === s) || scopes(mod)[0])[1];
+
+export function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+export const say = t => { const l = $('live'); l.textContent = ''; requestAnimationFrame(() => { l.textContent = t; }); };
+export const go = r => { if (location.hash === `#/${r}`) hooks.route(); else location.hash = `#/${r}`; };
+
+/* ---- sentence menus: the words are the controls */
+let menuEl = null, menuFor = null;
+export function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null; menuFor?.setAttribute('aria-expanded', 'false'); menuFor = null; } }
+export function openMenu(btn, opts, cur, onPick) {
+  if (menuFor === btn) { closeMenu(); return; }
+  closeMenu();
+  const m = document.createElement('div');
+  m.className = 'menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = opts.map(([v, l, note]) => `<button type="button" role="menuitemradio" aria-checked="${String(v) === String(cur)}" data-v="${esc(v)}">${esc(l)}${note ? `<small>${esc(note)}</small>` : ''}</button>`).join('');
+  document.body.appendChild(m); menuEl = m; menuFor = btn; btn.setAttribute('aria-expanded', 'true');
+  const b = btn.getBoundingClientRect(), up = b.top > innerHeight / 2;
+  m.style.left = `${Math.max(8, Math.min(b.left, innerWidth - m.offsetWidth - 8))}px`;
+  if (up) m.style.bottom = `${innerHeight - b.top + 6}px`; else m.style.top = `${b.bottom + 6}px`;
+  m.addEventListener('click', e => { const x = e.target.closest('button'); if (!x) return; e.stopPropagation(); const v = x.dataset.v; closeMenu(); onPick(v); btn.focus(); });
+  m.addEventListener('keydown', e => {
+    const it = [...m.querySelectorAll('button')], i = it.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); it[(i + 1) % it.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(); btn.focus(); }
+  });
+  (m.querySelector('[aria-checked="true"]') || m.querySelector('button')).focus();
+}
+document.addEventListener('click', e => { if (menuEl && !e.target.closest('.menu') && e.target !== menuFor) closeMenu(); });
+
+export const menuOpen = () => !!menuEl;
+
+/* =========================== Stats: findings =========================== */
+
+export const detectPrefs = () => ({ minTotal: 40, minSide: 3, dismissed: [], ...(store.prefs.detect || {}) });
+export const setDetect = patch => store.setPref('detect', { ...detectPrefs(), ...patch });
+export function findings() {
+  const p = detectPrefs();
+  const F = detect(store.progress.attempts, Date.now(), { minTotal: p.minTotal, minSide: p.minSide, dismissed: p.dismissed.map(d => d.key) });
+  for (const f of F.flags) f.fix = fixOf(f);
+  return F;
+}
+export const dot = a => (a.score >= 0.8 ? '●' : '○');
+export const when = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+/* =========================== Top line =========================== */
+
+export const PAGES = ['practise', 'atlas', 'forms', 'stats', 'log'];
+export function nav() {
+  const cur = { session: 'practise', chunk: 'practise' }[ui.page] || ui.page;
+  const n = findings().flags.length, un = store.unsaved();
+  top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a><p class="nav" role="navigation" aria-label="Pages">${PAGES.map((p, i) => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>${p}${p === 'stats' && n ? `<span class="fl" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
+    <span class="right">${un > 0 ? `<a class="unsaved" href="#/files">${plural(un, 'attempt')} not saved to a file</a>` : ''}<a href="#/lexicon"${cur === 'lexicon' ? ' aria-current="page"' : ''}>lexicon</a><a href="#/files"${cur === 'files' ? ' aria-current="page"' : ''}>files</a></span>`;
+}
+export const noContent = () => {
+  stage.innerHTML = '<div class="pg"><h1>No content loaded</h1><p class="lede">Load a content pack on the Files page.</p></div>';
+  read.innerHTML = ''; dock.innerHTML = '<div class="ticket"><p class="sent">Nothing to practise yet.</p><a class="start" href="#/files">Files</a></div>';
+};

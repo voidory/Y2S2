@@ -7,15 +7,28 @@ import csv, json, re, pathlib, sys
 
 APP = pathlib.Path(__file__).resolve().parent.parent / "app"
 SRC = APP / "src"
-ORDER = ["gen", "slips", "model", "store", "detect", "plan", "main"]
+ORDER = ["gen", "slips", "model", "store", "detect", "plan", "core", "session", "home", "stats", "log", "lexicon", "chunk", "embed", "main"]
 PACKS = ["cm2041.json", "cm2031.json"]
 
+EXPORTS = {}  # module -> names it exports, filled in ORDER so each import can be checked against what came before
+
 def wrap(name, text):
-    exports = re.findall(r"^export\s+(?:async\s+)?(?:function|const|let|class)\s+(\w+)", text, re.M)
+    # Supported subset of ES modules: one name per `export` line, single-line named imports from ./x.js. Every
+    # imported name is checked against the source module's exports, so a name the subset misses fails the build.
+    exports = re.findall(r"^export\s+(?:async\s+)?(?:function|const|let|class)\s+([\w$]+)", text, re.M)
+    EXPORTS[name] = set(exports)
     text = re.sub(r"^export\s+", "", text, flags=re.M)
     def imp(m):
-        return f"const {{{m.group(1)}}} = __m.{m.group(2)};"
+        src, names = m.group(2), [x.strip() for x in m.group(1).split(",") if x.strip()]
+        if src not in EXPORTS:
+            sys.exit(f"build_app: {name}.js imports {src}.js, which is not built before it (check ORDER, or an import cycle)")
+        missing = [x for x in names if x not in EXPORTS[src]]
+        if missing:
+            sys.exit(f"build_app: {name}.js imports {', '.join(missing)} from {src}.js, which does not export it")
+        return f"const {{{m.group(1)}}} = __m.{src};"
     text = re.sub(r"^import\s*\{([^}]*)\}\s*from\s*'\./(\w+)\.js';", imp, text, flags=re.M)
+    if re.search(r"^\s*import\s", text, re.M):
+        sys.exit(f"build_app: {name}.js has an import the build cannot inline (only single-line named imports)")
     return f"__m.{name} = (() => {{\n{text}\nreturn {{ {', '.join(exports)} }};\n}})();\n"
 
 ROOT = APP.parent

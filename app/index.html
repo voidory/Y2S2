@@ -1665,28 +1665,34 @@ function fixSpec(f, content) {
 
 return { ORDERS, sessionPick, triageStems, neighbours, FIXES, fixOf, fixSpec };
 })();
-__m.main = (() => {
-const { STAGES, ERRORS, ERROR_HINT, PARAMS, rank, targetSecs, itemGens, movesMastery, refState } = __m.model;
-const { generate, fill, blankFill, markNumeric, fmtNum, TEX_MACROS } = __m.gen;
-const { STEPS, cleanSeed, diagnose, slipState, slipInfo } = __m.slips;
-const { store, mergePacks, readFile, BUNDLED_PACKS, errorsCSV, download, validAttempt } = __m.store;
-const { detect, pickedOf } = __m.detect;
-const { ORDERS, sessionPick, triageStems, fixSpec, fixOf } = __m.plan;
-
+__m.core = (() => {
+// Shared by every page: helpers, the loaded content, prefs, the frame's regions, menus, Stats findings and the top line.
 // The app in the round 7 layout (app/prototypes/round7, reports/design-round7_v1_2026-12-05.md): one frame of a top
 // line (nav as words), a stage, a readout column and a dock whose sentence words are the controls.
-// Pages: practise (home: the chunk index), atlas and forms (embedded views), stats (patterns + run-up), log.
-// Also: session (practice or triage), chunk, lexicon, files.
+// Pages: practise (home.js), atlas and forms (embed.js), stats (stats.js), log (log.js). Also: session (session.js),
+// chunk (chunk.js), lexicon (lexicon.js), files (log.js). main.js wires the events and the router.
+
+const { TEX_MACROS } = __m.gen;
+const { movesMastery } = __m.model;
+const { BUNDLED_PACKS, mergePacks, store } = __m.store;
+const { detect } = __m.detect;
+const { fixOf } = __m.plan;
 
 const $ = id => document.getElementById(id);
-const top = $('top'), stage = $('stage'), read = $('read'), dock = $('dock');
-let bundled = [];
-let content = { modules: [], items: [], lexicon: [], molecules: {} };
-let lexById = new Map();
+const top = $('top');
+const stage = $('stage');
+const read = $('read');
+const dock = $('dock');
+// Loaded content, replaced by loadContent (pages read app.content, never a copy).
+const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {} }, lexById: new Map() };
 const ui = { page: 'practise', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null };
-let S = null;            // the running session: { spec, ss, results, cur, tri, done }
+// Set by main.js and home.js, so that modules loaded earlier can call them without an import cycle.
+const hooks = { route: () => {}, homeSpec: () => null };
+// One interval at a time (the session clock); the router stops it.
 let timer = null;
-const TRIAGE_SECS = 20;
+const setTimer = (fn, ms) => { clearInterval(timer); timer = setInterval(fn, ms); };
+const stopTimer = () => clearInterval(timer);
+
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
@@ -1704,9 +1710,10 @@ const BASIS = { notes: "lecturer's notes", key: "lecturer's answer key", script:
 const KIND = { computation: 'Computation', data: 'Data to model', derivation: 'Derivation', explanation: 'Explanation', transfer: 'Transfer', recall: 'Recall',
   predict: 'Products and reagents', mechanism: 'Mechanism', synthesis: 'Synthesis' };
 
-/* =========================== Rich content: maths, schemes, course notes =========================== */
 
-const molHTML = smi => content.molecules[smi] || `<code class="smiles">${esc(smi)}</code>`;
+/* =========================== Rich content =========================== */
+
+const molHTML = smi => app.content.molecules[smi] || `<code class="smiles">${esc(smi)}</code>`;
 const UNKNOWN = '<span class="unknown" role="img" aria-label="unknown">?</span>';
 function schemeHTML(e, { hide = '', main = false } = {}) {
   const side = list => (list.length ? list.map(molHTML).join('<span class="plus">+</span>') : '');
@@ -1727,7 +1734,7 @@ function math(s) {
 function rich(s) {
   if (!s) return '';
   return math(String(s)).replace(/<x-scheme e="([^"]+)"((?: \w+="[^"]*")*)><\/x-scheme>/g, (m, id, attrs) => {
-    const e = lexById.get(id);
+    const e = app.lexById.get(id);
     if (!e || !e.r) return '';
     return schemeHTML(e, { hide: (attrs.match(/hide="(\w*)"/) || [])[1] || '', main: /main="1"/.test(attrs) });
   });
@@ -1745,18 +1752,18 @@ const neqBadge = e => (e?.differs ? '<span class="neq-badge" title="Course and t
 /* =========================== Content, prefs, small helpers =========================== */
 
 async function loadContent() {
-  bundled = [];
-  if (BUNDLED_PACKS.length) bundled = BUNDLED_PACKS.map(p => ({ ...p, bundled: true }));
+  app.bundled = [];
+  if (BUNDLED_PACKS.length) app.bundled = BUNDLED_PACKS.map(p => ({ ...p, bundled: true }));
   else {
     for (const n of ['cm2041', 'cm2031']) {
-      try { const r = await fetch(`../content/${n}.json`); if (r.ok) bundled.push({ ...(await r.json()), bundled: true }); } catch { /* no bundled pack */ }
+      try { const r = await fetch(`../content/${n}.json`); if (r.ok) app.bundled.push({ ...(await r.json()), bundled: true }); } catch { /* no bundled pack */ }
     }
   }
-  content = mergePacks([...bundled, ...store.packs]);
-  lexById = new Map(content.lexicon.map(e => [e.id, e]));
+  app.content = mergePacks([...app.bundled, ...store.packs]);
+  app.lexById = new Map(app.content.lexicon.map(e => [e.id, e]));
 }
-const currentModule = () => content.modules.find(m => m.code === store.prefs.module) || content.modules[0];
-const modOf = code => content.modules.find(m => m.code === code);
+const currentModule = () => app.content.modules.find(m => m.code === store.prefs.module) || app.content.modules[0];
+const modOf = code => app.content.modules.find(m => m.code === code);
 function chunkOf(key) {
   const [code, id] = String(key).split('/');
   const mod = modOf(code);
@@ -1792,7 +1799,7 @@ function toast(msg) {
   clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2600);
 }
 const say = t => { const l = $('live'); l.textContent = ''; requestAnimationFrame(() => { l.textContent = t; }); };
-const go = r => { if (location.hash === `#/${r}`) route(); else location.hash = `#/${r}`; };
+const go = r => { if (location.hash === `#/${r}`) hooks.route(); else location.hash = `#/${r}`; };
 
 /* ---- sentence menus: the words are the controls */
 let menuEl = null, menuFor = null;
@@ -1818,6 +1825,8 @@ function openMenu(btn, opts, cur, onPick) {
 }
 document.addEventListener('click', e => { if (menuEl && !e.target.closest('.menu') && e.target !== menuFor) closeMenu(); });
 
+const menuOpen = () => !!menuEl;
+
 /* =========================== Stats: findings =========================== */
 
 const detectPrefs = () => ({ minTotal: 40, minSide: 3, dismissed: [], ...(store.prefs.detect || {}) });
@@ -1830,7 +1839,6 @@ function findings() {
 }
 const dot = a => (a.score >= 0.8 ? '●' : '○');
 const when = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-function startFix(f) { startSession(fixSpec(f, content)); }
 
 /* =========================== Top line =========================== */
 
@@ -1846,96 +1854,28 @@ const noContent = () => {
   read.innerHTML = ''; dock.innerHTML = '<div class="ticket"><p class="sent">Nothing to practise yet.</p><a class="start" href="#/files">Files</a></div>';
 };
 
-/* =========================== Practise (home): the chunk index =========================== */
+return { $, top, stage, read, dock, app, ui, hooks, setTimer, stopTimer, esc, uid, rand32, plural, fmtTime, pct, isTriage, KC, WORD, AREA_NAME, areaName, ASK, BASIS, KIND, schemeHTML, rich, differsHTML, checkHTML, neqBadge, loadContent, currentModule, modOf, chunkOf, nameOf, idOf, homePrefs, setHome, scopeOf, setScope, assessments, asName, scopes, scopeWord, toast, say, go, closeMenu, openMenu, menuOpen, detectPrefs, setDetect, findings, dot, when, PAGES, nav, noContent };
+})();
+__m.session = (() => {
+// Sessions: practice (solve) and naming rounds (triage). Session specs and picks come from plan.js.
 
-const LEN = [[5, 'five'], [10, 'ten'], [20, 'twenty'], ['all', 'as many']];
-const MODES = [['solve', 'Practise', 'solve each question'], ['triage', 'Name', 'triage: name the chunk of each question, solve nothing']];
-const H = { sel: new Set(), code: null };
-const tier = m => (m >= 50 ? 3 : m >= 20 ? 2 : 1);
+const { fill, fmtNum, generate, markNumeric } = __m.gen;
+const { STEPS, cleanSeed, diagnose, slipInfo, slipState } = __m.slips;
+const { ERRORS, ERROR_HINT, STAGES, itemGens, targetSecs } = __m.model;
+const { store } = __m.store;
+const { fixSpec, sessionPick, triageStems } = __m.plan;
+const { $, app, areaName, checkHTML, currentModule, differsHTML, dock, esc, findings, fmtTime, go, hooks, idOf, KC, modOf, nameOf, nav, plural, rand32, read, rich, say, setTimer, stage, stopTimer, toast, ui, uid } = __m.core;
 
-function renderHome() {
-  const mod = currentModule();
-  if (!mod) return noContent();
-  if (H.code !== mod.code) { H.sel.clear(); H.code = mod.code; }
-  const scope = scopeOf(mod.code);
-  const { list } = rank(content, store.progress.attempts, Date.now(), mod.code, scope);
-  ui.rows = Object.fromEntries(list.map(r => [r.chunk.id, r]));
-  const pick = H.sel.size ? null : list.find(r => r.hasItems && !r.out);
-  const areas = [...new Set(mod.chunks.map(c => c.id[0]))];
-  const total = mod.chunks.reduce((t, c) => t + c.marks, 0);
-  const at = list.filter(r => r.v.seen && r.v.m >= PARAMS.target).reduce((t, r) => t + r.chunk.marks, 0);
-  stage.innerHTML = `<div class="ix">
-    <p class="mods" role="tablist" aria-label="Module">${content.modules.map(m => `<button type="button" role="tab" data-a="mod" data-code="${esc(m.code)}" aria-selected="${m.code === mod.code}">${esc(WORD[m.code] || m.code)}<span class="cc">${esc(m.code)}</span></button>`).join('<span class="sl">/</span>')}
-      <span class="tally">${Math.round(100 * at / total)}% of ${total} audited marks at the ${pct(PARAMS.target)} target</span></p>
-    <div class="cols" style="--n:${areas.length}">${areas.map(a => {
-      const cs = mod.chunks.filter(c => c.id[0] === a), mk = cs.reduce((t, c) => t + c.marks, 0);
-      return `<section class="col"><h2 class="ah">${esc(areaName(mod, a))}<span>${mk} marks</span></h2><ol>${cs.map(c => {
-        const r = ui.rows[c.id], v = r.v;
-        const cls = ['ch', `t${tier(c.marks)}`, r.out ? 'out' : '', r.hasItems ? '' : 'none', H.sel.has(c.id) ? 'sel' : '', pick && pick.chunk.id === c.id ? 'pick' : ''].join(' ');
-        return `<li><button type="button" class="${cls}" data-a="ch" data-id="${esc(c.id)}" style="--m:${v.seen ? v.m.toFixed(3) : 0}" aria-pressed="${H.sel.has(c.id)}"${r.hasItems ? '' : ' aria-disabled="true"'}>
-          <span class="id">${esc(c.id)}</span><span class="nm">${esc(c.name)}</span><span class="pc">${!r.hasItems ? 'no items' : v.seen ? pct(v.m) : 'new'}</span>${v.lastErr ? `<span class="le">${esc(v.lastErr)}${v.repeat ? ' (twice)' : ''}</span>` : ''}</button></li>`;
-      }).join('')}</ol></section>`;
-    }).join('')}</div></div>`;
-  homeRead();
-  homeDock(mod, pick);
-}
-
-function homeRead() {
-  const mod = currentModule();
-  const id = ui.hover || (H.sel.size === 1 ? [...H.sel][0] : null);
-  const r = id && ui.rows[id];
-  if (!r) {
-    const F = findings();
-    const fl = F.flags.filter(f => f.chunks.some(k => k.startsWith(`${mod.code}/`))).slice(0, 2);
-    const head = !F.active ? `<p class="hd2" style="margin-top:0">Stats</p><p class="sm">Patterns are looked for after ${F.need} attempts; ${F.total} so far.</p>`
-      : fl.length ? `<h2>From Stats</h2>${fl.map(f => `<div class="fx"><p class="fxn">${f.chunks.map(idOf).join(' · ')}: ${esc(f.name.toLowerCase())}</p><p class="sm">${esc(f.says.split('. ')[0].replace(/\.$/, ''))}.</p><button type="button" class="fxb" data-a="fix" data-key="${esc(f.key)}">▸ ${esc(f.fix.label)}</button></div>`).join('')}<p><a class="link" href="#/stats">All ${plural(F.flags.length, 'pattern')}, with the evidence →</a></p>`
-      : `<p class="hd2" style="margin-top:0">Stats</p><p class="sm">No patterns in ${esc(mod.code)} right now (${F.total} attempts read).</p>`;
-    read.innerHTML = `${head}<h2 style="margin-top:var(--sp5)">How to read it</h2><p>Each line is a chunk. <b>Size</b> is the marks it carried in past papers; <b>weight</b> is your mastery, so the page darkens as you learn.</p>
-      <p>The <span style="color:var(--act)">▸</span> marks what the scheduler would give you next. Faded chunks are outside the scope set in the sentence below.</p>
-      <p>Click chunks to practise only those; click again to clear.</p>
-      <p class="hd2">Keys</p><p class="sm">1–5 pages · M module · S start · T practise or name</p>`;
-    return;
-  }
-  const c = r.chunk, v = r.v, key = r.key;
-  const tri = store.progress.attempts.filter(a => a.chunk === key && a.kind === 'triage');
-  read.innerHTML = `<h2>${esc(c.id)} ${esc(c.name)}</h2><dl><dt>marks</dt><dd>${c.marks}</dd><dt>mastery</dt><dd>${v.seen ? pct(v.m) : 'untried'}</dd>
-    <dt>stage</dt><dd>${v.seen ? STAGES[v.stage] : '–'}</dd><dt>last</dt><dd>${v.seen ? (v.elapsed < 1 ? 'today' : `${Math.round(v.elapsed)} d ago`) : '–'}</dd>
-    ${v.lastErr ? `<dt>last error</dt><dd>${esc(v.lastErr)}${v.repeat ? ', twice' : ''}</dd>` : ''}${tri.length ? `<dt>triage</dt><dd>${tri.filter(a => a.score >= 1).length} of ${tri.length} named</dd>` : ''}
-    <dt>in</dt><dd>${esc((c.scope || []).map(asName).join(', ') || '–')}</dd></dl>
-    <p class="sm">${esc(KIND[c.kind] || c.kind || '')} · ${v.seen ? plural(v.n, 'attempt') : 'no attempts yet'}</p>
-    <p><a class="link" href="#/chunk/${esc(key)}">Open ${esc(c.id)}: items, attempts →</a></p>`;
-}
-
-function homeDock(mod, pick) {
-  const hp = homePrefs(), sel = [...H.sel];
-  const what = sel.length ? `<span class="w" data-a="clear" title="Clear the selection">${sel.length === 1 ? esc(ui.rows[sel[0]].chunk.name) : `${sel.length} chosen chunks`}</span>`
-    : `<span class="w" data-a="scope" aria-haspopup="menu">${esc(scopeWord(mod, scopeOf(mod.code)))}</span>`;
-  const len = `<span class="w" data-a="len" aria-haspopup="menu">${(LEN.find(l => String(l[0]) === String(hp.len)) || LEN[1])[1]}</span>`;
-  const modeW = `<span class="w" data-a="mode" aria-haspopup="menu">${hp.mode === 'triage' ? 'Name' : 'Practise'}</span>`;
-  const sent = hp.mode === 'triage'
-    ? `${modeW} the chunk of ${len} questions from ${what}.`
-    : `${modeW} ${len} questions from ${what}, <span class="w" data-a="ord" aria-haspopup="menu">${(ORDERS.find(o => o[0] === hp.order) || ORDERS[0])[1]}</span>${pick ? `<span class="nx">, starting with ${esc(pick.chunk.name)}</span>` : ''}.`;
-  dock.innerHTML = `<div class="ticket"><p class="sent">${sent}</p><button type="button" class="start" data-a="start"><span class="tri"></span>Start ${KC('S')}</button></div>`;
-}
-
-function homeSpec() {
-  const mod = currentModule(), hp = homePrefs(), scope = scopeOf(mod.code);
-  const n = hp.len === 'all' ? Infinity : +hp.len;
-  let chunks = H.sel.size ? [...H.sel].map(id => `${mod.code}/${id}`) : null;
-  if (hp.mode === 'triage' && !chunks) {
-    const { list } = rank(content, store.progress.attempts, Date.now(), mod.code, scope);
-    chunks = list.filter(r => r.hasItems && !r.out).map(r => r.key);
-  }
-  return { mode: hp.mode, code: mod.code, scope, chunks, order: hp.order, n: hp.mode === 'triage' && !Number.isFinite(n) ? 20 : n };
-}
-
-/* =========================== Sessions =========================== */
+let S = null;            // the running session: { spec, ss, results, cur, tri, done }
+const TRIAGE_SECS = 20;
+const resetSession = () => { S = null; };
+function startFix(f) { startSession(fixSpec(f, app.content)); }
 
 // A session object for a spec, or null (with a toast) when the spec can't be filled.
 function makeSession(spec) {
   const s = { spec, ss: { picks: [], skipped: new Set() }, results: [], cur: null, done: false };
   if (spec.mode !== 'triage') return s;
-  const stems = triageStems(content, spec);
+  const stems = triageStems(app.content, spec);
   if (!stems.length) { toast('Naming needs items in at least two chunks: choose more chunks or a wider scope.'); return null; }
   s.tri = { i: 0, locked: false, stems: stems.map(item => {
     const seed = rand32(), gv = item.gen ? generate(item.gen, seed) : null;
@@ -1947,13 +1887,13 @@ function startSession(spec) {
   const s = makeSession(spec);
   if (!s) return;
   S = s;
-  if (location.hash === '#/session') route(); else location.hash = '#/session';
+  if (location.hash === '#/session') hooks.route(); else location.hash = '#/session';
 }
 
 function makeCur(pick) {
   const it = pick.item, attempts = store.progress.attempts;
   const seed = it.gen ? cleanSeed(it.gen, rand32) : rand32();
-  const open = it.gen ? Object.values(slipState(attempts, itemGens(content))).filter(s => s.open && s.gen === it.gen) : [];
+  const open = it.gen ? Object.values(slipState(attempts, itemGens(app.content))).filter(s => s.open && s.gen === it.gen) : [];
   return {
     pick, it, seed, stage: pick.stage, start: Date.now(), phase: 'ask', result: null, ticks: new Set(), err: null,
     steps: {}, diag: null, slip: null, slip2: null, slipBy: null, because: open,
@@ -1971,11 +1911,11 @@ function qline(done, res) {
 const ptop = (done, res, clock = '') => `<div class="ptop"><button type="button" class="back" data-a="s-back">← practise ${KC('Esc')}</button>${qline(done, res)}<span class="clock" id="clock">${clock}</span></div>`;
 
 function renderSession() {
-  if (!S && currentModule()) S = makeSession(homeSpec());
+  if (!S && currentModule()) S = makeSession(hooks.homeSpec());
   if (!S) { go('practise'); return; }
   if (S.tri) { renderTriage(); return; }
   if (!S.cur && !S.done) {
-    const pick = sessionPick(content, store.progress.attempts, S.spec, S.ss);
+    const pick = sessionPick(app.content, store.progress.attempts, S.spec, S.ss);
     if (pick) S.cur = makeCur(pick); else S.done = true;
   }
   if (S.done) { renderSummary(); return; }
@@ -1989,7 +1929,7 @@ function renderQuestion() {
   const Wk = tpl => fill(tpl, wg.values, wg.params, it.sf);
   const secs = Math.round(((c.end || Date.now()) - c.start) / 1000);
   const source = it.author === 'claude' ? 'Claude-written' : esc(it.source || '');
-  const e = it.entry ? lexById.get(it.entry) : null;
+  const e = it.entry ? app.lexById.get(it.entry) : null;
   const notes = e ? differsHTML(e) + checkHTML(e) : '';
   const model = `<h2>Model answer</h2><div class="ans">${rich(it.answer)}</div>`;
   const after = e ? `${notes}${e.key ? `<p class="open-h">How the keys mark it</p><p>${e.key}</p>` : ''}
@@ -2041,9 +1981,9 @@ function renderQuestion() {
   const inp = stage.querySelector('[data-step]') || $('v');
   if (inp) inp.focus({ preventScroll: true });
   if (c.phase === 'ask' && !c.showModel) {
-    timer = setInterval(() => {
+    setTimer(() => {
       const el = $('clock');
-      if (!el) { clearInterval(timer); return; }
+      if (!el) { stopTimer(); return; }
       const s = Math.round((Date.now() - c.start) / 1000);
       el.textContent = timerText(c, s, target);
       el.classList.toggle('over', c.stage === 3 && s > target);
@@ -2090,7 +2030,7 @@ function checkNumeric() {
     if (at >= 0 && at < ins.length - 1) { ins[at + 1].focus(); return; } // Enter in a step moves on
     toast('Type an answer first.'); inp?.focus(); return;
   }
-  clearInterval(timer);
+  stopTimer();
   c.end = Date.now(); c.answer = inp.value;
   c.steps = Object.fromEntries([...stage.querySelectorAll('[data-step]')].map(x => [x.dataset.step, x.value.trim()]).filter(([, v]) => v));
   c.result = markNumeric(inp.value, c.g.values.ans, { marks: c.it.marks, sf: c.it.sf });
@@ -2154,10 +2094,10 @@ function renderTriage() {
     <dl><dt>named</dt><dd>${right} of ${T.i}</dd></dl>`;
   dock.innerHTML = `<div class="ticket"><p class="sent">${T.i + 1} of ${T.stems.length}: name the chunk.</p><button type="button" class="quiet" data-a="t-end">end round</button></div>`;
   T.locked = false; T.t0 = performance.now();
-  clearInterval(timer);
-  timer = setInterval(() => {
+  stopTimer();
+  setTimer(() => {
     const el = $('clock'), left = Math.max(0, Math.ceil(TRIAGE_SECS - (performance.now() - T.t0) / 1000));
-    if (!el) { clearInterval(timer); return; }
+    if (!el) { stopTimer(); return; }
     el.textContent = `${left} s`; el.classList.toggle('over', left <= 5);
     if (left <= 0) triageAnswer(null);
   }, 200);
@@ -2165,7 +2105,7 @@ function renderTriage() {
 function triageAnswer(key) {
   const T = S?.tri;
   if (!T || T.locked || T.i >= T.stems.length) return;
-  T.locked = true; clearInterval(timer);
+  T.locked = true; stopTimer();
   const s = T.stems[T.i], secs = Math.min(TRIAGE_SECS, (performance.now() - T.t0) / 1000), right = key === s.item.chunk;
   s.right = right; s.picked = key;
   store.addAttempt({ id: uid(), t: Date.now(), kind: 'triage', src: 'triage', chunk: s.item.chunk, picked: key, item: s.item.id,
@@ -2181,7 +2121,7 @@ function triageAnswer(key) {
   setTimeout(() => { if (S?.tri === T && ui.page === 'session') { T.i += 1; renderTriage(); } }, right ? 650 : 1700);
 }
 function renderTriageDone() {
-  clearInterval(timer);
+  stopTimer();
   const T = S.tri, done = T.stems.filter(x => x.right != null), right = done.filter(x => x.right).length;
   const missed = done.filter(x => !x.right);
   stage.innerHTML = `<div class="pv">${ptop(done.length, done.map(x => x.right))}<div class="pbody">${planBanner()}<p class="verdict">${right} of ${done.length} named.</p>
@@ -2190,10 +2130,194 @@ function renderTriageDone() {
   dock.innerHTML = `<div class="ticket"><p class="sent">Another round?</p><button type="button" class="quiet" data-a="s-back">practise</button><button type="button" class="start" data-a="s-again"><span class="tri"></span>Again</button></div>`;
 }
 
-/* =========================== Stats =========================== */
+const sessionActions = {
+  's-back': () => { stopTimer(); go('practise'); },
+  's-again': () => startSession(S.spec),
+  's-stage': el => { const c = S.cur; c.stage = +el.dataset.stage; c.showModel = c.stage === 0 && c.it.type === 'self'; c.start = Date.now(); stopTimer(); renderQuestion(); },
+  's-reveal': () => { stopTimer(); S.cur.end = Date.now(); S.cur.phase = 'mark'; renderQuestion(); },
+  's-hide': () => { S.cur.showModel = false; S.cur.start = Date.now(); renderQuestion(); },
+  's-skip': () => { stopTimer(); S.ss.skipped.add(S.cur.it.id); S.cur = null; renderSession(); },
+  's-err': el => {
+    const c = S.cur; c.err = el.dataset.e;
+    stage.querySelectorAll('[data-a="s-err"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.e === c.err)));
+    $('errhint').textContent = ERROR_HINT[c.err]; $('lognote').textContent = ''; $('logsent').textContent = logSentence(c);
+  },
+  's-slip': el => {
+    const c = S.cur, m = c.diag?.matches[+el.dataset.i];
+    if (m) Object.assign(c, { slip: m.key, slip2: m.also, err: m.slip.err, slipBy: 'chosen' });
+    else Object.assign(c, { slip: null, slip2: null, slipBy: 'none', err: null });
+    renderQuestion();
+  },
+  's-slip-none': () => { Object.assign(S.cur, { slip: null, slip2: null, slipBy: 'none', err: null }); renderQuestion(); },
+  's-log': () => logAttempt(false),
+  's-log-stop': () => logAttempt(true),
+  't-pick': el => triageAnswer(el.dataset.key),
+  't-end': () => { stopTimer(); S.tri.stems = S.tri.stems.slice(0, S.tri.i); renderTriage(); },
+};
+
+function sessionKey(e, typing) {
+  if (e.key === 'Escape') { e.preventDefault(); sessionActions['s-back'](); return; }
+  if (!S || S.tri) return;
+  const c = S.cur;
+  if (!c) { if (e.key === 'Enter' && S.done && !typing) { e.preventDefault(); sessionActions['s-again'](); } return; }
+  const onButton = e.target.closest?.('button, a');
+  if (c.phase === 'ask' && c.it.type === 'numeric') {
+    // Enter in a step input moves on; the answer input submits its form
+    if (e.key === 'Enter' && e.target.matches?.('[data-step]')) { e.preventDefault(); checkNumeric(); }
+    return;
+  }
+  if (c.phase === 'mark' && e.key === 'Enter' && !e.target.matches?.('[data-tick]')) { e.preventDefault(); logAttempt(false); return; }
+  if (typing || onButton) return;
+  if (c.phase === 'ask' && c.showModel && e.key === 'Enter') { e.preventDefault(); sessionActions['s-hide'](); }
+  else if (c.phase === 'ask' && !c.showModel && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); sessionActions['s-reveal'](); }
+}
+
+document.addEventListener('submit', e => { if (e.target.dataset.form === 'numeric') { e.preventDefault(); checkNumeric(); } });
+document.addEventListener('change', e => {
+  const c = S?.cur;
+  if (!c || !e.target.matches('[data-tick]')) return;
+  e.target.checked ? c.ticks.add(+e.target.dataset.tick) : c.ticks.delete(+e.target.dataset.tick);
+  const full = score(c) >= 1, slow = c.stage === 3 && (c.end - c.start) / 1000 > targetSecs(c.it.marks);
+  $('errset').hidden = full && !slow;
+  $('errlead').textContent = full ? 'Right but slow: confirm' : 'What went wrong?';
+  $('logsent').textContent = logSentence(c);
+});
+
+return { resetSession, startFix, startSession, renderSession, sessionActions, sessionKey };
+})();
+__m.home = (() => {
+// Practise (home): the chunk index, its readout, and the dock sentence that sets up a session.
+
+const { PARAMS, STAGES, rank } = __m.model;
+const { store } = __m.store;
+const { ORDERS } = __m.plan;
+const { KC, KIND, WORD, app, areaName, asName, currentModule, dock, esc, findings, homePrefs, hooks, idOf, noContent, openMenu, pct, plural, read, say, scopeOf, scopeWord, scopes, setHome, setScope, stage, ui } = __m.core;
+const { startSession, startFix } = __m.session;
+
+const LEN = [[5, 'five'], [10, 'ten'], [20, 'twenty'], ['all', 'as many']];
+const MODES = [['solve', 'Practise', 'solve each question'], ['triage', 'Name', 'triage: name the chunk of each question, solve nothing']];
+const H = { sel: new Set(), code: null };
+const tier = m => (m >= 50 ? 3 : m >= 20 ? 2 : 1);
+
+function renderHome() {
+  const mod = currentModule();
+  if (!mod) return noContent();
+  if (H.code !== mod.code) { H.sel.clear(); H.code = mod.code; }
+  const scope = scopeOf(mod.code);
+  const { list } = rank(app.content, store.progress.attempts, Date.now(), mod.code, scope);
+  ui.rows = Object.fromEntries(list.map(r => [r.chunk.id, r]));
+  const pick = H.sel.size ? null : list.find(r => r.hasItems && !r.out);
+  const areas = [...new Set(mod.chunks.map(c => c.id[0]))];
+  const total = mod.chunks.reduce((t, c) => t + c.marks, 0);
+  const at = list.filter(r => r.v.seen && r.v.m >= PARAMS.target).reduce((t, r) => t + r.chunk.marks, 0);
+  stage.innerHTML = `<div class="ix">
+    <p class="mods" role="tablist" aria-label="Module">${app.content.modules.map(m => `<button type="button" role="tab" data-a="mod" data-code="${esc(m.code)}" aria-selected="${m.code === mod.code}">${esc(WORD[m.code] || m.code)}<span class="cc">${esc(m.code)}</span></button>`).join('<span class="sl">/</span>')}
+      <span class="tally">${Math.round(100 * at / total)}% of ${total} audited marks at the ${pct(PARAMS.target)} target</span></p>
+    <div class="cols" style="--n:${areas.length}">${areas.map(a => {
+      const cs = mod.chunks.filter(c => c.id[0] === a), mk = cs.reduce((t, c) => t + c.marks, 0);
+      return `<section class="col"><h2 class="ah">${esc(areaName(mod, a))}<span>${mk} marks</span></h2><ol>${cs.map(c => {
+        const r = ui.rows[c.id], v = r.v;
+        const cls = ['ch', `t${tier(c.marks)}`, r.out ? 'out' : '', r.hasItems ? '' : 'none', H.sel.has(c.id) ? 'sel' : '', pick && pick.chunk.id === c.id ? 'pick' : ''].join(' ');
+        return `<li><button type="button" class="${cls}" data-a="ch" data-id="${esc(c.id)}" style="--m:${v.seen ? v.m.toFixed(3) : 0}" aria-pressed="${H.sel.has(c.id)}"${r.hasItems ? '' : ' aria-disabled="true"'}>
+          <span class="id">${esc(c.id)}</span><span class="nm">${esc(c.name)}</span><span class="pc">${!r.hasItems ? 'no items' : v.seen ? pct(v.m) : 'new'}</span>${v.lastErr ? `<span class="le">${esc(v.lastErr)}${v.repeat ? ' (twice)' : ''}</span>` : ''}</button></li>`;
+      }).join('')}</ol></section>`;
+    }).join('')}</div></div>`;
+  homeRead();
+  homeDock(mod, pick);
+}
+
+function homeRead() {
+  const mod = currentModule();
+  const id = ui.hover || (H.sel.size === 1 ? [...H.sel][0] : null);
+  const r = id && ui.rows[id];
+  if (!r) {
+    const F = findings();
+    const fl = F.flags.filter(f => f.chunks.some(k => k.startsWith(`${mod.code}/`))).slice(0, 2);
+    const head = !F.active ? `<p class="hd2" style="margin-top:0">Stats</p><p class="sm">Patterns are looked for after ${F.need} attempts; ${F.total} so far.</p>`
+      : fl.length ? `<h2>From Stats</h2>${fl.map(f => `<div class="fx"><p class="fxn">${f.chunks.map(idOf).join(' · ')}: ${esc(f.name.toLowerCase())}</p><p class="sm">${esc(f.says.split('. ')[0].replace(/\.$/, ''))}.</p><button type="button" class="fxb" data-a="fix" data-key="${esc(f.key)}">▸ ${esc(f.fix.label)}</button></div>`).join('')}<p><a class="link" href="#/stats">All ${plural(F.flags.length, 'pattern')}, with the evidence →</a></p>`
+      : `<p class="hd2" style="margin-top:0">Stats</p><p class="sm">No patterns in ${esc(mod.code)} right now (${F.total} attempts read).</p>`;
+    read.innerHTML = `${head}<h2 style="margin-top:var(--sp5)">How to read it</h2><p>Each line is a chunk. <b>Size</b> is the marks it carried in past papers; <b>weight</b> is your mastery, so the page darkens as you learn.</p>
+      <p>The <span style="color:var(--act)">▸</span> marks what the scheduler would give you next. Faded chunks are outside the scope set in the sentence below.</p>
+      <p>Click chunks to practise only those; click again to clear.</p>
+      <p class="hd2">Keys</p><p class="sm">1–5 pages · M module · S start · T practise or name</p>`;
+    return;
+  }
+  const c = r.chunk, v = r.v, key = r.key;
+  const tri = store.progress.attempts.filter(a => a.chunk === key && a.kind === 'triage');
+  read.innerHTML = `<h2>${esc(c.id)} ${esc(c.name)}</h2><dl><dt>marks</dt><dd>${c.marks}</dd><dt>mastery</dt><dd>${v.seen ? pct(v.m) : 'untried'}</dd>
+    <dt>stage</dt><dd>${v.seen ? STAGES[v.stage] : '–'}</dd><dt>last</dt><dd>${v.seen ? (v.elapsed < 1 ? 'today' : `${Math.round(v.elapsed)} d ago`) : '–'}</dd>
+    ${v.lastErr ? `<dt>last error</dt><dd>${esc(v.lastErr)}${v.repeat ? ', twice' : ''}</dd>` : ''}${tri.length ? `<dt>triage</dt><dd>${tri.filter(a => a.score >= 1).length} of ${tri.length} named</dd>` : ''}
+    <dt>in</dt><dd>${esc((c.scope || []).map(asName).join(', ') || '–')}</dd></dl>
+    <p class="sm">${esc(KIND[c.kind] || c.kind || '')} · ${v.seen ? plural(v.n, 'attempt') : 'no attempts yet'}</p>
+    <p><a class="link" href="#/chunk/${esc(key)}">Open ${esc(c.id)}: items, attempts →</a></p>`;
+}
+
+function homeDock(mod, pick) {
+  const hp = homePrefs(), sel = [...H.sel];
+  const what = sel.length ? `<span class="w" data-a="clear" title="Clear the selection">${sel.length === 1 ? esc(ui.rows[sel[0]].chunk.name) : `${sel.length} chosen chunks`}</span>`
+    : `<span class="w" data-a="scope" aria-haspopup="menu">${esc(scopeWord(mod, scopeOf(mod.code)))}</span>`;
+  const len = `<span class="w" data-a="len" aria-haspopup="menu">${(LEN.find(l => String(l[0]) === String(hp.len)) || LEN[1])[1]}</span>`;
+  const modeW = `<span class="w" data-a="mode" aria-haspopup="menu">${hp.mode === 'triage' ? 'Name' : 'Practise'}</span>`;
+  const sent = hp.mode === 'triage'
+    ? `${modeW} the chunk of ${len} questions from ${what}.`
+    : `${modeW} ${len} questions from ${what}, <span class="w" data-a="ord" aria-haspopup="menu">${(ORDERS.find(o => o[0] === hp.order) || ORDERS[0])[1]}</span>${pick ? `<span class="nx">, starting with ${esc(pick.chunk.name)}</span>` : ''}.`;
+  dock.innerHTML = `<div class="ticket"><p class="sent">${sent}</p><button type="button" class="start" data-a="start"><span class="tri"></span>Start ${KC('S')}</button></div>`;
+}
+
+function homeSpec() {
+  const mod = currentModule(), hp = homePrefs(), scope = scopeOf(mod.code);
+  const n = hp.len === 'all' ? Infinity : +hp.len;
+  let chunks = H.sel.size ? [...H.sel].map(id => `${mod.code}/${id}`) : null;
+  if (hp.mode === 'triage' && !chunks) {
+    const { list } = rank(app.content, store.progress.attempts, Date.now(), mod.code, scope);
+    chunks = list.filter(r => r.hasItems && !r.out).map(r => r.key);
+  }
+  return { mode: hp.mode, code: mod.code, scope, chunks, order: hp.order, n: hp.mode === 'triage' && !Number.isFinite(n) ? 20 : n };
+}
+hooks.homeSpec = homeSpec;
+
+const flagByKey = k => findings().flags.find(f => f.key === k);
+const homeActions = {
+  mod: el => { store.setPref('module', el.dataset.code); renderHome(); },
+  ch: el => { if (el.getAttribute('aria-disabled') === 'true') return; const id = el.dataset.id; H.sel.has(id) ? H.sel.delete(id) : H.sel.add(id); renderHome(); },
+  clear: () => { H.sel.clear(); renderHome(); },
+  scope: el => { const mod = currentModule(); openMenu(el, scopes(mod), scopeOf(mod.code), v => { setScope(mod.code, v); renderHome(); say(`Scope: ${scopeWord(mod, v)}.`); }); },
+  ord: el => openMenu(el, ORDERS, homePrefs().order, v => { setHome({ order: v }); renderHome(); }),
+  len: el => openMenu(el, LEN.map(([v, l]) => [String(v), l]), String(homePrefs().len), v => { setHome({ len: v === 'all' ? 'all' : +v }); renderHome(); }),
+  mode: el => openMenu(el, MODES, homePrefs().mode, v => { setHome({ mode: v }); renderHome(); }),
+  start: () => startSession(homeSpec()),
+  'start-default': () => { if (!currentModule()) return; startSession({ ...homeSpec(), mode: 'solve', chunks: null }); },
+  fix: el => { const f = flagByKey(el.dataset.key); if (f) startFix(f); },
+};
+
+// Keys on the practise page: M module, S start, T practise or name.
+function homeKey(e) {
+  if (!app.content.modules.length) return;
+  if (e.key === 'm' && app.content.modules.length > 1) { const i = app.content.modules.indexOf(currentModule()); store.setPref('module', app.content.modules[(i + 1) % app.content.modules.length].code); renderHome(); }
+  else if (e.key === 's') homeActions.start();
+  else if (e.key === 't') { setHome({ mode: homePrefs().mode === 'triage' ? 'solve' : 'triage' }); renderHome(); }
+}
+
+document.addEventListener('mouseover', e => {
+  if (ui.page !== 'practise') return;
+  const b = e.target.closest('.ch');
+  const id = b ? b.dataset.id : null;
+  if (id !== ui.hover) { ui.hover = id; homeRead(); }
+});
+document.addEventListener('focusin', e => { if (ui.page !== 'practise') return; const b = e.target.closest?.('.ch'); if (b) { ui.hover = b.dataset.id; homeRead(); } });
+
+return { renderHome, homeActions, homeKey };
+})();
+__m.stats = (() => {
+// Stats: the pattern findings (detect.js) with their fixes, and mastery against the run-up to each assessment.
+
+const { slipInfo } = __m.slips;
+const { PARAMS, rank } = __m.model;
+const { store } = __m.store;
+const { WORD, app, asName, assessments, currentModule, detectPrefs, dock, dot, esc, findings, idOf, modOf, nameOf, nav, noContent, openMenu, pct, read, rich, say, setDetect, stage, ui, when } = __m.core;
 
 function renderStats() {
-  if (!content.modules.length) return noContent();
+  if (!app.content.modules.length) return noContent();
   const F = findings(), p = detectPrefs();
   const code = ui.statsCode && modOf(ui.statsCode) ? ui.statsCode : currentModule().code;
   ui.statsCode = code;
@@ -2229,11 +2353,11 @@ function runupHTML(F, code) {
   const DAY = 864e5, NOW = Date.now();
   const mod = modOf(code);
   const as = assessments(code).map(a => ({ ...a, t: Date.parse(a.when) })).filter(a => a.t > NOW).sort((x, y) => x.t - y.t);
-  const { list } = rank(content, store.progress.attempts, NOW, code);
+  const { list } = rank(app.content, store.progress.attempts, NOW, code);
   const byId = Object.fromEntries(list.map(r => [r.chunk.id, r]));
   const fmt = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   const flagged = new Set(F.flags.flatMap(f => f.chunks));
-  const modsW = `<span class="mods">${content.modules.map(m => `<button type="button" data-a="st-mod" data-code="${esc(m.code)}" aria-pressed="${m.code === code}">${esc(WORD[m.code] || m.code)}</button>`).join('<span class="sl">/</span>')}</span>`;
+  const modsW = `<span class="mods">${app.content.modules.map(m => `<button type="button" data-a="st-mod" data-code="${esc(m.code)}" aria-pressed="${m.code === code}">${esc(WORD[m.code] || m.code)}</button>`).join('<span class="sl">/</span>')}</span>`;
   const anyPh = as.some(a => a.placeholder);
   if (!as.length) return `<section class="ru"><h2 class="sh">Mastery against the run-up ${modsW}</h2><p class="sm">No assessment dates ahead. Set them in calendar.json.</p></section>`;
   const end = as.at(-1).t + 0.12 * (as.at(-1).t - NOW), span = end - NOW, x = t => `${(100 * (t - NOW) / span).toFixed(2)}%`;
@@ -2250,7 +2374,24 @@ function runupHTML(F, code) {
     }).join('')}</div></section>`;
 }
 
-/* =========================== Log =========================== */
+const statsActions = {
+  'st-mod': el => { ui.statsCode = el.dataset.code; renderStats(); },
+  'st-dismiss': el => { setDetect({ dismissed: [...detectPrefs().dismissed, { key: el.dataset.key, t: Date.now() }] }); nav(); renderStats(); say('Dismissed. It is kept for the mock check.'); },
+  'st-undismiss': () => { setDetect({ dismissed: [] }); nav(); renderStats(); },
+  'st-min': el => openMenu(el, [['20', '20', 'quick, more false alarms'], ['40', '40', 'default'], ['80', '80', 'cautious'], ['200', '200', 'very cautious']], String(detectPrefs().minTotal), v => { setDetect({ minTotal: +v }); nav(); renderStats(); }),
+  'st-side': el => openMenu(el, [['2', '2', 'quick, noisy'], ['3', '3', 'default'], ['4', '4', ''], ['5', '5', 'cautious']], String(detectPrefs().minSide), v => { setDetect({ minSide: +v }); nav(); renderStats(); }),
+};
+
+return { renderStats, statsActions };
+})();
+__m.log = (() => {
+// Log (every attempt, by day, with error classes and slips) and Files (progress, errors.csv, content packs).
+
+const { slipInfo, slipState } = __m.slips;
+const { ERRORS, STAGES, itemGens } = __m.model;
+const { download, errorsCSV, readFile, store } = __m.store;
+const { app, dock, esc, fmtTime, hooks, idOf, isTriage, loadContent, nameOf, plural, read, rich, stage, toast, ui } = __m.core;
+const { resetSession } = __m.session;
 
 function renderLog() {
   const all = [...store.progress.attempts].sort((a, b) => b.t - a.t);
@@ -2263,7 +2404,7 @@ function renderLog() {
   if (!ui.logFilter) tri.forEach(a => slot(a).tri.push(a));
   const lost = done.filter(a => a.score < 1).length;
   const n = e => done.filter(a => a.err === e).length;
-  const slips = Object.values(slipState(store.progress.attempts, itemGens(content))).filter(x => slipInfo(x.key)).sort((a, b) => b.open - a.open || b.last - a.last);
+  const slips = Object.values(slipState(store.progress.attempts, itemGens(app.content))).filter(x => slipInfo(x.key)).sort((a, b) => b.open - a.open || b.last - a.last);
   const src = a => (a.kind === 'atlas' || a.kind === 'map' ? 'atlas' : a.src === 'forms' ? 'forms' : a.kind === 'triage' ? 'triage' : 'practice');
   const row = a => { const v = ui.rows[idOf(a.chunk)]?.v; return `<li style="--m:${v?.seen ? v.m.toFixed(3) : 0}">
     <span class="tm">${new Date(a.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span><a class="cd" href="#/chunk/${esc(a.chunk)}">${esc(idOf(a.chunk))}</a>
@@ -2293,20 +2434,49 @@ function renderFiles() {
     <h2 class="h2">Progress</h2><div class="acts"><button type="button" class="act-w go" data-a="save">Save progress</button><button type="button" class="act-w" data-a="load-progress">Load progress</button></div>
     <h2 class="h2">Error log</h2><p>Every attempt that lost marks, from every view, with its error class: one row each.</p><div class="acts"><button type="button" class="act-w" data-a="errors-csv">Download errors.csv</button></div>
     <h2 class="h2">Content packs</h2><p>Packs you load stay in this browser only, so past-paper items never have to be published with the site.</p>
-    <ol class="tbl">${bundled.map(b => `<li><span>${esc(b.name)}</span><span class="n">built in, ${plural(b.items.length, 'item')}</span><span></span></li>`).join('')}
+    <ol class="tbl">${app.bundled.map(b => `<li><span>${esc(b.name)}</span><span class="n">built in, ${plural(b.items.length, 'item')}</span><span></span></li>`).join('')}
       ${store.packs.map(b => `<li><span>${esc(b.name)}</span><span class="n">${plural(b.items.length, 'item')}</span><button type="button" class="link" data-a="remove-pack" data-name="${esc(b.name)}">remove</button></li>`).join('')}</ol>
     <div class="acts"><button type="button" class="act-w" data-a="load-pack">Load content pack</button></div>
     <h2 class="h2">Start over</h2><p>Deletes every attempt stored in this browser. Save your progress first if you might want it back.</p><div class="acts"><button type="button" class="act-w" data-a="reset">Delete stored progress</button></div></div>`;
   read.innerHTML = `<h2>Stored here</h2><dl><dt>attempts</dt><dd>${p.attempts.length}</dd><dt>not in a file</dt><dd>${store.unsaved()}</dd><dt>last saved</dt><dd>${p.savedAt ? esc(new Date(p.savedAt).toLocaleString('en-GB')) : 'never'}</dd>
-    <dt>storage</dt><dd>${store.persistent ? 'working' : 'blocked: lasts until this tab closes'}</dd><dt>packs</dt><dd>${bundled.length + store.packs.length}</dd></dl>`;
+    <dt>storage</dt><dd>${store.persistent ? 'working' : 'blocked: lasts until this tab closes'}</dd><dt>packs</dt><dd>${app.bundled.length + store.packs.length}</dd></dl>`;
   dock.innerHTML = `<div class="ticket"><p class="sent">${store.unsaved() > 0 ? `${plural(store.unsaved(), 'attempt')} not yet in a file.` : 'Everything is saved to a file.'}</p><button type="button" class="start ink" data-a="save">Save progress</button></div>`;
 }
 
-/* =========================== Lexicon =========================== */
+const picker = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json', hidden: true });
+document.body.append(picker);
+function pickFile(onFile) {
+  picker.value = '';
+  picker.onchange = async () => { const f = picker.files[0]; if (!f) return; try { await onFile(f, await readFile(f)); } catch (err) { toast(err.message); } };
+  picker.click();
+}
+const logActions = {
+  'l-f': el => { ui.logFilter = ui.logFilter === el.dataset.e ? null : el.dataset.e; renderLog(); },
+  'errors-csv': () => {
+    const csv = errorsCSV(store.progress.attempts, nameOf);
+    download(`errors-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv');
+    toast(`Saved ${plural(csv.trim().split('\n').length - 1, 'error row')}.`);
+  },
+  save: () => { store.exportProgress(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); hooks.route(); },
+  'load-progress': () => pickFile((f, obj) => { const n = store.importProgress(obj); toast(`Loaded ${f.name}: ${plural(n, 'new attempt')} merged.`); hooks.route(); }),
+  'load-pack': () => pickFile(async (f, obj) => { store.addPack(obj); await loadContent(); toast(`Loaded ${obj.name || f.name}.`); hooks.route(); }),
+  'remove-pack': async el => { store.removePack(el.dataset.name); await loadContent(); toast(`Removed ${el.dataset.name}.`); hooks.route(); },
+  reset: () => {
+    if (!confirm(`Delete all ${store.progress.attempts.length} stored attempts from this browser?`)) return;
+    store.clearProgress(); resetSession(); toast('Stored progress deleted.'); hooks.route();
+  },
+};
+
+return { renderLog, renderFiles, logActions };
+})();
+__m.lexicon = (() => {
+// Lexicon: the CM2031 reagent lookup, filtered by topic, chunk, search and course-vs-textbook.
+
+const { $, app, checkHTML, chunkOf, differsHTML, dock, esc, go, nameOf, neqBadge, plural, read, schemeHTML, stage, ui } = __m.core;
 
 const entries = n => `${n} ${n === 1 ? 'entry' : 'entries'}`;
 function renderLexicon() {
-  const L = content.lexicon, f = ui.lex;
+  const L = app.content.lexicon, f = ui.lex;
   if (!L.length) { stage.innerHTML = '<div class="pg"><h1>No lexicon loaded</h1><p class="lede">The lexicon comes with the CM2031 pack.</p></div>'; read.innerHTML = ''; dock.innerHTML = ''; return; }
   const topics = [...new Set(L.map(e => e.topic))];
   stage.innerHTML = `<div class="pg"><h1>Lexicon</h1><p class="sm" id="lex-count" aria-live="polite"></p><div id="lex-list"></div></div>`;
@@ -2325,14 +2495,14 @@ function renderLexicon() {
 }
 function paintLexList() {
   const f = ui.lex, q = f.q.trim().toLowerCase();
-  const shown = content.lexicon.filter(e => (!f.topic || e.topic === f.topic) && (!f.chunk || e.chunk === f.chunk) && (!f.differs || e.differs) && (!q || e.text.includes(q)));
+  const shown = app.content.lexicon.filter(e => (!f.topic || e.topic === f.topic) && (!f.chunk || e.chunk === f.chunk) && (!f.differs || e.differs) && (!q || e.text.includes(q)));
   const count = $('lex-count'), list = $('lex-list');
   if (!count || !list) return;
-  count.textContent = shown.length === content.lexicon.length ? entries(shown.length) : `${shown.length} of ${entries(content.lexicon.length)}`;
+  count.textContent = shown.length === app.content.lexicon.length ? entries(shown.length) : `${shown.length} of ${entries(app.content.lexicon.length)}`;
   list.innerHTML = shown.map(lexEntryHTML).join('') || '<p class="lede">Nothing matches. Try a reagent, a reaction name or a functional group.</p>';
 }
 function lexEntryHTML(e) {
-  const its = content.items.filter(i => i.entry === e.id);
+  const its = app.content.items.filter(i => i.entry === e.id);
   const first = its.find(i => i.ask === 'product') || its[0];
   const { chunk } = chunkOf(e.chunk);
   return `<article class="lx" id="lx-${esc(e.id)}">
@@ -2346,21 +2516,44 @@ function lexEntryHTML(e) {
   </article>`;
 }
 
-/* =========================== Chunk page =========================== */
+const lexiconActions = {
+  'lex-topic': el => { ui.lex.topic = el.dataset.topic; renderLexicon(); },
+  'lex-differs': () => { ui.lex.differs = !ui.lex.differs; renderLexicon(); },
+  'lex-chunk': (el, e) => { e?.preventDefault(); ui.lex = { topic: '', q: '', differs: false, chunk: el.dataset.key || '' }; go('lexicon'); },
+  'lex-show': (el, e) => { e?.preventDefault(); ui.lex = { topic: '', q: '', differs: false, chunk: '' }; ui.lexFocus = el.dataset.entry; go('lexicon'); },
+};
+
+document.addEventListener('input', e => {
+  if (e.target.id !== 'lex-q') return;
+  ui.lex.q = e.target.value;
+  clearTimeout(paintLexList.h); paintLexList.h = setTimeout(paintLexList, 120);
+});
+
+return { entries, renderLexicon, lexiconActions };
+})();
+__m.chunk = (() => {
+// Chunk page: one chunk's items, attempts and findings.
+
+const { blankFill } = __m.gen;
+const { PARAMS, STAGES, rank } = __m.model;
+const { store } = __m.store;
+const { ASK, KIND, app, areaName, asName, chunkOf, dock, esc, findings, fmtTime, isTriage, modOf, neqBadge, pct, plural, read, rich, stage, when } = __m.core;
+const { startSession } = __m.session;
+const { entries } = __m.lexicon;
 
 function renderChunk(key) {
   const { mod, chunk, code, id } = chunkOf(key);
   if (!chunk) { stage.innerHTML = `<div class="pg"><h1>Chunk not found</h1><p class="lede">There is no chunk called ${esc(key)} in the loaded content.</p></div>`; read.innerHTML = ''; dock.innerHTML = ''; return; }
-  const { list } = rank(content, store.progress.attempts, Date.now(), code);
+  const { list } = rank(app.content, store.progress.attempts, Date.now(), code);
   const v = list.find(x => x.key === key).v;
-  const items = content.items.filter(i => i.chunk === key);
-  const lexIn = content.lexicon.filter(e => e.chunk === key), lexDiff = lexIn.filter(e => e.differs).length;
+  const items = app.content.items.filter(i => i.chunk === key);
+  const lexIn = app.content.lexicon.filter(e => e.chunk === key), lexDiff = lexIn.filter(e => e.differs).length;
   const atts = store.progress.attempts.filter(a => a.chunk === key && !isTriage(a)).sort((a, b) => b.t - a.t);
   const tri = store.progress.attempts.filter(a => a.chunk === key && a.kind === 'triage');
   stage.innerHTML = `<div class="pg"><div class="chead" style="--m:${v.seen ? v.m.toFixed(3) : 0}"><span class="code">${esc(code)} ${esc(id)}</span><h1>${esc(chunk.name)}</h1></div>
     <p class="lede">${esc(chunk.blurb || '')}</p>
     ${lexIn.length ? `<p><button type="button" class="link" data-a="lex-chunk" data-key="${esc(key)}">${entries(lexIn.length)} in the lexicon</button>${lexDiff ? `, ${lexDiff} where the course and the textbook differ` : ''}.</p>` : ''}
-    <h2 class="h2">Items</h2>${items.length ? `<ol class="items">${items.map(it => { const ent = it.entry && lexById.get(it.entry); return `<li><span>${ent ? `${ASK[it.ask] || ''}: ${ent.nameHTML || esc(ent.name)} ${neqBadge(ent)}` : rich(blankFill(it.prompt))}
+    <h2 class="h2">Items</h2>${items.length ? `<ol class="items">${items.map(it => { const ent = it.entry && app.lexById.get(it.entry); return `<li><span>${ent ? `${ASK[it.ask] || ''}: ${ent.nameHTML || esc(ent.name)} ${neqBadge(ent)}` : rich(blankFill(it.prompt))}
       <small>${it.type === 'numeric' ? 'Numeric, fresh numbers each time' : 'Self-marked against a rubric'} · ${plural(it.marks, 'mark')} · ${it.author === 'claude' ? 'Claude-written' : esc(it.source)}</small></span>
       <button type="button" class="act-w" data-a="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Practise</button></li>`; }).join('')}</ol>` : '<p class="sm">No items yet.</p>'}
     <h2 class="h2">Attempts</h2>${atts.length ? `<ol class="tbl">${atts.slice(0, 30).map(a => `<li><span>${when(a.t)} · ${Math.round(a.score * a.marks * 10) / 10} of ${a.marks} at ${STAGES[a.stage] || ''}${a.err ? ` · <b>${esc(a.err)}</b>` : ''}</span><span class="n">${fmtTime(a.secs || 0)}</span><span></span></li>`).join('')}</ol>` : '<p class="sm">No attempts yet.</p>'}</div>`;
@@ -2374,6 +2567,19 @@ function renderChunk(key) {
   dock.innerHTML = `<div class="ticket"><p class="sent">Practise five questions from ${esc(chunk.name)}.</p><a class="quiet" href="#/practise">index</a>${items.length ? `<button type="button" class="start" data-a="practise-chunk" data-key="${esc(key)}"><span class="tri"></span>Start</button>` : ''}</div>`;
 }
 
+const focusModule = key => { const code = String(key).split('/')[0]; if (modOf(code)) store.setPref('module', code); };
+const chunkActions = {
+  'practise-chunk': el => { focusModule(el.dataset.key); startSession({ mode: 'solve', code: el.dataset.key.split('/')[0], seq: [el.dataset.key], n: 5 }); },
+  'practise-item': el => { focusModule(el.dataset.key); startSession({ mode: 'solve', code: el.dataset.key.split('/')[0], seq: [el.dataset.key], items: [el.dataset.item], n: 1 }); },
+};
+
+return { renderChunk, chunkActions };
+})();
+__m.embed = (() => {
+const { refState } = __m.model;
+const { store, validAttempt } = __m.store;
+const { $, app, go, nav, PAGES, ui } = __m.core;
+
 /* =========================== Embedded views: Atlas (CM2031) and Forms (CM2041) =========================== */
 // Each is a built single-file page in an iframe, kept alive between visits. The app writes window.__Y2__ into it
 // before its scripts run; the view sends attempts back by postMessage (app/prototypes/bridge.js). The view fills the
@@ -2384,7 +2590,7 @@ const embedHost = $('embed');
 const frames = {};
 function viewState(name) {
   if (name !== 'atlas') return {};
-  const items = new Map(content.items.map(i => [i.id, i]));
+  const items = new Map(app.content.items.map(i => [i.id, i]));
   const refOf = a => (a.chunk.startsWith('CM2031/') ? a.ref || items.get(a.item)?.entry || null : null);
   return { atlas: refState(store.progress.attempts, refOf) };
 }
@@ -2406,7 +2612,7 @@ function showEmbed(name) {
   for (const [k, f] of Object.entries(frames)) f.el.hidden = k !== name;
   if (!name) return;
   if (!frames[name] || (name === 'atlas' && frames[name].n !== store.progress.attempts.length)) buildFrame(name);
-  if (content.modules.some(m => m.code === EMBEDS[name].module)) store.setPref('module', EMBEDS[name].module);
+  if (app.content.modules.some(m => m.code === EMBEDS[name].module)) store.setPref('module', EMBEDS[name].module);
   focusFrame(name);
 }
 window.addEventListener('message', e => {
@@ -2418,82 +2624,23 @@ window.addEventListener('message', e => {
   if (store.addAttempt(d.at)) { from[1].n = store.progress.attempts.length; nav(); }
 });
 
-/* =========================== Events and routing =========================== */
+return { EMBEDS, showEmbed };
+})();
+__m.main = (() => {
+// Wires the pages together: one click dispatcher over every page's actions, the global keys, and the router.
 
-const picker = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json', hidden: true });
-document.body.append(picker);
-function pickFile(onFile) {
-  picker.value = '';
-  picker.onchange = async () => { const f = picker.files[0]; if (!f) return; try { await onFile(f, await readFile(f)); } catch (err) { toast(err.message); } };
-  picker.click();
-}
-const flagByKey = k => findings().flags.find(f => f.key === k);
-const focusModule = key => { const code = String(key).split('/')[0]; if (modOf(code)) store.setPref('module', code); };
+const { rank } = __m.model;
+const { store } = __m.store;
+const { PAGES, app, closeMenu, currentModule, go, hooks, loadContent, menuOpen, nav, read, stage, stopTimer, ui } = __m.core;
+const { renderSession, sessionKey, sessionActions } = __m.session;
+const { homeKey, renderHome, homeActions } = __m.home;
+const { renderStats, statsActions } = __m.stats;
+const { renderFiles, renderLog, logActions } = __m.log;
+const { renderLexicon, lexiconActions } = __m.lexicon;
+const { renderChunk, chunkActions } = __m.chunk;
+const { EMBEDS, showEmbed } = __m.embed;
 
-const A = {
-  // home
-  mod: el => { store.setPref('module', el.dataset.code); renderHome(); },
-  ch: el => { if (el.getAttribute('aria-disabled') === 'true') return; const id = el.dataset.id; H.sel.has(id) ? H.sel.delete(id) : H.sel.add(id); renderHome(); },
-  clear: () => { H.sel.clear(); renderHome(); },
-  scope: el => { const mod = currentModule(); openMenu(el, scopes(mod), scopeOf(mod.code), v => { setScope(mod.code, v); renderHome(); say(`Scope: ${scopeWord(mod, v)}.`); }); },
-  ord: el => openMenu(el, ORDERS, homePrefs().order, v => { setHome({ order: v }); renderHome(); }),
-  len: el => openMenu(el, LEN.map(([v, l]) => [String(v), l]), String(homePrefs().len), v => { setHome({ len: v === 'all' ? 'all' : +v }); renderHome(); }),
-  mode: el => openMenu(el, MODES, homePrefs().mode, v => { setHome({ mode: v }); renderHome(); }),
-  start: () => startSession(homeSpec()),
-  'start-default': () => { if (!currentModule()) return; startSession({ ...homeSpec(), mode: 'solve', chunks: null }); },
-  fix: el => { const f = flagByKey(el.dataset.key); if (f) startFix(f); },
-  // session
-  's-back': () => { clearInterval(timer); go('practise'); },
-  's-again': () => startSession(S.spec),
-  's-stage': el => { const c = S.cur; c.stage = +el.dataset.stage; c.showModel = c.stage === 0 && c.it.type === 'self'; c.start = Date.now(); clearInterval(timer); renderQuestion(); },
-  's-reveal': () => { clearInterval(timer); S.cur.end = Date.now(); S.cur.phase = 'mark'; renderQuestion(); },
-  's-hide': () => { S.cur.showModel = false; S.cur.start = Date.now(); renderQuestion(); },
-  's-skip': () => { clearInterval(timer); S.ss.skipped.add(S.cur.it.id); S.cur = null; renderSession(); },
-  's-err': el => {
-    const c = S.cur; c.err = el.dataset.e;
-    stage.querySelectorAll('[data-a="s-err"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.e === c.err)));
-    $('errhint').textContent = ERROR_HINT[c.err]; $('lognote').textContent = ''; $('logsent').textContent = logSentence(c);
-  },
-  's-slip': el => {
-    const c = S.cur, m = c.diag?.matches[+el.dataset.i];
-    if (m) Object.assign(c, { slip: m.key, slip2: m.also, err: m.slip.err, slipBy: 'chosen' });
-    else Object.assign(c, { slip: null, slip2: null, slipBy: 'none', err: null });
-    renderQuestion();
-  },
-  's-slip-none': () => { Object.assign(S.cur, { slip: null, slip2: null, slipBy: 'none', err: null }); renderQuestion(); },
-  's-log': () => logAttempt(false),
-  's-log-stop': () => logAttempt(true),
-  't-pick': el => triageAnswer(el.dataset.key),
-  't-end': () => { clearInterval(timer); S.tri.stems = S.tri.stems.slice(0, S.tri.i); renderTriage(); },
-  // stats
-  'st-mod': el => { ui.statsCode = el.dataset.code; renderStats(); },
-  'st-dismiss': el => { setDetect({ dismissed: [...detectPrefs().dismissed, { key: el.dataset.key, t: Date.now() }] }); nav(); renderStats(); say('Dismissed. It is kept for the mock check.'); },
-  'st-undismiss': () => { setDetect({ dismissed: [] }); nav(); renderStats(); },
-  'st-min': el => openMenu(el, [['20', '20', 'quick, more false alarms'], ['40', '40', 'default'], ['80', '80', 'cautious'], ['200', '200', 'very cautious']], String(detectPrefs().minTotal), v => { setDetect({ minTotal: +v }); nav(); renderStats(); }),
-  'st-side': el => openMenu(el, [['2', '2', 'quick, noisy'], ['3', '3', 'default'], ['4', '4', ''], ['5', '5', 'cautious']], String(detectPrefs().minSide), v => { setDetect({ minSide: +v }); nav(); renderStats(); }),
-  // log, files
-  'l-f': el => { ui.logFilter = ui.logFilter === el.dataset.e ? null : el.dataset.e; renderLog(); },
-  'errors-csv': () => {
-    const csv = errorsCSV(store.progress.attempts, nameOf);
-    download(`errors-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv');
-    toast(`Saved ${plural(csv.trim().split('\n').length - 1, 'error row')}.`);
-  },
-  save: () => { store.exportProgress(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); route(); },
-  'load-progress': () => pickFile((f, obj) => { const n = store.importProgress(obj); toast(`Loaded ${f.name}: ${plural(n, 'new attempt')} merged.`); route(); }),
-  'load-pack': () => pickFile(async (f, obj) => { store.addPack(obj); await loadContent(); toast(`Loaded ${obj.name || f.name}.`); route(); }),
-  'remove-pack': async el => { store.removePack(el.dataset.name); await loadContent(); toast(`Removed ${el.dataset.name}.`); route(); },
-  reset: () => {
-    if (!confirm(`Delete all ${store.progress.attempts.length} stored attempts from this browser?`)) return;
-    store.clearProgress(); S = null; toast('Stored progress deleted.'); route();
-  },
-  // lexicon, chunk
-  'lex-topic': el => { ui.lex.topic = el.dataset.topic; renderLexicon(); },
-  'lex-differs': () => { ui.lex.differs = !ui.lex.differs; renderLexicon(); },
-  'lex-chunk': (el, e) => { e?.preventDefault(); ui.lex = { topic: '', q: '', differs: false, chunk: el.dataset.key || '' }; go('lexicon'); },
-  'lex-show': (el, e) => { e?.preventDefault(); ui.lex = { topic: '', q: '', differs: false, chunk: '' }; ui.lexFocus = el.dataset.entry; go('lexicon'); },
-  'practise-chunk': el => { focusModule(el.dataset.key); startSession({ mode: 'solve', code: el.dataset.key.split('/')[0], seq: [el.dataset.key], n: 5 }); },
-  'practise-item': el => { focusModule(el.dataset.key); startSession({ mode: 'solve', code: el.dataset.key.split('/')[0], seq: [el.dataset.key], items: [el.dataset.item], n: 1 }); },
-};
+const A = { ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions };
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
@@ -2501,61 +2648,20 @@ document.addEventListener('click', e => {
   const fn = A[el.dataset.a];
   if (fn) { e.preventDefault(); fn(el, e); }
 });
-document.addEventListener('submit', e => { if (e.target.dataset.form === 'numeric') { e.preventDefault(); checkNumeric(); } });
-document.addEventListener('input', e => {
-  if (e.target.id !== 'lex-q') return;
-  ui.lex.q = e.target.value;
-  clearTimeout(paintLexList.h); paintLexList.h = setTimeout(paintLexList, 120);
-});
-document.addEventListener('change', e => {
-  const c = S?.cur;
-  if (!c || !e.target.matches('[data-tick]')) return;
-  e.target.checked ? c.ticks.add(+e.target.dataset.tick) : c.ticks.delete(+e.target.dataset.tick);
-  const full = score(c) >= 1, slow = c.stage === 3 && (c.end - c.start) / 1000 > targetSecs(c.it.marks);
-  $('errset').hidden = full && !slow;
-  $('errlead').textContent = full ? 'Right but slow: confirm' : 'What went wrong?';
-  $('logsent').textContent = logSentence(c);
-});
-document.addEventListener('mouseover', e => {
-  if (ui.page !== 'practise') return;
-  const b = e.target.closest('.ch');
-  const id = b ? b.dataset.id : null;
-  if (id !== ui.hover) { ui.hover = id; homeRead(); }
-});
-document.addEventListener('focusin', e => { if (ui.page !== 'practise') return; const b = e.target.closest?.('.ch'); if (b) { ui.hover = b.dataset.id; homeRead(); } });
 
-function sessionKey(e, typing) {
-  if (e.key === 'Escape') { e.preventDefault(); A['s-back'](); return; }
-  if (!S || S.tri) return;
-  const c = S.cur;
-  if (!c) { if (e.key === 'Enter' && S.done && !typing) { e.preventDefault(); A['s-again'](); } return; }
-  const onButton = e.target.closest?.('button, a');
-  if (c.phase === 'ask' && c.it.type === 'numeric') {
-    // Enter in a step input moves on; the answer input submits its form
-    if (e.key === 'Enter' && e.target.matches?.('[data-step]')) { e.preventDefault(); checkNumeric(); }
-    return;
-  }
-  if (c.phase === 'mark' && e.key === 'Enter' && !e.target.matches?.('[data-tick]')) { e.preventDefault(); logAttempt(false); return; }
-  if (typing || onButton) return;
-  if (c.phase === 'ask' && c.showModel && e.key === 'Enter') { e.preventDefault(); A['s-hide'](); }
-  else if (c.phase === 'ask' && !c.showModel && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); A['s-reveal'](); }
-}
 document.addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || menuEl) return;
+  if (e.metaKey || e.ctrlKey || menuOpen()) return;
   if (e.altKey) { if (/^Digit[1-5]$/.test(e.code)) { e.preventDefault(); go(PAGES[+e.code.slice(5) - 1]); } return; }
   const typing = !!e.target.matches?.('input, textarea, select');
   if (ui.page === 'session') { sessionKey(e, typing); return; }
   if (typing) return;
   if (/^[1-5]$/.test(e.key)) { go(PAGES[+e.key - 1]); return; }
-  if (ui.page !== 'practise' || !content.modules.length) return;
-  if (e.key === 'm' && content.modules.length > 1) { const i = content.modules.indexOf(currentModule()); store.setPref('module', content.modules[(i + 1) % content.modules.length].code); renderHome(); }
-  else if (e.key === 's') A.start();
-  else if (e.key === 't') { setHome({ mode: homePrefs().mode === 'triage' ? 'solve' : 'triage' }); renderHome(); }
+  if (ui.page === 'practise') homeKey(e);
 });
 
 const ALIAS = { '': 'practise', lattice: 'practise', chunks: 'practise', practice: 'session' };
 function route() {
-  closeMenu(); clearInterval(timer);
+  closeMenu(); stopTimer();
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   const r = ALIAS[parts[0]] ?? parts[0];
   const known = [...PAGES, 'session', 'chunk', 'lexicon', 'files'];
@@ -2567,9 +2673,10 @@ function route() {
   if (EMBEDS[ui.page]) return;
   stage.scrollTop = 0; read.scrollTop = 0;
   if (ui.page === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
-  if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
+  if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
   ({ practise: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles }[ui.page])();
 }
+hooks.route = route;
 
 window.addEventListener('hashchange', route);
 window.addEventListener('beforeunload', e => { if (!store.persistent && store.unsaved() > 0) { e.preventDefault(); e.returnValue = ''; } });
