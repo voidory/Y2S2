@@ -58,7 +58,7 @@ function qline(done, res) {
   const n = Number.isFinite(S.spec.n) ? S.spec.n : Math.max(done + 1, 10);
   return `<ol class="qline" aria-label="${done} of ${Number.isFinite(S.spec.n) ? n : 'an open number of'} questions done">${Array.from({ length: n }, (_, i) => `<li class="${i < done ? `done${res[i] ? '' : ' x'}` : i === done ? 'now' : ''}"></li>`).join('')}</ol>`;
 }
-const ptop = (done, res, clock = '') => `<div class="ptop"><button type="button" class="back" data-a="s-back">← practise ${KC('Esc')}</button>${qline(done, res)}<span class="clock" id="clock">${clock}</span></div>`;
+const ptop = (done, res, clock = '') => `<div class="ptop"><button type="button" class="back" data-a="s-back">← practice ${KC('Esc')}</button>${qline(done, res)}<span class="clock" id="clock">${clock}</span></div>`;
 
 export function renderSession() {
   if (!S && currentModule()) S = makeSession(hooks.homeSpec());
@@ -224,9 +224,9 @@ function renderSummary() {
     <div class="pbody">${planBanner()}${R.length ? `<p class="verdict">${full} of ${R.length} at full marks.</p>
       <ol class="summary">${R.map(r => `<li><span class="cd">${esc(idOf(r.key))}</span><span>${esc(nameOf(r.key))}</span><span class="sc">${Math.round(r.score * r.marks * 10) / 10} of ${r.marks} · ${STAGES[r.stage]}</span><span class="er">${r.err ? `<b>${esc(r.err)}</b>` : ''}</span></li>`).join('')}</ol>
       <p class="say">Every attempt is in the log with its error class. The scheduler has re-ranked the chunks: a repeated error class or an open slip pulls its chunk forward.</p>`
-      : '<p class="verdict no">Nothing to practise.</p><p class="say">No chunk in this set has items. Choose other chunks or a wider scope on the practise page.</p>'}</div></div>`;
+      : '<p class="verdict no">Nothing to practise.</p><p class="say">No chunk in this set has items. Choose other chunks or a wider scope on the practice page.</p>'}</div></div>`;
   read.innerHTML = `<h2>Session</h2><p class="sm">${F.active ? `Stats reads ${F.total} attempts and shows ${plural(F.flags.length, 'pattern')}.` : `Stats starts looking for patterns at ${F.need} attempts; ${F.total} so far.`}</p><p><a class="link" href="#/stats">Stats →</a></p>`;
-  dock.innerHTML = `<div class="ticket"><p class="sent">${R.length ? 'Again, the same way?' : 'Back to the index.'}</p><button type="button" class="quiet" data-a="s-back">practise</button>${R.length ? `<button type="button" class="start" data-a="s-again"><span class="tri"></span>Again</button>` : ''}</div>`;
+  dock.innerHTML = `<div class="ticket"><p class="sent">${R.length ? 'Again, the same way?' : 'Back to the index.'}</p><button type="button" class="quiet" data-a="s-back">practice</button>${R.length ? `<button type="button" class="start" data-a="s-again"><span class="tri"></span>Again</button>` : ''}</div>`;
 }
 
 /* ---- triage: name each question's chunk, solve nothing. Measures selection; never moves mastery. */
@@ -282,7 +282,7 @@ function renderTriageDone() {
   stage.innerHTML = `<div class="pv">${ptop(done.length, done.map(x => x.right))}<div class="pbody">${planBanner()}<p class="verdict">${right} of ${done.length} named.</p>
     ${missed.length ? `<ol class="summary">${missed.map(x => `<li><span class="cd">${esc(idOf(x.item.chunk))}</span><span>${esc(nameOf(x.item.chunk))}</span><span class="sc">${x.picked ? `you chose ${esc(idOf(x.picked))}` : 'time ran out'}</span><span class="er">${x.picked ? esc(nameOf(x.picked)) : ''}</span></li>`).join('')}</ol>` : done.length ? '<p class="say">Every question named correctly.</p>' : ''}</div></div>`;
   read.innerHTML = '<h2>Round complete</h2><p class="sm">Each answer is in the log as a triage attempt, with what you picked.</p>';
-  dock.innerHTML = `<div class="ticket"><p class="sent">Another round?</p><button type="button" class="quiet" data-a="s-back">practise</button><button type="button" class="start" data-a="s-again"><span class="tri"></span>Again</button></div>`;
+  dock.innerHTML = `<div class="ticket"><p class="sent">Another round?</p><button type="button" class="quiet" data-a="s-back">practice</button><button type="button" class="start" data-a="s-again"><span class="tri"></span>Again</button></div>`;
 }
 
 export const sessionActions = {

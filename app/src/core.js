@@ -197,11 +197,13 @@ export const when = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric
 /* =========================== Top line =========================== */
 
 export const PAGES = ['practise', 'atlas', 'forms', 'stats', 'log'];
+// Page names are nouns (British spelling: practice, noun; practise, verb). The route keeps its old id.
+const LABEL = { practise: 'practice' };
 export function nav() {
   const cur = { session: 'practise', chunk: 'practise' }[ui.page] || ui.page;
   const n = findings().flags.length, un = store.unsaved(), ud = store.unsavedDecisions();
   const open = app.content.issues.filter(i => issueState(i, store.progress.decisions) === 'open').length;
-  top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a><p class="nav" role="navigation" aria-label="Pages">${PAGES.map((p, i) => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>${p}${p === 'stats' && n ? `<span class="badge" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
+  top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a><p class="nav" role="navigation" aria-label="Pages">${PAGES.map((p, i) => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>${LABEL[p] || p}${p === 'stats' && n ? `<span class="badge" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
     <span class="right">${un > 0 || ud > 0 ? `<a class="unsaved" href="#/files">${[un && plural(un, 'attempt'), ud && plural(ud, 'decision')].filter(Boolean).join(' and ')} not saved to a file</a>` : ''}${app.content.issues.length ? `<a href="#/resolve"${cur === 'resolve' ? ' aria-current="page"' : ''}>resolve${open ? `<span class="badge" title="${plural(open, 'open problem')}">${open}</span>` : ''}</a>` : ''}<a href="#/lexicon"${cur === 'lexicon' ? ' aria-current="page"' : ''}>lexicon</a><a href="#/files"${cur === 'files' ? ' aria-current="page"' : ''}>files</a></span>`;
 }
 export const noContent = () => {
