@@ -1,7 +1,7 @@
 // Stats: the pattern findings (detect.js) with their fixes, and mastery against the run-up to each assessment.
 
 import { slipInfo } from './slips.js';
-import { PARAMS, rank } from './model.js';
+import { CALIBRATION_MIN, PARAMS, calibration, rank } from './model.js';
 import { store } from './store.js';
 import { WORD, app, asName, assessments, currentModule, detectPrefs, dock, dot, esc, findings, idOf, modOf, nameOf, nav, noContent, openMenu, pct, read, rich, say, setDetect, stage, ui, when } from './core.js';
 
@@ -10,7 +10,7 @@ export function renderStats() {
   const F = findings(), p = detectPrefs();
   const code = ui.statsCode && modOf(ui.statsCode) ? ui.statsCode : currentModule().code;
   ui.statsCode = code;
-  stage.innerHTML = `<div class="sx">${findingsHTML(F, p)}${runupHTML(F, code)}</div>`;
+  stage.innerHTML = `<div class="sx">${findingsHTML(F, p)}${runupHTML(F, code)}${calibrationHTML()}</div>`;
   read.innerHTML = `<h2>How it decides</h2>
     <p>Nothing is looked for until the log holds <b>${p.minTotal}</b> attempts (${F.total} now). After that, each pattern compares two kinds of attempt on one chunk and needs <b>${p.minSide}</b> on each side.</p>
     <ol class="dets">${F.status.map(s => `<li class="${!F.active ? 'off' : s.count ? 'on' : ''}"><b>${esc(s.name)}</b><span class="st">${!F.active ? 'warming up' : s.count ? `${s.count} found` : 'watching'}</span><small>needs ${esc(s.needs)}</small></li>`).join('')}</ol>
@@ -70,3 +70,18 @@ export const statsActions = {
   'st-min': el => openMenu(el, [['20', '20', 'quick, more false alarms'], ['40', '40', 'default'], ['80', '80', 'cautious'], ['200', '200', 'very cautious']], String(detectPrefs().minTotal), v => { setDetect({ minTotal: +v }); nav(); renderStats(); }),
   'st-side': el => openMenu(el, [['2', '2', 'quick, noisy'], ['3', '3', 'default'], ['4', '4', ''], ['5', '5', 'cautious']], String(detectPrefs().minSide), v => { setDetect({ minSide: +v }); nav(); renderStats(); }),
 };
+
+// Does the scheduler's prediction come true? Hidden until enough attempts carry one (see model.js calibration).
+function calibrationHTML() {
+  const C = calibration(store.progress.attempts);
+  const head = '<h2 class="sh">Is the scheduler right about you?</h2>';
+  if (C.n < CALIBRATION_MIN) {
+    return `<section class="cal">${head}<p class="sm">Each attempt now records the score the scheduler expected. Once ${CALIBRATION_MIN} attempts on chunks you had tried before have one (${C.n} so far), this compares expected with actual, and later the spacing settings can be fitted to your own record.</p></section>`;
+  }
+  const better = C.brier < C.base;
+  const confRows = C.conf.filter(r => r.n);
+  return `<section class="cal">${head}
+    <p class="sm">${C.n} attempts with a prediction. Prediction error (Brier score, lower is better): <b>${C.brier.toFixed(3)}</b>, against <b>${C.base.toFixed(3)}</b> for always guessing your average score. ${better ? 'The scheduler predicts better than that guess.' : '<b>The scheduler predicts no better than that guess</b>: its settings do not fit you yet.'}</p>
+    <table class="dat"><tr><th>expected score</th><th>attempts</th><th>mean expected</th><th>mean actual</th></tr>${C.bins.map(b => `<tr><td>${pct(b.lo)}–${pct(b.hi)}</td><td>${b.n}</td><td>${b.n ? pct(b.pred) : '–'}</td><td>${b.n ? pct(b.score) : '–'}</td></tr>`).join('')}</table>
+    ${confRows.length ? `<p class="sm">Full marks by how sure you said you were: ${confRows.map(r => `${esc(r.conf)} ${pct(r.full)} of ${r.n}`).join(' · ')}.${C.rated < 20 ? ' Too few to read much into yet.' : ''}</p>` : ''}</section>`;
+}

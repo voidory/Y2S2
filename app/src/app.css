@@ -90,6 +90,13 @@ sub, sup { font-size: .68em; line-height: 0; }
 .stagew button { color: var(--grey); padding: 0 2px; }
 .stagew button[aria-pressed="true"] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .stagew .sl { color: var(--grey); font-weight: 200; }
+/* Confidence tap before the answer (session.js confHTML). */
+.conf { font-size: var(--t2); color: var(--grey); margin: var(--sp3) 0; }
+.conf button { color: var(--grey); padding: 0 3px; }
+.conf button:hover { color: var(--ink); }
+.conf button[aria-pressed="true"] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.conf .sl { font-weight: 200; }
+.cal { margin-top: var(--sp6); max-width: 70ch; }
 .pbody { overflow-y: auto; padding: var(--sp5) 0 var(--sp6); min-height: 0; }
 .prompt { font-size: var(--t4); line-height: 1.45; max-width: 46ch; margin: 0; }
 .answer { display: flex; align-items: baseline; gap: var(--sp3); flex: 1 1 auto; font-family: var(--display); font-size: var(--t5); font-stretch: 88%; font-weight: 300; }

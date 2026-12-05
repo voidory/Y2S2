@@ -4,12 +4,18 @@ import { openGens } from './slips.js';
 //
 // Each chunk carries:
 //   - a Beta(a, b) estimate of the chance of scoring full marks on it;
-//   - a memory half-life h (days). Evidence decays towards "unknown" with factor 2^(-elapsed/h).
-//     A spaced success (score >= 0.8 after at least half a half-life) multiplies h by `grow`;
-//     a failure (score < 0.5) multiplies it by `shrink`;
-//   - a stage, from worked to timed. Three successes in a row at a stage move it up;
-//     two failures in a row move it down.
-// Evidence is weighted by stage: success with the worked example in view counts for less.
+//   - a memory half-life h (days). R = 2^(-elapsed/h) is how fresh the memory is; evidence decays towards
+//     "unknown" by that factor.
+//   - a stage, from worked to timed. Three successes in a row at a stage move it up; two failures in a row move it
+//     down; coming back after the memory has faded (R < stageDecayR) restarts one stage lower.
+// What counts as evidence of memory (reports/spacing-review_v1_2026-12-05.md):
+//   - h grows only on a spaced success (score >= 0.8, at least half a half-life later) made without help
+//     (independent or timed) and not marked a guess. It grows more the more the memory had faded (a harder
+//     retrieval), and less on a question already done before (that may be recognition, not the skill).
+//   - h shrinks only on a failure that is a memory failure: recall or selection (or unclassified). A slip in
+//     execution, an incomplete explanation or running out of time calls for practice, not shorter spacing.
+//   - A success while the memory is still fresh (R near 1, e.g. later in the same session) is weak evidence;
+//     so is one on a repeated question, at an assisted stage, or marked a guess. Failures always count in full.
 
 export const STAGES = ['worked', 'guided', 'independent', 'timed'];
 export const ERRORS = ['selection', 'execution', 'recall', 'explanation', 'time'];
@@ -32,10 +38,19 @@ export const PARAMS = {
   uncertaintyBonus: 0.25,
   repeatBoost: 1.5,
   slipBoost: 1.5,   // a chunk with an open slip (slips.js) is pulled forward until the slip closes
+  growMax: 3.5,     // largest growth of h from one review (a success after a long gap)
+  growStage: 2,     // h grows only on attempts at this stage or later (independent, timed)
+  massed: 0.5,      // a success counts (1 - massed·R) towards mastery: one at R = 1 counts half
+  repeatItem: 0.6,  // a success on a question done before counts this much (towards mastery and growth)
+  guess: 0.5,       // a success marked a guess counts this much, and never grows h
+  stageDecayR: 0.35, // below this freshness a chunk restarts one stage lower
   secsPerMark: 36,  // CA pace: 60 min for 100 marks
 };
 
 const DAY = 864e5;
+// Failures that say the memory failed. Unclassified failures (older logs, Atlas) are treated as memory failures.
+export const MEMORY_ERRORS = new Set(['recall', 'selection']);
+const isMemoryFailure = err => !err || MEMORY_ERRORS.has(err);
 
 function fresh() {
   return { a: 1, b: 1, h: PARAMS.h0, last: null, stage: 0, streak: 0, fails: 0, n: 0, lastErr: null, repeat: false, lastItem: {} };
@@ -55,20 +70,30 @@ export function replay(attempts, keyOf = a => a.chunk) {
     const key = keyOf(at);
     if (key == null) continue;
     const s = (st[key] ??= fresh());
-    if (s.last != null) {
-      const d = (at.t - s.last) / DAY;
-      const r = Math.pow(2, -d / s.h);
-      s.a = 1 + (s.a - 1) * r;
-      s.b = 1 + (s.b - 1) * r;
-      if (at.score >= 0.8 && d >= 0.5 * s.h) s.h = Math.min(PARAMS.hmax, s.h * PARAMS.grow);
+    const d = s.last == null ? null : (at.t - s.last) / DAY;
+    const R = d == null ? 0 : Math.pow(2, -d / s.h); // 0 for a first attempt: nothing to be fresh
+    if (d != null) {
+      s.a = 1 + (s.a - 1) * R;
+      s.b = 1 + (s.b - 1) * R;
+      if (R < PARAMS.stageDecayR && s.stage > 0) { s.stage -= 1; s.streak = 0; s.fails = 0; }
     }
-    if (at.score < 0.5) s.h = Math.max(PARAMS.hmin, s.h * PARAMS.shrink);
-    const w = PARAMS.stageWeight[at.stage ?? 2] ?? 1;
-    s.a += w * at.score;
+    const stage = at.stage ?? 2;
+    const repeated = at.item != null && at.item in s.lastItem;
+    const guess = at.conf === 'guess';
+    if (d != null && at.score >= 0.8 && d >= 0.5 * s.h && stage >= PARAMS.growStage && !guess) {
+      // Growth 1 + (grow - 1)·(1 - R)/0.5: exactly `grow` at R = 0.5 (one half-life), more for a later review.
+      let f = Math.min(PARAMS.growMax, Math.max(1, 1 + (PARAMS.grow - 1) * (1 - R) / 0.5));
+      if (repeated) f = Math.sqrt(f);
+      s.h = Math.min(PARAMS.hmax, s.h * f);
+    }
+    if (at.score < 0.5 && isMemoryFailure(at.err)) s.h = Math.max(PARAMS.hmin, s.h * PARAMS.shrink);
+    const w = PARAMS.stageWeight[stage] ?? 1;
+    const ws = w * (1 - PARAMS.massed * R) * (repeated ? PARAMS.repeatItem : 1) * (guess ? PARAMS.guess : 1);
+    s.a += ws * at.score;
     s.b += w * (1 - at.score);
     s.n += 1;
     s.last = at.t;
-    s.lastItem[at.item] = at.t;
+    if (at.item != null) s.lastItem[at.item] = at.t;
 
     s.repeat = !!at.err && at.err === s.lastErr;
     s.lastErr = at.err || null;
@@ -87,13 +112,15 @@ export function replay(attempts, keyOf = a => a.chunk) {
 
 // State of one chunk as of `now`: mastery m in [0,1], confidence in [0,1), days since last attempt, how due.
 export function view(s, now) {
-  if (!s) return { m: 0.5, conf: 0, seen: false, stage: 0, due: 0, elapsed: null, repeat: false, n: 0, h: PARAMS.h0 };
+  if (!s) return { m: 0.5, conf: 0, seen: false, stage: 0, due: 0, elapsed: null, repeat: false, n: 0, h: PARAMS.h0, R: null };
   const d = (now - s.last) / DAY;
   const r = Math.pow(2, -d / s.h);
   const a = 1 + (s.a - 1) * r, b = 1 + (s.b - 1) * r;
   const e = a + b - 2;
+  // The stage the next attempt starts at: one lower once the memory has faded (replay applies the same rule).
+  const stage = r < PARAMS.stageDecayR && s.stage > 0 ? s.stage - 1 : s.stage;
   return {
-    m: a / (a + b), conf: e / (e + 3), seen: true, stage: s.stage,
+    m: a / (a + b), conf: e / (e + 3), seen: true, stage, R: r,
     due: d / s.h, elapsed: d, repeat: s.repeat, n: s.n, h: s.h, lastErr: s.lastErr,
   };
 }
@@ -162,6 +189,26 @@ export function reviewQueue(content, attempts, now = Date.now(), moduleCode = nu
     .filter(r => r.hasItems && !r.out && r.v.seen && r.v.due >= 1)
     .map(r => ({ ...r, dueIn: (1 - r.v.due) * r.v.h }))
     .sort((a, b) => b.v.due - a.v.due || b.v.elapsed - a.v.elapsed);
+}
+
+// Calibration: does the model's prediction come true? Each attempt logs `pred` (the chunk's mastery, the expected
+// score, when the question was drawn) and `ret` (how fresh the memory was). Attempts on an unseen chunk carry no
+// prediction. Returns the counts, bins of predicted against actual score, the Brier score of the model and of a
+// constant guess (the overall mean), and success rates by the confidence tapped before the answer.
+export const CALIBRATION_MIN = 100;
+export function calibration(attempts) {
+  const xs = attempts.filter(a => movesMastery(a) && typeof a.pred === 'number' && typeof a.score === 'number');
+  const n = xs.length;
+  const mean = n ? xs.reduce((t, a) => t + a.score, 0) / n : 0;
+  const brier = n ? xs.reduce((t, a) => t + (a.pred - a.score) ** 2, 0) / n : null;
+  const base = n ? xs.reduce((t, a) => t + (mean - a.score) ** 2, 0) / n : null;
+  const bins = [0, 0.2, 0.4, 0.6, 0.8].map(lo => {
+    const b = xs.filter(a => a.pred >= lo && (a.pred < lo + 0.2 || (lo === 0.8 && a.pred <= 1)));
+    return { lo, hi: lo + 0.2, n: b.length, pred: b.length ? b.reduce((t, a) => t + a.pred, 0) / b.length : null, score: b.length ? b.reduce((t, a) => t + a.score, 0) / b.length : null };
+  });
+  const rated = attempts.filter(a => movesMastery(a) && a.conf);
+  const conf = ['sure', 'unsure', 'guess'].map(c => { const r = rated.filter(a => a.conf === c); return { conf: c, n: r.length, full: r.length ? r.filter(a => a.score >= 0.8).length / r.length : null }; });
+  return { n, mean, brier, base, bins, conf, rated: rated.length };
 }
 
 export const itemGens = content => Object.fromEntries(content.items.filter(i => i.gen).map(i => [i.id, i.gen]));

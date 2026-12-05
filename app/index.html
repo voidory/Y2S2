@@ -190,6 +190,13 @@ sub, sup { font-size: .68em; line-height: 0; }
 .stagew button { color: var(--grey); padding: 0 2px; }
 .stagew button[aria-pressed="true"] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .stagew .sl { color: var(--grey); font-weight: 200; }
+/* Confidence tap before the answer (session.js confHTML). */
+.conf { font-size: var(--t2); color: var(--grey); margin: var(--sp3) 0; }
+.conf button { color: var(--grey); padding: 0 3px; }
+.conf button:hover { color: var(--ink); }
+.conf button[aria-pressed="true"] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.conf .sl { font-weight: 200; }
+.cal { margin-top: var(--sp6); max-width: 70ch; }
 .pbody { overflow-y: auto; padding: var(--sp5) 0 var(--sp6); min-height: 0; }
 .prompt { font-size: var(--t4); line-height: 1.45; max-width: 46ch; margin: 0; }
 .answer { display: flex; align-items: baseline; gap: var(--sp3); flex: 1 1 auto; font-family: var(--display); font-size: var(--t5); font-stretch: 88%; font-weight: 300; }
@@ -1158,12 +1165,18 @@ const { openGens } = __m.slips;
 //
 // Each chunk carries:
 //   - a Beta(a, b) estimate of the chance of scoring full marks on it;
-//   - a memory half-life h (days). Evidence decays towards "unknown" with factor 2^(-elapsed/h).
-//     A spaced success (score >= 0.8 after at least half a half-life) multiplies h by `grow`;
-//     a failure (score < 0.5) multiplies it by `shrink`;
-//   - a stage, from worked to timed. Three successes in a row at a stage move it up;
-//     two failures in a row move it down.
-// Evidence is weighted by stage: success with the worked example in view counts for less.
+//   - a memory half-life h (days). R = 2^(-elapsed/h) is how fresh the memory is; evidence decays towards
+//     "unknown" by that factor.
+//   - a stage, from worked to timed. Three successes in a row at a stage move it up; two failures in a row move it
+//     down; coming back after the memory has faded (R < stageDecayR) restarts one stage lower.
+// What counts as evidence of memory (reports/spacing-review_v1_2026-12-05.md):
+//   - h grows only on a spaced success (score >= 0.8, at least half a half-life later) made without help
+//     (independent or timed) and not marked a guess. It grows more the more the memory had faded (a harder
+//     retrieval), and less on a question already done before (that may be recognition, not the skill).
+//   - h shrinks only on a failure that is a memory failure: recall or selection (or unclassified). A slip in
+//     execution, an incomplete explanation or running out of time calls for practice, not shorter spacing.
+//   - A success while the memory is still fresh (R near 1, e.g. later in the same session) is weak evidence;
+//     so is one on a repeated question, at an assisted stage, or marked a guess. Failures always count in full.
 
 const STAGES = ['worked', 'guided', 'independent', 'timed'];
 const ERRORS = ['selection', 'execution', 'recall', 'explanation', 'time'];
@@ -1186,10 +1199,19 @@ const PARAMS = {
   uncertaintyBonus: 0.25,
   repeatBoost: 1.5,
   slipBoost: 1.5,   // a chunk with an open slip (slips.js) is pulled forward until the slip closes
+  growMax: 3.5,     // largest growth of h from one review (a success after a long gap)
+  growStage: 2,     // h grows only on attempts at this stage or later (independent, timed)
+  massed: 0.5,      // a success counts (1 - massed·R) towards mastery: one at R = 1 counts half
+  repeatItem: 0.6,  // a success on a question done before counts this much (towards mastery and growth)
+  guess: 0.5,       // a success marked a guess counts this much, and never grows h
+  stageDecayR: 0.35, // below this freshness a chunk restarts one stage lower
   secsPerMark: 36,  // CA pace: 60 min for 100 marks
 };
 
 const DAY = 864e5;
+// Failures that say the memory failed. Unclassified failures (older logs, Atlas) are treated as memory failures.
+const MEMORY_ERRORS = new Set(['recall', 'selection']);
+const isMemoryFailure = err => !err || MEMORY_ERRORS.has(err);
 
 function fresh() {
   return { a: 1, b: 1, h: PARAMS.h0, last: null, stage: 0, streak: 0, fails: 0, n: 0, lastErr: null, repeat: false, lastItem: {} };
@@ -1209,20 +1231,30 @@ function replay(attempts, keyOf = a => a.chunk) {
     const key = keyOf(at);
     if (key == null) continue;
     const s = (st[key] ??= fresh());
-    if (s.last != null) {
-      const d = (at.t - s.last) / DAY;
-      const r = Math.pow(2, -d / s.h);
-      s.a = 1 + (s.a - 1) * r;
-      s.b = 1 + (s.b - 1) * r;
-      if (at.score >= 0.8 && d >= 0.5 * s.h) s.h = Math.min(PARAMS.hmax, s.h * PARAMS.grow);
+    const d = s.last == null ? null : (at.t - s.last) / DAY;
+    const R = d == null ? 0 : Math.pow(2, -d / s.h); // 0 for a first attempt: nothing to be fresh
+    if (d != null) {
+      s.a = 1 + (s.a - 1) * R;
+      s.b = 1 + (s.b - 1) * R;
+      if (R < PARAMS.stageDecayR && s.stage > 0) { s.stage -= 1; s.streak = 0; s.fails = 0; }
     }
-    if (at.score < 0.5) s.h = Math.max(PARAMS.hmin, s.h * PARAMS.shrink);
-    const w = PARAMS.stageWeight[at.stage ?? 2] ?? 1;
-    s.a += w * at.score;
+    const stage = at.stage ?? 2;
+    const repeated = at.item != null && at.item in s.lastItem;
+    const guess = at.conf === 'guess';
+    if (d != null && at.score >= 0.8 && d >= 0.5 * s.h && stage >= PARAMS.growStage && !guess) {
+      // Growth 1 + (grow - 1)·(1 - R)/0.5: exactly `grow` at R = 0.5 (one half-life), more for a later review.
+      let f = Math.min(PARAMS.growMax, Math.max(1, 1 + (PARAMS.grow - 1) * (1 - R) / 0.5));
+      if (repeated) f = Math.sqrt(f);
+      s.h = Math.min(PARAMS.hmax, s.h * f);
+    }
+    if (at.score < 0.5 && isMemoryFailure(at.err)) s.h = Math.max(PARAMS.hmin, s.h * PARAMS.shrink);
+    const w = PARAMS.stageWeight[stage] ?? 1;
+    const ws = w * (1 - PARAMS.massed * R) * (repeated ? PARAMS.repeatItem : 1) * (guess ? PARAMS.guess : 1);
+    s.a += ws * at.score;
     s.b += w * (1 - at.score);
     s.n += 1;
     s.last = at.t;
-    s.lastItem[at.item] = at.t;
+    if (at.item != null) s.lastItem[at.item] = at.t;
 
     s.repeat = !!at.err && at.err === s.lastErr;
     s.lastErr = at.err || null;
@@ -1241,13 +1273,15 @@ function replay(attempts, keyOf = a => a.chunk) {
 
 // State of one chunk as of `now`: mastery m in [0,1], confidence in [0,1), days since last attempt, how due.
 function view(s, now) {
-  if (!s) return { m: 0.5, conf: 0, seen: false, stage: 0, due: 0, elapsed: null, repeat: false, n: 0, h: PARAMS.h0 };
+  if (!s) return { m: 0.5, conf: 0, seen: false, stage: 0, due: 0, elapsed: null, repeat: false, n: 0, h: PARAMS.h0, R: null };
   const d = (now - s.last) / DAY;
   const r = Math.pow(2, -d / s.h);
   const a = 1 + (s.a - 1) * r, b = 1 + (s.b - 1) * r;
   const e = a + b - 2;
+  // The stage the next attempt starts at: one lower once the memory has faded (replay applies the same rule).
+  const stage = r < PARAMS.stageDecayR && s.stage > 0 ? s.stage - 1 : s.stage;
   return {
-    m: a / (a + b), conf: e / (e + 3), seen: true, stage: s.stage,
+    m: a / (a + b), conf: e / (e + 3), seen: true, stage, R: r,
     due: d / s.h, elapsed: d, repeat: s.repeat, n: s.n, h: s.h, lastErr: s.lastErr,
   };
 }
@@ -1318,11 +1352,31 @@ function reviewQueue(content, attempts, now = Date.now(), moduleCode = null, sco
     .sort((a, b) => b.v.due - a.v.due || b.v.elapsed - a.v.elapsed);
 }
 
+// Calibration: does the model's prediction come true? Each attempt logs `pred` (the chunk's mastery, the expected
+// score, when the question was drawn) and `ret` (how fresh the memory was). Attempts on an unseen chunk carry no
+// prediction. Returns the counts, bins of predicted against actual score, the Brier score of the model and of a
+// constant guess (the overall mean), and success rates by the confidence tapped before the answer.
+const CALIBRATION_MIN = 100;
+function calibration(attempts) {
+  const xs = attempts.filter(a => movesMastery(a) && typeof a.pred === 'number' && typeof a.score === 'number');
+  const n = xs.length;
+  const mean = n ? xs.reduce((t, a) => t + a.score, 0) / n : 0;
+  const brier = n ? xs.reduce((t, a) => t + (a.pred - a.score) ** 2, 0) / n : null;
+  const base = n ? xs.reduce((t, a) => t + (mean - a.score) ** 2, 0) / n : null;
+  const bins = [0, 0.2, 0.4, 0.6, 0.8].map(lo => {
+    const b = xs.filter(a => a.pred >= lo && (a.pred < lo + 0.2 || (lo === 0.8 && a.pred <= 1)));
+    return { lo, hi: lo + 0.2, n: b.length, pred: b.length ? b.reduce((t, a) => t + a.pred, 0) / b.length : null, score: b.length ? b.reduce((t, a) => t + a.score, 0) / b.length : null };
+  });
+  const rated = attempts.filter(a => movesMastery(a) && a.conf);
+  const conf = ['sure', 'unsure', 'guess'].map(c => { const r = rated.filter(a => a.conf === c); return { conf: c, n: r.length, full: r.length ? r.filter(a => a.score >= 0.8).length / r.length : null }; });
+  return { n, mean, brier, base, bins, conf, rated: rated.length };
+}
+
 const itemGens = content => Object.fromEntries(content.items.filter(i => i.gen).map(i => [i.id, i.gen]));
 
 function targetSecs(marks) { return Math.round(marks * PARAMS.secsPerMark); }
 
-return { STAGES, ERRORS, ERROR_HINT, PARAMS, NO_MASTERY, movesMastery, replay, view, priority, refState, inScope, rank, doneToday, reviewQueue, itemGens, targetSecs };
+return { STAGES, ERRORS, ERROR_HINT, PARAMS, MEMORY_ERRORS, NO_MASTERY, movesMastery, replay, view, priority, refState, inScope, rank, doneToday, reviewQueue, CALIBRATION_MIN, calibration, itemGens, targetSecs };
 })();
 __m.store = (() => {
 // Progress and content storage: localStorage when available, plus files the user downloads and loads.
@@ -2040,6 +2094,10 @@ const score = c => {
   const w = weights(c.it), tot = w.reduce((a, b) => a + b, 0);
   return [...c.ticks].reduce((a, i) => a + (w[i] || 0), 0) / tot;
 };
+// One optional tap before the answer is shown: how sure you are. A right answer marked a guess never lengthens the
+// spacing (model.js), and Stats compares how often each rating was right.
+const CONF = [['sure', 'sure'], ['unsure', 'unsure'], ['guess', 'a guess']];
+const confHTML = c => `<p class="conf" role="group" aria-label="How sure are you? Optional">How sure? ${CONF.map(([v, l]) => `<button type="button" data-a="s-conf" data-v="${v}" aria-pressed="${c.conf === v}">${l}</button>`).join('<span class="sl">/</span>')} <span class="sm">optional, before you check</span></p>`;
 const timerText = (c, s, target) => (c.stage === 3 ? `${fmtTime(s)} of ${fmtTime(target)}` : fmtTime(s));
 const planBanner = () => (S.spec.plan ? `<p class="plan"><b>${esc(S.spec.label)}</b>: ${esc(S.spec.plan)}. <span>Set up by Stats.</span></p>` : '');
 function qline(done, res) {
@@ -2081,7 +2139,7 @@ function renderQuestion() {
   if (c.phase === 'ask') {
     if (it.type === 'numeric') {
       const steps = st === 1 ? STEPS[it.gen] || [] : [];
-      main = steps.length ? `<div class="steps"><p class="lab">Intermediate first: it shows where a slip happened.</p>${steps.map(s => `<label class="step"><span>${rich(s.label)}</span><input data-step="${s.key}" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit">${s.unit || ''}</span></label>`).join('')}</div>` : '';
+      main = confHTML(c) + (steps.length ? `<div class="steps"><p class="lab">Intermediate first: it shows where a slip happened.</p>${steps.map(s => `<label class="step"><span>${rich(s.label)}</span><input data-step="${s.key}" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit">${s.unit || ''}</span></label>`).join('')}</div>` : '');
       aside = st === 0 ? `<h2>Worked example, other numbers</h2><div class="ans"><p>${rich(Wk(it.prompt))}</p><p>${rich(Wk(it.worked))}</p></div>`
         : st === 1 && it.hint ? `<h2>Hint</h2><p>${rich(T(it.hint))}</p>` : st >= 2 ? noHelp : '';
       aside += `<p class="hd2">How it is marked</p><p class="sm">${it.sf ? `${it.sf} significant figures; a wrong number of figures costs a mark.` : 'A whole number.'} E-notation works, as in 1.23e-4.</p>`;
@@ -2092,7 +2150,7 @@ function renderQuestion() {
       aside = model + notes;
       dk = `<div class="ticket"><p class="sent">Read it, then hide it and write it.</p><button type="button" class="quiet" data-a="s-skip">skip</button><button type="button" class="start" data-a="s-hide">Hide and answer ${KC('Enter')}</button></div>`;
     } else {
-      main = `<p class="say">${it.ask === 'product' || it.ask === 'reagent' ? 'Draw it on paper.' : 'Write or draw your answer on paper.'} Then show the model answer and mark yourself point by point.</p>`;
+      main = `<p class="say">${it.ask === 'product' || it.ask === 'reagent' ? 'Draw it on paper.' : 'Write or draw your answer on paper.'} Then show the model answer and mark yourself point by point.</p>${confHTML(c)}`;
       aside = st >= 2 ? noHelp : `${st === 1 && it.hint ? `<h2>Hint</h2><p>${rich(T(it.hint))}</p>` : ''}${pointer}`;
       dk = `<div class="ticket"><p class="sent">Done it on paper?</p><button type="button" class="quiet" data-a="s-skip">skip</button><button type="button" class="start" data-a="s-reveal">Show answer ${KC('Space')}</button></div>`;
     }
@@ -2195,6 +2253,10 @@ function logAttempt(stop) {
     steps: Object.keys(c.steps || {}).length ? c.steps : undefined,
     unmatched: c.diag && !c.result?.ok && !c.diag.matches.length ? true : undefined,
     fix: S.spec.fix || undefined,
+    // For checking the scheduler (model.js calibration): what it expected, how fresh the memory was, how sure you were.
+    pred: c.pick.v?.seen ? Math.round(c.pick.v.m * 1000) / 1000 : undefined,
+    ret: c.pick.v?.seen ? Math.round(c.pick.v.R * 1000) / 1000 : undefined,
+    conf: c.conf || undefined,
   });
   S.results.push({ key: c.pick.key, score: s, marks: c.it.marks, err: errVisible ? c.err : null, stage: c.stage });
   S.ss.picks.push({ key: c.pick.key, item: c.it.id });
@@ -2279,6 +2341,10 @@ const sessionActions = {
   's-stage': el => { const c = S.cur; c.stage = +el.dataset.stage; c.showModel = c.stage === 0 && c.it.type === 'self'; c.start = Date.now(); stopTimer(); renderQuestion(); },
   's-reveal': () => { stopTimer(); S.cur.end = Date.now(); S.cur.phase = 'mark'; renderQuestion(); },
   's-hide': () => { S.cur.showModel = false; S.cur.start = Date.now(); renderQuestion(); },
+  's-conf': el => {
+    const c = S.cur; c.conf = c.conf === el.dataset.v ? null : el.dataset.v; // a second tap clears it
+    stage.querySelectorAll('[data-a="s-conf"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === c.conf)));
+  },
   's-skip': () => { stopTimer(); S.ss.skipped.add(S.cur.it.id); S.cur = null; renderSession(); },
   's-err': el => {
     const c = S.cur; c.err = el.dataset.e;
@@ -2478,7 +2544,7 @@ __m.stats = (() => {
 // Stats: the pattern findings (detect.js) with their fixes, and mastery against the run-up to each assessment.
 
 const { slipInfo } = __m.slips;
-const { PARAMS, rank } = __m.model;
+const { CALIBRATION_MIN, PARAMS, calibration, rank } = __m.model;
 const { store } = __m.store;
 const { WORD, app, asName, assessments, currentModule, detectPrefs, dock, dot, esc, findings, idOf, modOf, nameOf, nav, noContent, openMenu, pct, read, rich, say, setDetect, stage, ui, when } = __m.core;
 
@@ -2487,7 +2553,7 @@ function renderStats() {
   const F = findings(), p = detectPrefs();
   const code = ui.statsCode && modOf(ui.statsCode) ? ui.statsCode : currentModule().code;
   ui.statsCode = code;
-  stage.innerHTML = `<div class="sx">${findingsHTML(F, p)}${runupHTML(F, code)}</div>`;
+  stage.innerHTML = `<div class="sx">${findingsHTML(F, p)}${runupHTML(F, code)}${calibrationHTML()}</div>`;
   read.innerHTML = `<h2>How it decides</h2>
     <p>Nothing is looked for until the log holds <b>${p.minTotal}</b> attempts (${F.total} now). After that, each pattern compares two kinds of attempt on one chunk and needs <b>${p.minSide}</b> on each side.</p>
     <ol class="dets">${F.status.map(s => `<li class="${!F.active ? 'off' : s.count ? 'on' : ''}"><b>${esc(s.name)}</b><span class="st">${!F.active ? 'warming up' : s.count ? `${s.count} found` : 'watching'}</span><small>needs ${esc(s.needs)}</small></li>`).join('')}</ol>
@@ -2547,6 +2613,21 @@ const statsActions = {
   'st-min': el => openMenu(el, [['20', '20', 'quick, more false alarms'], ['40', '40', 'default'], ['80', '80', 'cautious'], ['200', '200', 'very cautious']], String(detectPrefs().minTotal), v => { setDetect({ minTotal: +v }); nav(); renderStats(); }),
   'st-side': el => openMenu(el, [['2', '2', 'quick, noisy'], ['3', '3', 'default'], ['4', '4', ''], ['5', '5', 'cautious']], String(detectPrefs().minSide), v => { setDetect({ minSide: +v }); nav(); renderStats(); }),
 };
+
+// Does the scheduler's prediction come true? Hidden until enough attempts carry one (see model.js calibration).
+function calibrationHTML() {
+  const C = calibration(store.progress.attempts);
+  const head = '<h2 class="sh">Is the scheduler right about you?</h2>';
+  if (C.n < CALIBRATION_MIN) {
+    return `<section class="cal">${head}<p class="sm">Each attempt now records the score the scheduler expected. Once ${CALIBRATION_MIN} attempts on chunks you had tried before have one (${C.n} so far), this compares expected with actual, and later the spacing settings can be fitted to your own record.</p></section>`;
+  }
+  const better = C.brier < C.base;
+  const confRows = C.conf.filter(r => r.n);
+  return `<section class="cal">${head}
+    <p class="sm">${C.n} attempts with a prediction. Prediction error (Brier score, lower is better): <b>${C.brier.toFixed(3)}</b>, against <b>${C.base.toFixed(3)}</b> for always guessing your average score. ${better ? 'The scheduler predicts better than that guess.' : '<b>The scheduler predicts no better than that guess</b>: its settings do not fit you yet.'}</p>
+    <table class="dat"><tr><th>expected score</th><th>attempts</th><th>mean expected</th><th>mean actual</th></tr>${C.bins.map(b => `<tr><td>${pct(b.lo)}–${pct(b.hi)}</td><td>${b.n}</td><td>${b.n ? pct(b.pred) : '–'}</td><td>${b.n ? pct(b.score) : '–'}</td></tr>`).join('')}</table>
+    ${confRows.length ? `<p class="sm">Full marks by how sure you said you were: ${confRows.map(r => `${esc(r.conf)} ${pct(r.full)} of ${r.n}`).join(' · ')}.${C.rated < 20 ? ' Too few to read much into yet.' : ''}</p>` : ''}</section>`;
+}
 
 return { renderStats, statsActions };
 })();

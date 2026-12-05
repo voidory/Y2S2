@@ -13,8 +13,10 @@ Tests (Node 20+): `npm test` from `app/`.
 ## How it works
 - `src/model.js` is the skill model and scheduler, and has no DOM code. Each chunk keeps:
   - a success estimate that fades with time since the last attempt;
-  - a memory half-life that grows with each spaced success and shrinks with each failure;
-  - a stage: worked, then guided, then independent, then timed.
+  - a memory half-life that grows with each spaced, unassisted success (more after a longer gap, less on a question done before, not at all on one marked a guess) and shrinks only with a recall or selection failure;
+  - a stage: worked, then guided, then independent, then timed; a chunk left until its memory has faded restarts one stage lower.
+
+  A success while the memory is still fresh counts for less towards mastery. Each attempt logs the score the model expected (`pred`), how fresh the memory was (`ret`) and an optional confidence tap (`conf`); Stats compares expected with actual once 100 attempts carry a prediction. Rules and reasons: `reports/spacing-review_v1_2026-12-05.md`.
 
   The next chunk is the one with the highest marks weight × (gap to the 85% target + uncertainty) × how overdue it is × a boost for a repeated error. Triage answers are stored with `kind: "triage"` and never move mastery.
 - `src/gen.js` generates fresh numbers for computation items and computes the answers. It also applies the CM2041 rule that wrong significant figures cost 1 mark.

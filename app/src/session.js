@@ -52,6 +52,10 @@ const score = c => {
   const w = weights(c.it), tot = w.reduce((a, b) => a + b, 0);
   return [...c.ticks].reduce((a, i) => a + (w[i] || 0), 0) / tot;
 };
+// One optional tap before the answer is shown: how sure you are. A right answer marked a guess never lengthens the
+// spacing (model.js), and Stats compares how often each rating was right.
+const CONF = [['sure', 'sure'], ['unsure', 'unsure'], ['guess', 'a guess']];
+const confHTML = c => `<p class="conf" role="group" aria-label="How sure are you? Optional">How sure? ${CONF.map(([v, l]) => `<button type="button" data-a="s-conf" data-v="${v}" aria-pressed="${c.conf === v}">${l}</button>`).join('<span class="sl">/</span>')} <span class="sm">optional, before you check</span></p>`;
 const timerText = (c, s, target) => (c.stage === 3 ? `${fmtTime(s)} of ${fmtTime(target)}` : fmtTime(s));
 const planBanner = () => (S.spec.plan ? `<p class="plan"><b>${esc(S.spec.label)}</b>: ${esc(S.spec.plan)}. <span>Set up by Stats.</span></p>` : '');
 function qline(done, res) {
@@ -93,7 +97,7 @@ function renderQuestion() {
   if (c.phase === 'ask') {
     if (it.type === 'numeric') {
       const steps = st === 1 ? STEPS[it.gen] || [] : [];
-      main = steps.length ? `<div class="steps"><p class="lab">Intermediate first: it shows where a slip happened.</p>${steps.map(s => `<label class="step"><span>${rich(s.label)}</span><input data-step="${s.key}" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit">${s.unit || ''}</span></label>`).join('')}</div>` : '';
+      main = confHTML(c) + (steps.length ? `<div class="steps"><p class="lab">Intermediate first: it shows where a slip happened.</p>${steps.map(s => `<label class="step"><span>${rich(s.label)}</span><input data-step="${s.key}" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit">${s.unit || ''}</span></label>`).join('')}</div>` : '');
       aside = st === 0 ? `<h2>Worked example, other numbers</h2><div class="ans"><p>${rich(Wk(it.prompt))}</p><p>${rich(Wk(it.worked))}</p></div>`
         : st === 1 && it.hint ? `<h2>Hint</h2><p>${rich(T(it.hint))}</p>` : st >= 2 ? noHelp : '';
       aside += `<p class="hd2">How it is marked</p><p class="sm">${it.sf ? `${it.sf} significant figures; a wrong number of figures costs a mark.` : 'A whole number.'} E-notation works, as in 1.23e-4.</p>`;
@@ -104,7 +108,7 @@ function renderQuestion() {
       aside = model + notes;
       dk = `<div class="ticket"><p class="sent">Read it, then hide it and write it.</p><button type="button" class="quiet" data-a="s-skip">skip</button><button type="button" class="start" data-a="s-hide">Hide and answer ${KC('Enter')}</button></div>`;
     } else {
-      main = `<p class="say">${it.ask === 'product' || it.ask === 'reagent' ? 'Draw it on paper.' : 'Write or draw your answer on paper.'} Then show the model answer and mark yourself point by point.</p>`;
+      main = `<p class="say">${it.ask === 'product' || it.ask === 'reagent' ? 'Draw it on paper.' : 'Write or draw your answer on paper.'} Then show the model answer and mark yourself point by point.</p>${confHTML(c)}`;
       aside = st >= 2 ? noHelp : `${st === 1 && it.hint ? `<h2>Hint</h2><p>${rich(T(it.hint))}</p>` : ''}${pointer}`;
       dk = `<div class="ticket"><p class="sent">Done it on paper?</p><button type="button" class="quiet" data-a="s-skip">skip</button><button type="button" class="start" data-a="s-reveal">Show answer ${KC('Space')}</button></div>`;
     }
@@ -207,6 +211,10 @@ function logAttempt(stop) {
     steps: Object.keys(c.steps || {}).length ? c.steps : undefined,
     unmatched: c.diag && !c.result?.ok && !c.diag.matches.length ? true : undefined,
     fix: S.spec.fix || undefined,
+    // For checking the scheduler (model.js calibration): what it expected, how fresh the memory was, how sure you were.
+    pred: c.pick.v?.seen ? Math.round(c.pick.v.m * 1000) / 1000 : undefined,
+    ret: c.pick.v?.seen ? Math.round(c.pick.v.R * 1000) / 1000 : undefined,
+    conf: c.conf || undefined,
   });
   S.results.push({ key: c.pick.key, score: s, marks: c.it.marks, err: errVisible ? c.err : null, stage: c.stage });
   S.ss.picks.push({ key: c.pick.key, item: c.it.id });
@@ -291,6 +299,10 @@ export const sessionActions = {
   's-stage': el => { const c = S.cur; c.stage = +el.dataset.stage; c.showModel = c.stage === 0 && c.it.type === 'self'; c.start = Date.now(); stopTimer(); renderQuestion(); },
   's-reveal': () => { stopTimer(); S.cur.end = Date.now(); S.cur.phase = 'mark'; renderQuestion(); },
   's-hide': () => { S.cur.showModel = false; S.cur.start = Date.now(); renderQuestion(); },
+  's-conf': el => {
+    const c = S.cur; c.conf = c.conf === el.dataset.v ? null : el.dataset.v; // a second tap clears it
+    stage.querySelectorAll('[data-a="s-conf"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === c.conf)));
+  },
   's-skip': () => { stopTimer(); S.ss.skipped.add(S.cur.it.id); S.cur = null; renderSession(); },
   's-err': el => {
     const c = S.cur; c.err = el.dataset.e;
