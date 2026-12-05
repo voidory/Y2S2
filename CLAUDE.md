@@ -65,3 +65,7 @@ Many PDFs are scans or structure images (`text` column). Render pages with `pdft
 6. Diagnosis of the earlier failure (user's): fluency was not built concretely or measured. So every skill is tracked, and a scheduler picks the next work from estimated skill level × marks.
 7. Merge to main: hold off.
 8. Blind audit of held-out papers: yes, tags and marks only.
+
+## Decisions (5 Dec 2026)
+9. CM2031 UI direction locked: Atlas (round 4; `app/prototypes/round4/atlas/`), including the routes view. Port it when the app work resumes.
+10. CM2041: Forms prototype (round 5; `app/prototypes/round5/forms/`, report `reports/design-round5_v1_2026-12-05.md`) is under review: conditions-first families, triage by situation sentence, subgoal-labelled derivation ladders.
