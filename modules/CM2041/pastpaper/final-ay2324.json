@@ -1,0 +1,301 @@
+{
+ "paper": "final AY23/24",
+ "source": "AY23 24 Soln.pdf (question paper with tutor solutions); Q1-2 typed, Q3-5 handwritten",
+ "questions": {
+  "3": "<p>For the overall reaction $\\mathrm{2\\,NO + O_2 \\xrightarrow{k} 2\\,NO_2}$ the rate was measured at one temperature:</p><table class=\\\"dat\\\"><tr><th>run</th><th>[NO] / M</th><th>[O<sub>2</sub>] / M</th><th>rate / M s<sup>−1</sup></th></tr><tr><td>1</td><td>0.045</td><td>0.045</td><td>1.2 × 10<sup>−3</sup></td></tr><tr><td>2</td><td>0.045</td><td>0.090</td><td>2.4 × 10<sup>−3</sup></td></tr><tr><td>3</td><td>0.090</td><td>0.090</td><td>9.6 × 10<sup>−3</sup></td></tr></table>",
+  "4": "<p>Species A is an ion (a charge). Species B, C and D are each either an ion or a polar molecule (a dipole). The figure shows the potential energy $V$ against the centre-to-centre distance $r$ for (i) A and B, (ii) B and C, (iii) C and D; $a$, $b$, $c$ and $d$ are arbitrary units. The appendix gives how $V$ depends on $r$ for each kind of interaction.</p><figure class=\"fig\"><svg viewBox=\"0 0 520 170\" width=\"760\" role=\"img\" aria-label=\"Three curves of V against r, each negative and rising towards zero; arbitrary units a on r and b, c, d on V\"><path d=\"M22 24H160.0M22 24V151.2\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M52 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M82 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M112 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M142 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 36H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 48H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 60H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 72H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 84H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 96H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 108H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 120H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 132H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 144H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"47\" y=\"20\" font-size=\"8\">a</text><text x=\"77\" y=\"20\" font-size=\"8\">2a</text><text x=\"107\" y=\"20\" font-size=\"8\">3a</text><text x=\"137\" y=\"20\" font-size=\"8\">4a</text><text x=\"0\" y=\"51\" font-size=\"7\">−2b</text><text x=\"0\" y=\"75\" font-size=\"7\">−4b</text><text x=\"0\" y=\"99\" font-size=\"7\">−6b</text><text x=\"0\" y=\"123\" font-size=\"7\">−8b</text><text x=\"0\" y=\"147\" font-size=\"7\">−10b</text><path d=\"M44.8 150.3 L45.4 147.1 L46.0 144.0 L46.6 141.1 L47.2 138.3 L47.8 135.6 L48.4 133.1 L49.0 130.7 L49.6 128.3 L50.2 126.1 L50.8 124.0 L51.4 122.0 L52.0 120.0 L52.6 118.1 L53.2 116.3 L53.8 114.6 L54.4 112.9 L55.0 111.3 L55.6 109.7 L56.2 108.2 L56.8 106.8 L57.4 105.4 L58.0 104.0 L58.6 102.7 L59.2 101.4 L59.8 100.2 L60.4 99.0 L61.0 97.8 L61.6 96.7 L62.2 95.6 L62.8 94.6 L63.4 93.6 L64.0 92.6 L64.6 91.6 L65.2 90.7 L65.8 89.8 L66.4 88.9 L67.0 88.0 L67.6 87.2 L68.2 86.3 L68.8 85.5 L69.4 84.8 L70.0 84.0 L70.6 83.3 L71.2 82.5 L71.8 81.8 L72.4 81.1 L73.0 80.5 L73.6 79.8 L74.2 79.2 L74.8 78.5 L75.4 77.9 L76.0 77.3 L76.6 76.7 L77.2 76.2 L77.8 75.6 L78.4 75.1 L79.0 74.5 L79.6 74.0 L80.2 73.5 L80.8 73.0 L81.4 72.5 L82.0 72.0 L82.6 71.5 L83.2 71.1 L83.8 70.6 L84.4 70.2 L85.0 69.7 L85.6 69.3 L86.2 68.9 L86.8 68.4 L87.4 68.0 L88.0 67.6 L88.6 67.2 L89.2 66.9 L89.8 66.5 L90.4 66.1 L91.0 65.7 L91.6 65.4 L92.2 65.0 L92.8 64.7 L93.4 64.3 L94.0 64.0 L94.6 63.7 L95.2 63.3 L95.8 63.0 L96.4 62.7 L97.0 62.4 L97.6 62.1 L98.2 61.8 L98.8 61.5 L99.4 61.2 L100.0 60.9 L100.6 60.6 L101.2 60.4 L101.8 60.1 L102.4 59.8 L103.0 59.6 L103.6 59.3 L104.2 59.0 L104.8 58.8 L105.4 58.5 L106.0 58.3 L106.6 58.0 L107.2 57.8 L107.8 57.6 L108.4 57.3 L109.0 57.1 L109.6 56.9 L110.2 56.7 L110.8 56.4 L111.4 56.2 L112.0 56.0 L112.6 55.8 L113.2 55.6 L113.8 55.4 L114.4 55.2 L115.0 55.0 L115.6 54.8 L116.2 54.6 L116.8 54.4 L117.4 54.2 L118.0 54.0 L118.6 53.8 L119.2 53.6 L119.8 53.4 L120.4 53.3 L121.0 53.1 L121.6 52.9 L122.2 52.7 L122.8 52.6 L123.4 52.4 L124.0 52.2 L124.6 52.1 L125.2 51.9 L125.8 51.7 L126.4 51.6 L127.0 51.4 L127.6 51.3 L128.2 51.1 L128.8 51.0 L129.4 50.8 L130.0 50.7 L130.6 50.5 L131.2 50.4 L131.8 50.2 L132.4 50.1 L133.0 49.9 L133.6 49.8 L134.2 49.7 L134.8 49.5 L135.4 49.4 L136.0 49.3 L136.6 49.1 L137.2 49.0 L137.8 48.9 L138.4 48.7 L139.0 48.6 L139.6 48.5 L140.2 48.4 L140.8 48.2 L141.4 48.1 L142.0 48.0 L142.6 47.9 L143.2 47.8 L143.8 47.6 L144.4 47.5 L145.0 47.4 L145.6 47.3 L146.2 47.2 L146.8 47.1 L147.4 47.0 L148.0 46.9 L148.6 46.7 L149.2 46.6 L149.8 46.5 L150.4 46.4 L151.0 46.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"0\" y=\"10\" font-size=\"9\" font-weight=\"600\">(i) A and B</text><path d=\"M197 24H335.0M197 24V151.2\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M227 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M257 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M287 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M317 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 36H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 48H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 60H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 72H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 84H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 96H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 108H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 120H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 132H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 144H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"222\" y=\"20\" font-size=\"8\">a</text><text x=\"252\" y=\"20\" font-size=\"8\">2a</text><text x=\"282\" y=\"20\" font-size=\"8\">3a</text><text x=\"312\" y=\"20\" font-size=\"8\">4a</text><text x=\"175\" y=\"51\" font-size=\"7\">−2c</text><text x=\"175\" y=\"75\" font-size=\"7\">−4c</text><text x=\"175\" y=\"99\" font-size=\"7\">−6c</text><text x=\"175\" y=\"123\" font-size=\"7\">−8c</text><text x=\"175\" y=\"147\" font-size=\"7\">−10c</text><path d=\"M223.4 148.0 L224.0 142.5 L224.6 137.4 L225.2 132.6 L225.8 128.2 L226.4 124.0 L227.0 120.0 L227.6 116.3 L228.2 112.8 L228.8 109.4 L229.4 106.3 L230.0 103.3 L230.6 100.5 L231.2 97.9 L231.8 95.3 L232.4 92.9 L233.0 90.7 L233.6 88.5 L234.2 86.4 L234.8 84.5 L235.4 82.6 L236.0 80.8 L236.6 79.1 L237.2 77.5 L237.8 75.9 L238.4 74.4 L239.0 73.0 L239.6 71.6 L240.2 70.3 L240.8 69.0 L241.4 67.8 L242.0 66.7 L242.6 65.6 L243.2 64.5 L243.8 63.4 L244.4 62.5 L245.0 61.5 L245.6 60.6 L246.2 59.7 L246.8 58.8 L247.4 58.0 L248.0 57.2 L248.6 56.4 L249.2 55.7 L249.8 55.0 L250.4 54.3 L251.0 53.6 L251.6 53.0 L252.2 52.4 L252.8 51.7 L253.4 51.2 L254.0 50.6 L254.6 50.0 L255.2 49.5 L255.8 49.0 L256.4 48.5 L257.0 48.0 L257.6 47.5 L258.2 47.1 L258.8 46.6 L259.4 46.2 L260.0 45.8 L260.6 45.4 L261.2 45.0 L261.8 44.6 L262.4 44.2 L263.0 43.8 L263.6 43.5 L264.2 43.1 L264.8 42.8 L265.4 42.5 L266.0 42.1 L266.6 41.8 L267.2 41.5 L267.8 41.2 L268.4 40.9 L269.0 40.7 L269.6 40.4 L270.2 40.1 L270.8 39.9 L271.4 39.6 L272.0 39.4 L272.6 39.1 L273.2 38.9 L273.8 38.6 L274.4 38.4 L275.0 38.2 L275.6 38.0 L276.2 37.8 L276.8 37.6 L277.4 37.4 L278.0 37.2 L278.6 37.0 L279.2 36.8 L279.8 36.6 L280.4 36.4 L281.0 36.2 L281.6 36.1 L282.2 35.9 L282.8 35.7 L283.4 35.6 L284.0 35.4 L284.6 35.3 L285.2 35.1 L285.8 35.0 L286.4 34.8 L287.0 34.7 L287.6 34.5 L288.2 34.4 L288.8 34.3 L289.4 34.1 L290.0 34.0 L290.6 33.9 L291.2 33.7 L291.8 33.6 L292.4 33.5 L293.0 33.4 L293.6 33.3 L294.2 33.1 L294.8 33.0 L295.4 32.9 L296.0 32.8 L296.6 32.7 L297.2 32.6 L297.8 32.5 L298.4 32.4 L299.0 32.3 L299.6 32.2 L300.2 32.1 L300.8 32.0 L301.4 31.9 L302.0 31.8 L302.6 31.7 L303.2 31.7 L303.8 31.6 L304.4 31.5 L305.0 31.4 L305.6 31.3 L306.2 31.2 L306.8 31.2 L307.4 31.1 L308.0 31.0 L308.6 30.9 L309.2 30.9 L309.8 30.8 L310.4 30.7 L311.0 30.6 L311.6 30.6 L312.2 30.5 L312.8 30.4 L313.4 30.4 L314.0 30.3 L314.6 30.2 L315.2 30.2 L315.8 30.1 L316.4 30.1 L317.0 30.0 L317.6 29.9 L318.2 29.9 L318.8 29.8 L319.4 29.8 L320.0 29.7 L320.6 29.7 L321.2 29.6 L321.8 29.5 L322.4 29.5 L323.0 29.4 L323.6 29.4 L324.2 29.3 L324.8 29.3 L325.4 29.2 L326.0 29.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"175\" y=\"10\" font-size=\"9\" font-weight=\"600\">(ii) B and C</text><path d=\"M372 24H510.0M372 24V151.2\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M402 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M432 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M462 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M492 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 36H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 48H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 60H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 72H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 84H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 96H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 108H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 120H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 132H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 144H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"397\" y=\"20\" font-size=\"8\">a</text><text x=\"427\" y=\"20\" font-size=\"8\">2a</text><text x=\"457\" y=\"20\" font-size=\"8\">3a</text><text x=\"487\" y=\"20\" font-size=\"8\">4a</text><text x=\"350\" y=\"51\" font-size=\"7\">−2d</text><text x=\"350\" y=\"75\" font-size=\"7\">−4d</text><text x=\"350\" y=\"99\" font-size=\"7\">−6d</text><text x=\"350\" y=\"123\" font-size=\"7\">−8d</text><text x=\"350\" y=\"147\" font-size=\"7\">−10d</text><path d=\"M399.6 147.3 L400.2 139.6 L400.8 132.5 L401.4 126.0 L402.0 120.0 L402.6 114.5 L403.2 109.3 L403.8 104.6 L404.4 100.2 L405.0 96.1 L405.6 92.3 L406.2 88.8 L406.8 85.5 L407.4 82.4 L408.0 79.6 L408.6 76.9 L409.2 74.4 L409.8 72.0 L410.4 69.8 L411.0 67.7 L411.6 65.7 L412.2 63.9 L412.8 62.2 L413.4 60.5 L414.0 59.0 L414.6 57.5 L415.2 56.2 L415.8 54.8 L416.4 53.6 L417.0 52.4 L417.6 51.3 L418.2 50.3 L418.8 49.3 L419.4 48.3 L420.0 47.4 L420.6 46.6 L421.2 45.8 L421.8 45.0 L422.4 44.2 L423.0 43.5 L423.6 42.9 L424.2 42.2 L424.8 41.6 L425.4 41.0 L426.0 40.5 L426.6 39.9 L427.2 39.4 L427.8 38.9 L428.4 38.4 L429.0 38.0 L429.6 37.6 L430.2 37.1 L430.8 36.7 L431.4 36.4 L432.0 36.0 L432.6 35.6 L433.2 35.3 L433.8 35.0 L434.4 34.7 L435.0 34.4 L435.6 34.1 L436.2 33.8 L436.8 33.5 L437.4 33.3 L438.0 33.0 L438.6 32.8 L439.2 32.5 L439.8 32.3 L440.4 32.1 L441.0 31.9 L441.6 31.7 L442.2 31.5 L442.8 31.3 L443.4 31.1 L444.0 30.9 L444.6 30.8 L445.2 30.6 L445.8 30.4 L446.4 30.3 L447.0 30.1 L447.6 30.0 L448.2 29.9 L448.8 29.7 L449.4 29.6 L450.0 29.5 L450.6 29.3 L451.2 29.2 L451.8 29.1 L452.4 29.0 L453.0 28.9 L453.6 28.8 L454.2 28.7 L454.8 28.6 L455.4 28.5 L456.0 28.4 L456.6 28.3 L457.2 28.2 L457.8 28.1 L458.4 28.0 L459.0 27.9 L459.6 27.9 L460.2 27.8 L460.8 27.7 L461.4 27.6 L462.0 27.6 L462.6 27.5 L463.2 27.4 L463.8 27.4 L464.4 27.3 L465.0 27.2 L465.6 27.2 L466.2 27.1 L466.8 27.0 L467.4 27.0 L468.0 26.9 L468.6 26.9 L469.2 26.8 L469.8 26.8 L470.4 26.7 L471.0 26.7 L471.6 26.6 L472.2 26.6 L472.8 26.5 L473.4 26.5 L474.0 26.4 L474.6 26.4 L475.2 26.4 L475.8 26.3 L476.4 26.3 L477.0 26.2 L477.6 26.2 L478.2 26.2 L478.8 26.1 L479.4 26.1 L480.0 26.1 L480.6 26.0 L481.2 26.0 L481.8 26.0 L482.4 25.9 L483.0 25.9 L483.6 25.9 L484.2 25.8 L484.8 25.8 L485.4 25.8 L486.0 25.7 L486.6 25.7 L487.2 25.7 L487.8 25.7 L488.4 25.6 L489.0 25.6 L489.6 25.6 L490.2 25.6 L490.8 25.5 L491.4 25.5 L492.0 25.5 L492.6 25.5 L493.2 25.5 L493.8 25.4 L494.4 25.4 L495.0 25.4 L495.6 25.4 L496.2 25.4 L496.8 25.3 L497.4 25.3 L498.0 25.3 L498.6 25.3 L499.2 25.3 L499.8 25.2 L500.4 25.2 L501.0 25.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"10\" font-size=\"9\" font-weight=\"600\">(iii) C and D</text></svg><figcaption class=\"sm\">Redrawn from Figure 1: read the values at r = a and 2a from the grid.</figcaption></figure>"
+ },
+ "items": {
+  "1a": {
+   "prompt": "For a van der Waals gas, $\\left(P + \\dfrac{an^2}{V^2}\\right)(V - nb) = nRT$, find the expression for the compressibility factor $Z$. Discuss the conditions on the intermolecular forces (attractive against repulsive) that lead to $Z > 1$ and $Z < 1$.",
+   "answer": "<p><b>1. Solve for $P$</b> (molar form): $P = \\dfrac{RT}{V_\\mathrm{m} - b} - \\dfrac{a}{V_\\mathrm{m}^2}$.</p><p><b>2. Form $Z$:</b> $$Z = \\frac{PV_\\mathrm{m}}{RT} = \\frac{1}{1 - b/V_\\mathrm{m}} - \\frac{a}{RTV_\\mathrm{m}}$$</p><p><b>3. Expand</b> $\\dfrac{1}{1 - b/V_\\mathrm{m}} = 1 + \\dfrac{b}{V_\\mathrm{m}} + \\left(\\dfrac{b}{V_\\mathrm{m}}\\right)^2 + \\cdots$: $$Z = 1 + \\left(b - \\frac{a}{RT}\\right)\\frac{1}{V_\\mathrm{m}} + b^2\\left(\\frac{1}{V_\\mathrm{m}}\\right)^2 + \\cdots$$</p><p><b>4. Conditions.</b> Every term after the second is positive, so $Z < 1$ only if $\\dfrac{a}{RTV_\\mathrm{m}} > \\dfrac{b}{V_\\mathrm{m}} + \\left(\\dfrac{b}{V_\\mathrm{m}}\\right)^2 + \\cdots$. Keeping only the $1/V_\\mathrm{m}$ term: $Z < 1$ when $a/RT > b$, and $Z > 1$ when $a/RT < b$.</p><p><b>5. Meaning.</b> $a$ measures attraction and $b$ the molecules' own volume (short-range repulsion). $Z < 1$ when attractive forces dominate; $Z > 1$ when size effects, the repulsions, dominate.</p>",
+   "rubric": [
+    [
+     "$P = RT/(V_\\mathrm{m} - b) - a/V_\\mathrm{m}^2$",
+     2
+    ],
+    [
+     "$Z = 1/(1 - b/V_\\mathrm{m}) - a/(RTV_\\mathrm{m})$",
+     3
+    ],
+    [
+     "Expansion: $Z = 1 + (b - a/RT)/V_\\mathrm{m} + b^2/V_\\mathrm{m}^2 + \\cdots$",
+     4
+    ],
+    [
+     "$Z < 1$ when $a/RT > b$; $Z > 1$ when $a/RT < b$",
+     3
+    ],
+    [
+     "Attraction dominates for $Z < 1$; repulsion (size) for $Z > 1$",
+     3
+    ]
+   ],
+   "check": null
+  },
+  "1b": {
+   "prompt": "Two iron blocks, each of mass 1.00 kg, one at 100 °C and the other at 0 °C, are placed in contact in an isolated container. The specific heat capacity of iron is $0.385\\un{J\\,K^{-1}\\,g^{-1}}$ (the paper says copper; see the note). Calculate $\\Delta H$ and $\\Delta S_\\text{tot}$ of the heat transfer.",
+   "answer": "<p><b>Enthalpy.</b> The container is isolated: no heat crosses its wall, so $\\Delta H = 0$ for the whole system.</p><p><b>Final temperature.</b> Equal masses and heat capacities, so both end at 50 °C (323.15 K). The heat passing from hot to cold is $mc_s\\Delta T = 1000 \\times 0.385 \\times 50 = 1.93\\times10^4\\un{J}$ (19.3 kJ).</p><p><b>Entropy of each block</b> (heating at constant pressure): $$\\Delta S_\\text{hot} = mc_s\\ln\\frac{323.15}{373.15} = -55.4\\un{J\\,K^{-1}}$$ $$\\Delta S_\\text{cold} = mc_s\\ln\\frac{323.15}{273.15} = +64.7\\un{J\\,K^{-1}}$$</p><p><b>Total:</b> $\\Delta S_\\text{tot} = \\mathbf{+9.3\\un{J\\,K^{-1}}}$ (no exchange with the surroundings; positive, so spontaneous).</p>",
+   "rubric": [
+    [
+     "$\\Delta H = 0$ (isolated)",
+     2
+    ],
+    [
+     "Both reach 50 °C",
+     2
+    ],
+    [
+     "$\\Delta S_\\text{hot} = -55.4\\un{J\\,K^{-1}}$",
+     2
+    ],
+    [
+     "$\\Delta S_\\text{cold} = +64.7\\un{J\\,K^{-1}}$",
+     2
+    ],
+    [
+     "$\\Delta S_\\text{tot} = +9.3\\un{J\\,K^{-1}}$",
+     2
+    ]
+   ],
+   "check": "The paper gives the heat capacity 'of copper' for iron blocks: a slip in the question. The solution's 358 J for the heat transferred should be $1.93\\times10^4\\un{J}$; its entropies are right."
+  },
+  "2a": {
+   "prompt": "A perfect gas in a cylinder is divided by a frictionless adiabatic piston into sections A and B; every change in B is isothermal. Each section holds 2.00 mol; initially $T_A = T_B = 300\\un{K}$ and $V_A = V_B = 2.00\\un{dm^3}$. Heat is supplied to A and the piston moves reversibly until $V_B = 1.00\\un{dm^3}$. Calculate $\\Delta S_A$ and $\\Delta S_B$. (The paper gives no $C_{V,\\mathrm{m}}$; the solution uses $\\tfrac32R$, a monatomic gas.)",
+   "answer": "<p><b>1. Final state of B.</b> Isothermal and its volume halves, so $p_{B,f} = 2p_{B,i}$.</p><p><b>2. Final state of A.</b> The piston keeps the pressures equal: $p_{A,f} = 2p_{A,i}$. The total volume is fixed, so $V_{A,f} = 3.00\\un{dm^3}$. $$\\frac{T_{A,f}}{T_{A,i}} = \\frac{p_{A,f}V_{A,f}}{p_{A,i}V_{A,i}} = 2 \\times 1.5 = 3.00 \\;\\Rightarrow\\; T_{A,f} = 900\\un{K}$$</p><p><b>3. $\\Delta S_A$</b> (heat, then expand): $$\\Delta S_A = nC_{V,\\mathrm{m}}\\ln\\frac{T_{A,f}}{T_{A,i}} + nR\\ln\\frac{V_{A,f}}{V_{A,i}} = 2(12.47)\\ln 3 + 2(8.314)\\ln 1.5 = 27.4 + 6.7 = \\mathbf{+34.1\\un{J\\,K^{-1}}}$$</p><p><b>4. $\\Delta S_B$</b> (isothermal compression): $\\Delta S_B = nR\\ln\\dfrac{V_{B,f}}{V_{B,i}} = 2(8.314)\\ln 0.5 = \\mathbf{-11.5\\un{J\\,K^{-1}}}$.</p>",
+   "rubric": [
+    [
+     "B isothermal, volume halved: $p_B$ doubles",
+     2
+    ],
+    [
+     "Equal pressures; $V_{A,f} = 3.00\\un{dm^3}$",
+     3
+    ],
+    [
+     "$T_{A,f} = 900\\un{K}$",
+     3
+    ],
+    [
+     "$\\Delta S_A = nC_{V,\\mathrm{m}}\\ln 3 + nR\\ln 1.5 = +34.1\\un{J\\,K^{-1}}$",
+     4
+    ],
+    [
+     "$\\Delta S_B = nR\\ln 0.5 = -11.5\\un{J\\,K^{-1}}$",
+     3
+    ]
+   ],
+   "check": "The paper does not state $C_{V,\\mathrm{m}}$. The solution's 34.1 J/K needs $C_{V,\\mathrm{m}} = \\tfrac32R$; with $C_{V,\\mathrm{m}} = 20.8\\un{J\\,K^{-1}\\,mol^{-1}}$ (as in the Atkins version of this problem) $\\Delta S_A = 52.4\\un{J\\,K^{-1}}$."
+  },
+  "2b": {
+   "prompt": "The enthalpy of vaporization of methanol is $35.27\\un{kJ\\,mol^{-1}}$ at its normal boiling point, 64.1 °C. Calculate the entropy of vaporization at this temperature and the entropy change of the surroundings.",
+   "answer": "<p><b>Reversible:</b> at the normal boiling point liquid and vapour are in equilibrium, so the transition is reversible and $q_\\text{rev} = \\Delta_\\text{vap}H$.</p><p>$$\\Delta_\\text{vap}S = \\frac{\\Delta_\\text{vap}H}{T_b} = \\frac{35270}{337.25} = \\mathbf{+104.6\\un{J\\,K^{-1}\\,mol^{-1}}}$$</p><p><b>Surroundings</b> give up the same heat at the same temperature: $\\Delta S_\\text{sur} = \\mathbf{-104.6\\un{J\\,K^{-1}\\,mol^{-1}}}$, so $\\Delta S_\\text{tot} = 0$ (equilibrium).</p>",
+   "rubric": [
+    [
+     "Reversible at $T_b$, $q_\\text{rev} = \\Delta_\\text{vap}H$",
+     3
+    ],
+    [
+     "$T_b = 337.25\\un{K}$; $\\Delta_\\text{vap}S = +104.6\\un{J\\,K^{-1}\\,mol^{-1}}$",
+     4
+    ],
+    [
+     "$\\Delta S_\\text{sur} = -104.6\\un{J\\,K^{-1}\\,mol^{-1}}$",
+     3
+    ]
+   ],
+   "check": null
+  },
+  "3a": {
+   "prompt": "What is the rate law for the reaction? Explain by comparing the runs.",
+   "answer": "<p>Write rate $= k\\conc{NO}^x\\conc{O_2}^y$.</p><p><b>Runs 1 → 2:</b> $\\conc{O_2}$ doubles at fixed $\\conc{NO}$ and the rate doubles, so $y = 1$.</p><p><b>Runs 2 → 3:</b> $\\conc{NO}$ doubles at fixed $\\conc{O_2}$ and the rate quadruples, so $x = 2$.</p><p>$$\\text{rate} = k\\conc{NO}^2\\conc{O_2}$$</p>",
+   "rubric": [
+    [
+     "Runs 1, 2: rate doubles with $\\conc{O_2}$, so first order in O<sub>2</sub>",
+     2
+    ],
+    [
+     "Runs 2, 3: rate ×4 with $\\conc{NO}$, so second order in NO; rate $= k\\conc{NO}^2\\conc{O_2}$",
+     2
+    ]
+   ],
+   "check": null
+  },
+  "3b": {
+   "prompt": "The reaction goes by $$\\begin{aligned} &\\mathrm{2\\,NO \\rightleftharpoons N_2O_2} && k_1,\\ k_{-1}\\\\ &\\mathrm{N_2O_2 + O_2 \\to 2\\,NO_2} && k_2 \\end{aligned}$$ where N<sub>2</sub>O<sub>2</sub> is an intermediate. Obtain the rate in terms of $k_1$, $k_{-1}$, $k_2$, $\\conc{NO}$ and $\\conc{O_2}$.",
+   "answer": "<p><b>Rate from the last step:</b> rate $= -\\dfrac{\\dd\\conc{O_2}}{\\dd t} = k_2\\conc{N_2O_2}\\conc{O_2}$.</p><p><b>Steady state on N<sub>2</sub>O<sub>2</sub>:</b> $$\\frac{\\dd\\conc{N_2O_2}}{\\dd t} = k_1\\conc{NO}^2 - k_{-1}\\conc{N_2O_2} - k_2\\conc{N_2O_2}\\conc{O_2} = 0 \\;\\Rightarrow\\; \\conc{N_2O_2} = \\frac{k_1\\conc{NO}^2}{k_{-1} + k_2\\conc{O_2}}$$</p><p><b>Substitute:</b> $$\\text{rate} = \\frac{k_1k_2\\conc{NO}^2\\conc{O_2}}{k_{-1} + k_2\\conc{O_2}}$$</p>",
+   "rubric": [
+    [
+     "Rate $= k_2\\conc{N_2O_2}\\conc{O_2}$",
+     1
+    ],
+    [
+     "Steady state on N<sub>2</sub>O<sub>2</sub> with all three terms",
+     2
+    ],
+    [
+     "$\\conc{N_2O_2} = k_1\\conc{NO}^2/(k_{-1} + k_2\\conc{O_2})$",
+     1
+    ],
+    [
+     "Rate $= k_1k_2\\conc{NO}^2\\conc{O_2}/(k_{-1} + k_2\\conc{O_2})$",
+     2
+    ]
+   ],
+   "check": null
+  },
+  "3c": {
+   "prompt": "For the mechanism $\\mathrm{2\\,NO \\rightleftharpoons N_2O_2}$ ($k_1$, $k_{-1}$), $\\mathrm{N_2O_2 + O_2 \\to 2\\,NO_2}$ ($k_2$), the steady-state rate is $k_1k_2\\conc{NO}^2\\conc{O_2}/(k_{-1} + k_2\\conc{O_2})$. Under what condition does it follow the rate law rate $= k\\conc{NO}^2\\conc{O_2}$?",
+   "answer": "<p>When $k_{-1} \\gg k_2\\conc{O_2}$ (the dimer falls apart much faster than it reacts): rate $= \\dfrac{k_1k_2}{k_{-1}}\\conc{NO}^2\\conc{O_2}$, the observed law with $k = k_1k_2/k_{-1}$.</p>",
+   "rubric": [
+    [
+     "$k_{-1} \\gg k_2\\conc{O_2}$",
+     1
+    ],
+    [
+     "Rate $= (k_1k_2/k_{-1})\\conc{NO}^2\\conc{O_2}$, so $k = k_1k_2/k_{-1}$",
+     1
+    ]
+   ],
+   "check": null
+  },
+  "3d": {
+   "prompt": "With rate $= k\\conc{NO}^2\\conc{O_2}$, the half-life of NO is 80 min when $\\conc{NO}_0 = 2\\conc{O_2}_0 = a$. What is the half-life of NO when $\\conc{NO}_0 = 2\\conc{O_2}_0 = 2a$? You may use $\\int x^n\\,\\dd x = \\frac{1}{n+1}x^{n+1}$.",
+   "answer": "<p><b>1. One variable.</b> Two NO are used per O<sub>2</sub>, and $\\conc{NO}_0 = 2\\conc{O_2}_0$, so $\\conc{O_2} = \\tfrac12\\conc{NO}$ at all times.</p><p><b>2. Rate in NO:</b> rate $= -\\tfrac12\\dfrac{\\dd\\conc{NO}}{\\dd t} = k\\conc{NO}^2\\conc{O_2} = \\tfrac12k\\conc{NO}^3$, so $-\\dfrac{\\dd\\conc{NO}}{\\dd t} = k\\conc{NO}^3$.</p><p><b>3. Integrate:</b> $\\displaystyle\\int_{\\conc{NO}_0}^{\\conc{NO}} \\conc{NO}^{-3}\\,\\dd\\conc{NO} = -\\int_0^t k\\,\\dd t$ gives $\\tfrac12\\left(\\conc{NO}^{-2} - \\conc{NO}_0^{-2}\\right) = kt$.</p><p><b>4. Half-life:</b> put $\\conc{NO} = \\tfrac12\\conc{NO}_0$: $\\tfrac12(4 - 1)\\conc{NO}_0^{-2} = kt_{1/2}$, so $t_{1/2} = \\dfrac{3}{2k\\conc{NO}_0^2}$.</p><p><b>5. Scale:</b> $t_{1/2} \\propto \\conc{NO}_0^{-2}$; doubling $\\conc{NO}_0$ divides it by 4: $t_{1/2} = 80/4 = \\mathbf{20\\un{min}}$.</p>",
+   "rubric": [
+    [
+     "$\\conc{O_2} = \\tfrac12\\conc{NO}$ throughout",
+     2
+    ],
+    [
+     "$-\\dd\\conc{NO}/\\dd t = k\\conc{NO}^3$",
+     2
+    ],
+    [
+     "Integrated: $\\tfrac12(\\conc{NO}^{-2} - \\conc{NO}_0^{-2}) = kt$",
+     2
+    ],
+    [
+     "$t_{1/2} = 3/(2k\\conc{NO}_0^2)$, so $\\propto \\conc{NO}_0^{-2}$",
+     1
+    ],
+    [
+     "$t_{1/2} = 20\\un{min}$",
+     1
+    ]
+   ],
+   "check": null
+  },
+  "4a-c": {
+   "prompt": "(a) Is species B an ion or a polar molecule? (b) Is species C? (c) Is species D? Answer each by deducing from the figure how $V$ depends on $r$.",
+   "answer": "<p><b>(a)</b> In (i), doubling $r$ from $a$ to $2a$ takes $V$ from $-8b$ to $-4b$: it halves, so $V \\propto -1/r$. That is a charge–charge interaction, so <b>B is an ion</b>.</p><p><b>(b)</b> In (ii), $V$ goes from $-8c$ to $-2c$: a quarter, so $V \\propto -1/r^2$, a charge–dipole interaction. B is an ion, so <b>C is a polar molecule</b>.</p><p><b>(c)</b> In (iii), $V$ goes from $-8d$ to $-d$: an eighth, so $V \\propto -1/r^3$, a dipole–dipole interaction, so <b>D is a polar molecule</b>.</p>",
+   "rubric": [
+    [
+     "(i): $V$ halves when $r$ doubles, so $1/r$",
+     2
+    ],
+    [
+     "B is an ion",
+     1
+    ],
+    [
+     "(ii): a quarter, so $1/r^2$",
+     2
+    ],
+    [
+     "C is a dipole (charge–dipole with B)",
+     1
+    ],
+    [
+     "(iii): an eighth, so $1/r^3$",
+     2
+    ],
+    [
+     "D is a dipole (dipole–dipole with C)",
+     1
+    ]
+   ],
+   "check": null
+  },
+  "4d": {
+   "prompt": "Two non-polar molecules can attract each other through the induced dipole–induced dipole interaction. Explain what this interaction is (40–70 words).",
+   "answer": "<p>The electrons of one molecule can flicker into an arrangement with partial positive and negative charges, giving an instantaneous dipole moment $\\mu_1$. This dipole polarises a neighbouring molecule and induces in it an instantaneous dipole $\\mu_2$. The two dipoles attract, lowering the energy: this is the induced dipole–induced dipole (London dispersion) interaction.</p>",
+   "rubric": [
+    [
+     "Electron fluctuation gives an instantaneous dipole",
+     2
+    ],
+    [
+     "It polarises a neighbour and induces a dipole",
+     2
+    ],
+    [
+     "The two dipoles attract, lowering the energy",
+     2
+    ]
+   ],
+   "check": null
+  },
+  "5a": {
+   "prompt": "1.00 g of a metal is shaped into a wire. What is the minimum length of the wire for it to float on water? The surface tension of water is $0.0728\\un{N\\,m^{-1}}$ and $g = 9.80\\un{m\\,s^{-2}}$. The surface force opposing it is (surface tension) × (length of the wire).",
+   "answer": "<p>It floats when the surface force at least balances its weight: $\\gamma l \\ge mg$.</p><p>$$l \\ge \\frac{mg}{\\gamma} = \\frac{(1.00\\times10^{-3}\\un{kg})(9.80\\un{m\\,s^{-2}})}{0.0728\\un{N\\,m^{-1}}} = \\mathbf{0.135\\un{m}}$$</p>",
+   "rubric": [
+    [
+     "Condition $\\gamma l \\ge mg$",
+     2
+    ],
+    [
+     "Mass in kg ($1.00\\times10^{-3}$)",
+     1
+    ],
+    [
+     "$l = 0.135\\un{m}$",
+     2
+    ]
+   ],
+   "check": null
+  },
+  "5b": {
+   "prompt": "A droplet of a liquid on surface A has contact angle 60°; the surface tensions there are $0.0403\\un{N\\,m^{-1}}$ (solid–gas) and $0.0311\\un{N\\,m^{-1}}$ (solid–liquid). On surface B the same liquid has $0.0750\\un{N\\,m^{-1}}$ (solid–gas) and $0.0842\\un{N\\,m^{-1}}$ (solid–liquid). What is the contact angle on surface B?",
+   "answer": "<p><b>Young's equation:</b> $\\gamma_{sl} + \\gamma_{lg}\\cos\\theta = \\gamma_{sg}$.</p><p><b>From surface A</b> (same liquid, so same $\\gamma_{lg}$): $\\gamma_{lg} = \\dfrac{\\gamma_{sg} - \\gamma_{sl}}{\\cos\\theta} = \\dfrac{0.0403 - 0.0311}{0.5} = 0.0184\\un{N\\,m^{-1}}$.</p><p><b>On surface B:</b> $\\cos\\theta = \\dfrac{0.0750 - 0.0842}{0.0184} = -0.5$, so $\\theta = \\mathbf{120°}$.</p>",
+   "rubric": [
+    [
+     "Young's equation",
+     1
+    ],
+    [
+     "$\\gamma_{lg} = 0.0184\\un{N\\,m^{-1}}$ from surface A",
+     2
+    ],
+    [
+     "$\\cos\\theta = -0.5$ on B",
+     2
+    ],
+    [
+     "$\\theta = 120°$",
+     1
+    ]
+   ],
+   "check": null
+  },
+  "5c": {
+   "prompt": "Sketch the amount adsorbed $a$ (vertical) against the gas pressure $p$ (horizontal) for the Langmuir adsorption model, showing qualitatively how $a$ changes as $p$ increases. Explain what happens in the flat region where $a$ no longer depends on $p$ (5–10 words).",
+   "answer": "<p><b>Sketch:</b> from the origin, $a$ rises roughly linearly at low $p$, curves over, and levels off to a plateau at high $p$.</p><p><b>Flat region:</b> a complete monolayer has formed; every site is occupied.</p>",
+   "rubric": [
+    [
+     "Starts at the origin, rises, curves over",
+     2
+    ],
+    [
+     "Plateau at high $p$",
+     1
+    ],
+    [
+     "Plateau: a complete monolayer (all sites full)",
+     1
+    ]
+   ],
+   "check": null
+  }
+ }
+}

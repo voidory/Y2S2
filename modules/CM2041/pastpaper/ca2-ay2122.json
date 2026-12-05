@@ -1,0 +1,151 @@
+{
+ "paper": "CA2 AY21/22",
+ "source": "CA2/Past year CA2 (AY21 22).pdf; answers from CA2/Past year CA2 solution (AY21 22).pdf (handwritten scan)",
+ "questions": {
+  "4": "<p>A mechanism of the overall reaction $\\mathrm{2A + B \\to P}$ is $$\\begin{aligned} &\\mathrm{2A \\rightleftharpoons X} && k_1,\\ k_{-1}\\\\ &\\mathrm{X + B \\to P} && k_2 \\end{aligned}$$ where X is an intermediate.</p>"
+ },
+ "items": {
+  "1": {
+   "prompt": "The half-life of the first-order reaction A → B is 75.0 s. How long does it take for [A] to drop from 0.273 M to 0.104 M?",
+   "answer": "<p><b>1. Rate constant:</b> $k = \\dfrac{\\ln 2}{t_{1/2}} = \\dfrac{0.693}{75.0\\un{s}} = 9.24\\times10^{-3}\\un{s^{-1}}$.</p><p><b>2. Integrated law:</b> $\\ln\\dfrac{\\conc{A}_0}{\\conc{A}} = kt$, so $t = \\dfrac{\\ln(0.273/0.104)}{9.24\\times10^{-3}} = \\mathbf{104\\un{s}}$.</p>",
+   "rubric": [
+    [
+     "$k = \\ln 2/t_{1/2} = 9.24\\times10^{-3}\\un{s^{-1}}$",
+     2
+    ],
+    [
+     "$\\ln(\\conc{A}_0/\\conc{A}) = kt$",
+     2
+    ],
+    [
+     "$t = 104\\un{s}$",
+     2
+    ]
+   ],
+   "check": null
+  },
+  "2": {
+   "prompt": "For the reaction A → B, 3/2 order in A, what is the integrated rate law? Note that $\\int x^n\\,\\dd x = \\dfrac{1}{n+1}x^{n+1}$.",
+   "answer": "<p><b>1. Rate law:</b> $-\\dfrac{\\dd\\conc{A}}{\\dd t} = k\\conc{A}^{3/2}$.</p><p><b>2. Separate:</b> $\\conc{A}^{-3/2}\\,\\dd\\conc{A} = -k\\,\\dd t$.</p><p><b>3. Integrate</b> from $\\conc{A}_0$ at 0 to $\\conc{A}$ at $t$: $-2\\left(\\conc{A}^{-1/2} - \\conc{A}_0^{-1/2}\\right) = -kt$.</p><p><b>4. Rearrange:</b> $$\\conc{A}^{-1/2} = \\tfrac12kt + \\conc{A}_0^{-1/2}$$</p>",
+   "rubric": [
+    [
+     "$-\\dd\\conc{A}/\\dd t = k\\conc{A}^{3/2}$",
+     2
+    ],
+    [
+     "Separated, with limits",
+     2
+    ],
+    [
+     "$-2(\\conc{A}^{-1/2} - \\conc{A}_0^{-1/2}) = -kt$",
+     2
+    ],
+    [
+     "$\\conc{A}^{-1/2} = \\tfrac12kt + \\conc{A}_0^{-1/2}$",
+     2
+    ]
+   ],
+   "check": null
+  },
+  "3": {
+   "prompt": "The plot below was obtained for A → product. Determine the order of the reaction and the rate constant. Use two sets of data points to confirm the order and obtain the (average) rate constant. No graph is needed.<figure class=\"fig\"><svg viewBox=\"0 0 340 185\" width=\"480\" role=\"img\" aria-label=\"[A] against time: 0.400 M at 0 s, 0.200 M at 200 s, 0.100 M at 600 s, 0.050 M at 1400 s\"><path d=\"M46.0 150H326.0M46.0 150V20.0\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M86.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"77.0\" y=\"162\" font-size=\"8\">200</text><path d=\"M126.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"117.0\" y=\"162\" font-size=\"8\">400</text><path d=\"M166.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"157.0\" y=\"162\" font-size=\"8\">600</text><path d=\"M206.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"197.0\" y=\"162\" font-size=\"8\">800</text><path d=\"M246.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"237.0\" y=\"162\" font-size=\"8\">1000</text><path d=\"M286.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"277.0\" y=\"162\" font-size=\"8\">1200</text><path d=\"M326.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"317.0\" y=\"162\" font-size=\"8\">1400</text><path d=\"M46.0 117.5H326.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"10\" y=\"120.5\" font-size=\"8\">0.100</text><path d=\"M46.0 85.0H326.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"10\" y=\"88.0\" font-size=\"8\">0.200</text><path d=\"M46.0 52.5H326.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"10\" y=\"55.5\" font-size=\"8\">0.300</text><path d=\"M46.0 20.0H326.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"10\" y=\"23.0\" font-size=\"8\">0.400</text><circle cx=\"46.0\" cy=\"20.0\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"56.0\" cy=\"46.0\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"66.0\" cy=\"63.3\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"76.0\" cy=\"75.7\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"86.0\" cy=\"85.0\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"106.0\" cy=\"98.0\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"126.0\" cy=\"106.7\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"146.0\" cy=\"112.9\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"166.0\" cy=\"117.5\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"186.0\" cy=\"121.1\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"206.0\" cy=\"124.0\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"226.0\" cy=\"126.4\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"246.0\" cy=\"128.3\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"266.0\" cy=\"130.0\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"286.0\" cy=\"131.4\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"306.0\" cy=\"132.7\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"326.0\" cy=\"133.8\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><text x=\"158.0\" y=\"176\" font-size=\"9\">time t / s</text><text x=\"2\" y=\"12.0\" font-size=\"9\">[A] / M</text></svg><figcaption class=\"sm\">Redrawn from the paper's plot. Readable points: 0.400 M at 0 s, 0.200 M at 200 s, 0.100 M at 600 s, 0.050 M at 1400 s.</figcaption></figure>",
+   "answer": "<p><b>1. Half-lives from the plot:</b> 0.400 → 0.200 M takes 200 s; 0.200 → 0.100 M takes 400 s; 0.100 → 0.050 M takes 800 s. The half-life doubles each time [A] halves: $t_{1/2} \\propto 1/\\conc{A}_0$, so <b>second order</b>.</p><p><b>2. Integrated law:</b> $\\dfrac{1}{\\conc{A}} = kt + \\dfrac{1}{\\conc{A}_0}$, so $k = \\dfrac{1/\\conc{A} - 1/\\conc{A}_0}{t}$.</p><p><b>3. Two points:</b> at 200 s, $k = \\dfrac{1/0.200 - 1/0.400}{200} = 1.25\\times10^{-2}$; at 600 s, $k = \\dfrac{1/0.100 - 1/0.400}{600} = 1.25\\times10^{-2}$. The constant $k$ confirms second order: $k = \\mathbf{1.25\\times10^{-2}\\un{M^{-1}\\,s^{-1}}}$.</p>",
+   "rubric": [
+    [
+     "Half-life grows as [A] falls, so second order",
+     3
+    ],
+    [
+     "$1/\\conc{A} = kt + 1/\\conc{A}_0$",
+     2
+    ],
+    [
+     "$k$ from two points (200 s, 600 s) agree",
+     2
+    ],
+    [
+     "$k = 1.25\\times10^{-2}\\un{M^{-1}\\,s^{-1}}$",
+     2
+    ]
+   ],
+   "check": null
+  },
+  "4i-iii": {
+   "prompt": "(i) Give the differential equation for $\\dd\\conc{X}/\\dd t$. (ii) Applying the steady-state approximation to [X], obtain [X]. (iii) Obtain the overall rate.",
+   "answer": "<p><b>(i)</b> $\\dfrac{\\dd\\conc{X}}{\\dd t} = k_1\\conc{A}^2 - k_{-1}\\conc{X} - k_2\\conc{X}\\conc{B}$.</p><p><b>(ii)</b> Set it to 0: $k_1\\conc{A}^2 = (k_{-1} + k_2\\conc{B})\\conc{X}$, so $\\conc{X} = \\dfrac{k_1\\conc{A}^2}{k_{-1} + k_2\\conc{B}}$.</p><p><b>(iii)</b> Rate $= -\\tfrac12\\dfrac{\\dd\\conc{A}}{\\dd t} = -\\dfrac{\\dd\\conc{B}}{\\dd t} = \\dfrac{\\dd\\conc{P}}{\\dd t} = k_2\\conc{X}\\conc{B}$, so $$\\text{rate} = \\frac{k_1k_2\\conc{A}^2\\conc{B}}{k_{-1} + k_2\\conc{B}}$$</p>",
+   "rubric": [
+    [
+     "$\\dd\\conc{X}/\\dd t = k_1\\conc{A}^2 - k_{-1}\\conc{X} - k_2\\conc{X}\\conc{B}$",
+     2
+    ],
+    [
+     "Set to 0 (steady state)",
+     1
+    ],
+    [
+     "$\\conc{X} = k_1\\conc{A}^2/(k_{-1} + k_2\\conc{B})$",
+     2
+    ],
+    [
+     "Rate $= \\dd\\conc{P}/\\dd t = k_2\\conc{X}\\conc{B}$",
+     1
+    ],
+    [
+     "Rate $= k_1k_2\\conc{A}^2\\conc{B}/(k_{-1} + k_2\\conc{B})$",
+     2
+    ]
+   ],
+   "check": null
+  },
+  "4iv": {
+   "prompt": "The steady-state rate is $\\dfrac{k_1k_2\\conc{A}^2\\conc{B}}{k_{-1} + k_2\\conc{B}}$. When $k_2\\conc{B} \\gg k_{-1}$, what are the reaction orders in A and B? Answer by giving the overall rate.",
+   "answer": "<p>Drop $k_{-1}$ in the denominator: rate $= \\dfrac{k_1k_2\\conc{A}^2\\conc{B}}{k_2\\conc{B}} = k_1\\conc{A}^2$.</p><p>Second order in A, zero order in B (the first step is rate-limiting).</p>",
+   "rubric": [
+    [
+     "Rate $= k_1\\conc{A}^2$",
+     2
+    ],
+    [
+     "Order 2 in A",
+     1
+    ],
+    [
+     "Order 0 in B",
+     1
+    ]
+   ],
+   "check": null
+  },
+  "5": {
+   "prompt": "A possible mechanism of the overall reaction $\\mathrm{2\\,HCl \\to H_2 + Cl_2}$ is (consider only these four steps; Cl and H are intermediates): $$\\begin{aligned} &\\mathrm{HCl \\to H + Cl} && k_1\\\\ &\\mathrm{Cl + HCl \\to Cl_2 + H} && k_2\\\\ &\\mathrm{H + HCl \\to H_2 + Cl} && k_3\\\\ &\\mathrm{2\\,Cl \\to Cl_2} && k_4 \\end{aligned}$$ (i) Give $\\dd\\conc{Cl}/\\dd t$ and $\\dd\\conc{H}/\\dd t$. (ii) Applying the steady-state approximation to [Cl] and [H], obtain both. (iii) Obtain $\\dd\\conc{H_2}/\\dd t$.",
+   "answer": "<p><b>(i)</b> $$\\begin{aligned}\\frac{\\dd\\conc{Cl}}{\\dd t} &= k_1\\conc{HCl} - k_2\\conc{Cl}\\conc{HCl} + k_3\\conc{H}\\conc{HCl} - 2k_4\\conc{Cl}^2\\\\ \\frac{\\dd\\conc{H}}{\\dd t} &= k_1\\conc{HCl} + k_2\\conc{Cl}\\conc{HCl} - k_3\\conc{H}\\conc{HCl}\\end{aligned}$$</p><p><b>(ii)</b> Set both to 0 and <b>add them</b>: the propagation terms cancel, leaving $2k_1\\conc{HCl} = 2k_4\\conc{Cl}^2$, so $$\\conc{Cl} = \\left(\\frac{k_1\\conc{HCl}}{k_4}\\right)^{1/2}$$ Put this into $\\dd\\conc{H}/\\dd t = 0$: $k_3\\conc{H} = k_1 + k_2\\conc{Cl}$, so $$\\conc{H} = \\frac{k_1 + k_2\\left(k_1\\conc{HCl}/k_4\\right)^{1/2}}{k_3}$$</p><p><b>(iii)</b> $\\dfrac{\\dd\\conc{H_2}}{\\dd t} = k_3\\conc{H}\\conc{HCl} = k_1\\conc{HCl} + k_2\\left(\\dfrac{k_1}{k_4}\\right)^{1/2}\\conc{HCl}^{3/2}$.</p>",
+   "rubric": [
+    [
+     "$\\dd\\conc{Cl}/\\dd t$ with four terms, $-2k_4\\conc{Cl}^2$",
+     2
+    ],
+    [
+     "$\\dd\\conc{H}/\\dd t$ with three terms",
+     2
+    ],
+    [
+     "Add the two SSA equations: $k_1\\conc{HCl} = k_4\\conc{Cl}^2$",
+     2
+    ],
+    [
+     "$\\conc{Cl} = (k_1\\conc{HCl}/k_4)^{1/2}$",
+     3
+    ],
+    [
+     "$\\conc{H} = (k_1 + k_2\\conc{Cl})/k_3$",
+     3
+    ],
+    [
+     "$\\dd\\conc{H_2}/\\dd t = k_1\\conc{HCl} + k_2(k_1/k_4)^{1/2}\\conc{HCl}^{3/2}$",
+     3
+    ]
+   ],
+   "check": null
+  }
+ }
+}

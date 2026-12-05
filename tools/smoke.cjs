@@ -2,19 +2,31 @@
 // Browser smoke test of the built app (app/index.html): every page and the main flows, at desktop, laptop and phone
 // sizes, with all network requests blocked (the file must work offline). Exits 1 on any failure.
 //
-// Usage: node tools/smoke.cjs [--shots <dir>]   (needs Playwright with Chromium; `npm test` in app/ does not run this)
+// It then compares fixed views against committed baselines (tools/baselines/*.png): the same seeded history, a frozen
+// clock, seeded Math.random and no animation, so a page that changes by more than THRESHOLD of its pixels fails, and
+// the new shot is written next to the failure report. After an intended change, refresh them with --update-baselines
+// and look at the new PNGs before committing. Baselines are rendered in the cloud container (Linux Chromium); another
+// machine renders fonts slightly differently, so there run --update-baselines first or ignore that section.
+//
+// Usage: node tools/smoke.cjs [--shots <dir>] [--update-baselines]   (needs Playwright with Chromium; `npm test` in app/ does not run this)
 const { chromium } = require('playwright');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const URL = 'file://' + path.resolve(__dirname, '../app/index.html');
 const shotsAt = process.argv.indexOf('--shots');
 const SHOTS = shotsAt > 0 ? path.resolve(process.argv[shotsAt + 1]) : null;
+const BASE = path.resolve(__dirname, 'baselines');
+const UPDATE = process.argv.includes('--update-baselines');
+const THRESHOLD = 0.002; // share of pixels that may differ (anti-aliasing noise is far below this)
+const FIXED = Date.parse('2026-12-05T10:00:00Z');
 const DAY = 864e5, NOW = Date.now();
 const fails = [];
 const check = (ok, what) => { if (!ok) fails.push(what); };
 
 // A made-up history with one instance of each Stats pattern (the same shape as app/test/detect.test.mjs).
-function seeded() {
+function seeded(NOW = Date.now()) {
   let n = 0;
   const at = (chunk, t, o = {}) => ({ id: `seed${n++}`, chunk, t, score: 1, stage: 2, marks: 2, item: 'x', secs: 60, ...o });
   const xs = [];
@@ -42,7 +54,11 @@ function seeded() {
   }
   const visit = async (p, r) => { await p.goto(`${URL}#/${r}`); await p.waitForTimeout(350); };
   const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `${name}.png`) }); };
-  const noOverflow = async (p, where) => check(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), `horizontal overflow: ${where}`);
+  const noOverflow = async (p, where) => {
+    check(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), `horizontal overflow: ${where}`);
+    // Above phone width the stage and the panel scroll on their own; a taller root lets a click shift the whole window.
+    check(!(await p.evaluate(() => innerWidth > 760 && document.documentElement.scrollHeight > innerHeight + 1)), `the page itself scrolls vertically: ${where}`);
+  };
   const stored = p => p.evaluate(() => JSON.parse(localStorage.getItem('y2s2.progress.v1') || '{"attempts":[]}').attempts);
 
   // A new user: every page renders; one practice attempt and one naming round get logged.
@@ -100,7 +116,67 @@ function seeded() {
     for (const r of ['practise', 'stats', 'session', 'log']) { await visit(p, r); await shot(p, `${tag}-${r}`); await noOverflow(p, `${tag} ${r}`); }
     await p.context().close();
   }
+  await baselines(browser);
   await browser.close();
   if (fails.length) { console.error(`smoke: ${fails.length} failure(s)\n- ${[...new Set(fails)].join('\n- ')}`); process.exit(1); }
   console.log('smoke: all checks passed');
 })().catch(e => { console.error(e); process.exit(1); });
+
+// Visual baselines: fixed views compared pixel by pixel (in the browser, so no image library is needed).
+async function baselines(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  await ctx.route(/^https?:/, r => r.abort());
+  await ctx.clock.setFixedTime(FIXED);
+  const progress = JSON.stringify(seeded(FIXED));
+  await ctx.addInitScript(pr => {
+    let a = 20261205; // mulberry32: every run draws the same questions
+    Math.random = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    if (!localStorage.getItem('y2s2.progress.v1')) localStorage.setItem('y2s2.progress.v1', pr);
+  }, progress);
+  const p = await ctx.newPage();
+  await p.goto(URL); await p.waitForTimeout(600);
+  await p.addStyleTag({ content: '*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }' });
+  const go = async r => { await p.goto(`${URL}#/${r}`); await p.waitForTimeout(400); };
+  const views = {
+    practise: () => go('practise'),
+    stats: () => go('stats'),
+    log: () => go('log'),
+    lexicon: () => go('lexicon'),
+    resolve: () => go('resolve'),
+    'chunk-T5': () => go('chunk/CM2041/T5'),
+    // A past-paper item with a redrawn figure, at the worked stage, then marked: rubric marks and the source note.
+    'item-ask': async () => { await go('chunk/CM2041/S3'); await p.click('[data-a="practise-item"][data-item="pp-cm2041-f2324-q4ac"]'); await p.waitForTimeout(400); },
+    'item-mark': async () => { await go('chunk/CM2041/T5'); await p.click('[data-a="practise-item"][data-item="pp-cm2041-f2223-q1c"]'); await p.waitForTimeout(300); await p.click('[data-a="s-hide"]'); await p.waitForTimeout(200); await p.click('[data-a="s-reveal"]'); await p.waitForTimeout(300); await p.evaluate(() => { document.querySelector('#stage, .stage').scrollTop = 0; }); },
+  };
+  const out = path.join(os.tmpdir(), 'y2s2-baselines');
+  fs.mkdirSync(BASE, { recursive: true });
+  let compared = 0;
+  for (const [name, show] of Object.entries(views)) {
+    await show();
+    const png = await p.screenshot();
+    const file = path.join(BASE, `${name}.png`);
+    if (UPDATE || !fs.existsSync(file)) { fs.writeFileSync(file, png); continue; }
+    const share = await diffShare(p, fs.readFileSync(file), png);
+    compared++;
+    if (share > THRESHOLD) {
+      fs.mkdirSync(out, { recursive: true });
+      fs.writeFileSync(path.join(out, `${name}.png`), png);
+      fails.push(`baseline ${name}: ${(share * 100).toFixed(2)}% of pixels differ (new shot in ${out}; if intended, rerun with --update-baselines)`);
+    }
+  }
+  console.log(UPDATE ? `baselines: wrote ${Object.keys(views).length} to ${BASE}` : `baselines: compared ${compared}`);
+  await ctx.close();
+}
+
+async function diffShare(p, a, b) {
+  return p.evaluate(async ([x, y]) => {
+    const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    const [ia, ib] = await Promise.all([load(x), load(y)]);
+    if (ia.width !== ib.width || ia.height !== ib.height) return 1;
+    const px = i => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height).data; };
+    const da = px(ia), db = px(ib);
+    let n = 0;
+    for (let k = 0; k < da.length; k += 4) if (Math.abs(da[k] - db[k]) + Math.abs(da[k + 1] - db[k + 1]) + Math.abs(da[k + 2] - db[k + 2]) > 48) n++;
+    return n / (da.length / 4);
+  }, [`data:image/png;base64,${a.toString('base64')}`, `data:image/png;base64,${b.toString('base64')}`]);
+}

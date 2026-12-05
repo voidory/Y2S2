@@ -1,0 +1,114 @@
+{
+ "paper": "CA1 AY23/24",
+ "source": "CA1/CM2041 AY20232024 CA1 with answers.pdf (question paper with typed answers; no answer to Q5)",
+ "questions": {},
+ "items": {
+  "1": {
+   "prompt": "Is the general heat capacity a state function or a path function? Justify your answer.",
+   "answer": "<p>It is a <b>path function</b>.</p><p>$C = \\delta q/\\dd T$, and heat depends on the path. The heat needed to raise the temperature of the same system by the same amount depends on how it is done: at constant pressure ($C_p$) the system also does expansion work, so $C_p > C_V$ for the same system and the same temperature change.</p>",
+   "rubric": [
+    [
+     "Path function",
+     6
+    ],
+    [
+     "Its value depends on the path (it is built from heat, a path function)",
+     7
+    ],
+    [
+     "Example: $C_p \\ne C_V$ for the same system",
+     7
+    ]
+   ],
+   "check": null
+  },
+  "2": {
+   "prompt": "The van der Waals constants for some gases are:<table class=\\\"dat\\\"><tr><th>gas</th><th>$a$ / atm L² mol<sup>−2</sup></th><th>$b$ / L mol<sup>−1</sup></th></tr><tr><td>H<sub>2</sub>O</td><td>5.464</td><td>0.03049</td></tr><tr><td>NH<sub>3</sub></td><td>4.170</td><td>0.03707</td></tr><tr><td>HF</td><td>9.431</td><td>0.0739</td></tr><tr><td>H<sub>2</sub></td><td>0.244</td><td>0.0266</td></tr><tr><td>O<sub>2</sub></td><td>1.360</td><td>0.03183</td></tr><tr><td>N<sub>2</sub></td><td>1.390</td><td>0.03913</td></tr></table>Explain simply what $a$ and $b$ represent. Why do the first three have larger $a$ than the last three?",
+   "answer": "<p><b>$a$</b> measures the attractive interaction between molecules.</p><p><b>$b$</b> measures the volume of the molecules themselves (the volume excluded by repulsion).</p><p><b>Why larger $a$:</b> H<sub>2</sub>O, NH<sub>3</sub> and HF form hydrogen bonds, a strong intermolecular attraction. H<sub>2</sub>, O<sub>2</sub> and N<sub>2</sub> are non-polar and attract only through weak induced dipole–induced dipole (dispersion) forces.</p>",
+   "rubric": [
+    [
+     "$a$: intermolecular attraction",
+     5
+    ],
+    [
+     "$b$: molecular volume",
+     5
+    ],
+    [
+     "First three hydrogen-bond: strong attraction",
+     6
+    ],
+    [
+     "Last three only weak induced dipole–induced dipole forces",
+     4
+    ]
+   ],
+   "check": null
+  },
+  "3": {
+   "prompt": "The second virial coefficient of methane is approximated by $B(T) = a + b\\,e^{-c/T^2}$ with $a = -0.1993\\un{bar^{-1}}$, $b = 0.2002\\un{bar^{-1}}$ and $c = 1131\\un{K^2}$, for $300\\un{K} < T < 600\\un{K}$. What is the Boyle temperature of methane?",
+   "answer": "<p><b>Condition:</b> at the Boyle temperature $B(T_B) = 0$.</p><p>$e^{-c/T_B^2} = -a/b$, so $$T_B = \\sqrt{\\frac{-c}{\\ln(-a/b)}} = \\sqrt{\\frac{-1131}{\\ln(0.1993/0.2002)}} = \\sqrt{\\frac{1131}{0.004506}} = \\mathbf{501\\un{K}}$$ (inside the stated range).</p>",
+   "rubric": [
+    [
+     "$B(T_B) = 0$",
+     3
+    ],
+    [
+     "$T_B = \\sqrt{-c/\\ln(-a/b)}$",
+     4
+    ],
+    [
+     "$T_B = 501\\un{K}$",
+     3
+    ]
+   ],
+   "check": "The solution's working prints $\\ln(0.1993/0.02002)$, a typo for 0.2002; its answer, $5.0\\times10^2\\un{K}$, is right."
+  },
+  "4": {
+   "prompt": "1.0 mol of a perfect gas with $C_V = 20.8\\un{J\\,K^{-1}}$ is initially at 3.25 atm and 310 K. It expands reversibly and adiabatically until its pressure is 2.50 atm. Calculate the final volume, the final temperature and the work done. (Appendix: $pV^\\gamma$ = constant, $\\gamma = C_{p,\\mathrm{m}}/C_{V,\\mathrm{m}}$.)",
+   "answer": "<p><b>1.</b> $\\gamma = \\dfrac{C_p}{C_V} = \\dfrac{20.8 + 8.314}{20.8} = 1.40$.</p><p><b>2. Initial volume:</b> $V_i = \\dfrac{nRT_i}{p_i} = \\dfrac{(1.0)(8.314)(310)}{3.25 \\times 1.013\\times10^5} = 7.83\\times10^{-3}\\un{m^3}$.</p><p><b>3. Final volume</b> from $p_fV_f^\\gamma = p_iV_i^\\gamma$: $V_f = V_i\\left(\\dfrac{p_i}{p_f}\\right)^{1/\\gamma} = 7.83\\times10^{-3} \\times (1.30)^{1/1.40} = \\mathbf{9.44\\times10^{-3}\\un{m^3}}$ (9.44 dm³).</p><p><b>4. Final temperature:</b> $T_f = \\dfrac{p_fV_f}{nR} = \\dfrac{(2.50 \\times 1.013\\times10^5)(9.44\\times10^{-3})}{8.314} = \\mathbf{288\\un{K}}$.</p><p><b>5. Work</b> ($q = 0$): $w = C_V\\Delta T = 20.8 \\times (287.6 - 310) = \\mathbf{-465\\un{J}}$ (−460 J if $T_f$ is rounded to 288 K first).</p>",
+   "rubric": [
+    [
+     "$\\gamma = 1.40$",
+     4
+    ],
+    [
+     "$V_i = 7.83\\times10^{-3}\\un{m^3}$",
+     5
+    ],
+    [
+     "$V_f = V_i(p_i/p_f)^{1/\\gamma} = 9.44\\times10^{-3}\\un{m^3}$",
+     8
+    ],
+    [
+     "$T_f = 288\\un{K}$",
+     6
+    ],
+    [
+     "$w = C_V\\Delta T \\approx -465\\un{J}$",
+     7
+    ]
+   ],
+   "check": "The solution prints $V_f = V_i(p_i/p_f)^\\gamma$; the exponent should be $1/\\gamma$. Its numbers use $1/\\gamma$. Its $w = -460\\un{J}$ comes from rounding $T_f$ to 288 K; unrounded it is −465 J."
+  },
+  "5": {
+   "prompt": "Determine $\\Delta H$ at 500 K and constant pressure for $\\mathrm{CO(g) + H_2O(g) \\to CO_2(g) + H_2(g)}$, per mole of reaction.<table class=\\\"dat\\\"><tr><th></th><th>$C_p$ / J mol<sup>−1</sup> K<sup>−1</sup></th><th>$\\Delta_\\mathrm{f}H$(298 K) / kJ mol<sup>−1</sup></th></tr><tr><td>CO</td><td>29.12</td><td>−110.5</td></tr><tr><td>H<sub>2</sub>O</td><td>33.58</td><td>−241.8</td></tr><tr><td>CO<sub>2</sub></td><td>37.11</td><td>−393.5</td></tr><tr><td>H<sub>2</sub></td><td>28.89</td><td>0.0</td></tr></table>",
+   "answer": "<p><b>1. At 298 K:</b> $\\Delta_\\mathrm{r}H = (-393.5 + 0) - (-110.5 - 241.8) = -41.2\\un{kJ\\,mol^{-1}}$.</p><p><b>2.</b> $\\Delta_\\mathrm{r}C_p = (37.11 + 28.89) - (29.12 + 33.58) = +3.30\\un{J\\,K^{-1}\\,mol^{-1}}$.</p><p><b>3. Kirchhoff</b> ($\\Delta T = 202\\un{K}$): $\\Delta_\\mathrm{r}H(500) = -41.2 + (3.30\\times10^{-3})(202) = \\mathbf{-40.5\\un{kJ\\,mol^{-1}}}$.</p>",
+   "rubric": [
+    [
+     "$\\Delta_\\mathrm{r}H(298) = -41.2\\un{kJ\\,mol^{-1}}$",
+     7
+    ],
+    [
+     "$\\Delta_\\mathrm{r}C_p = +3.30\\un{J\\,K^{-1}\\,mol^{-1}}$",
+     6
+    ],
+    [
+     "$\\Delta_\\mathrm{r}H(500) = -40.5\\un{kJ\\,mol^{-1}}$",
+     7
+    ]
+   ],
+   "check": "The file has no worked answer to this question; the answer is computed here (Claude)."
+  }
+ }
+}

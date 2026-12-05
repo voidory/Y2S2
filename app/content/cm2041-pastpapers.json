@@ -1,7 +1,7 @@
 {
  "format": "y2s2-content/1",
  "name": "CM2041 past-paper pack",
- "note": "Real past-paper question parts from non-held-out CM2041 papers (CA1 AY22/23 & AY23/24; CA2 AY21/22, AY22/23, AY23/24; final AY22/23 & AY23/24), paraphrased from modules/CM2041/audit.csv (coded scheme, marks, taught_at and the independently computed/corrected answers). Held-out papers are excluded in code.",
+ "note": "Real past-paper question parts from non-held-out CM2041 papers (CA1 AY22/23 & AY23/24; CA2 AY21/22, AY22/23, AY23/24; final AY22/23 & AY23/24), transcribed in modules/CM2041/pastpaper/*.json, with answers recomputed and rubric marks per point (Claude's split of each part's marks). Held-out papers are excluded in code.",
  "modules": [
   {
    "code": "CM2041",
@@ -15,12 +15,19 @@
    "chunk": "CM2041/T1",
    "type": "self",
    "marks": 8,
-   "prompt": "For the reversible ideal-gas cycle in this question (Carnot-style legs), find the work done on the gas for each leg: the adiabatic, isobaric and isochoric steps. Use the first law and the appendix relations.",
-   "answer": "Per leg: adiabatic $w = C_V\\,\\Delta T$ (with $q=0$, $w=\\Delta U$); isobaric $w = -nR\\,\\Delta T$; isochoric $w = 0$. Sum the legs for the cycle total. (The solution file gives each leg's work but never sums them.)",
+   "prompt": "<p>The Diesel cycle has four reversible steps, 1→2→3→4→1, for an ideal gas: 1→2 reversible adiabatic compression; 2→3 reversible expansion at constant pressure ($P_2 = P_3$); 3→4 reversible adiabatic expansion; 4→1 reversible constant-volume step ($V_4 = V_1$). State $i$ is $(P_i, V_i, T_i)$. The heat capacities of the gas are $C_V$ and $C_p$, and the gas constant is $R$.</p><figure class=\"fig\"><svg viewBox=\"0 0 280 170\" width=\"400\" role=\"img\" aria-label=\"P–V diagram of the Diesel cycle: 1 to 2 adiabatic compression, 2 to 3 at constant pressure, 3 to 4 adiabatic expansion, 4 to 1 at constant volume\"><path d=\"M30 8V150H270\" fill=\"none\" stroke=\"currentColor\"/><text x=\"16\" y=\"16\">P</text><text x=\"262\" y=\"164\">V</text><path d=\"M210 135C130 132 82 104 72 42M72 42H124M124 42C138 80 172 93 210 96M210 96V135\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><g font-size=\"11\"><text x=\"56\" y=\"38\">2</text><text x=\"128\" y=\"36\">3 (P₂ = P₃)</text><text x=\"216\" y=\"98\">4</text><text x=\"216\" y=\"139\">1 (V₁ = V₄)</text></g></svg></figure><p>Calculate the work $w$ for each step of the cycle.</p>",
+   "answer": "<p><b>1→2 (adiabatic):</b> $q = 0$, so $w = \\Delta U = C_V(T_2 - T_1)$.</p><p><b>2→3 (constant $P$):</b> $w = -P_2(V_3 - V_2) = -nR(T_3 - T_2)$.</p><p><b>3→4 (adiabatic):</b> $q = 0$, so $w = \\Delta U = C_V(T_4 - T_3)$.</p><p><b>4→1 (constant $V$):</b> no volume change, so $w = 0$.</p>",
    "rubric": [
-    "Adiabatic leg: $w = C_V\\Delta T$ from $q=0$",
-    "Isobaric leg: $w = -nR\\Delta T$",
-    "Isochoric leg: $w = 0$"
+    "1→2: $q = 0$, $w = \\Delta U = C_V(T_2 - T_1)$",
+    "2→3: $w = -P_2(V_3 - V_2) = -nR(T_3 - T_2)$",
+    "3→4: $w = C_V(T_4 - T_3)$",
+    "4→1: $w = 0$"
+   ],
+   "weights": [
+    2,
+    2,
+    2,
+    2
    ],
    "author": "CM2041 final AY22/23",
    "source": "CM2041 final AY22/23 Q1a (past paper)"
@@ -30,12 +37,19 @@
    "chunk": "CM2041/T2",
    "type": "self",
    "marks": 8,
-   "prompt": "For the same reversible ideal-gas cycle, find $\\Delta S$ of the gas for each leg (adiabatic, isobaric, isochoric) using the appendix entropy relations.",
-   "answer": "Reversible adiabatic: $\\Delta S = 0$. Isobaric: $\\Delta S = C_p\\ln(T_3/T_2)$. Isochoric: $\\Delta S = C_V\\ln(T_1/T_4)$.",
+   "prompt": "<p>The Diesel cycle has four reversible steps, 1→2→3→4→1, for an ideal gas: 1→2 reversible adiabatic compression; 2→3 reversible expansion at constant pressure ($P_2 = P_3$); 3→4 reversible adiabatic expansion; 4→1 reversible constant-volume step ($V_4 = V_1$). State $i$ is $(P_i, V_i, T_i)$. The heat capacities of the gas are $C_V$ and $C_p$, and the gas constant is $R$.</p><figure class=\"fig\"><svg viewBox=\"0 0 280 170\" width=\"400\" role=\"img\" aria-label=\"P–V diagram of the Diesel cycle: 1 to 2 adiabatic compression, 2 to 3 at constant pressure, 3 to 4 adiabatic expansion, 4 to 1 at constant volume\"><path d=\"M30 8V150H270\" fill=\"none\" stroke=\"currentColor\"/><text x=\"16\" y=\"16\">P</text><text x=\"262\" y=\"164\">V</text><path d=\"M210 135C130 132 82 104 72 42M72 42H124M124 42C138 80 172 93 210 96M210 96V135\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><g font-size=\"11\"><text x=\"56\" y=\"38\">2</text><text x=\"128\" y=\"36\">3 (P₂ = P₃)</text><text x=\"216\" y=\"98\">4</text><text x=\"216\" y=\"139\">1 (V₁ = V₄)</text></g></svg></figure><p>Calculate the entropy change $\\Delta S$ of the gas in each step of the cycle.</p>",
+   "answer": "<p><b>1→2:</b> reversible and $q = 0$, so $\\Delta S = 0$.</p><p><b>2→3:</b> heating at constant pressure, $\\Delta S = C_p \\ln(T_3/T_2)$.</p><p><b>3→4:</b> reversible and $q = 0$, so $\\Delta S = 0$.</p><p><b>4→1:</b> cooling at constant volume, $\\Delta S = C_V \\ln(T_1/T_4)$.</p><p>Check: the four add to zero round the cycle, as they must for a state function.</p>",
    "rubric": [
-    "Reversible adiabatic $\\Delta S = 0$",
-    "Isobaric $\\Delta S = C_p\\ln(T_3/T_2)$",
-    "Isochoric $\\Delta S = C_V\\ln(T_1/T_4)$"
+    "1→2: $\\Delta S = 0$ (reversible, $q = 0$)",
+    "2→3: $\\Delta S = C_p\\ln(T_3/T_2)$",
+    "3→4: $\\Delta S = 0$",
+    "4→1: $\\Delta S = C_V\\ln(T_1/T_4)$"
+   ],
+   "weights": [
+    2,
+    2,
+    2,
+    2
    ],
    "author": "CM2041 final AY22/23",
    "source": "CM2041 final AY22/23 Q1b (past paper)"
@@ -45,41 +59,71 @@
    "chunk": "CM2041/T5",
    "type": "self",
    "marks": 14,
-   "prompt": "Derive the efficiency of this cycle to match the target expression given in the question. Only the Carnot cycle is taught, so transfer the Carnot method to this cycle.",
-   "answer": "Start from $\\eta = 1 + Q_c/Q_h$, then eliminate temperature using $pV = nRT$ and the adiabatic $pV^{\\gamma} = \\text{const}$. Carry the $1/\\gamma$ factor through to the final line. NOTE: the solution file drops the $1/\\gamma$ factor in its final line; the corrected expression keeps it.",
+   "prompt": "<p>The Diesel cycle has four reversible steps, 1→2→3→4→1, for an ideal gas: 1→2 reversible adiabatic compression; 2→3 reversible expansion at constant pressure ($P_2 = P_3$); 3→4 reversible adiabatic expansion; 4→1 reversible constant-volume step ($V_4 = V_1$). State $i$ is $(P_i, V_i, T_i)$. The heat capacities of the gas are $C_V$ and $C_p$, and the gas constant is $R$.</p><figure class=\"fig\"><svg viewBox=\"0 0 280 170\" width=\"400\" role=\"img\" aria-label=\"P–V diagram of the Diesel cycle: 1 to 2 adiabatic compression, 2 to 3 at constant pressure, 3 to 4 adiabatic expansion, 4 to 1 at constant volume\"><path d=\"M30 8V150H270\" fill=\"none\" stroke=\"currentColor\"/><text x=\"16\" y=\"16\">P</text><text x=\"262\" y=\"164\">V</text><path d=\"M210 135C130 132 82 104 72 42M72 42H124M124 42C138 80 172 93 210 96M210 96V135\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><g font-size=\"11\"><text x=\"56\" y=\"38\">2</text><text x=\"128\" y=\"36\">3 (P₂ = P₃)</text><text x=\"216\" y=\"98\">4</text><text x=\"216\" y=\"139\">1 (V₁ = V₄)</text></g></svg></figure><p>Show that the efficiency of the cycle is $$\\eta = 1 - \\frac{1}{r^{\\gamma-1}}\\,\\frac{\\alpha^{\\gamma} - 1}{\\gamma(\\alpha - 1)}, \\qquad \\alpha = \\frac{V_3}{V_2},\\quad r = \\frac{V_1}{V_2},\\quad \\gamma = \\frac{C_p}{C_V}.$$</p>",
+   "answer": "<p><b>1. Heat in and out.</b> Heat enters only on 2→3, $Q_H = C_p(T_3 - T_2)$, and leaves only on 4→1, $Q_c = C_V(T_1 - T_4)$; the adiabats carry none.</p><p><b>2. Efficiency in temperatures.</b> $$\\eta = 1 + \\frac{Q_c}{Q_H} = 1 + \\frac{C_V(T_1 - T_4)}{C_p(T_3 - T_2)} = 1 - \\frac{1}{\\gamma}\\,\\frac{T_4 - T_1}{T_3 - T_2}$$</p><p><b>3. Into $P$ and $V$</b> with $PV = nRT$: $\\dfrac{T_4 - T_1}{T_3 - T_2} = \\dfrac{P_4V_4 - P_1V_1}{P_3V_3 - P_2V_2}$.</p><p><b>4. Use $V_4 = V_1$ and $P_3 = P_2$</b>, then divide top and bottom by $P_3V_2$: $$\\frac{V_1(P_4 - P_1)}{P_3(V_3 - V_2)} = r\\,\\frac{P_4/P_3 - P_1/P_3}{\\alpha - 1}$$</p><p><b>5. The adiabats</b> ($PV^\\gamma$ constant): on 3→4, $P_4/P_3 = (V_3/V_4)^\\gamma = (V_3/V_1)^\\gamma = (\\alpha/r)^\\gamma$; on 1→2, $P_1/P_3 = P_1/P_2 = (V_2/V_1)^\\gamma = r^{-\\gamma}$.</p><p><b>6. Combine:</b> $r\\,\\dfrac{(\\alpha/r)^\\gamma - r^{-\\gamma}}{\\alpha - 1} = \\dfrac{1}{r^{\\gamma-1}}\\,\\dfrac{\\alpha^\\gamma - 1}{\\alpha - 1}$, and with the $1/\\gamma$ from step 2, $$\\eta = 1 - \\frac{1}{r^{\\gamma-1}}\\,\\frac{\\alpha^{\\gamma} - 1}{\\gamma(\\alpha - 1)}$$</p>",
    "rubric": [
-    "$\\eta = 1 + Q_c/Q_h$",
-    "Eliminate $T$ with $pV = nRT$ and $pV^{\\gamma} = $ const",
-    "Final expression retains the $1/\\gamma$ factor (solution file drops it)"
+    "$Q_H = C_p(T_3 - T_2)$ on 2→3 and $Q_c = C_V(T_1 - T_4)$ on 4→1",
+    "$\\eta = 1 - \\frac{1}{\\gamma}\\frac{T_4 - T_1}{T_3 - T_2}$",
+    "Temperatures into $PV$ with $PV = nRT$",
+    "$V_4 = V_1$, $P_3 = P_2$ used; ratio in $\\alpha$ and $r$",
+    "Both adiabats: $P_4/P_3 = (\\alpha/r)^\\gamma$, $P_1/P_3 = r^{-\\gamma}$",
+    "Combined to the target, keeping the $1/\\gamma$"
+   ],
+   "weights": [
+    3,
+    2,
+    2,
+    2,
+    3,
+    2
    ],
    "author": "CM2041 final AY22/23",
-   "source": "CM2041 final AY22/23 Q1c (past paper)"
+   "source": "CM2041 final AY22/23 Q1c (past paper)",
+   "check": "The solution file's last line drops the $1/\\gamma$ from step 2. The target printed in the question keeps it, and so does the answer here."
   },
   {
    "id": "pp-cm2041-f2223-q2",
    "chunk": "CM2041/T1",
    "type": "self",
    "marks": 20,
-   "prompt": "For the irreversible adiabatic expansion of CO$_2$ in this question, find $\\Delta T$, $w$, $\\Delta S$ and $\\Delta H$. (This is the Atkins 2nd-Law tutorial problem 3.6(a) with new numbers.)",
-   "answer": "Irreversible adiabatic ($q=0$): solve $C_V\\,\\Delta T = -p_{ext}\\,\\Delta V$ for the final state, giving $\\Delta T \\approx -5.28\\un{K}$ and $w = \\Delta U = C_V\\Delta T \\approx -227\\un{J}$ (the audit notes $-227$ vs $-228\\un{J}$ depending on the atm-to-Pa conversion; the difference is harmless). $\\Delta S$ via a reversible path (constant-$V$ cooling then isothermal expansion) $\\approx +3.22\\un{J\\,K^{-1}}$. For a perfect gas $\\Delta H = C_p\\,\\Delta T \\approx -294\\un{J}$. NOTE: the solution file asks for $\\Delta H$ but never computes it; the correct $\\Delta H = C_p\\Delta T \\approx -294\\un{J}$, which differs from $w = C_V\\Delta T$ by $nR\\Delta T$.",
+   "prompt": "<p>1.5 mol of CO<sub>2</sub>(g), initially at 15 °C and 9.0 atm, is confined in a cylinder of cross-section 100.0 cm<sup>2</sup>. It expands adiabatically against a constant external pressure of 1.5 atm until the piston has moved out 15 cm. Treat CO<sub>2</sub> as a perfect gas with $C_{V,\\mathrm{m}} = 28.8\\un{J\\,K^{-1}\\,mol^{-1}}$. Calculate $q$, $w$, $\\Delta U$, $\\Delta H$ and $\\Delta S_\\text{tot}$.</p>",
+   "answer": "<p><b>Heat.</b> Adiabatic, so $q = 0$.</p><p><b>Work.</b> $\\Delta V = 100.0\\un{cm^2} \\times 15\\un{cm} = 1500\\un{cm^3} = 1.5\\times10^{-3}\\un{m^3}$; $w = -p_\\text{ex}\\Delta V = -(1.5 \\times 101325\\un{Pa})(1.5\\times10^{-3}\\un{m^3}) = \\mathbf{-228\\un{J}}$.</p><p><b>Internal energy.</b> $\\Delta U = q + w = \\mathbf{-228\\un{J}}$.</p><p><b>Temperature.</b> $\\Delta T = \\Delta U/(nC_{V,\\mathrm{m}}) = -228/(1.5 \\times 28.8) = -5.28\\un{K}$, so $T_f = 288.15 - 5.28 = 282.9\\un{K}$.</p><p><b>Enthalpy.</b> $\\Delta H = \\Delta U + \\Delta(pV) = \\Delta U + nR\\Delta T = -228 + 1.5 \\times 8.314 \\times (-5.28) = \\mathbf{-294\\un{J}}$ (equivalently $nC_{p,\\mathrm{m}}\\Delta T$).</p><p><b>Entropy</b> by a reversible path with the same ends: cool at constant volume, then expand isothermally. $V_i = nRT_i/p_i = 3.94\\un{dm^3}$, $V_f = 3.94 + 1.50 = 5.44\\un{dm^3}$. $$\\Delta S = nC_{V,\\mathrm{m}}\\ln\\frac{T_f}{T_i} + nR\\ln\\frac{V_f}{V_i} = -0.80 + 4.02 = \\mathbf{+3.22\\un{J\\,K^{-1}}}$$ No heat reaches the surroundings, so $\\Delta S_\\text{surr} = 0$ and $\\Delta S_\\text{tot} = +3.2\\un{J\\,K^{-1}}$ (positive: the expansion is irreversible).</p>",
    "rubric": [
-    "$q=0$ so $w = \\Delta U = C_V\\Delta T \\approx -227\\un{J}$; $\\Delta T \\approx -5.28\\un{K}$",
-    "$\\Delta S$ built on a reversible path $\\approx +3.22\\un{J\\,K^{-1}}$",
-    "$\\Delta H = C_p\\Delta T \\approx -294\\un{J}$ actually computed (differs from $w$); solution file omits it"
+    "$q = 0$",
+    "$w = -p_\\text{ex}\\Delta V = -228\\un{J}$ ($\\Delta V = 1.5\\un{dm^3}$)",
+    "$\\Delta U = w = -228\\un{J}$",
+    "$\\Delta T = -5.28\\un{K}$, $T_f = 282.9\\un{K}$",
+    "$\\Delta H = \\Delta U + nR\\Delta T = -294\\un{J}$",
+    "Reversible path; $V_i = 3.94$, $V_f = 5.44\\un{dm^3}$",
+    "$\\Delta S = +3.22\\un{J\\,K^{-1}}$, $\\Delta S_\\text{surr} = 0$, $\\Delta S_\\text{tot} = +3.2\\un{J\\,K^{-1}}$"
+   ],
+   "weights": [
+    2,
+    4,
+    3,
+    2,
+    3,
+    2,
+    4
    ],
    "author": "CM2041 final AY22/23",
-   "source": "CM2041 final AY22/23 Q2 (past paper)"
+   "source": "CM2041 final AY22/23 Q2 (past paper)",
+   "check": "The solution file uses $1\\un{atm} = 1.01\\times10^5\\un{Pa}$, so it gets $w = -227.2\\un{J}$ and $\\Delta T = -5.26\\un{K}$: same answer to 2 sf. It asks for $\\Delta H$ but never computes it."
   },
   {
    "id": "pp-cm2041-f2223-q3a",
    "chunk": "CM2041/K4",
    "type": "self",
    "marks": 4,
-   "prompt": "Apply the steady-state approximation to the energised intermediate $\\mathrm{A}^{*}$ in the Lindemann-type mechanism of this question.",
-   "answer": "Set $\\dd\\conc{A^{*}}/\\dd t = 0$ over all steps that make or use $\\mathrm{A}^{*}$, then solve for $\\conc{A^{*}}$ in terms of $\\conc{A}$ and the rate constants.",
+   "prompt": "<p>The overall reaction $\\mathrm{A \\to P}$ goes by these elementary steps; $\\mathrm{A^*}$ is an excited intermediate and P is absent at time zero.</p>$$\\begin{aligned} &\\mathrm{A + A \\rightleftharpoons A^* + A} && k_1,\\ k_{-1}\\\\ &\\mathrm{A^* \\to P} && k_2\\\\ &\\mathrm{A^* + P \\to P + P} && k_3 \\end{aligned}$$<p>With reaction 3 absent, use the steady-state approximation to obtain $\\conc{A^*}$ in terms of $k_1$, $k_{-1}$, $k_2$ and $\\conc{A}$.</p>",
+   "answer": "<p>Every step that makes or uses $\\mathrm{A^*}$: $$\\frac{\\dd\\conc{A^*}}{\\dd t} = k_1\\conc{A}^2 - k_{-1}\\conc{A^*}\\conc{A} - k_2\\conc{A^*} = 0$$ $$\\conc{A^*} = \\frac{k_1\\conc{A}^2}{k_{-1}\\conc{A} + k_2}$$</p>",
    "rubric": [
-    "$\\dd\\conc{A^{*}}/\\dd t = 0$ with every make/use term",
-    "$\\conc{A^{*}}$ solved in terms of $\\conc{A}$"
+    "$\\dd\\conc{A^*}/\\dd t = k_1\\conc{A}^2 - k_{-1}\\conc{A^*}\\conc{A} - k_2\\conc{A^*} = 0$",
+    "$\\conc{A^*} = k_1\\conc{A}^2/(k_{-1}\\conc{A} + k_2)$"
+   ],
+   "weights": [
+    2,
+    2
    ],
    "author": "CM2041 final AY22/23",
    "source": "CM2041 final AY22/23 Q3a (past paper)"
@@ -89,11 +133,15 @@
    "chunk": "CM2041/K4",
    "type": "self",
    "marks": 3,
-   "prompt": "Using the steady-state result from part (a), write the rate of formation of product P.",
-   "answer": "$\\dd\\conc{P}/\\dd t = k_2\\conc{A^{*}}$ with $\\conc{A^{*}}$ substituted from the steady-state result.",
+   "prompt": "<p>The overall reaction $\\mathrm{A \\to P}$ goes by these elementary steps; $\\mathrm{A^*}$ is an excited intermediate and P is absent at time zero.</p>$$\\begin{aligned} &\\mathrm{A + A \\rightleftharpoons A^* + A} && k_1,\\ k_{-1}\\\\ &\\mathrm{A^* \\to P} && k_2\\\\ &\\mathrm{A^* + P \\to P + P} && k_3 \\end{aligned}$$<p>With reaction 3 absent, obtain the rate of formation of P in terms of $k_1$, $k_{-1}$, $k_2$ and $\\conc{A}$.</p>",
+   "answer": "<p>$$\\frac{\\dd\\conc{P}}{\\dd t} = k_2\\conc{A^*} = \\frac{k_1k_2\\conc{A}^2}{k_{-1}\\conc{A} + k_2}$$ using the steady-state $\\conc{A^*} = k_1\\conc{A}^2/(k_{-1}\\conc{A} + k_2)$.</p>",
    "rubric": [
-    "$\\dd\\conc{P}/\\dd t = k_2\\conc{A^{*}}$",
-    "$\\conc{A^{*}}$ substituted"
+    "$\\dd\\conc{P}/\\dd t = k_2\\conc{A^*}$",
+    "$= k_1k_2\\conc{A}^2/(k_{-1}\\conc{A} + k_2)$"
+   ],
+   "weights": [
+    1,
+    2
    ],
    "author": "CM2041 final AY22/23",
    "source": "CM2041 final AY22/23 Q3b (past paper)"
@@ -103,11 +151,17 @@
    "chunk": "CM2041/K4",
    "type": "self",
    "marks": 3,
-   "prompt": "Give the limiting form of the rate law when $k_2 \\ll k_{-1}\\conc{A}$ and state the order in A.",
-   "answer": "When $k_2 \\ll k_{-1}\\conc{A}$ the rate reduces to first order in A (the high-pressure Lindemann limit).",
+   "prompt": "<p>The overall reaction $\\mathrm{A \\to P}$ goes by these elementary steps; $\\mathrm{A^*}$ is an excited intermediate and P is absent at time zero.</p>$$\\begin{aligned} &\\mathrm{A + A \\rightleftharpoons A^* + A} && k_1,\\ k_{-1}\\\\ &\\mathrm{A^* \\to P} && k_2\\\\ &\\mathrm{A^* + P \\to P + P} && k_3 \\end{aligned}$$<p>With reaction 3 absent, what is the rate of formation of P when $k_2 \\ll k_{-1}\\conc{A}$?</p>",
+   "answer": "<p>From $\\dd\\conc{P}/\\dd t = k_1k_2\\conc{A}^2/(k_{-1}\\conc{A} + k_2)$, drop $k_2$ in the denominator: $$\\frac{\\dd\\conc{P}}{\\dd t} = \\frac{k_1k_2}{k_{-1}}\\conc{A}$$ First order in A (the high-pressure Lindemann limit).</p>",
    "rubric": [
-    "Take the $k_2 \\ll k_{-1}\\conc{A}$ limit",
+    "$k_2$ dropped from the denominator",
+    "$\\dd\\conc{P}/\\dd t = (k_1k_2/k_{-1})\\conc{A}$",
     "First order in A"
+   ],
+   "weights": [
+    1,
+    1,
+    1
    ],
    "author": "CM2041 final AY22/23",
    "source": "CM2041 final AY22/23 Q3c (past paper)"
@@ -117,11 +171,17 @@
    "chunk": "CM2041/K4",
    "type": "self",
    "marks": 5,
-   "prompt": "An extra autocatalytic step is added so the question hands over $\\dd\\conc{P}/\\dd t = k_2\\conc{A^{*}} + k_3\\conc{A^{*}}\\conc{P}$. Using the steady state on $\\mathrm{A}^{*}$, express the rate.",
-   "answer": "Apply the steady state to $\\mathrm{A}^{*}$ with the extra autocatalytic term included, solve for $\\conc{A^{*}}$, and substitute into the given rate expression $\\dd\\conc{P}/\\dd t = k_2\\conc{A^{*}} + k_3\\conc{A^{*}}\\conc{P}$.",
+   "prompt": "<p>The overall reaction $\\mathrm{A \\to P}$ goes by these elementary steps; $\\mathrm{A^*}$ is an excited intermediate and P is absent at time zero.</p>$$\\begin{aligned} &\\mathrm{A + A \\rightleftharpoons A^* + A} && k_1,\\ k_{-1}\\\\ &\\mathrm{A^* \\to P} && k_2\\\\ &\\mathrm{A^* + P \\to P + P} && k_3 \\end{aligned}$$<p>Now include reaction 3. The rate of formation of P is $\\dd\\conc{P}/\\dd t = k_2\\conc{A^*} + k_3\\conc{A^*}\\conc{P}$ (reaction 3 uses one P and makes two). Obtain it in terms of $k_1$, $k_{-1}$, $k_2$, $k_3$, $\\conc{A}$ and $\\conc{P}$.</p>",
+   "answer": "<p><b>Steady state, with the new loss of $\\mathrm{A^*}$:</b> $$k_1\\conc{A}^2 - k_{-1}\\conc{A^*}\\conc{A} - k_2\\conc{A^*} - k_3\\conc{A^*}\\conc{P} = 0 \\;\\Rightarrow\\; \\conc{A^*} = \\frac{k_1\\conc{A}^2}{k_{-1}\\conc{A} + k_2 + k_3\\conc{P}}$$</p><p><b>Substitute:</b> $$\\frac{\\dd\\conc{P}}{\\dd t} = (k_2 + k_3\\conc{P})\\conc{A^*} = \\frac{k_1\\conc{A}^2\\,(k_2 + k_3\\conc{P})}{k_{-1}\\conc{A} + k_2 + k_3\\conc{P}}$$</p>",
    "rubric": [
-    "Steady state on $\\mathrm{A}^{*}$ including the autocatalytic step",
-    "Substitute $\\conc{A^{*}}$ into the given rate expression"
+    "Steady state on $\\mathrm{A^*}$ including $-k_3\\conc{A^*}\\conc{P}$",
+    "$\\conc{A^*} = k_1\\conc{A}^2/(k_{-1}\\conc{A} + k_2 + k_3\\conc{P})$",
+    "Rate $= k_1\\conc{A}^2(k_2 + k_3\\conc{P})/(k_{-1}\\conc{A} + k_2 + k_3\\conc{P})$"
+   ],
+   "weights": [
+    2,
+    1,
+    2
    ],
    "author": "CM2041 final AY22/23",
    "source": "CM2041 final AY22/23 Q3d (past paper)"
@@ -131,12 +191,19 @@
    "chunk": "CM2041/K4",
    "type": "self",
    "marks": 5,
-   "prompt": "With the hint $\\conc{A}_0 = \\conc{A} + \\conc{P}$, and taking $k_{-1} = k_3$ with $k_2$ small, find the order of the rate law in A and in P.",
-   "answer": "With $k_{-1} = k_3$ and small $k_2$, the rate becomes $\\text{rate} = k_1\\conc{A}^2\\conc{P}/\\conc{A}_0$: second order in A and first order in P.",
+   "prompt": "<p>The overall reaction $\\mathrm{A \\to P}$ goes by these elementary steps; $\\mathrm{A^*}$ is an excited intermediate and P is absent at time zero.</p>$$\\begin{aligned} &\\mathrm{A + A \\rightleftharpoons A^* + A} && k_1,\\ k_{-1}\\\\ &\\mathrm{A^* \\to P} && k_2\\\\ &\\mathrm{A^* + P \\to P + P} && k_3 \\end{aligned}$$<p>With reaction 3 present, take $k_{-1} = k_3$, $k_2 \\ll k_{-1}\\conc{A}$ and $k_2 \\ll k_3\\conc{P}$. What are the orders in A and in P? Answer by obtaining the rate of formation of P. You may assume $\\conc{A}_0 = \\conc{A} + \\conc{P}$ (mass balance; $\\conc{A^*}$ is negligible).</p>",
+   "answer": "<p><b>Start</b> from $\\dd\\conc{P}/\\dd t = k_1\\conc{A}^2(k_2 + k_3\\conc{P})/(k_{-1}\\conc{A} + k_2 + k_3\\conc{P})$.</p><p><b>Drop $k_2$</b> top and bottom: $\\dfrac{k_1k_3\\conc{A}^2\\conc{P}}{k_{-1}\\conc{A} + k_3\\conc{P}}$.</p><p><b>Set $k_{-1} = k_3$:</b> $\\dfrac{k_1\\conc{A}^2\\conc{P}}{\\conc{A} + \\conc{P}}$.</p><p><b>Mass balance:</b> $$\\frac{\\dd\\conc{P}}{\\dd t} = \\frac{k_1}{\\conc{A}_0}\\conc{A}^2\\conc{P}$$ Second order in A, first order in P (autocatalytic).</p>",
    "rubric": [
-    "Impose $k_{-1} = k_3$ and small $k_2$",
-    "Use $\\conc{A}_0 = \\conc{A} + \\conc{P}$",
+    "$k_2$ dropped: $k_1k_3\\conc{A}^2\\conc{P}/(k_{-1}\\conc{A} + k_3\\conc{P})$",
+    "$k_{-1} = k_3$ gives $k_1\\conc{A}^2\\conc{P}/(\\conc{A} + \\conc{P})$",
+    "$\\conc{A} + \\conc{P} = \\conc{A}_0$",
     "Order 2 in A, 1 in P"
+   ],
+   "weights": [
+    2,
+    1,
+    1,
+    1
    ],
    "author": "CM2041 final AY22/23",
    "source": "CM2041 final AY22/23 Q3e (past paper)"
@@ -146,12 +213,21 @@
    "chunk": "CM2041/S2",
    "type": "self",
    "marks": 10,
-   "prompt": "Derive the dipole-dipole interaction energy for the two dipoles in this question (unequal lengths $l$ and $2l$), by summing the four charge-charge terms and expanding in $x = l/r$ to second order. Use $\\mu = ql$ and the charge-charge potential from the appendix.",
-   "answer": "Write the four charge-charge terms $V = \\sum q_iq_j/(4\\pi\\varepsilon_0 r_{ij})$, factor out $1/r$, and expand each $1/(1 \\pm ax)$ with the given series to second order in $x = l/r$. The leading surviving term is the dipole-dipole energy $\\propto 1/r^3$. CAUTION: whether this example uses equal dipole lengths has not been fully checked against the source; treat the unequal-length ($l$, $2l$) reading as provisional.",
+   "prompt": "<p>Two dipoles lie on one line in vacuum (figure): dipole $\\mu_1$ has charges $+q_1$ and $-q_1$ a distance $l$ apart; dipole $\\mu_2$ has $+q_2$ and $-q_2$ a distance $2l$ apart; the centres are $r$ apart. The appendix gives $\\mu = ql$ and the charge–charge energy $V = q_1 q_2 / (4\\pi\\varepsilon_0 r)$. You may use, for $x \\ll 1$: $\\dfrac{1}{1+ax} = 1 - ax + a^2x^2 - \\cdots$ and $\\dfrac{1}{1-ax} = 1 + ax + a^2x^2 + \\cdots$</p><figure class=\"fig\"><svg viewBox=\"0 0 300 80\" width=\"420\" role=\"img\" aria-label=\"Two collinear dipoles: +q1 and −q1 a distance l apart, then +q2 and −q2 a distance 2l apart; the dipole centres are r apart\"><path d=\"M40 50H70M170 50H230\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"40\" cy=\"50\" r=\"6\"/><circle cx=\"70\" cy=\"50\" r=\"6\" fill=\"var(--bone,#fff)\" stroke=\"currentColor\"/><circle cx=\"170\" cy=\"50\" r=\"6\"/><circle cx=\"230\" cy=\"50\" r=\"6\" fill=\"var(--bone,#fff)\" stroke=\"currentColor\"/><g font-size=\"11\"><text x=\"28\" y=\"74\">+q₁</text><text x=\"62\" y=\"74\">−q₁</text><text x=\"158\" y=\"74\">+q₂</text><text x=\"222\" y=\"74\">−q₂</text><text x=\"50\" y=\"34\">l</text><text x=\"194\" y=\"34\">2l</text><text x=\"120\" y=\"14\">r (centre to centre)</text></g><path d=\"M55 20H200\" stroke=\"currentColor\" stroke-dasharray=\"3 3\"/></svg></figure><p>When $r \\gg 2l$, the potential energy of $\\mu_1$ in the presence of $\\mu_2$ is $$V = -\\frac{\\mu_1\\mu_2}{2\\pi\\varepsilon_0 r^3} \\qquad (1)$$ Derive equation (1).</p>",
+   "answer": "<p><b>1. Four charge–charge terms.</b> Put the centre of $\\mu_1$ at 0 and of $\\mu_2$ at $r$: the charges sit at $-l/2$, $+l/2$ and $r - l$, $r + l$. The four separations are $r - l/2$ ($+q_1, +q_2$), $r + 3l/2$ ($+q_1, -q_2$), $r - 3l/2$ ($-q_1, +q_2$) and $r + l/2$ ($-q_1, -q_2$): $$V = \\frac{q_1q_2}{4\\pi\\varepsilon_0}\\left(\\frac{1}{r - \\frac{1}{2}l} - \\frac{1}{r + \\frac{3}{2}l} - \\frac{1}{r - \\frac{3}{2}l} + \\frac{1}{r + \\frac{1}{2}l}\\right)$$</p><p><b>2. Take out $1/r$</b>, with $x = l/r \\ll 1$: $$V = \\frac{q_1q_2}{4\\pi\\varepsilon_0 r}\\left(\\frac{1}{1 - \\frac{1}{2}x} - \\frac{1}{1 + \\frac{3}{2}x} - \\frac{1}{1 - \\frac{3}{2}x} + \\frac{1}{1 + \\frac{1}{2}x}\\right)$$</p><p><b>3. Expand to $x^2$.</b> The constants cancel ($1 - 1 - 1 + 1$), the $x$ terms cancel ($\\tfrac12 + \\tfrac32 - \\tfrac32 - \\tfrac12$), and the $x^2$ terms give $\\tfrac14 - \\tfrac94 - \\tfrac94 + \\tfrac14 = -4$: $$V = -\\frac{4q_1q_2}{4\\pi\\varepsilon_0 r}x^2 = -\\frac{4q_1q_2l^2}{4\\pi\\varepsilon_0 r^3}$$</p><p><b>4. Dipole moments.</b> $\\mu_1 = q_1l$ and $\\mu_2 = 2q_2l$, so $q_1q_2l^2 = \\mu_1\\mu_2/2$: $$V = -\\frac{2\\mu_1\\mu_2}{4\\pi\\varepsilon_0 r^3} = -\\frac{\\mu_1\\mu_2}{2\\pi\\varepsilon_0 r^3}$$</p>",
    "rubric": [
-    "Four charge-charge terms written with $\\mu = ql$",
-    "Series expansion in $x = l/r$ to second order",
-    "Leading dipole-dipole term $\\propto 1/r^3$ identified"
+    "Four terms with the right separations and signs",
+    "$1/r$ taken out, $x = l/r$",
+    "Each term expanded to $x^2$",
+    "Constants and $x$ terms cancel; sum $-4x^2$",
+    "$\\mu_1 = q_1l$, $\\mu_2 = 2q_2l$ give equation (1)"
+   ],
+   "weights": [
+    3,
+    1,
+    2,
+    2,
+    2
    ],
    "author": "CM2041 final AY22/23",
    "source": "CM2041 final AY22/23 Q4 (past paper)"
@@ -161,12 +237,19 @@
    "chunk": "CM2041/S1",
    "type": "self",
    "marks": 9,
-   "prompt": "Using Young's equation (not printed on the paper, so recall it), find the solid-gas surface tension and the contact angle for the two-liquid system in this question.",
-   "answer": "Young: $\\gamma_{sg} = \\gamma_{sl} + \\gamma_{lg}\\cos\\theta$. Solving with the paper's data gives $\\gamma_{sg} = 0.0607\\un{N\\,m^{-1}}$ and $\\theta = 45.0^{\\circ}$.",
+   "prompt": "<p>A droplet of liquid A on a surface has contact angle 58°; its surface tensions are $0.0728\\un{N\\,m^{-1}}$ (liquid–gas) and $0.0221\\un{N\\,m^{-1}}$ (solid–liquid). A droplet of liquid B on the same surface has $0.0587\\un{N\\,m^{-1}}$ (liquid–gas) and $0.0192\\un{N\\,m^{-1}}$ (solid–liquid). What is the solid–gas surface tension, and what is the contact angle of B (the angle or its cosine)? $\\cos 58° = 0.530$.</p>",
+   "answer": "<p><b>Young's equation:</b> $\\gamma_{sg} = \\gamma_{sl} + \\gamma_{lg}\\cos\\theta$.</p><p><b>From A:</b> $\\gamma_{sg} = 0.0221 + 0.0728 \\times 0.530 = \\mathbf{0.0607\\un{N\\,m^{-1}}}$.</p><p><b>For B</b> (same solid, so same $\\gamma_{sg}$): $\\cos\\theta = (\\gamma_{sg} - \\gamma_{sl})/\\gamma_{lg} = (0.0607 - 0.0192)/0.0587 = \\mathbf{0.707}$, so $\\theta = \\mathbf{45°}$.</p>",
    "rubric": [
-    "Young's equation recalled",
+    "Young: $\\gamma_{sg} = \\gamma_{sl} + \\gamma_{lg}\\cos\\theta$",
     "$\\gamma_{sg} = 0.0607\\un{N\\,m^{-1}}$",
-    "$\\theta = 45.0^{\\circ}$"
+    "Same $\\gamma_{sg}$ for B; $\\cos\\theta = 0.707$",
+    "$\\theta = 45°$"
+   ],
+   "weights": [
+    2,
+    3,
+    3,
+    1
    ],
    "author": "CM2041 final AY22/23",
    "source": "CM2041 final AY22/23 Q5a (past paper)"
@@ -176,11 +259,15 @@
    "chunk": "CM2041/S4",
    "type": "self",
    "marks": 6,
-   "prompt": "Define the Stern (compact) and diffuse parts of the electrical double layer (word limit 15-30 each).",
-   "answer": "Stern layer: ions adsorbed essentially in contact with the surface, giving a roughly linear potential drop. Diffuse layer: a cloud of counter-ions extending into solution where the potential decays towards zero.",
+   "prompt": "<p>An electrical double layer is two parallel layers of charge at a surface: the Stern layer and the diffuse layer. Explain what each is (15–30 words for each).</p>",
+   "answer": "<p><b>Stern layer:</b> the first layer at the surface: charged molecules or ions bound tightly to the surface.</p><p><b>Diffuse layer:</b> the second layer, outside it: charged molecules or ions loosely associated with the surface, free to move, rather than firmly anchored.</p>",
    "rubric": [
-    "Stern layer: adsorbed ions at the surface, near-linear potential drop",
-    "Diffuse layer: counter-ion cloud with decaying potential"
+    "Stern: first layer, ions bound tightly to the surface",
+    "Diffuse: second layer, ions loosely associated, mobile"
+   ],
+   "weights": [
+    3,
+    3
    ],
    "author": "CM2041 final AY22/23",
    "source": "CM2041 final AY22/23 Q5b (past paper)"
@@ -190,11 +277,17 @@
    "chunk": "CM2041/S4",
    "type": "self",
    "marks": 5,
-   "prompt": "Explain why a free liquid droplet takes a spherical shape (word limit 35-50).",
-   "answer": "Molecules at the interface are less stabilised than those in the bulk, so the system lowers its free energy by minimising surface area. For a fixed volume the sphere has the least area, so a small droplet becomes spherical.",
+   "prompt": "<p>Explain why a water droplet in the air tends to be spherical (35–50 words).</p>",
+   "answer": "<p>Molecules at the surface have fewer binding partners than those in the bulk, so they are less stable. A liquid therefore minimises its surface area, keeping as many molecules as possible in the bulk. For a fixed volume the sphere has the smallest surface area, so the droplet is spherical.</p>",
    "rubric": [
-    "Interface molecules are less stable, so area costs free energy",
-    "Minimum area at fixed volume is a sphere"
+    "Surface molecules have fewer neighbours, higher energy",
+    "The liquid minimises its surface area",
+    "Sphere: least area for a given volume"
+   ],
+   "weights": [
+    2,
+    2,
+    1
    ],
    "author": "CM2041 final AY22/23",
    "source": "CM2041 final AY22/23 Q5c (past paper)"
@@ -204,13 +297,21 @@
    "chunk": "CM2041/T3",
    "type": "self",
    "marks": 15,
-   "prompt": "Starting from the van der Waals equation (given), derive the compression factor as a virial series $Z = 1 + (b - a/RT)/V_m + \\dots$, then explain the sign of $Z-1$.",
-   "answer": "Write $Z = pV_m/RT$, expand $1/(1 - b/V_m) \\approx 1 + b/V_m + \\dots$, and collect: $Z = 1 + (b - a/RT)/V_m + \\dots$. $Z < 1$ when attractions dominate ($a/RT > b$); $Z > 1$ when repulsion (the $b$ term) dominates.",
+   "prompt": "<p>For a van der Waals gas, $\\left(P + \\dfrac{an^2}{V^2}\\right)(V - nb) = nRT$, find the expression for the compressibility factor $Z$. Discuss the conditions on the intermolecular forces (attractive against repulsive) that lead to $Z > 1$ and $Z < 1$.</p>",
+   "answer": "<p><b>1. Solve for $P$</b> (molar form): $P = \\dfrac{RT}{V_\\mathrm{m} - b} - \\dfrac{a}{V_\\mathrm{m}^2}$.</p><p><b>2. Form $Z$:</b> $$Z = \\frac{PV_\\mathrm{m}}{RT} = \\frac{1}{1 - b/V_\\mathrm{m}} - \\frac{a}{RTV_\\mathrm{m}}$$</p><p><b>3. Expand</b> $\\dfrac{1}{1 - b/V_\\mathrm{m}} = 1 + \\dfrac{b}{V_\\mathrm{m}} + \\left(\\dfrac{b}{V_\\mathrm{m}}\\right)^2 + \\cdots$: $$Z = 1 + \\left(b - \\frac{a}{RT}\\right)\\frac{1}{V_\\mathrm{m}} + b^2\\left(\\frac{1}{V_\\mathrm{m}}\\right)^2 + \\cdots$$</p><p><b>4. Conditions.</b> Every term after the second is positive, so $Z < 1$ only if $\\dfrac{a}{RTV_\\mathrm{m}} > \\dfrac{b}{V_\\mathrm{m}} + \\left(\\dfrac{b}{V_\\mathrm{m}}\\right)^2 + \\cdots$. Keeping only the $1/V_\\mathrm{m}$ term: $Z < 1$ when $a/RT > b$, and $Z > 1$ when $a/RT < b$.</p><p><b>5. Meaning.</b> $a$ measures attraction and $b$ the molecules' own volume (short-range repulsion). $Z < 1$ when attractive forces dominate; $Z > 1$ when size effects, the repulsions, dominate.</p>",
    "rubric": [
-    "$Z$ written from the vdW equation",
-    "Series expansion of $1/(1 - b/V_m)$",
-    "$Z = 1 + (b - a/RT)/V_m + \\dots$",
-    "Sign of $Z-1$ explained (attraction vs repulsion)"
+    "$P = RT/(V_\\mathrm{m} - b) - a/V_\\mathrm{m}^2$",
+    "$Z = 1/(1 - b/V_\\mathrm{m}) - a/(RTV_\\mathrm{m})$",
+    "Expansion: $Z = 1 + (b - a/RT)/V_\\mathrm{m} + b^2/V_\\mathrm{m}^2 + \\cdots$",
+    "$Z < 1$ when $a/RT > b$; $Z > 1$ when $a/RT < b$",
+    "Attraction dominates for $Z < 1$; repulsion (size) for $Z > 1$"
+   ],
+   "weights": [
+    2,
+    3,
+    4,
+    3,
+    3
    ],
    "author": "CM2041 final AY23/24",
    "source": "CM2041 final AY23/24 Q1a (past paper)"
@@ -220,41 +321,67 @@
    "chunk": "CM2041/T2",
    "type": "self",
    "marks": 10,
-   "prompt": "Two metal blocks at different temperatures are brought into thermal contact (the question says 'copper' but the data are for iron blocks). Find the heat transferred and the total entropy change.",
-   "answer": "Heat flows until the blocks reach a common temperature; the heat passed between the blocks is $19.25\\un{kJ}$ and the overall $\\Delta H = 0$ (closed, isolated pair). $\\Delta S_{tot} = \\sum C\\ln(T_f/T_i) \\approx +9.34\\un{J\\,K^{-1}}$ (using $273.15$ in the conversion; $+9.32$ with $273$). NOTE: the solution file writes '$\\Delta H_{internal} = 358\\un{J}$', which is wrong; the heat transferred is $19.25\\un{kJ}$. The question's 'copper' is a typo for iron.",
+   "prompt": "<p>Two iron blocks, each of mass 1.00 kg, one at 100 °C and the other at 0 °C, are placed in contact in an isolated container. The specific heat capacity of iron is $0.385\\un{J\\,K^{-1}\\,g^{-1}}$ (the paper says copper; see the note). Calculate $\\Delta H$ and $\\Delta S_\\text{tot}$ of the heat transfer.</p>",
+   "answer": "<p><b>Enthalpy.</b> The container is isolated: no heat crosses its wall, so $\\Delta H = 0$ for the whole system.</p><p><b>Final temperature.</b> Equal masses and heat capacities, so both end at 50 °C (323.15 K). The heat passing from hot to cold is $mc_s\\Delta T = 1000 \\times 0.385 \\times 50 = 1.93\\times10^4\\un{J}$ (19.3 kJ).</p><p><b>Entropy of each block</b> (heating at constant pressure): $$\\Delta S_\\text{hot} = mc_s\\ln\\frac{323.15}{373.15} = -55.4\\un{J\\,K^{-1}}$$ $$\\Delta S_\\text{cold} = mc_s\\ln\\frac{323.15}{273.15} = +64.7\\un{J\\,K^{-1}}$$</p><p><b>Total:</b> $\\Delta S_\\text{tot} = \\mathbf{+9.3\\un{J\\,K^{-1}}}$ (no exchange with the surroundings; positive, so spontaneous).</p>",
    "rubric": [
-    "Common final temperature found; overall $\\Delta H = 0$",
-    "Heat passed between blocks $= 19.25\\un{kJ}$ (solution file's 358 J is wrong)",
-    "$\\Delta S_{tot} \\approx +9.34\\un{J\\,K^{-1}}$"
+    "$\\Delta H = 0$ (isolated)",
+    "Both reach 50 °C",
+    "$\\Delta S_\\text{hot} = -55.4\\un{J\\,K^{-1}}$",
+    "$\\Delta S_\\text{cold} = +64.7\\un{J\\,K^{-1}}$",
+    "$\\Delta S_\\text{tot} = +9.3\\un{J\\,K^{-1}}$"
+   ],
+   "weights": [
+    2,
+    2,
+    2,
+    2,
+    2
    ],
    "author": "CM2041 final AY23/24",
-   "source": "CM2041 final AY23/24 Q1b (past paper)"
+   "source": "CM2041 final AY23/24 Q1b (past paper)",
+   "check": "The paper gives the heat capacity 'of copper' for iron blocks: a slip in the question. The solution's 358 J for the heat transferred should be $1.93\\times10^4\\un{J}$; its entropies are right."
   },
   {
    "id": "pp-cm2041-f2324-q2a",
    "chunk": "CM2041/T2",
    "type": "self",
    "marks": 15,
-   "prompt": "A two-chamber gas system (chamber B held isothermal while its volume halves) must be analysed. Deduce the final state and the total entropy change. $C_V$ is not stated in the extracted text; take $C_V = \\tfrac{3}{2}R$.",
-   "answer": "Chamber B isothermal at half volume doubles its pressure, which forces $T_A = 900\\un{K}$. With $C_V = \\tfrac{3}{2}R$ the total entropy change comes out $\\approx 34.1\\un{J\\,K^{-1}}$. CAUTION: $C_V$ was not stated in the extracted question; the $\\tfrac{3}{2}R$ assumption is consistent with the $34.1\\un{J\\,K^{-1}}$ answer but should be checked against the original paper.",
+   "prompt": "<p>A perfect gas in a cylinder is divided by a frictionless adiabatic piston into sections A and B; every change in B is isothermal. Each section holds 2.00 mol; initially $T_A = T_B = 300\\un{K}$ and $V_A = V_B = 2.00\\un{dm^3}$. Heat is supplied to A and the piston moves reversibly until $V_B = 1.00\\un{dm^3}$. Calculate $\\Delta S_A$ and $\\Delta S_B$. (The paper gives no $C_{V,\\mathrm{m}}$; the solution uses $\\tfrac32R$, a monatomic gas.)</p>",
+   "answer": "<p><b>1. Final state of B.</b> Isothermal and its volume halves, so $p_{B,f} = 2p_{B,i}$.</p><p><b>2. Final state of A.</b> The piston keeps the pressures equal: $p_{A,f} = 2p_{A,i}$. The total volume is fixed, so $V_{A,f} = 3.00\\un{dm^3}$. $$\\frac{T_{A,f}}{T_{A,i}} = \\frac{p_{A,f}V_{A,f}}{p_{A,i}V_{A,i}} = 2 \\times 1.5 = 3.00 \\;\\Rightarrow\\; T_{A,f} = 900\\un{K}$$</p><p><b>3. $\\Delta S_A$</b> (heat, then expand): $$\\Delta S_A = nC_{V,\\mathrm{m}}\\ln\\frac{T_{A,f}}{T_{A,i}} + nR\\ln\\frac{V_{A,f}}{V_{A,i}} = 2(12.47)\\ln 3 + 2(8.314)\\ln 1.5 = 27.4 + 6.7 = \\mathbf{+34.1\\un{J\\,K^{-1}}}$$</p><p><b>4. $\\Delta S_B$</b> (isothermal compression): $\\Delta S_B = nR\\ln\\dfrac{V_{B,f}}{V_{B,i}} = 2(8.314)\\ln 0.5 = \\mathbf{-11.5\\un{J\\,K^{-1}}}$.</p>",
    "rubric": [
-    "B isothermal at half volume: $p$ doubles",
-    "Deduce $T_A = 900\\un{K}$",
-    "Total $\\Delta S \\approx 34.1\\un{J\\,K^{-1}}$ with $C_V = \\tfrac{3}{2}R$"
+    "B isothermal, volume halved: $p_B$ doubles",
+    "Equal pressures; $V_{A,f} = 3.00\\un{dm^3}$",
+    "$T_{A,f} = 900\\un{K}$",
+    "$\\Delta S_A = nC_{V,\\mathrm{m}}\\ln 3 + nR\\ln 1.5 = +34.1\\un{J\\,K^{-1}}$",
+    "$\\Delta S_B = nR\\ln 0.5 = -11.5\\un{J\\,K^{-1}}$"
+   ],
+   "weights": [
+    2,
+    3,
+    3,
+    4,
+    3
    ],
    "author": "CM2041 final AY23/24",
-   "source": "CM2041 final AY23/24 Q2a (past paper)"
+   "source": "CM2041 final AY23/24 Q2a (past paper)",
+   "check": "The paper does not state $C_{V,\\mathrm{m}}$. The solution's 34.1 J/K needs $C_{V,\\mathrm{m}} = \\tfrac32R$; with $C_{V,\\mathrm{m}} = 20.8\\un{J\\,K^{-1}\\,mol^{-1}}$ (as in the Atkins version of this problem) $\\Delta S_A = 52.4\\un{J\\,K^{-1}}$."
   },
   {
    "id": "pp-cm2041-f2324-q2b",
    "chunk": "CM2041/T2",
    "type": "self",
    "marks": 10,
-   "prompt": "For the phase transition in this question, find the entropy change of the substance and of the surroundings at the normal boiling point.",
-   "answer": "At the normal boiling point $\\Delta S = \\Delta H/T \\approx 104.6\\un{J\\,K^{-1}\\,mol^{-1}}$, and $\\Delta S_{surr} = -\\Delta S$ (reversible transition, so $\\Delta S_{tot} = 0$).",
+   "prompt": "<p>The enthalpy of vaporization of methanol is $35.27\\un{kJ\\,mol^{-1}}$ at its normal boiling point, 64.1 °C. Calculate the entropy of vaporization at this temperature and the entropy change of the surroundings.</p>",
+   "answer": "<p><b>Reversible:</b> at the normal boiling point liquid and vapour are in equilibrium, so the transition is reversible and $q_\\text{rev} = \\Delta_\\text{vap}H$.</p><p>$$\\Delta_\\text{vap}S = \\frac{\\Delta_\\text{vap}H}{T_b} = \\frac{35270}{337.25} = \\mathbf{+104.6\\un{J\\,K^{-1}\\,mol^{-1}}}$$</p><p><b>Surroundings</b> give up the same heat at the same temperature: $\\Delta S_\\text{sur} = \\mathbf{-104.6\\un{J\\,K^{-1}\\,mol^{-1}}}$, so $\\Delta S_\\text{tot} = 0$ (equilibrium).</p>",
    "rubric": [
-    "$\\Delta S = \\Delta H/T$ at the boiling point $\\approx 104.6\\un{J\\,K^{-1}\\,mol^{-1}}$",
-    "$\\Delta S_{surr} = -\\Delta S$"
+    "Reversible at $T_b$, $q_\\text{rev} = \\Delta_\\text{vap}H$",
+    "$T_b = 337.25\\un{K}$; $\\Delta_\\text{vap}S = +104.6\\un{J\\,K^{-1}\\,mol^{-1}}$",
+    "$\\Delta S_\\text{sur} = -104.6\\un{J\\,K^{-1}\\,mol^{-1}}$"
+   ],
+   "weights": [
+    3,
+    4,
+    3
    ],
    "author": "CM2041 final AY23/24",
    "source": "CM2041 final AY23/24 Q2b (past paper)"
@@ -264,11 +391,15 @@
    "chunk": "CM2041/K2",
    "type": "self",
    "marks": 4,
-   "prompt": "From the initial-rate data in this question, find the rate law and its orders (reaction of NO with O$_2$).",
-   "answer": "Comparing initial rates gives rate $= k\\conc{NO}^2\\conc{O_2}$: second order in NO, first order in O$_2$.",
+   "prompt": "<p>For the overall reaction $\\mathrm{2\\,NO + O_2 \\xrightarrow{k} 2\\,NO_2}$ the rate was measured at one temperature:</p><table class=\\\"dat\\\"><tr><th>run</th><th>[NO] / M</th><th>[O<sub>2</sub>] / M</th><th>rate / M s<sup>−1</sup></th></tr><tr><td>1</td><td>0.045</td><td>0.045</td><td>1.2 × 10<sup>−3</sup></td></tr><tr><td>2</td><td>0.045</td><td>0.090</td><td>2.4 × 10<sup>−3</sup></td></tr><tr><td>3</td><td>0.090</td><td>0.090</td><td>9.6 × 10<sup>−3</sup></td></tr></table><p>What is the rate law for the reaction? Explain by comparing the runs.</p>",
+   "answer": "<p>Write rate $= k\\conc{NO}^x\\conc{O_2}^y$.</p><p><b>Runs 1 → 2:</b> $\\conc{O_2}$ doubles at fixed $\\conc{NO}$ and the rate doubles, so $y = 1$.</p><p><b>Runs 2 → 3:</b> $\\conc{NO}$ doubles at fixed $\\conc{O_2}$ and the rate quadruples, so $x = 2$.</p><p>$$\\text{rate} = k\\conc{NO}^2\\conc{O_2}$$</p>",
    "rubric": [
-    "Compare initial rates to get each order",
-    "Rate $= k\\conc{NO}^2\\conc{O_2}$"
+    "Runs 1, 2: rate doubles with $\\conc{O_2}$, so first order in O<sub>2</sub>",
+    "Runs 2, 3: rate ×4 with $\\conc{NO}$, so second order in NO; rate $= k\\conc{NO}^2\\conc{O_2}$"
+   ],
+   "weights": [
+    2,
+    2
    ],
    "author": "CM2041 final AY23/24",
    "source": "CM2041 final AY23/24 Q3a (past paper)"
@@ -278,12 +409,19 @@
    "chunk": "CM2041/K4",
    "type": "self",
    "marks": 6,
-   "prompt": "For the mechanism $2\\mathrm{A} \\rightleftharpoons \\mathrm{X}$; $\\mathrm{X} + \\mathrm{B} \\to \\mathrm{P}$, derive the rate law using the steady-state approximation on X. (Same scheme as CA2 AY21/22 Q4 with species renamed.)",
-   "answer": "Apply the steady state to X: $\\dd\\conc{X}/\\dd t = k_1\\conc{A}^2 - k_{-1}\\conc{X} - k_2\\conc{X}\\conc{B} = 0$, solve for $\\conc{X}$, then rate $= k_2\\conc{X}\\conc{B}$.",
+   "prompt": "<p>For the overall reaction $\\mathrm{2\\,NO + O_2 \\xrightarrow{k} 2\\,NO_2}$ the rate was measured at one temperature:</p><table class=\\\"dat\\\"><tr><th>run</th><th>[NO] / M</th><th>[O<sub>2</sub>] / M</th><th>rate / M s<sup>−1</sup></th></tr><tr><td>1</td><td>0.045</td><td>0.045</td><td>1.2 × 10<sup>−3</sup></td></tr><tr><td>2</td><td>0.045</td><td>0.090</td><td>2.4 × 10<sup>−3</sup></td></tr><tr><td>3</td><td>0.090</td><td>0.090</td><td>9.6 × 10<sup>−3</sup></td></tr></table><p>The reaction goes by $$\\begin{aligned} &\\mathrm{2\\,NO \\rightleftharpoons N_2O_2} && k_1,\\ k_{-1}\\\\ &\\mathrm{N_2O_2 + O_2 \\to 2\\,NO_2} && k_2 \\end{aligned}$$ where N<sub>2</sub>O<sub>2</sub> is an intermediate. Obtain the rate in terms of $k_1$, $k_{-1}$, $k_2$, $\\conc{NO}$ and $\\conc{O_2}$.</p>",
+   "answer": "<p><b>Rate from the last step:</b> rate $= -\\dfrac{\\dd\\conc{O_2}}{\\dd t} = k_2\\conc{N_2O_2}\\conc{O_2}$.</p><p><b>Steady state on N<sub>2</sub>O<sub>2</sub>:</b> $$\\frac{\\dd\\conc{N_2O_2}}{\\dd t} = k_1\\conc{NO}^2 - k_{-1}\\conc{N_2O_2} - k_2\\conc{N_2O_2}\\conc{O_2} = 0 \\;\\Rightarrow\\; \\conc{N_2O_2} = \\frac{k_1\\conc{NO}^2}{k_{-1} + k_2\\conc{O_2}}$$</p><p><b>Substitute:</b> $$\\text{rate} = \\frac{k_1k_2\\conc{NO}^2\\conc{O_2}}{k_{-1} + k_2\\conc{O_2}}$$</p>",
    "rubric": [
-    "Steady state on X with all three terms",
-    "Solve $\\conc{X}$",
-    "Rate $= k_2\\conc{X}\\conc{B}$ substituted"
+    "Rate $= k_2\\conc{N_2O_2}\\conc{O_2}$",
+    "Steady state on N<sub>2</sub>O<sub>2</sub> with all three terms",
+    "$\\conc{N_2O_2} = k_1\\conc{NO}^2/(k_{-1} + k_2\\conc{O_2})$",
+    "Rate $= k_1k_2\\conc{NO}^2\\conc{O_2}/(k_{-1} + k_2\\conc{O_2})$"
+   ],
+   "weights": [
+    1,
+    2,
+    1,
+    2
    ],
    "author": "CM2041 final AY23/24",
    "source": "CM2041 final AY23/24 Q3b (past paper)"
@@ -293,11 +431,15 @@
    "chunk": "CM2041/K4",
    "type": "self",
    "marks": 2,
-   "prompt": "Give the limiting rate law when $k_{-1} \\gg k_2\\conc{O_2}$ (pre-equilibrium) and show it reproduces the observed law from part (a).",
-   "answer": "When $k_{-1} \\gg k_2\\conc{B}$ the intermediate is in pre-equilibrium, so rate $= (k_1 k_2/k_{-1})\\conc{A}^2\\conc{B}$, which matches the order found from the data.",
+   "prompt": "<p>For the overall reaction $\\mathrm{2\\,NO + O_2 \\xrightarrow{k} 2\\,NO_2}$ the rate was measured at one temperature:</p><table class=\\\"dat\\\"><tr><th>run</th><th>[NO] / M</th><th>[O<sub>2</sub>] / M</th><th>rate / M s<sup>−1</sup></th></tr><tr><td>1</td><td>0.045</td><td>0.045</td><td>1.2 × 10<sup>−3</sup></td></tr><tr><td>2</td><td>0.045</td><td>0.090</td><td>2.4 × 10<sup>−3</sup></td></tr><tr><td>3</td><td>0.090</td><td>0.090</td><td>9.6 × 10<sup>−3</sup></td></tr></table><p>For the mechanism $\\mathrm{2\\,NO \\rightleftharpoons N_2O_2}$ ($k_1$, $k_{-1}$), $\\mathrm{N_2O_2 + O_2 \\to 2\\,NO_2}$ ($k_2$), the steady-state rate is $k_1k_2\\conc{NO}^2\\conc{O_2}/(k_{-1} + k_2\\conc{O_2})$. Under what condition does it follow the rate law rate $= k\\conc{NO}^2\\conc{O_2}$?</p>",
+   "answer": "<p>When $k_{-1} \\gg k_2\\conc{O_2}$ (the dimer falls apart much faster than it reacts): rate $= \\dfrac{k_1k_2}{k_{-1}}\\conc{NO}^2\\conc{O_2}$, the observed law with $k = k_1k_2/k_{-1}$.</p>",
    "rubric": [
-    "Impose $k_{-1} \\gg k_2\\conc{B}$ (pre-equilibrium)",
-    "Recover the observed rate law"
+    "$k_{-1} \\gg k_2\\conc{O_2}$",
+    "Rate $= (k_1k_2/k_{-1})\\conc{NO}^2\\conc{O_2}$, so $k = k_1k_2/k_{-1}$"
+   ],
+   "weights": [
+    1,
+    1
    ],
    "author": "CM2041 final AY23/24",
    "source": "CM2041 final AY23/24 Q3c (past paper)"
@@ -307,12 +449,21 @@
    "chunk": "CM2041/K1",
    "type": "self",
    "marks": 8,
-   "prompt": "With a stoichiometric feed $\\conc{NO}_0 = 2\\conc{O_2}_0$, use the integrated rate law (the integral $\\int x^n\\,\\dd x$ is given) to find the time for a stated conversion.",
-   "answer": "The stoichiometric feed makes the law effectively third order in NO, so integrate $-\\dd\\conc{NO}/\\dd t \\propto \\conc{NO}^3$ with $t_{1/2} \\propto 1/\\conc{NO}_0^2$; the stated conversion takes $20\\un{min}$.",
+   "prompt": "<p>For the overall reaction $\\mathrm{2\\,NO + O_2 \\xrightarrow{k} 2\\,NO_2}$ the rate was measured at one temperature:</p><table class=\\\"dat\\\"><tr><th>run</th><th>[NO] / M</th><th>[O<sub>2</sub>] / M</th><th>rate / M s<sup>−1</sup></th></tr><tr><td>1</td><td>0.045</td><td>0.045</td><td>1.2 × 10<sup>−3</sup></td></tr><tr><td>2</td><td>0.045</td><td>0.090</td><td>2.4 × 10<sup>−3</sup></td></tr><tr><td>3</td><td>0.090</td><td>0.090</td><td>9.6 × 10<sup>−3</sup></td></tr></table><p>With rate $= k\\conc{NO}^2\\conc{O_2}$, the half-life of NO is 80 min when $\\conc{NO}_0 = 2\\conc{O_2}_0 = a$. What is the half-life of NO when $\\conc{NO}_0 = 2\\conc{O_2}_0 = 2a$? You may use $\\int x^n\\,\\dd x = \\frac{1}{n+1}x^{n+1}$.</p>",
+   "answer": "<p><b>1. One variable.</b> Two NO are used per O<sub>2</sub>, and $\\conc{NO}_0 = 2\\conc{O_2}_0$, so $\\conc{O_2} = \\tfrac12\\conc{NO}$ at all times.</p><p><b>2. Rate in NO:</b> rate $= -\\tfrac12\\dfrac{\\dd\\conc{NO}}{\\dd t} = k\\conc{NO}^2\\conc{O_2} = \\tfrac12k\\conc{NO}^3$, so $-\\dfrac{\\dd\\conc{NO}}{\\dd t} = k\\conc{NO}^3$.</p><p><b>3. Integrate:</b> $\\displaystyle\\int_{\\conc{NO}_0}^{\\conc{NO}} \\conc{NO}^{-3}\\,\\dd\\conc{NO} = -\\int_0^t k\\,\\dd t$ gives $\\tfrac12\\left(\\conc{NO}^{-2} - \\conc{NO}_0^{-2}\\right) = kt$.</p><p><b>4. Half-life:</b> put $\\conc{NO} = \\tfrac12\\conc{NO}_0$: $\\tfrac12(4 - 1)\\conc{NO}_0^{-2} = kt_{1/2}$, so $t_{1/2} = \\dfrac{3}{2k\\conc{NO}_0^2}$.</p><p><b>5. Scale:</b> $t_{1/2} \\propto \\conc{NO}_0^{-2}$; doubling $\\conc{NO}_0$ divides it by 4: $t_{1/2} = 80/4 = \\mathbf{20\\un{min}}$.</p>",
    "rubric": [
-    "Use $\\conc{NO}_0 = 2\\conc{O_2}_0$ to reduce to third order in NO",
-    "Integrate with the given $\\int x^n\\,\\dd x$",
-    "Time $= 20\\un{min}$"
+    "$\\conc{O_2} = \\tfrac12\\conc{NO}$ throughout",
+    "$-\\dd\\conc{NO}/\\dd t = k\\conc{NO}^3$",
+    "Integrated: $\\tfrac12(\\conc{NO}^{-2} - \\conc{NO}_0^{-2}) = kt$",
+    "$t_{1/2} = 3/(2k\\conc{NO}_0^2)$, so $\\propto \\conc{NO}_0^{-2}$",
+    "$t_{1/2} = 20\\un{min}$"
+   ],
+   "weights": [
+    2,
+    2,
+    2,
+    1,
+    1
    ],
    "author": "CM2041 final AY23/24",
    "source": "CM2041 final AY23/24 Q3d (past paper)"
@@ -322,11 +473,23 @@
    "chunk": "CM2041/S3",
    "type": "self",
    "marks": 9,
-   "prompt": "For the three interaction-energy curves in this question, read $V(2a)/V(a)$ off each curve and identify the power of $1/r$, hence the interaction type. Appendix gives the charge-charge, charge-dipole and dipole-dipole forms.",
-   "answer": "A ratio $V(2a)/V(a) = 1/2$ means $1/r$ (ion-ion); $1/4$ means $1/r^2$ (ion-dipole); $1/8$ means $1/r^3$ (dipole-dipole). Match each curve to its power law.",
+   "prompt": "<p>Species A is an ion (a charge). Species B, C and D are each either an ion or a polar molecule (a dipole). The figure shows the potential energy $V$ against the centre-to-centre distance $r$ for (i) A and B, (ii) B and C, (iii) C and D; $a$, $b$, $c$ and $d$ are arbitrary units. The appendix gives how $V$ depends on $r$ for each kind of interaction.</p><figure class=\"fig\"><svg viewBox=\"0 0 520 170\" width=\"760\" role=\"img\" aria-label=\"Three curves of V against r, each negative and rising towards zero; arbitrary units a on r and b, c, d on V\"><path d=\"M22 24H160.0M22 24V151.2\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M52 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M82 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M112 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M142 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 36H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 48H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 60H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 72H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 84H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 96H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 108H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 120H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 132H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 144H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"47\" y=\"20\" font-size=\"8\">a</text><text x=\"77\" y=\"20\" font-size=\"8\">2a</text><text x=\"107\" y=\"20\" font-size=\"8\">3a</text><text x=\"137\" y=\"20\" font-size=\"8\">4a</text><text x=\"0\" y=\"51\" font-size=\"7\">−2b</text><text x=\"0\" y=\"75\" font-size=\"7\">−4b</text><text x=\"0\" y=\"99\" font-size=\"7\">−6b</text><text x=\"0\" y=\"123\" font-size=\"7\">−8b</text><text x=\"0\" y=\"147\" font-size=\"7\">−10b</text><path d=\"M44.8 150.3 L45.4 147.1 L46.0 144.0 L46.6 141.1 L47.2 138.3 L47.8 135.6 L48.4 133.1 L49.0 130.7 L49.6 128.3 L50.2 126.1 L50.8 124.0 L51.4 122.0 L52.0 120.0 L52.6 118.1 L53.2 116.3 L53.8 114.6 L54.4 112.9 L55.0 111.3 L55.6 109.7 L56.2 108.2 L56.8 106.8 L57.4 105.4 L58.0 104.0 L58.6 102.7 L59.2 101.4 L59.8 100.2 L60.4 99.0 L61.0 97.8 L61.6 96.7 L62.2 95.6 L62.8 94.6 L63.4 93.6 L64.0 92.6 L64.6 91.6 L65.2 90.7 L65.8 89.8 L66.4 88.9 L67.0 88.0 L67.6 87.2 L68.2 86.3 L68.8 85.5 L69.4 84.8 L70.0 84.0 L70.6 83.3 L71.2 82.5 L71.8 81.8 L72.4 81.1 L73.0 80.5 L73.6 79.8 L74.2 79.2 L74.8 78.5 L75.4 77.9 L76.0 77.3 L76.6 76.7 L77.2 76.2 L77.8 75.6 L78.4 75.1 L79.0 74.5 L79.6 74.0 L80.2 73.5 L80.8 73.0 L81.4 72.5 L82.0 72.0 L82.6 71.5 L83.2 71.1 L83.8 70.6 L84.4 70.2 L85.0 69.7 L85.6 69.3 L86.2 68.9 L86.8 68.4 L87.4 68.0 L88.0 67.6 L88.6 67.2 L89.2 66.9 L89.8 66.5 L90.4 66.1 L91.0 65.7 L91.6 65.4 L92.2 65.0 L92.8 64.7 L93.4 64.3 L94.0 64.0 L94.6 63.7 L95.2 63.3 L95.8 63.0 L96.4 62.7 L97.0 62.4 L97.6 62.1 L98.2 61.8 L98.8 61.5 L99.4 61.2 L100.0 60.9 L100.6 60.6 L101.2 60.4 L101.8 60.1 L102.4 59.8 L103.0 59.6 L103.6 59.3 L104.2 59.0 L104.8 58.8 L105.4 58.5 L106.0 58.3 L106.6 58.0 L107.2 57.8 L107.8 57.6 L108.4 57.3 L109.0 57.1 L109.6 56.9 L110.2 56.7 L110.8 56.4 L111.4 56.2 L112.0 56.0 L112.6 55.8 L113.2 55.6 L113.8 55.4 L114.4 55.2 L115.0 55.0 L115.6 54.8 L116.2 54.6 L116.8 54.4 L117.4 54.2 L118.0 54.0 L118.6 53.8 L119.2 53.6 L119.8 53.4 L120.4 53.3 L121.0 53.1 L121.6 52.9 L122.2 52.7 L122.8 52.6 L123.4 52.4 L124.0 52.2 L124.6 52.1 L125.2 51.9 L125.8 51.7 L126.4 51.6 L127.0 51.4 L127.6 51.3 L128.2 51.1 L128.8 51.0 L129.4 50.8 L130.0 50.7 L130.6 50.5 L131.2 50.4 L131.8 50.2 L132.4 50.1 L133.0 49.9 L133.6 49.8 L134.2 49.7 L134.8 49.5 L135.4 49.4 L136.0 49.3 L136.6 49.1 L137.2 49.0 L137.8 48.9 L138.4 48.7 L139.0 48.6 L139.6 48.5 L140.2 48.4 L140.8 48.2 L141.4 48.1 L142.0 48.0 L142.6 47.9 L143.2 47.8 L143.8 47.6 L144.4 47.5 L145.0 47.4 L145.6 47.3 L146.2 47.2 L146.8 47.1 L147.4 47.0 L148.0 46.9 L148.6 46.7 L149.2 46.6 L149.8 46.5 L150.4 46.4 L151.0 46.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"0\" y=\"10\" font-size=\"9\" font-weight=\"600\">(i) A and B</text><path d=\"M197 24H335.0M197 24V151.2\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M227 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M257 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M287 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M317 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 36H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 48H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 60H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 72H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 84H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 96H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 108H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 120H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 132H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 144H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"222\" y=\"20\" font-size=\"8\">a</text><text x=\"252\" y=\"20\" font-size=\"8\">2a</text><text x=\"282\" y=\"20\" font-size=\"8\">3a</text><text x=\"312\" y=\"20\" font-size=\"8\">4a</text><text x=\"175\" y=\"51\" font-size=\"7\">−2c</text><text x=\"175\" y=\"75\" font-size=\"7\">−4c</text><text x=\"175\" y=\"99\" font-size=\"7\">−6c</text><text x=\"175\" y=\"123\" font-size=\"7\">−8c</text><text x=\"175\" y=\"147\" font-size=\"7\">−10c</text><path d=\"M223.4 148.0 L224.0 142.5 L224.6 137.4 L225.2 132.6 L225.8 128.2 L226.4 124.0 L227.0 120.0 L227.6 116.3 L228.2 112.8 L228.8 109.4 L229.4 106.3 L230.0 103.3 L230.6 100.5 L231.2 97.9 L231.8 95.3 L232.4 92.9 L233.0 90.7 L233.6 88.5 L234.2 86.4 L234.8 84.5 L235.4 82.6 L236.0 80.8 L236.6 79.1 L237.2 77.5 L237.8 75.9 L238.4 74.4 L239.0 73.0 L239.6 71.6 L240.2 70.3 L240.8 69.0 L241.4 67.8 L242.0 66.7 L242.6 65.6 L243.2 64.5 L243.8 63.4 L244.4 62.5 L245.0 61.5 L245.6 60.6 L246.2 59.7 L246.8 58.8 L247.4 58.0 L248.0 57.2 L248.6 56.4 L249.2 55.7 L249.8 55.0 L250.4 54.3 L251.0 53.6 L251.6 53.0 L252.2 52.4 L252.8 51.7 L253.4 51.2 L254.0 50.6 L254.6 50.0 L255.2 49.5 L255.8 49.0 L256.4 48.5 L257.0 48.0 L257.6 47.5 L258.2 47.1 L258.8 46.6 L259.4 46.2 L260.0 45.8 L260.6 45.4 L261.2 45.0 L261.8 44.6 L262.4 44.2 L263.0 43.8 L263.6 43.5 L264.2 43.1 L264.8 42.8 L265.4 42.5 L266.0 42.1 L266.6 41.8 L267.2 41.5 L267.8 41.2 L268.4 40.9 L269.0 40.7 L269.6 40.4 L270.2 40.1 L270.8 39.9 L271.4 39.6 L272.0 39.4 L272.6 39.1 L273.2 38.9 L273.8 38.6 L274.4 38.4 L275.0 38.2 L275.6 38.0 L276.2 37.8 L276.8 37.6 L277.4 37.4 L278.0 37.2 L278.6 37.0 L279.2 36.8 L279.8 36.6 L280.4 36.4 L281.0 36.2 L281.6 36.1 L282.2 35.9 L282.8 35.7 L283.4 35.6 L284.0 35.4 L284.6 35.3 L285.2 35.1 L285.8 35.0 L286.4 34.8 L287.0 34.7 L287.6 34.5 L288.2 34.4 L288.8 34.3 L289.4 34.1 L290.0 34.0 L290.6 33.9 L291.2 33.7 L291.8 33.6 L292.4 33.5 L293.0 33.4 L293.6 33.3 L294.2 33.1 L294.8 33.0 L295.4 32.9 L296.0 32.8 L296.6 32.7 L297.2 32.6 L297.8 32.5 L298.4 32.4 L299.0 32.3 L299.6 32.2 L300.2 32.1 L300.8 32.0 L301.4 31.9 L302.0 31.8 L302.6 31.7 L303.2 31.7 L303.8 31.6 L304.4 31.5 L305.0 31.4 L305.6 31.3 L306.2 31.2 L306.8 31.2 L307.4 31.1 L308.0 31.0 L308.6 30.9 L309.2 30.9 L309.8 30.8 L310.4 30.7 L311.0 30.6 L311.6 30.6 L312.2 30.5 L312.8 30.4 L313.4 30.4 L314.0 30.3 L314.6 30.2 L315.2 30.2 L315.8 30.1 L316.4 30.1 L317.0 30.0 L317.6 29.9 L318.2 29.9 L318.8 29.8 L319.4 29.8 L320.0 29.7 L320.6 29.7 L321.2 29.6 L321.8 29.5 L322.4 29.5 L323.0 29.4 L323.6 29.4 L324.2 29.3 L324.8 29.3 L325.4 29.2 L326.0 29.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"175\" y=\"10\" font-size=\"9\" font-weight=\"600\">(ii) B and C</text><path d=\"M372 24H510.0M372 24V151.2\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M402 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M432 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M462 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M492 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 36H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 48H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 60H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 72H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 84H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 96H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 108H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 120H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 132H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 144H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"397\" y=\"20\" font-size=\"8\">a</text><text x=\"427\" y=\"20\" font-size=\"8\">2a</text><text x=\"457\" y=\"20\" font-size=\"8\">3a</text><text x=\"487\" y=\"20\" font-size=\"8\">4a</text><text x=\"350\" y=\"51\" font-size=\"7\">−2d</text><text x=\"350\" y=\"75\" font-size=\"7\">−4d</text><text x=\"350\" y=\"99\" font-size=\"7\">−6d</text><text x=\"350\" y=\"123\" font-size=\"7\">−8d</text><text x=\"350\" y=\"147\" font-size=\"7\">−10d</text><path d=\"M399.6 147.3 L400.2 139.6 L400.8 132.5 L401.4 126.0 L402.0 120.0 L402.6 114.5 L403.2 109.3 L403.8 104.6 L404.4 100.2 L405.0 96.1 L405.6 92.3 L406.2 88.8 L406.8 85.5 L407.4 82.4 L408.0 79.6 L408.6 76.9 L409.2 74.4 L409.8 72.0 L410.4 69.8 L411.0 67.7 L411.6 65.7 L412.2 63.9 L412.8 62.2 L413.4 60.5 L414.0 59.0 L414.6 57.5 L415.2 56.2 L415.8 54.8 L416.4 53.6 L417.0 52.4 L417.6 51.3 L418.2 50.3 L418.8 49.3 L419.4 48.3 L420.0 47.4 L420.6 46.6 L421.2 45.8 L421.8 45.0 L422.4 44.2 L423.0 43.5 L423.6 42.9 L424.2 42.2 L424.8 41.6 L425.4 41.0 L426.0 40.5 L426.6 39.9 L427.2 39.4 L427.8 38.9 L428.4 38.4 L429.0 38.0 L429.6 37.6 L430.2 37.1 L430.8 36.7 L431.4 36.4 L432.0 36.0 L432.6 35.6 L433.2 35.3 L433.8 35.0 L434.4 34.7 L435.0 34.4 L435.6 34.1 L436.2 33.8 L436.8 33.5 L437.4 33.3 L438.0 33.0 L438.6 32.8 L439.2 32.5 L439.8 32.3 L440.4 32.1 L441.0 31.9 L441.6 31.7 L442.2 31.5 L442.8 31.3 L443.4 31.1 L444.0 30.9 L444.6 30.8 L445.2 30.6 L445.8 30.4 L446.4 30.3 L447.0 30.1 L447.6 30.0 L448.2 29.9 L448.8 29.7 L449.4 29.6 L450.0 29.5 L450.6 29.3 L451.2 29.2 L451.8 29.1 L452.4 29.0 L453.0 28.9 L453.6 28.8 L454.2 28.7 L454.8 28.6 L455.4 28.5 L456.0 28.4 L456.6 28.3 L457.2 28.2 L457.8 28.1 L458.4 28.0 L459.0 27.9 L459.6 27.9 L460.2 27.8 L460.8 27.7 L461.4 27.6 L462.0 27.6 L462.6 27.5 L463.2 27.4 L463.8 27.4 L464.4 27.3 L465.0 27.2 L465.6 27.2 L466.2 27.1 L466.8 27.0 L467.4 27.0 L468.0 26.9 L468.6 26.9 L469.2 26.8 L469.8 26.8 L470.4 26.7 L471.0 26.7 L471.6 26.6 L472.2 26.6 L472.8 26.5 L473.4 26.5 L474.0 26.4 L474.6 26.4 L475.2 26.4 L475.8 26.3 L476.4 26.3 L477.0 26.2 L477.6 26.2 L478.2 26.2 L478.8 26.1 L479.4 26.1 L480.0 26.1 L480.6 26.0 L481.2 26.0 L481.8 26.0 L482.4 25.9 L483.0 25.9 L483.6 25.9 L484.2 25.8 L484.8 25.8 L485.4 25.8 L486.0 25.7 L486.6 25.7 L487.2 25.7 L487.8 25.7 L488.4 25.6 L489.0 25.6 L489.6 25.6 L490.2 25.6 L490.8 25.5 L491.4 25.5 L492.0 25.5 L492.6 25.5 L493.2 25.5 L493.8 25.4 L494.4 25.4 L495.0 25.4 L495.6 25.4 L496.2 25.4 L496.8 25.3 L497.4 25.3 L498.0 25.3 L498.6 25.3 L499.2 25.3 L499.8 25.2 L500.4 25.2 L501.0 25.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"10\" font-size=\"9\" font-weight=\"600\">(iii) C and D</text></svg><figcaption class=\"sm\">Redrawn from Figure 1: read the values at r = a and 2a from the grid.</figcaption></figure><p>(a) Is species B an ion or a polar molecule? (b) Is species C? (c) Is species D? Answer each by deducing from the figure how $V$ depends on $r$.</p>",
+   "answer": "<p><b>(a)</b> In (i), doubling $r$ from $a$ to $2a$ takes $V$ from $-8b$ to $-4b$: it halves, so $V \\propto -1/r$. That is a charge–charge interaction, so <b>B is an ion</b>.</p><p><b>(b)</b> In (ii), $V$ goes from $-8c$ to $-2c$: a quarter, so $V \\propto -1/r^2$, a charge–dipole interaction. B is an ion, so <b>C is a polar molecule</b>.</p><p><b>(c)</b> In (iii), $V$ goes from $-8d$ to $-d$: an eighth, so $V \\propto -1/r^3$, a dipole–dipole interaction, so <b>D is a polar molecule</b>.</p>",
    "rubric": [
-    "Read $V(2a)/V(a)$ from each curve",
-    "$1/r$: ion-ion; $1/r^2$: ion-dipole; $1/r^3$: dipole-dipole"
+    "(i): $V$ halves when $r$ doubles, so $1/r$",
+    "B is an ion",
+    "(ii): a quarter, so $1/r^2$",
+    "C is a dipole (charge–dipole with B)",
+    "(iii): an eighth, so $1/r^3$",
+    "D is a dipole (dipole–dipole with C)"
+   ],
+   "weights": [
+    2,
+    1,
+    2,
+    1,
+    2,
+    1
    ],
    "author": "CM2041 final AY23/24",
    "source": "CM2041 final AY23/24 Q4a-c (past paper)"
@@ -336,11 +499,17 @@
    "chunk": "CM2041/S3",
    "type": "self",
    "marks": 6,
-   "prompt": "Explain the origin of London (dispersion) forces (word limit 40-70).",
-   "answer": "A momentary fluctuation in the electron cloud of one molecule creates an instantaneous dipole, which induces a dipole in a neighbour; the two correlated dipoles attract. The effect is always present and grows with polarisability.",
+   "prompt": "<p>Species A is an ion (a charge). Species B, C and D are each either an ion or a polar molecule (a dipole). The figure shows the potential energy $V$ against the centre-to-centre distance $r$ for (i) A and B, (ii) B and C, (iii) C and D; $a$, $b$, $c$ and $d$ are arbitrary units. The appendix gives how $V$ depends on $r$ for each kind of interaction.</p><figure class=\"fig\"><svg viewBox=\"0 0 520 170\" width=\"760\" role=\"img\" aria-label=\"Three curves of V against r, each negative and rising towards zero; arbitrary units a on r and b, c, d on V\"><path d=\"M22 24H160.0M22 24V151.2\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M52 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M82 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M112 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M142 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 36H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 48H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 60H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 72H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 84H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 96H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 108H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 120H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 132H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M22 144H142\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"47\" y=\"20\" font-size=\"8\">a</text><text x=\"77\" y=\"20\" font-size=\"8\">2a</text><text x=\"107\" y=\"20\" font-size=\"8\">3a</text><text x=\"137\" y=\"20\" font-size=\"8\">4a</text><text x=\"0\" y=\"51\" font-size=\"7\">−2b</text><text x=\"0\" y=\"75\" font-size=\"7\">−4b</text><text x=\"0\" y=\"99\" font-size=\"7\">−6b</text><text x=\"0\" y=\"123\" font-size=\"7\">−8b</text><text x=\"0\" y=\"147\" font-size=\"7\">−10b</text><path d=\"M44.8 150.3 L45.4 147.1 L46.0 144.0 L46.6 141.1 L47.2 138.3 L47.8 135.6 L48.4 133.1 L49.0 130.7 L49.6 128.3 L50.2 126.1 L50.8 124.0 L51.4 122.0 L52.0 120.0 L52.6 118.1 L53.2 116.3 L53.8 114.6 L54.4 112.9 L55.0 111.3 L55.6 109.7 L56.2 108.2 L56.8 106.8 L57.4 105.4 L58.0 104.0 L58.6 102.7 L59.2 101.4 L59.8 100.2 L60.4 99.0 L61.0 97.8 L61.6 96.7 L62.2 95.6 L62.8 94.6 L63.4 93.6 L64.0 92.6 L64.6 91.6 L65.2 90.7 L65.8 89.8 L66.4 88.9 L67.0 88.0 L67.6 87.2 L68.2 86.3 L68.8 85.5 L69.4 84.8 L70.0 84.0 L70.6 83.3 L71.2 82.5 L71.8 81.8 L72.4 81.1 L73.0 80.5 L73.6 79.8 L74.2 79.2 L74.8 78.5 L75.4 77.9 L76.0 77.3 L76.6 76.7 L77.2 76.2 L77.8 75.6 L78.4 75.1 L79.0 74.5 L79.6 74.0 L80.2 73.5 L80.8 73.0 L81.4 72.5 L82.0 72.0 L82.6 71.5 L83.2 71.1 L83.8 70.6 L84.4 70.2 L85.0 69.7 L85.6 69.3 L86.2 68.9 L86.8 68.4 L87.4 68.0 L88.0 67.6 L88.6 67.2 L89.2 66.9 L89.8 66.5 L90.4 66.1 L91.0 65.7 L91.6 65.4 L92.2 65.0 L92.8 64.7 L93.4 64.3 L94.0 64.0 L94.6 63.7 L95.2 63.3 L95.8 63.0 L96.4 62.7 L97.0 62.4 L97.6 62.1 L98.2 61.8 L98.8 61.5 L99.4 61.2 L100.0 60.9 L100.6 60.6 L101.2 60.4 L101.8 60.1 L102.4 59.8 L103.0 59.6 L103.6 59.3 L104.2 59.0 L104.8 58.8 L105.4 58.5 L106.0 58.3 L106.6 58.0 L107.2 57.8 L107.8 57.6 L108.4 57.3 L109.0 57.1 L109.6 56.9 L110.2 56.7 L110.8 56.4 L111.4 56.2 L112.0 56.0 L112.6 55.8 L113.2 55.6 L113.8 55.4 L114.4 55.2 L115.0 55.0 L115.6 54.8 L116.2 54.6 L116.8 54.4 L117.4 54.2 L118.0 54.0 L118.6 53.8 L119.2 53.6 L119.8 53.4 L120.4 53.3 L121.0 53.1 L121.6 52.9 L122.2 52.7 L122.8 52.6 L123.4 52.4 L124.0 52.2 L124.6 52.1 L125.2 51.9 L125.8 51.7 L126.4 51.6 L127.0 51.4 L127.6 51.3 L128.2 51.1 L128.8 51.0 L129.4 50.8 L130.0 50.7 L130.6 50.5 L131.2 50.4 L131.8 50.2 L132.4 50.1 L133.0 49.9 L133.6 49.8 L134.2 49.7 L134.8 49.5 L135.4 49.4 L136.0 49.3 L136.6 49.1 L137.2 49.0 L137.8 48.9 L138.4 48.7 L139.0 48.6 L139.6 48.5 L140.2 48.4 L140.8 48.2 L141.4 48.1 L142.0 48.0 L142.6 47.9 L143.2 47.8 L143.8 47.6 L144.4 47.5 L145.0 47.4 L145.6 47.3 L146.2 47.2 L146.8 47.1 L147.4 47.0 L148.0 46.9 L148.6 46.7 L149.2 46.6 L149.8 46.5 L150.4 46.4 L151.0 46.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"0\" y=\"10\" font-size=\"9\" font-weight=\"600\">(i) A and B</text><path d=\"M197 24H335.0M197 24V151.2\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M227 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M257 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M287 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M317 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 36H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 48H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 60H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 72H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 84H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 96H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 108H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 120H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 132H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M197 144H317\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"222\" y=\"20\" font-size=\"8\">a</text><text x=\"252\" y=\"20\" font-size=\"8\">2a</text><text x=\"282\" y=\"20\" font-size=\"8\">3a</text><text x=\"312\" y=\"20\" font-size=\"8\">4a</text><text x=\"175\" y=\"51\" font-size=\"7\">−2c</text><text x=\"175\" y=\"75\" font-size=\"7\">−4c</text><text x=\"175\" y=\"99\" font-size=\"7\">−6c</text><text x=\"175\" y=\"123\" font-size=\"7\">−8c</text><text x=\"175\" y=\"147\" font-size=\"7\">−10c</text><path d=\"M223.4 148.0 L224.0 142.5 L224.6 137.4 L225.2 132.6 L225.8 128.2 L226.4 124.0 L227.0 120.0 L227.6 116.3 L228.2 112.8 L228.8 109.4 L229.4 106.3 L230.0 103.3 L230.6 100.5 L231.2 97.9 L231.8 95.3 L232.4 92.9 L233.0 90.7 L233.6 88.5 L234.2 86.4 L234.8 84.5 L235.4 82.6 L236.0 80.8 L236.6 79.1 L237.2 77.5 L237.8 75.9 L238.4 74.4 L239.0 73.0 L239.6 71.6 L240.2 70.3 L240.8 69.0 L241.4 67.8 L242.0 66.7 L242.6 65.6 L243.2 64.5 L243.8 63.4 L244.4 62.5 L245.0 61.5 L245.6 60.6 L246.2 59.7 L246.8 58.8 L247.4 58.0 L248.0 57.2 L248.6 56.4 L249.2 55.7 L249.8 55.0 L250.4 54.3 L251.0 53.6 L251.6 53.0 L252.2 52.4 L252.8 51.7 L253.4 51.2 L254.0 50.6 L254.6 50.0 L255.2 49.5 L255.8 49.0 L256.4 48.5 L257.0 48.0 L257.6 47.5 L258.2 47.1 L258.8 46.6 L259.4 46.2 L260.0 45.8 L260.6 45.4 L261.2 45.0 L261.8 44.6 L262.4 44.2 L263.0 43.8 L263.6 43.5 L264.2 43.1 L264.8 42.8 L265.4 42.5 L266.0 42.1 L266.6 41.8 L267.2 41.5 L267.8 41.2 L268.4 40.9 L269.0 40.7 L269.6 40.4 L270.2 40.1 L270.8 39.9 L271.4 39.6 L272.0 39.4 L272.6 39.1 L273.2 38.9 L273.8 38.6 L274.4 38.4 L275.0 38.2 L275.6 38.0 L276.2 37.8 L276.8 37.6 L277.4 37.4 L278.0 37.2 L278.6 37.0 L279.2 36.8 L279.8 36.6 L280.4 36.4 L281.0 36.2 L281.6 36.1 L282.2 35.9 L282.8 35.7 L283.4 35.6 L284.0 35.4 L284.6 35.3 L285.2 35.1 L285.8 35.0 L286.4 34.8 L287.0 34.7 L287.6 34.5 L288.2 34.4 L288.8 34.3 L289.4 34.1 L290.0 34.0 L290.6 33.9 L291.2 33.7 L291.8 33.6 L292.4 33.5 L293.0 33.4 L293.6 33.3 L294.2 33.1 L294.8 33.0 L295.4 32.9 L296.0 32.8 L296.6 32.7 L297.2 32.6 L297.8 32.5 L298.4 32.4 L299.0 32.3 L299.6 32.2 L300.2 32.1 L300.8 32.0 L301.4 31.9 L302.0 31.8 L302.6 31.7 L303.2 31.7 L303.8 31.6 L304.4 31.5 L305.0 31.4 L305.6 31.3 L306.2 31.2 L306.8 31.2 L307.4 31.1 L308.0 31.0 L308.6 30.9 L309.2 30.9 L309.8 30.8 L310.4 30.7 L311.0 30.6 L311.6 30.6 L312.2 30.5 L312.8 30.4 L313.4 30.4 L314.0 30.3 L314.6 30.2 L315.2 30.2 L315.8 30.1 L316.4 30.1 L317.0 30.0 L317.6 29.9 L318.2 29.9 L318.8 29.8 L319.4 29.8 L320.0 29.7 L320.6 29.7 L321.2 29.6 L321.8 29.5 L322.4 29.5 L323.0 29.4 L323.6 29.4 L324.2 29.3 L324.8 29.3 L325.4 29.2 L326.0 29.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"175\" y=\"10\" font-size=\"9\" font-weight=\"600\">(ii) B and C</text><path d=\"M372 24H510.0M372 24V151.2\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M402 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M432 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M462 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M492 24V144\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 36H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 48H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 60H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 72H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 84H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 96H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 108H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 120H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 132H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><path d=\"M372 144H492\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"397\" y=\"20\" font-size=\"8\">a</text><text x=\"427\" y=\"20\" font-size=\"8\">2a</text><text x=\"457\" y=\"20\" font-size=\"8\">3a</text><text x=\"487\" y=\"20\" font-size=\"8\">4a</text><text x=\"350\" y=\"51\" font-size=\"7\">−2d</text><text x=\"350\" y=\"75\" font-size=\"7\">−4d</text><text x=\"350\" y=\"99\" font-size=\"7\">−6d</text><text x=\"350\" y=\"123\" font-size=\"7\">−8d</text><text x=\"350\" y=\"147\" font-size=\"7\">−10d</text><path d=\"M399.6 147.3 L400.2 139.6 L400.8 132.5 L401.4 126.0 L402.0 120.0 L402.6 114.5 L403.2 109.3 L403.8 104.6 L404.4 100.2 L405.0 96.1 L405.6 92.3 L406.2 88.8 L406.8 85.5 L407.4 82.4 L408.0 79.6 L408.6 76.9 L409.2 74.4 L409.8 72.0 L410.4 69.8 L411.0 67.7 L411.6 65.7 L412.2 63.9 L412.8 62.2 L413.4 60.5 L414.0 59.0 L414.6 57.5 L415.2 56.2 L415.8 54.8 L416.4 53.6 L417.0 52.4 L417.6 51.3 L418.2 50.3 L418.8 49.3 L419.4 48.3 L420.0 47.4 L420.6 46.6 L421.2 45.8 L421.8 45.0 L422.4 44.2 L423.0 43.5 L423.6 42.9 L424.2 42.2 L424.8 41.6 L425.4 41.0 L426.0 40.5 L426.6 39.9 L427.2 39.4 L427.8 38.9 L428.4 38.4 L429.0 38.0 L429.6 37.6 L430.2 37.1 L430.8 36.7 L431.4 36.4 L432.0 36.0 L432.6 35.6 L433.2 35.3 L433.8 35.0 L434.4 34.7 L435.0 34.4 L435.6 34.1 L436.2 33.8 L436.8 33.5 L437.4 33.3 L438.0 33.0 L438.6 32.8 L439.2 32.5 L439.8 32.3 L440.4 32.1 L441.0 31.9 L441.6 31.7 L442.2 31.5 L442.8 31.3 L443.4 31.1 L444.0 30.9 L444.6 30.8 L445.2 30.6 L445.8 30.4 L446.4 30.3 L447.0 30.1 L447.6 30.0 L448.2 29.9 L448.8 29.7 L449.4 29.6 L450.0 29.5 L450.6 29.3 L451.2 29.2 L451.8 29.1 L452.4 29.0 L453.0 28.9 L453.6 28.8 L454.2 28.7 L454.8 28.6 L455.4 28.5 L456.0 28.4 L456.6 28.3 L457.2 28.2 L457.8 28.1 L458.4 28.0 L459.0 27.9 L459.6 27.9 L460.2 27.8 L460.8 27.7 L461.4 27.6 L462.0 27.6 L462.6 27.5 L463.2 27.4 L463.8 27.4 L464.4 27.3 L465.0 27.2 L465.6 27.2 L466.2 27.1 L466.8 27.0 L467.4 27.0 L468.0 26.9 L468.6 26.9 L469.2 26.8 L469.8 26.8 L470.4 26.7 L471.0 26.7 L471.6 26.6 L472.2 26.6 L472.8 26.5 L473.4 26.5 L474.0 26.4 L474.6 26.4 L475.2 26.4 L475.8 26.3 L476.4 26.3 L477.0 26.2 L477.6 26.2 L478.2 26.2 L478.8 26.1 L479.4 26.1 L480.0 26.1 L480.6 26.0 L481.2 26.0 L481.8 26.0 L482.4 25.9 L483.0 25.9 L483.6 25.9 L484.2 25.8 L484.8 25.8 L485.4 25.8 L486.0 25.7 L486.6 25.7 L487.2 25.7 L487.8 25.7 L488.4 25.6 L489.0 25.6 L489.6 25.6 L490.2 25.6 L490.8 25.5 L491.4 25.5 L492.0 25.5 L492.6 25.5 L493.2 25.5 L493.8 25.4 L494.4 25.4 L495.0 25.4 L495.6 25.4 L496.2 25.4 L496.8 25.3 L497.4 25.3 L498.0 25.3 L498.6 25.3 L499.2 25.3 L499.8 25.2 L500.4 25.2 L501.0 25.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"350\" y=\"10\" font-size=\"9\" font-weight=\"600\">(iii) C and D</text></svg><figcaption class=\"sm\">Redrawn from Figure 1: read the values at r = a and 2a from the grid.</figcaption></figure><p>Two non-polar molecules can attract each other through the induced dipole–induced dipole interaction. Explain what this interaction is (40–70 words).</p>",
+   "answer": "<p>The electrons of one molecule can flicker into an arrangement with partial positive and negative charges, giving an instantaneous dipole moment $\\mu_1$. This dipole polarises a neighbouring molecule and induces in it an instantaneous dipole $\\mu_2$. The two dipoles attract, lowering the energy: this is the induced dipole–induced dipole (London dispersion) interaction.</p>",
    "rubric": [
-    "Instantaneous (fluctuating) dipole on one molecule",
-    "Induces a dipole in a neighbour, giving net attraction"
+    "Electron fluctuation gives an instantaneous dipole",
+    "It polarises a neighbour and induces a dipole",
+    "The two dipoles attract, lowering the energy"
+   ],
+   "weights": [
+    2,
+    2,
+    2
    ],
    "author": "CM2041 final AY23/24",
    "source": "CM2041 final AY23/24 Q4d (past paper)"
@@ -350,12 +519,17 @@
    "chunk": "CM2041/S4",
    "type": "self",
    "marks": 5,
-   "prompt": "A wire floats on a liquid surface; using the given force $= \\gamma \\times \\text{length}$, find the quantity asked. Note the single-surface vs two-contact-line subtlety.",
-   "answer": "Balance weight against the surface-tension force $\\gamma \\times \\text{length}$; the mark-scheme uses one surface, giving the stated length $0.135\\un{m}$. A real floating wire has two contact lines ($2\\gamma l$), which would halve that length. NOTE: the solution counts one surface only.",
+   "prompt": "<p>1.00 g of a metal is shaped into a wire. What is the minimum length of the wire for it to float on water? The surface tension of water is $0.0728\\un{N\\,m^{-1}}$ and $g = 9.80\\un{m\\,s^{-2}}$. The surface force opposing it is (surface tension) × (length of the wire).</p>",
+   "answer": "<p>It floats when the surface force at least balances its weight: $\\gamma l \\ge mg$.</p><p>$$l \\ge \\frac{mg}{\\gamma} = \\frac{(1.00\\times10^{-3}\\un{kg})(9.80\\un{m\\,s^{-2}})}{0.0728\\un{N\\,m^{-1}}} = \\mathbf{0.135\\un{m}}$$</p>",
    "rubric": [
-    "Force balance weight $= \\gamma \\times$ length",
-    "Mark-scheme (one surface) length $= 0.135\\un{m}$",
-    "Note that two contact lines ($2\\gamma l$) would halve it"
+    "Condition $\\gamma l \\ge mg$",
+    "Mass in kg ($1.00\\times10^{-3}$)",
+    "$l = 0.135\\un{m}$"
+   ],
+   "weights": [
+    2,
+    1,
+    2
    ],
    "author": "CM2041 final AY23/24",
    "source": "CM2041 final AY23/24 Q5a (past paper)"
@@ -365,12 +539,19 @@
    "chunk": "CM2041/S1",
    "type": "self",
    "marks": 6,
-   "prompt": "Invert the Young's-equation analysis of the earlier surface-tension question to find the liquid-gas surface tension and the contact angle.",
-   "answer": "Rearrange Young's equation using surface A to extract $\\gamma_{lg} = 0.0184\\un{N\\,m^{-1}}$, then $\\theta = 120^{\\circ}$.",
+   "prompt": "<p>A droplet of a liquid on surface A has contact angle 60°; the surface tensions there are $0.0403\\un{N\\,m^{-1}}$ (solid–gas) and $0.0311\\un{N\\,m^{-1}}$ (solid–liquid). On surface B the same liquid has $0.0750\\un{N\\,m^{-1}}$ (solid–gas) and $0.0842\\un{N\\,m^{-1}}$ (solid–liquid). What is the contact angle on surface B?</p>",
+   "answer": "<p><b>Young's equation:</b> $\\gamma_{sl} + \\gamma_{lg}\\cos\\theta = \\gamma_{sg}$.</p><p><b>From surface A</b> (same liquid, so same $\\gamma_{lg}$): $\\gamma_{lg} = \\dfrac{\\gamma_{sg} - \\gamma_{sl}}{\\cos\\theta} = \\dfrac{0.0403 - 0.0311}{0.5} = 0.0184\\un{N\\,m^{-1}}$.</p><p><b>On surface B:</b> $\\cos\\theta = \\dfrac{0.0750 - 0.0842}{0.0184} = -0.5$, so $\\theta = \\mathbf{120°}$.</p>",
    "rubric": [
-    "Rearrange Young's equation for $\\gamma_{lg}$",
-    "$\\gamma_{lg} = 0.0184\\un{N\\,m^{-1}}$",
-    "$\\theta = 120^{\\circ}$"
+    "Young's equation",
+    "$\\gamma_{lg} = 0.0184\\un{N\\,m^{-1}}$ from surface A",
+    "$\\cos\\theta = -0.5$ on B",
+    "$\\theta = 120°$"
+   ],
+   "weights": [
+    1,
+    2,
+    2,
+    1
    ],
    "author": "CM2041 final AY23/24",
    "source": "CM2041 final AY23/24 Q5b (past paper)"
@@ -380,11 +561,17 @@
    "chunk": "CM2041/S4",
    "type": "self",
    "marks": 4,
-   "prompt": "Using the Langmuir isotherm $a = Ap/(1+Ap)$ (given), sketch the coverage against pressure and say what the plateau means.",
-   "answer": "The curve rises and saturates: at low $p$, $a \\approx Ap$ (linear); at high $p$, $a \\to 1$ (plateau). The plateau is a complete monolayer, with all sites occupied.",
+   "prompt": "<p>Sketch the amount adsorbed $a$ (vertical) against the gas pressure $p$ (horizontal) for the Langmuir adsorption model, showing qualitatively how $a$ changes as $p$ increases. Explain what happens in the flat region where $a$ no longer depends on $p$ (5–10 words).</p>",
+   "answer": "<p><b>Sketch:</b> from the origin, $a$ rises roughly linearly at low $p$, curves over, and levels off to a plateau at high $p$.</p><p><b>Flat region:</b> a complete monolayer has formed; every site is occupied.</p>",
    "rubric": [
-    "Saturating curve: linear at low $p$, flat at high $p$",
-    "Plateau = complete monolayer"
+    "Starts at the origin, rises, curves over",
+    "Plateau at high $p$",
+    "Plateau: a complete monolayer (all sites full)"
+   ],
+   "weights": [
+    2,
+    1,
+    1
    ],
    "author": "CM2041 final AY23/24",
    "source": "CM2041 final AY23/24 Q5c (past paper)"
@@ -394,12 +581,17 @@
    "chunk": "CM2041/T6",
    "type": "self",
    "marks": 10,
-   "prompt": "Explain how the molar internal energy $U$ and the slope $C_V/R$ differ between a monatomic atom, a linear molecule and a non-linear molecule (equipartition).",
-   "answer": "By equipartition $C_V/R = \\tfrac{3}{2}$ (atom), $\\tfrac{5}{2}$ (linear), $3$ (non-linear) once rotational modes are active; the reference $U(0)$ also differs by the number of active degrees of freedom.",
+   "prompt": "<p>Use the internal energy expressions for an ideal gas to discuss briefly how chemical structure affects the internal energy of an ideal gas.</p>",
+   "answer": "<p>Equipartition gives $U_\\mathrm{m}(T) = U_\\mathrm{m}(0) + \\tfrac32RT$ (atom), $U_\\mathrm{m}(0) + \\tfrac52RT$ (linear molecule) or $U_\\mathrm{m}(0) + 3RT$ (non-linear molecule). Structure enters in two ways:</p><p><b>1. $U_\\mathrm{m}(0)$</b> differs between molecules: it holds the chemical bond energy and the vibrational (zero-point) energy.</p><p><b>2. The slope</b> of $U_\\mathrm{m}$ against $T$, in units of $R$, depends on shape: 3/2 for an atom (translation only), 5/2 for a linear molecule (+2 rotations), 3 for a non-linear molecule (+3 rotations).</p>",
    "rubric": [
-    "$C_V/R = 3/2$ for an atom",
-    "$5/2$ for a linear molecule",
-    "$3$ for a non-linear molecule"
+    "$U_\\mathrm{m}(0)$ differs with structure (bond and vibrational energy)",
+    "The slope $\\dd U_\\mathrm{m}/\\dd T$ depends on shape",
+    "Slopes 3/2, 5/2, 3 (×$R$) for atom, linear, non-linear"
+   ],
+   "weights": [
+    4,
+    2,
+    4
    ],
    "author": "CM2041 CA1 AY22/23",
    "source": "CM2041 CA1 AY22/23 Q1 (past paper)"
@@ -409,11 +601,17 @@
    "chunk": "CM2041/T6",
    "type": "self",
    "marks": 15,
-   "prompt": "Explain why the pressure of a real gas is lower than that of a perfect gas at the same temperature and volume.",
-   "answer": "Attractive forces between molecules pull a molecule approaching the wall back towards the bulk, reducing the momentum delivered per collision, so $p_{real} < p_{ideal}$.",
+   "prompt": "<p>Under normal conditions, equal amounts of an ideal gas and a real gas are held in containers of the same size at the same temperature. The pressure of the real gas is always lower than that of the ideal gas. Explain why, from the particle point of view.</p>",
+   "answer": "<p>Real-gas molecules interact, and under normal conditions the interaction is mainly <b>attractive</b>.</p><p>Pressure is the average result of molecules colliding with the container wall: the more momentum they bring to the wall, the higher the pressure.</p><p>A molecule about to hit the wall is pulled back by its neighbours in the bulk, so it strikes with less momentum (and less often). The real gas therefore exerts a lower pressure than the ideal gas under the same conditions.</p>",
    "rubric": [
-    "Intermolecular attractions reduce wall-collision momentum",
-    "Hence $p_{real} < p_{ideal}$"
+    "Real gases have intermolecular interactions, mainly attractive under normal conditions",
+    "Pressure comes from momentum of wall collisions",
+    "Attractions reduce the collision momentum, so lower pressure"
+   ],
+   "weights": [
+    5,
+    5,
+    5
    ],
    "author": "CM2041 CA1 AY22/23",
    "source": "CM2041 CA1 AY22/23 Q2 (past paper)"
@@ -423,12 +621,21 @@
    "chunk": "CM2041/T3",
    "type": "self",
    "marks": 30,
-   "prompt": "From the van der Waals equation (series $1/(1-x)$ given), derive the second and third virial coefficients and obtain $a$ and $b$ from the data in this question.",
-   "answer": "Expanding gives $B = b - a/RT$ and $C = b^2$. Fitting the paper's data yields $b = 34.6\\un{cm^3\\,mol^{-1}}$ and $a = 1.26\\un{dm^6\\,atm\\,mol^{-2}}$.",
+   "prompt": "<p>Use the Taylor-series approximation $\\dfrac{1}{1-x} \\approx 1 + x + x^2 + \\cdots$ for $x \\ll 1$ to express the van der Waals equation in powers of $1/V_\\mathrm{m}$, and obtain expressions for $B$, the first virial coefficient, and $C$, the second, in terms of the van der Waals constants $a$ and $b$. For argon at 273 K the measured values are $B = -21.7\\un{cm^3\\,mol^{-1}}$ and $C = 1200\\un{cm^6\\,mol^{-2}}$. What are $a$ and $b$ for argon at this temperature?</p>",
+   "answer": "<p><b>1. Solve for $p$:</b> from $\\left(p + \\dfrac{a}{V_\\mathrm{m}^2}\\right)(V_\\mathrm{m} - b) = RT$, $p = \\dfrac{RT}{V_\\mathrm{m} - b} - \\dfrac{a}{V_\\mathrm{m}^2}$.</p><p><b>2. Form $Z$:</b> $Z = \\dfrac{pV_\\mathrm{m}}{RT} = \\dfrac{1}{1 - b/V_\\mathrm{m}} - \\dfrac{a}{RTV_\\mathrm{m}}$.</p><p><b>3. Expand</b> with $x = b/V_\\mathrm{m} \\ll 1$: $$Z = 1 + \\left(b - \\frac{a}{RT}\\right)\\frac{1}{V_\\mathrm{m}} + \\frac{b^2}{V_\\mathrm{m}^2} + \\cdots$$</p><p><b>4. Compare</b> with $Z = 1 + B/V_\\mathrm{m} + C/V_\\mathrm{m}^2 + \\cdots$: $$B = b - \\frac{a}{RT}, \\qquad C = b^2$$</p><p><b>5. Argon:</b> $b = \\sqrt{C} = \\sqrt{1200} = 34.6\\un{cm^3\\,mol^{-1}}$; $a = RT(b - B) = (0.08206\\un{dm^3\\,atm\\,K^{-1}\\,mol^{-1}})(273\\un{K})(0.0346 + 0.0217)\\un{dm^3\\,mol^{-1}} = \\mathbf{1.26\\un{dm^6\\,atm\\,mol^{-2}}}$.</p>",
    "rubric": [
-    "$B = b - a/RT$",
-    "$C = b^2$",
-    "$b = 34.6\\un{cm^3\\,mol^{-1}}$ and $a = 1.26\\un{dm^6\\,atm\\,mol^{-2}}$"
+    "$Z = 1/(1 - b/V_\\mathrm{m}) - a/(RTV_\\mathrm{m})$",
+    "Series: $Z = 1 + (b - a/RT)/V_\\mathrm{m} + b^2/V_\\mathrm{m}^2$",
+    "$B = b - a/RT$, $C = b^2$",
+    "$b = 34.6\\un{cm^3\\,mol^{-1}}$",
+    "$a = 1.26\\un{dm^6\\,atm\\,mol^{-2}}$ (units converted)"
+   ],
+   "weights": [
+    6,
+    6,
+    6,
+    5,
+    7
    ],
    "author": "CM2041 CA1 AY22/23",
    "source": "CM2041 CA1 AY22/23 Q3 (past paper)"
@@ -438,12 +645,21 @@
    "chunk": "CM2041/T1",
    "type": "self",
    "marks": 30,
-   "prompt": "A perfect gas is compressed reversibly and adiabatically (same set-up as the 1st-Law tutorial exercise 2.10(a)). Find $w$, $\\Delta U$ and $\\Delta H$.",
-   "answer": "With $q = 0$, $w = \\Delta U = C_V\\Delta T$; using the paper's numbers $w = -194\\un{J}$ and $\\Delta H = C_p\\Delta T = -250\\un{J}$.",
+   "prompt": "<p>A sample of carbon dioxide of mass 2.45 g at 27.0 °C expands reversibly and adiabatically from 500 cm³ to 3.00 dm³. Calculate $w$, $q$, $\\Delta U$ and $\\Delta H$, using $C_{p,\\mathrm{m}} = 37.11\\un{J\\,K^{-1}\\,mol^{-1}}$. Treat CO<sub>2</sub> as a perfect gas. (Appendix: $VT^c$ = constant, $c = C_{V,\\mathrm{m}}/R$.)</p>",
+   "answer": "<p><b>1. Adiabatic:</b> $q = 0$, so $\\Delta U = w$.</p><p><b>2. Amount and $c$:</b> $n = 2.45/44.01 = 0.0557\\un{mol}$; $C_{V,\\mathrm{m}} = 37.11 - 8.314 = 28.80\\un{J\\,K^{-1}\\,mol^{-1}}$; $c = C_{V,\\mathrm{m}}/R = 3.463$.</p><p><b>3. Final temperature:</b> $T_f = T_i\\left(\\dfrac{V_i}{V_f}\\right)^{1/c} = 300.15 \\times \\left(\\dfrac{0.500}{3.00}\\right)^{1/3.463} = 179\\un{K}$.</p><p><b>4. Work:</b> $w = \\Delta U = nC_{V,\\mathrm{m}}\\Delta T = 0.0557 \\times 28.80 \\times (179 - 300) = \\mathbf{-194\\un{J}}$.</p><p><b>5. Enthalpy:</b> $\\Delta H = nC_{p,\\mathrm{m}}\\Delta T = 0.0557 \\times 37.11 \\times (-121) = \\mathbf{-250\\un{J}}$.</p>",
    "rubric": [
-    "$q=0$ so $w = \\Delta U = C_V\\Delta T$",
-    "$w = -194\\un{J}$",
-    "$\\Delta H = -250\\un{J}$"
+    "$q = 0$; $\\Delta U = w$",
+    "$C_{V,\\mathrm{m}} = C_{p,\\mathrm{m}} - R$; $c = 3.46$",
+    "$T_f = 179\\un{K}$",
+    "$w = \\Delta U = -194\\un{J}$",
+    "$\\Delta H = nC_{p,\\mathrm{m}}\\Delta T = -250\\un{J}$"
+   ],
+   "weights": [
+    6,
+    5,
+    7,
+    7,
+    5
    ],
    "author": "CM2041 CA1 AY22/23",
    "source": "CM2041 CA1 AY22/23 Q4 (past paper)"
@@ -453,26 +669,38 @@
    "chunk": "CM2041/T4",
    "type": "self",
    "marks": 15,
-   "prompt": "Use Kirchhoff's law with $\\Delta_r C_p^{\\circ}$ (from the appendix) to find $\\Delta_r H^{\\circ}$ at the new temperature in this question. Watch J against kJ.",
-   "answer": "$\\Delta_r H^{\\circ}(T_2) = \\Delta_r H^{\\circ}(T_1) + \\Delta_r C_p^{\\circ}(T_2 - T_1) = -56.98\\un{kJ\\,mol^{-1}}$. (The solution file adds J to kJ without converting; the final number is right.)",
+   "prompt": "<p>Use the data to calculate the standard reaction enthalpy of $\\mathrm{2\\,NO_2(g) \\to N_2O_4(g)}$ at 373.15 K from its value at 298.15 K.</p><table class=\\\"dat\\\"><tr><th></th><th>$\\Delta_\\mathrm{f}H^\\circ$ / kJ mol<sup>−1</sup></th><th>$C_{p,\\mathrm{m}}$ / J K<sup>−1</sup> mol<sup>−1</sup></th></tr><tr><td>NO<sub>2</sub>(g)</td><td>+33.18</td><td>37.20</td></tr><tr><td>N<sub>2</sub>O<sub>4</sub>(g)</td><td>+9.16</td><td>77.28</td></tr></table>",
+   "answer": "<p><b>1. At 298.15 K:</b> $\\Delta_\\mathrm{r}H^\\circ = 9.16 - 2(33.18) = -57.20\\un{kJ\\,mol^{-1}}$.</p><p><b>2.</b> $\\Delta_\\mathrm{r}C_p = 77.28 - 2(37.20) = +2.88\\un{J\\,K^{-1}\\,mol^{-1}}$.</p><p><b>3. Kirchhoff</b> (constant $\\Delta_\\mathrm{r}C_p$, $\\Delta T = 75\\un{K}$): $\\Delta_\\mathrm{r}H^\\circ(373.15) = -57.20 + (2.88\\times10^{-3})(75) = \\mathbf{-56.98\\un{kJ\\,mol^{-1}}}$.</p>",
    "rubric": [
-    "Kirchhoff: $\\Delta_r H^{\\circ}(T_2) = \\Delta_r H^{\\circ}(T_1) + \\Delta_r C_p^{\\circ}\\Delta T$",
-    "Convert J and kJ consistently",
-    "$\\Delta_r H^{\\circ} = -56.98\\un{kJ\\,mol^{-1}}$"
+    "$\\Delta_\\mathrm{r}H^\\circ(298) = -57.20\\un{kJ\\,mol^{-1}}$",
+    "$\\Delta_\\mathrm{r}C_p = +2.88\\un{J\\,K^{-1}\\,mol^{-1}}$",
+    "Kirchhoff with J converted to kJ: $-56.98\\un{kJ\\,mol^{-1}}$"
+   ],
+   "weights": [
+    5,
+    4,
+    6
    ],
    "author": "CM2041 CA1 AY22/23",
-   "source": "CM2041 CA1 AY22/23 Q5 (past paper)"
+   "source": "CM2041 CA1 AY22/23 Q5 (past paper)",
+   "check": "The solution adds $2.88 \\times 75$ (in J) to $-57.20$ (in kJ) without converting; the number it prints is right."
   },
   {
    "id": "pp-cm2041-c12324-q1",
    "chunk": "CM2041/T6",
    "type": "self",
    "marks": 20,
-   "prompt": "Explain why heat capacity is a path-dependent quantity, so that $C_p \\ne C_V$.",
-   "answer": "Heat $q$ depends on the path, so the heat needed per degree depends on what is held fixed. At constant $p$ some energy does expansion work, so $C_p > C_V$; at constant $V$ none does.",
+   "prompt": "<p>Is the general heat capacity a state function or a path function? Justify your answer.</p>",
+   "answer": "<p>It is a <b>path function</b>.</p><p>$C = \\delta q/\\dd T$, and heat depends on the path. The heat needed to raise the temperature of the same system by the same amount depends on how it is done: at constant pressure ($C_p$) the system also does expansion work, so $C_p > C_V$ for the same system and the same temperature change.</p>",
    "rubric": [
-    "Heat is path-dependent (state vs path functions)",
-    "At constant $p$, part of $q$ does expansion work, so $C_p > C_V$"
+    "Path function",
+    "Its value depends on the path (it is built from heat, a path function)",
+    "Example: $C_p \\ne C_V$ for the same system"
+   ],
+   "weights": [
+    6,
+    7,
+    7
    ],
    "author": "CM2041 CA1 AY23/24",
    "source": "CM2041 CA1 AY23/24 Q1 (past paper)"
@@ -482,11 +710,19 @@
    "chunk": "CM2041/T6",
    "type": "self",
    "marks": 20,
-   "prompt": "Explain the physical meaning of the van der Waals constants $a$ and $b$, and say which gases have large values of each.",
-   "answer": "$a$ measures intermolecular attraction (large for strongly interacting / hydrogen-bonding gases); $b$ measures the excluded molecular volume (large for big molecules).",
+   "prompt": "<p>The van der Waals constants for some gases are:</p><table class=\\\"dat\\\"><tr><th>gas</th><th>$a$ / atm L² mol<sup>−2</sup></th><th>$b$ / L mol<sup>−1</sup></th></tr><tr><td>H<sub>2</sub>O</td><td>5.464</td><td>0.03049</td></tr><tr><td>NH<sub>3</sub></td><td>4.170</td><td>0.03707</td></tr><tr><td>HF</td><td>9.431</td><td>0.0739</td></tr><tr><td>H<sub>2</sub></td><td>0.244</td><td>0.0266</td></tr><tr><td>O<sub>2</sub></td><td>1.360</td><td>0.03183</td></tr><tr><td>N<sub>2</sub></td><td>1.390</td><td>0.03913</td></tr></table>Explain simply what $a$ and $b$ represent. Why do the first three have larger $a$ than the last three?",
+   "answer": "<p><b>$a$</b> measures the attractive interaction between molecules.</p><p><b>$b$</b> measures the volume of the molecules themselves (the volume excluded by repulsion).</p><p><b>Why larger $a$:</b> H<sub>2</sub>O, NH<sub>3</sub> and HF form hydrogen bonds, a strong intermolecular attraction. H<sub>2</sub>, O<sub>2</sub> and N<sub>2</sub> are non-polar and attract only through weak induced dipole–induced dipole (dispersion) forces.</p>",
    "rubric": [
-    "$a$ ~ attraction (large for H-bonding gases)",
-    "$b$ ~ molecular / excluded volume"
+    "$a$: intermolecular attraction",
+    "$b$: molecular volume",
+    "First three hydrogen-bond: strong attraction",
+    "Last three only weak induced dipole–induced dipole forces"
+   ],
+   "weights": [
+    5,
+    5,
+    6,
+    4
    ],
    "author": "CM2041 CA1 AY23/24",
    "source": "CM2041 CA1 AY23/24 Q2 (past paper)"
@@ -496,54 +732,84 @@
    "chunk": "CM2041/T3",
    "type": "self",
    "marks": 10,
-   "prompt": "Given $B(T)$, find the Boyle temperature for the gas in this question.",
-   "answer": "The Boyle temperature satisfies $B(T_B) = 0$; solving the given $B(T)$ gives $T_B = 501\\un{K}$. (The solution's working has a typo '0.02002' but the answer is right.)",
+   "prompt": "<p>The second virial coefficient of methane is approximated by $B(T) = a + b\\,e^{-c/T^2}$ with $a = -0.1993\\un{bar^{-1}}$, $b = 0.2002\\un{bar^{-1}}$ and $c = 1131\\un{K^2}$, for $300\\un{K} < T < 600\\un{K}$. What is the Boyle temperature of methane?</p>",
+   "answer": "<p><b>Condition:</b> at the Boyle temperature $B(T_B) = 0$.</p><p>$e^{-c/T_B^2} = -a/b$, so $$T_B = \\sqrt{\\frac{-c}{\\ln(-a/b)}} = \\sqrt{\\frac{-1131}{\\ln(0.1993/0.2002)}} = \\sqrt{\\frac{1131}{0.004506}} = \\mathbf{501\\un{K}}$$ (inside the stated range).</p>",
    "rubric": [
     "$B(T_B) = 0$",
-    "Solve for $T_B = 501\\un{K}$"
+    "$T_B = \\sqrt{-c/\\ln(-a/b)}$",
+    "$T_B = 501\\un{K}$"
+   ],
+   "weights": [
+    3,
+    4,
+    3
    ],
    "author": "CM2041 CA1 AY23/24",
-   "source": "CM2041 CA1 AY23/24 Q3 (past paper)"
+   "source": "CM2041 CA1 AY23/24 Q3 (past paper)",
+   "check": "The solution's working prints $\\ln(0.1993/0.02002)$, a typo for 0.2002; its answer, $5.0\\times10^2\\un{K}$, is right."
   },
   {
    "id": "pp-cm2041-c12324-q4",
    "chunk": "CM2041/T1",
    "type": "self",
    "marks": 30,
-   "prompt": "A perfect gas undergoes a reversible adiabatic change (same set-up as 1st-Law tutorial exercise 2.15(a)). Find the final volume and the work.",
-   "answer": "Use $T_f = T_i(V_i/V_f)^{R/C_V}$ (equivalently $V_f = V_i(p_i/p_f)^{1/\\gamma}$), then $w = \\Delta U = C_V\\Delta T \\approx -465\\un{J}$ (solution's $-460\\un{J}$ differs only by rounding $T_f$). NOTE: the solution prints $V_f = V_i(p_i/p_f)^{\\gamma}$; the exponent should be $1/\\gamma$ (its numbers are right).",
+   "prompt": "<p>1.0 mol of a perfect gas with $C_V = 20.8\\un{J\\,K^{-1}}$ is initially at 3.25 atm and 310 K. It expands reversibly and adiabatically until its pressure is 2.50 atm. Calculate the final volume, the final temperature and the work done. (Appendix: $pV^\\gamma$ = constant, $\\gamma = C_{p,\\mathrm{m}}/C_{V,\\mathrm{m}}$.)</p>",
+   "answer": "<p><b>1.</b> $\\gamma = \\dfrac{C_p}{C_V} = \\dfrac{20.8 + 8.314}{20.8} = 1.40$.</p><p><b>2. Initial volume:</b> $V_i = \\dfrac{nRT_i}{p_i} = \\dfrac{(1.0)(8.314)(310)}{3.25 \\times 1.013\\times10^5} = 7.83\\times10^{-3}\\un{m^3}$.</p><p><b>3. Final volume</b> from $p_fV_f^\\gamma = p_iV_i^\\gamma$: $V_f = V_i\\left(\\dfrac{p_i}{p_f}\\right)^{1/\\gamma} = 7.83\\times10^{-3} \\times (1.30)^{1/1.40} = \\mathbf{9.44\\times10^{-3}\\un{m^3}}$ (9.44 dm³).</p><p><b>4. Final temperature:</b> $T_f = \\dfrac{p_fV_f}{nR} = \\dfrac{(2.50 \\times 1.013\\times10^5)(9.44\\times10^{-3})}{8.314} = \\mathbf{288\\un{K}}$.</p><p><b>5. Work</b> ($q = 0$): $w = C_V\\Delta T = 20.8 \\times (287.6 - 310) = \\mathbf{-465\\un{J}}$ (−460 J if $T_f$ is rounded to 288 K first).</p>",
    "rubric": [
-    "Adiabatic relation with exponent $1/\\gamma$ (solution prints $\\gamma$ by mistake)",
-    "$w = \\Delta U = C_V\\Delta T$",
-    "$w \\approx -465\\un{J}$"
+    "$\\gamma = 1.40$",
+    "$V_i = 7.83\\times10^{-3}\\un{m^3}$",
+    "$V_f = V_i(p_i/p_f)^{1/\\gamma} = 9.44\\times10^{-3}\\un{m^3}$",
+    "$T_f = 288\\un{K}$",
+    "$w = C_V\\Delta T \\approx -465\\un{J}$"
+   ],
+   "weights": [
+    4,
+    5,
+    8,
+    6,
+    7
    ],
    "author": "CM2041 CA1 AY23/24",
-   "source": "CM2041 CA1 AY23/24 Q4 (past paper)"
+   "source": "CM2041 CA1 AY23/24 Q4 (past paper)",
+   "check": "The solution prints $V_f = V_i(p_i/p_f)^\\gamma$; the exponent should be $1/\\gamma$. Its numbers use $1/\\gamma$. Its $w = -460\\un{J}$ comes from rounding $T_f$ to 288 K; unrounded it is −465 J."
   },
   {
    "id": "pp-cm2041-c12324-q5",
    "chunk": "CM2041/T4",
    "type": "self",
    "marks": 20,
-   "prompt": "Use Kirchhoff's law (appendix) to find $\\Delta_r H^{\\circ}$ at $500\\un{K}$ for the reaction in this question (the same reaction as tutorial III Q3, reversed).",
-   "answer": "$\\Delta_r H^{\\circ}(500\\un{K}) = \\Delta_r H^{\\circ}(T_1) + \\Delta_r C_p^{\\circ}(500 - T_1) = -40.5\\un{kJ\\,mol^{-1}}$. NOTE: the solution file has no worked answer for this part; $-40.5\\un{kJ\\,mol^{-1}}$ is the independently computed value.",
+   "prompt": "<p>Determine $\\Delta H$ at 500 K and constant pressure for $\\mathrm{CO(g) + H_2O(g) \\to CO_2(g) + H_2(g)}$, per mole of reaction.</p><table class=\\\"dat\\\"><tr><th></th><th>$C_p$ / J mol<sup>−1</sup> K<sup>−1</sup></th><th>$\\Delta_\\mathrm{f}H$(298 K) / kJ mol<sup>−1</sup></th></tr><tr><td>CO</td><td>29.12</td><td>−110.5</td></tr><tr><td>H<sub>2</sub>O</td><td>33.58</td><td>−241.8</td></tr><tr><td>CO<sub>2</sub></td><td>37.11</td><td>−393.5</td></tr><tr><td>H<sub>2</sub></td><td>28.89</td><td>0.0</td></tr></table>",
+   "answer": "<p><b>1. At 298 K:</b> $\\Delta_\\mathrm{r}H = (-393.5 + 0) - (-110.5 - 241.8) = -41.2\\un{kJ\\,mol^{-1}}$.</p><p><b>2.</b> $\\Delta_\\mathrm{r}C_p = (37.11 + 28.89) - (29.12 + 33.58) = +3.30\\un{J\\,K^{-1}\\,mol^{-1}}$.</p><p><b>3. Kirchhoff</b> ($\\Delta T = 202\\un{K}$): $\\Delta_\\mathrm{r}H(500) = -41.2 + (3.30\\times10^{-3})(202) = \\mathbf{-40.5\\un{kJ\\,mol^{-1}}}$.</p>",
    "rubric": [
-    "Kirchhoff applied with the reaction reversed",
-    "$\\Delta_r H^{\\circ}(500\\un{K}) = -40.5\\un{kJ\\,mol^{-1}}$ (no solution in the file)"
+    "$\\Delta_\\mathrm{r}H(298) = -41.2\\un{kJ\\,mol^{-1}}$",
+    "$\\Delta_\\mathrm{r}C_p = +3.30\\un{J\\,K^{-1}\\,mol^{-1}}$",
+    "$\\Delta_\\mathrm{r}H(500) = -40.5\\un{kJ\\,mol^{-1}}$"
+   ],
+   "weights": [
+    7,
+    6,
+    7
    ],
    "author": "CM2041 CA1 AY23/24",
-   "source": "CM2041 CA1 AY23/24 Q5 (past paper)"
+   "source": "CM2041 CA1 AY23/24 Q5 (past paper)",
+   "check": "The file has no worked answer to this question; the answer is computed here (Claude)."
   },
   {
    "id": "pp-cm2041-c22122-q1",
    "chunk": "CM2041/K1",
    "type": "self",
    "marks": 6,
-   "prompt": "For the first-order reaction in this question, find the half-life from the given rate constant (or vice versa).",
-   "answer": "First order: $t_{1/2} = \\ln 2/k$. With the paper's data $t_{1/2} = 104\\un{s}$.",
+   "prompt": "<p>The half-life of the first-order reaction A → B is 75.0 s. How long does it take for [A] to drop from 0.273 M to 0.104 M?</p>",
+   "answer": "<p><b>1. Rate constant:</b> $k = \\dfrac{\\ln 2}{t_{1/2}} = \\dfrac{0.693}{75.0\\un{s}} = 9.24\\times10^{-3}\\un{s^{-1}}$.</p><p><b>2. Integrated law:</b> $\\ln\\dfrac{\\conc{A}_0}{\\conc{A}} = kt$, so $t = \\dfrac{\\ln(0.273/0.104)}{9.24\\times10^{-3}} = \\mathbf{104\\un{s}}$.</p>",
    "rubric": [
-    "$t_{1/2} = \\ln 2/k$ for first order",
-    "$t_{1/2} = 104\\un{s}$"
+    "$k = \\ln 2/t_{1/2} = 9.24\\times10^{-3}\\un{s^{-1}}$",
+    "$\\ln(\\conc{A}_0/\\conc{A}) = kt$",
+    "$t = 104\\un{s}$"
+   ],
+   "weights": [
+    2,
+    2,
+    2
    ],
    "author": "CM2041 CA2 AY21/22",
    "source": "CM2041 CA2 AY21/22 Q1 (past paper)"
@@ -553,11 +819,19 @@
    "chunk": "CM2041/K1",
    "type": "self",
    "marks": 8,
-   "prompt": "Derive the integrated rate law for the order-$3/2$ reaction in this question (the integral $\\int x^n\\,\\dd x$ is given).",
-   "answer": "For $-\\dd\\conc{A}/\\dd t = k\\conc{A}^{3/2}$, integrate to $\\conc{A}^{-1/2} = \\tfrac{1}{2}kt + \\conc{A}_0^{-1/2}$.",
+   "prompt": "<p>For the reaction A → B, 3/2 order in A, what is the integrated rate law? Note that $\\int x^n\\,\\dd x = \\dfrac{1}{n+1}x^{n+1}$.</p>",
+   "answer": "<p><b>1. Rate law:</b> $-\\dfrac{\\dd\\conc{A}}{\\dd t} = k\\conc{A}^{3/2}$.</p><p><b>2. Separate:</b> $\\conc{A}^{-3/2}\\,\\dd\\conc{A} = -k\\,\\dd t$.</p><p><b>3. Integrate</b> from $\\conc{A}_0$ at 0 to $\\conc{A}$ at $t$: $-2\\left(\\conc{A}^{-1/2} - \\conc{A}_0^{-1/2}\\right) = -kt$.</p><p><b>4. Rearrange:</b> $$\\conc{A}^{-1/2} = \\tfrac12kt + \\conc{A}_0^{-1/2}$$</p>",
    "rubric": [
-    "Separate and integrate $\\int \\conc{A}^{-3/2}\\,\\dd\\conc{A}$",
-    "$\\conc{A}^{-1/2} = \\tfrac{1}{2}kt + \\conc{A}_0^{-1/2}$"
+    "$-\\dd\\conc{A}/\\dd t = k\\conc{A}^{3/2}$",
+    "Separated, with limits",
+    "$-2(\\conc{A}^{-1/2} - \\conc{A}_0^{-1/2}) = -kt$",
+    "$\\conc{A}^{-1/2} = \\tfrac12kt + \\conc{A}_0^{-1/2}$"
+   ],
+   "weights": [
+    2,
+    2,
+    2,
+    2
    ],
    "author": "CM2041 CA2 AY21/22",
    "source": "CM2041 CA2 AY21/22 Q2 (past paper)"
@@ -567,11 +841,19 @@
    "chunk": "CM2041/K2",
    "type": "self",
    "marks": 9,
-   "prompt": "From the half-life vs concentration data in this question, find the order and the rate constant.",
-   "answer": "A half-life inversely proportional to initial concentration indicates second order; fitting gives $k = 1.25\\times 10^{-2}\\un{M^{-1}\\,s^{-1}}$.",
+   "prompt": "<p>The plot below was obtained for A → product. Determine the order of the reaction and the rate constant. Use two sets of data points to confirm the order and obtain the (average) rate constant. No graph is needed.</p><figure class=\"fig\"><svg viewBox=\"0 0 340 185\" width=\"480\" role=\"img\" aria-label=\"[A] against time: 0.400 M at 0 s, 0.200 M at 200 s, 0.100 M at 600 s, 0.050 M at 1400 s\"><path d=\"M46.0 150H326.0M46.0 150V20.0\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M86.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"77.0\" y=\"162\" font-size=\"8\">200</text><path d=\"M126.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"117.0\" y=\"162\" font-size=\"8\">400</text><path d=\"M166.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"157.0\" y=\"162\" font-size=\"8\">600</text><path d=\"M206.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"197.0\" y=\"162\" font-size=\"8\">800</text><path d=\"M246.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"237.0\" y=\"162\" font-size=\"8\">1000</text><path d=\"M286.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"277.0\" y=\"162\" font-size=\"8\">1200</text><path d=\"M326.0 150V20.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"317.0\" y=\"162\" font-size=\"8\">1400</text><path d=\"M46.0 117.5H326.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"10\" y=\"120.5\" font-size=\"8\">0.100</text><path d=\"M46.0 85.0H326.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"10\" y=\"88.0\" font-size=\"8\">0.200</text><path d=\"M46.0 52.5H326.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"10\" y=\"55.5\" font-size=\"8\">0.300</text><path d=\"M46.0 20.0H326.0\" stroke=\"currentColor\" stroke-opacity=\".25\"/><text x=\"10\" y=\"23.0\" font-size=\"8\">0.400</text><circle cx=\"46.0\" cy=\"20.0\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"56.0\" cy=\"46.0\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"66.0\" cy=\"63.3\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"76.0\" cy=\"75.7\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"86.0\" cy=\"85.0\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"106.0\" cy=\"98.0\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"126.0\" cy=\"106.7\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"146.0\" cy=\"112.9\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"166.0\" cy=\"117.5\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"186.0\" cy=\"121.1\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"206.0\" cy=\"124.0\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"226.0\" cy=\"126.4\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"246.0\" cy=\"128.3\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"266.0\" cy=\"130.0\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"286.0\" cy=\"131.4\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"306.0\" cy=\"132.7\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><circle cx=\"326.0\" cy=\"133.8\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\"/><text x=\"158.0\" y=\"176\" font-size=\"9\">time t / s</text><text x=\"2\" y=\"12.0\" font-size=\"9\">[A] / M</text></svg><figcaption class=\"sm\">Redrawn from the paper's plot. Readable points: 0.400 M at 0 s, 0.200 M at 200 s, 0.100 M at 600 s, 0.050 M at 1400 s.</figcaption></figure>",
+   "answer": "<p><b>1. Half-lives from the plot:</b> 0.400 → 0.200 M takes 200 s; 0.200 → 0.100 M takes 400 s; 0.100 → 0.050 M takes 800 s. The half-life doubles each time [A] halves: $t_{1/2} \\propto 1/\\conc{A}_0$, so <b>second order</b>.</p><p><b>2. Integrated law:</b> $\\dfrac{1}{\\conc{A}} = kt + \\dfrac{1}{\\conc{A}_0}$, so $k = \\dfrac{1/\\conc{A} - 1/\\conc{A}_0}{t}$.</p><p><b>3. Two points:</b> at 200 s, $k = \\dfrac{1/0.200 - 1/0.400}{200} = 1.25\\times10^{-2}$; at 600 s, $k = \\dfrac{1/0.100 - 1/0.400}{600} = 1.25\\times10^{-2}$. The constant $k$ confirms second order: $k = \\mathbf{1.25\\times10^{-2}\\un{M^{-1}\\,s^{-1}}}$.</p>",
    "rubric": [
-    "Half-life trend diagnoses second order",
-    "$k = 1.25\\times 10^{-2}\\un{M^{-1}\\,s^{-1}}$"
+    "Half-life grows as [A] falls, so second order",
+    "$1/\\conc{A} = kt + 1/\\conc{A}_0$",
+    "$k$ from two points (200 s, 600 s) agree",
+    "$k = 1.25\\times10^{-2}\\un{M^{-1}\\,s^{-1}}$"
+   ],
+   "weights": [
+    3,
+    2,
+    2,
+    2
    ],
    "author": "CM2041 CA2 AY21/22",
    "source": "CM2041 CA2 AY21/22 Q3 (past paper)"
@@ -581,12 +863,21 @@
    "chunk": "CM2041/K4",
    "type": "self",
    "marks": 8,
-   "prompt": "For the mechanism in this question ($2\\mathrm{A} \\rightleftharpoons \\mathrm{X}$; $\\mathrm{X} + \\mathrm{B} \\to \\mathrm{P}$), derive the rate law using the steady-state approximation on the intermediate.",
-   "answer": "Steady state on X: $k_1\\conc{A}^2 - k_{-1}\\conc{X} - k_2\\conc{X}\\conc{B} = 0$, so $\\conc{X} = k_1\\conc{A}^2/(k_{-1} + k_2\\conc{B})$ and rate $= k_2\\conc{X}\\conc{B}$.",
+   "prompt": "<p>A mechanism of the overall reaction $\\mathrm{2A + B \\to P}$ is $$\\begin{aligned} &\\mathrm{2A \\rightleftharpoons X} && k_1,\\ k_{-1}\\\\ &\\mathrm{X + B \\to P} && k_2 \\end{aligned}$$ where X is an intermediate.</p><p>(i) Give the differential equation for $\\dd\\conc{X}/\\dd t$. (ii) Applying the steady-state approximation to [X], obtain [X]. (iii) Obtain the overall rate.</p>",
+   "answer": "<p><b>(i)</b> $\\dfrac{\\dd\\conc{X}}{\\dd t} = k_1\\conc{A}^2 - k_{-1}\\conc{X} - k_2\\conc{X}\\conc{B}$.</p><p><b>(ii)</b> Set it to 0: $k_1\\conc{A}^2 = (k_{-1} + k_2\\conc{B})\\conc{X}$, so $\\conc{X} = \\dfrac{k_1\\conc{A}^2}{k_{-1} + k_2\\conc{B}}$.</p><p><b>(iii)</b> Rate $= -\\tfrac12\\dfrac{\\dd\\conc{A}}{\\dd t} = -\\dfrac{\\dd\\conc{B}}{\\dd t} = \\dfrac{\\dd\\conc{P}}{\\dd t} = k_2\\conc{X}\\conc{B}$, so $$\\text{rate} = \\frac{k_1k_2\\conc{A}^2\\conc{B}}{k_{-1} + k_2\\conc{B}}$$</p>",
    "rubric": [
-    "Steady state on the intermediate",
-    "Solve $\\conc{X}$",
-    "Rate $= k_2\\conc{X}\\conc{B}$"
+    "$\\dd\\conc{X}/\\dd t = k_1\\conc{A}^2 - k_{-1}\\conc{X} - k_2\\conc{X}\\conc{B}$",
+    "Set to 0 (steady state)",
+    "$\\conc{X} = k_1\\conc{A}^2/(k_{-1} + k_2\\conc{B})$",
+    "Rate $= \\dd\\conc{P}/\\dd t = k_2\\conc{X}\\conc{B}$",
+    "Rate $= k_1k_2\\conc{A}^2\\conc{B}/(k_{-1} + k_2\\conc{B})$"
+   ],
+   "weights": [
+    2,
+    1,
+    2,
+    1,
+    2
    ],
    "author": "CM2041 CA2 AY21/22",
    "source": "CM2041 CA2 AY21/22 Q4i-iii (past paper)"
@@ -596,11 +887,17 @@
    "chunk": "CM2041/K4",
    "type": "self",
    "marks": 4,
-   "prompt": "Give the limiting rate law when $k_2\\conc{B} \\gg k_{-1}$ and state the order in A.",
-   "answer": "When $k_2\\conc{B} \\gg k_{-1}$ every X goes on to product, so rate $= k_1\\conc{A}^2$: second order in A.",
+   "prompt": "<p>A mechanism of the overall reaction $\\mathrm{2A + B \\to P}$ is $$\\begin{aligned} &\\mathrm{2A \\rightleftharpoons X} && k_1,\\ k_{-1}\\\\ &\\mathrm{X + B \\to P} && k_2 \\end{aligned}$$ where X is an intermediate.</p><p>The steady-state rate is $\\dfrac{k_1k_2\\conc{A}^2\\conc{B}}{k_{-1} + k_2\\conc{B}}$. When $k_2\\conc{B} \\gg k_{-1}$, what are the reaction orders in A and B? Answer by giving the overall rate.</p>",
+   "answer": "<p>Drop $k_{-1}$ in the denominator: rate $= \\dfrac{k_1k_2\\conc{A}^2\\conc{B}}{k_2\\conc{B}} = k_1\\conc{A}^2$.</p><p>Second order in A, zero order in B (the first step is rate-limiting).</p>",
    "rubric": [
-    "Impose $k_2\\conc{B} \\gg k_{-1}$",
-    "Rate $= k_1\\conc{A}^2$"
+    "Rate $= k_1\\conc{A}^2$",
+    "Order 2 in A",
+    "Order 0 in B"
+   ],
+   "weights": [
+    2,
+    1,
+    1
    ],
    "author": "CM2041 CA2 AY21/22",
    "source": "CM2041 CA2 AY21/22 Q4iv (past paper)"
@@ -610,12 +907,23 @@
    "chunk": "CM2041/K5",
    "type": "self",
    "marks": 15,
-   "prompt": "For the radical chain in this question (Rice-Herzfeld / $\\mathrm{H_2}+\\mathrm{Br_2}$ pattern), derive the overall rate law by the steady-state approximation.",
-   "answer": "Add the steady-state equations for the chain carriers: propagation terms cancel, leaving initiation rate = termination rate, which fixes the radical concentration; substitute to get the overall rate law.",
+   "prompt": "<p>A possible mechanism of the overall reaction $\\mathrm{2\\,HCl \\to H_2 + Cl_2}$ is (consider only these four steps; Cl and H are intermediates): $$\\begin{aligned} &\\mathrm{HCl \\to H + Cl} && k_1\\\\ &\\mathrm{Cl + HCl \\to Cl_2 + H} && k_2\\\\ &\\mathrm{H + HCl \\to H_2 + Cl} && k_3\\\\ &\\mathrm{2\\,Cl \\to Cl_2} && k_4 \\end{aligned}$$ (i) Give $\\dd\\conc{Cl}/\\dd t$ and $\\dd\\conc{H}/\\dd t$. (ii) Applying the steady-state approximation to [Cl] and [H], obtain both. (iii) Obtain $\\dd\\conc{H_2}/\\dd t$.</p>",
+   "answer": "<p><b>(i)</b> $$\\begin{aligned}\\frac{\\dd\\conc{Cl}}{\\dd t} &= k_1\\conc{HCl} - k_2\\conc{Cl}\\conc{HCl} + k_3\\conc{H}\\conc{HCl} - 2k_4\\conc{Cl}^2\\\\ \\frac{\\dd\\conc{H}}{\\dd t} &= k_1\\conc{HCl} + k_2\\conc{Cl}\\conc{HCl} - k_3\\conc{H}\\conc{HCl}\\end{aligned}$$</p><p><b>(ii)</b> Set both to 0 and <b>add them</b>: the propagation terms cancel, leaving $2k_1\\conc{HCl} = 2k_4\\conc{Cl}^2$, so $$\\conc{Cl} = \\left(\\frac{k_1\\conc{HCl}}{k_4}\\right)^{1/2}$$ Put this into $\\dd\\conc{H}/\\dd t = 0$: $k_3\\conc{H} = k_1 + k_2\\conc{Cl}$, so $$\\conc{H} = \\frac{k_1 + k_2\\left(k_1\\conc{HCl}/k_4\\right)^{1/2}}{k_3}$$</p><p><b>(iii)</b> $\\dfrac{\\dd\\conc{H_2}}{\\dd t} = k_3\\conc{H}\\conc{HCl} = k_1\\conc{HCl} + k_2\\left(\\dfrac{k_1}{k_4}\\right)^{1/2}\\conc{HCl}^{3/2}$.</p>",
    "rubric": [
-    "Steady state on each radical carrier",
-    "Add equations: initiation = termination",
-    "Substitute to the overall rate law"
+    "$\\dd\\conc{Cl}/\\dd t$ with four terms, $-2k_4\\conc{Cl}^2$",
+    "$\\dd\\conc{H}/\\dd t$ with three terms",
+    "Add the two SSA equations: $k_1\\conc{HCl} = k_4\\conc{Cl}^2$",
+    "$\\conc{Cl} = (k_1\\conc{HCl}/k_4)^{1/2}$",
+    "$\\conc{H} = (k_1 + k_2\\conc{Cl})/k_3$",
+    "$\\dd\\conc{H_2}/\\dd t = k_1\\conc{HCl} + k_2(k_1/k_4)^{1/2}\\conc{HCl}^{3/2}$"
+   ],
+   "weights": [
+    2,
+    2,
+    2,
+    3,
+    3,
+    3
    ],
    "author": "CM2041 CA2 AY21/22",
    "source": "CM2041 CA2 AY21/22 Q5 (past paper)"
@@ -625,11 +933,17 @@
    "chunk": "CM2041/K1",
    "type": "self",
    "marks": 10,
-   "prompt": "For the second-order reaction in this question, find the rate constant from the given data.",
-   "answer": "Second order: $1/\\conc{A} = 1/\\conc{A}_0 + kt$; fitting the paper's data gives $k = 1.29\\times 10^{-2}\\un{M^{-1}\\,s^{-1}}$.",
+   "prompt": "<p>In the second-order reaction A → B, [A] drops from 0.655 M to 0.273 M in 165 s. What is the second-order rate constant?</p>",
+   "answer": "<p><b>Integrated law:</b> $\\dfrac{1}{\\conc{A}} = kt + \\dfrac{1}{\\conc{A}_0}$, so $$k = \\frac{1/0.273 - 1/0.655}{165\\un{s}} = \\frac{3.663 - 1.527}{165} = \\mathbf{1.29\\times10^{-2}\\un{M^{-1}\\,s^{-1}}}$$</p>",
    "rubric": [
-    "Second-order integrated law $1/\\conc{A} = 1/\\conc{A}_0 + kt$",
-    "$k = 1.29\\times 10^{-2}\\un{M^{-1}\\,s^{-1}}$"
+    "$1/\\conc{A} = kt + 1/\\conc{A}_0$",
+    "Substitution",
+    "$k = 1.29\\times10^{-2}\\un{M^{-1}\\,s^{-1}}$"
+   ],
+   "weights": [
+    4,
+    3,
+    3
    ],
    "author": "CM2041 CA2 AY22/23",
    "source": "CM2041 CA2 AY22/23 Q1 (past paper)"
@@ -639,11 +953,19 @@
    "chunk": "CM2041/K2",
    "type": "self",
    "marks": 20,
-   "prompt": "Determine the reaction order from the data in this question by drawing the appropriate linear plot.",
-   "answer": "A plot of $\\ln\\conc{A}$ against $t$ is linear, so the reaction is first order; the slope gives $-k$.",
+   "prompt": "<p>These data were collected for A → product. Determine the order of the reaction by plotting a graph (the graph must be drawn).</p><table class=\"dat\"><tr><th>t / s</th><th>0</th><th>50.0</th><th>100</th><th>200</th><th>300</th></tr><tr><td>[A] / M</td><td>1.20</td><td>0.849</td><td>0.602</td><td>0.297</td><td>0.151</td></tr></table>",
+   "answer": "<p><b>1. Tabulate</b> $\\ln\\conc{A}$ and $1/\\conc{A}$:</p><table class=\"dat\"><tr><th>t / s</th><th>0</th><th>50</th><th>100</th><th>200</th><th>300</th></tr><tr><td>ln[A]</td><td>0.182</td><td>−0.164</td><td>−0.507</td><td>−1.214</td><td>−1.890</td></tr><tr><td>1/[A] / M<sup>−1</sup></td><td>0.833</td><td>1.18</td><td>1.66</td><td>3.37</td><td>6.62</td></tr></table><p><b>2. Plot</b> $\\ln\\conc{A}$ against $t$: a straight line, slope $-6.9\\times10^{-3}\\un{s^{-1}}$. The $1/\\conc{A}$ plot curves upwards.</p><p><b>3. Conclusion:</b> $\\ln\\conc{A} = -kt + \\ln\\conc{A}_0$ fits, so the reaction is <b>first order</b> ($k \\approx 6.9\\times10^{-3}\\un{s^{-1}}$).</p>",
    "rubric": [
-    "Test linear plots; $\\ln\\conc{A}$ vs $t$ is linear",
-    "Conclude first order, slope $= -k$"
+    "$\\ln\\conc{A}$ values computed",
+    "Graph of $\\ln\\conc{A}$ against $t$ drawn, axes labelled",
+    "It is linear (and $1/\\conc{A}$ is not)",
+    "First order"
+   ],
+   "weights": [
+    4,
+    6,
+    5,
+    5
    ],
    "author": "CM2041 CA2 AY22/23",
    "source": "CM2041 CA2 AY22/23 Q2 (past paper)"
@@ -653,12 +975,21 @@
    "chunk": "CM2041/K3",
    "type": "self",
    "marks": 20,
-   "prompt": "For the constant-volume gas reaction in this question (cyclobutane type), use pressure stoichiometry $p_{tot} = p_0 + 2w$ to find the rate constant.",
-   "answer": "Relate total pressure to extent via $p_{tot} = p_0 + 2w$, recover the reactant partial pressure, then apply the first-order law to get $k = 1.31\\times 10^{-3}\\un{s^{-1}}$.",
+   "prompt": "<p>The gas-phase first-order reaction $\\mathrm{C_4H_{10}(g) \\to C_4H_6(g) + 2\\,H_2(g)}$ runs at constant volume, starting from C<sub>4</sub>H<sub>10</sub> only. The total pressure is 1.25 atm at 0 s and 1.95 atm at 250 s. What is the rate constant?</p>",
+   "answer": "<p><b>1. Pressure bookkeeping:</b> if $w$ of C<sub>4</sub>H<sub>10</sub> is used, the partial pressures are $P_0 - w$, $w$ and $2w$, so $P_\\text{tot} = P_0 + 2w$.</p><p><b>2. At 250 s:</b> $1.95 = 1.25 + 2w$, so $w = 0.350\\un{atm}$ and $p_{\\mathrm{C_4H_{10}}} = 0.900\\un{atm}$.</p><p><b>3. First order</b> (pressure is proportional to concentration at constant $V$ and $T$): $$k = \\frac{1}{t}\\ln\\frac{P_0}{P_0 - w} = \\frac{1}{250}\\ln\\frac{1.25}{0.900} = \\mathbf{1.31\\times10^{-3}\\un{s^{-1}}}$$</p>",
    "rubric": [
-    "$p_{tot} = p_0 + 2w$ from the stoichiometry",
-    "Recover reactant partial pressure",
-    "$k = 1.31\\times 10^{-3}\\un{s^{-1}}$"
+    "Partial pressures $P_0 - w$, $w$, $2w$",
+    "$P_\\text{tot} = P_0 + 2w$",
+    "$w = 0.350\\un{atm}$",
+    "$\\ln(P_0/(P_0 - w)) = kt$",
+    "$k = 1.31\\times10^{-3}\\un{s^{-1}}$"
+   ],
+   "weights": [
+    5,
+    4,
+    4,
+    3,
+    4
    ],
    "author": "CM2041 CA2 AY22/23",
    "source": "CM2041 CA2 AY22/23 Q3 (past paper)"
@@ -668,12 +999,25 @@
    "chunk": "CM2041/K5",
    "type": "self",
    "marks": 25,
-   "prompt": "Derive the rate law for the radical chain in this question using the steady-state approximation (Ch2 Examples 4-5 pattern).",
-   "answer": "Apply the steady state to each radical, add the equations so propagation cancels (initiation = termination), solve for the carrier concentration and substitute into the product-forming step.",
+   "prompt": "<p>A possible mechanism of $\\mathrm{C_2H_6 \\to C_2H_4 + H_2}$ is (consider only these four steps; C<sub>2</sub>H<sub>5</sub> and H are intermediates; M is any molecule that energises another): $$\\begin{aligned} &\\mathrm{C_2H_6 + M \\to C_2H_5 + H + M} && k_1\\\\ &\\mathrm{C_2H_5 \\to C_2H_4 + H} && k_2\\\\ &\\mathrm{H + C_2H_6 \\to H_2 + C_2H_5} && k_3\\\\ &\\mathrm{2\\,H \\to H_2} && k_4 \\end{aligned}$$ (i) Using the steady-state approximation, obtain [H] and [C<sub>2</sub>H<sub>5</sub>]. (ii) Obtain $\\dd\\conc{H_2}/\\dd t$.</p>",
+   "answer": "<p><b>(i) Steady state:</b> $$\\begin{aligned}\\frac{\\dd\\conc{H}}{\\dd t} &= k_1\\conc{C_2H_6}\\conc{M} + k_2\\conc{C_2H_5} - k_3\\conc{H}\\conc{C_2H_6} - 2k_4\\conc{H}^2 = 0 \\quad (1)\\\\ \\frac{\\dd\\conc{C_2H_5}}{\\dd t} &= k_1\\conc{C_2H_6}\\conc{M} - k_2\\conc{C_2H_5} + k_3\\conc{H}\\conc{C_2H_6} = 0 \\quad (2)\\end{aligned}$$ Add (1) and (2): $2k_1\\conc{C_2H_6}\\conc{M} = 2k_4\\conc{H}^2$, so $$\\conc{H} = \\left(\\frac{k_1\\conc{C_2H_6}\\conc{M}}{k_4}\\right)^{1/2}$$ From (2): $$\\conc{C_2H_5} = \\frac{k_1\\conc{C_2H_6}\\conc{M} + k_3(k_1/k_4)^{1/2}\\conc{C_2H_6}^{3/2}\\conc{M}^{1/2}}{k_2}$$</p><p><b>(ii)</b> H<sub>2</sub> forms in steps 3 and 4: $$\\frac{\\dd\\conc{H_2}}{\\dd t} = k_3\\conc{H}\\conc{C_2H_6} + k_4\\conc{H}^2 = k_3\\left(\\frac{k_1}{k_4}\\right)^{1/2}\\conc{C_2H_6}^{3/2}\\conc{M}^{1/2} + k_1\\conc{C_2H_6}\\conc{M}$$</p>",
    "rubric": [
-    "Steady state on each radical",
-    "Add equations: initiation = termination",
-    "Substitute to the rate law"
+    "$\\dd\\conc{H}/\\dd t$ with $-2k_4\\conc{H}^2$",
+    "$\\dd\\conc{C_2H_5}/\\dd t$",
+    "Add them: $k_1\\conc{C_2H_6}\\conc{M} = k_4\\conc{H}^2$",
+    "$\\conc{H} = (k_1\\conc{C_2H_6}\\conc{M}/k_4)^{1/2}$",
+    "$\\conc{C_2H_5}$ from (2)",
+    "$\\dd\\conc{H_2}/\\dd t = k_3\\conc{H}\\conc{C_2H_6} + k_4\\conc{H}^2$",
+    "Substituted: $k_3(k_1/k_4)^{1/2}\\conc{C_2H_6}^{3/2}\\conc{M}^{1/2} + k_1\\conc{C_2H_6}\\conc{M}$"
+   ],
+   "weights": [
+    4,
+    3,
+    3,
+    4,
+    4,
+    3,
+    4
    ],
    "author": "CM2041 CA2 AY22/23",
    "source": "CM2041 CA2 AY22/23 Q4 (past paper)"
@@ -683,12 +1027,23 @@
    "chunk": "CM2041/K6",
    "type": "self",
    "marks": 25,
-   "prompt": "Derive the initial-rate expression $V_0$ for the enzyme scheme in this question (enzyme with inhibitor in equilibrium), matching the target $V_0$ given.",
-   "answer": "Apply the steady state (or rapid-equilibrium) treatment to the enzyme-substrate and enzyme-inhibitor complexes, giving $V_0 = V_{max}\\conc{S}/(K_M(1 + \\conc{I}/K_I) + \\conc{S})$ (competitive form), matching the target.",
+   "prompt": "<p>A mechanism for competitive enzyme inhibition: $\\mathrm{E + S \\rightleftharpoons ES}$ ($k_1$, $k_{-1}$), $\\mathrm{ES \\to E + P}$ ($k_2$), and E also binds an inhibitor, $\\mathrm{E + I \\rightleftharpoons EI}$, in equilibrium with $K_I = \\conc{E}\\conc{I}/\\conc{EI}$. The initial rate is $$V_0 = \\frac{k_2\\conc{E}_0}{1 + \\dfrac{k_M}{\\conc{S}}\\left(1 + \\dfrac{\\conc{I}}{K_I}\\right)}, \\qquad k_M = \\frac{k_{-1} + k_2}{k_1}$$ (i) Applying the steady-state approximation to [ES], derive $\\conc{E} = k_M\\conc{ES}/\\conc{S}$. (ii) Using $\\conc{E}_0 = \\conc{E} + \\conc{ES} + \\conc{EI}$, the equilibrium and (i), obtain [ES]. (iii) Derive $V_0$.</p>",
+   "answer": "<p><b>(i)</b> $\\dfrac{\\dd\\conc{ES}}{\\dd t} = k_1\\conc{E}\\conc{S} - k_{-1}\\conc{ES} - k_2\\conc{ES} = 0$, so $\\conc{E} = \\dfrac{(k_{-1} + k_2)\\conc{ES}}{k_1\\conc{S}} = \\dfrac{k_M\\conc{ES}}{\\conc{S}}$.</p><p><b>(ii)</b> $\\conc{EI} = \\dfrac{\\conc{E}\\conc{I}}{K_I} = \\dfrac{k_M\\conc{ES}\\conc{I}}{\\conc{S}K_I}$. Then $$\\conc{E}_0 = \\frac{k_M\\conc{ES}}{\\conc{S}} + \\conc{ES} + \\frac{k_M\\conc{ES}\\conc{I}}{\\conc{S}K_I} \\;\\Rightarrow\\; \\conc{ES} = \\frac{\\conc{E}_0}{1 + \\dfrac{k_M}{\\conc{S}}\\left(1 + \\dfrac{\\conc{I}}{K_I}\\right)}$$</p><p><b>(iii)</b> $V_0 = k_2\\conc{ES}$, which gives the stated $V_0$.</p>",
    "rubric": [
-    "Steady state / equilibrium on ES and EI",
-    "Mass balance on total enzyme",
-    "$V_0$ matches the given target expression"
+    "$\\dd\\conc{ES}/\\dd t = k_1\\conc{E}\\conc{S} - (k_{-1} + k_2)\\conc{ES} = 0$",
+    "$\\conc{E} = k_M\\conc{ES}/\\conc{S}$",
+    "$\\conc{EI} = k_M\\conc{ES}\\conc{I}/(\\conc{S}K_I)$",
+    "Mass balance substituted",
+    "$\\conc{ES} = \\conc{E}_0/[1 + (k_M/\\conc{S})(1 + \\conc{I}/K_I)]$",
+    "$V_0 = k_2\\conc{ES}$ and the result"
+   ],
+   "weights": [
+    6,
+    4,
+    4,
+    3,
+    3,
+    5
    ],
    "author": "CM2041 CA2 AY22/23",
    "source": "CM2041 CA2 AY22/23 Q5 (past paper)"
@@ -698,40 +1053,65 @@
    "chunk": "CM2041/K1",
    "type": "self",
    "marks": 14,
-   "prompt": "For the second-order reaction in this question, find the rate constant and the half-life.",
-   "answer": "$1/\\conc{A} = 1/\\conc{A}_0 + kt$ gives $k = 1.33\\times 10^{-3}\\un{M^{-1}\\,s^{-1}}$ and $t_{1/2} = 1/(k\\conc{A}_0) \\approx 760\\un{s}$ (the marker accepts both 760 s and 762 s).",
+   "prompt": "<p>In the second-order reaction A → B, [A] drops from 0.987 M to 0.665 M in 368 s. (i) What is the rate constant? (ii) What is the half-life (from 0.987 M)?</p>",
+   "answer": "<p><b>(i)</b> $k = \\dfrac{1/\\conc{A} - 1/\\conc{A}_0}{t} = \\dfrac{1/0.665 - 1/0.987}{368} = \\mathbf{1.33\\times10^{-3}\\un{M^{-1}\\,s^{-1}}}$.</p><p><b>(ii)</b> Put $\\conc{A} = \\tfrac12\\conc{A}_0$: $t_{1/2} = \\dfrac{1}{k\\conc{A}_0} = \\dfrac{1}{(1.333\\times10^{-3})(0.987)} = \\mathbf{760\\un{s}}$.</p>",
    "rubric": [
-    "Second-order law $1/\\conc{A} = 1/\\conc{A}_0 + kt$",
-    "$k = 1.33\\times 10^{-3}\\un{M^{-1}\\,s^{-1}}$",
-    "$t_{1/2} \\approx 760\\un{s}$"
+    "$1/\\conc{A} = kt + 1/\\conc{A}_0$",
+    "$k = 1.33\\times10^{-3}\\un{M^{-1}\\,s^{-1}}$",
+    "$t_{1/2} = 1/(k\\conc{A}_0)$",
+    "$t_{1/2} = 760\\un{s}$"
+   ],
+   "weights": [
+    3,
+    4,
+    4,
+    3
    ],
    "author": "CM2041 CA2 AY23/24",
-   "source": "CM2041 CA2 AY23/24 Q1 (past paper)"
+   "source": "CM2041 CA2 AY23/24 Q1 (past paper)",
+   "check": "The marker's note accepts 762 s (from rounded $k$) as well as 760 s."
   },
   {
    "id": "pp-cm2041-c22324-q2",
    "chunk": "CM2041/K2",
    "type": "self",
    "marks": 15,
-   "prompt": "Determine the order and rate constant from the data in this question (check the rate constant at several times for consistency).",
-   "answer": "A constant first-order $k$ across the data shows the reaction is first order. NOTE: at $t = 60\\un{s}$ the correct $k = 1.17\\times 10^{-2}\\un{s^{-1}}$, not the $1.16\\times 10^{-2}$ printed in the solution.",
+   "prompt": "<p>These data were obtained for A → product. Determine the order and the rate constant. Use two sets of data to confirm the order and obtain the (average) rate constant. No graph is needed.</p><table class=\"dat\"><tr><th>t / s</th><th>0</th><th>60.0</th><th>120</th><th>150</th><th>180</th></tr><tr><td>[A] / M</td><td>0.800</td><td>0.397</td><td>0.203</td><td>0.140</td><td>0.101</td></tr></table>",
+   "answer": "<p><b>1. Guess from the data:</b> [A] halves roughly every 60 s (0.800 → 0.397 → 0.203), a constant half-life, so try <b>first order</b>: $k = \\dfrac{1}{t}\\ln\\dfrac{\\conc{A}_0}{\\conc{A}}$.</p><p><b>2. Two points:</b> at 60 s, $k = \\tfrac{1}{60}\\ln\\tfrac{0.800}{0.397} = 1.17\\times10^{-2}\\un{s^{-1}}$; at 180 s, $k = \\tfrac{1}{180}\\ln\\tfrac{0.800}{0.101} = 1.15\\times10^{-2}\\un{s^{-1}}$. They agree (second-order $k$ would rise from 0.021 to 0.048).</p><p><b>3.</b> First order, $k \\approx \\mathbf{1.16\\times10^{-2}\\un{s^{-1}}}$.</p>",
    "rubric": [
-    "Check $k$ at several times; it is constant for first order",
-    "$k$ at $60\\un{s}$ is $1.17\\times 10^{-2}\\un{s^{-1}}$ (solution's $1.16\\times 10^{-2}$ is off)"
+    "Constant half-life, so try first order",
+    "$\\ln(\\conc{A}_0/\\conc{A}) = kt$",
+    "$k$ from two points agree",
+    "First order; $k \\approx 1.16\\times10^{-2}\\un{s^{-1}}$"
+   ],
+   "weights": [
+    4,
+    3,
+    4,
+    4
    ],
    "author": "CM2041 CA2 AY23/24",
-   "source": "CM2041 CA2 AY23/24 Q2 (past paper)"
+   "source": "CM2041 CA2 AY23/24 Q2 (past paper)",
+   "check": "The solution gives $1.16\\times10^{-2}$ at 60 s; it is $1.17\\times10^{-2}$. The average is unaffected."
   },
   {
    "id": "pp-cm2041-c22324-q3",
    "chunk": "CM2041/K7",
    "type": "self",
    "marks": 16,
-   "prompt": "For the consecutive reaction $\\mathrm{A}\\to\\mathrm{B}\\to\\mathrm{C}$ in this question (expression for $\\conc{B}(t)$ given), find the time at which $\\conc{B}$ is maximum.",
-   "answer": "Differentiate $\\conc{B}(t)$ and set it to zero: $t_{max} = \\ln(k_1/k_2)/(k_1 - k_2)$.",
+   "prompt": "<p>For the consecutive reaction $\\mathrm{A \\xrightarrow{k_1} B \\xrightarrow{k_2} C}$, $$\\conc{B} = \\frac{k_1\\conc{A}_0}{k_2 - k_1}\\left[e^{-k_1t} - e^{-k_2t}\\right]$$ When does [B] reach its maximum? Hint: $\\dd\\conc{B}/\\dd t = 0$ there.</p>",
+   "answer": "<p><b>1. Differentiate:</b> $\\dfrac{\\dd\\conc{B}}{\\dd t} = \\dfrac{k_1\\conc{A}_0}{k_2 - k_1}\\left[-k_1e^{-k_1t} + k_2e^{-k_2t}\\right]$.</p><p><b>2. Set to 0:</b> $k_1e^{-k_1t} = k_2e^{-k_2t}$, so $\\dfrac{k_1}{k_2} = e^{(k_1 - k_2)t}$.</p><p><b>3. Take logs:</b> $$t_\\text{max} = \\frac{\\ln(k_1/k_2)}{k_1 - k_2}$$</p>",
    "rubric": [
-    "Set $\\dd\\conc{B}/\\dd t = 0$",
-    "$t_{max} = \\ln(k_1/k_2)/(k_1 - k_2)$"
+    "Correct derivative",
+    "$k_1e^{-k_1t} = k_2e^{-k_2t}$",
+    "Logs taken",
+    "$t_\\text{max} = \\ln(k_1/k_2)/(k_1 - k_2)$"
+   ],
+   "weights": [
+    6,
+    4,
+    3,
+    3
    ],
    "author": "CM2041 CA2 AY23/24",
    "source": "CM2041 CA2 AY23/24 Q3 (past paper)"
@@ -741,12 +1121,25 @@
    "chunk": "CM2041/K5",
    "type": "self",
    "marks": 27,
-   "prompt": "Derive the rate law for the radical chain in this question ($\\mathrm{H_2} + \\mathrm{Cl_2}$ with the same inhibition step as the lecture $\\mathrm{H_2}+\\mathrm{Br_2}$ example).",
-   "answer": "Steady state on H and Cl radicals; add the equations so propagation cancels, giving the carrier concentration from initiation = termination, then simplify $\\dd\\conc{HCl}/\\dd t$ to the inhibited form $k\\conc{H_2}\\conc{Cl_2}^{1/2}/(1 + m\\conc{HCl}/\\conc{Cl_2})$.",
+   "prompt": "<p>A possible mechanism of $\\mathrm{H_2 + Cl_2 \\to 2\\,HCl}$ is (consider only these five steps; Cl and H are intermediates; M is any molecule that energises another): $$\\begin{aligned} &\\mathrm{Cl_2 + M \\to 2\\,Cl + M} && k_1\\\\ &\\mathrm{Cl + H_2 \\to HCl + H} && k_2\\\\ &\\mathrm{H + Cl_2 \\to HCl + Cl} && k_3\\\\ &\\mathrm{H + HCl \\to H_2 + Cl} && k_4\\\\ &\\mathrm{2\\,Cl \\to Cl_2} && k_5 \\end{aligned}$$</p><p>(i) Give $\\dd\\conc{Cl}/\\dd t$. (ii) Give $\\dd\\conc{H}/\\dd t$. (iii) Using the steady-state approximation, obtain [Cl] and [H]. (iv) Obtain the overall rate.</p>",
+   "answer": "<p><b>(i)</b> $\\dfrac{\\dd\\conc{Cl}}{\\dd t} = 2k_1\\conc{Cl_2}\\conc{M} - k_2\\conc{Cl}\\conc{H_2} + k_3\\conc{H}\\conc{Cl_2} + k_4\\conc{H}\\conc{HCl} - 2k_5\\conc{Cl}^2$</p><p><b>(ii)</b> $\\dfrac{\\dd\\conc{H}}{\\dd t} = k_2\\conc{Cl}\\conc{H_2} - k_3\\conc{H}\\conc{Cl_2} - k_4\\conc{H}\\conc{HCl}$</p><p><b>(iii)</b> Set both to 0 and add: $2k_1\\conc{Cl_2}\\conc{M} = 2k_5\\conc{Cl}^2$, so $$\\conc{Cl} = \\left(\\frac{k_1\\conc{Cl_2}\\conc{M}}{k_5}\\right)^{1/2}$$ $$\\conc{H} = \\frac{k_2\\conc{Cl}\\conc{H_2}}{k_3\\conc{Cl_2} + k_4\\conc{HCl}}$$</p><p><b>(iv)</b> $\\dfrac{\\dd\\conc{HCl}}{\\dd t} = k_2\\conc{Cl}\\conc{H_2} + k_3\\conc{H}\\conc{Cl_2} - k_4\\conc{H}\\conc{HCl} = 2k_3\\conc{H}\\conc{Cl_2}$ (using (ii) = 0). Rate $= \\tfrac12\\dfrac{\\dd\\conc{HCl}}{\\dd t} = k_3\\conc{H}\\conc{Cl_2}$: $$\\text{rate} = \\frac{k_2\\left(k_1\\conc{Cl_2}\\conc{M}/k_5\\right)^{1/2}\\conc{H_2}}{1 + \\dfrac{k_4\\conc{HCl}}{k_3\\conc{Cl_2}}}$$</p>",
    "rubric": [
-    "Steady state on both radical carriers",
-    "Add equations: initiation = termination",
-    "Inhibited rate law with the retardation denominator"
+    "$\\dd\\conc{Cl}/\\dd t$: $2k_1$ and $-2k_5$ terms",
+    "$\\dd\\conc{Cl}/\\dd t$: the three propagation terms",
+    "$\\dd\\conc{H}/\\dd t$",
+    "$\\conc{Cl} = (k_1\\conc{Cl_2}\\conc{M}/k_5)^{1/2}$",
+    "$\\conc{H} = k_2\\conc{Cl}\\conc{H_2}/(k_3\\conc{Cl_2} + k_4\\conc{HCl})$",
+    "Rate $= \\tfrac12\\dd\\conc{HCl}/\\dd t = k_3\\conc{H}\\conc{Cl_2}$",
+    "Final rate expression"
+   ],
+   "weights": [
+    4,
+    4,
+    4,
+    5,
+    5,
+    2,
+    3
    ],
    "author": "CM2041 CA2 AY23/24",
    "source": "CM2041 CA2 AY23/24 Q4i-iv (past paper)"
@@ -756,11 +1149,15 @@
    "chunk": "CM2041/K4",
    "type": "self",
    "marks": 3,
-   "prompt": "Give the limiting order in Cl$_2$ when the third body M is Cl$_2$ itself.",
-   "answer": "With M $= \\mathrm{Cl_2}$ the rate law reduces to first order in Cl$_2$.",
+   "prompt": "<p>A possible mechanism of $\\mathrm{H_2 + Cl_2 \\to 2\\,HCl}$ is (consider only these five steps; Cl and H are intermediates; M is any molecule that energises another): $$\\begin{aligned} &\\mathrm{Cl_2 + M \\to 2\\,Cl + M} && k_1\\\\ &\\mathrm{Cl + H_2 \\to HCl + H} && k_2\\\\ &\\mathrm{H + Cl_2 \\to HCl + Cl} && k_3\\\\ &\\mathrm{H + HCl \\to H_2 + Cl} && k_4\\\\ &\\mathrm{2\\,Cl \\to Cl_2} && k_5 \\end{aligned}$$</p><p>The overall rate is $\\dfrac{k_2(k_1\\conc{Cl_2}\\conc{M}/k_5)^{1/2}\\conc{H_2}}{1 + k_4\\conc{HCl}/(k_3\\conc{Cl_2})}$. When $k_4\\conc{HCl} \\ll k_3\\conc{Cl_2}$ and M is Cl<sub>2</sub>, what is the order in Cl<sub>2</sub>? Answer with the rate expression.</p>",
+   "answer": "<p>The denominator → 1 and $\\conc{M} = \\conc{Cl_2}$: rate $= k_2\\left(\\dfrac{k_1}{k_5}\\right)^{1/2}\\conc{Cl_2}\\conc{H_2}$. <b>First order</b> in Cl<sub>2</sub>.</p>",
    "rubric": [
-    "Set M $= \\mathrm{Cl_2}$ in the limiting case",
-    "First order in Cl$_2$"
+    "Rate $= k_2(k_1/k_5)^{1/2}\\conc{Cl_2}\\conc{H_2}$",
+    "First order in Cl<sub>2</sub>"
+   ],
+   "weights": [
+    2,
+    1
    ],
    "author": "CM2041 CA2 AY23/24",
    "source": "CM2041 CA2 AY23/24 Q4v (past paper)"
@@ -770,12 +1167,23 @@
    "chunk": "CM2041/K6",
    "type": "self",
    "marks": 25,
-   "prompt": "Derive the Michaelis-Menten rate law for the enzyme scheme in this question, with $K_M$ and $V_{max}$ as defined.",
-   "answer": "Steady state on ES plus the enzyme mass balance gives $v = V_{max}\\conc{S}/(K_M + \\conc{S})$, with $K_M = (k_{-1}+k_2)/k_1$ and $V_{max} = k_2\\conc{E}_0$.",
+   "prompt": "<p>For enzyme catalysis $\\mathrm{E + S \\rightleftharpoons ES}$ ($k_1$, $k_{-1}$), $\\mathrm{ES \\to E + P}$ ($k_2$), with $k_M = (k_{-1} + k_2)/k_1$ and $V_\\text{max} = k_2\\conc{E}_0$: (i) Give $\\dd\\conc{ES}/\\dd t$. (ii) Using the steady-state approximation and the conservation of E, derive [ES]. (iii) Derive the initial rate $V_0$ in terms of $k_M$, $V_\\text{max}$ and $\\conc{S}_0$.</p>",
+   "answer": "<p><b>(i)</b> $\\dfrac{\\dd\\conc{ES}}{\\dd t} = k_1\\conc{E}\\conc{S} - k_{-1}\\conc{ES} - k_2\\conc{ES}$.</p><p><b>(ii)</b> Set to 0 and use $\\conc{E} = \\conc{E}_0 - \\conc{ES}$: $k_1(\\conc{E}_0 - \\conc{ES})\\conc{S} = (k_{-1} + k_2)\\conc{ES}$, so $$\\conc{ES} = \\frac{k_1\\conc{E}_0\\conc{S}}{k_1\\conc{S} + k_{-1} + k_2}$$</p><p><b>(iii)</b> $V_0 = k_2\\conc{ES}$ with $\\conc{S} \\approx \\conc{S}_0$ initially; divide top and bottom by $k_1\\conc{S}_0$: $$V_0 = \\frac{k_2\\conc{E}_0}{1 + k_M/\\conc{S}_0} = \\frac{V_\\text{max}\\conc{S}_0}{k_M + \\conc{S}_0}$$</p>",
    "rubric": [
-    "Steady state on ES",
-    "Enzyme mass balance $\\conc{E}_0 = \\conc{E} + \\conc{ES}$",
-    "$v = V_{max}\\conc{S}/(K_M + \\conc{S})$"
+    "$\\dd\\conc{ES}/\\dd t$ with three terms",
+    "Set to 0 (steady state)",
+    "$\\conc{E} = \\conc{E}_0 - \\conc{ES}$",
+    "$\\conc{ES} = k_1\\conc{E}_0\\conc{S}/(k_1\\conc{S} + k_{-1} + k_2)$",
+    "$V_0 = k_2\\conc{ES}$",
+    "$V_0 = V_\\text{max}\\conc{S}_0/(k_M + \\conc{S}_0)$"
+   ],
+   "weights": [
+    4,
+    3,
+    4,
+    6,
+    3,
+    5
    ],
    "author": "CM2041 CA2 AY23/24",
    "source": "CM2041 CA2 AY23/24 Q5 (past paper)"

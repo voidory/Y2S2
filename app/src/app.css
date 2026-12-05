@@ -23,7 +23,7 @@ button, input, select { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--act); outline-offset: 3px; }
-.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.vh { position: absolute !important; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 sub, sup { font-size: .68em; line-height: 0; }
 .mol path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .mol .f { fill: currentColor; stroke: none; }
@@ -282,6 +282,14 @@ body[data-embed] .stage, body[data-embed] .read, body[data-embed] .dock { displa
 /* practice: steps, rubric, slips, error classes */
 .pbody .prompt { max-width: 62ch; }
 .pbody .prompt p { margin: 0 0 .6em; }
+/* Past-paper data tables and redrawn figures inside a question or a model answer. */
+.dat { border-collapse: collapse; margin: .4em 0 .9em; font-size: var(--t2); font-variant-numeric: tabular-nums; }
+.dat th, .dat td { padding: 3px 12px 3px 0; text-align: left; border-bottom: 1px solid var(--hair); }
+.dat th { font-weight: 600; border-bottom: 1.5px solid var(--ink); }
+.fig { margin: .4em 0 1em; }
+.fig svg { display: block; max-width: 100%; height: auto; color: var(--ink); font-family: var(--body); }
+.fig svg text { fill: currentColor; }
+.fig figcaption { margin-top: 4px; }
 .because { font-size: 13px; color: var(--grey); margin: 0 0 var(--sp3); }
 .steps { margin: var(--sp5) 0 0; display: grid; gap: var(--sp2); max-width: 640px; }
 .steps .lab { font-size: 13px; color: var(--grey); margin: 0; }
@@ -301,9 +309,10 @@ body[data-embed] .stage, body[data-embed] .read, body[data-embed] .dock { displa
 .slipc button[aria-pressed="true"] small { color: var(--ash); }
 .rubric { list-style: none; margin: var(--sp4) 0; padding: 0; max-width: 70ch; border-top: 2px solid var(--ink); }
 .rubric li { border-bottom: 1px solid var(--hair); }
-.rubric label { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); gap: var(--sp2); padding: var(--sp2) 0; cursor: pointer; align-items: baseline; }
+.rubric label { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; gap: var(--sp2); padding: var(--sp2) 0; cursor: pointer; align-items: baseline; }
 .rubric input { appearance: none; width: 14px; height: 14px; border: 1.5px solid var(--ink); margin: 0; transform: translateY(2px); }
 .rubric input:checked { background: var(--ink); box-shadow: inset 0 0 0 2px var(--bone); }
+.rubric .pts { font-size: 13px; color: var(--grey); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rubric .cap { font-size: 13px; color: var(--grey); padding: var(--sp2) 0; display: block; }
 .pace { font-size: 13px; color: var(--grey); }
 .lognote { color: var(--act); font-size: 13px; min-height: 1.2em; margin: 0; }

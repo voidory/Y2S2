@@ -64,6 +64,12 @@ def add_scope(packs):
     return packs
 
 packs = add_scope([json.loads((APP / "content" / p).read_text()) for p in PACKS])
+# Content lint (tools/content_lint.py): a prompt pointing at a figure it lacks, an answer too short for its marks,
+# or an author note in student-facing text fails the build.
+sys.path.insert(0, str(APP.parent / "tools"))
+from content_lint import lint  # noqa: E402
+if (found := lint(packs)):
+    sys.exit("build_app: content lint failed\n  " + "\n  ".join(found))
 calendar = json.loads((ROOT / "calendar.json").read_text())
 # KaTeX (MIT, app/vendor/katex) typesets the maths. Its fonts are the pinned jsDelivr copies named in katex.min.css, embedded below.
 katex_js = (APP / "vendor" / "katex" / "katex.min.js").read_text().replace("</script", "<\\/script")
@@ -74,7 +80,6 @@ html = (SRC / "index.html").read_text()
 # and KaTeX's fonts (named in katex.min.css) become data: URIs, with the same code as the prototypes
 # (tools/inline_html.py keeps only the latin, latin-ext, greek and symbols blocks). This needs the network at build
 # time; without it the links are kept, the app falls back to system fonts offline, and the build says so.
-sys.path.insert(0, str(ROOT / "tools"))
 from inline_html import inline_css, read  # noqa: E402
 missed = []
 def embed_link(m):

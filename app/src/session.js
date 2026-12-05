@@ -44,7 +44,14 @@ function makeCur(pick) {
     showModel: pick.stage === 0 && it.type === 'self',
   };
 }
-const score = c => (c.it.type === 'numeric' ? (c.result ? c.result.score : 0) : c.ticks.size / (c.it.rubric || [1]).length);
+// Self items: each rubric point carries its marks (past-paper items have `weights` summing to the part's marks;
+// others count each point equally), so the score is the share of marks ticked.
+const weights = it => it.weights || (it.rubric || [1]).map(() => 1);
+const score = c => {
+  if (c.it.type === 'numeric') return c.result ? c.result.score : 0;
+  const w = weights(c.it), tot = w.reduce((a, b) => a + b, 0);
+  return [...c.ticks].reduce((a, i) => a + (w[i] || 0), 0) / tot;
+};
 const timerText = (c, s, target) => (c.stage === 3 ? `${fmtTime(s)} of ${fmtTime(target)}` : fmtTime(s));
 const planBanner = () => (S.spec.plan ? `<p class="plan"><b>${esc(S.spec.label)}</b>: ${esc(S.spec.plan)}. <span>Set up by Stats.</span></p>` : '');
 function qline(done, res) {
@@ -77,7 +84,8 @@ function renderQuestion() {
   // shows with the model answer (worked stage, or after Show answer).
   const pointer = e ? taughtHTML(e) : '';
   const notes = e ? taughtHTML(e) + beyondHTML(e) + differsHTML(e) + checkHTML(e) : '';
-  const model = `<h2>Model answer</h2><div class="ans">${rich(it.answer)}</div>`;
+  const srcNote = it.check ? `<section class="unsettled"><h3><span class="qm" aria-hidden="true">!</span>About the source</h3><p>${rich(it.check)}</p></section>` : '';
+  const model = `<h2>Model answer</h2><div class="ans">${rich(it.answer)}</div>${srcNote}`;
   const after = e ? `${notes}${e.key ? `<p class="open-h">How the keys mark it</p><p>${e.key}</p>` : ''}
     <p class="sm">${esc(e.name)}${e.seen?.length ? `. Seen in ${esc(e.seen.join(', '))}` : ''}. <a class="link" href="#/lexicon" data-a="lex-show" data-entry="${esc(e.id)}">Open in the lexicon</a></p>` : '';
   const noHelp = '<h2>No help at this stage</h2><p class="sm">Switch to worked or guided above if you need it; the attempt is then logged at that stage.</p>';
@@ -109,7 +117,7 @@ function renderQuestion() {
         <p class="say">You wrote ${esc(c.answer)}. ${esc(c.result.note)}</p>${diagHTML(c)}`;
       aside = `<h2>Worked solution</h2><div class="ans"><p>${rich(T(it.worked))}</p></div>`;
     } else {
-      main = `<ol class="rubric"><li><span class="cap">Tick each point your answer made</span></li>${(it.rubric || ['Matches the model answer']).map((r, i) => `<li><label><input type="checkbox" data-tick="${i}"${c.ticks.has(i) ? ' checked' : ''}><span>${rich(r)}</span></label></li>`).join('')}</ol>`;
+      main = `<ol class="rubric"><li><span class="cap">Tick each point your answer made</span></li>${(it.rubric || ['Matches the model answer']).map((r, i) => `<li><label><input type="checkbox" data-tick="${i}"${c.ticks.has(i) ? ' checked' : ''}><span>${rich(r)}</span>${it.weights ? `<span class="pts">${plural(it.weights[i], 'mark')}</span>` : ''}</label></li>`).join('')}</ol>`;
       aside = model + after;
     }
     main += `<p class="pace">${fmtTime(secs)} taken, against a CA pace of ${fmtTime(target)}.</p>${errHTML(c, full, slow)}<p class="lognote" id="lognote" role="alert"></p>`;

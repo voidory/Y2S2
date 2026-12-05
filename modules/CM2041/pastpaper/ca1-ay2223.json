@@ -1,0 +1,118 @@
+{
+ "paper": "CA1 AY22/23",
+ "source": "CA1/CM2041 AY20222023 CA1 with answers.pdf (question paper with typed answers)",
+ "questions": {},
+ "items": {
+  "1": {
+   "prompt": "Use the internal energy expressions for an ideal gas to discuss briefly how chemical structure affects the internal energy of an ideal gas.",
+   "answer": "<p>Equipartition gives $U_\\mathrm{m}(T) = U_\\mathrm{m}(0) + \\tfrac32RT$ (atom), $U_\\mathrm{m}(0) + \\tfrac52RT$ (linear molecule) or $U_\\mathrm{m}(0) + 3RT$ (non-linear molecule). Structure enters in two ways:</p><p><b>1. $U_\\mathrm{m}(0)$</b> differs between molecules: it holds the chemical bond energy and the vibrational (zero-point) energy.</p><p><b>2. The slope</b> of $U_\\mathrm{m}$ against $T$, in units of $R$, depends on shape: 3/2 for an atom (translation only), 5/2 for a linear molecule (+2 rotations), 3 for a non-linear molecule (+3 rotations).</p>",
+   "rubric": [
+    [
+     "$U_\\mathrm{m}(0)$ differs with structure (bond and vibrational energy)",
+     4
+    ],
+    [
+     "The slope $\\dd U_\\mathrm{m}/\\dd T$ depends on shape",
+     2
+    ],
+    [
+     "Slopes 3/2, 5/2, 3 (×$R$) for atom, linear, non-linear",
+     4
+    ]
+   ],
+   "check": null
+  },
+  "2": {
+   "prompt": "Under normal conditions, equal amounts of an ideal gas and a real gas are held in containers of the same size at the same temperature. The pressure of the real gas is always lower than that of the ideal gas. Explain why, from the particle point of view.",
+   "answer": "<p>Real-gas molecules interact, and under normal conditions the interaction is mainly <b>attractive</b>.</p><p>Pressure is the average result of molecules colliding with the container wall: the more momentum they bring to the wall, the higher the pressure.</p><p>A molecule about to hit the wall is pulled back by its neighbours in the bulk, so it strikes with less momentum (and less often). The real gas therefore exerts a lower pressure than the ideal gas under the same conditions.</p>",
+   "rubric": [
+    [
+     "Real gases have intermolecular interactions, mainly attractive under normal conditions",
+     5
+    ],
+    [
+     "Pressure comes from momentum of wall collisions",
+     5
+    ],
+    [
+     "Attractions reduce the collision momentum, so lower pressure",
+     5
+    ]
+   ],
+   "check": null
+  },
+  "3": {
+   "prompt": "Use the Taylor-series approximation $\\dfrac{1}{1-x} \\approx 1 + x + x^2 + \\cdots$ for $x \\ll 1$ to express the van der Waals equation in powers of $1/V_\\mathrm{m}$, and obtain expressions for $B$, the first virial coefficient, and $C$, the second, in terms of the van der Waals constants $a$ and $b$. For argon at 273 K the measured values are $B = -21.7\\un{cm^3\\,mol^{-1}}$ and $C = 1200\\un{cm^6\\,mol^{-2}}$. What are $a$ and $b$ for argon at this temperature?",
+   "answer": "<p><b>1. Solve for $p$:</b> from $\\left(p + \\dfrac{a}{V_\\mathrm{m}^2}\\right)(V_\\mathrm{m} - b) = RT$, $p = \\dfrac{RT}{V_\\mathrm{m} - b} - \\dfrac{a}{V_\\mathrm{m}^2}$.</p><p><b>2. Form $Z$:</b> $Z = \\dfrac{pV_\\mathrm{m}}{RT} = \\dfrac{1}{1 - b/V_\\mathrm{m}} - \\dfrac{a}{RTV_\\mathrm{m}}$.</p><p><b>3. Expand</b> with $x = b/V_\\mathrm{m} \\ll 1$: $$Z = 1 + \\left(b - \\frac{a}{RT}\\right)\\frac{1}{V_\\mathrm{m}} + \\frac{b^2}{V_\\mathrm{m}^2} + \\cdots$$</p><p><b>4. Compare</b> with $Z = 1 + B/V_\\mathrm{m} + C/V_\\mathrm{m}^2 + \\cdots$: $$B = b - \\frac{a}{RT}, \\qquad C = b^2$$</p><p><b>5. Argon:</b> $b = \\sqrt{C} = \\sqrt{1200} = 34.6\\un{cm^3\\,mol^{-1}}$; $a = RT(b - B) = (0.08206\\un{dm^3\\,atm\\,K^{-1}\\,mol^{-1}})(273\\un{K})(0.0346 + 0.0217)\\un{dm^3\\,mol^{-1}} = \\mathbf{1.26\\un{dm^6\\,atm\\,mol^{-2}}}$.</p>",
+   "rubric": [
+    [
+     "$Z = 1/(1 - b/V_\\mathrm{m}) - a/(RTV_\\mathrm{m})$",
+     6
+    ],
+    [
+     "Series: $Z = 1 + (b - a/RT)/V_\\mathrm{m} + b^2/V_\\mathrm{m}^2$",
+     6
+    ],
+    [
+     "$B = b - a/RT$, $C = b^2$",
+     6
+    ],
+    [
+     "$b = 34.6\\un{cm^3\\,mol^{-1}}$",
+     5
+    ],
+    [
+     "$a = 1.26\\un{dm^6\\,atm\\,mol^{-2}}$ (units converted)",
+     7
+    ]
+   ],
+   "check": null
+  },
+  "4": {
+   "prompt": "A sample of carbon dioxide of mass 2.45 g at 27.0 °C expands reversibly and adiabatically from 500 cm³ to 3.00 dm³. Calculate $w$, $q$, $\\Delta U$ and $\\Delta H$, using $C_{p,\\mathrm{m}} = 37.11\\un{J\\,K^{-1}\\,mol^{-1}}$. Treat CO<sub>2</sub> as a perfect gas. (Appendix: $VT^c$ = constant, $c = C_{V,\\mathrm{m}}/R$.)",
+   "answer": "<p><b>1. Adiabatic:</b> $q = 0$, so $\\Delta U = w$.</p><p><b>2. Amount and $c$:</b> $n = 2.45/44.01 = 0.0557\\un{mol}$; $C_{V,\\mathrm{m}} = 37.11 - 8.314 = 28.80\\un{J\\,K^{-1}\\,mol^{-1}}$; $c = C_{V,\\mathrm{m}}/R = 3.463$.</p><p><b>3. Final temperature:</b> $T_f = T_i\\left(\\dfrac{V_i}{V_f}\\right)^{1/c} = 300.15 \\times \\left(\\dfrac{0.500}{3.00}\\right)^{1/3.463} = 179\\un{K}$.</p><p><b>4. Work:</b> $w = \\Delta U = nC_{V,\\mathrm{m}}\\Delta T = 0.0557 \\times 28.80 \\times (179 - 300) = \\mathbf{-194\\un{J}}$.</p><p><b>5. Enthalpy:</b> $\\Delta H = nC_{p,\\mathrm{m}}\\Delta T = 0.0557 \\times 37.11 \\times (-121) = \\mathbf{-250\\un{J}}$.</p>",
+   "rubric": [
+    [
+     "$q = 0$; $\\Delta U = w$",
+     6
+    ],
+    [
+     "$C_{V,\\mathrm{m}} = C_{p,\\mathrm{m}} - R$; $c = 3.46$",
+     5
+    ],
+    [
+     "$T_f = 179\\un{K}$",
+     7
+    ],
+    [
+     "$w = \\Delta U = -194\\un{J}$",
+     7
+    ],
+    [
+     "$\\Delta H = nC_{p,\\mathrm{m}}\\Delta T = -250\\un{J}$",
+     5
+    ]
+   ],
+   "check": null
+  },
+  "5": {
+   "prompt": "Use the data to calculate the standard reaction enthalpy of $\\mathrm{2\\,NO_2(g) \\to N_2O_4(g)}$ at 373.15 K from its value at 298.15 K.<table class=\\\"dat\\\"><tr><th></th><th>$\\Delta_\\mathrm{f}H^\\circ$ / kJ mol<sup>−1</sup></th><th>$C_{p,\\mathrm{m}}$ / J K<sup>−1</sup> mol<sup>−1</sup></th></tr><tr><td>NO<sub>2</sub>(g)</td><td>+33.18</td><td>37.20</td></tr><tr><td>N<sub>2</sub>O<sub>4</sub>(g)</td><td>+9.16</td><td>77.28</td></tr></table>",
+   "answer": "<p><b>1. At 298.15 K:</b> $\\Delta_\\mathrm{r}H^\\circ = 9.16 - 2(33.18) = -57.20\\un{kJ\\,mol^{-1}}$.</p><p><b>2.</b> $\\Delta_\\mathrm{r}C_p = 77.28 - 2(37.20) = +2.88\\un{J\\,K^{-1}\\,mol^{-1}}$.</p><p><b>3. Kirchhoff</b> (constant $\\Delta_\\mathrm{r}C_p$, $\\Delta T = 75\\un{K}$): $\\Delta_\\mathrm{r}H^\\circ(373.15) = -57.20 + (2.88\\times10^{-3})(75) = \\mathbf{-56.98\\un{kJ\\,mol^{-1}}}$.</p>",
+   "rubric": [
+    [
+     "$\\Delta_\\mathrm{r}H^\\circ(298) = -57.20\\un{kJ\\,mol^{-1}}$",
+     5
+    ],
+    [
+     "$\\Delta_\\mathrm{r}C_p = +2.88\\un{J\\,K^{-1}\\,mol^{-1}}$",
+     4
+    ],
+    [
+     "Kirchhoff with J converted to kJ: $-56.98\\un{kJ\\,mol^{-1}}$",
+     6
+    ]
+   ],
+   "check": "The solution adds $2.88 \\times 75$ (in J) to $-57.20$ (in kJ) without converting; the number it prints is right."
+  }
+ }
+}

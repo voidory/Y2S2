@@ -1,0 +1,159 @@
+{
+ "paper": "CA2 AY23/24",
+ "source": "CA2/Past year CA2 (AY23 24).pdf; answers from CA2/Past year CA2 solution (AY23 24).pdf (handwritten scan)",
+ "questions": {
+  "4": "<p>A possible mechanism of $\\mathrm{H_2 + Cl_2 \\to 2\\,HCl}$ is (consider only these five steps; Cl and H are intermediates; M is any molecule that energises another): $$\\begin{aligned} &\\mathrm{Cl_2 + M \\to 2\\,Cl + M} && k_1\\\\ &\\mathrm{Cl + H_2 \\to HCl + H} && k_2\\\\ &\\mathrm{H + Cl_2 \\to HCl + Cl} && k_3\\\\ &\\mathrm{H + HCl \\to H_2 + Cl} && k_4\\\\ &\\mathrm{2\\,Cl \\to Cl_2} && k_5 \\end{aligned}$$</p>"
+ },
+ "items": {
+  "1": {
+   "prompt": "In the second-order reaction A → B, [A] drops from 0.987 M to 0.665 M in 368 s. (i) What is the rate constant? (ii) What is the half-life (from 0.987 M)?",
+   "answer": "<p><b>(i)</b> $k = \\dfrac{1/\\conc{A} - 1/\\conc{A}_0}{t} = \\dfrac{1/0.665 - 1/0.987}{368} = \\mathbf{1.33\\times10^{-3}\\un{M^{-1}\\,s^{-1}}}$.</p><p><b>(ii)</b> Put $\\conc{A} = \\tfrac12\\conc{A}_0$: $t_{1/2} = \\dfrac{1}{k\\conc{A}_0} = \\dfrac{1}{(1.333\\times10^{-3})(0.987)} = \\mathbf{760\\un{s}}$.</p>",
+   "rubric": [
+    [
+     "$1/\\conc{A} = kt + 1/\\conc{A}_0$",
+     3
+    ],
+    [
+     "$k = 1.33\\times10^{-3}\\un{M^{-1}\\,s^{-1}}$",
+     4
+    ],
+    [
+     "$t_{1/2} = 1/(k\\conc{A}_0)$",
+     4
+    ],
+    [
+     "$t_{1/2} = 760\\un{s}$",
+     3
+    ]
+   ],
+   "check": "The marker's note accepts 762 s (from rounded $k$) as well as 760 s."
+  },
+  "2": {
+   "prompt": "These data were obtained for A → product. Determine the order and the rate constant. Use two sets of data to confirm the order and obtain the (average) rate constant. No graph is needed.<table class=\"dat\"><tr><th>t / s</th><th>0</th><th>60.0</th><th>120</th><th>150</th><th>180</th></tr><tr><td>[A] / M</td><td>0.800</td><td>0.397</td><td>0.203</td><td>0.140</td><td>0.101</td></tr></table>",
+   "answer": "<p><b>1. Guess from the data:</b> [A] halves roughly every 60 s (0.800 → 0.397 → 0.203), a constant half-life, so try <b>first order</b>: $k = \\dfrac{1}{t}\\ln\\dfrac{\\conc{A}_0}{\\conc{A}}$.</p><p><b>2. Two points:</b> at 60 s, $k = \\tfrac{1}{60}\\ln\\tfrac{0.800}{0.397} = 1.17\\times10^{-2}\\un{s^{-1}}$; at 180 s, $k = \\tfrac{1}{180}\\ln\\tfrac{0.800}{0.101} = 1.15\\times10^{-2}\\un{s^{-1}}$. They agree (second-order $k$ would rise from 0.021 to 0.048).</p><p><b>3.</b> First order, $k \\approx \\mathbf{1.16\\times10^{-2}\\un{s^{-1}}}$.</p>",
+   "rubric": [
+    [
+     "Constant half-life, so try first order",
+     4
+    ],
+    [
+     "$\\ln(\\conc{A}_0/\\conc{A}) = kt$",
+     3
+    ],
+    [
+     "$k$ from two points agree",
+     4
+    ],
+    [
+     "First order; $k \\approx 1.16\\times10^{-2}\\un{s^{-1}}$",
+     4
+    ]
+   ],
+   "check": "The solution gives $1.16\\times10^{-2}$ at 60 s; it is $1.17\\times10^{-2}$. The average is unaffected."
+  },
+  "3": {
+   "prompt": "For the consecutive reaction $\\mathrm{A \\xrightarrow{k_1} B \\xrightarrow{k_2} C}$, $$\\conc{B} = \\frac{k_1\\conc{A}_0}{k_2 - k_1}\\left[e^{-k_1t} - e^{-k_2t}\\right]$$ When does [B] reach its maximum? Hint: $\\dd\\conc{B}/\\dd t = 0$ there.",
+   "answer": "<p><b>1. Differentiate:</b> $\\dfrac{\\dd\\conc{B}}{\\dd t} = \\dfrac{k_1\\conc{A}_0}{k_2 - k_1}\\left[-k_1e^{-k_1t} + k_2e^{-k_2t}\\right]$.</p><p><b>2. Set to 0:</b> $k_1e^{-k_1t} = k_2e^{-k_2t}$, so $\\dfrac{k_1}{k_2} = e^{(k_1 - k_2)t}$.</p><p><b>3. Take logs:</b> $$t_\\text{max} = \\frac{\\ln(k_1/k_2)}{k_1 - k_2}$$</p>",
+   "rubric": [
+    [
+     "Correct derivative",
+     6
+    ],
+    [
+     "$k_1e^{-k_1t} = k_2e^{-k_2t}$",
+     4
+    ],
+    [
+     "Logs taken",
+     3
+    ],
+    [
+     "$t_\\text{max} = \\ln(k_1/k_2)/(k_1 - k_2)$",
+     3
+    ]
+   ],
+   "check": null
+  },
+  "4i-iv": {
+   "prompt": "(i) Give $\\dd\\conc{Cl}/\\dd t$. (ii) Give $\\dd\\conc{H}/\\dd t$. (iii) Using the steady-state approximation, obtain [Cl] and [H]. (iv) Obtain the overall rate.",
+   "answer": "<p><b>(i)</b> $\\dfrac{\\dd\\conc{Cl}}{\\dd t} = 2k_1\\conc{Cl_2}\\conc{M} - k_2\\conc{Cl}\\conc{H_2} + k_3\\conc{H}\\conc{Cl_2} + k_4\\conc{H}\\conc{HCl} - 2k_5\\conc{Cl}^2$</p><p><b>(ii)</b> $\\dfrac{\\dd\\conc{H}}{\\dd t} = k_2\\conc{Cl}\\conc{H_2} - k_3\\conc{H}\\conc{Cl_2} - k_4\\conc{H}\\conc{HCl}$</p><p><b>(iii)</b> Set both to 0 and add: $2k_1\\conc{Cl_2}\\conc{M} = 2k_5\\conc{Cl}^2$, so $$\\conc{Cl} = \\left(\\frac{k_1\\conc{Cl_2}\\conc{M}}{k_5}\\right)^{1/2}$$ $$\\conc{H} = \\frac{k_2\\conc{Cl}\\conc{H_2}}{k_3\\conc{Cl_2} + k_4\\conc{HCl}}$$</p><p><b>(iv)</b> $\\dfrac{\\dd\\conc{HCl}}{\\dd t} = k_2\\conc{Cl}\\conc{H_2} + k_3\\conc{H}\\conc{Cl_2} - k_4\\conc{H}\\conc{HCl} = 2k_3\\conc{H}\\conc{Cl_2}$ (using (ii) = 0). Rate $= \\tfrac12\\dfrac{\\dd\\conc{HCl}}{\\dd t} = k_3\\conc{H}\\conc{Cl_2}$: $$\\text{rate} = \\frac{k_2\\left(k_1\\conc{Cl_2}\\conc{M}/k_5\\right)^{1/2}\\conc{H_2}}{1 + \\dfrac{k_4\\conc{HCl}}{k_3\\conc{Cl_2}}}$$</p>",
+   "rubric": [
+    [
+     "$\\dd\\conc{Cl}/\\dd t$: $2k_1$ and $-2k_5$ terms",
+     4
+    ],
+    [
+     "$\\dd\\conc{Cl}/\\dd t$: the three propagation terms",
+     4
+    ],
+    [
+     "$\\dd\\conc{H}/\\dd t$",
+     4
+    ],
+    [
+     "$\\conc{Cl} = (k_1\\conc{Cl_2}\\conc{M}/k_5)^{1/2}$",
+     5
+    ],
+    [
+     "$\\conc{H} = k_2\\conc{Cl}\\conc{H_2}/(k_3\\conc{Cl_2} + k_4\\conc{HCl})$",
+     5
+    ],
+    [
+     "Rate $= \\tfrac12\\dd\\conc{HCl}/\\dd t = k_3\\conc{H}\\conc{Cl_2}$",
+     2
+    ],
+    [
+     "Final rate expression",
+     3
+    ]
+   ],
+   "check": null
+  },
+  "4v": {
+   "prompt": "The overall rate is $\\dfrac{k_2(k_1\\conc{Cl_2}\\conc{M}/k_5)^{1/2}\\conc{H_2}}{1 + k_4\\conc{HCl}/(k_3\\conc{Cl_2})}$. When $k_4\\conc{HCl} \\ll k_3\\conc{Cl_2}$ and M is Cl<sub>2</sub>, what is the order in Cl<sub>2</sub>? Answer with the rate expression.",
+   "answer": "<p>The denominator → 1 and $\\conc{M} = \\conc{Cl_2}$: rate $= k_2\\left(\\dfrac{k_1}{k_5}\\right)^{1/2}\\conc{Cl_2}\\conc{H_2}$. <b>First order</b> in Cl<sub>2</sub>.</p>",
+   "rubric": [
+    [
+     "Rate $= k_2(k_1/k_5)^{1/2}\\conc{Cl_2}\\conc{H_2}$",
+     2
+    ],
+    [
+     "First order in Cl<sub>2</sub>",
+     1
+    ]
+   ],
+   "check": null
+  },
+  "5": {
+   "prompt": "For enzyme catalysis $\\mathrm{E + S \\rightleftharpoons ES}$ ($k_1$, $k_{-1}$), $\\mathrm{ES \\to E + P}$ ($k_2$), with $k_M = (k_{-1} + k_2)/k_1$ and $V_\\text{max} = k_2\\conc{E}_0$: (i) Give $\\dd\\conc{ES}/\\dd t$. (ii) Using the steady-state approximation and the conservation of E, derive [ES]. (iii) Derive the initial rate $V_0$ in terms of $k_M$, $V_\\text{max}$ and $\\conc{S}_0$.",
+   "answer": "<p><b>(i)</b> $\\dfrac{\\dd\\conc{ES}}{\\dd t} = k_1\\conc{E}\\conc{S} - k_{-1}\\conc{ES} - k_2\\conc{ES}$.</p><p><b>(ii)</b> Set to 0 and use $\\conc{E} = \\conc{E}_0 - \\conc{ES}$: $k_1(\\conc{E}_0 - \\conc{ES})\\conc{S} = (k_{-1} + k_2)\\conc{ES}$, so $$\\conc{ES} = \\frac{k_1\\conc{E}_0\\conc{S}}{k_1\\conc{S} + k_{-1} + k_2}$$</p><p><b>(iii)</b> $V_0 = k_2\\conc{ES}$ with $\\conc{S} \\approx \\conc{S}_0$ initially; divide top and bottom by $k_1\\conc{S}_0$: $$V_0 = \\frac{k_2\\conc{E}_0}{1 + k_M/\\conc{S}_0} = \\frac{V_\\text{max}\\conc{S}_0}{k_M + \\conc{S}_0}$$</p>",
+   "rubric": [
+    [
+     "$\\dd\\conc{ES}/\\dd t$ with three terms",
+     4
+    ],
+    [
+     "Set to 0 (steady state)",
+     3
+    ],
+    [
+     "$\\conc{E} = \\conc{E}_0 - \\conc{ES}$",
+     4
+    ],
+    [
+     "$\\conc{ES} = k_1\\conc{E}_0\\conc{S}/(k_1\\conc{S} + k_{-1} + k_2)$",
+     6
+    ],
+    [
+     "$V_0 = k_2\\conc{ES}$",
+     3
+    ],
+    [
+     "$V_0 = V_\\text{max}\\conc{S}_0/(k_M + \\conc{S}_0)$",
+     5
+    ]
+   ],
+   "check": null
+  }
+ }
+}

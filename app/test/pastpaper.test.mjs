@@ -30,6 +30,9 @@ test('past-paper pack merges onto the bundled CM2041 module via the real mergePa
     assert.ok(it.marks > 0 && it.prompt && it.source && it.author, `${it.id}: missing fields`);
     assert.notEqual(it.author, 'claude', `${it.id}: author must be a paper`);
     assert.ok(it.answer && Array.isArray(it.rubric) && it.rubric.length >= 1, `${it.id}: answer + rubric`);
+    // Each rubric point carries its marks, and they add up to the part's marks (the session scores by them).
+    assert.equal(it.weights?.length, it.rubric.length, `${it.id}: one weight per rubric point`);
+    assert.equal(it.weights.reduce((a, b) => a + b, 0), it.marks, `${it.id}: weights sum to marks`);
     // Chunk resolves in the MERGED module.
     assert.ok(chunkIds.has(it.chunk), `${it.id}: chunk ${it.chunk} does not resolve in the merged module`);
     // Self items carry no generator placeholders: fill() with no values must leave nothing unfilled.

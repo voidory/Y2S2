@@ -76,6 +76,9 @@ def test_item_shape():
         check(bool(it.get("prompt")), f"{iid}: prompt required")
         check(bool(it.get("answer")), f"{iid}: answer required")
         check(isinstance(it.get("rubric"), list) and len(it["rubric"]) >= 1, f"{iid}: non-empty rubric required")
+        w = it.get("weights") or []
+        check(len(w) == len(it["rubric"]) and all(isinstance(x, int) and x > 0 for x in w), f"{iid}: one positive integer weight per rubric point")
+        check(sum(w) == it["marks"], f"{iid}: rubric weights sum to {sum(w)}, marks are {it['marks']}")
         check(it.get("author") and it["author"] != "claude", f"{iid}: author must be a paper, not 'claude'")
         check(bool(it.get("source")) and "CM2041" in it["source"], f"{iid}: source must name a paper")
         chunk = it.get("chunk", "")

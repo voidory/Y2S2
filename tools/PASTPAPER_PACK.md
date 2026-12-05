@@ -1,7 +1,8 @@
 # CM2041 past-paper pack
 
 `tools/build_pastpaper_pack.py` builds a content pack of real CM2041 past-paper
-question parts, authored from `modules/CM2041/audit.csv`. It is a normal committed, bundled
+question parts: one item per row of `modules/CM2041/audit.csv`, with its text from
+`modules/CM2041/pastpaper/*.json`. It is a normal committed, bundled
 content pack: the generated JSON is tracked under `app/content/` and inlined into the built
 `app/index.html` like the other packs.
 
@@ -58,23 +59,42 @@ Only non-held-out CM2041 papers, all from `audit.csv`:
 
 No held-out paper was read, quoted, or turned into an item.
 
-## Accuracy
+## Content files (`modules/CM2041/pastpaper/<kind>-ay<yyyy>.json`)
 
-Items are **paraphrased** from the audit's coded scheme, `taught_at`, `given` and `notes`. The raw
-past-paper text is not in the working tree, so nothing is copied verbatim and no numbers are
-invented. `author` is the paper (e.g. `CM2041 final AY22/23`), never `claude`; `source` names the
-exact paper and question part. Where the audit records a solution-file error, the item uses the
-**corrected** value and notes in one line that the tutor/student solution is off:
+One file per paper, transcribed from the source PDFs on the `Sources` branch (each file's `source` names them;
+CA2 answers are handwritten scans, read as images). Shape:
 
-- final AY22/23 Q1c: the solution's final line drops the `1/gamma` factor.
-- final AY22/23 Q2: the solution never computes `delta-H` (corrected ~= -294 J).
-- final AY23/24 Q1b: the solution's "358 J" should be 19.25 kJ; the question says "copper" for iron blocks.
-- CA1 AY23/24 Q4: the printed exponent `gamma` should be `1/gamma` (numbers right).
-- CA1 AY23/24 Q5: no worked solution in the file (computed -40.5 kJ/mol).
+```json
+{ "paper": "final AY23/24", "source": "...",
+  "questions": { "4": "<stem shared by every part of Q4: text, data table, inline SVG figure>" },
+  "items": { "4a-c": { "prompt": "...", "answer": "...", "rubric": [["point", 3], ...], "check": null } } }
+```
+
+- Item keys are the audit's `q` values; the generator fails if an audit row has no item.
+- The item prompt is the question stem plus the part prompt, so each part stands alone. Where a part
+  depends on an earlier one, its prompt restates the result it needs.
+- Figures are redrawn as inline SVG from the printed ones (labelled "Redrawn"), data tables as HTML.
+- Answers are step-by-step and every number is **recomputed**, not copied from the tutor solutions.
+- `rubric` points carry marks that must sum to the audit's marks for the part (the generator and both test
+  suites check). The papers give totals only, so the split per point is Claude's. The app scores self items
+  by these weights and shows each point's marks.
+- `check` holds notes on the source (solution errors, slips in the question); the app shows them labelled
+  "About the source" with the model answer. Never put them in `prompt`, `answer` or `rubric`: the content lint
+  (`tools/content_lint.py`, run by `build_app.py`) fails the build on NOTE/TODO/CAUTION there, on a prompt that
+  points at a figure or table it lacks, and on an answer too short for its marks.
+
+Source problems recorded in `check`:
+
+- final AY22/23 Q1c: the solution's last line drops the `1/gamma` factor.
+- final AY22/23 Q2: the solution uses 1.01e5 Pa/atm and never computes `delta-H` (−294 J).
+- final AY23/24 Q1b: the question says "copper" for iron blocks; the solution's "358 J" should be 1.93e4 J.
+- final AY23/24 Q2a: `Cv,m` is not on the paper; the solution's number needs 3/2 R.
+- CA1 AY22/23 Q5: the solution adds J to kJ without converting (number right).
+- CA1 AY23/24 Q3: typo 0.02002 in the working (answer right).
+- CA1 AY23/24 Q4: the printed exponent `gamma` should be `1/gamma`; w is −465 J unrounded.
+- CA1 AY23/24 Q5: no worked solution in the file (computed −40.5 kJ/mol).
+- CA2 AY23/24 Q1: the marker accepts 760 s and 762 s.
 - CA2 AY23/24 Q2: `k` at 60 s is 1.17e-2, not the printed 1.16e-2.
-
-Uncertain chemistry is flagged where the audit flags it (e.g. whether final AY22/23 Q4 uses equal
-dipole lengths; whether final AY23/24 Q2a's `Cv` is stated on the paper).
 
 ## CM2031 (`tools/build_cm2031_pastpaper_pack.py`)
 
