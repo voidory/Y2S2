@@ -87,17 +87,17 @@ from the rendered question and key pages into `modules/CM2031/pastpaper/<kind>-a
   paper identity and also the `taught_at`, `notes` and every emitted string (prompt, answer, key,
   flag, source) for held-out file paths, basenames or `_Merged`. Any hit aborts the build.
 - **Chemistry**: every SMILES is parsed with RDKit. Every molecule with stereo must be covered by a
-  `checks` entry whose claims (ring cis/trans from 3D embeddings, R/S, E/Z) all hold, or the build
+  `checks` entry whose claims (ring cis/trans from 3D embeddings, R/S, E/Z; a mapped explicit H such as `[H:5]` can be named, e.g. a ring-fusion H) all hold, or the build
   aborts (`ChemError`). Structures are drawn with `tools/molsvg.py`.
 - **Items** are `self` items with `marks` from the audit row and the chunk taken from the audit skill.
   `author` is the paper. `key` text appears under "How the key marks it". `flag` text appears as
   "Not settled". Where a key is wrong or doubtful, the answer gives the corrected chemistry, says in
   one line what the key wrote, and says which one to write.
 - **App**: reaction schemes live in the pack's `schemes` (ids `<item>-<name>`; `<x-scheme e="@name">`
-  in item files). `hide` takes `p`, `a`, `r`, `r0`, `r1`. `<x-mols s="smi smi" c="cap|cap">` draws a row of molecules.
+  in item files). `hide` takes one or more of `p`, `a`, `r`, `r0`, `r1`, separated by spaces (`hide="r p"` for a box on both sides of a chain step). `<x-mols s="smi smi" c="cap|cap">` draws a row of molecules.
 - **Tests**: `python3 tools/test_cm2031_pastpaper_pack.py` (guard refusals, stereo checks bite, pack
   current, every CA1 row authored) and `app/test/cm2031-pastpaper.test.mjs` (merge, drawings, links, no
   held-out markers).
 
-Done: all 48 CA1 rows (AY20/21–AY24/25). To do: CA2 AY21/22–AY23/24 and finals AY20/21–AY23/24
-(133 rows). Run the generator to list them.
+Done: all 48 CA1 rows (AY20/21–AY24/25) and all 39 CA2 rows (AY21/22–AY23/24). To do: finals
+AY20/21–AY23/24 (94 rows). Run the generator to list them.

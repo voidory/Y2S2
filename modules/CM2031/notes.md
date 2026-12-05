@@ -74,7 +74,8 @@ Answer keys are lecturer-made (CA1, finals, CA2 AY21/22–22/23), except CA2 AY2
 - Final AY21/22 Q1(b): BH3 drawn reducing an amide but sparing a ketone (doubtful). Q1(i) and Q2(a)ii have no answer; Q2/Q3 keys are swapped.
 - Final AY20/21: key's question numbering is shuffled; Q5(a)–(b) labelled (c)–(d).
 - Final AY23/24 Q4, Q5: keys give intermediates/products only, not the mechanisms asked for.
-- CA2 AY23/24 (handwritten): NaCN added 1,4 to an enal (aldehydes usually take 1,2); 1,4-dione drawn via a Michael acceptor (needs an α-haloketone).
+- CA2 AY23/24 (handwritten): NaCN added 1,4 to an enal (aldehydes usually take 1,2). Q3a's target is heptane-2,6-dione, a 1,5-dione, so the script's acetoacetate + MVK route is right (an earlier note misread it as a 1,4-dione; corrected 5 Dec).
+- CA2 AY21/22 C(i): the key also accepted D > C > B > A > E, which puts the β-diketone H above the alcohol; the pKa values support only D > C > A > B > E.
 - CA1 AY23/24 Q3: aq H2SO4 on 3-methylbutan-1-ol drawn as giving the terminal alkene, and t-BuONa drawn as giving the trisubstituted alkene. Both are doubtful (primary alcohols dehydrate with rearrangement; bulky bases favour the less substituted alkene). The key accepts any reasonable route. In the exam, prefer a cleaner route.
 - CA1 AY23/24 Q1(3): key gives the product without saying whether it's SNAr or benzyne.
 - CA1 AY20/21 Q1(1)B and AY24/25 Q2(1): mark-scheme versions (simplified).

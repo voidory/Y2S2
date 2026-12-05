@@ -152,7 +152,7 @@ CA2 AY21/22,A6,2,predict,org.carbonyl-misc,routine,reagents,Qiao,ok,Iminium; Man
 CA2 AY21/22,B(i),1,predict,org.enolate-alkylation,routine,reagents,Qiao,ok,LDA: kinetic enolate alkylation
 CA2 AY21/22,B(ii),1,recall,org.enolate-alkylation,routine,—,Qiao,ok,Kinetic enolate
 CA2 AY21/22,B(iii),3,mechanism,org.enolate-alkylation,routine,—,Qiao,ok,
-CA2 AY21/22,C(i),3,explain,org.acid-base-rank,routine,structure,Qiao,ok (two orders accepted),pKa of labelled H
+CA2 AY21/22,C(i),3,explain,org.acid-base-rank,routine,structure,Qiao,"ok; the second accepted order (D > C > B > A > E) puts the β-diketone H above the alcohol, against the pKa values",pKa of labelled H
 CA2 AY21/22,C(ii),2,explain,org.aldol-claisen,routine,structures,Qiao,ok,No α-H → no Claisen
 CA2 AY22/23,a–b,2,predict,org.organometallic,routine,reagents,Qiao,ok,Acetylide; alkylation
 CA2 AY22/23,c,1,predict,org.organometallic,routine,reagents,Qiao,ok,Acetylide + aldehyde
@@ -178,5 +178,5 @@ CA2 AY23/24,1 box 9,1,predict,org.michael-robinson,routine,reagents,Qiao,unoffic
 CA2 AY23/24,1 box 10,1,predict,org.oxidation,routine,reagents,Qiao / Ito T6 (oxidation),unofficial (handwritten photo); ok,Baeyer–Villiger
 CA2 AY23/24,2a,2,explain,org.acid-base-rank,routine,structures,Qiao,unofficial (handwritten photo); ok,α-H pKa: amide > ester > ketone > β-diketone
 CA2 AY23/24,2b,2,explain,org.acid-base-rank,routine,structures,Qiao,unofficial (handwritten photo); ok,Alkene < enol < enamine < enolate
-CA2 AY23/24,3a,3,propose,org.enolate-alkylation,routine,start + target,Qiao,"unofficial (handwritten photo); doubtful: a 1,4-dione needs an α-haloketone; a Michael acceptor gives a 1,5-dione",Acetoacetic ester synthesis
+CA2 AY23/24,3a,3,propose,org.enolate-alkylation,routine,start + target,Qiao,unofficial (handwritten photo); ok,"Acetoacetic ester + MVK (Michael), then hydrolysis and decarboxylation → heptane-2,6-dione, a 1,5-dione (an earlier note misread it as a 1,4-dione)"
 CA2 AY23/24,3b,3,propose,org.aldol-claisen,routine,partial retrosynthesis,Qiao,unofficial (handwritten photo); ok,Henry reaction

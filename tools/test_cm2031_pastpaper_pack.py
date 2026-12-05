@@ -91,6 +91,11 @@ def test_stereo_checks_bite():
     check(raises(gen.ChemError, lambda: gen.run_check(wrong_cip, "t")), "a wrong R/S claim must abort")
     check(gen.ring_side("[OH:3][C@@H:1]1CCC[C@@H]2[O:4][C@H:2]12", 1, 3, 2, 4) == "cis", "fused epoxide syn to OH")
     check(gen.ring_side("[OH:3][C@H:1]1CCC[C@@H]2[O:4][C@H:2]12", 1, 3, 2, 4) == "trans", "fused epoxide anti to OH")
+    # A mapped explicit H is kept, so a check can name a ring-fusion H. Control: in trans-(1R,2R)-1,2-dimethyl-
+    # cyclohexane the H on C2 is cis to the methyl on C1; the same molecule without maps draws the same.
+    mapped_h = "[H]C1([H])C([H])([H])C([H])([H])[C@:2]([C:4]([H])([H])[H])([H:5])[C@:1]([H])([C:3]([H])([H])[H])C1([H])[H]"
+    check(gen.ring_side(mapped_h, 1, 3, 2, 5) == "cis", "mapped H on C2 is cis to the C1 methyl")
+    check(gen.display_key(mapped_h) == gen.display_key("C[C@@H]1CCCC[C@H]1C"), "mapped H drops out of the drawing key")
 
 
 def test_committed_pack_is_current():
@@ -98,8 +103,8 @@ def test_committed_pack_is_current():
     committed = json.loads(gen.OUT.read_text())
     check(committed == pack, "app/content/cm2031-pastpapers.json is stale: rerun tools/build_cm2031_pastpaper_pack.py")
     audit = gen.load_audit()
-    ca1 = [k for k in audit if k[0].startswith("CA1")]
-    check(all(k not in todo for k in ca1), "every CA1 audit row has an item")
+    done = [k for k in audit if k[0].startswith(("CA1", "CA2"))]
+    check(all(k not in todo for k in done), "every CA1 and CA2 audit row has an item")
     for it in pack["items"]:
         row = audit[next(k for k in audit if gen.item_id(*k) == it["id"])]
         check(it["marks"] == int(float(row["marks"])), f"{it['id']}: marks differ from the audit")
@@ -109,4 +114,4 @@ if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
         t()
-    print(f"ok: {len(tests)} tests (held-out guard, stereo checks, committed pack current).")
+    print(f"ok: {len(tests)} tests (held-out guard, stereo checks, committed pack current, CA1 and CA2 complete).")

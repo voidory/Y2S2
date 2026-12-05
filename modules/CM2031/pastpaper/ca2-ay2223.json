@@ -1,0 +1,401 @@
+[
+ {
+  "paper": "CA2 AY22/23",
+  "q": "a–b",
+  "lex": [
+   "acetylide-formation",
+   "acetylide-alkylation"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC(C)C#C"
+    ],
+    "above": "<i>n</i>-BuLi",
+    "p": [
+     "CC(C)C#C[Li]"
+    ]
+   },
+   "b": {
+    "r": [
+     "CC(C)C#C[Li]",
+     "CCI"
+    ],
+    "above": "",
+    "p": [
+     "CCC#CC(C)C"
+    ]
+   }
+  },
+  "prompt": "Fill in boxes <b>a</b> and <b>b</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme><x-scheme e=\"@b\" hide=\"r0 p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><x-scheme e=\"@b\"></x-scheme><p><b>a</b>: <i>n</i>-BuLi (conjugate acid butane, pKa about 50) removes the terminal alkyne H (pKa about 25), giving the lithium acetylide. <b>b</b>: the acetylide does S<sub>N</sub>2 on ethyl iodide (primary, good leaving group): 2-methylhex-3-yne.</p>",
+  "rubric": [
+   "<b>a</b>: lithium acetylide (C≡C–Li)",
+   "<b>b</b>: ethyl on the alkyne carbon (2-methylhex-3-yne)"
+  ]
+ },
+ {
+  "paper": "CA2 AY22/23",
+  "q": "c",
+  "lex": [
+   "acetylide-carbonyl"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC(C)C#C[Li]",
+     "CC(C)CC=O"
+    ],
+    "above": "",
+    "below": "then H<sub>2</sub>O",
+    "p": [
+     "CC(C)CC(O)C#CC(C)C"
+    ]
+   }
+  },
+  "prompt": "Fill in box <b>c</b>: the lithium acetylide from 3-methylbut-1-yne, then 3-methylbutanal, then water.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>The acetylide adds to the aldehyde C=O; water protonates the alkoxide. A secondary propargylic alcohol.</p>",
+  "rubric": [
+   "Secondary alcohol with the alkyne on the carbinol carbon"
+  ]
+ },
+ {
+  "paper": "CA2 AY22/23",
+  "q": "d",
+  "lex": [
+   "lindlar"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC(C)CC(O)C#CC(C)C"
+    ],
+    "above": "H<sub>2</sub>",
+    "below": "Lindlar catalyst",
+    "p": [
+     "CC(C)/C=C\\C(O)CC(C)C"
+    ]
+   }
+  },
+  "prompt": "Fill in box <b>d</b>. Show the alkene geometry.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>The Lindlar catalyst is poisoned palladium: it stops at the alkene, and both H atoms are delivered from the metal surface to the same face (<i>syn</i>). An internal alkyne gives the <i>cis</i> (<i>Z</i>) alkene.</p>",
+  "rubric": [
+   "<i>cis</i> (<i>Z</i>) alkene; OH unchanged"
+  ],
+  "checks": [
+   {
+    "smiles": "CC(C)CC(O)/[CH:1]=[CH:2]\\C(C)C",
+    "ez": {
+     "1,2": "Z"
+    }
+   }
+  ]
+ },
+ {
+  "paper": "CA2 AY22/23",
+  "q": "e",
+  "lex": [
+   "wolff-kishner"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC(=O)C(C)C"
+    ],
+    "above": "1) NH<sub>2</sub>NH<sub>2</sub>",
+    "below": "2) KOH",
+    "p": [
+     "CCC(C)C"
+    ]
+   }
+  },
+  "prompt": "Fill in box <b>e</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Wolff–Kishner: C=O → CH<sub>2</sub>. 3-Methylbutan-2-one becomes 2-methylbutane.</p>",
+  "rubric": [
+   "2-Methylbutane"
+  ]
+ },
+ {
+  "paper": "CA2 AY22/23",
+  "q": "f",
+  "lex": [
+   "beckmann"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC(=O)C(C)C"
+    ],
+    "above": "1) H<sub>2</sub>NOH",
+    "below": "2) H<sub>2</sub>SO<sub>4</sub>",
+    "p": [
+     "CC(=O)NC(C)C"
+    ]
+   }
+  },
+  "prompt": "Fill in box <b>f</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>The oxime forms with its OH anti to the larger group (isopropyl). In the Beckmann rearrangement the anti group migrates from C to N, so the amide carries isopropyl on N: <i>N</i>-isopropylacetamide.</p>",
+  "rubric": [
+   "<i>N</i>-Isopropylacetamide (isopropyl on N, acetyl on C=O)"
+  ]
+ },
+ {
+  "paper": "CA2 AY22/23",
+  "q": "g",
+  "lex": [
+   "alpha-halogenation-acid"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CC(=O)C(C)C"
+    ],
+    "above": "H<sub>3</sub>O<sup>+</sup>; Cl<sub>2</sub>",
+    "p": [
+     "CC(=O)C(C)(C)Cl"
+    ]
+   }
+  },
+  "prompt": "Fill in box <b>g</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>In acid the reaction goes through the enol, and the more substituted enol is favoured, so Cl goes onto the tertiary α-carbon. It stops at one Cl: the electron-poor product enolises more slowly.</p>",
+  "rubric": [
+   "One Cl on the more substituted α-carbon (3-chloro-3-methylbutan-2-one)"
+  ]
+ },
+ {
+  "paper": "CA2 AY22/23",
+  "q": "h",
+  "lex": [
+   "kinetic-enolate",
+   "selenoxide-elimination"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "O=C1CCCCC1"
+    ],
+    "above": "1) LDA, THF, −78 °C; 2) PhSeCl",
+    "below": "3) H<sub>2</sub>O<sub>2</sub>",
+    "p": [
+     "O=C1C=CCCC1"
+    ]
+   }
+  },
+  "prompt": "Fill in box <b>h</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>LDA makes the enolate, which takes PhSe on the α-carbon. H<sub>2</sub>O<sub>2</sub> oxidises Se to the selenoxide, which eliminates <i>syn</i> (PhSeOH leaves) to give the conjugated enone, cyclohex-2-enone.</p>",
+  "rubric": [
+   "Cyclohex-2-enone (C=C conjugated with C=O)"
+  ]
+ },
+ {
+  "paper": "CA2 AY22/23",
+  "q": "i–j",
+  "lex": [
+   "hetero-michael",
+   "hard-soft-addition"
+  ],
+  "schemes": {
+   "i": {
+    "r": [
+     "O=C1C=CCCC1",
+     "CNC"
+    ],
+    "above": "",
+    "p": [
+     "CN(C)C1CCCC(=O)C1"
+    ]
+   },
+   "j": {
+    "r": [
+     "O=C1C=CCCC1",
+     "CC[N+](=O)[O-]"
+    ],
+    "above": "",
+    "p": [
+     "CC(C1CCCC(=O)C1)[N+](=O)[O-]"
+    ]
+   }
+  },
+  "prompt": "Fill in boxes <b>i</b> and <b>j</b>: cyclohex-2-enone with dimethylamine, and with nitroethane.<x-scheme e=\"@i\" hide=\"p\"></x-scheme><x-scheme e=\"@j\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@i\"></x-scheme><x-scheme e=\"@j\"></x-scheme><p>Both are soft nucleophiles and add 1,4 to the β-carbon (conjugate addition), leaving the C=O. <b>i</b>: aza-Michael, giving 3-(dimethylamino)cyclohexanone. <b>j</b>: the nitronate (from nitroethane, pKa about 9) adds through its carbon: nitro-Michael, giving 3-(1-nitroethyl)cyclohexanone.</p>",
+  "rubric": [
+   "<b>i</b>: NMe<sub>2</sub> on the β-carbon, C=O kept",
+   "<b>j</b>: CH(CH<sub>3</sub>)NO<sub>2</sub> on the β-carbon (C–C bond)"
+  ]
+ },
+ {
+  "paper": "CA2 AY22/23",
+  "q": "k–l",
+  "lex": [
+   "malonic-ester",
+   "decarboxylation"
+  ],
+  "schemes": {
+   "k": {
+    "r": [
+     "CCOC(=O)CC(=O)OCC",
+     "BrCCCCBr"
+    ],
+    "above": "NaOEt (2 equiv)",
+    "p": [
+     "CCOC(=O)C1(C(=O)OCC)CCCC1"
+    ]
+   },
+   "l": {
+    "r": [
+     "CCOC(=O)C1(C(=O)OCC)CCCC1"
+    ],
+    "above": "1) NaOH",
+    "below": "2) H<sub>3</sub>O<sup>+</sup>, heat",
+    "p": [
+     "OC(=O)C1CCCC1"
+    ]
+   }
+  },
+  "prompt": "Fill in boxes <b>k</b> and <b>l</b>.<x-scheme e=\"@k\" hide=\"p\"></x-scheme><x-scheme e=\"@l\" hide=\"r p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@k\"></x-scheme><x-scheme e=\"@l\"></x-scheme><p><b>k</b>: the malonate enolate is alkylated by one end of 1,4-dibromobutane; the second equivalent of base makes the enolate again, and it closes the ring by intramolecular S<sub>N</sub>2 on the other end. Four CH<sub>2</sub> plus the malonate carbon make a cyclopentane. <b>l</b>: hydrolysis to the diacid, then loss of CO<sub>2</sub> on heating: cyclopentanecarboxylic acid.</p>",
+  "rubric": [
+   "<b>k</b>: cyclopentane-1,1-diester",
+   "<b>l</b>: cyclopentanecarboxylic acid (one CO<sub>2</sub>H left)"
+  ]
+ },
+ {
+  "paper": "CA2 AY22/23",
+  "q": "m–n",
+  "lex": [
+   "imine",
+   "enamine"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CCNC",
+     "O=Cc1ccccc1"
+    ],
+    "above": "H<sub>3</sub>O<sup>+</sup>",
+    "p": [
+     "CC[N+](C)=Cc1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Which amine (<b>m</b>) and which aldehyde (<b>n</b>) give this iminium ion?<x-scheme e=\"@a\" hide=\"r\"></x-scheme>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>Split the C=N<sup>+</sup> bond: the carbon side was the C=O of benzaldehyde, and the nitrogen with its ethyl and methyl was <i>N</i>-methylethanamine. A secondary amine gives an iminium ion, not a neutral imine, because N keeps both alkyl groups.</p>",
+  "rubric": [
+   "<b>m</b>: <i>N</i>-methylethanamine (EtNHMe)",
+   "<b>n</b>: benzaldehyde"
+  ]
+ },
+ {
+  "paper": "CA2 AY22/23",
+  "q": "o–p",
+  "lex": [
+   "mannich",
+   "reductive-amination"
+  ],
+  "schemes": {
+   "o": {
+    "r": [
+     "CC[N+](C)=Cc1ccccc1",
+     "CC(C)=O"
+    ],
+    "above": "",
+    "p": [
+     "CC(=O)CC(c1ccccc1)N(C)CC"
+    ]
+   },
+   "p": {
+    "r": [
+     "CC[N+](C)=Cc1ccccc1"
+    ],
+    "above": "NaBH<sub>4</sub>",
+    "p": [
+     "CCN(C)Cc1ccccc1"
+    ]
+   }
+  },
+  "prompt": "Fill in boxes <b>o</b> (with acetone) and <b>p</b> (with NaBH<sub>4</sub>).<x-scheme e=\"@o\" hide=\"p\"></x-scheme><x-scheme e=\"@p\" hide=\"p\"></x-scheme>",
+  "answer": "<x-scheme e=\"@o\"></x-scheme><x-scheme e=\"@p\"></x-scheme><p><b>o</b>: Mannich. The enol of acetone attacks the iminium carbon, giving a β-amino ketone. <b>p</b>: hydride adds to the iminium carbon (reductive amination), giving the tertiary amine <i>N</i>-benzyl-<i>N</i>-methylethanamine.</p>",
+  "rubric": [
+   "<b>o</b>: CH<sub>3</sub>COCH<sub>2</sub>–CH(Ph)–NEtMe",
+   "<b>p</b>: PhCH<sub>2</sub>–NEtMe"
+  ]
+ },
+ {
+  "paper": "CA2 AY22/23",
+  "q": "B ring A",
+  "lex": [
+   "dieckmann"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "CCOC(=O)CCc1ccccc1C(C)C(=O)OCC"
+    ],
+    "above": "1) NaOEt",
+    "below": "2) H<sub>3</sub>O<sup>+</sup>",
+    "p": [
+     "CCOC(=O)C1Cc2ccccc2C(C)C1=O"
+    ]
+   }
+  },
+  "prompt": "Give the retrosynthesis of ring <b>A</b>. State the starting material. No mechanism needed.<x-mols s=\"CCOC(=O)C1Cc2ccccc2C(C)C1=O\" c=\"ring A is the ring with the ketone\"></x-mols>",
+  "answer": "<p>Ring A is a cyclic β-keto ester, the signature of a Dieckmann condensation. Disconnect the bond between the ketone C=O and the CH(CO<sub>2</sub>Et): synthons are an ester enolate and an acylium, and their equivalents are the two ends of a diester.</p><x-scheme e=\"@a\"></x-scheme><p>Starting material: ethyl 3-[2-(1-ethoxy-1-oxopropan-2-yl)phenyl]propanoate. In the forward direction the CH<sub>2</sub> enolate attacks the other ester. That gives the product with an H between the two C=O groups, which the base removes; this drives the equilibrium. Closing the ring the other way would leave a quaternary carbon there and no acidic H.</p>",
+  "rubric": [
+   "Disconnect C(=O)–CH(CO<sub>2</sub>Et) (retro-Dieckmann)",
+   "Diester starting material drawn (CH<sub>2</sub>CH<sub>2</sub>CO<sub>2</sub>Et and CH(CH<sub>3</sub>)CO<sub>2</sub>Et on the benzene)"
+  ]
+ },
+ {
+  "paper": "CA2 AY22/23",
+  "q": "B ring B",
+  "lex": [
+   "robinson",
+   "michael",
+   "intramolecular-aldol"
+  ],
+  "schemes": {
+   "a": {
+    "r": [
+     "C[C@]12C=CC(=O)C(C=O)[C@@H]1CC=CC2",
+     "C=CC(=O)CC"
+    ],
+    "above": "base, heat",
+    "p": [
+     "CC1=C2C=C[C@]3(C)CC=CC[C@H]3C2(C=O)CCC1=O"
+    ]
+   }
+  },
+  "prompt": "Give the retrosynthesis of ring <b>B</b>. State the starting materials. No mechanism needed.<x-mols s=\"CC1=C2C=C[C@]3(C)CC=CC[C@H]3C2(C=O)CCC1=O\" c=\"ring B is the ring with the methyl-substituted enone\"></x-mols>",
+  "answer": "<p>Ring B is a cyclohexenone fused at a carbon carrying a substituent: the signature of a Robinson annulation. Undo the aldol condensation (break the C=C made by dehydration, the one carrying CH<sub>3</sub>, back to a C=O and the CH<sub>2</sub> of an ethyl ketone), then undo the Michael addition (break the bond from the CHO-bearing carbon to the chain).</p><x-scheme e=\"@a\"></x-scheme><p>Starting materials: the bicyclic β-keto aldehyde (its CH between the C=O and the CHO is the Michael donor) and ethyl vinyl ketone (pent-1-en-3-one; the ethyl, not methyl, supplies the CH<sub>3</sub> on the new C=C). The question asks for no conditions; \"base, heat\" is the usual Robinson pair.</p>",
+  "rubric": [
+   "Retro-aldol: the CH<sub>3</sub>-bearing C=C back to C=O plus CH<sub>2</sub>",
+   "Retro-Michael to the β-keto aldehyde and ethyl vinyl ketone (not methyl vinyl ketone)"
+  ],
+  "checks": [
+   {
+    "smiles": "O=CC12CCC(=O)C(C)=C1C=C[C@:1]3([CH3:3])CC=CC[C@:2]2([H:4])3",
+    "rel": [
+     [
+      1,
+      3,
+      2,
+      4,
+      "trans"
+     ]
+    ]
+   },
+   {
+    "smiles": "O=CC1C(=O)C=C[C@:1]2([CH3:3])CC=CC[C@@:2]12[H:4]",
+    "rel": [
+     [
+      1,
+      3,
+      2,
+      4,
+      "trans"
+     ]
+    ]
+   }
+  ]
+ }
+]

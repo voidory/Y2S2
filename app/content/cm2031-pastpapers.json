@@ -1,7 +1,7 @@
 {
  "format": "y2s2-content/1",
  "name": "CM2031 past-paper pack",
- "note": "Real question parts from non-held-out CM2031 papers (CM2031 CA1 AY20/21, CM2031 CA1 AY21/22, CM2031 CA1 AY22/23, CM2031 CA1 AY23/24, CM2031 CA1 AY24/25), with the structures transcribed from the papers as SMILES and checked by RDKit. Answers are worked out independently of the keys; doubts are flagged. Held-out papers are excluded in code.",
+ "note": "Real question parts from non-held-out CM2031 papers (CM2031 CA1 AY20/21, CM2031 CA1 AY21/22, CM2031 CA1 AY22/23, CM2031 CA1 AY23/24, CM2031 CA1 AY24/25, CM2031 CA2 AY21/22, CM2031 CA2 AY22/23, CM2031 CA2 AY23/24), with the structures transcribed from the papers as SMILES and checked by RDKit. Answers are worked out independently of the keys; doubts are flagged. Held-out papers are excluded in code.",
  "modules": [
   {
    "code": "CM2031",
@@ -861,6 +861,675 @@
     "sn2-cyanide",
     "nitrile-hydrolysis"
    ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qa1",
+   "chunk": "CM2031/Q2",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Fill in the box.<x-scheme e=\"pp-cm2031-c22122-qa1-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22122-qa1-a\"></x-scheme><p>The first EtMgBr adds to the ester C=O and MeO⁻ leaves, giving pentan-3-one. A ketone is more reactive than the ester, so a second EtMgBr adds at once. Work-up gives 3-ethylpentan-3-ol: three ethyls on the carbinol carbon, two from the Grignard and one from the ester.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"grignard-ester\">Grignard + ester (2 equiv)</a>.</p>",
+   "rubric": [
+    "Tertiary alcohol with three ethyl groups (3-ethylpentan-3-ol)"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QA1 (past paper)",
+   "lex": [
+    "grignard-ester"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qa2",
+   "chunk": "CM2031/Q2",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Which Grignard reagent goes in the box?<x-scheme e=\"pp-cm2031-c22122-qa2-a\" hide=\"r0\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22122-qa2-a\"></x-scheme><p>Count back from the OH: the product is PhCH<sub>2</sub>–CH<sub>2</sub>CH(OH)CH<sub>3</sub>. The epoxide supplies CH<sub>2</sub>CH(OH)CH<sub>3</sub>, with the Grignard attacking the less hindered CH<sub>2</sub> (S<sub>N</sub>2-like). What is left, PhCH<sub>2</sub>, is the Grignard: benzylmagnesium bromide.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"epoxide-grignard\">Grignard + epoxide</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"organometallic-formation\">Making Grignard and organolithium reagents</a>.</p>",
+   "rubric": [
+    "PhCH<sub>2</sub>MgBr (benzylmagnesium bromide)"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QA2 (past paper)",
+   "lex": [
+    "epoxide-grignard",
+    "organometallic-formation"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qa3",
+   "chunk": "CM2031/Q4",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Fill in the box.<x-scheme e=\"pp-cm2031-c22122-qa3-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22122-qa3-a\"></x-scheme><p>Haloform reaction. In base the CH<sub>3</sub> is brominated three times (each Br makes the next H more acidic). Hydroxide then adds to the C=O and expels CBr<sub>3</sub><sup>−</sup>, which takes a proton to become bromoform. The organic product is sodium benzoate.</p><p class=\"open-h\">How the key marks it</p><p>The key draws sodium benzoate only.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"haloform\">Haloform reaction</a>.</p>",
+   "rubric": [
+    "Sodium benzoate (PhCO<sub>2</sub><sup>−</sup> Na<sup>+</sup>); CHBr<sub>3</sub> is the by-product"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QA3 (past paper)",
+   "lex": [
+    "haloform"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qa4",
+   "chunk": "CM2031/I14",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Fill in the box.<x-scheme e=\"pp-cm2031-c22122-qa4-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22122-qa4-a\"></x-scheme><p>Baeyer–Villiger: O goes in next to the C=O on the side of the group that migrates better. Secondary (isopropyl) beats methyl, so the product is isopropyl acetate, not methyl isobutyrate.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"baeyer-villiger\">Baeyer–Villiger oxidation</a>.</p>",
+   "rubric": [
+    "Isopropyl acetate: O inserted on the isopropyl side"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QA4 (past paper)",
+   "lex": [
+    "baeyer-villiger"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qa5box1",
+   "chunk": "CM2031/Q7",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Fill in the box (first step of a four-step sequence).<x-scheme e=\"pp-cm2031-c22122-qa5box1-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22122-qa5box1-a\"></x-scheme><p>Dieckmann condensation. The enolate α to one ester attacks the other ester's C=O; MeO⁻ leaves. A 1,7-diester gives a six-membered ring: methyl 2-oxocyclohexane-1-carboxylate. The doubly activated CH is deprotonated by the base, which drives the reaction; acid work-up returns the neutral β-keto ester.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"dieckmann\">Dieckmann condensation</a>.</p>",
+   "rubric": [
+    "Six-membered cyclic β-keto ester (CO<sub>2</sub>Me next to the ring C=O)"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QA5 box 1 (past paper)",
+   "lex": [
+    "dieckmann"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qa5boxes23",
+   "chunk": "CM2031/Q6",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Fill in both boxes.<x-scheme e=\"pp-cm2031-c22122-qa5boxes23-b\" hide=\"p\"></x-scheme><x-scheme e=\"pp-cm2031-c22122-qa5boxes23-c\" hide=\"r p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22122-qa5boxes23-b\"></x-scheme><x-scheme e=\"pp-cm2031-c22122-qa5boxes23-c\"></x-scheme><p>NaOMe removes the H between the two C=O groups (pKa about 11) and the enolate is ethylated there, making a quaternary carbon. NaOH hydrolyses the ester; the β-keto acid loses CO<sub>2</sub> on heating through a six-membered cyclic transition state. The product is 2-ethylcyclohexanone.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"enolate-alkylation\">Enolate alkylation</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"decarboxylation\">Decarboxylation</a>.</p>",
+   "rubric": [
+    "Ethyl on the carbon between the ketone and the ester",
+    "2-Ethylcyclohexanone after hydrolysis and decarboxylation"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QA5 boxes 2–3 (past paper)",
+   "lex": [
+    "enolate-alkylation",
+    "decarboxylation"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qa5box4",
+   "chunk": "CM2031/Q4",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Fill in the box.<x-scheme e=\"pp-cm2031-c22122-qa5box4-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22122-qa5box4-a\"></x-scheme><p>Wolff–Kishner: the hydrazone loses N<sub>2</sub> in hot base and C=O becomes CH<sub>2</sub>. Ethylcyclohexane.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"wolff-kishner\">Wolff–Kishner reduction</a>.</p>",
+   "rubric": [
+    "Ethylcyclohexane (C=O → CH<sub>2</sub>)"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QA5 box 4 (past paper)",
+   "lex": [
+    "wolff-kishner"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qa6",
+   "chunk": "CM2031/Q4",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Fill in both boxes: the intermediate, then the product with acetone.<x-scheme e=\"pp-cm2031-c22122-qa6-a\" hide=\"p\"></x-scheme><x-scheme e=\"pp-cm2031-c22122-qa6-b\" hide=\"r0 p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22122-qa6-a\"></x-scheme><x-scheme e=\"pp-cm2031-c22122-qa6-b\"></x-scheme><p>Mannich reaction. Morpholine (a secondary amine) and formaldehyde condense in acid to the iminium ion CH<sub>2</sub>=N<sup>+</sup>. The enol of acetone attacks the iminium carbon, giving the β-amino ketone 4-morpholinobutan-2-one.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"mannich\">Mannich reaction</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"imine\">Imine formation</a>.</p>",
+   "rubric": [
+    "Iminium CH<sub>2</sub>=N<sup>+</sup> of morpholine",
+    "β-Amino ketone: CH<sub>3</sub>COCH<sub>2</sub>CH<sub>2</sub>–N(morpholine)"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QA6 (past paper)",
+   "lex": [
+    "mannich",
+    "imine"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qbi",
+   "chunk": "CM2031/Q6",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Fill in the box.<x-scheme e=\"pp-cm2031-c22122-qbi-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22122-qbi-a\"></x-scheme><p>LDA is bulky and strong and works at low temperature, so it removes the more accessible α-H: on the CH<sub>2</sub> of the propyl side, not the CH of the isopropyl side. The enolate is propylated there.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"kinetic-enolate\">Kinetic enolate (LDA)</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"enolate-alkylation\">Enolate alkylation</a>.</p>",
+   "rubric": [
+    "Propyl added on the CH<sub>2</sub> side (not the isopropyl CH)"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QB(i) (past paper)",
+   "lex": [
+    "kinetic-enolate",
+    "enolate-alkylation"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qbii",
+   "chunk": "CM2031/Q6",
+   "type": "self",
+   "marks": 1,
+   "prompt": "In the reaction of 2-methylhexan-3-one with 1) LDA, THF; 2) <i>n</i>-PrBr, what kind of enolate intermediate is formed?<x-mols s=\"CCCC(=O)C(C)C\" c=\"2-methylhexan-3-one\"></x-mols>",
+   "answer": "<p><b>The kinetic enolate</b>: the less substituted one, formed fastest. LDA is a strong, hindered base and deprotonation at low temperature is irreversible, so the enolate does not equilibrate to the more substituted (thermodynamic) one.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"kinetic-enolate\">Kinetic enolate (LDA)</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"thermodynamic-enolate\">Thermodynamic enolate</a>.</p>",
+   "rubric": [
+    "Kinetic enolate"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QB(ii) (past paper)",
+   "lex": [
+    "kinetic-enolate",
+    "thermodynamic-enolate"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qbiii",
+   "chunk": "CM2031/Q6",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Write the arrow-pushing mechanism for this reaction.<x-scheme e=\"pp-cm2031-c22122-qbiii-a\"></x-scheme>",
+   "answer": "<p><b>Step 1, deprotonation.</b> Arrow from the N lone pair of (<i>i</i>-Pr)<sub>2</sub>N<sup>−</sup> to the α-H on the CH<sub>2</sub>; arrow from that C–H bond to make C=C; arrow from C=O onto O. The lithium enolate forms (O<sup>−</sup> Li<sup>+</sup>, C=C toward the propyl side).</p><x-mols s=\"CCC=C([O-])C(C)C\" c=\"kinetic enolate\"></x-mols><p><b>Step 2, S<sub>N</sub>2 alkylation.</b> Arrow from the O<sup>−</sup> lone pair back to reform C=O; arrow from the C=C to the CH<sub>2</sub> of <i>n</i>-PrBr; arrow from the C–Br bond onto Br, which leaves.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"kinetic-enolate\">Kinetic enolate (LDA)</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"enolate-alkylation\">Enolate alkylation</a>.</p>",
+   "rubric": [
+    "Amide base takes the α-H from the CH<sub>2</sub> side (three arrows to the enolate)",
+    "Enolate drawn (O<sup>−</sup>, C=C on the less substituted side)",
+    "Enolate carbon attacks CH<sub>2</sub>–Br with Br<sup>−</sup> leaving"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QB(iii) (past paper)",
+   "lex": [
+    "kinetic-enolate",
+    "enolate-alkylation"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qci",
+   "chunk": "CM2031/Q1",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Rank the indicated protons in order of <b>decreasing</b> pKa. A: the OH. B: the ring CH<sub>2</sub> between the two ring C=O groups. C: the ring CH<sub>2</sub> next to only one C=O. D: a ring CH<sub>2</sub> next to no functional group. E: the CO<sub>2</sub>H.<x-mols s=\"O=C1CC(=O)C2C(CCC3C4CC(C(=O)O)CC4C(O)CC32)C1\" c=\"\"></x-mols>",
+   "answer": "<p><b>D &gt; C &gt; A &gt; B &gt; E.</b></p><p>D, an alkane C–H (about 50). C, α to one ketone (about 19–20). A, an alcohol O–H (about 16–18). B, between two C=O groups (about 9 for an open-chain β-diketone; cyclic 1,3-diones are near 5): the anion spreads over both oxygens. E, the carboxylic acid (about 4–5).</p><p class=\"open-h\">How the key marks it</p><p>The key gives D &gt; C &gt; A &gt; B &gt; E, and also accepted D &gt; C &gt; B &gt; A &gt; E. The second order puts the β-diketone H above the alcohol, which the pKa values do not support: write the first.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"pka-ladder\">pKa ladder</a>.</p>",
+   "rubric": [
+    "D highest (alkane C–H)",
+    "C next (α to one C=O), then A (alcohol)",
+    "B (β-dicarbonyl) above E (CO<sub>2</sub>H), E lowest"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QC(i) (past paper)",
+   "lex": [
+    "pka-ladder"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22122-qcii",
+   "chunk": "CM2031/Q7",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Which of these esters cannot undergo a Claisen condensation, and why?<x-mols s=\"CCOC(=O)C(C)(C)C CCC(=O)OC(C)(C)C\" c=\"ethyl pivalate|<i>tert</i>-butyl propanoate\"></x-mols>",
+   "answer": "<p><b>Ethyl pivalate</b> (ethyl 2,2-dimethylpropanoate). Its α-carbon is quaternary: there is no α-H, so it cannot form an enolate and cannot act as the nucleophilic partner. <i>tert</i>-Butyl propanoate has two α-H on its CH<sub>2</sub>; the bulky <i>t</i>-Bu is on the oxygen side, not the α-carbon.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"claisen\">Claisen condensation</a>.</p>",
+   "rubric": [
+    "Ethyl pivalate (the ester with the C(CH<sub>3</sub>)<sub>3</sub> on the C=O)",
+    "No α-H, so no enolate"
+   ],
+   "author": "CM2031 CA2 AY21/22",
+   "source": "CM2031 CA2 AY21/22 QC(ii) (past paper)",
+   "lex": [
+    "claisen"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qab",
+   "chunk": "CM2031/Q2",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Fill in boxes <b>a</b> and <b>b</b>.<x-scheme e=\"pp-cm2031-c22223-qab-a\" hide=\"p\"></x-scheme><x-scheme e=\"pp-cm2031-c22223-qab-b\" hide=\"r0 p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22223-qab-a\"></x-scheme><x-scheme e=\"pp-cm2031-c22223-qab-b\"></x-scheme><p><b>a</b>: <i>n</i>-BuLi (conjugate acid butane, pKa about 50) removes the terminal alkyne H (pKa about 25), giving the lithium acetylide. <b>b</b>: the acetylide does S<sub>N</sub>2 on ethyl iodide (primary, good leaving group): 2-methylhex-3-yne.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"acetylide-formation\">Making acetylides</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"acetylide-alkylation\">Acetylide alkylation</a>.</p>",
+   "rubric": [
+    "<b>a</b>: lithium acetylide (C≡C–Li)",
+    "<b>b</b>: ethyl on the alkyne carbon (2-methylhex-3-yne)"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 Qa–b (past paper)",
+   "lex": [
+    "acetylide-formation",
+    "acetylide-alkylation"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qc",
+   "chunk": "CM2031/Q2",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Fill in box <b>c</b>: the lithium acetylide from 3-methylbut-1-yne, then 3-methylbutanal, then water.<x-scheme e=\"pp-cm2031-c22223-qc-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22223-qc-a\"></x-scheme><p>The acetylide adds to the aldehyde C=O; water protonates the alkoxide. A secondary propargylic alcohol.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"acetylide-carbonyl\">Acetylide + carbonyl</a>.</p>",
+   "rubric": [
+    "Secondary alcohol with the alkyne on the carbinol carbon"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 Qc (past paper)",
+   "lex": [
+    "acetylide-carbonyl"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qd",
+   "chunk": "CM2031/I13",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Fill in box <b>d</b>. Show the alkene geometry.<x-scheme e=\"pp-cm2031-c22223-qd-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22223-qd-a\"></x-scheme><p>The Lindlar catalyst is poisoned palladium: it stops at the alkene, and both H atoms are delivered from the metal surface to the same face (<i>syn</i>). An internal alkyne gives the <i>cis</i> (<i>Z</i>) alkene.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"lindlar\">Lindlar reduction</a>.</p>",
+   "rubric": [
+    "<i>cis</i> (<i>Z</i>) alkene; OH unchanged"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 Qd (past paper)",
+   "lex": [
+    "lindlar"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qe",
+   "chunk": "CM2031/Q4",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Fill in box <b>e</b>.<x-scheme e=\"pp-cm2031-c22223-qe-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22223-qe-a\"></x-scheme><p>Wolff–Kishner: C=O → CH<sub>2</sub>. 3-Methylbutan-2-one becomes 2-methylbutane.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"wolff-kishner\">Wolff–Kishner reduction</a>.</p>",
+   "rubric": [
+    "2-Methylbutane"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 Qe (past paper)",
+   "lex": [
+    "wolff-kishner"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qf",
+   "chunk": "CM2031/Q4",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Fill in box <b>f</b>.<x-scheme e=\"pp-cm2031-c22223-qf-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22223-qf-a\"></x-scheme><p>The oxime forms with its OH anti to the larger group (isopropyl). In the Beckmann rearrangement the anti group migrates from C to N, so the amide carries isopropyl on N: <i>N</i>-isopropylacetamide.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"beckmann\">Beckmann rearrangement</a>.</p>",
+   "rubric": [
+    "<i>N</i>-Isopropylacetamide (isopropyl on N, acetyl on C=O)"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 Qf (past paper)",
+   "lex": [
+    "beckmann"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qg",
+   "chunk": "CM2031/Q4",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Fill in box <b>g</b>.<x-scheme e=\"pp-cm2031-c22223-qg-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22223-qg-a\"></x-scheme><p>In acid the reaction goes through the enol, and the more substituted enol is favoured, so Cl goes onto the tertiary α-carbon. It stops at one Cl: the electron-poor product enolises more slowly.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"alpha-halogenation-acid\">α-Halogenation in acid</a>.</p>",
+   "rubric": [
+    "One Cl on the more substituted α-carbon (3-chloro-3-methylbutan-2-one)"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 Qg (past paper)",
+   "lex": [
+    "alpha-halogenation-acid"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qh",
+   "chunk": "CM2031/Q6",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Fill in box <b>h</b>.<x-scheme e=\"pp-cm2031-c22223-qh-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22223-qh-a\"></x-scheme><p>LDA makes the enolate, which takes PhSe on the α-carbon. H<sub>2</sub>O<sub>2</sub> oxidises Se to the selenoxide, which eliminates <i>syn</i> (PhSeOH leaves) to give the conjugated enone, cyclohex-2-enone.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"kinetic-enolate\">Kinetic enolate (LDA)</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"selenoxide-elimination\">Selenoxide elimination</a>.</p>",
+   "rubric": [
+    "Cyclohex-2-enone (C=C conjugated with C=O)"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 Qh (past paper)",
+   "lex": [
+    "kinetic-enolate",
+    "selenoxide-elimination"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qij",
+   "chunk": "CM2031/Q8",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Fill in boxes <b>i</b> and <b>j</b>: cyclohex-2-enone with dimethylamine, and with nitroethane.<x-scheme e=\"pp-cm2031-c22223-qij-i\" hide=\"p\"></x-scheme><x-scheme e=\"pp-cm2031-c22223-qij-j\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22223-qij-i\"></x-scheme><x-scheme e=\"pp-cm2031-c22223-qij-j\"></x-scheme><p>Both are soft nucleophiles and add 1,4 to the β-carbon (conjugate addition), leaving the C=O. <b>i</b>: aza-Michael, giving 3-(dimethylamino)cyclohexanone. <b>j</b>: the nitronate (from nitroethane, pKa about 9) adds through its carbon: nitro-Michael, giving 3-(1-nitroethyl)cyclohexanone.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"hetero-michael\">Aza-, thia- and nitro-Michael</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"hard-soft-addition\">1,2 or 1,4 addition</a>.</p>",
+   "rubric": [
+    "<b>i</b>: NMe<sub>2</sub> on the β-carbon, C=O kept",
+    "<b>j</b>: CH(CH<sub>3</sub>)NO<sub>2</sub> on the β-carbon (C–C bond)"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 Qi–j (past paper)",
+   "lex": [
+    "hetero-michael",
+    "hard-soft-addition"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qkl",
+   "chunk": "CM2031/Q6",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Fill in boxes <b>k</b> and <b>l</b>.<x-scheme e=\"pp-cm2031-c22223-qkl-k\" hide=\"p\"></x-scheme><x-scheme e=\"pp-cm2031-c22223-qkl-l\" hide=\"r p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22223-qkl-k\"></x-scheme><x-scheme e=\"pp-cm2031-c22223-qkl-l\"></x-scheme><p><b>k</b>: the malonate enolate is alkylated by one end of 1,4-dibromobutane; the second equivalent of base makes the enolate again, and it closes the ring by intramolecular S<sub>N</sub>2 on the other end. Four CH<sub>2</sub> plus the malonate carbon make a cyclopentane. <b>l</b>: hydrolysis to the diacid, then loss of CO<sub>2</sub> on heating: cyclopentanecarboxylic acid.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"malonic-ester\">Malonic ester synthesis</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"decarboxylation\">Decarboxylation</a>.</p>",
+   "rubric": [
+    "<b>k</b>: cyclopentane-1,1-diester",
+    "<b>l</b>: cyclopentanecarboxylic acid (one CO<sub>2</sub>H left)"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 Qk–l (past paper)",
+   "lex": [
+    "malonic-ester",
+    "decarboxylation"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qmn",
+   "chunk": "CM2031/Q4",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Which amine (<b>m</b>) and which aldehyde (<b>n</b>) give this iminium ion?<x-scheme e=\"pp-cm2031-c22223-qmn-a\" hide=\"r\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22223-qmn-a\"></x-scheme><p>Split the C=N<sup>+</sup> bond: the carbon side was the C=O of benzaldehyde, and the nitrogen with its ethyl and methyl was <i>N</i>-methylethanamine. A secondary amine gives an iminium ion, not a neutral imine, because N keeps both alkyl groups.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"imine\">Imine formation</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"enamine\">Enamine formation</a>.</p>",
+   "rubric": [
+    "<b>m</b>: <i>N</i>-methylethanamine (EtNHMe)",
+    "<b>n</b>: benzaldehyde"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 Qm–n (past paper)",
+   "lex": [
+    "imine",
+    "enamine"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qop",
+   "chunk": "CM2031/Q4",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Fill in boxes <b>o</b> (with acetone) and <b>p</b> (with NaBH<sub>4</sub>).<x-scheme e=\"pp-cm2031-c22223-qop-o\" hide=\"p\"></x-scheme><x-scheme e=\"pp-cm2031-c22223-qop-p\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22223-qop-o\"></x-scheme><x-scheme e=\"pp-cm2031-c22223-qop-p\"></x-scheme><p><b>o</b>: Mannich. The enol of acetone attacks the iminium carbon, giving a β-amino ketone. <b>p</b>: hydride adds to the iminium carbon (reductive amination), giving the tertiary amine <i>N</i>-benzyl-<i>N</i>-methylethanamine.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"mannich\">Mannich reaction</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"reductive-amination\">Reductive amination</a>.</p>",
+   "rubric": [
+    "<b>o</b>: CH<sub>3</sub>COCH<sub>2</sub>–CH(Ph)–NEtMe",
+    "<b>p</b>: PhCH<sub>2</sub>–NEtMe"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 Qo–p (past paper)",
+   "lex": [
+    "mannich",
+    "reductive-amination"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qbringa",
+   "chunk": "CM2031/Q7",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Give the retrosynthesis of ring <b>A</b>. State the starting material. No mechanism needed.<x-mols s=\"CCOC(=O)C1Cc2ccccc2C(C)C1=O\" c=\"ring A is the ring with the ketone\"></x-mols>",
+   "answer": "<p>Ring A is a cyclic β-keto ester, the signature of a Dieckmann condensation. Disconnect the bond between the ketone C=O and the CH(CO<sub>2</sub>Et): synthons are an ester enolate and an acylium, and their equivalents are the two ends of a diester.</p><x-scheme e=\"pp-cm2031-c22223-qbringa-a\"></x-scheme><p>Starting material: ethyl 3-[2-(1-ethoxy-1-oxopropan-2-yl)phenyl]propanoate. In the forward direction the CH<sub>2</sub> enolate attacks the other ester. That gives the product with an H between the two C=O groups, which the base removes; this drives the equilibrium. Closing the ring the other way would leave a quaternary carbon there and no acidic H.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"dieckmann\">Dieckmann condensation</a>.</p>",
+   "rubric": [
+    "Disconnect C(=O)–CH(CO<sub>2</sub>Et) (retro-Dieckmann)",
+    "Diester starting material drawn (CH<sub>2</sub>CH<sub>2</sub>CO<sub>2</sub>Et and CH(CH<sub>3</sub>)CO<sub>2</sub>Et on the benzene)"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 QB ring A (past paper)",
+   "lex": [
+    "dieckmann"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22223-qbringb",
+   "chunk": "CM2031/Q8",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Give the retrosynthesis of ring <b>B</b>. State the starting materials. No mechanism needed.<x-mols s=\"CC1=C2C=C[C@]3(C)CC=CC[C@H]3C2(C=O)CCC1=O\" c=\"ring B is the ring with the methyl-substituted enone\"></x-mols>",
+   "answer": "<p>Ring B is a cyclohexenone fused at a carbon carrying a substituent: the signature of a Robinson annulation. Undo the aldol condensation (break the C=C made by dehydration, the one carrying CH<sub>3</sub>, back to a C=O and the CH<sub>2</sub> of an ethyl ketone), then undo the Michael addition (break the bond from the CHO-bearing carbon to the chain).</p><x-scheme e=\"pp-cm2031-c22223-qbringb-a\"></x-scheme><p>Starting materials: the bicyclic β-keto aldehyde (its CH between the C=O and the CHO is the Michael donor) and ethyl vinyl ketone (pent-1-en-3-one; the ethyl, not methyl, supplies the CH<sub>3</sub> on the new C=C). The question asks for no conditions; \"base, heat\" is the usual Robinson pair.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"robinson\">Robinson annulation</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"michael\">Michael addition</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"intramolecular-aldol\">Intramolecular aldol</a>.</p>",
+   "rubric": [
+    "Retro-aldol: the CH<sub>3</sub>-bearing C=C back to C=O plus CH<sub>2</sub>",
+    "Retro-Michael to the β-keto aldehyde and ethyl vinyl ketone (not methyl vinyl ketone)"
+   ],
+   "author": "CM2031 CA2 AY22/23",
+   "source": "CM2031 CA2 AY22/23 QB ring B (past paper)",
+   "lex": [
+    "robinson",
+    "michael",
+    "intramolecular-aldol"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q1box12",
+   "chunk": "CM2031/Q2",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Draw the major product in each box.<x-scheme e=\"pp-cm2031-c22324-q1box12-a\" hide=\"p\"></x-scheme><x-scheme e=\"pp-cm2031-c22324-q1box12-b\" hide=\"r p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22324-q1box12-a\"></x-scheme><x-scheme e=\"pp-cm2031-c22324-q1box12-b\"></x-scheme><p>Lithium–halogen exchange runs toward the more stable carbanion: the sp<sup>2</sup> aryl anion over the tertiary alkyl one, giving phenyllithium (and <i>t</i>-BuBr). Phenyllithium adds to CO<sub>2</sub>; acid work-up protonates the carboxylate: benzoic acid.</p><p class=\"open-h\">How the key marks it</p><p>This paper's key is an unofficial handwritten script.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"li-halogen-exchange\">Lithium–halogen exchange</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"grignard-co2\">Grignard + CO2</a>.</p>",
+   "rubric": [
+    "PhLi",
+    "Benzoic acid"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q1 box 1–2 (past paper)",
+   "lex": [
+    "li-halogen-exchange",
+    "grignard-co2"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q1box3",
+   "chunk": "CM2031/Q4",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Draw the major product.<x-scheme e=\"pp-cm2031-c22324-q1box3-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22324-q1box3-a\"></x-scheme><p>Beckmann rearrangement: the group anti to the oxime OH migrates to N. The oxime forms with OH anti to the more substituted ring carbon (the CH bearing the ethyl), so that carbon moves onto N. The ring grows by one: a seven-membered lactam with the ethyl on the carbon next to N.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"beckmann\">Beckmann rearrangement</a>.</p>",
+   "rubric": [
+    "Seven-membered lactam (caprolactam)",
+    "N next to the ethyl-bearing carbon"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q1 box 3 (past paper)",
+   "lex": [
+    "beckmann"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q1box4",
+   "chunk": "CM2031/Q4",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Draw the major product.<x-scheme e=\"pp-cm2031-c22324-q1box4-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22324-q1box4-a\"></x-scheme><p>Acid-catalysed: through the enol, and the more substituted enol (C=C toward the ethyl-bearing carbon) is favoured. Cl ends up on that carbon: 2-chloro-2-ethylcyclohexanone.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"alpha-halogenation-acid\">α-Halogenation in acid</a>.</p>",
+   "rubric": [
+    "Cl on the ethyl-bearing α-carbon"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q1 box 4 (past paper)",
+   "lex": [
+    "alpha-halogenation-acid"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q1box5",
+   "chunk": "CM2031/Q7",
+   "type": "self",
+   "marks": 1,
+   "prompt": "What starting material gives this product?<x-scheme e=\"pp-cm2031-c22324-q1box5-a\" hide=\"r\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22324-q1box5-a\"></x-scheme><p>Work back from the enal. The C=C was made by dehydrating an aldol, so the ring carbon at the far end of the C=C was a C=O (an aldehyde), and the carbon carrying the CHO was its enolate partner. Opening that bond gives a six-carbon chain with a CHO at each end: hexanedial. Its intramolecular aldol forms the five-membered ring.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"intramolecular-aldol\">Intramolecular aldol</a>.</p>",
+   "rubric": [
+    "Hexanedial (OHC(CH<sub>2</sub>)<sub>4</sub>CHO)"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q1 box 5 (past paper)",
+   "lex": [
+    "intramolecular-aldol"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q1box6",
+   "chunk": "CM2031/Q8",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Draw the major product.<x-scheme e=\"pp-cm2031-c22324-q1box6-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22324-q1box6-a\"></x-scheme><p>An aldehyde C=O is very electrophilic, and cyanide adds there directly (1,2) to give the cyanohydrin. With enones the course shows cyanide adding 1,4 instead.</p><x-mols s=\"N#CC1CCCC1C=O\" c=\"the script's 1,4 product\"></x-mols><p class=\"open-h\">How the key marks it</p><p>The handwritten script draws the 1,4 adduct, 2-formylcyclopentane-1-carbonitrile. It is unofficial.</p><section class=\"unsettled\"><h3><span class=\"qm\" aria-hidden=\"true\">?</span>Not settled</h3><p>Not settled for this course. Qiao's map shows cyanide adding 1,4 to an enone; nothing in the notes covers an enal. The textbook answer for an enal is 1,2, and the lexicon entry follows it. If the lecturer's marking matches the script, 1,4 scores instead.</p></section><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"cyanide-conjugate\">Cyanide conjugate addition</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"hard-soft-addition\">1,2 or 1,4 addition</a>.</p>",
+   "rubric": [
+    "Cyanohydrin: CN and OH on the former CHO carbon, ring C=C kept"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q1 box 6 (past paper)",
+   "lex": [
+    "cyanide-conjugate",
+    "hard-soft-addition"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q1box7",
+   "chunk": "CM2031/Q7",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Draw the major product.<x-scheme e=\"pp-cm2031-c22324-q1box7-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22324-q1box7-a\"></x-scheme><p>Dieckmann. Only the propanoate has α-H (the aryl ester has none), so its enolate attacks the aryl ester's C=O and EtO⁻ leaves. The new ring is five-membered: ethyl 1-oxoindane-2-carboxylate (an indanone).</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"dieckmann\">Dieckmann condensation</a>.</p>",
+   "rubric": [
+    "Five-membered ring fused to the benzene (1-indanone)",
+    "CO<sub>2</sub>Et on the carbon next to the ketone"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q1 box 7 (past paper)",
+   "lex": [
+    "dieckmann"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q1box8",
+   "chunk": "CM2031/Q8",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Draw the major product.<x-scheme e=\"pp-cm2031-c22324-q1box8-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22324-q1box8-a\"></x-scheme><p>Robinson annulation. The cyclopentanone enolate adds 1,4 to methyl vinyl ketone (Michael). The CH<sub>3</sub> of the new methyl ketone then forms an enolate and attacks the ring C=O (intramolecular aldol), and dehydration gives a cyclohexenone fused to the five-membered ring.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"robinson\">Robinson annulation</a>.</p>",
+   "rubric": [
+    "Bicyclic enone: new six-membered ring fused to the cyclopentane",
+    "C=C at the ring fusion carbon, conjugated with the C=O"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q1 box 8 (past paper)",
+   "lex": [
+    "robinson"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q1box9",
+   "chunk": "CM2031/Q8",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Draw the major product.<x-scheme e=\"pp-cm2031-c22324-q1box9-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22324-q1box9-a\"></x-scheme><p>Nucleophilic epoxidation. HOO<sup>−</sup> adds 1,4 to the β-carbon (the ring-fusion carbon); the enolate then closes the epoxide by displacing HO<sup>−</sup> from the O–O bond. The C=O stays. An electron-poor C=C like this one needs a nucleophilic oxidant; <i>m</i>CPBA would prefer an electron-rich alkene.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"nucleophilic-epoxidation\">Nucleophilic epoxidation</a>.</p>",
+   "rubric": [
+    "Epoxide across the former C=C (α,β-epoxy ketone)",
+    "C=O kept"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q1 box 9 (past paper)",
+   "lex": [
+    "nucleophilic-epoxidation"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q1box10",
+   "chunk": "CM2031/I14",
+   "type": "self",
+   "marks": 1,
+   "prompt": "Draw the major product.<x-scheme e=\"pp-cm2031-c22324-q1box10-a\" hide=\"p\"></x-scheme>",
+   "answer": "<x-scheme e=\"pp-cm2031-c22324-q1box10-a\"></x-scheme><p>Baeyer–Villiger. The ring-fusion CH (secondary) migrates in preference to the CH<sub>2</sub> (primary), so O is inserted between the C=O and the fusion carbon. The four-membered ketone becomes a five-membered lactone (γ-butyrolactone) fused to the cyclohexane, and the fusion keeps its configuration.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"baeyer-villiger\">Baeyer–Villiger oxidation</a>.</p>",
+   "rubric": [
+    "Five-membered lactone",
+    "O on the ring-fusion carbon (not on the CH<sub>2</sub> side)"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q1 box 10 (past paper)",
+   "lex": [
+    "baeyer-villiger"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q2a",
+   "chunk": "CM2031/Q1",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Rank in order of <b>decreasing</b> pKa for the α-H shown in bold: the acetyl CH<sub>3</sub> of the amide, the ketone and the ester, and the central CH<sub>2</sub> of the diketone.<x-mols s=\"CCNC(C)=O CC(C)=O CC(=O)CC(C)=O CCOC(C)=O\" c=\"<i>N</i>-ethylacetamide|acetone|pentane-2,4-dione (central CH<sub>2</sub>)|ethyl acetate\"></x-mols>",
+   "answer": "<p><b>Amide &gt; ester &gt; ketone &gt; β-diketone</b> (highest pKa first).</p><p>The α-H is more acidic the better the C=O can take the negative charge of the enolate. In an amide the N lone pair already feeds the C=O strongly (α-H pKa about 30), in an ester the OR does so less (about 25), and a ketone has no such donor (about 19–20). With two C=O groups the charge spreads over both (about 9).</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"pka-ladder\">pKa ladder</a>.</p>",
+   "rubric": [
+    "Amide highest, then ester",
+    "Ketone, then β-diketone lowest"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q2a (past paper)",
+   "lex": [
+    "pka-ladder"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q2b",
+   "chunk": "CM2031/Q1",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Rank in order of <b>increasing</b> nucleophilicity.<x-mols s=\"C=C(C)C C=C(C)O C=C(C)[O-] C=C(C)N\" c=\"alkene|enol|enolate|enamine\"></x-mols>",
+   "answer": "<p><b>Alkene &lt; enol &lt; enamine &lt; enolate.</b></p><p>The more electron density the substituent pushes into the C=C, the more nucleophilic the terminal carbon. An alkene has no donor. In an enol, O donates but is electronegative. N is less electronegative than O and donates better, so an enamine beats an enol. A full negative charge on O (the enolate) donates best of all.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"base-vs-nucleophile\">Basicity against nucleophilicity</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"enamine\">Enamine formation</a>.</p>",
+   "rubric": [
+    "Alkene weakest, enolate strongest",
+    "Enol &lt; enamine (N donates better than OH)"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q2b (past paper)",
+   "lex": [
+    "base-vs-nucleophile",
+    "enamine"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q3a",
+   "chunk": "CM2031/Q6",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Give the retrosynthesis of the target from ethyl acetoacetate, with reaction conditions. No mechanisms.<x-mols s=\"CC(=O)CCCC(C)=O CCOC(=O)CC(C)=O\" c=\"target: heptane-2,6-dione|from ethyl acetoacetate\"></x-mols>",
+   "answer": "<p><b>Retrosynthesis.</b> The target is a 1,5-dione: the two C=O carbons are four bonds apart. That is the Michael pattern. Disconnect C3–C4: an acetone enolate synthon (CH<sub>3</sub>COCH<sub>2</sub><sup>−</sup>) and a +CH<sub>2</sub>CH<sub>2</sub>COCH<sub>3</sub> synthon. Their equivalents are ethyl acetoacetate (the ester makes the CH<sub>2</sub> acidic and comes off later) and methyl vinyl ketone.</p><p><b>Synthesis.</b></p><x-scheme e=\"pp-cm2031-c22324-q3a-m\"></x-scheme><x-scheme e=\"pp-cm2031-c22324-q3a-d\"></x-scheme><p>Hydrolysis gives the β-keto acid, which loses CO<sub>2</sub> on heating.</p><p class=\"open-h\">How the key marks it</p><p>The script gives this route: Michael addition to methyl vinyl ketone, then NaOH; H<sub>3</sub>O<sup>+</sup>, heat.</p><section class=\"unsettled\"><h3><span class=\"qm\" aria-hidden=\"true\">?</span>Not settled</h3><p>Keep the Michael step mild (catalytic base, no heating). With more base and heat the 1,5-dicarbonyl adduct can go on to an intramolecular aldol (a Robinson annulation) and give a cyclohexenone instead.</p></section><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"acetoacetic-ester\">Acetoacetic ester synthesis</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"michael\">Michael addition</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"decarboxylation\">Decarboxylation</a>.</p>",
+   "rubric": [
+    "Identify the 1,5-dione: Michael disconnection",
+    "Ethyl acetoacetate + methyl vinyl ketone, base",
+    "Ester hydrolysis, then decarboxylation on heating"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q3a (past paper)",
+   "lex": [
+    "acetoacetic-ester",
+    "michael",
+    "decarboxylation"
+   ]
+  },
+  {
+   "id": "pp-cm2031-c22324-q3b",
+   "chunk": "CM2031/Q7",
+   "type": "self",
+   "marks": 3,
+   "prompt": "The α-hydroxy ketone can be made from the β-hydroxy nitro compound. Give the retrosynthesis of the β-hydroxy nitro compound, with conditions.<x-mols s=\"CCC(=O)C(O)c1ccccc1 CCC(C(O)c1ccccc1)[N+](=O)[O-]\" c=\"α-hydroxy ketone|β-hydroxy nitro compound\"></x-mols>",
+   "answer": "<p><b>Retrosynthesis.</b> A β-hydroxy nitro compound is a Henry (nitro-aldol) product. Disconnect the C–C bond between the CH(NO<sub>2</sub>) and the CH(OH): a nitronate synthon (from 1-nitropropane) and a +CH(OH)Ph synthon (benzaldehyde).</p><p><b>Synthesis.</b></p><x-scheme e=\"pp-cm2031-c22324-q3b-h\"></x-scheme><p>The nitro group makes its α-H acidic (pKa about 10), so hydroxide forms the nitronate, which adds to the aldehyde like an enolate.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"henry\">Henry reaction</a>.</p>",
+   "rubric": [
+    "Disconnect C(NO<sub>2</sub>)–C(OH) (Henry)",
+    "1-Nitropropane + benzaldehyde",
+    "Base (NaOH)"
+   ],
+   "author": "CM2031 CA2 AY23/24",
+   "source": "CM2031 CA2 AY23/24 Q3b (past paper)",
+   "lex": [
+    "henry"
+   ]
   }
  ],
  "schemes": {
@@ -1552,6 +2221,441 @@
    ],
    "above": "H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O, heat",
    "below": ""
+  },
+  "pp-cm2031-c22122-qa1-a": {
+   "r": [
+    "CCC(=O)OC"
+   ],
+   "p": [
+    "CCC(O)(CC)CC"
+   ],
+   "above": "1) EtMgBr (excess)",
+   "below": "2) H<sub>3</sub>O<sup>+</sup>"
+  },
+  "pp-cm2031-c22122-qa2-a": {
+   "r": [
+    "[Br][Mg][CH2]c1ccccc1",
+    "CC1CO1"
+   ],
+   "p": [
+    "CC(O)CCc1ccccc1"
+   ],
+   "above": "",
+   "below": "then H<sub>3</sub>O<sup>+</sup>"
+  },
+  "pp-cm2031-c22122-qa3-a": {
+   "r": [
+    "CC(=O)c1ccccc1"
+   ],
+   "p": [
+    "O=C([O-])c1ccccc1.[Na+]",
+    "BrC(Br)Br"
+   ],
+   "above": "NaOH",
+   "below": "Br<sub>2</sub> (excess)"
+  },
+  "pp-cm2031-c22122-qa4-a": {
+   "r": [
+    "CC(=O)C(C)C"
+   ],
+   "p": [
+    "CC(=O)OC(C)C"
+   ],
+   "above": "<i>m</i>CPBA",
+   "below": ""
+  },
+  "pp-cm2031-c22122-qa5box1-a": {
+   "r": [
+    "COC(=O)CCCCCC(=O)OC"
+   ],
+   "p": [
+    "COC(=O)C1CCCCC1=O"
+   ],
+   "above": "1) NaOMe",
+   "below": "2) H<sub>3</sub>O<sup>+</sup>"
+  },
+  "pp-cm2031-c22122-qa5boxes23-b": {
+   "r": [
+    "COC(=O)C1CCCCC1=O"
+   ],
+   "p": [
+    "CCC1(C(=O)OC)CCCCC1=O"
+   ],
+   "above": "1) NaOMe",
+   "below": "2) CH<sub>3</sub>CH<sub>2</sub>I"
+  },
+  "pp-cm2031-c22122-qa5boxes23-c": {
+   "r": [
+    "CCC1(C(=O)OC)CCCCC1=O"
+   ],
+   "p": [
+    "CCC1CCCCC1=O"
+   ],
+   "above": "1) NaOH (aq)",
+   "below": "2) H<sub>3</sub>O<sup>+</sup>, heat"
+  },
+  "pp-cm2031-c22122-qa5box4-a": {
+   "r": [
+    "CCC1CCCCC1=O"
+   ],
+   "p": [
+    "CCC1CCCCC1"
+   ],
+   "above": "1) NH<sub>2</sub>NH<sub>2</sub>",
+   "below": "2) KOH, heat"
+  },
+  "pp-cm2031-c22122-qa6-a": {
+   "r": [
+    "C=O",
+    "C1COCCN1"
+   ],
+   "p": [
+    "C=[N+]1CCOCC1"
+   ],
+   "above": "H<sup>+</sup>",
+   "below": ""
+  },
+  "pp-cm2031-c22122-qa6-b": {
+   "r": [
+    "C=[N+]1CCOCC1",
+    "CC(C)=O"
+   ],
+   "p": [
+    "CC(=O)CCN1CCOCC1"
+   ],
+   "above": "",
+   "below": ""
+  },
+  "pp-cm2031-c22122-qbi-a": {
+   "r": [
+    "CCCC(=O)C(C)C"
+   ],
+   "p": [
+    "CCCC(CC)C(=O)C(C)C"
+   ],
+   "above": "1) LDA, THF",
+   "below": "2) <i>n</i>-PrBr"
+  },
+  "pp-cm2031-c22122-qbiii-a": {
+   "r": [
+    "CCCC(=O)C(C)C"
+   ],
+   "p": [
+    "CCCC(CC)C(=O)C(C)C"
+   ],
+   "above": "1) LDA, THF",
+   "below": "2) <i>n</i>-PrBr"
+  },
+  "pp-cm2031-c22223-qab-a": {
+   "r": [
+    "C#CC(C)C"
+   ],
+   "p": [
+    "[Li][C]#CC(C)C"
+   ],
+   "above": "<i>n</i>-BuLi",
+   "below": ""
+  },
+  "pp-cm2031-c22223-qab-b": {
+   "r": [
+    "[Li][C]#CC(C)C",
+    "CCI"
+   ],
+   "p": [
+    "CCC#CC(C)C"
+   ],
+   "above": "",
+   "below": ""
+  },
+  "pp-cm2031-c22223-qc-a": {
+   "r": [
+    "[Li][C]#CC(C)C",
+    "CC(C)CC=O"
+   ],
+   "p": [
+    "CC(C)C#CC(O)CC(C)C"
+   ],
+   "above": "",
+   "below": "then H<sub>2</sub>O"
+  },
+  "pp-cm2031-c22223-qd-a": {
+   "r": [
+    "CC(C)C#CC(O)CC(C)C"
+   ],
+   "p": [
+    "CC(C)/C=C\\C(O)CC(C)C"
+   ],
+   "above": "H<sub>2</sub>",
+   "below": "Lindlar catalyst"
+  },
+  "pp-cm2031-c22223-qe-a": {
+   "r": [
+    "CC(=O)C(C)C"
+   ],
+   "p": [
+    "CCC(C)C"
+   ],
+   "above": "1) NH<sub>2</sub>NH<sub>2</sub>",
+   "below": "2) KOH"
+  },
+  "pp-cm2031-c22223-qf-a": {
+   "r": [
+    "CC(=O)C(C)C"
+   ],
+   "p": [
+    "CC(=O)NC(C)C"
+   ],
+   "above": "1) H<sub>2</sub>NOH",
+   "below": "2) H<sub>2</sub>SO<sub>4</sub>"
+  },
+  "pp-cm2031-c22223-qg-a": {
+   "r": [
+    "CC(=O)C(C)C"
+   ],
+   "p": [
+    "CC(=O)C(C)(C)Cl"
+   ],
+   "above": "H<sub>3</sub>O<sup>+</sup>; Cl<sub>2</sub>",
+   "below": ""
+  },
+  "pp-cm2031-c22223-qh-a": {
+   "r": [
+    "O=C1CCCCC1"
+   ],
+   "p": [
+    "O=C1C=CCCC1"
+   ],
+   "above": "1) LDA, THF, −78 °C; 2) PhSeCl",
+   "below": "3) H<sub>2</sub>O<sub>2</sub>"
+  },
+  "pp-cm2031-c22223-qij-i": {
+   "r": [
+    "O=C1C=CCCC1",
+    "CNC"
+   ],
+   "p": [
+    "CN(C)C1CCCC(=O)C1"
+   ],
+   "above": "",
+   "below": ""
+  },
+  "pp-cm2031-c22223-qij-j": {
+   "r": [
+    "O=C1C=CCCC1",
+    "CC[N+](=O)[O-]"
+   ],
+   "p": [
+    "CC(C1CCCC(=O)C1)[N+](=O)[O-]"
+   ],
+   "above": "",
+   "below": ""
+  },
+  "pp-cm2031-c22223-qkl-k": {
+   "r": [
+    "CCOC(=O)CC(=O)OCC",
+    "BrCCCCBr"
+   ],
+   "p": [
+    "CCOC(=O)C1(C(=O)OCC)CCCC1"
+   ],
+   "above": "NaOEt (2 equiv)",
+   "below": ""
+  },
+  "pp-cm2031-c22223-qkl-l": {
+   "r": [
+    "CCOC(=O)C1(C(=O)OCC)CCCC1"
+   ],
+   "p": [
+    "O=C(O)C1CCCC1"
+   ],
+   "above": "1) NaOH",
+   "below": "2) H<sub>3</sub>O<sup>+</sup>, heat"
+  },
+  "pp-cm2031-c22223-qmn-a": {
+   "r": [
+    "CCNC",
+    "O=Cc1ccccc1"
+   ],
+   "p": [
+    "CC[N+](C)=Cc1ccccc1"
+   ],
+   "above": "H<sub>3</sub>O<sup>+</sup>",
+   "below": ""
+  },
+  "pp-cm2031-c22223-qop-o": {
+   "r": [
+    "CC[N+](C)=Cc1ccccc1",
+    "CC(C)=O"
+   ],
+   "p": [
+    "CCN(C)C(CC(C)=O)c1ccccc1"
+   ],
+   "above": "",
+   "below": ""
+  },
+  "pp-cm2031-c22223-qop-p": {
+   "r": [
+    "CC[N+](C)=Cc1ccccc1"
+   ],
+   "p": [
+    "CCN(C)Cc1ccccc1"
+   ],
+   "above": "NaBH<sub>4</sub>",
+   "below": ""
+  },
+  "pp-cm2031-c22223-qbringa-a": {
+   "r": [
+    "CCOC(=O)CCc1ccccc1C(C)C(=O)OCC"
+   ],
+   "p": [
+    "CCOC(=O)C1Cc2ccccc2C(C)C1=O"
+   ],
+   "above": "1) NaOEt",
+   "below": "2) H<sub>3</sub>O<sup>+</sup>"
+  },
+  "pp-cm2031-c22223-qbringb-a": {
+   "r": [
+    "C[C@]12C=CC(=O)C(C=O)[C@@H]1CC=CC2",
+    "C=CC(=O)CC"
+   ],
+   "p": [
+    "CC1=C2C=C[C@]3(C)CC=CC[C@H]3C2(C=O)CCC1=O"
+   ],
+   "above": "base, heat",
+   "below": ""
+  },
+  "pp-cm2031-c22324-q1box12-a": {
+   "r": [
+    "Brc1ccccc1"
+   ],
+   "p": [
+    "[Li][c]1ccccc1"
+   ],
+   "above": "<i>t</i>-BuLi",
+   "below": "THF, −78 °C"
+  },
+  "pp-cm2031-c22324-q1box12-b": {
+   "r": [
+    "[Li][c]1ccccc1"
+   ],
+   "p": [
+    "O=C(O)c1ccccc1"
+   ],
+   "above": "1) CO<sub>2</sub>",
+   "below": "2) acid work-up"
+  },
+  "pp-cm2031-c22324-q1box3-a": {
+   "r": [
+    "CCC1CCCCC1=O"
+   ],
+   "p": [
+    "CCC1CCCCC(=O)N1"
+   ],
+   "above": "1) NH<sub>2</sub>OH",
+   "below": "2) H<sub>2</sub>SO<sub>4</sub>"
+  },
+  "pp-cm2031-c22324-q1box4-a": {
+   "r": [
+    "CCC1CCCCC1=O"
+   ],
+   "p": [
+    "CCC1(Cl)CCCCC1=O"
+   ],
+   "above": "Cl<sub>2</sub> (1 equiv)",
+   "below": "H<sub>3</sub>O<sup>+</sup>"
+  },
+  "pp-cm2031-c22324-q1box5-a": {
+   "r": [
+    "O=CCCCCC=O"
+   ],
+   "p": [
+    "O=CC1=CCCC1"
+   ],
+   "above": "NaOH, heat",
+   "below": "−H<sub>2</sub>O"
+  },
+  "pp-cm2031-c22324-q1box6-a": {
+   "r": [
+    "O=CC1=CCCC1"
+   ],
+   "p": [
+    "N#CC(O)C1=CCCC1"
+   ],
+   "above": "NaCN",
+   "below": "H<sub>2</sub>O"
+  },
+  "pp-cm2031-c22324-q1box7-a": {
+   "r": [
+    "CCOC(=O)CCc1ccccc1C(=O)OCC"
+   ],
+   "p": [
+    "CCOC(=O)C1Cc2ccccc2C1=O"
+   ],
+   "above": "1) NaOEt, EtOH",
+   "below": "2) H<sub>3</sub>O<sup>+</sup>"
+  },
+  "pp-cm2031-c22324-q1box8-a": {
+   "r": [
+    "C=CC(C)=O",
+    "O=C1CCCC1"
+   ],
+   "p": [
+    "O=C1C=C2CCCC2CC1"
+   ],
+   "above": "NaOH",
+   "below": "H<sub>2</sub>O"
+  },
+  "pp-cm2031-c22324-q1box9-a": {
+   "r": [
+    "O=C1C=C2CCCC2CC1"
+   ],
+   "p": [
+    "O=C1CCC2CCCC23OC13"
+   ],
+   "above": "NaOOH",
+   "below": ""
+  },
+  "pp-cm2031-c22324-q1box10-a": {
+   "r": [
+    "O=C1CC2CCCCC12"
+   ],
+   "p": [
+    "O=C1CC2CCCCC2O1"
+   ],
+   "above": "<i>m</i>CPBA",
+   "below": ""
+  },
+  "pp-cm2031-c22324-q3a-m": {
+   "r": [
+    "CCOC(=O)CC(C)=O",
+    "C=CC(C)=O"
+   ],
+   "p": [
+    "CCOC(=O)C(CCC(C)=O)C(C)=O"
+   ],
+   "above": "NaOEt (catalytic), EtOH",
+   "below": ""
+  },
+  "pp-cm2031-c22324-q3a-d": {
+   "r": [
+    "CCOC(=O)C(CCC(C)=O)C(C)=O"
+   ],
+   "p": [
+    "CC(=O)CCCC(C)=O"
+   ],
+   "above": "1) NaOH",
+   "below": "2) H<sub>3</sub>O<sup>+</sup>, heat"
+  },
+  "pp-cm2031-c22324-q3b-h": {
+   "r": [
+    "CCC[N+](=O)[O-]",
+    "O=Cc1ccccc1"
+   ],
+   "p": [
+    "CCC(C(O)c1ccccc1)[N+](=O)[O-]"
+   ],
+   "above": "NaOH",
+   "below": "H<sub>2</sub>O"
   }
  },
  "molecules": {
@@ -1677,6 +2781,89 @@
   "CC(O)c1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 133 62\" width=\"133\" height=\"62\" aria-hidden=\"true\"><path d=\"M 109,58.1 L 94.5,33.1\"/><path d=\"M 94.5,33.1 L 103.7,17.2\"/><path d=\"M 94.5,33.1 L 65.6,33.1\"/><path d=\"M 65.6,33.1 L 51.2,8\"/><path d=\"M 59.6,33.1 L 48.2,13.2\"/><path d=\"M 51.2,8 L 22.2,8\"/><path d=\"M 22.2,8 L 7.8,33.1\"/><path d=\"M 25.3,13.2 L 13.8,33.1\"/><path d=\"M 7.8,33.1 L 22.2,58.1\"/><path d=\"M 22.2,58.1 L 51.2,58.1\"/><path d=\"M 25.3,52.9 L 48.2,52.9\"/><path d=\"M 51.2,58.1 L 65.6,33.1\"/><path d=\"M 51.9,9.3 L 51.2,8 L 49.7,8\"/><path d=\"M 23.7,8 L 22.2,8 L 21.5,9.3\"/><path d=\"M 8.5,31.8 L 7.8,33.1 L 8.5,34.3\"/><path d=\"M 21.5,56.8 L 22.2,58.1 L 23.7,58.1\"/><path d=\"M 49.7,58.1 L 51.2,58.1 L 51.9,56.8\"/><text x=\"104.1\" y=\"16.2\" font-size=\"16\">O</text><text x=\"115.4\" y=\"16.2\" font-size=\"16\">H</text></svg>",
   "Cc1ccc(S(=O)(=O)OC(C)c2ccccc2)cc1": "<svg class=\"mol\" viewBox=\"0 0 200 131\" width=\"200\" height=\"131\" aria-hidden=\"true\"><path d=\"M 189,97.4 L 163.9,82.2\"/><path d=\"M 163.9,82.2 L 164.6,52.9\"/><path d=\"M 164.6,52.9 L 139.5,37.7\"/><path d=\"M 159.2,55.8 L 139.3,43.8\"/><path d=\"M 139.5,37.7 L 113.8,51.8\"/><path d=\"M 113.8,51.8 L 94.6,40.2\"/><path d=\"M 94.5,32 L 100.5,22.2\"/><path d=\"M 90,29.3 L 96,19.4\"/><path d=\"M 80.8,44.5 L 74.8,54.4\"/><path d=\"M 85.3,47.3 L 79.3,57.1\"/><path d=\"M 82.7,33 L 69.5,25\"/><path d=\"M 57.6,24.7 L 37.9,35.6\"/><path d=\"M 37.9,35.6 L 12.8,20.4\"/><path d=\"M 37.9,35.6 L 37.3,64.9\"/><path d=\"M 37.3,64.9 L 11.6,79\"/><path d=\"M 37.1,71 L 16.8,82.2\"/><path d=\"M 11.6,79 L 11,108.4\"/><path d=\"M 11,108.4 L 36.1,123.5\"/><path d=\"M 16.3,105.4 L 36.2,117.5\"/><path d=\"M 36.1,123.5 L 61.8,109.4\"/><path d=\"M 61.8,109.4 L 62.4,80.1\"/><path d=\"M 56.5,106.3 L 57,83\"/><path d=\"M 113.8,51.8 L 113.2,81.1\"/><path d=\"M 119,55 L 118.5,78.2\"/><path d=\"M 113.2,81.1 L 138.2,96.3\"/><path d=\"M 138.2,96.3 L 163.9,82.2\"/><path d=\"M 138.4,90.2 L 158.7,79\"/><path d=\"M 62.4,80.1 L 37.3,64.9\"/><path d=\"M 164.5,54.3 L 164.6,52.9 L 163.3,52.1\"/><path d=\"M 140.7,38.4 L 139.5,37.7 L 138.2,38.4\"/><path d=\"M 12.9,78.3 L 11.6,79 L 11.5,80.5\"/><path d=\"M 11,106.9 L 11,108.4 L 12.2,109.1\"/><path d=\"M 34.8,122.8 L 36.1,123.5 L 37.3,122.8\"/><path d=\"M 60.5,110.1 L 61.8,109.4 L 61.8,107.9\"/><path d=\"M 62.3,81.6 L 62.4,80.1 L 61.1,79.3\"/><path d=\"M 113.2,79.7 L 113.2,81.1 L 114.4,81.9\"/><path d=\"M 137,95.6 L 138.2,96.3 L 139.5,95.6\"/><text x=\"83.7\" y=\"44.9\" font-size=\"16\">S</text><text x=\"98.9\" y=\"19.8\" font-size=\"16\">O</text><text x=\"68.5\" y=\"70\" font-size=\"16\">O</text><text x=\"58.6\" y=\"29.8\" font-size=\"16\">O</text></svg>",
   "CC(C#N)c1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 148 83\" width=\"148\" height=\"83\" aria-hidden=\"true\"><path d=\"M 99.8,78.2 L 92.7,49.9\"/><path d=\"M 92.7,49.9 L 113.6,29.5\"/><path d=\"M 113.6,29.5 L 128.6,14.9\"/><path d=\"M 109.9,25.7 L 124.9,11.1\"/><path d=\"M 117.2,33.2 L 132.2,18.6\"/><path d=\"M 92.7,49.9 L 64.6,41.9\"/><path d=\"M 64.6,41.9 L 57.4,13.6\"/><path d=\"M 58.7,40.3 L 53,17.9\"/><path d=\"M 57.4,13.6 L 29.3,5.7\"/><path d=\"M 29.3,5.7 L 8.4,26.1\"/><path d=\"M 30.8,11.6 L 14.2,27.7\"/><path d=\"M 8.4,26.1 L 15.5,54.4\"/><path d=\"M 15.5,54.4 L 43.6,62.3\"/><path d=\"M 19.9,50.1 L 42.1,56.4\"/><path d=\"M 43.6,62.3 L 64.6,41.9\"/><path d=\"M 112.5,30.5 L 113.6,29.5 L 114.3,28.8\"/><path d=\"M 57.7,15 L 57.4,13.6 L 56,13.2\"/><path d=\"M 30.7,6.1 L 29.3,5.7 L 28.2,6.7\"/><path d=\"M 9.4,25.1 L 8.4,26.1 L 8.7,27.5\"/><path d=\"M 15.2,53 L 15.5,54.4 L 16.9,54.8\"/><path d=\"M 42.2,61.9 L 43.6,62.3 L 44.7,61.3\"/><text x=\"129.5\" y=\"17.4\" font-size=\"16\">N</text></svg>",
-  "CC(C(=O)O)c1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 168 92\" width=\"168\" height=\"92\" aria-hidden=\"true\"><path d=\"M 102.7,86.6 L 94.4,58.7\"/><path d=\"M 94.4,58.7 L 114.5,37.5\"/><path d=\"M 117.4,38.2 L 111.4,18\"/><path d=\"M 112.4,39.7 L 106.4,19.5\"/><path d=\"M 114.5,37.5 L 136.9,42.9\"/><path d=\"M 94.4,58.7 L 66,51.8\"/><path d=\"M 66,51.8 L 57.8,23.9\"/><path d=\"M 60.2,50.4 L 53.6,28.3\"/><path d=\"M 57.8,23.9 L 29.4,17.1\"/><path d=\"M 29.4,17.1 L 9.4,38.2\"/><path d=\"M 31.1,22.9 L 15.2,39.7\"/><path d=\"M 9.4,38.2 L 17.6,66.2\"/><path d=\"M 17.6,66.2 L 46,73\"/><path d=\"M 21.8,61.8 L 44.3,67.2\"/><path d=\"M 46,73 L 66,51.8\"/><path d=\"M 113.5,38.6 L 114.5,37.5 L 115.6,37.8\"/><path d=\"M 58.2,25.3 L 57.8,23.9 L 56.4,23.6\"/><path d=\"M 30.8,17.4 L 29.4,17.1 L 28.4,18.2\"/><path d=\"M 10.4,37.2 L 9.4,38.2 L 9.8,39.6\"/><path d=\"M 17.2,64.8 L 17.6,66.2 L 19.1,66.5\"/><path d=\"M 44.6,72.7 L 46,73 L 47,71.9\"/><text x=\"101.2\" y=\"17.8\" font-size=\"16\">O</text><text x=\"137.8\" y=\"52.6\" font-size=\"16\">O</text><text x=\"149.2\" y=\"52.6\" font-size=\"16\">H</text></svg>"
+  "CC(C(=O)O)c1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 168 92\" width=\"168\" height=\"92\" aria-hidden=\"true\"><path d=\"M 102.7,86.6 L 94.4,58.7\"/><path d=\"M 94.4,58.7 L 114.5,37.5\"/><path d=\"M 117.4,38.2 L 111.4,18\"/><path d=\"M 112.4,39.7 L 106.4,19.5\"/><path d=\"M 114.5,37.5 L 136.9,42.9\"/><path d=\"M 94.4,58.7 L 66,51.8\"/><path d=\"M 66,51.8 L 57.8,23.9\"/><path d=\"M 60.2,50.4 L 53.6,28.3\"/><path d=\"M 57.8,23.9 L 29.4,17.1\"/><path d=\"M 29.4,17.1 L 9.4,38.2\"/><path d=\"M 31.1,22.9 L 15.2,39.7\"/><path d=\"M 9.4,38.2 L 17.6,66.2\"/><path d=\"M 17.6,66.2 L 46,73\"/><path d=\"M 21.8,61.8 L 44.3,67.2\"/><path d=\"M 46,73 L 66,51.8\"/><path d=\"M 113.5,38.6 L 114.5,37.5 L 115.6,37.8\"/><path d=\"M 58.2,25.3 L 57.8,23.9 L 56.4,23.6\"/><path d=\"M 30.8,17.4 L 29.4,17.1 L 28.4,18.2\"/><path d=\"M 10.4,37.2 L 9.4,38.2 L 9.8,39.6\"/><path d=\"M 17.2,64.8 L 17.6,66.2 L 19.1,66.5\"/><path d=\"M 44.6,72.7 L 46,73 L 47,71.9\"/><text x=\"101.2\" y=\"17.8\" font-size=\"16\">O</text><text x=\"137.8\" y=\"52.6\" font-size=\"16\">O</text><text x=\"149.2\" y=\"52.6\" font-size=\"16\">H</text></svg>",
+  "CCC(=O)OC": "<svg class=\"mol\" viewBox=\"0 0 114 64\" width=\"114\" height=\"64\" aria-hidden=\"true\"><path d=\"M 6.2,22.8 L 31.4,8.2\"/><path d=\"M 31.4,8.2 L 56.7,22.8\"/><path d=\"M 54.1,21.2 L 54.1,46\"/><path d=\"M 59.3,21.2 L 59.3,46\"/><path d=\"M 56.7,22.8 L 76,11.6\"/><path d=\"M 87.9,11.6 L 107.2,22.8\"/><path d=\"M 30.2,8.9 L 31.4,8.2 L 32.7,8.9\"/><path d=\"M 55.4,22 L 56.7,22.8 L 57.7,22.2\"/><text x=\"51.7\" y=\"60.2\" font-size=\"16\">O</text><text x=\"77\" y=\"16.4\" font-size=\"16\">O</text></svg>",
+  "CCC(O)(CC)CC": "<svg class=\"mol\" viewBox=\"0 0 107 78\" width=\"107\" height=\"78\" aria-hidden=\"true\"><path d=\"M 5.4,28.4 L 31.3,14\"/><path d=\"M 31.3,14 L 56.6,29.2\"/><path d=\"M 56.6,29.2 L 45,48.5\"/><path d=\"M 56.6,29.2 L 81.9,44.4\"/><path d=\"M 81.9,44.4 L 81.4,73.9\"/><path d=\"M 56.6,29.2 L 71.7,3.9\"/><path d=\"M 71.7,3.9 L 101.3,4.4\"/><path d=\"M 30,14.7 L 31.3,14 L 32.5,14.8\"/><path d=\"M 80.6,43.6 L 81.9,44.4 L 81.8,45.9\"/><path d=\"M 71,5.2 L 71.7,3.9 L 73.2,3.9\"/><text x=\"25.7\" y=\"62.9\" font-size=\"16\">H</text><text x=\"36.4\" y=\"62.9\" font-size=\"16\">O</text></svg>",
+  "[Br][Mg][CH2]c1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 159 65\" width=\"159\" height=\"65\" aria-hidden=\"true\"><path d=\"M 26.2,22.6 L 38.2,31.6\"/><path d=\"M 51.1,41.3 L 69.4,55.1\"/><path d=\"M 69.4,55.1 L 96.3,43.7\"/><path d=\"M 96.3,43.7 L 119.7,61.2\"/><path d=\"M 101.9,41.3 L 120.4,55.2\"/><path d=\"M 119.7,61.2 L 146.5,49.8\"/><path d=\"M 146.5,49.8 L 150.1,20.8\"/><path d=\"M 141.7,46.2 L 144.5,23.2\"/><path d=\"M 150.1,20.8 L 126.7,3.2\"/><path d=\"M 126.7,3.2 L 99.8,14.7\"/><path d=\"M 126,9.3 L 104.7,18.3\"/><path d=\"M 99.8,14.7 L 96.3,43.7\"/><path d=\"M 68.5,54.4 L 69.4,55.1 L 70.8,54.6\"/><path d=\"M 118.5,60.4 L 119.7,61.2 L 121,60.7\"/><path d=\"M 145.2,50.4 L 146.5,49.8 L 146.7,48.4\"/><path d=\"M 149.9,22.3 L 150.1,20.8 L 148.9,19.9\"/><path d=\"M 127.9,4.1 L 126.7,3.2 L 125.4,3.8\"/><path d=\"M 101.2,14.1 L 99.8,14.7 L 99.7,16.1\"/><text x=\"8.8\" y=\"28.3\" font-size=\"16\">B</text><text x=\"20.3\" y=\"28.3\" font-size=\"16\">r</text><text x=\"32.1\" y=\"45.8\" font-size=\"16\">M</text><text x=\"43.5\" y=\"45.8\" font-size=\"16\">g</text></svg>",
+  "CC(O)CCc1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 173 71\" width=\"173\" height=\"71\" aria-hidden=\"true\"><path d=\"M 9.9,9.6 L 29.8,30.6\"/><path d=\"M 29.8,30.6 L 23.4,52.5\"/><path d=\"M 29.8,30.6 L 58,23.8\"/><path d=\"M 58,23.8 L 77.9,44.8\"/><path d=\"M 77.9,44.8 L 106.1,38.1\"/><path d=\"M 106.1,38.1 L 126,59.1\"/><path d=\"M 111.9,36.7 L 127.7,53.3\"/><path d=\"M 126,59.1 L 154.2,52.3\"/><path d=\"M 154.2,52.3 L 162.4,24.6\"/><path d=\"M 150,48 L 156.5,26\"/><path d=\"M 162.4,24.6 L 142.5,3.6\"/><path d=\"M 142.5,3.6 L 114.3,10.3\"/><path d=\"M 140.8,9.3 L 118.4,14.7\"/><path d=\"M 114.3,10.3 L 106.1,38.1\"/><path d=\"M 56.6,24.2 L 58,23.8 L 59,24.9\"/><path d=\"M 76.9,43.8 L 77.9,44.8 L 79.3,44.5\"/><path d=\"M 125,58 L 126,59.1 L 127.4,58.7\"/><path d=\"M 152.8,52.7 L 154.2,52.3 L 154.6,50.9\"/><path d=\"M 162,25.9 L 162.4,24.6 L 161.4,23.5\"/><path d=\"M 143.5,4.6 L 142.5,3.6 L 141.1,3.9\"/><path d=\"M 115.7,10 L 114.3,10.3 L 113.9,11.7\"/><text x=\"16.7\" y=\"66.5\" font-size=\"16\">O</text><text x=\"28\" y=\"66.5\" font-size=\"16\">H</text></svg>",
+  "CC(=O)c1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 121 62\" width=\"121\" height=\"62\" aria-hidden=\"true\"><path d=\"M 108.2,58.1 L 93.7,33.1\"/><path d=\"M 95.2,35.7 L 105.2,18.5\"/><path d=\"M 90.7,33.1 L 100.7,15.9\"/><path d=\"M 93.7,33.1 L 64.8,33.1\"/><path d=\"M 64.8,33.1 L 50.4,8\"/><path d=\"M 58.8,33.1 L 47.4,13.2\"/><path d=\"M 50.4,8 L 21.4,8\"/><path d=\"M 21.4,8 L 7,33.1\"/><path d=\"M 24.5,13.2 L 13,33.1\"/><path d=\"M 7,33.1 L 21.4,58.1\"/><path d=\"M 21.4,58.1 L 50.4,58.1\"/><path d=\"M 24.5,52.9 L 47.4,52.9\"/><path d=\"M 50.4,58.1 L 64.8,33.1\"/><path d=\"M 94.5,34.3 L 93.7,33.1 L 92.3,33.1\"/><path d=\"M 51.1,9.3 L 50.4,8 L 48.9,8\"/><path d=\"M 22.9,8 L 21.4,8 L 20.7,9.3\"/><path d=\"M 7.7,31.8 L 7,33.1 L 7.7,34.3\"/><path d=\"M 20.7,56.8 L 21.4,58.1 L 22.9,58.1\"/><path d=\"M 48.9,58.1 L 50.4,58.1 L 51.1,56.8\"/><text x=\"103.3\" y=\"16.2\" font-size=\"16\">O</text></svg>",
+  "O=C([O-])c1ccccc1.[Na+]": "<svg class=\"mol\" viewBox=\"0 0 125 94\" width=\"125\" height=\"94\" aria-hidden=\"true\"><path d=\"M 105.9,40 L 95.8,57.5\"/><path d=\"M 101.3,37.4 L 91.2,54.8\"/><path d=\"M 94.3,54.8 L 105.5,74.3\"/><path d=\"M 94.3,54.8 L 64.9,54.8\"/><path d=\"M 64.9,54.8 L 50.3,29.4\"/><path d=\"M 58.8,54.8 L 47.2,34.7\"/><path d=\"M 50.3,29.4 L 20.9,29.4\"/><path d=\"M 20.9,29.4 L 6.3,54.8\"/><path d=\"M 24,34.7 L 12.3,54.8\"/><path d=\"M 6.3,54.8 L 20.9,80.2\"/><path d=\"M 20.9,80.2 L 50.3,80.2\"/><path d=\"M 24,74.9 L 47.2,74.9\"/><path d=\"M 50.3,80.2 L 64.9,54.8\"/><path d=\"M 94.8,55.8 L 94.3,54.8 L 92.8,54.8\"/><path d=\"M 51,30.7 L 50.3,29.4 L 48.8,29.4\"/><path d=\"M 22.4,29.4 L 20.9,29.4 L 20.2,30.7\"/><path d=\"M 7,53.5 L 6.3,54.8 L 7,56.1\"/><path d=\"M 20.2,79 L 20.9,80.2 L 22.4,80.2\"/><path d=\"M 48.8,80.2 L 50.3,80.2 L 51,79\"/><text x=\"104\" y=\"37.7\" font-size=\"16\">O</text><text x=\"104\" y=\"88.5\" font-size=\"16\">O</text><text x=\"115.4\" y=\"81.9\" font-size=\"10\">-</text><text x=\"53.4\" y=\"18.2\" font-size=\"16\">N</text><text x=\"64.9\" y=\"18.2\" font-size=\"16\">a</text><text x=\"73.7\" y=\"11.5\" font-size=\"10\">+</text></svg>",
+  "BrC(Br)Br": "<svg class=\"mol\" viewBox=\"0 0 85 64\" width=\"85\" height=\"64\" aria-hidden=\"true\"><path d=\"M 62.8,11.6 L 43.5,22.8\"/><path d=\"M 43.5,22.8 L 21.7,10.1\"/><path d=\"M 43.5,22.8 L 43.5,46\"/><text x=\"63.8\" y=\"16.4\" font-size=\"16\">B</text><text x=\"75.2\" y=\"16.4\" font-size=\"16\">r</text><text x=\"4.3\" y=\"16.4\" font-size=\"16\">B</text><text x=\"15.7\" y=\"16.4\" font-size=\"16\">r</text><text x=\"38.5\" y=\"60.2\" font-size=\"16\">B</text><text x=\"49.9\" y=\"60.2\" font-size=\"16\">r</text></svg>",
+  "CC(=O)C(C)C": "<svg class=\"mol\" viewBox=\"0 0 71 66\" width=\"71\" height=\"66\" aria-hidden=\"true\"><path d=\"M 61.6,3.5 L 47.1,28.7\"/><path d=\"M 44.1,28.7 L 55.9,49.2\"/><path d=\"M 48.6,26.1 L 60.5,46.6\"/><path d=\"M 47.1,28.7 L 18.1,28.7\"/><path d=\"M 18.1,28.7 L 3.6,53.8\"/><path d=\"M 18.1,28.7 L 3.6,3.5\"/><path d=\"M 47.8,27.4 L 47.1,28.7 L 45.6,28.7\"/><text x=\"56.7\" y=\"62.1\" font-size=\"16\">O</text></svg>",
+  "CC(=O)OC(C)C": "<svg class=\"mol\" viewBox=\"0 0 114 64\" width=\"114\" height=\"64\" aria-hidden=\"true\"><path d=\"M 6.2,51.9 L 31.4,37.3\"/><path d=\"M 34.1,38.9 L 34.1,17.4\"/><path d=\"M 28.8,38.9 L 28.8,17.4\"/><path d=\"M 31.4,37.3 L 50.8,48.5\"/><path d=\"M 62.6,48.5 L 82,37.3\"/><path d=\"M 82,37.3 L 107.2,51.9\"/><path d=\"M 82,37.3 L 82,8.2\"/><path d=\"M 30.2,38.1 L 31.4,37.3 L 32.4,37.9\"/><text x=\"26.5\" y=\"16.4\" font-size=\"16\">O</text><text x=\"51.7\" y=\"60.2\" font-size=\"16\">O</text></svg>",
+  "COC(=O)CCCCCC(=O)OC": "<svg class=\"mol\" viewBox=\"0 0 285 64\" width=\"285\" height=\"64\" aria-hidden=\"true\"><path d=\"M 15.9,22.8 L 35.2,11.6\"/><path d=\"M 47.1,11.6 L 66.4,22.8\"/><path d=\"M 63.8,21.2 L 63.8,46\"/><path d=\"M 69.1,21.2 L 69.1,46\"/><path d=\"M 66.4,22.8 L 91.7,8.2\"/><path d=\"M 91.7,8.2 L 117,22.8\"/><path d=\"M 117,22.8 L 142.2,8.2\"/><path d=\"M 142.2,8.2 L 167.5,22.8\"/><path d=\"M 167.5,22.8 L 192.8,8.2\"/><path d=\"M 192.8,8.2 L 218.1,22.8\"/><path d=\"M 215.4,21.2 L 215.4,46\"/><path d=\"M 220.7,21.2 L 220.7,46\"/><path d=\"M 218.1,22.8 L 237.4,11.6\"/><path d=\"M 249.3,11.6 L 268.6,22.8\"/><path d=\"M 65.5,22.2 L 66.4,22.8 L 67.7,22\"/><path d=\"M 90.4,8.9 L 91.7,8.2 L 93,8.9\"/><path d=\"M 115.7,22 L 117,22.8 L 118.2,22\"/><path d=\"M 141,8.9 L 142.2,8.2 L 143.5,8.9\"/><path d=\"M 166.3,22 L 167.5,22.8 L 168.8,22\"/><path d=\"M 191.5,8.9 L 192.8,8.2 L 194.1,8.9\"/><path d=\"M 216.8,22 L 218.1,22.8 L 219,22.2\"/><text x=\"36.2\" y=\"16.4\" font-size=\"16\">O</text><text x=\"61.5\" y=\"60.2\" font-size=\"16\">O</text><text x=\"213.1\" y=\"60.2\" font-size=\"16\">O</text><text x=\"238.4\" y=\"16.4\" font-size=\"16\">O</text></svg>",
+  "COC(=O)C1CCCCC1=O": "<svg class=\"mol\" viewBox=\"0 0 151 107\" width=\"151\" height=\"107\" aria-hidden=\"true\"><path d=\"M 7.6,46.8 L 30.7,43.3\"/><path d=\"M 42.7,49.9 L 55.1,65.4\"/><path d=\"M 53.2,63 L 44.3,85.9\"/><path d=\"M 58.1,64.9 L 49.2,87.9\"/><path d=\"M 55.1,65.4 L 84.3,61\"/><path d=\"M 84.3,61 L 102.7,84\"/><path d=\"M 102.7,84 L 131.8,79.5\"/><path d=\"M 131.8,79.5 L 142.6,52.1\"/><path d=\"M 142.6,52.1 L 124.1,29\"/><path d=\"M 124.1,29 L 95,33.5\"/><path d=\"M 98,33 L 84.6,16.3\"/><path d=\"M 93.9,36.4 L 80.5,19.6\"/><path d=\"M 95,33.5 L 84.3,61\"/><path d=\"M 54.5,64.6 L 55.1,65.4 L 56.6,65.2\"/><path d=\"M 101.8,82.8 L 102.7,84 L 104.1,83.8\"/><path d=\"M 130.4,79.7 L 131.8,79.5 L 132.4,78.2\"/><path d=\"M 142,53.4 L 142.6,52.1 L 141.6,50.9\"/><path d=\"M 125,30.2 L 124.1,29 L 122.7,29.3\"/><path d=\"M 96.4,33.3 L 95,33.5 L 94.4,34.9\"/><text x=\"31.7\" y=\"50.8\" font-size=\"16\">O</text><text x=\"39.4\" y=\"101.2\" font-size=\"16\">O</text><text x=\"71.5\" y=\"18.8\" font-size=\"16\">O</text></svg>",
+  "CCC1(C(=O)OC)CCCCC1=O": "<svg class=\"mol\" viewBox=\"0 0 150 89\" width=\"150\" height=\"89\" aria-hidden=\"true\"><path d=\"M 36.9,79.9 L 66,84.5\"/><path d=\"M 66,84.5 L 84.5,61.6\"/><path d=\"M 84.5,61.6 L 58.7,47.4\"/><path d=\"M 61.6,49 L 58.6,27.2\"/><path d=\"M 56.3,48.8 L 53.3,27.9\"/><path d=\"M 58.7,47.4 L 39.5,58.9\"/><path d=\"M 27.6,59.2 L 7.8,48.3\"/><path d=\"M 84.5,61.6 L 103.7,83.8\"/><path d=\"M 103.7,83.8 L 132.6,78.2\"/><path d=\"M 132.6,78.2 L 142.2,50.4\"/><path d=\"M 142.2,50.4 L 122.9,28.2\"/><path d=\"M 122.9,28.2 L 94,33.8\"/><path d=\"M 96.8,33.3 L 85.7,16.8\"/><path d=\"M 92.9,36.9 L 81.3,19.8\"/><path d=\"M 94,33.8 L 84.5,61.6\"/><path d=\"M 64.5,84.2 L 66,84.5 L 66.9,83.3\"/><path d=\"M 60,48.1 L 58.7,47.4 L 57.8,47.9\"/><path d=\"M 102.8,82.7 L 103.7,83.8 L 105.2,83.5\"/><path d=\"M 131.2,78.4 L 132.6,78.2 L 133.1,76.8\"/><path d=\"M 141.7,51.8 L 142.2,50.4 L 141.2,49.3\"/><path d=\"M 123.8,29.3 L 122.9,28.2 L 121.4,28.5\"/><path d=\"M 95.5,33.5 L 94,33.8 L 93.5,35.2\"/><text x=\"49.6\" y=\"26.6\" font-size=\"16\">O</text><text x=\"28.6\" y=\"70.8\" font-size=\"16\">O</text><text x=\"72.6\" y=\"17.8\" font-size=\"16\">O</text></svg>",
+  "CCC1CCCCC1=O": "<svg class=\"mol\" viewBox=\"0 0 117 79\" width=\"117\" height=\"79\" aria-hidden=\"true\"><path d=\"M 5.8,49.1 L 28.9,67.4\"/><path d=\"M 28.9,67.4 L 56.2,56.5\"/><path d=\"M 56.2,56.5 L 79.3,74.7\"/><path d=\"M 79.3,74.7 L 106.6,63.9\"/><path d=\"M 106.6,63.9 L 110.9,34.8\"/><path d=\"M 110.9,34.8 L 87.8,16.5\"/><path d=\"M 87.8,16.5 L 60.5,27.4\"/><path d=\"M 63.3,26.3 L 45,11.8\"/><path d=\"M 60,30.4 L 41.7,16\"/><path d=\"M 60.5,27.4 L 56.2,56.5\"/><path d=\"M 27.8,66.4 L 28.9,67.4 L 30.3,66.8\"/><path d=\"M 78.1,73.8 L 79.3,74.7 L 80.7,74.2\"/><path d=\"M 105.2,64.4 L 106.6,63.9 L 106.8,62.4\"/><path d=\"M 110.6,36.2 L 110.9,34.8 L 109.7,33.9\"/><path d=\"M 88.9,17.5 L 87.8,16.5 L 86.4,17.1\"/><path d=\"M 61.8,26.9 L 60.5,27.4 L 60.3,28.9\"/><text x=\"32.4\" y=\"17.5\" font-size=\"16\">O</text></svg>",
+  "CCC1CCCCC1": "<svg class=\"mol\" viewBox=\"0 0 118 63\" width=\"118\" height=\"63\" aria-hidden=\"true\"><path d=\"M 6,22.5 L 25.9,44.1\"/><path d=\"M 25.9,44.1 L 54.5,37.6\"/><path d=\"M 54.5,37.6 L 74.4,59.1\"/><path d=\"M 74.4,59.1 L 103,52.7\"/><path d=\"M 103,52.7 L 111.8,24.7\"/><path d=\"M 111.8,24.7 L 91.9,3.2\"/><path d=\"M 91.9,3.2 L 63.3,9.6\"/><path d=\"M 63.3,9.6 L 54.5,37.6\"/><path d=\"M 24.9,43 L 25.9,44.1 L 27.4,43.7\"/><path d=\"M 73.4,58.1 L 74.4,59.1 L 75.9,58.8\"/><path d=\"M 101.6,53 L 103,52.7 L 103.5,51.3\"/><path d=\"M 111.3,26.1 L 111.8,24.7 L 110.8,23.6\"/><path d=\"M 92.9,4.2 L 91.9,3.2 L 90.4,3.5\"/><path d=\"M 64.7,9.3 L 63.3,9.6 L 62.8,11\"/></svg>",
+  "C=O": "<svg class=\"mol\" viewBox=\"0 0 38 14\" width=\"38\" height=\"14\" aria-hidden=\"true\"><path d=\"M 3.4,2.8 L 24.5,2.8\"/><path d=\"M 3.4,7.6 L 24.5,7.6\"/><text x=\"25.4\" y=\"12.7\" font-size=\"14\">O</text></svg>",
+  "C1COCCN1": "<svg class=\"mol\" viewBox=\"0 0 68 72\" width=\"68\" height=\"72\" aria-hidden=\"true\"><path d=\"M 62.3,33.9 L 47.6,8.6\"/><path d=\"M 47.6,8.6 L 24.3,8.6\"/><path d=\"M 13,17.8 L 3.7,33.9\"/><path d=\"M 3.7,33.9 L 18.4,59.3\"/><path d=\"M 18.4,59.3 L 41.7,59.3\"/><path d=\"M 51.1,53.4 L 62.3,33.9\"/><path d=\"M 61.6,32.7 L 62.3,33.9 L 61.7,34.9\"/><path d=\"M 48.4,9.8 L 47.6,8.6 L 46.5,8.6\"/><path d=\"M 4.2,33.1 L 3.7,33.9 L 4.5,35.2\"/><path d=\"M 17.6,58 L 18.4,59.3 L 19.5,59.3\"/><text x=\"13.4\" y=\"16.9\" font-size=\"16\">O</text><text x=\"42.7\" y=\"67.6\" font-size=\"16\">N</text><text x=\"54.1\" y=\"67.6\" font-size=\"16\">H</text></svg>",
+  "C=[N+]1CCOCC1": "<svg class=\"mol\" viewBox=\"0 0 104 57\" width=\"104\" height=\"57\" aria-hidden=\"true\"><path d=\"M 98.2,31 L 81.6,31\"/><path d=\"M 98.2,25.7 L 81.6,25.7\"/><path d=\"M 65.4,22.4 L 54.2,2.9\"/><path d=\"M 54.2,2.9 L 24.9,2.9\"/><path d=\"M 24.9,2.9 L 13.6,22.4\"/><path d=\"M 15.5,37.6 L 24.9,53.8\"/><path d=\"M 24.9,53.8 L 54.2,53.8\"/><path d=\"M 54.2,53.8 L 63.5,37.6\"/><path d=\"M 54.8,3.9 L 54.2,2.9 L 52.7,2.9\"/><path d=\"M 26.3,2.9 L 24.9,2.9 L 24.3,3.9\"/><path d=\"M 24.4,53 L 24.9,53.8 L 26.3,53.8\"/><path d=\"M 52.7,53.8 L 54.2,53.8 L 54.7,53\"/><text x=\"63.9\" y=\"36.7\" font-size=\"16\">N</text><text x=\"75.3\" y=\"30\" font-size=\"10\">+</text><text x=\"5.2\" y=\"36.7\" font-size=\"16\">O</text></svg>",
+  "CC(C)=O": "<svg class=\"mol\" viewBox=\"0 0 57 55\" width=\"57\" height=\"55\" aria-hidden=\"true\"><path d=\"M 2.9,51.7 L 28.4,37.1\"/><path d=\"M 28.4,37.1 L 53.8,51.8\"/><path d=\"M 31,38.6 L 31,17\"/><path d=\"M 25.7,38.6 L 25.7,17\"/><path d=\"M 27.1,37.8 L 28.4,37.1 L 29.6,37.8\"/><text x=\"23.4\" y=\"16.1\" font-size=\"16\">O</text></svg>",
+  "CC(=O)CCN1CCOCC1": "<svg class=\"mol\" viewBox=\"0 0 179 71\" width=\"179\" height=\"71\" aria-hidden=\"true\"><path d=\"M 10.7,9.6 L 30.7,30.6\"/><path d=\"M 28.6,28.4 L 21.7,51.7\"/><path d=\"M 33.6,29.9 L 26.7,53.2\"/><path d=\"M 30.7,30.6 L 58.8,23.8\"/><path d=\"M 58.8,23.8 L 78.8,44.8\"/><path d=\"M 78.8,44.8 L 101,39.5\"/><path d=\"M 112.8,44.3 L 126.9,59.1\"/><path d=\"M 126.9,59.1 L 155,52.3\"/><path d=\"M 155,52.3 L 160.5,33.7\"/><path d=\"M 157.7,18.7 L 143.3,3.6\"/><path d=\"M 143.3,3.6 L 115.1,10.3\"/><path d=\"M 115.1,10.3 L 108.7,32.2\"/><path d=\"M 29.7,29.5 L 30.7,30.6 L 32.1,30.2\"/><path d=\"M 57.4,24.2 L 58.8,23.8 L 59.8,24.9\"/><path d=\"M 77.8,43.8 L 78.8,44.8 L 79.9,44.6\"/><path d=\"M 126.1,58.3 L 126.9,59.1 L 128.3,58.7\"/><path d=\"M 153.6,52.7 L 155,52.3 L 155.3,51.4\"/><path d=\"M 144,4.3 L 143.3,3.6 L 141.9,3.9\"/><path d=\"M 116.6,10 L 115.1,10.3 L 114.8,11.4\"/><text x=\"17.5\" y=\"66.5\" font-size=\"16\">O</text><text x=\"102\" y=\"46.3\" font-size=\"16\">N</text><text x=\"158.3\" y=\"32.8\" font-size=\"16\">O</text></svg>",
+  "CCCC(=O)C(C)C": "<svg class=\"mol\" viewBox=\"0 0 142 90\" width=\"142\" height=\"90\" aria-hidden=\"true\"><path d=\"M 134.1,30 L 109.2,45.7\"/><path d=\"M 109.2,45.7 L 83.1,32\"/><path d=\"M 83.1,32 L 58.1,47.7\"/><path d=\"M 55.4,46.3 L 56.4,71.3\"/><path d=\"M 60.7,46.1 L 61.7,71.1\"/><path d=\"M 58.1,47.7 L 32,34\"/><path d=\"M 32,34 L 7.1,49.7\"/><path d=\"M 32,34 L 30.9,4.5\"/><path d=\"M 110.4,44.9 L 109.2,45.7 L 107.8,45\"/><path d=\"M 84.4,32.7 L 83.1,32 L 81.8,32.8\"/><path d=\"M 59.4,46.9 L 58.1,47.7 L 56.8,47\"/><text x=\"54.3\" y=\"85.5\" font-size=\"16\">O</text></svg>",
+  "CCCC(CC)C(=O)C(C)C": "<svg class=\"mol\" viewBox=\"0 0 150 90\" width=\"150\" height=\"90\" aria-hidden=\"true\"><path d=\"M 7.5,43.6 L 36.9,40.6\"/><path d=\"M 36.9,40.6 L 54.2,64.5\"/><path d=\"M 54.2,64.5 L 83.7,61.5\"/><path d=\"M 83.7,61.5 L 101,85.5\"/><path d=\"M 101,85.5 L 130.4,82.5\"/><path d=\"M 83.7,61.5 L 95.8,34.5\"/><path d=\"M 98.8,34.2 L 86.6,17.3\"/><path d=\"M 94.5,37.3 L 82.3,20.4\"/><path d=\"M 95.8,34.5 L 125.2,31.5\"/><path d=\"M 125.2,31.5 L 137.3,4.5\"/><path d=\"M 125.2,31.5 L 142.5,55.5\"/><path d=\"M 35.4,40.7 L 36.9,40.6 L 37.8,41.8\"/><path d=\"M 53.4,63.3 L 54.2,64.5 L 55.7,64.4\"/><path d=\"M 100.1,84.3 L 101,85.5 L 102.5,85.3\"/><path d=\"M 95.1,35.9 L 95.8,34.5 L 97.2,34.4\"/><text x=\"73.4\" y=\"18.9\" font-size=\"16\">O</text></svg>",
+  "CCC=C([O-])C(C)C": "<svg class=\"mol\" viewBox=\"0 0 142 90\" width=\"142\" height=\"90\" aria-hidden=\"true\"><path d=\"M 134.1,30 L 109.2,45.7\"/><path d=\"M 109.2,45.7 L 83.1,32\"/><path d=\"M 83.1,32 L 58.1,47.7\"/><path d=\"M 83.3,38.1 L 63.6,50.5\"/><path d=\"M 58.1,47.7 L 59,71.2\"/><path d=\"M 58.1,47.7 L 32,34\"/><path d=\"M 32,34 L 7.1,49.7\"/><path d=\"M 32,34 L 30.9,4.5\"/><path d=\"M 110.4,44.9 L 109.2,45.7 L 107.8,45\"/><path d=\"M 84.4,32.7 L 83.1,32 L 81.8,32.8\"/><text x=\"54.3\" y=\"85.5\" font-size=\"16\">O</text><text x=\"65.8\" y=\"78.8\" font-size=\"11\">-</text></svg>",
+  "O=C1CC(=O)C2C(CCC3C4CC(C(=O)O)CC4C(O)CC32)C1": "<svg class=\"mol\" viewBox=\"0 0 303 143\" width=\"303\" height=\"143\" aria-hidden=\"true\"><path d=\"M 26.3,96.3 L 50.5,90.9\"/><path d=\"M 27.5,101.5 L 51.7,96.1\"/><path d=\"M 49.6,93.8 L 58.4,65.8\"/><path d=\"M 58.4,65.8 L 87.1,59.4\"/><path d=\"M 89.1,61.6 L 95.5,41.4\"/><path d=\"M 84.1,60 L 90.4,39.8\"/><path d=\"M 87.1,59.4 L 106.9,81\"/><path d=\"M 106.9,81 L 98.2,109\"/><path d=\"M 98.2,109 L 118,130.7\"/><path d=\"M 118,130.7 L 146.7,124.3\"/><path d=\"M 146.7,124.3 L 155.5,96.2\"/><path d=\"M 155.5,96.2 L 184.2,89.8\"/><path d=\"M 184.2,89.8 L 208.1,106.9\"/><path d=\"M 208.1,106.9 L 231.7,89.4\"/><path d=\"M 231.7,89.4 L 259.7,98.2\"/><path d=\"M 260.4,101.1 L 277.2,85.7\"/><path d=\"M 256.8,97.2 L 273.6,81.8\"/><path d=\"M 259.7,98.2 L 264.8,120.9\"/><path d=\"M 231.7,89.4 L 222.3,61.5\"/><path d=\"M 222.3,61.5 L 193,61.8\"/><path d=\"M 193,61.8 L 173.1,40.2\"/><path d=\"M 173.1,40.2 L 179,21.4\"/><path d=\"M 173.1,40.2 L 144.4,46.6\"/><path d=\"M 144.4,46.6 L 135.6,74.6\"/><path d=\"M 98.2,109 L 69.5,115.4\"/><path d=\"M 69.5,115.4 L 49.6,93.8\"/><path d=\"M 135.6,74.6 L 106.9,81\"/><path d=\"M 135.6,74.6 L 155.5,96.2\"/><path d=\"M 193,61.8 L 184.2,89.8\"/><path d=\"M 50,92.4 L 49.6,93.8 L 50.6,94.9\"/><path d=\"M 58,67.2 L 58.4,65.8 L 59.8,65.5\"/><path d=\"M 85.6,59.7 L 87.1,59.4 L 88.1,60.5\"/><path d=\"M 117,129.6 L 118,130.7 L 119.5,130.4\"/><path d=\"M 145.3,124.6 L 146.7,124.3 L 147.1,122.9\"/><path d=\"M 206.9,106 L 208.1,106.9 L 209.3,106\"/><path d=\"M 258.3,97.7 L 259.7,98.2 L 260,99.3\"/><path d=\"M 222.8,62.9 L 222.3,61.5 L 220.9,61.5\"/><path d=\"M 145.8,46.3 L 144.4,46.6 L 144,48\"/><path d=\"M 70.9,115.1 L 69.5,115.4 L 68.5,114.4\"/><text x=\"15.9\" y=\"108.5\" font-size=\"16\">O</text><text x=\"90.9\" y=\"39.7\" font-size=\"16\">O</text><text x=\"276.4\" y=\"86.6\" font-size=\"16\">O</text><text x=\"261.1\" y=\"135.2\" font-size=\"16\">O</text><text x=\"272.6\" y=\"135.2\" font-size=\"16\">H</text><text x=\"176.9\" y=\"20.5\" font-size=\"16\">O</text><text x=\"188.4\" y=\"20.5\" font-size=\"16\">H</text></svg>",
+  "CCOC(=O)C(C)(C)C": "<svg class=\"mol\" viewBox=\"0 0 143 86\" width=\"143\" height=\"86\" aria-hidden=\"true\"><path d=\"M 135,24.8 L 110.4,40.9\"/><path d=\"M 110.4,40.9 L 90.2,30.7\"/><path d=\"M 78.3,31.6 L 59.7,43.7\"/><path d=\"M 57,42.3 L 58.3,67.2\"/><path d=\"M 62.2,42 L 63.6,66.9\"/><path d=\"M 59.7,43.7 L 33.5,30.5\"/><path d=\"M 33.5,30.5 L 20.3,56.6\"/><path d=\"M 33.5,30.5 L 46.8,4.3\"/><path d=\"M 33.5,30.5 L 7.3,17.2\"/><path d=\"M 111.6,40.1 L 110.4,40.9 L 109.4,40.4\"/><path d=\"M 60.6,43.1 L 59.7,43.7 L 58.4,43\"/><text x=\"79.3\" y=\"36\" font-size=\"16\">O</text><text x=\"56.3\" y=\"81.3\" font-size=\"16\">O</text></svg>",
+  "CCC(=O)OC(C)(C)C": "<svg class=\"mol\" viewBox=\"0 0 143 67\" width=\"143\" height=\"67\" aria-hidden=\"true\"><path d=\"M 134.5,37.2 L 109.3,52\"/><path d=\"M 109.3,52 L 83.9,37.6\"/><path d=\"M 86.5,39.1 L 86.4,17.6\"/><path d=\"M 81.2,39.1 L 81.1,17.6\"/><path d=\"M 83.9,37.6 L 64.6,48.9\"/><path d=\"M 52.7,49 L 33.2,37.9\"/><path d=\"M 33.2,37.9 L 18.8,63.4\"/><path d=\"M 33.2,37.9 L 47.7,12.5\"/><path d=\"M 33.2,37.9 L 7.8,23.5\"/><path d=\"M 110.6,51.3 L 109.3,52 L 108,51.3\"/><path d=\"M 85.1,38.3 L 83.9,37.6 L 82.9,38.1\"/><text x=\"78.7\" y=\"16.6\" font-size=\"16\">O</text><text x=\"53.7\" y=\"60.6\" font-size=\"16\">O</text></svg>",
+  "C#CC(C)C": "<svg class=\"mol\" viewBox=\"0 0 82 57\" width=\"82\" height=\"57\" aria-hidden=\"true\"><path d=\"M 77.1,28.3 L 47.9,28.3\"/><path d=\"M 77.1,33.6 L 47.9,33.6\"/><path d=\"M 77.1,23.1 L 47.9,23.1\"/><path d=\"M 47.9,28.3 L 18.7,28.3\"/><path d=\"M 18.7,28.3 L 4.1,53.6\"/><path d=\"M 18.7,28.3 L 4.1,3.1\"/><path d=\"M 49.4,28.3 L 47.9,28.3 L 46.4,28.3\"/></svg>",
+  "[Li][C]#CC(C)C": "<svg class=\"mol\" viewBox=\"0 0 127 57\" width=\"127\" height=\"57\" aria-hidden=\"true\"><path d=\"M 103.6,28.3 L 80.2,28.3\"/><path d=\"M 80.2,28.3 L 50.7,28.3\"/><path d=\"M 80.2,33.7 L 50.7,33.7\"/><path d=\"M 80.2,23 L 50.7,23\"/><path d=\"M 50.7,28.3 L 21.3,28.3\"/><path d=\"M 21.3,28.3 L 6.6,2.9\"/><path d=\"M 21.3,28.3 L 6.6,53.9\"/><path d=\"M 81.4,28.3 L 80.2,28.3 L 78.7,28.3\"/><path d=\"M 52.2,28.3 L 50.7,28.3 L 49.3,28.3\"/><text x=\"104.6\" y=\"36.7\" font-size=\"16\">L</text><text x=\"116.1\" y=\"36.7\" font-size=\"16\">i</text></svg>",
+  "CCI": "<svg class=\"mol\" viewBox=\"0 0 62 25\" width=\"62\" height=\"25\" aria-hidden=\"true\"><path d=\"M 3.9,15.3 L 28.2,1.2\"/><path d=\"M 28.2,1.2 L 46.8,12\"/><path d=\"M 27,2 L 28.2,1.2 L 29.1,1.8\"/><text x=\"47.8\" y=\"23.2\" font-size=\"15\">I</text></svg>",
+  "CCC#CC(C)C": "<svg class=\"mol\" viewBox=\"0 0 138 56\" width=\"138\" height=\"56\" aria-hidden=\"true\"><path d=\"M 130,18.5 L 112.2,41.5\"/><path d=\"M 112.2,41.5 L 83.3,37.6\"/><path d=\"M 83.3,37.6 L 54.5,33.7\"/><path d=\"M 82.6,42.8 L 53.8,38.9\"/><path d=\"M 84,32.4 L 55.2,28.5\"/><path d=\"M 54.5,33.7 L 25.6,29.8\"/><path d=\"M 25.6,29.8 L 7.8,52.8\"/><path d=\"M 25.6,29.8 L 14.6,2.8\"/><path d=\"M 113.1,40.4 L 112.2,41.5 L 110.8,41.3\"/><path d=\"M 84.8,37.8 L 83.3,37.6 L 81.9,37.4\"/><path d=\"M 55.9,33.9 L 54.5,33.7 L 53,33.5\"/></svg>",
+  "CC(C)CC=O": "<svg class=\"mol\" viewBox=\"0 0 117 53\" width=\"117\" height=\"53\" aria-hidden=\"true\"><path d=\"M 6.2,2.7 L 29.2,20.7\"/><path d=\"M 29.2,20.7 L 25.1,49.6\"/><path d=\"M 29.2,20.7 L 56.4,9.8\"/><path d=\"M 56.4,9.8 L 79.3,27.9\"/><path d=\"M 79.3,27.9 L 100.5,19.4\"/><path d=\"M 80.2,21.9 L 98.6,14.5\"/><path d=\"M 55,10.4 L 56.4,9.8 L 57.5,10.7\"/><path d=\"M 78.2,27 L 79.3,27.9 L 80.4,27.5\"/><text x=\"100.5\" y=\"22.8\" font-size=\"16\">O</text></svg>",
+  "CC(C)C#CC(O)CC(C)C": "<svg class=\"mol\" viewBox=\"0 0 192 82\" width=\"192\" height=\"82\" aria-hidden=\"true\"><path d=\"M 10.6,27.1 L 28.9,49.8\"/><path d=\"M 28.9,49.8 L 18.4,76.9\"/><path d=\"M 28.9,49.8 L 57.7,45.2\"/><path d=\"M 57.7,45.2 L 86.5,40.7\"/><path d=\"M 56.8,40.1 L 85.6,35.6\"/><path d=\"M 58.5,50.4 L 87.3,45.9\"/><path d=\"M 86.5,40.7 L 115.2,36.2\"/><path d=\"M 115.2,36.2 L 122.2,18.3\"/><path d=\"M 115.2,36.2 L 133.5,58.9\"/><path d=\"M 133.5,58.9 L 162.3,54.4\"/><path d=\"M 162.3,54.4 L 180.6,77.1\"/><path d=\"M 162.3,54.4 L 172.8,27.2\"/><path d=\"M 56.2,45.5 L 57.7,45.2 L 59.1,45\"/><path d=\"M 85,41 L 86.5,40.7 L 87.9,40.5\"/><path d=\"M 132.6,57.8 L 133.5,58.9 L 135,58.7\"/><text x=\"120.8\" y=\"17.3\" font-size=\"16\">O</text><text x=\"132.2\" y=\"17.3\" font-size=\"16\">H</text></svg>",
+  "CC(C)/C=C\\C(O)CC(C)C": "<svg class=\"mol\" viewBox=\"0 0 182 70\" width=\"182\" height=\"70\" aria-hidden=\"true\"><path d=\"M 172.1,22.5 L 143.7,30.2\"/><path d=\"M 143.7,30.2 L 122.8,9.4\"/><path d=\"M 143.7,30.2 L 136,58.6\"/><path d=\"M 136,58.6 L 107.6,66.2\"/><path d=\"M 131.7,54.3 L 109.2,60.3\"/><path d=\"M 107.6,66.2 L 86.8,45.4\"/><path d=\"M 86.8,45.4 L 91.9,26.3\"/><path d=\"M 86.8,45.4 L 58.4,53\"/><path d=\"M 58.4,53 L 37.5,32.2\"/><path d=\"M 37.5,32.2 L 9.1,39.8\"/><path d=\"M 37.5,32.2 L 45.2,3.8\"/><path d=\"M 136.4,57.2 L 136,58.6 L 134.6,59\"/><path d=\"M 109,65.8 L 107.6,66.2 L 106.6,65.2\"/><path d=\"M 59.8,52.6 L 58.4,53 L 57.3,52\"/><text x=\"89.4\" y=\"25.3\" font-size=\"16\">O</text><text x=\"100.9\" y=\"25.3\" font-size=\"16\">H</text></svg>",
+  "CCC(C)C": "<svg class=\"mol\" viewBox=\"0 0 85 49\" width=\"85\" height=\"49\" aria-hidden=\"true\"><path d=\"M 4.2,17.1 L 29.6,2.5\"/><path d=\"M 29.6,2.5 L 54.9,17.1\"/><path d=\"M 54.9,17.1 L 80.2,2.5\"/><path d=\"M 54.9,17.1 L 54.9,46.4\"/><path d=\"M 28.3,3.2 L 29.6,2.5 L 30.9,3.2\"/></svg>",
+  "CC(=O)NC(C)C": "<svg class=\"mol\" viewBox=\"0 0 114 80\" width=\"114\" height=\"80\" aria-hidden=\"true\"><path d=\"M 5.8,53 L 31.3,38.4\"/><path d=\"M 33.9,39.9 L 33.9,18.3\"/><path d=\"M 28.6,39.9 L 28.6,18.3\"/><path d=\"M 31.3,38.4 L 50.7,49.6\"/><path d=\"M 62.7,49.6 L 82.1,38.4\"/><path d=\"M 82.1,38.4 L 107.6,53\"/><path d=\"M 82.1,38.4 L 82.1,9\"/><path d=\"M 30,39.1 L 31.3,38.4 L 32.2,38.9\"/><text x=\"26.3\" y=\"17.3\" font-size=\"16\">O</text><text x=\"51.7\" y=\"61.4\" font-size=\"16\">N</text><text x=\"51.7\" y=\"76\" font-size=\"16\">H</text></svg>",
+  "CC(=O)C(C)(C)Cl": "<svg class=\"mol\" viewBox=\"0 0 102 70\" width=\"102\" height=\"70\" aria-hidden=\"true\"><path d=\"M 91.1,7.5 L 76.5,32.8\"/><path d=\"M 73.5,32.8 L 85.4,53.5\"/><path d=\"M 78,30.2 L 90,50.9\"/><path d=\"M 76.5,32.8 L 47.3,32.8\"/><path d=\"M 47.3,32.8 L 47.3,3.6\"/><path d=\"M 47.3,32.8 L 47.3,62\"/><path d=\"M 47.3,32.8 L 20.5,32.8\"/><path d=\"M 77.2,31.6 L 76.5,32.8 L 75.1,32.8\"/><text x=\"86.2\" y=\"66.4\" font-size=\"16\">O</text><text x=\"5.1\" y=\"41.1\" font-size=\"16\">C</text><text x=\"16.5\" y=\"41.1\" font-size=\"16\">l</text></svg>",
+  "O=C1CCCCC1": "<svg class=\"mol\" viewBox=\"0 0 104 57\" width=\"104\" height=\"57\" aria-hidden=\"true\"><path d=\"M 87.3,31 L 62.4,31\"/><path d=\"M 87.3,25.7 L 62.4,25.7\"/><path d=\"M 63.9,28.3 L 49.2,2.9\"/><path d=\"M 49.2,2.9 L 19.9,2.9\"/><path d=\"M 19.9,2.9 L 5.2,28.3\"/><path d=\"M 5.2,28.3 L 19.9,53.8\"/><path d=\"M 19.9,53.8 L 49.2,53.8\"/><path d=\"M 49.2,53.8 L 63.9,28.3\"/><path d=\"M 63.1,27.1 L 63.9,28.3 L 63.1,29.6\"/><path d=\"M 49.9,4.2 L 49.2,2.9 L 47.7,2.9\"/><path d=\"M 21.3,2.9 L 19.9,2.9 L 19.1,4.2\"/><path d=\"M 5.9,27.1 L 5.2,28.3 L 5.9,29.6\"/><path d=\"M 19.1,52.5 L 19.9,53.8 L 21.3,53.8\"/><path d=\"M 47.7,53.8 L 49.2,53.8 L 49.9,52.5\"/><text x=\"88.2\" y=\"36.7\" font-size=\"16\">O</text></svg>",
+  "O=C1C=CCCC1": "<svg class=\"mol\" viewBox=\"0 0 104 57\" width=\"104\" height=\"57\" aria-hidden=\"true\"><path d=\"M 87.3,31 L 62.4,31\"/><path d=\"M 87.3,25.7 L 62.4,25.7\"/><path d=\"M 63.9,28.3 L 49.2,2.9\"/><path d=\"M 49.2,2.9 L 19.9,2.9\"/><path d=\"M 46.2,8.2 L 22.9,8.2\"/><path d=\"M 19.9,2.9 L 5.2,28.3\"/><path d=\"M 5.2,28.3 L 19.9,53.8\"/><path d=\"M 19.9,53.8 L 49.2,53.8\"/><path d=\"M 49.2,53.8 L 63.9,28.3\"/><path d=\"M 63.1,27.1 L 63.9,28.3 L 63.1,29.6\"/><path d=\"M 49.9,4.2 L 49.2,2.9 L 47.7,2.9\"/><path d=\"M 21.3,2.9 L 19.9,2.9 L 19.1,4.2\"/><path d=\"M 5.9,27.1 L 5.2,28.3 L 5.9,29.6\"/><path d=\"M 19.1,52.5 L 19.9,53.8 L 21.3,53.8\"/><path d=\"M 47.7,53.8 L 49.2,53.8 L 49.9,52.5\"/><text x=\"88.2\" y=\"36.7\" font-size=\"16\">O</text></svg>",
+  "CNC": "<svg class=\"mol\" viewBox=\"0 0 57 38\" width=\"57\" height=\"38\" aria-hidden=\"true\"><path d=\"M 3.2,35.9 L 22.4,24.8\"/><path d=\"M 34.3,24.8 L 53.5,35.9\"/><text x=\"23.4\" y=\"29.6\" font-size=\"16\">N</text><text x=\"23.4\" y=\"15.1\" font-size=\"16\">H</text></svg>",
+  "CN(C)C1CCCC(=O)C1": "<svg class=\"mol\" viewBox=\"0 0 139 87\" width=\"139\" height=\"87\" aria-hidden=\"true\"><path d=\"M 118.2,75.9 L 113,56.9\"/><path d=\"M 116.4,41.7 L 131.2,26.9\"/><path d=\"M 104.6,46 L 82.3,40.1\"/><path d=\"M 82.3,40.1 L 74.6,11.9\"/><path d=\"M 74.6,11.9 L 46.3,4.4\"/><path d=\"M 46.3,4.4 L 25.7,25.1\"/><path d=\"M 25.7,25.1 L 33.3,53.3\"/><path d=\"M 32.5,50.4 L 16.7,66.3\"/><path d=\"M 36.3,54.1 L 20.5,70\"/><path d=\"M 33.3,53.3 L 61.6,60.8\"/><path d=\"M 61.6,60.8 L 82.3,40.1\"/><path d=\"M 75,13.3 L 74.6,11.9 L 73.2,11.5\"/><path d=\"M 47.8,4.7 L 46.3,4.4 L 45.3,5.4\"/><path d=\"M 26.7,24 L 25.7,25.1 L 26.1,26.5\"/><path d=\"M 33,51.9 L 33.3,53.3 L 34.8,53.7\"/><path d=\"M 60.2,60.5 L 61.6,60.8 L 62.6,59.8\"/><text x=\"105.6\" y=\"55.9\" font-size=\"16\">N</text><text x=\"7.7\" y=\"82.3\" font-size=\"16\">O</text></svg>",
+  "CC[N+](=O)[O-]": "<svg class=\"mol\" viewBox=\"0 0 96 64\" width=\"96\" height=\"64\" aria-hidden=\"true\"><path d=\"M 5.3,22.8 L 30.5,8.2\"/><path d=\"M 30.5,8.2 L 49.9,19.3\"/><path d=\"M 53.2,32 L 53.2,46\"/><path d=\"M 58.4,32 L 58.4,46\"/><path d=\"M 66,16.9 L 75.2,11.6\"/><path d=\"M 29.3,8.9 L 30.5,8.2 L 31.5,8.7\"/><text x=\"50.8\" y=\"31\" font-size=\"16\">N</text><text x=\"62.3\" y=\"24.4\" font-size=\"10\">+</text><text x=\"50.8\" y=\"60.2\" font-size=\"16\">O</text><text x=\"76.1\" y=\"16.4\" font-size=\"16\">O</text><text x=\"87.5\" y=\"9.8\" font-size=\"10\">-</text></svg>",
+  "CC(C1CCCC(=O)C1)[N+](=O)[O-]": "<svg class=\"mol\" viewBox=\"0 0 186 91\" width=\"186\" height=\"91\" aria-hidden=\"true\"><path d=\"M 119.6,85.5 L 115.9,56.4\"/><path d=\"M 115.9,56.4 L 88.8,45.1\"/><path d=\"M 88.8,45.1 L 85.1,16\"/><path d=\"M 85.1,16 L 58,4.6\"/><path d=\"M 58,4.6 L 34.6,22.4\"/><path d=\"M 34.6,22.4 L 38.4,51.5\"/><path d=\"M 38,48.5 L 19.3,62.6\"/><path d=\"M 41.2,52.7 L 22.5,66.8\"/><path d=\"M 38.4,51.5 L 65.4,62.8\"/><path d=\"M 115.9,56.4 L 133.3,43.2\"/><path d=\"M 141.1,32.4 L 139.3,18.5\"/><path d=\"M 135.8,33 L 134.1,19.2\"/><path d=\"M 145.5,41.3 L 160.3,47.5\"/><path d=\"M 65.4,62.8 L 88.8,45.1\"/><path d=\"M 85.3,17.4 L 85.1,16 L 83.7,15.4\"/><path d=\"M 59.4,5.2 L 58,4.6 L 56.8,5.5\"/><path d=\"M 35.8,21.5 L 34.6,22.4 L 34.8,23.8\"/><path d=\"M 38.2,50 L 38.4,51.5 L 39.7,52.1\"/><path d=\"M 64.1,62.3 L 65.4,62.8 L 66.6,62\"/><text x=\"10\" y=\"77.6\" font-size=\"16\">O</text><text x=\"134.2\" y=\"47\" font-size=\"16\">N</text><text x=\"145.7\" y=\"40.3\" font-size=\"10\">+</text><text x=\"130.5\" y=\"17.9\" font-size=\"16\">O</text><text x=\"161.3\" y=\"58.3\" font-size=\"16\">O</text><text x=\"172.8\" y=\"51.7\" font-size=\"10\">-</text></svg>",
+  "CCOC(=O)CC(=O)OCC": "<svg class=\"mol\" viewBox=\"0 0 228 64\" width=\"228\" height=\"64\" aria-hidden=\"true\"><path d=\"M 12.8,51.9 L 38.1,37.3\"/><path d=\"M 38.1,37.3 L 57.4,48.5\"/><path d=\"M 69.3,48.5 L 88.6,37.3\"/><path d=\"M 91.3,38.9 L 91.3,17.4\"/><path d=\"M 86,38.9 L 86,17.4\"/><path d=\"M 88.6,37.3 L 113.9,51.9\"/><path d=\"M 113.9,51.9 L 139.2,37.3\"/><path d=\"M 141.8,38.9 L 141.8,17.4\"/><path d=\"M 136.5,38.9 L 136.5,17.4\"/><path d=\"M 139.2,37.3 L 158.5,48.5\"/><path d=\"M 170.4,48.5 L 189.7,37.3\"/><path d=\"M 189.7,37.3 L 215,51.9\"/><path d=\"M 36.8,38.1 L 38.1,37.3 L 39.1,37.9\"/><path d=\"M 87.7,37.9 L 88.6,37.3 L 89.9,38.1\"/><path d=\"M 112.6,51.2 L 113.9,51.9 L 115.2,51.2\"/><path d=\"M 137.9,38.1 L 139.2,37.3 L 140.1,37.9\"/><path d=\"M 188.7,37.9 L 189.7,37.3 L 191,38.1\"/><text x=\"58.4\" y=\"60.2\" font-size=\"16\">O</text><text x=\"83.7\" y=\"16.4\" font-size=\"16\">O</text><text x=\"134.2\" y=\"16.4\" font-size=\"16\">O</text><text x=\"159.5\" y=\"60.2\" font-size=\"16\">O</text></svg>",
+  "CCOC(=O)C1(C(=O)OCC)CCCC1": "<svg class=\"mol\" viewBox=\"0 0 162 158\" width=\"162\" height=\"158\" aria-hidden=\"true\"><path d=\"M 153.1,76.8 L 132.6,55.7\"/><path d=\"M 132.6,55.7 L 110,61.4\"/><path d=\"M 98.3,56.9 L 83.6,41.7\"/><path d=\"M 85.7,43.9 L 91.5,23.5\"/><path d=\"M 80.6,42.5 L 86.4,22\"/><path d=\"M 83.6,41.7 L 55,48.9\"/><path d=\"M 55,48.9 L 65.1,76.6\"/><path d=\"M 63.2,78.9 L 87.7,83.2\"/><path d=\"M 64.1,73.7 L 88.6,78\"/><path d=\"M 65.1,76.6 L 51.3,93.2\"/><path d=\"M 49.7,108.5 L 56.4,126.8\"/><path d=\"M 56.4,126.8 L 37.5,149.4\"/><path d=\"M 55,48.9 L 50.9,19.8\"/><path d=\"M 50.9,19.8 L 21.9,14.7\"/><path d=\"M 21.9,14.7 L 8.1,40.7\"/><path d=\"M 8.1,40.7 L 28.6,61.9\"/><path d=\"M 28.6,61.9 L 55,48.9\"/><path d=\"M 133.6,56.7 L 132.6,55.7 L 131.5,56\"/><path d=\"M 84.3,42.5 L 83.6,41.7 L 82.1,42.1\"/><path d=\"M 64.6,75.2 L 65.1,76.6 L 64.5,77.4\"/><path d=\"M 56.1,125.9 L 56.4,126.8 L 55.5,127.9\"/><path d=\"M 51.1,21.2 L 50.9,19.8 L 49.4,19.5\"/><path d=\"M 23.3,15 L 21.9,14.7 L 21.2,16\"/><path d=\"M 8.8,39.4 L 8.1,40.7 L 9.1,41.8\"/><path d=\"M 27.6,60.8 L 28.6,61.9 L 29.9,61.2\"/><text x=\"99.1\" y=\"71.2\" font-size=\"16\">O</text><text x=\"86.6\" y=\"21.8\" font-size=\"16\">O</text><text x=\"89.1\" y=\"90\" font-size=\"16\">O</text><text x=\"41.3\" y=\"107.5\" font-size=\"16\">O</text></svg>",
+  "O=C(O)C1CCCC1": "<svg class=\"mol\" viewBox=\"0 0 117 72\" width=\"117\" height=\"72\" aria-hidden=\"true\"><path d=\"M 91.9,19.2 L 81.9,36.6\"/><path d=\"M 87.4,16.5 L 77.3,33.9\"/><path d=\"M 80.3,33.9 L 91.6,53.4\"/><path d=\"M 80.3,33.9 L 51.1,33.9\"/><path d=\"M 51.1,33.9 L 33.8,10.2\"/><path d=\"M 33.8,10.2 L 6,19.3\"/><path d=\"M 6,19.3 L 6,48.6\"/><path d=\"M 6,48.6 L 33.8,57.6\"/><path d=\"M 33.8,57.6 L 51.1,33.9\"/><path d=\"M 80.9,34.9 L 80.3,33.9 L 78.9,33.9\"/><path d=\"M 34.7,11.4 L 33.8,10.2 L 32.5,10.7\"/><path d=\"M 7.4,18.8 L 6,19.3 L 6,20.8\"/><path d=\"M 6,47.1 L 6,48.6 L 7.4,49\"/><path d=\"M 32.5,57.2 L 33.8,57.6 L 34.7,56.4\"/><text x=\"90\" y=\"16.9\" font-size=\"16\">O</text><text x=\"90\" y=\"67.6\" font-size=\"16\">O</text><text x=\"101.5\" y=\"67.6\" font-size=\"16\">H</text></svg>",
+  "CCNC": "<svg class=\"mol\" viewBox=\"0 0 87 45\" width=\"87\" height=\"45\" aria-hidden=\"true\"><path d=\"M 5.2,13.6 L 31.8,2.2\"/><path d=\"M 31.8,2.2 L 49,15.2\"/><path d=\"M 60.8,17.1 L 81.5,8.3\"/><path d=\"M 30.5,2.8 L 31.8,2.2 L 32.7,2.9\"/><text x=\"50\" y=\"27.8\" font-size=\"16\">N</text><text x=\"50\" y=\"42.3\" font-size=\"16\">H</text></svg>",
+  "O=Cc1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 122 63\" width=\"122\" height=\"63\" aria-hidden=\"true\"><path d=\"M 15.2,29 L 29.2,44.1\"/><path d=\"M 19.1,25.4 L 31,38.2\"/><path d=\"M 29.2,44.1 L 57.8,37.6\"/><path d=\"M 57.8,37.6 L 77.7,59.1\"/><path d=\"M 63.7,36.3 L 79.5,53.3\"/><path d=\"M 77.7,59.1 L 106.3,52.7\"/><path d=\"M 106.3,52.7 L 115,24.7\"/><path d=\"M 102.1,48.2 L 109,26\"/><path d=\"M 115,24.7 L 95.1,3.2\"/><path d=\"M 95.1,3.2 L 66.5,9.6\"/><path d=\"M 93.3,9 L 70.6,14.1\"/><path d=\"M 66.5,9.6 L 57.8,37.6\"/><path d=\"M 28.5,43.3 L 29.2,44.1 L 30.6,43.7\"/><path d=\"M 76.7,58.1 L 77.7,59.1 L 79.1,58.8\"/><path d=\"M 104.8,53 L 106.3,52.7 L 106.7,51.3\"/><path d=\"M 114.5,26.1 L 115,24.7 L 114,23.6\"/><path d=\"M 96.1,4.2 L 95.1,3.2 L 93.7,3.5\"/><path d=\"M 67.9,9.3 L 66.5,9.6 L 66,11\"/><text x=\"6.2\" y=\"29\" font-size=\"16\">O</text></svg>",
+  "CC[N+](C)=Cc1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 144 68\" width=\"144\" height=\"68\" aria-hidden=\"true\"><path d=\"M 9.2,3.4 L 34.2,18.6\"/><path d=\"M 34.2,18.6 L 33.6,42\"/><path d=\"M 27.5,51.2 L 7.8,62\"/><path d=\"M 39.4,51.6 L 58.5,63.2\"/><path d=\"M 42.2,47.1 L 58.6,57.1\"/><path d=\"M 58.5,63.2 L 84.2,49.1\"/><path d=\"M 84.2,49.1 L 109.2,64.4\"/><path d=\"M 89.5,46.2 L 109.4,58.3\"/><path d=\"M 109.2,64.4 L 134.9,50.4\"/><path d=\"M 134.9,50.4 L 135.6,21.1\"/><path d=\"M 129.7,47.2 L 130.3,24\"/><path d=\"M 135.6,21.1 L 110.6,5.8\"/><path d=\"M 110.6,5.8 L 84.9,19.9\"/><path d=\"M 110.5,11.9 L 90.1,23\"/><path d=\"M 84.9,19.9 L 84.2,49.1\"/><path d=\"M 32.9,17.9 L 34.2,18.6 L 34.2,19.8\"/><path d=\"M 57.5,62.6 L 58.5,63.2 L 59.8,62.5\"/><path d=\"M 108,63.6 L 109.2,64.4 L 110.5,63.7\"/><path d=\"M 133.6,51.1 L 134.9,50.4 L 135,48.9\"/><path d=\"M 135.6,22.6 L 135.6,21.1 L 134.4,20.3\"/><path d=\"M 111.9,6.6 L 110.6,5.8 L 109.3,6.5\"/><path d=\"M 86.2,19.2 L 84.9,19.9 L 84.9,21.3\"/><text x=\"28.5\" y=\"56.2\" font-size=\"16\">N</text><text x=\"40\" y=\"49.6\" font-size=\"10\">+</text></svg>",
+  "CCN(C)C(CC(C)=O)c1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 170 138\" width=\"170\" height=\"138\" aria-hidden=\"true\"><path d=\"M 63.7,130.9 L 76.5,104.4\"/><path d=\"M 76.5,104.4 L 66,88.8\"/><path d=\"M 54,80.4 L 30.6,82.2\"/><path d=\"M 62.9,74 L 72.8,53.5\"/><path d=\"M 72.8,53.5 L 56.3,29.1\"/><path d=\"M 56.3,29.1 L 26.9,31.3\"/><path d=\"M 26.9,31.3 L 10.3,6.9\"/><path d=\"M 25.1,28.7 L 14.6,50.7\"/><path d=\"M 29.9,31 L 19.3,53\"/><path d=\"M 72.8,53.5 L 102.2,51.3\"/><path d=\"M 102.2,51.3 L 118.8,75.7\"/><path d=\"M 108.3,50.9 L 121.4,70.2\"/><path d=\"M 118.8,75.7 L 148.1,73.5\"/><path d=\"M 148.1,73.5 L 161,47\"/><path d=\"M 144.7,68.5 L 154.9,47.5\"/><path d=\"M 161,47 L 144.4,22.6\"/><path d=\"M 144.4,22.6 L 115,24.8\"/><path d=\"M 141.7,28.2 L 118.5,29.9\"/><path d=\"M 115,24.8 L 102.2,51.3\"/><path d=\"M 75.9,105.7 L 76.5,104.4 L 76,103.6\"/><path d=\"M 57.1,30.3 L 56.3,29.1 L 54.8,29.2\"/><path d=\"M 28.3,31.2 L 26.9,31.3 L 26,30.1\"/><path d=\"M 117.9,74.5 L 118.8,75.7 L 120.2,75.6\"/><path d=\"M 146.7,73.6 L 148.1,73.5 L 148.8,72.2\"/><path d=\"M 160.3,48.3 L 161,47 L 160.1,45.8\"/><path d=\"M 145.2,23.9 L 144.4,22.6 L 142.9,22.8\"/><path d=\"M 116.5,24.7 L 115,24.8 L 114.4,26.1\"/><text x=\"55\" y=\"88.4\" font-size=\"16\">N</text><text x=\"9\" y=\"66.1\" font-size=\"16\">O</text></svg>",
+  "CCN(C)Cc1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 144 68\" width=\"144\" height=\"68\" aria-hidden=\"true\"><path d=\"M 9.2,3.4 L 34.2,18.6\"/><path d=\"M 34.2,18.6 L 33.6,42\"/><path d=\"M 27.5,51.2 L 7.8,62\"/><path d=\"M 39.4,51.6 L 58.5,63.2\"/><path d=\"M 58.5,63.2 L 84.2,49.1\"/><path d=\"M 84.2,49.1 L 109.2,64.4\"/><path d=\"M 89.5,46.2 L 109.4,58.3\"/><path d=\"M 109.2,64.4 L 134.9,50.4\"/><path d=\"M 134.9,50.4 L 135.6,21.1\"/><path d=\"M 129.7,47.2 L 130.3,24\"/><path d=\"M 135.6,21.1 L 110.6,5.8\"/><path d=\"M 110.6,5.8 L 84.9,19.9\"/><path d=\"M 110.5,11.9 L 90.1,23\"/><path d=\"M 84.9,19.9 L 84.2,49.1\"/><path d=\"M 32.9,17.9 L 34.2,18.6 L 34.2,19.8\"/><path d=\"M 57.5,62.6 L 58.5,63.2 L 59.8,62.5\"/><path d=\"M 108,63.6 L 109.2,64.4 L 110.5,63.7\"/><path d=\"M 133.6,51.1 L 134.9,50.4 L 135,48.9\"/><path d=\"M 135.6,22.6 L 135.6,21.1 L 134.4,20.3\"/><path d=\"M 111.9,6.6 L 110.6,5.8 L 109.3,6.5\"/><path d=\"M 86.2,19.2 L 84.9,19.9 L 84.9,21.3\"/><text x=\"28.5\" y=\"56.2\" font-size=\"16\">N</text></svg>",
+  "CCOC(=O)CCc1ccccc1C(C)C(=O)OCC": "<svg class=\"mol\" viewBox=\"0 0 227 197\" width=\"227\" height=\"197\" aria-hidden=\"true\"><path d=\"M 11.4,112.4 L 31.1,134.4\"/><path d=\"M 31.1,134.4 L 54.1,129.6\"/><path d=\"M 66.1,135 L 79.8,150.4\"/><path d=\"M 77.7,148.1 L 70,171.6\"/><path d=\"M 82.8,149.7 L 75.1,173.3\"/><path d=\"M 79.8,150.4 L 108.7,144.3\"/><path d=\"M 108.7,144.3 L 128.5,166.3\"/><path d=\"M 128.5,166.3 L 157.4,160.3\"/><path d=\"M 157.4,160.3 L 177.2,182.3\"/><path d=\"M 163.4,159 L 179.1,176.4\"/><path d=\"M 177.2,182.3 L 206.1,176.2\"/><path d=\"M 206.1,176.2 L 215.3,148.1\"/><path d=\"M 202,171.6 L 209.3,149.4\"/><path d=\"M 215.3,148.1 L 195.6,126.1\"/><path d=\"M 195.6,126.1 L 166.6,132.1\"/><path d=\"M 193.7,131.9 L 170.7,136.7\"/><path d=\"M 166.6,132.1 L 146.9,110.1\"/><path d=\"M 146.9,110.1 L 118,116.2\"/><path d=\"M 146.9,110.1 L 156.1,82\"/><path d=\"M 155.2,84.9 L 179.6,79.8\"/><path d=\"M 154.1,79.7 L 178.5,74.6\"/><path d=\"M 156.1,82 L 142.4,66.7\"/><path d=\"M 138.3,54 L 145.6,31.9\"/><path d=\"M 145.6,31.9 L 125.9,9.9\"/><path d=\"M 166.6,132.1 L 157.4,160.3\"/><path d=\"M 30.1,133.3 L 31.1,134.4 L 32.3,134.2\"/><path d=\"M 79.1,149.6 L 79.8,150.4 L 81.2,150.1\"/><path d=\"M 107.3,144.6 L 108.7,144.3 L 109.7,145.4\"/><path d=\"M 127.5,165.2 L 128.5,166.3 L 129.9,166\"/><path d=\"M 176.2,181.2 L 177.2,182.3 L 178.6,182\"/><path d=\"M 204.6,176.5 L 206.1,176.2 L 206.6,174.8\"/><path d=\"M 214.8,149.5 L 215.3,148.1 L 214.3,147\"/><path d=\"M 196.6,127.2 L 195.6,126.1 L 194.1,126.4\"/><path d=\"M 155.7,83.4 L 156.1,82 L 155.4,81.2\"/><path d=\"M 145.2,33 L 145.6,31.9 L 144.6,30.8\"/><text x=\"55\" y=\"136.7\" font-size=\"16\">O</text><text x=\"65.6\" y=\"186.8\" font-size=\"16\">O</text><text x=\"180\" y=\"84.3\" font-size=\"16\">O</text><text x=\"131.4\" y=\"68.4\" font-size=\"16\">O</text></svg>",
+  "CCOC(=O)C1Cc2ccccc2C(C)C1=O": "<svg class=\"mol\" viewBox=\"0 0 230 128\" width=\"230\" height=\"128\" aria-hidden=\"true\"><path d=\"M 11.8,55.4 L 34.2,74.6\"/><path d=\"M 34.2,74.6 L 56.1,66.9\"/><path d=\"M 68,70 L 84.5,84\"/><path d=\"M 82.1,82 L 77.5,106.6\"/><path d=\"M 87.3,83 L 82.8,107.5\"/><path d=\"M 84.5,84 L 112.3,74.2\"/><path d=\"M 112.3,74.2 L 134.7,93.4\"/><path d=\"M 134.7,93.4 L 162.5,83.6\"/><path d=\"M 162.5,83.6 L 184.9,102.8\"/><path d=\"M 168.3,81.6 L 186.1,96.8\"/><path d=\"M 184.9,102.8 L 212.8,93\"/><path d=\"M 212.8,93 L 218.2,64\"/><path d=\"M 208.1,89 L 212.4,66\"/><path d=\"M 218.2,64 L 195.8,44.8\"/><path d=\"M 195.8,44.8 L 168,54.6\"/><path d=\"M 194.7,50.8 L 172.6,58.6\"/><path d=\"M 168,54.6 L 145.5,35.4\"/><path d=\"M 145.5,35.4 L 151,6.4\"/><path d=\"M 145.5,35.4 L 117.7,45.2\"/><path d=\"M 120.6,44.2 L 103,29.1\"/><path d=\"M 117.1,48.2 L 99.6,33.2\"/><path d=\"M 117.7,45.2 L 112.3,74.2\"/><path d=\"M 168,54.6 L 162.5,83.6\"/><path d=\"M 33.1,73.7 L 34.2,74.6 L 35.3,74.2\"/><path d=\"M 83.6,83.3 L 84.5,84 L 85.8,83.5\"/><path d=\"M 133.6,92.5 L 134.7,93.4 L 136.1,92.9\"/><path d=\"M 183.8,101.9 L 184.9,102.8 L 186.3,102.3\"/><path d=\"M 211.4,93.5 L 212.8,93 L 213,91.6\"/><path d=\"M 217.9,65.5 L 218.2,64 L 217.1,63.1\"/><path d=\"M 196.9,45.8 L 195.8,44.8 L 194.4,45.3\"/><path d=\"M 119.1,44.7 L 117.7,45.2 L 117.4,46.7\"/><text x=\"57\" y=\"73.2\" font-size=\"16\">O</text><text x=\"74\" y=\"121.4\" font-size=\"16\">O</text><text x=\"90.3\" y=\"34.4\" font-size=\"16\">O</text></svg>",
+  "C[C@]12C=CC(=O)C(C=O)[C@@H]1CC=CC2": "<svg class=\"mol\" viewBox=\"0 0 155 91\" width=\"155\" height=\"91\" aria-hidden=\"true\"><path class=f d=\"M 50.3,57.1 L 36,82.8 L 31.7,79.9 Z\"/><path d=\"M 50.3,57.1 L 63,83.4\"/><path d=\"M 63,83.4 L 92.1,85.6\"/><path d=\"M 66.3,78.5 L 89.6,80.2\"/><path d=\"M 92.1,85.6 L 108.5,61.4\"/><path d=\"M 106.9,63.8 L 131.6,65.6\"/><path d=\"M 107.3,58.7 L 132,60.5\"/><path d=\"M 108.5,61.4 L 95.8,35.1\"/><path d=\"M 95.8,35.1 L 112.2,10.9\"/><path d=\"M 112.2,10.9 L 135.4,12.6\"/><path d=\"M 114.8,16.2 L 135.1,17.7\"/><path d=\"M 95.8,35.1 L 66.7,33\"/><path d=\"M 66.7,33 L 53.9,6.7\"/><path d=\"M 53.9,6.7 L 24.8,4.5\"/><path d=\"M 24.8,4.5 L 8.4,28.7\"/><path d=\"M 27.4,9.9 L 14.3,29.2\"/><path d=\"M 8.4,28.7 L 21.1,55\"/><path d=\"M 66.7,33 L 50.3,57.1\"/><path d=\"M 21.1,55 L 50.3,57.1\"/><path d=\"M 63.5,33.4 L 63.6,32.1\"/><path d=\"M 60.3,33.8 L 60.5,31.2\"/><path d=\"M 57.1,34.2 L 57.4,30.3\"/><path d=\"M 53.9,34.6 L 54.3,29.5\"/><path d=\"M 62.4,82.1 L 63,83.4 L 64.5,83.5\"/><path d=\"M 90.7,85.4 L 92.1,85.6 L 93,84.3\"/><path d=\"M 107.7,62.6 L 108.5,61.4 L 107.9,60.1\"/><path d=\"M 111.4,12.1 L 112.2,10.9 L 113.4,11\"/><path d=\"M 54.6,8 L 53.9,6.7 L 52.5,6.6\"/><path d=\"M 26.2,4.7 L 24.8,4.5 L 24,5.8\"/><path d=\"M 9.2,27.5 L 8.4,28.7 L 9,30\"/><path d=\"M 20.5,53.7 L 21.1,55 L 22.6,55.1\"/><text x=\"132.7\" y=\"71.8\" font-size=\"16\">O</text><text x=\"136.2\" y=\"23.8\" font-size=\"16\">O</text><text x=\"42.3\" y=\"39.8\" font-size=\"16\">H</text></svg>",
+  "C=CC(=O)CC": "<svg class=\"mol\" viewBox=\"0 0 114 58\" width=\"114\" height=\"58\" aria-hidden=\"true\"><path d=\"M 6.2,17.5 L 31.4,2.9\"/><path d=\"M 8.8,22 L 31.4,9\"/><path d=\"M 31.4,2.9 L 56.7,17.5\"/><path d=\"M 54.1,16 L 54.1,40.7\"/><path d=\"M 59.3,16 L 59.3,40.7\"/><path d=\"M 56.7,17.5 L 82,2.9\"/><path d=\"M 82,2.9 L 107.2,17.5\"/><path d=\"M 30.2,3.6 L 31.4,2.9 L 32.7,3.6\"/><path d=\"M 55.4,16.8 L 56.7,17.5 L 58,16.8\"/><path d=\"M 80.7,3.6 L 82,2.9 L 83.2,3.6\"/><text x=\"51.7\" y=\"54.9\" font-size=\"16\">O</text></svg>",
+  "CC1=C2C=C[C@]3(C)CC=CC[C@H]3C2(C=O)CCC1=O": "<svg class=\"mol\" viewBox=\"0 0 203 119\" width=\"203\" height=\"119\" aria-hidden=\"true\"><path d=\"M 45.1,112.5 L 59.6,86.8\"/><path d=\"M 59.6,86.8 L 89.1,86.5\"/><path d=\"M 62.6,81.5 L 86.1,81.3\"/><path d=\"M 89.1,86.5 L 104.1,112\"/><path d=\"M 104.1,112 L 133.6,111.7\"/><path d=\"M 107.1,106.7 L 130.5,106.5\"/><path d=\"M 133.6,111.7 L 148.1,86.1\"/><path d=\"M 149.8,88.5 L 149.4,88.7\"/><path d=\"M 151.6,90.9 L 150.7,91.4\"/><path d=\"M 153.3,93.3 L 151.9,94.1\"/><path d=\"M 155,95.7 L 153.2,96.8\"/><path d=\"M 156.7,98.1 L 154.5,99.4\"/><path d=\"M 158.4,100.5 L 155.7,102.1\"/><path d=\"M 160.2,102.9 L 157,104.8\"/><path d=\"M 161.9,105.3 L 158.3,107.5\"/><path d=\"M 163.6,107.7 L 159.6,110.1\"/><path d=\"M 165.3,110.1 L 160.8,112.8\"/><path d=\"M 148.1,86.1 L 177.6,85.8\"/><path d=\"M 177.6,85.8 L 192.2,60.1\"/><path d=\"M 192.2,60.1 L 177.2,34.7\"/><path d=\"M 186.1,60.2 L 174.2,40\"/><path d=\"M 177.2,34.7 L 147.7,35\"/><path d=\"M 147.7,35 L 133.2,60.6\"/><path d=\"M 133.2,60.6 L 103.7,60.9\"/><path d=\"M 103.7,60.9 L 118.2,35.2\"/><path d=\"M 118.2,35.2 L 108.7,19.1\"/><path d=\"M 112.2,35.3 L 104.2,21.8\"/><path d=\"M 103.7,60.9 L 88.7,35.5\"/><path d=\"M 88.7,35.5 L 59.2,35.7\"/><path d=\"M 59.2,35.7 L 44.7,61.4\"/><path d=\"M 46.1,58.8 L 21.1,59\"/><path d=\"M 46.2,64 L 21.2,64.2\"/><path d=\"M 44.7,61.4 L 59.6,86.8\"/><path d=\"M 103.7,60.9 L 89.1,86.5\"/><path d=\"M 133.2,60.6 L 148.1,86.1\"/><path class=f d=\"M 133.2,60.6 L 127,55.3 L 131.5,52.6 Z\"/><path d=\"M 103.3,110.7 L 104.1,112 L 105.6,112\"/><path d=\"M 132.1,111.7 L 133.6,111.7 L 134.3,110.4\"/><path d=\"M 176.1,85.8 L 177.6,85.8 L 178.3,84.5\"/><path d=\"M 191.4,61.4 L 192.2,60.1 L 191.4,58.9\"/><path d=\"M 177.9,36 L 177.2,34.7 L 175.7,34.7\"/><path d=\"M 149.2,34.9 L 147.7,35 L 147,36.2\"/><path d=\"M 117.5,36.5 L 118.2,35.2 L 117.7,34.4\"/><path d=\"M 89.4,36.7 L 88.7,35.5 L 87.2,35.5\"/><path d=\"M 60.7,35.7 L 59.2,35.7 L 58.5,37\"/><path d=\"M 45.4,60.1 L 44.7,61.4 L 45.4,62.6\"/><text x=\"96\" y=\"19.5\" font-size=\"16\">O</text><text x=\"10.1\" y=\"70\" font-size=\"16\">O</text><text x=\"118.2\" y=\"52\" font-size=\"16\">H</text></svg>",
+  "Brc1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 111 57\" width=\"111\" height=\"57\" aria-hidden=\"true\"><path d=\"M 87.2,28.3 L 63.9,28.3\"/><path d=\"M 63.9,28.3 L 49.3,3.1\"/><path d=\"M 57.9,28.3 L 46.3,8.3\"/><path d=\"M 49.3,3.1 L 20.1,3.1\"/><path d=\"M 20.1,3.1 L 5.6,28.3\"/><path d=\"M 23.2,8.3 L 11.6,28.3\"/><path d=\"M 5.6,28.3 L 20.1,53.6\"/><path d=\"M 20.1,53.6 L 49.3,53.6\"/><path d=\"M 23.2,48.4 L 46.3,48.4\"/><path d=\"M 49.3,53.6 L 63.9,28.3\"/><path d=\"M 50.1,4.3 L 49.3,3.1 L 47.9,3.1\"/><path d=\"M 21.6,3.1 L 20.1,3.1 L 19.4,4.3\"/><path d=\"M 6.3,27.1 L 5.6,28.3 L 6.3,29.6\"/><path d=\"M 19.4,52.4 L 20.1,53.6 L 21.6,53.6\"/><path d=\"M 47.9,53.6 L 49.3,53.6 L 50.1,52.4\"/><text x=\"88.2\" y=\"36.6\" font-size=\"16\">B</text><text x=\"99.6\" y=\"36.6\" font-size=\"16\">r</text></svg>",
+  "[Li][c]1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 110 57\" width=\"110\" height=\"57\" aria-hidden=\"true\"><path d=\"M 87.9,28.3 L 64.5,28.3\"/><path d=\"M 64.5,28.3 L 49.7,2.9\"/><path d=\"M 58.4,28.3 L 46.7,8.2\"/><path d=\"M 49.7,2.9 L 20.3,2.9\"/><path d=\"M 20.3,2.9 L 5.6,28.3\"/><path d=\"M 23.4,8.2 L 11.7,28.3\"/><path d=\"M 5.6,28.3 L 20.3,53.8\"/><path d=\"M 20.3,53.8 L 49.7,53.9\"/><path d=\"M 23.4,48.5 L 46.7,48.5\"/><path d=\"M 49.7,53.9 L 64.5,28.3\"/><path d=\"M 50.5,4.1 L 49.7,2.9 L 48.3,2.9\"/><path d=\"M 21.8,2.9 L 20.3,2.9 L 19.6,4.1\"/><path d=\"M 6.3,27.1 L 5.6,28.3 L 6.3,29.6\"/><path d=\"M 19.6,52.6 L 20.3,53.8 L 21.8,53.8\"/><path d=\"M 48.3,53.9 L 49.7,53.9 L 50.5,52.6\"/><text x=\"88.9\" y=\"36.7\" font-size=\"16\">L</text><text x=\"100.4\" y=\"36.7\" font-size=\"16\">i</text></svg>",
+  "O=C(O)c1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 133 72\" width=\"133\" height=\"72\" aria-hidden=\"true\"><path d=\"M 106.5,19.2 L 96.4,36.6\"/><path d=\"M 101.9,16.5 L 91.9,33.9\"/><path d=\"M 94.9,33.9 L 106.1,53.4\"/><path d=\"M 94.9,33.9 L 65.6,33.9\"/><path d=\"M 65.6,33.9 L 51,8.6\"/><path d=\"M 59.5,33.9 L 47.9,13.8\"/><path d=\"M 51,8.6 L 21.7,8.6\"/><path d=\"M 21.7,8.6 L 7,33.9\"/><path d=\"M 24.7,13.8 L 13.1,33.9\"/><path d=\"M 7,33.9 L 21.7,59.3\"/><path d=\"M 21.7,59.3 L 51,59.3\"/><path d=\"M 24.7,54 L 47.9,54\"/><path d=\"M 51,59.3 L 65.6,33.9\"/><path d=\"M 95.5,34.9 L 94.9,33.9 L 93.4,33.9\"/><path d=\"M 51.7,9.8 L 51,8.6 L 49.5,8.6\"/><path d=\"M 23.2,8.6 L 21.7,8.6 L 21,9.8\"/><path d=\"M 7.8,32.7 L 7,33.9 L 7.8,35.2\"/><path d=\"M 21,58 L 21.7,59.3 L 23.2,59.3\"/><path d=\"M 49.5,59.3 L 51,59.3 L 51.7,58\"/><text x=\"104.6\" y=\"16.9\" font-size=\"16\">O</text><text x=\"104.6\" y=\"67.6\" font-size=\"16\">O</text><text x=\"116\" y=\"67.6\" font-size=\"16\">H</text></svg>",
+  "CCC1CCCCC(=O)N1": "<svg class=\"mol\" viewBox=\"0 0 121 111\" width=\"121\" height=\"111\" aria-hidden=\"true\"><path d=\"M 6.2,46.6 L 20.8,71.9\"/><path d=\"M 20.8,71.9 L 50,71.8\"/><path d=\"M 50,71.8 L 62.7,98.1\"/><path d=\"M 62.7,98.1 L 91.2,104.5\"/><path d=\"M 91.2,104.5 L 113.9,86.3\"/><path d=\"M 113.9,86.3 L 113.9,57.1\"/><path d=\"M 113.9,57.1 L 91,39\"/><path d=\"M 93.3,40.8 L 98,20.3\"/><path d=\"M 88.2,39.6 L 92.8,19.2\"/><path d=\"M 91,39 L 68.5,44.2\"/><path d=\"M 58.2,54.7 L 50,71.8\"/><path d=\"M 20.1,70.6 L 20.8,71.9 L 22.3,71.9\"/><path d=\"M 62.1,96.8 L 62.7,98.1 L 64.1,98.4\"/><path d=\"M 89.7,104.2 L 91.2,104.5 L 92.3,103.6\"/><path d=\"M 112.8,87.2 L 113.9,86.3 L 113.9,84.9\"/><path d=\"M 113.9,58.6 L 113.9,57.1 L 112.7,56.2\"/><path d=\"M 92.2,39.9 L 91,39 L 89.9,39.2\"/><text x=\"92.5\" y=\"18.8\" font-size=\"16\">O</text><text x=\"46.2\" y=\"53.8\" font-size=\"16\">H</text><text x=\"57.6\" y=\"53.8\" font-size=\"16\">N</text></svg>",
+  "CCC1(Cl)CCCCC1=O": "<svg class=\"mol\" viewBox=\"0 0 122 96\" width=\"122\" height=\"96\" aria-hidden=\"true\"><path d=\"M 115.1,23.6 L 87.7,13\"/><path d=\"M 87.7,13 L 64.8,31.4\"/><path d=\"M 64.8,31.4 L 81,45.5\"/><path d=\"M 64.8,31.4 L 50.7,5.6\"/><path d=\"M 50.7,5.6 L 21.3,5\"/><path d=\"M 21.3,5 L 6.1,30.2\"/><path d=\"M 6.1,30.2 L 20.2,55.9\"/><path d=\"M 20.2,55.9 L 49.6,56.5\"/><path d=\"M 46.6,56.4 L 58.2,77.6\"/><path d=\"M 51.2,53.9 L 62.8,75\"/><path d=\"M 49.6,56.5 L 64.8,31.4\"/><path d=\"M 89.1,13.5 L 87.7,13 L 86.6,13.9\"/><path d=\"M 51.4,6.9 L 50.7,5.6 L 49.2,5.6\"/><path d=\"M 22.8,5.1 L 21.3,5 L 20.6,6.3\"/><path d=\"M 6.9,28.9 L 6.1,30.2 L 6.8,31.4\"/><path d=\"M 19.5,54.6 L 20.2,55.9 L 21.7,55.9\"/><path d=\"M 48.1,56.5 L 49.6,56.5 L 50.4,55.3\"/><text x=\"81.9\" y=\"59.1\" font-size=\"16\">C</text><text x=\"93.4\" y=\"59.1\" font-size=\"16\">l</text><text x=\"58.8\" y=\"90.6\" font-size=\"16\">O</text></svg>",
+  "O=CCCCCC=O": "<svg class=\"mol\" viewBox=\"0 0 208 31\" width=\"208\" height=\"31\" aria-hidden=\"true\"><path d=\"M 185.1,15 L 165.7,4.5\"/><path d=\"M 182.6,19.6 L 165.9,10.5\"/><path d=\"M 165.7,4.5 L 141.3,19.5\"/><path d=\"M 141.3,19.5 L 116.1,5.9\"/><path d=\"M 116.1,5.9 L 91.7,20.9\"/><path d=\"M 91.7,20.9 L 66.5,7.3\"/><path d=\"M 66.5,7.3 L 42.1,22.3\"/><path d=\"M 42.1,22.3 L 22.7,11.8\"/><path d=\"M 41.9,16.4 L 25.2,7.3\"/><path d=\"M 166.7,5.1 L 165.7,4.5 L 164.5,5.3\"/><path d=\"M 142.5,18.8 L 141.3,19.5 L 140,18.9\"/><path d=\"M 117.4,6.6 L 116.1,5.9 L 114.9,6.7\"/><path d=\"M 92.9,20.2 L 91.7,20.9 L 90.4,20.3\"/><path d=\"M 67.8,8 L 66.5,7.3 L 65.3,8.1\"/><path d=\"M 43.3,21.6 L 42.1,22.3 L 41.1,21.8\"/><text x=\"184.8\" y=\"28.5\" font-size=\"16\">O</text><text x=\"13.2\" y=\"14.5\" font-size=\"16\">O</text></svg>",
+  "O=CC1=CCCC1": "<svg class=\"mol\" viewBox=\"0 0 111 51\" width=\"111\" height=\"51\" aria-hidden=\"true\"><path d=\"M 15.4,21.3 L 29.5,35.9\"/><path d=\"M 19.2,17.7 L 31.1,30.2\"/><path d=\"M 29.5,35.9 L 57.3,29.1\"/><path d=\"M 57.3,29.1 L 79.2,47.5\"/><path d=\"M 63.5,27.6 L 79.6,41.2\"/><path d=\"M 79.2,47.5 L 103.5,32.4\"/><path d=\"M 103.5,32.4 L 96.6,4.6\"/><path d=\"M 96.6,4.6 L 68.1,2.6\"/><path d=\"M 68.1,2.6 L 57.3,29.1\"/><path d=\"M 28.8,35.2 L 29.5,35.9 L 30.8,35.6\"/><path d=\"M 78.1,46.6 L 79.2,47.5 L 80.4,46.8\"/><path d=\"M 102.3,33.2 L 103.5,32.4 L 103.1,31.1\"/><path d=\"M 97,6 L 96.6,4.6 L 95.2,4.5\"/><path d=\"M 69.5,2.7 L 68.1,2.6 L 67.5,3.9\"/><text x=\"6.6\" y=\"21.6\" font-size=\"16\">O</text></svg>",
+  "N#CC(O)C1=CCCC1": "<svg class=\"mol\" viewBox=\"0 0 139 91\" width=\"139\" height=\"91\" aria-hidden=\"true\"><path d=\"M 18.6,14.9 L 34.4,29.1\"/><path d=\"M 22.1,11 L 37.9,25.2\"/><path d=\"M 15.1,18.8 L 30.8,33\"/><path d=\"M 34.4,29.1 L 56.1,48.7\"/><path d=\"M 56.1,48.7 L 51.3,71.3\"/><path d=\"M 56.1,48.7 L 83.9,39.6\"/><path d=\"M 83.9,39.6 L 107.6,56.8\"/><path d=\"M 90.1,37.6 L 107.6,50.3\"/><path d=\"M 107.6,56.8 L 131.2,39.6\"/><path d=\"M 131.2,39.6 L 122.2,11.8\"/><path d=\"M 122.2,11.8 L 93,11.8\"/><path d=\"M 93,11.8 L 83.9,39.6\"/><path d=\"M 33.6,28.4 L 34.4,29.1 L 35.5,30.1\"/><path d=\"M 106.4,56 L 107.6,56.8 L 108.8,56\"/><path d=\"M 130,40.5 L 131.2,39.6 L 130.8,38.2\"/><path d=\"M 122.6,13.2 L 122.2,11.8 L 120.7,11.8\"/><path d=\"M 94.4,11.8 L 93,11.8 L 92.5,13.2\"/><text x=\"7.7\" y=\"17.8\" font-size=\"16\">N</text><text x=\"45\" y=\"85.5\" font-size=\"16\">O</text><text x=\"56.5\" y=\"85.5\" font-size=\"16\">H</text></svg>",
+  "N#CC1CCCC1C=O": "<svg class=\"mol\" viewBox=\"0 0 138 100\" width=\"138\" height=\"100\" aria-hidden=\"true\"><path d=\"M 119.9,69.9 L 101,57.8\"/><path d=\"M 117,74.4 L 98.1,62.3\"/><path d=\"M 122.7,65.4 L 103.8,53.3\"/><path d=\"M 101,57.8 L 76.1,41.9\"/><path d=\"M 76.1,41.9 L 74.3,12.4\"/><path d=\"M 74.3,12.4 L 45.7,5\"/><path d=\"M 45.7,5 L 29.8,29.9\"/><path d=\"M 29.8,29.9 L 48.6,52.7\"/><path d=\"M 48.6,52.7 L 41.1,81.3\"/><path d=\"M 41.1,81.3 L 18.6,87.5\"/><path d=\"M 36.7,77 L 17.2,82.4\"/><path d=\"M 48.6,52.7 L 76.1,41.9\"/><path d=\"M 101.9,58.4 L 101,57.8 L 99.7,57\"/><path d=\"M 74.4,13.9 L 74.3,12.4 L 72.9,12.1\"/><path d=\"M 47.1,5.4 L 45.7,5 L 44.9,6.2\"/><path d=\"M 30.6,28.7 L 29.8,29.9 L 30.7,31\"/><path d=\"M 41.5,79.9 L 41.1,81.3 L 40,81.6\"/><text x=\"120.8\" y=\"82.1\" font-size=\"16\">N</text><text x=\"6.9\" y=\"95\" font-size=\"16\">O</text></svg>",
+  "CCOC(=O)CCc1ccccc1C(=O)OCC": "<svg class=\"mol\" viewBox=\"0 0 229 178\" width=\"229\" height=\"178\" aria-hidden=\"true\"><path d=\"M 11.6,99.2 L 32.9,119.6\"/><path d=\"M 32.9,119.6 L 55.2,113.1\"/><path d=\"M 67.2,117.1 L 82.5,131.8\"/><path d=\"M 80.3,129.7 L 74.4,153.9\"/><path d=\"M 85.5,131 L 79.5,155.2\"/><path d=\"M 82.5,131.8 L 110.9,123.6\"/><path d=\"M 110.9,123.6 L 132.2,144.1\"/><path d=\"M 132.2,144.1 L 160.6,135.9\"/><path d=\"M 160.6,135.9 L 181.9,156.3\"/><path d=\"M 166.5,134.1 L 183.4,150.4\"/><path d=\"M 181.9,156.3 L 210.3,148.1\"/><path d=\"M 210.3,148.1 L 217.3,119.4\"/><path d=\"M 205.8,143.8 L 211.4,121.1\"/><path d=\"M 217.3,119.4 L 196,99\"/><path d=\"M 196,99 L 167.7,107.2\"/><path d=\"M 194.6,104.9 L 172.1,111.4\"/><path d=\"M 167.7,107.2 L 146.4,86.7\"/><path d=\"M 147.1,83.7 L 123.2,90.7\"/><path d=\"M 148.6,88.8 L 124.7,95.8\"/><path d=\"M 146.4,86.7 L 151.1,67.4\"/><path d=\"M 147.4,52.3 L 132.1,37.6\"/><path d=\"M 132.1,37.6 L 139.2,8.9\"/><path d=\"M 167.7,107.2 L 160.6,135.9\"/><path d=\"M 31.8,118.6 L 32.9,119.6 L 34,119.3\"/><path d=\"M 81.8,131.1 L 82.5,131.8 L 84,131.4\"/><path d=\"M 109.5,124 L 110.9,123.6 L 112,124.6\"/><path d=\"M 131.2,143.1 L 132.2,144.1 L 133.6,143.7\"/><path d=\"M 180.8,155.3 L 181.9,156.3 L 183.3,155.9\"/><path d=\"M 208.9,148.5 L 210.3,148.1 L 210.6,146.7\"/><path d=\"M 217,120.8 L 217.3,119.4 L 216.3,118.4\"/><path d=\"M 197.1,100 L 196,99 L 194.6,99.4\"/><path d=\"M 147.4,87.7 L 146.4,86.7 L 146.6,85.8\"/><path d=\"M 132.9,38.3 L 132.1,37.6 L 132.5,36.1\"/><text x=\"56.2\" y=\"119.8\" font-size=\"16\">O</text><text x=\"70.5\" y=\"168.9\" font-size=\"16\">O</text><text x=\"113\" y=\"103.3\" font-size=\"16\">O</text><text x=\"148.4\" y=\"66.4\" font-size=\"16\">O</text></svg>",
+  "CCOC(=O)C1Cc2ccccc2C1=O": "<svg class=\"mol\" viewBox=\"0 0 216 110\" width=\"216\" height=\"110\" aria-hidden=\"true\"><path d=\"M 11,29 L 30.1,51.4\"/><path d=\"M 30.1,51.4 L 53.1,47.1\"/><path d=\"M 65.1,53 L 78.3,68.4\"/><path d=\"M 76.3,66.1 L 68.1,89.3\"/><path d=\"M 81.3,67.8 L 73.1,91.1\"/><path d=\"M 78.3,68.4 L 107.2,63\"/><path d=\"M 107.2,63 L 128.6,83.2\"/><path d=\"M 128.6,83.2 L 154.5,69.1\"/><path d=\"M 154.5,69.1 L 182.2,78.9\"/><path d=\"M 159.1,65.2 L 181.1,72.9\"/><path d=\"M 182.2,78.9 L 204.6,59.8\"/><path d=\"M 204.6,59.8 L 199.2,30.8\"/><path d=\"M 198.8,57.7 L 194.6,34.8\"/><path d=\"M 199.2,30.8 L 171.4,21\"/><path d=\"M 171.4,21 L 149.1,40.2\"/><path d=\"M 172.6,27 L 154.8,42.2\"/><path d=\"M 149.1,40.2 L 119.9,36.4\"/><path d=\"M 123.1,36.8 L 113.2,18.6\"/><path d=\"M 118.4,39.3 L 108.5,21.1\"/><path d=\"M 119.9,36.4 L 107.2,63\"/><path d=\"M 149.1,40.2 L 154.5,69.1\"/><path d=\"M 29.2,50.3 L 30.1,51.4 L 31.3,51.2\"/><path d=\"M 77.6,67.6 L 78.3,68.4 L 79.7,68.1\"/><path d=\"M 127.5,82.2 L 128.6,83.2 L 129.9,82.5\"/><path d=\"M 180.9,78.4 L 182.2,78.9 L 183.4,78\"/><path d=\"M 203.5,60.7 L 204.6,59.8 L 204.3,58.3\"/><path d=\"M 199.5,32.3 L 199.2,30.8 L 197.8,30.3\"/><path d=\"M 172.8,21.5 L 171.4,21 L 170.3,22\"/><path d=\"M 121.3,36.6 L 119.9,36.4 L 119.2,37.7\"/><text x=\"54.1\" y=\"54.4\" font-size=\"16\">O</text><text x=\"63.5\" y=\"104.5\" font-size=\"16\">O</text><text x=\"100.8\" y=\"18.9\" font-size=\"16\">O</text></svg>",
+  "C=CC(C)=O": "<svg class=\"mol\" viewBox=\"0 0 85 58\" width=\"85\" height=\"58\" aria-hidden=\"true\"><path d=\"M 4.4,17.5 L 29.6,2.9\"/><path d=\"M 7,22 L 29.6,9\"/><path d=\"M 29.6,2.9 L 54.9,17.5\"/><path d=\"M 54.9,17.5 L 80.1,2.9\"/><path d=\"M 52.3,16 L 52.3,40.7\"/><path d=\"M 57.5,16 L 57.5,40.7\"/><path d=\"M 28.4,3.6 L 29.6,2.9 L 30.9,3.6\"/><path d=\"M 53.6,16.8 L 54.9,17.5 L 56.1,16.8\"/><text x=\"49.9\" y=\"54.9\" font-size=\"16\">O</text></svg>",
+  "O=C1CCCC1": "<svg class=\"mol\" viewBox=\"0 0 89 53\" width=\"89\" height=\"53\" aria-hidden=\"true\"><path d=\"M 73,28.8 L 47.9,28.8\"/><path d=\"M 73,23.5 L 47.9,23.5\"/><path d=\"M 49.8,26.1 L 32.7,2.7\"/><path d=\"M 32.7,2.7 L 5.1,11.6\"/><path d=\"M 5.1,11.6 L 5.1,40.7\"/><path d=\"M 5.1,40.7 L 32.7,49.6\"/><path d=\"M 32.7,49.6 L 49.8,26.1\"/><path d=\"M 49,25 L 49.8,26.1 L 49,27.3\"/><path d=\"M 33.6,3.8 L 32.7,2.7 L 31.4,3.1\"/><path d=\"M 6.5,11.2 L 5.1,11.6 L 5.1,13.1\"/><path d=\"M 5.1,39.2 L 5.1,40.7 L 6.5,41.1\"/><path d=\"M 31.4,49.2 L 32.7,49.6 L 33.6,48.5\"/><text x=\"73.9\" y=\"34.4\" font-size=\"16\">O</text></svg>",
+  "O=C1C=C2CCCC2CC1": "<svg class=\"mol\" viewBox=\"0 0 145 69\" width=\"145\" height=\"69\" aria-hidden=\"true\"><path d=\"M 17.4,47.4 L 40.5,39.2\"/><path d=\"M 19.1,52.4 L 42.3,44.2\"/><path d=\"M 40,42.2 L 62.4,61.3\"/><path d=\"M 62.4,61.3 L 90.1,51.4\"/><path d=\"M 63.5,55.3 L 85.4,47.5\"/><path d=\"M 90.1,51.4 L 115.9,65.5\"/><path d=\"M 115.9,65.5 L 137.2,45.2\"/><path d=\"M 137.2,45.2 L 124.5,18.7\"/><path d=\"M 124.5,18.7 L 95.4,22.5\"/><path d=\"M 95.4,22.5 L 73,3.5\"/><path d=\"M 73,3.5 L 45.3,13.3\"/><path d=\"M 45.3,13.3 L 40,42.2\"/><path d=\"M 95.4,22.5 L 90.1,51.4\"/><path d=\"M 41.1,43.2 L 40,42.2 L 40.2,40.8\"/><path d=\"M 61.2,60.3 L 62.4,61.3 L 63.7,60.8\"/><path d=\"M 114.6,64.7 L 115.9,65.5 L 117,64.4\"/><path d=\"M 136.2,46.2 L 137.2,45.2 L 136.6,43.9\"/><path d=\"M 125.2,20 L 124.5,18.7 L 123.1,18.9\"/><path d=\"M 74.1,4.4 L 73,3.5 L 71.6,3.9\"/><path d=\"M 46.7,12.8 L 45.3,13.3 L 45,14.7\"/><text x=\"7.3\" y=\"60.4\" font-size=\"16\">O</text></svg>",
+  "O=C1CCC2CCCC23OC13": "<svg class=\"mol\" viewBox=\"0 0 145 91\" width=\"145\" height=\"91\" aria-hidden=\"true\"><path d=\"M 19.7,35.8 L 42.4,44.4\"/><path d=\"M 17.8,40.7 L 40.6,49.4\"/><path d=\"M 40.1,46.4 L 44.7,75.2\"/><path d=\"M 44.7,75.2 L 72,85.5\"/><path d=\"M 72,85.5 L 94.6,67.1\"/><path d=\"M 94.6,67.1 L 123.5,71.6\"/><path d=\"M 123.5,71.6 L 136.6,45.6\"/><path d=\"M 136.6,45.6 L 115.9,25\"/><path d=\"M 115.9,25 L 90,38.3\"/><path d=\"M 90,38.3 L 86.8,18.7\"/><path d=\"M 79.4,14.3 L 62.7,27.9\"/><path d=\"M 62.7,27.9 L 40.1,46.4\"/><path d=\"M 90,38.3 L 94.6,67.1\"/><path d=\"M 62.7,27.9 L 90,38.3\"/><path d=\"M 40.3,47.8 L 40.1,46.4 L 41.2,45.4\"/><path d=\"M 44.5,73.7 L 44.7,75.2 L 46.1,75.7\"/><path d=\"M 70.6,85 L 72,85.5 L 73.1,84.6\"/><path d=\"M 122,71.4 L 123.5,71.6 L 124.1,70.3\"/><path d=\"M 136,46.9 L 136.6,45.6 L 135.6,44.5\"/><path d=\"M 117,26 L 115.9,25 L 114.6,25.7\"/><text x=\"7.9\" y=\"44.3\" font-size=\"16\">O</text><text x=\"80.4\" y=\"17.8\" font-size=\"16\">O</text></svg>",
+  "O=C1CC2CCCCC12": "<svg class=\"mol\" viewBox=\"0 0 130 64\" width=\"130\" height=\"64\" aria-hidden=\"true\"><path d=\"M 19.6,18.8 L 41.4,31.1\"/><path d=\"M 17,23.4 L 38.9,35.7\"/><path d=\"M 37.8,32.1 L 45.8,60.2\"/><path d=\"M 45.8,60.2 L 73.9,52.3\"/><path d=\"M 73.9,52.3 L 102.2,59.5\"/><path d=\"M 102.2,59.5 L 122.6,38.5\"/><path d=\"M 122.6,38.5 L 114.7,10.4\"/><path d=\"M 114.7,10.4 L 86.4,3.2\"/><path d=\"M 86.4,3.2 L 66,24.1\"/><path d=\"M 66,24.1 L 37.8,32.1\"/><path d=\"M 66,24.1 L 73.9,52.3\"/><path d=\"M 38.2,33.5 L 37.8,32.1 L 39.3,31.7\"/><path d=\"M 45.4,58.8 L 45.8,60.2 L 47.2,59.8\"/><path d=\"M 100.8,59.1 L 102.2,59.5 L 103.3,58.4\"/><path d=\"M 121.6,39.6 L 122.6,38.5 L 122.2,37.1\"/><path d=\"M 115.1,11.8 L 114.7,10.4 L 113.3,10\"/><path d=\"M 87.8,3.6 L 86.4,3.2 L 85.3,4.2\"/><text x=\"7.4\" y=\"26.1\" font-size=\"16\">O</text></svg>",
+  "O=C1CC2CCCCC2O1": "<svg class=\"mol\" viewBox=\"0 0 146 66\" width=\"146\" height=\"66\" aria-hidden=\"true\"><path d=\"M 18.3,30.1 L 43.7,30.1\"/><path d=\"M 18.3,35.5 L 43.7,35.5\"/><path d=\"M 41.8,32.8 L 59.2,56.7\"/><path d=\"M 59.2,56.7 L 87.2,47.5\"/><path d=\"M 87.2,47.5 L 112.8,62.3\"/><path d=\"M 112.8,62.3 L 138.3,47.5\"/><path d=\"M 138.3,47.5 L 138.3,18.1\"/><path d=\"M 138.3,18.1 L 112.8,3.3\"/><path d=\"M 112.8,3.3 L 87.2,18.1\"/><path d=\"M 87.2,18.1 L 65.1,10.9\"/><path d=\"M 53.2,17.2 L 41.8,32.8\"/><path d=\"M 87.2,18.1 L 87.2,47.5\"/><path d=\"M 42.7,34 L 41.8,32.8 L 42.4,32\"/><path d=\"M 58.3,55.5 L 59.2,56.7 L 60.6,56.2\"/><path d=\"M 111.5,61.6 L 112.8,62.3 L 114,61.6\"/><path d=\"M 137,48.3 L 138.3,47.5 L 138.3,46.1\"/><path d=\"M 138.3,19.5 L 138.3,18.1 L 137,17.3\"/><path d=\"M 114,4 L 112.8,3.3 L 111.5,4\"/><text x=\"7.3\" y=\"41.2\" font-size=\"16\">O</text><text x=\"54.1\" y=\"17.3\" font-size=\"16\">O</text></svg>",
+  "CCNC(C)=O": "<svg class=\"mol\" viewBox=\"0 0 113 76\" width=\"113\" height=\"76\" aria-hidden=\"true\"><path d=\"M 5.8,41.6 L 33,30.7\"/><path d=\"M 33,30.7 L 50.2,44.1\"/><path d=\"M 62.1,46.4 L 83.4,37.9\"/><path d=\"M 83.4,37.9 L 106.5,56\"/><path d=\"M 85.8,39.8 L 88.9,18.5\"/><path d=\"M 80.6,39 L 83.6,17.7\"/><path d=\"M 31.7,31.2 L 33,30.7 L 33.9,31.3\"/><path d=\"M 82.4,38.3 L 83.4,37.9 L 84.6,38.8\"/><text x=\"51.2\" y=\"57.1\" font-size=\"16\">N</text><text x=\"51.2\" y=\"71.8\" font-size=\"16\">H</text><text x=\"82.6\" y=\"17.1\" font-size=\"16\">O</text></svg>",
+  "CC(=O)CC(C)=O": "<svg class=\"mol\" viewBox=\"0 0 114 55\" width=\"114\" height=\"55\" aria-hidden=\"true\"><path d=\"M 5.9,51.7 L 31.3,37.1\"/><path d=\"M 33.9,38.6 L 33.9,17\"/><path d=\"M 28.6,38.6 L 28.6,17\"/><path d=\"M 31.3,37.1 L 56.7,51.7\"/><path d=\"M 56.7,51.7 L 82.1,37.1\"/><path d=\"M 82.1,37.1 L 107.5,51.8\"/><path d=\"M 84.8,38.6 L 84.8,17\"/><path d=\"M 79.5,38.6 L 79.5,17\"/><path d=\"M 30,37.8 L 31.3,37.1 L 32.6,37.8\"/><path d=\"M 55.4,51 L 56.7,51.7 L 58,51\"/><path d=\"M 80.8,37.8 L 82.1,37.1 L 83.4,37.8\"/><text x=\"26.3\" y=\"16.1\" font-size=\"16\">O</text><text x=\"77.1\" y=\"16.1\" font-size=\"16\">O</text></svg>",
+  "CCOC(C)=O": "<svg class=\"mol\" viewBox=\"0 0 113 59\" width=\"113\" height=\"59\" aria-hidden=\"true\"><path d=\"M 6.1,40.5 L 33.2,29.6\"/><path d=\"M 33.2,29.6 L 50.2,43\"/><path d=\"M 62.1,45.3 L 83.2,36.8\"/><path d=\"M 83.2,36.8 L 106.2,54.8\"/><path d=\"M 85.6,38.7 L 88.7,17.5\"/><path d=\"M 80.4,37.9 L 83.5,16.8\"/><path d=\"M 31.8,30.2 L 33.2,29.6 L 34,30.3\"/><path d=\"M 82.2,37.2 L 83.2,36.8 L 84.4,37.7\"/><text x=\"51.2\" y=\"55.9\" font-size=\"16\">O</text><text x=\"82.4\" y=\"16.2\" font-size=\"16\">O</text></svg>",
+  "C=C(C)O": "<svg class=\"mol\" viewBox=\"0 0 58 57\" width=\"58\" height=\"57\" aria-hidden=\"true\"><path d=\"M 3,49.3 L 29.6,34\"/><path d=\"M 5.6,53.9 L 32.2,38.5\"/><path d=\"M 29.6,37 L 54.8,51.6\"/><path d=\"M 29.6,37 L 29.6,17\"/><path d=\"M 30.8,37.7 L 29.6,37 L 29.6,36\"/><text x=\"24.6\" y=\"16.1\" font-size=\"16\">O</text><text x=\"36\" y=\"16.1\" font-size=\"16\">H</text></svg>",
+  "C=C(C)[O-]": "<svg class=\"mol\" viewBox=\"0 0 58 57\" width=\"58\" height=\"57\" aria-hidden=\"true\"><path d=\"M 3,49.3 L 29.6,34\"/><path d=\"M 5.6,53.9 L 32.2,38.5\"/><path d=\"M 29.6,37 L 54.8,51.6\"/><path d=\"M 29.6,37 L 29.6,17\"/><path d=\"M 30.8,37.7 L 29.6,37 L 29.6,36\"/><text x=\"24.6\" y=\"16.1\" font-size=\"16\">O</text><text x=\"36\" y=\"9.5\" font-size=\"10\">-</text></svg>",
+  "C=C(C)N": "<svg class=\"mol\" viewBox=\"0 0 58 57\" width=\"58\" height=\"57\" aria-hidden=\"true\"><path d=\"M 3,49.3 L 29.6,34\"/><path d=\"M 5.6,53.9 L 32.2,38.5\"/><path d=\"M 29.6,37 L 54.8,51.6\"/><path d=\"M 29.6,37 L 29.6,17\"/><path d=\"M 30.8,37.7 L 29.6,37 L 29.6,36\"/><text x=\"24.6\" y=\"16.1\" font-size=\"16\">N</text><text x=\"36\" y=\"16.1\" font-size=\"16\">H</text><text x=\"47.4\" y=\"22.7\" font-size=\"10\">2</text></svg>",
+  "CCOC(=O)CC(C)=O": "<svg class=\"mol\" viewBox=\"0 0 170 62\" width=\"170\" height=\"62\" aria-hidden=\"true\"><path d=\"M 9.3,45.5 L 35.7,33\"/><path d=\"M 35.7,33 L 53.8,45.6\"/><path d=\"M 65.7,46.9 L 86.2,37.2\"/><path d=\"M 88.7,39 L 90.5,17.5\"/><path d=\"M 83.5,38.5 L 85.2,17.1\"/><path d=\"M 86.2,37.2 L 110.2,53.9\"/><path d=\"M 110.2,53.9 L 136.7,41.4\"/><path d=\"M 136.7,41.4 L 160.7,58.1\"/><path d=\"M 139.2,43.2 L 141,21.7\"/><path d=\"M 134,42.7 L 135.7,21.3\"/><path d=\"M 34.4,33.6 L 35.7,33 L 36.6,33.6\"/><path d=\"M 85.2,37.7 L 86.2,37.2 L 87.4,38.1\"/><path d=\"M 109,53.1 L 110.2,53.9 L 111.6,53.3\"/><path d=\"M 135.4,42 L 136.7,41.4 L 137.9,42.3\"/><text x=\"54.8\" y=\"58\" font-size=\"16\">O</text><text x=\"83.7\" y=\"16.4\" font-size=\"16\">O</text><text x=\"134.2\" y=\"20.6\" font-size=\"16\">O</text></svg>",
+  "CCOC(=O)C(CCC(C)=O)C(C)=O": "<svg class=\"mol\" viewBox=\"0 0 228 113\" width=\"228\" height=\"113\" aria-hidden=\"true\"><path d=\"M 12.6,50.1 L 38.8,37\"/><path d=\"M 38.8,37 L 57.3,49.1\"/><path d=\"M 69.2,50 L 89.4,39.9\"/><path d=\"M 92,41.5 L 93.2,20\"/><path d=\"M 86.7,41.2 L 87.9,19.7\"/><path d=\"M 89.4,39.9 L 113.9,55.9\"/><path d=\"M 113.9,55.9 L 140.1,42.8\"/><path d=\"M 140.1,42.8 L 164.5,58.9\"/><path d=\"M 164.5,58.9 L 190.7,45.7\"/><path d=\"M 190.7,45.7 L 215.2,61.8\"/><path d=\"M 193.3,47.4 L 194.5,25.9\"/><path d=\"M 188,47.1 L 189.2,25.6\"/><path d=\"M 113.9,55.9 L 112.2,85.2\"/><path d=\"M 112.2,85.2 L 136.7,101.3\"/><path d=\"M 112.4,82.1 L 90.8,93\"/><path d=\"M 114.8,86.9 L 93.2,97.7\"/><path d=\"M 37.5,37.6 L 38.8,37 L 39.7,37.6\"/><path d=\"M 88.4,40.4 L 89.4,39.9 L 90.6,40.7\"/><path d=\"M 138.8,43.4 L 140.1,42.8 L 141.3,43.6\"/><path d=\"M 163.3,58.1 L 164.5,58.9 L 165.9,58.2\"/><path d=\"M 189.4,46.4 L 190.7,45.7 L 191.9,46.5\"/><path d=\"M 112.3,83.7 L 112.2,85.2 L 113.4,86\"/><text x=\"58.3\" y=\"61.3\" font-size=\"16\">O</text><text x=\"86.1\" y=\"18.9\" font-size=\"16\">O</text><text x=\"187.4\" y=\"24.8\" font-size=\"16\">O</text><text x=\"81.1\" y=\"106.7\" font-size=\"16\">O</text></svg>",
+  "CC(=O)CCCC(C)=O": "<svg class=\"mol\" viewBox=\"0 0 171 55\" width=\"171\" height=\"55\" aria-hidden=\"true\"><path d=\"M 8.8,51.7 L 34.2,37.1\"/><path d=\"M 36.9,38.6 L 36.9,17\"/><path d=\"M 31.6,38.6 L 31.6,17\"/><path d=\"M 34.2,37.1 L 59.6,51.7\"/><path d=\"M 59.6,51.7 L 85,37.1\"/><path d=\"M 85,37.1 L 110.5,51.7\"/><path d=\"M 110.5,51.7 L 135.9,37.1\"/><path d=\"M 135.9,37.1 L 161.3,51.8\"/><path d=\"M 138.5,38.6 L 138.5,17\"/><path d=\"M 133.2,38.6 L 133.2,17\"/><path d=\"M 33,37.8 L 34.2,37.1 L 35.5,37.8\"/><path d=\"M 58.4,51 L 59.6,51.7 L 60.9,51\"/><path d=\"M 83.8,37.8 L 85,37.1 L 86.3,37.8\"/><path d=\"M 109.2,51 L 110.5,51.7 L 111.7,51\"/><path d=\"M 134.6,37.8 L 135.9,37.1 L 137.1,37.8\"/><text x=\"29.2\" y=\"16.1\" font-size=\"16\">O</text><text x=\"130.9\" y=\"16.1\" font-size=\"16\">O</text></svg>",
+  "CCC[N+](=O)[O-]": "<svg class=\"mol\" viewBox=\"0 0 123 68\" width=\"123\" height=\"68\" aria-hidden=\"true\"><path d=\"M 6.1,41.4 L 33.4,30.5\"/><path d=\"M 33.4,30.5 L 56.5,48.6\"/><path d=\"M 56.5,48.6 L 77.8,40.1\"/><path d=\"M 87.2,32.1 L 89.2,18.3\"/><path d=\"M 82,31.4 L 84,17.5\"/><path d=\"M 89.7,42.4 L 100.9,51.2\"/><path d=\"M 32,31 L 33.4,30.5 L 34.6,31.4\"/><path d=\"M 55.3,47.7 L 56.5,48.6 L 57.6,48.2\"/><text x=\"78.8\" y=\"46\" font-size=\"16\">N</text><text x=\"90.2\" y=\"39.4\" font-size=\"10\">+</text><text x=\"82.9\" y=\"17\" font-size=\"16\">O</text><text x=\"101.8\" y=\"64.2\" font-size=\"16\">O</text><text x=\"113.3\" y=\"57.5\" font-size=\"10\">-</text></svg>",
+  "CCC(C(O)c1ccccc1)[N+](=O)[O-]": "<svg class=\"mol\" viewBox=\"0 0 173 117\" width=\"173\" height=\"117\" aria-hidden=\"true\"><path d=\"M 8.9,52.9 L 33.2,69.4\"/><path d=\"M 33.2,69.4 L 59.7,56.7\"/><path d=\"M 59.7,56.7 L 84,73.2\"/><path d=\"M 84,73.2 L 82.2,96.6\"/><path d=\"M 84,73.2 L 110.4,60.5\"/><path d=\"M 110.4,60.5 L 134.7,77\"/><path d=\"M 115.9,57.8 L 135.2,70.9\"/><path d=\"M 134.7,77 L 161.2,64.3\"/><path d=\"M 161.2,64.3 L 163.4,35\"/><path d=\"M 156.1,60.8 L 157.9,37.6\"/><path d=\"M 163.4,35 L 139.1,18.4\"/><path d=\"M 139.1,18.4 L 112.6,31.2\"/><path d=\"M 138.6,24.5 L 117.7,34.6\"/><path d=\"M 59.7,56.7 L 61.2,36.7\"/><path d=\"M 75.3,23.9 L 83.5,19.9\"/><path d=\"M 73,19.1 L 81.2,15.1\"/><path d=\"M 55.9,23.3 L 43.6,14.9\"/><path d=\"M 112.6,31.2 L 110.4,60.5\"/><path d=\"M 32,68.6 L 33.2,69.4 L 34.5,68.8\"/><path d=\"M 133.5,76.2 L 134.7,77 L 136,76.4\"/><path d=\"M 159.8,64.9 L 161.2,64.3 L 161.3,62.8\"/><path d=\"M 163.3,36.4 L 163.4,35 L 162.1,34.1\"/><path d=\"M 140.3,19.3 L 139.1,18.4 L 137.8,19.1\"/><path d=\"M 113.9,30.5 L 112.6,31.2 L 112.5,32.6\"/><text x=\"76.8\" y=\"110.8\" font-size=\"16\">O</text><text x=\"88.3\" y=\"110.8\" font-size=\"16\">H</text><text x=\"56.9\" y=\"35.7\" font-size=\"16\">N</text><text x=\"68.4\" y=\"29.1\" font-size=\"10\">+</text><text x=\"83.3\" y=\"23\" font-size=\"16\">O</text><text x=\"32.6\" y=\"19.2\" font-size=\"16\">O</text><text x=\"44.1\" y=\"12.5\" font-size=\"10\">-</text></svg>",
+  "CCC(=O)C(O)c1ccccc1": "<svg class=\"mol\" viewBox=\"0 0 174 101\" width=\"174\" height=\"101\" aria-hidden=\"true\"><path d=\"M 9.2,28.9 L 31.3,48.2\"/><path d=\"M 31.3,48.2 L 59,38.8\"/><path d=\"M 61.3,40.8 L 65.4,19.8\"/><path d=\"M 56.1,39.7 L 60.2,18.8\"/><path d=\"M 59,38.8 L 81,58\"/><path d=\"M 81,58 L 76.5,80.8\"/><path d=\"M 81,58 L 108.7,48.6\"/><path d=\"M 108.7,48.6 L 130.8,67.9\"/><path d=\"M 114.5,46.6 L 132,61.9\"/><path d=\"M 130.8,67.9 L 158.5,58.4\"/><path d=\"M 158.5,58.4 L 164.2,29.7\"/><path d=\"M 153.9,54.4 L 158.4,31.7\"/><path d=\"M 164.2,29.7 L 142.1,10.4\"/><path d=\"M 142.1,10.4 L 114.4,19.9\"/><path d=\"M 140.9,16.4 L 119,23.9\"/><path d=\"M 114.4,19.9 L 108.7,48.6\"/><path d=\"M 30.2,47.2 L 31.3,48.2 L 32.7,47.7\"/><path d=\"M 57.6,39.2 L 59,38.8 L 60.1,39.7\"/><path d=\"M 129.7,66.9 L 130.8,67.9 L 132.2,67.4\"/><path d=\"M 157.1,58.9 L 158.5,58.4 L 158.8,57\"/><path d=\"M 163.9,31.1 L 164.2,29.7 L 163.1,28.7\"/><path d=\"M 143.2,11.4 L 142.1,10.4 L 140.7,10.9\"/><path d=\"M 115.8,19.4 L 114.4,19.9 L 114.1,21.3\"/><text x=\"59.7\" y=\"18.3\" font-size=\"16\">O</text><text x=\"70.4\" y=\"95.1\" font-size=\"16\">O</text><text x=\"81.8\" y=\"95.1\" font-size=\"16\">H</text></svg>"
  }
 }

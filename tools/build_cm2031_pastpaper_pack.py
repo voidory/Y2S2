@@ -62,7 +62,15 @@ class ChemError(Exception):
 # Structures
 # ---------------------------------------------------------------------------
 def parse(smiles):
-    m = Chem.MolFromSmiles(smiles)
+    """Parse with RDKit. A mapped explicit hydrogen ([H:5]) is kept as an atom, so a check can name it
+    (a ring-fusion H, say); every other explicit H is removed as usual."""
+    ps = Chem.SmilesParserParams()
+    ps.removeHs = False
+    m = Chem.MolFromSmiles(smiles, ps)
+    if m is not None:
+        rp = Chem.RemoveHsParameters()
+        rp.removeMapped = False
+        m = Chem.RemoveHs(m, rp)
     if m is None:
         raise ChemError(f"RDKit cannot parse {smiles!r}")
     return m
@@ -73,7 +81,7 @@ def display_key(smiles):
     m = parse(smiles)
     for a in m.GetAtoms():
         a.SetAtomMapNum(0)
-    return Chem.MolToSmiles(m)
+    return Chem.MolToSmiles(Chem.RemoveHs(m))
 
 
 def has_stereo(smiles):

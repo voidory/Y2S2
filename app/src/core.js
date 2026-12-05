@@ -48,12 +48,15 @@ export const KIND = { computation: 'Computation', data: 'Data to model', derivat
 const molHTML = smi => app.content.molecules[smi] || `<code class="smiles">${esc(smi)}</code>`;
 const UNKNOWN = '<span class="unknown" role="img" aria-label="unknown">?</span>';
 // hide: 'p' products, 'a' reagents above the arrow, 'r' all reactants, 'r1' (etc.) one reactant by index.
+// hide: one or more of p (products), a (reagents above the arrow), r (all reactants), r0/r1 (one reactant),
+// separated by spaces ("r p" for a box on both sides of a chain step).
 export function schemeHTML(e, { hide = '', main = false } = {}) {
-  const side = (list, which) => (list.length ? list.map((s, i) => (which === hide || `${which}${i}` === hide ? UNKNOWN : molHTML(s))).join('<span class="plus">+</span>') : '');
+  const H = new Set(hide.split(/\s+/).filter(Boolean));
+  const side = (list, which) => (list.length ? list.map((s, i) => (H.has(which) || H.has(`${which}${i}`) ? UNKNOWN : molHTML(s))).join('<span class="plus">+</span>') : '');
   const r = main ? e.r.slice(0, 1) : e.r, p = main ? e.p.slice(0, 1) : e.p;
   return `<figure class="scheme"><span class="side">${side(r, 'r')}</span>
-    <span class="arrow"><span class="above">${hide === 'a' ? UNKNOWN : e.above || ''}</span><span class="shaft"></span>${e.below ? `<span class="below">${e.below}</span>` : ''}</span>
-    <span class="side">${hide === 'p' ? UNKNOWN : side(p, 'p')}</span></figure>`;
+    <span class="arrow"><span class="above">${H.has('a') ? UNKNOWN : e.above || ''}</span><span class="shaft"></span>${e.below ? `<span class="below">${e.below}</span>` : ''}</span>
+    <span class="side">${H.has('p') ? UNKNOWN : side(p, 'p')}</span></figure>`;
 }
 // A row of molecules with optional captions: <x-mols s="smiles smiles" c="cap|cap"></x-mols>.
 export function molsHTML(smiles, caps = []) {
@@ -74,7 +77,7 @@ export function rich(s) {
     // Lexicon entries first; past-paper packs carry their own reactions in `schemes`.
     const e = app.lexById.get(id) || app.content.schemes?.[id];
     if (!e || !e.r) return '';
-    return schemeHTML(e, { hide: (attrs.match(/hide="(\w*)"/) || [])[1] || '', main: /main="1"/.test(attrs) });
+    return schemeHTML(e, { hide: (attrs.match(/hide="([\w ]*)"/) || [])[1] || '', main: /main="1"/.test(attrs) });
   }).replace(/<x-mols s="([^"]+)"(?: c="([^"]*)")?><\/x-mols>/g, (m, smi, caps) => molsHTML(smi.split(' '), caps ? caps.split('|') : []));
 }
 export function differsHTML(e) {
