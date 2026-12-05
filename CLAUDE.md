@@ -59,6 +59,7 @@ Many PDFs are scans or structure images (`text` column). Render pages with `pdft
 - Hosting once the repo is private (Pages needs Pro / Student Pack; offline single HTML works now). User: no work on this until the main app is built and in use.
 - Assessment dates: `calendar.json`, all null until the semester starts. Fill in when known; mocks follow at 7 days before.
 - CM2062: exam format unresolved (AY24/25 paper is 70% MCQ on the nine experiments; AY25/26 outline describes article critique). Revisit when the format is known.
+- CM2031 past-paper pack: deferred (needs PDF/RDKit tooling). Plan in `reports/plan-cm2031-pack_v1_2026-12-05.md`; resolve the held-out-boundary and tooling questions in `reports/cm2031-investigation-brief_v1_2026-12-05.md` BEFORE authoring any CM2031 item.
 
 ## Decisions (2 Dec 2026, answers to the state report v1, §2)
 1. Platform: static site on GitHub Pages. Progress lives in localStorage and in a progress file the user downloads and re-uploads.
