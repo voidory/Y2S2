@@ -11,6 +11,8 @@
   const phone = () => innerWidth <= 760;
   const EASE = 'cubic-bezier(.2,.7,.1,1)', EASE_IO = 'cubic-bezier(.65,0,.35,1)';
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // Anybody's "=" and "≡" are too narrow to read as bonds: set them in the body face
+  const bd = (t) => esc(t).replace(/[=≡]/g, (m) => `<span class="bd">${m}</span>`);
   const strip = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ').trim(); };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -49,6 +51,10 @@
   const code = (r) => (r.chunk || '').split('/')[1] || '';
   const nameHTML = (r) => (LX[r.id] && LX[r.id].nameHTML) || esc(r.name);
   const prov = (r, f) => (r.provisional || []).includes(f);
+  // the move a reaction's track makes on the functional-group map: level of its first class out minus first class in.
+  // A class-table move, not a redox count (a C–C bond can move a class without any redox); dOx is not used for display.
+  const lvOf = (id) => (FG[id] && FG[id].ox != null ? FG[id].ox : null);
+  const mv = (r) => (hasEx(r) && lvOf(r.from[0]) != null && lvOf(r.to[0]) != null ? lvOf(r.to[0]) - lvOf(r.from[0]) : null);
   const PW = LAY.pitch, PAD = LAY.pad;
 
   /* ------------------------------------------------------------------ progress (sample, deterministic; in-memory copy) */
@@ -82,7 +88,7 @@
   /* ------------------------------------------------------------------ the glyph: tilt = change in oxidation level, bar = C–C bond made, ring = no example */
   function glyphSVG(r) {
     if (!hasEx(r)) return '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="4.2"/></svg>';
-    const d = r.dOx, ang = d == null || d === 0 ? 0 : (d > 0 ? 1 : -1) * (Math.abs(d) >= 2 ? 50 : 28);
+    const d = r.mv !== undefined ? r.mv : mv(r), ang = d == null || d === 0 ? 0 : (d > 0 ? 1 : -1) * (Math.abs(d) >= 2 ? 50 : 28);
     const a = (ang * Math.PI) / 180, L = 13, x0 = 9 - (Math.cos(a) * L) / 2, y0 = 9 + (Math.sin(a) * L) / 2, x1 = 9 + (Math.cos(a) * L) / 2, y1 = 9 - (Math.sin(a) * L) / 2;
     const ux = Math.cos(a), uy = -Math.sin(a), hx = x1 - ux * 4.6, hy = y1 - uy * 4.6, nx = -uy * 3, ny = ux * 3;
     const head = `<path class="hd${d == null ? ' open' : ''}" d="M${x1.toFixed(2)} ${y1.toFixed(2)}L${(hx + nx).toFixed(2)} ${(hy + ny).toFixed(2)}L${(hx - nx).toFixed(2)} ${(hy - ny).toFixed(2)}Z"/>`;
@@ -92,7 +98,8 @@
   }
   function glyphLabel(r) {
     const p = P[r.id];
-    return `${r.name}. ${hasEx(r) ? (r.dOx > 0 ? 'oxidation' : r.dOx < 0 ? 'reduction' : r.dOx === 0 ? 'no change in oxidation level' : 'oxidation change not computed') + (r.cc ? ', C–C bond made' : '') : 'no example reaction'}. ${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '%' : 'Not practised yet'}.`;
+    const d = mv(r);
+    return `${r.name}. ${hasEx(r) ? (d > 0 ? 'moves up ' + d + ' level' + (d > 1 ? 's' : '') : d < 0 ? 'moves down ' + -d + ' level' + (d < -1 ? 's' : '') : d === 0 ? 'stays on its level' : 'no level for one of its classes') + (r.cc ? ', C–C bond made' : '') : 'no example reaction'}. ${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '%' : 'Not practised yet'}.`;
   }
   const GL = {};
   function makeGlyphs() {
@@ -114,14 +121,14 @@
     return { sx, sy, X: (x) => x * sx, Y: (y) => y * sy };
   }
   // glyph slot positions (top-left of each 18 px glyph) for every reaction placed in view v
-  function slotsFor(v, box, pitch = PW, pad = PAD, gsize = 18) {
-    const g = geo(v, box), out = {};
+  function slotsFor(v, box, pitch = PW, pad0 = null, gsize = 18) {
+    const g = geo(v, box), out = {}, pad = pad0 ?? v.pad ?? PAD;
     for (const [gid, gr] of Object.entries(v.groups)) {
       if (!gr.members.length) continue;
       if (gr.box) {
         const bx = g.X(gr.box.x), by = g.Y(gr.box.y), bw = g.X(gr.box.w);
         const cols = Math.max(1, Math.floor((bw - 2 * pad + (pitch - gsize)) / pitch));
-        gr.members.forEach((id, i) => { if (v.place[id] === gid) out[id] = { x: bx + pad + (i % cols) * pitch, y: by + pad + Math.floor(i / cols) * pitch, g: gid }; });
+        gr.members.filter((id) => v.place[id] === gid).forEach((id, i) => { out[id] = { x: bx + pad + (i % cols) * pitch, y: by + pad + Math.floor(i / cols) * pitch, g: gid }; });
       } else if (gr.bead) {
         const cols = gr.bead.cols, rows = Math.ceil(gr.members.length / cols), cx = g.X(gr.bead.x), cy = g.Y(gr.bead.y);
         gr.members.forEach((id, i) => { if (v.place[id] === gid) out[id] = { x: cx - (cols * pitch) / 2 + (i % cols) * pitch + (pitch - gsize) / 2, y: cy - (rows * pitch) / 2 + Math.floor(i / cols) * pitch + (pitch - gsize) / 2, g: gid }; });
@@ -151,17 +158,11 @@
     }
     const n = mk.g && st.n != null && /rowh|colh|rch|tierh|bandh|detc/.test(mk.c) ? `<span class="n">${st.n}</span>` : '';
     const maxw = mk.c.includes('vert') ? '' : `max-width:${Math.max(40, g.X(mk.w || 200) + 6).toFixed(0)}px;`;
-    return `<${tag} ${tag === 'button' ? 'type="button" data-act="group" ' : ''}class="lab ${mk.c} ${st.cls}" ${mk.g ? `data-g="${esc(mk.g)}"` : ''} style="left:${g.X(mk.x).toFixed(1)}px;top:${g.Y(mk.y).toFixed(1)}px;transform:${tr};--m:${st.m.toFixed(3)};${wd}${maxw}" ${mk.title ? `title="${esc(mk.title)}"` : ''}${mk.g ? ` aria-label="${esc(groupAria(mk.g, v))}"` : ''}>${esc(mk.s)}${n}</${tag}>`;
+    return `<${tag} ${tag === 'button' ? 'type="button" data-act="group" ' : ''}class="lab ${mk.c} ${st.cls}" ${mk.g ? `data-g="${esc(mk.g)}"` : ''} style="left:${g.X(mk.x).toFixed(1)}px;top:${g.Y(mk.y).toFixed(1)}px;transform:${tr};--m:${st.m.toFixed(3)};${wd}${maxw}" ${mk.title ? `title="${esc(mk.title)}"` : ''}${mk.g ? ` aria-label="${esc(groupAria(mk.g, v))}"` : ''}>${bd(mk.s)}${n}</${tag}>`;
   }
   function groupAria(gid, v) {
     const gr = v.groups[gid], st = groupState(gid, v);
     return `${gr.name}: ${gr.members.length ? gr.members.length + ' reaction' + (gr.members.length === 1 ? '' : 's') + (st.cls === 'on' ? ', selected' : st.cls === 'part' ? ', partly selected' : '') : 'nothing in this course sits here'}`;
-  }
-  function motifSchematic(m) {
-    if (!m) return '';
-    if (m.glyph && /^<svg/.test(m.glyph)) return m.glyph;
-    if (m.glyph && MOL[m.glyph]) return MOL[m.glyph];
-    return '';
   }
   function buildLayer(vid) {
     const v = V[vid], box = mapBox(), g = geo(v, box);
@@ -177,8 +178,8 @@
         svg += `<path class="${mk.c}${st.cls === 'on' ? ' on' : ''}" data-g="${esc(mk.g)}" d="${d}" style="stroke-width:${mk.sw}px" ${mk.head ? `marker-end="url(#ah-${vid})"` : ''}/><path class="ehit" data-act="group" data-g="${esc(mk.g)}" d="${d}"><title>${esc(v.groups[mk.g].name)}</title></path>`;
       } else if (mk.t === 'text') labs += labHTML(mk, v, g);
       else if (mk.t === 'motif') {
-        const st = groupState(mk.g, v), m = MOT[mk.motif], sc = motifSchematic(m);
-        labs += `<button type="button" data-act="group" data-g="${esc(mk.g)}" class="motif ${st.cls}" style="left:${g.X(mk.x).toFixed(1)}px;top:${g.Y(mk.y).toFixed(1)}px;width:${g.X(mk.w).toFixed(1)}px;--m:${st.m.toFixed(3)}" aria-label="${esc(groupAria(mk.g, v))}">${sc ? `<span class="sc">${sc}</span>` : ''}<span class="nm">${esc(mk.s)}</span></button>`;
+        const st = groupState(mk.g, v);
+        labs += `<button type="button" data-act="group" data-g="${esc(mk.g)}" class="motif ${st.cls}${v.groups[mk.g].members.length ? '' : ' empty'}" style="left:${g.X(mk.x).toFixed(1)}px;top:${g.Y(mk.y).toFixed(1)}px;max-width:${g.X(mk.w).toFixed(1)}px;--m:${st.m.toFixed(3)}" aria-label="${esc(groupAria(mk.g, v))}" title="${esc(mk.name || mk.s)}"><span class="nm">${bd(mk.s)}</span>${mk.glyph ? `<span class="sc">${esc(mk.glyph)}</span>` : ''}</button>`;
       }
     }
     svg = svg.replace(/<path class="ehead"/, '<path class="ehead"') + '</svg>';
@@ -210,9 +211,9 @@
         const gid = it.g, gr = v.groups[gid]; if (!gr) return '';
         const st = groupState(gid, v);
         if (!gr.members.length && /^edge:/.test(gid)) return '';
-        return `<li class="pl${gr.members.length ? '' : ' empty-line'}"><button type="button" class="lb ${st.cls}" data-act="group" data-g="${esc(gid)}" style="--m:${st.m.toFixed(3)}" aria-label="${esc(groupAria(gid, v))}">${esc(it.label)}</button><span class="gs" data-slots="${esc(gid)}">${gr.members.filter((id) => v.place[id] === gid).map((id) => `<span class="slot" data-slot="${id}"></span>`).join('')}</span></li>`;
+        return `<li class="pl${gr.members.length ? '' : ' empty-line'}"><button type="button" class="lb ${st.cls}" data-act="group" data-g="${esc(gid)}" style="--m:${st.m.toFixed(3)}" aria-label="${esc(groupAria(gid, v))}">${bd(it.label)}</button><span class="gs" data-slots="${esc(gid)}">${gr.members.filter((id) => v.place[id] === gid).map((id) => `<span class="slot" data-slot="${id}"></span>`).join('')}</span></li>`;
       }).join('');
-      return `<li>${row.g ? `<button type="button" class="ph ${hs.cls}" data-act="group" data-g="${esc(row.g)}" style="--m:${hs.m.toFixed(3)}" aria-label="${esc(groupAria(row.g, v))}">${esc(row.head)}</button>` : `<p class="ph">${esc(row.head)}</p>`}<ul class="plist2" style="list-style:none;margin:0;padding:0">${items}</ul></li>`;
+      return `<li>${row.g ? `<button type="button" class="ph ${hs.cls}" data-act="group" data-g="${esc(row.g)}" style="--m:${hs.m.toFixed(3)}" aria-label="${esc(groupAria(row.g, v))}">${bd(row.head)}</button>` : `<p class="ph">${bd(row.head)}</p>`}<ul class="plist2" style="list-style:none;margin:0;padding:0">${items}</ul></li>`;
     }).join('');
     return ul;
   }
@@ -223,7 +224,7 @@
   /* ------------------------------------------------------------------ render + switch (FLIP: every glyph flies to its new place) */
   function renderMap() {
     const map = $('#map');
-    map.innerHTML = '<div class="stage"><div class="layers"></div><div class="slots"></div></div>';
+    map.innerHTML = '<div class="stage"><svg class="tracks" aria-hidden="true"></svg><div class="layers"></div><div class="slots"></div></div>';
     if (phone()) {
       const st = $('.stage'); st.innerHTML = '';
       const ul = buildList(S.view); st.appendChild(ul); placeGlyphsPhone(ul);
@@ -231,7 +232,7 @@
       $('.layers').appendChild(buildLayer(S.view));
       placeGlyphsDesktop(S.view);
     }
-    renderViews(); readIdle();
+    renderViews(); readIdle(); tracks(null);
   }
   function renderViews() {
     $('#views').innerHTML = '<span class="lead">Arrange by</span>' + VORDER.map((id, i) => `<button type="button" role="tab" class="vw" data-act="view" data-v="${id}" aria-selected="${id === S.view}" style="--m:${id === S.view ? 1 : 0.15}">${esc(V[id].word)}<span class="k" aria-hidden="true">${i + 1}</span></button>`).join('<span class="sl" aria-hidden="true">/</span>');
@@ -260,6 +261,7 @@
       }
     }
     if (!reduced()) flip(first, vid);
+    tracks(null, true);
     readIdle(true);
     say(`Arranged by ${V[vid].word}. ${V[vid].axes[0]}`);
     switching = true; setTimeout(() => { switching = false; }, reduced() ? 0 : 880);
@@ -280,8 +282,36 @@
     });
   }
 
+  /* ------------------------------------------------------------------ functional-group tracks: glyph -> the class it makes (run time) */
+  let trackHov = null;
+  function tracks(hov = trackHov, fade = false) {
+    trackHov = hov;
+    const t = $('.stage svg.tracks'); if (!t) return;
+    if (S.view !== 'fg' || phone()) { t.innerHTML = ''; return; }
+    const v = V.fg, box = mapBox(), g = geo(v, box), slots = slotsFor(v, box);
+    t.setAttribute('width', box.w); t.setAttribute('height', box.h);
+    const lab = {}; v.marks.forEach((m) => { if (m.t === 'text' && m.g && m.g.startsWith('node:')) lab[m.g.slice(5)] = { x: g.X(m.x) + g.X(m.w) / 2 - 4, y: g.Y(m.y) + 10, hw: g.X(m.w) / 2 + 2 }; });
+    const one = (id, cls) => {
+      const r = R[id], s = slots[id], b = r && hasEx(r) && lab[r.to[0]]; if (!s || !b) return '';
+      const ax = s.x + 9, ay = s.y + 9, sw = clamp(1 + (r.marks || 0) * 0.2, 1, 2.6).toFixed(2);
+      let d;
+      if (r.from[0] === r.to[0]) d = `M${ax - 4} ${ay - 10}C${ax - 22} ${ay - 40} ${ax + 22} ${ay - 40} ${ax + 4} ${ay - 10}`;
+      else {
+        const dx = b.x - ax, dy = b.y - ay, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+        const cut = Math.min(Math.abs(ux) > 1e-3 ? b.hw / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-3 ? 13 / Math.abs(uy) : 1e9) + 3;
+        const sx = ax + ux * 11, sy = ay + uy * 11, ex = b.x - ux * cut, ey = b.y - uy * cut;
+        if (!r.cc) d = `M${sx.toFixed(1)} ${sy.toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}`;
+        else { let px = -uy, py = ux; if (py > 0) { px = -px; py = -py; } const bu = Math.max(16, L * 0.2); d = `M${sx.toFixed(1)} ${sy.toFixed(1)}Q${((sx + ex) / 2 + px * bu).toFixed(1)} ${((sy + ey) / 2 + py * bu).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`; }
+      }
+      return `<path class="tk ${cls}" d="${d}" style="stroke-width:${sw}px" marker-end="url(#tkh-${cls})"/>`;
+    };
+    const sel = RX.filter((r) => S.sel.has(r.id) && r.id !== hov).map((r) => one(r.id, 'sel')).join('');
+    t.innerHTML = `<defs>${['sel', 'hov'].map((c) => `<marker id="tkh-${c}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path class="tkh ${c}" d="M0 0 10 5 0 10Z"/></marker>`).join('')}</defs>${sel}${hov ? one(hov, 'hov') : ''}`;
+    if (fade && !reduced()) t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 620, fill: 'backwards' });
+  }
+
   /* ------------------------------------------------------------------ selection (a set of reaction ids; persists across views) */
-  function refreshSel() {
+  function refreshSel(idle = true) {
     const v = V[S.view];
     RX.forEach((r) => { const b = GL[r.id], on = S.sel.has(r.id); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     $$('[data-g]', $('#map')).forEach((el) => {
@@ -292,12 +322,13 @@
       if (el.getAttribute('aria-label') != null) el.setAttribute('aria-label', groupAria(gid, v));
     });
     store.set('sel', [...S.sel]);
+    tracks();
     if (S.mode === 'results') endResults(false);
-    updateTicket(); readIdle(true);
+    updateTicket(); if (idle) readIdle(true);
   }
   function toggleGlyph(id) {
     const on = !S.sel.has(id); on ? S.sel.add(id) : S.sel.delete(id);
-    refreshSel(); readGlyph(id);
+    refreshSel(false); readGlyph(id);
     say(`${R[id].name} ${on ? 'added' : 'removed'}. ${ticketText()}`);
   }
   function toggleGroup(gid) {
@@ -308,7 +339,7 @@
     }
     const all = gr.members.every((id) => S.sel.has(id));
     gr.members.forEach((id) => (all ? S.sel.delete(id) : S.sel.add(id)));
-    refreshSel(); readGroup(gid);
+    refreshSel(false); readGroup(gid);
     if (!all && !reduced()) gr.members.forEach((id, i) => GL[id].animate([{ transform: 'scale(.4)' }, { transform: 'none' }], { duration: 300, delay: i * 24, easing: EASE }));
     say(`${all ? 'Removed' : 'Added'} ${gr.name}. ${ticketText()}`);
   }
@@ -322,8 +353,8 @@
     }
     if (vid === 'fg') {
       if (!hasEx(r)) return 'no example, so no class change';
-      const d = r.dOx == null ? 'level change not computed' : r.dOx === 0 ? 'same level' : (r.dOx > 0 ? '+' : '−') + Math.abs(r.dOx) + ' level';
-      return `${r.from.map((f) => esc(FG[f] ? FG[f].short : f)).join(' + ')} → ${r.to.map((f) => esc(FG[f] ? FG[f].short : f)).join(' + ')}; ${d}${r.cc ? ', C–C made' : ''}${pv('from')}`;
+      const lv = (f) => (lvOf(f) == null ? '' : ` <span class="lv">${lvOf(f)}</span>`);
+      return `${r.from.map((f) => esc(FG[f] ? FG[f].short : f) + lv(f)).join(' + ')} → ${r.to.map((f) => esc(FG[f] ? FG[f].short : f) + lv(f)).join(' + ')}${r.cc ? '; C–C made' : ''}${pv('from')}`;
     }
     if (vid === 'dis') {
       if (!hasEx(r)) return 'no example, so no product to read';
@@ -364,10 +395,10 @@
   function provLine(r) {
     const f = (r.provisional || []).filter((x) => ['source', 'sink', 'cat', 'reagentClass', 'motif', 'from', 'to', 'dOx', 'cc'].includes(x));
     const stub = (r.flags || []).includes('stub');
-    return `<p class="sm">${f.length ? 'Filed by Claude, provisional: ' + esc(f.map((x) => ({ reagentClass: 'reagent class', cat: 'category', dOx: 'oxidation change', cc: 'C–C', from: 'classes in', to: 'classes out' }[x] || x)).join(', ')) + '.' : ''}${stub ? ' Stub tags (stage A not in yet).' : ''}${(r.flags || []).filter((x) => x !== 'stub').map((x) => ' ' + esc(x.replace(/^stub: /, ''))).join('.')}</p>`;
+    return `<p class="sm">${f.length ? 'Filed by Claude, provisional: ' + esc(f.map((x) => ({ reagentClass: 'reagent class', cat: 'category', dOx: 'redox count', cc: 'C–C', from: 'classes in', to: 'classes out' }[x] || x)).join(', ')) + '.' : ''}${stub ? ' Stub tags (stage A not in yet).' : ''}${(r.flags || []).filter((x) => x !== 'stub' && !/^dOx\b/.test(x)).map((x) => ' ' + esc(/^axis:/.test(x) ? 'Flagged: this move between levels on the functional-group map is not the redox change at carbon' : x.replace(/^stub: /, '').replace(/\.$/, '')) + '.').join('')}</p>`;
   }
   function readGlyph(id) {
-    const r = R[id], lx = LX[id], p = P[id], el = $('#read');
+    const r = R[id], lx = LX[id], p = P[id], el = $('#read'); el.classList.remove('idle');
     S.focus = id;
     const rxs = lx && lx.r && lx.r.length ? `<div class="rxs" aria-hidden="true">${molsSmall(lx.r, 100, 58)}<span class="ar2"><span>${lx.above || ''}</span><svg viewBox="0 0 60 8" preserveAspectRatio="none"><path d="M0 4H54"/><path class="hd" d="M60 4 53 0.5V7.5Z"/></svg></span>${molsSmall(lx.p, 100, 58)}</div>` : `<p class="none">No example reaction: an explain-type entry.</p>`;
     el.innerHTML = `<h2 style="--m:${p.m}">${nameHTML(r)}<span class="c">${esc(code(r))}</span></h2>
@@ -378,7 +409,7 @@
     $$('.gl.hov').forEach((g) => g.classList.remove('hov'));
   }
   function readGroup(gid) {
-    const v = V[S.view], gr = v.groups[gid], el = $('#read'); if (!gr) return;
+    const v = V[S.view], gr = v.groups[gid], el = $('#read'); if (!gr) return; el.classList.remove('idle');
     const mem = gr.members, sel = mem.filter((id) => S.sel.has(id)).length;
     el.innerHTML = `<h2 style="--m:${groupM(mem).toFixed(3)}">${esc(gr.name)}</h2>
       ${gr.what ? `<p class="sm">${esc(gr.what)}</p>` : ''}
@@ -388,14 +419,15 @@
   }
   function keyHTML() {
     const k = (r, t) => `<span>${glyphSVG(r)}</span><span>${t}</span>`;
-    return `<div class="key">${k({ ex: 1, from: [1], to: [1], dOx: 1 }, 'oxidation: tilts up')}${k({ ex: 1, from: [1], to: [1], dOx: -1 }, 'reduction: tilts down')}${k({ ex: 1, from: [1], to: [1], dOx: 0, cc: true }, 'cross-bar: a C–C bond is made')}${k({}, 'ring: no example reaction')}<span class="inv">${glyphSVG({ ex: 1, from: [1], to: [1], dOx: 0 })}</span><span>selected · stroke weight = mastery</span></div>`;
+    const g = (m, cc) => ({ ex: 1, from: [1], to: [1], mv: m, cc });
+    return `<div class="key">${k(g(1), 'tilts up: its class sits a level higher (functional-group map)')}${k(g(-1), 'tilts down: a level lower. A move is not always a redox step')}${k(g(0, true), 'cross-bar: a C–C bond is made')}${k({}, 'ring: no example reaction')}<span class="inv">${glyphSVG(g(0))}</span><span>selected · stroke weight = mastery</span></div>`;
   }
   let idleT = 0;
   function readIdle(soon) {
     clearTimeout(idleT);
     const go = () => {
       if (S.mode === 'results') return readResults();
-      const v = V[S.view], el = $('#read'), pl = plan();
+      const v = V[S.view], el = $('#read'), pl = plan(); el.classList.add('idle');
       S.focus = null;
       const q = pl.qs.length ? `<p class="hd2">Next in the session</p><ol class="queue" id="queue">${queueHTML(pl.qs)}</ol>` : '';
       el.innerHTML = `<ul class="ax">${v.axes.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>${pl.qs.length ? '' : keyHTML()}${q}
@@ -417,8 +449,8 @@
   }
 
   window.__atlasParts = { A, C, LAY, R, RX, LX, ITEM, MOL, CHUNK, FG, SRC, SNK, CAT, RC, MOT, V, VORDER, P, S, ORD, CAPS, KIND, SVG, GL,
-    $, $$, esc, strip, clamp, wait, store, hash, rng, say, chem, reduced, phone, EASE, EASE_IO, hasEx, order, code, nameHTML, prov, groupM, groupMarks,
-    glyphSVG, glyphLabel, makeGlyphs, renderMap, setView, refreshSel, toggleGlyph, toggleGroup, readGlyph, readGroup, readIdle, whereText, miniMap, groupBounds, REF, queueHTML, molsSmall, provLine, geo, slotsFor, scalePath, fitQueue };
+    $, $$, esc, bd, strip, clamp, wait, store, hash, rng, say, chem, reduced, phone, EASE, EASE_IO, hasEx, mv, lvOf, order, code, nameHTML, prov, groupM, groupMarks,
+    glyphSVG, glyphLabel, makeGlyphs, tracks, renderMap, setView, refreshSel, toggleGlyph, toggleGroup, readGlyph, readGroup, readIdle, whereText, miniMap, groupBounds, REF, queueHTML, molsSmall, provLine, geo, slotsFor, scalePath, fitQueue };
   // part 2 (proto2.js) adds the ticket, sessions, drills and results, and starts the page
   function plan() { return window.__atlasPlan ? window.__atlasPlan() : { qs: [], all: [] }; }
   function ticketText() { return window.__atlasTicketText ? window.__atlasTicketText() : ''; }

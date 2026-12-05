@@ -1,5 +1,8 @@
 # Atlas: plan (stage B, written before building)
 
+> Built since: see `NOTES.md` for what changed on the real data (the functional-group view is transposed and its
+> tracks are drawn on demand; the glyph tilt is the class move on the map, not `dOx`).
+
 One set of reaction glyphs, four arrangements. This plan covers the research, each view's layout, the switching
 motion, the drills, the phone forms and the data loading. The last section checks the plan for genericness, as
 `round2/PLANS.md` did.

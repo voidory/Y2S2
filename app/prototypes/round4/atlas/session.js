@@ -3,7 +3,7 @@
   'use strict';
   const X = window.__atlasParts;
   const { A, R, RX, LX, ITEM, MOL, CHUNK, FG, CAT, RC, MOT, V, VORDER, P, S, ORD, CAPS, KIND, SVG, GL,
-    $, $$, esc, strip, clamp, wait, store, hash, rng, say, chem, reduced, phone, EASE, EASE_IO, hasEx, order, code, prov,
+    $, $$, esc, bd, strip, clamp, wait, store, hash, rng, say, chem, reduced, phone, EASE, EASE_IO, hasEx, order, code, prov,
     makeGlyphs, renderMap, setView, refreshSel, toggleGlyph, toggleGroup, readGlyph, readGroup, readIdle, whereText, miniMap, queueHTML, glyphLabel } = X;
 
   /* ------------------------------------------------------------------ the class graph (functional-group view's drawn edges) */
@@ -31,6 +31,10 @@
       const st = path[0].a, tg = path[path.length - 1].b, nodes = [st, ...path.map((x) => x.b)];
       if (new Set(nodes).size !== nodes.length) return;
       if (dist(st, tg) < 2) return;
+      if ([st, tg].some((c) => FG[c] && FG[c].kind && FG[c].kind !== 'claim')) return; // no C–H pseudo-class or overlay as an end
+      // a sibling class (same band, same level: aldehyde and ketone) one step from the target: the course likely does it
+      // in one step on the start class too, so a "2–3 steps" question would mislead
+      if (EDGES.some((x) => x.b === tg && FG[x.a] && FG[st] && FG[x.a].band === FG[st].band && FG[x.a].ox === FG[st].ox)) return;
       cands.push({ st, tg, n: path.length });
     }));
     cands.sort((x, y) => x.n - y.n || (hash(x.st + x.tg) - hash(y.st + y.tg)));
@@ -262,7 +266,7 @@
   }
   const LET = 'ABCDE';
   function optsHTML(opts, act, id = 'choices') {
-    return `<ol class="choices" id="${id}">${opts.map((o, i) => `<li><button type="button" class="ch" data-act="${act}" data-i="${i}"><span class="kc">${LET[i]}</span><span class="cn">${o.sc ? `<span class="sc">${o.sc}</span>` : ''}<span>${o.html || esc(o.label)}</span></span><span class="v"></span></button></li>`).join('')}</ol>`;
+    return `<ol class="choices" id="${id}">${opts.map((o, i) => `<li><button type="button" class="ch" data-act="${act}" data-i="${i}"><span class="kc">${LET[i]}</span><span class="cn">${o.sc ? `<span class="sc">${o.sc}</span>` : ''}<span>${o.html || bd(o.label)}</span></span><span class="v"></span></button></li>`).join('')}</ol>`;
   }
   function renderQ(animate = true) {
     const s = S.session, q = s.qs[s.i], r = R[q.r], lx = LX[q.r];
@@ -286,7 +290,7 @@
       html = `<div class="rx" role="img" aria-label="The product"><div class="side">${mols(lx.p, molScale([lx.p]) * 0.9)}</div></div><p class="qtask">1 · Which motif does this product hold?</p>${optsHTML(q.opts, 'pick')}<div class="part2" id="part2"></div>`;
     } else if (q.k === 'route') {
       s.st.cur = q.st; s.st.steps = [];
-      html = `<p class="route" id="routeS"></p><p class="generic">Pick one reagent per step. Any route that reaches the target in at most three steps counts; every path in the class graph is checked, not one key.</p><div id="ropts"></div>`;
+      html = `<p class="route" id="routeS"></p><p class="generic">Pick one reagent per step. Any route that reaches the target in at most three steps counts: every path is checked, not one key. Arrows come only from the lexicon's example reactions, so a step the course teaches on a sibling class (an example on a ketone, say) is not an arrow from an aldehyde here.</p><div id="ropts"></div>`;
     }
     qin.innerHTML = html;
     if (q.k === 'route') routeStep();
@@ -334,7 +338,7 @@
 
   /* ---- translate: place the reaction in another view */
   function translateOpts(q) {
-    const r = R[q.r], v = V[q.to], ans = v.place[q.r], rr = rng(hash(q.r + q.to + S.runs));
+    const r = R[q.r], v = V[q.to], ans = q.to === 'fg' ? 'edge:' + r.from[0] + '>' + r.to[0] + (r.cc ? '|cc' : '') : v.place[q.r], rr = rng(hash(q.r + q.to + S.runs));
     let cands = [];
     if (q.to === 'mech') {
       const [src, snk] = (ans.startsWith('cell:') ? ans.slice(5).split('|') : [null, null]);
@@ -361,7 +365,7 @@
       cands = Object.keys(v.groups).filter((g) => (g.startsWith('motif:') || g.startsWith('nomotif:')) && g !== ans).map((g) => ({ g, d: Math.abs(tier(g) - tier(ans)) / 100 + rr() }));
     }
     const seen = new Set(); cands = cands.sort((a, b) => a.d - b.d).filter((c) => { const l = optLabel(q.to, c); if (seen.has(l)) return false; seen.add(l); return true; });
-    const right = q.to === 'rea' ? 'rc:' + (r.reagentClass || '__none') : ans;
+    const right = q.to === 'rea' ? 'rc:' + (r.reagentClass || '__none') : ans; // fg: the arrow (class in -> class out)
     const opts = [{ g: right, right: true }, ...cands.slice(0, 4)].map((o) => ({ ...o, label: optLabel(q.to, o) }));
     const r2 = rng(hash('o' + q.r + S.runs)); for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r2() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
     return opts;
@@ -377,7 +381,7 @@
     if (q.k === 'translate') {
       const o = q.opts[i]; if (!o) return; const ok = !!o.right;
       record(ok); markChoices('#choices', q.opts, i);
-      const r = R[q.r], right = q.opts.find((x) => x.right), frame = q.to === 'rea' ? V.rea.place[q.r] : right.g;
+      const r = R[q.r], right = q.opts.find((x) => x.right), frame = q.to === 'rea' || q.to === 'fg' ? V[q.to].place[q.r] : right.g;
       $('.qhead').innerHTML = headHTML(q, true);
       const pf = q.to === 'rea' ? null : (V[q.to].groups[o.g] && !o.right ? o.g : null);
       feedback(`<p class="vd">${ok ? 'Right.' : 'Missed.'}</p><p>By ${esc(V[q.to].word)}, ${X.nameHTML(r)} sits at <b>${esc(right.label)}</b>.</p>
@@ -401,7 +405,7 @@
     const r = R[q.r], lx = LX[q.r], m = MOT[r.motif];
     $('.qhead').innerHTML = headHTML(q, true);
     feedback(`<p class="vd">${ok ? 'Right.' : s.st.p1.ok || ok2 ? 'Half right.' : 'Missed.'}</p>
-      <p><b>${esc(m.name)}</b>, made by <b>${X.nameHTML(r)}</b> (${lx.above || ''}). ${m.disconnection ? 'Disconnect: ' + esc(m.disconnection) + '.' : ''}</p>
+      <p><b>${esc(m.name)}</b>, made by <b>${X.nameHTML(r)}</b> (${lx.above || ''}). ${m.disconnection ? 'Disconnect: ' + esc(m.disconnection.replace(/\.+$/, '')) + '.' : ''}</p>
       <p>${lx.change || ''}.</p><p class="sm">Both parts must be right to count. ${provField('dis', r)}</p>`);
   }
   function provField(vid, r) {
@@ -420,7 +424,7 @@
     const r = R[q.r], rr = rng(hash('m' + q.r + S.runs));
     const others = A.motifs.filter((m) => m.id !== r.motif).map((m) => ({ g: 'motif:' + m.id, d: rr() }));
     const opts = [{ g: 'motif:' + r.motif, right: true }, ...others.sort((a, b) => a.d - b.d).slice(0, 3), { g: 'nomotif:cc' }].slice(0, 5)
-      .map((o) => { const m = o.g.startsWith('motif:') ? MOT[o.g.slice(6)] : null; return { ...o, label: m ? m.name : V.dis.groups[o.g].name, sc: m && m.glyph ? (MOL[m.glyph] || (/^<svg/.test(m.glyph) ? m.glyph : '')) : '' }; });
+      .map((o) => { const m = o.g.startsWith('motif:') ? MOT[o.g.slice(6)] : null; return { ...o, label: m ? m.name : V.dis.groups[o.g].name, sc: m && m.glyph ? esc(m.glyph) : '' }; });
     const r2 = rng(hash('mo' + q.r)); for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r2() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
     return opts;
   }
@@ -435,8 +439,8 @@
   /* ---- route: start class -> target class, one reagent per step; marked against every path */
   function routeSentence() {
     const s = S.session, q = s.qs[s.i], st = s.st;
-    const steps = st.steps.map((e) => `<span class="rg">${e.rg}</span>→ <span class="st">${esc(FG[e.b].short)}</span>`).join(' ');
-    return `Start: <b>${esc(FG[q.st].name)}</b>. Target: <b>${esc(FG[q.tg].name)}</b>, in 2–3 steps.<br><span class="st">${esc(FG[q.st].short)}</span> ${steps}${st.done ? '' : ' <span class="q">→ ?</span>'}`;
+    const steps = st.steps.map((e) => `<span class="rg">${e.rg}</span>→ <span class="st">${bd(FG[e.b].short)}</span>`).join(' ');
+    return `Start: <b>${esc(FG[q.st].name)}</b>. Target: <b>${esc(FG[q.tg].name)}</b>, in 2–3 steps.<br><span class="st">${bd(FG[q.st].short)}</span> ${steps}${st.done ? '' : ' <span class="q">→ ?</span>'}`;
   }
   function routeStep() {
     const s = S.session, q = s.qs[s.i], st = s.st, left = 3 - st.steps.length;
@@ -474,19 +478,21 @@
     const all = paths(q.st, q.tg, 3), best = all.slice().sort((a, b) => a.length - b.length)[0];
     feedback(`<p class="vd">${ok ? 'Reached it.' : 'Not reached.'}</p>
       ${st.dead ? `<p>${esc(st.dead)}</p>` : ''}
-      <p>${all.length} route${all.length === 1 ? '' : 's'} in the class graph reach ${esc(FG[q.tg].name)} from ${esc(FG[q.st].name)} in three steps or fewer${best ? `; the shortest: ${best.map((e) => `${esc(FG[e.a].short)} (${strip(e.rg)}) → `).join('')}${esc(FG[q.tg].short)}` : ''}.</p>
-      <div class="fmap">${routeMap(st.steps, ok ? [] : (best || []), q)}<p class="cap sm">Your route in heavy ink${ok ? '' : '; a shortest route dashed'}. Functional-group view, small.</p></div>
+      <p>${all.length} reagent sequence${all.length === 1 ? '' : 's'} in the lexicon's examples reach ${esc(FG[q.tg].name)} from ${esc(FG[q.st].name)} in three steps or fewer${best ? `; one of the shortest: ${best.map((e) => `${bd(FG[e.a].short)} (${e.rg}) → `).join('')}${bd(FG[q.tg].short)}` : ''}.</p>
+      <div class="fmap">${routeMap(st.steps, ok ? [] : (best || []), q)}<p class="cap sm">Your route in heavy ink${ok ? '' : '; a shortest route dashed'}. The functional-group view, small: up is a higher level.</p></div>
       <p class="sm">Generic, at the class level: real targets need the skeleton too. Class tags are ${A.stub ? 'stub tags' : 'computed from the examples'}.</p>`);
   }
   function routeMap(taken, alt, q) {
-    const v = V.fg, w = 300, k = w / X.LAY.ref.w, h = Math.round(v.h * k), g = { X: (x) => x * k, Y: (y) => y * k };
+    // the functional-group view, small: every class a dot at its place; the route's classes named; levels as rules
+    const v = V.fg, w = 440, k = w / X.LAY.ref.w, h = Math.round(v.h * k);
     let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">`;
-    v.marks.filter((m) => m.t === 'path').forEach((m) => { s += `<path class="ln" d="${X.scalePath(m.d, g)}"/>`; });
-    const node = {}; v.marks.filter((m) => m.t === 'text' && m.g && m.g.startsWith('node:')).forEach((m) => { node[m.g.slice(5)] = { x: m.x * k, y: (m.y + 10) * k }; });
+    v.marks.filter((m) => m.t === 'line' && m.y1 === m.y2).forEach((m) => { s += `<path class="ln" d="M${(m.x1 * k).toFixed(1)} ${(m.y1 * k).toFixed(1)}H${(m.x2 * k).toFixed(1)}"/>`; });
+    const node = {}; v.marks.filter((m) => m.t === 'text' && m.g && m.g.startsWith('node:')).forEach((m) => { node[m.g.slice(5)] = { x: (m.x + m.w / 2) * k, y: (m.y + 10) * k }; });
     const seg = (es, cls) => es.forEach((e) => { const a = node[e.a], b = node[e.b]; if (a && b) s += `<path class="${cls}" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}"/>`; });
     seg(alt, 'alt'); seg(taken, 'tk');
-    const on = new Set([q.st, q.tg, ...taken.map((e) => e.b)]);
-    Object.entries(node).forEach(([id, p]) => { s += `<text x="${p.x.toFixed(1)}" y="${(p.y + 3).toFixed(1)}" text-anchor="middle" class="${on.has(id) ? 'on' : ''}">${esc(FG[id].short)}</text>`; });
+    const on = new Set([q.st, q.tg, ...taken.map((e) => e.b), ...alt.map((e) => e.b)]);
+    Object.entries(node).forEach(([id, p]) => { if (!on.has(id)) s += `<rect class="d" x="${(p.x - 1.5).toFixed(1)}" y="${(p.y - 1.5).toFixed(1)}" width="3" height="3"/>`; });
+    Object.entries(node).forEach(([id, p]) => { if (on.has(id)) s += `<text x="${p.x.toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="middle" class="on${id === q.tg ? ' tg' : ''}">${esc(FG[id].short)}</text>`; });
     return s + '</svg>';
   }
 
@@ -564,6 +570,7 @@
   }
   function readResults() {
     const s = S.results; if (!s) return;
+    $('#read').classList.remove('idle');
     $('#read').innerHTML = `<p class="hd2">This session, question by question</p><ol class="queue" id="queue">${queueHTML(s.qs, s.res)}</ol><p class="sm">Arranged by ${esc(V[S.view].word)}: the glyphs that were in the session thicken or thin in turn.</p>`;
     X.fitQueue();
   }
@@ -600,10 +607,10 @@
     if (S.mode === 'q' || phone()) return;
     const gl = e.target.closest && e.target.closest('.gl'), gr = !gl && e.target.closest && e.target.closest('[data-g]');
     clearTimeout(hovT);
-    if (gl) { if (S.focus !== gl.dataset.r) readGlyph(gl.dataset.r); hoverEdge(null); }
-    else if (gr && $('#map').contains(gr)) { hovT = setTimeout(() => readGroup(gr.dataset.g), 60); hoverEdge(gr.dataset.g); }
+    if (gl) { if (S.focus !== gl.dataset.r) readGlyph(gl.dataset.r); hoverEdge(gl.dataset.r); }
+    else if (gr && $('#map').contains(gr)) { hovT = setTimeout(() => readGroup(gr.dataset.g), 60); hoverEdge(null); }
   };
-  function hoverEdge(gid) { $$('#map path.edge').forEach((p) => p.classList.toggle('hov', p.dataset.g === gid)); }
+  function hoverEdge(rid) { if (X.tracks) X.tracks(rid || null); }
   $('#map').addEventListener('pointerover', onPoint);
   $('#map').addEventListener('focusin', onPoint);
   $('#map').addEventListener('pointerleave', () => { if (S.mode !== 'q' && !phone()) { hovT = setTimeout(() => readIdle(), 250); hoverEdge(null); } });
@@ -664,5 +671,6 @@
   }
   const go = () => { makeGlyphs(); renderMap(); updateTicket(); entrance(); hintOnce(); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
-  window.__atlas = { S, P, plan, V, R, setView, EDGES, paths, routeFor };
+  // for tests and the demo recording: start a session from a chosen list of questions (qsFor / routeFor make them)
+  window.__atlas = { S, P, plan, V, R, setView, EDGES, paths, routeFor, qsFor, start: (qs) => startSession(qs) };
 })();

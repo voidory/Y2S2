@@ -52,6 +52,7 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
 :focus-visible { outline: 2px solid var(--act); outline-offset: 3px; }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 sub, sup { font-size: .68em; line-height: 0; }
+.bd { font-family: var(--body); font-weight: 600; font-stretch: 100%; padding: 0 .04em; }
 
 .mol path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .mol .f { fill: currentColor; stroke: none; }
@@ -112,7 +113,7 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 .lab.colh { font-size: 16px; }
 .lab.brkl { font-size: var(--t2); font-weight: calc(300 + 600 * var(--m)); font-stretch: calc(60% + 60% * var(--wd)); }
 .lab.brkl.vert { writing-mode: vertical-rl; transform: translate(-50%, -50%) rotate(180deg) !important; }
-.lab.deth { font-family: var(--body); font-size: var(--t2); color: var(--grey); }
+.lab.deth { font-family: var(--body); font-size: var(--t2); color: var(--grey); white-space: normal; line-height: 1.25; }
 .lab.detc { font-size: var(--t2); font-weight: calc(400 + 500 * var(--m)); font-stretch: 90%; }
 .lab.oxh { font-family: var(--mono); font-size: var(--t2); font-weight: 500; }
 .lab.axis, .lab.trayl { font-family: var(--body); font-size: var(--t1); color: var(--grey); }
@@ -125,27 +126,31 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 .lab.node.none { color: var(--grey); font-weight: 400; }
 .lab.node.on { background: var(--ink); }
 .lab.tierh { font-size: var(--t3); font-weight: calc(560 + 340 * var(--m)); font-stretch: 92%; }
-.lab.rch { font-size: var(--t4); line-height: 1; font-weight: calc(300 + 600 * var(--m)); font-stretch: calc(62% + 70% * var(--wd)); }
+.lab.rch { font-size: 16px; line-height: 1.1; font-weight: calc(300 + 600 * var(--m)); font-stretch: calc(78% + 30% * var(--wd)); }
 .lab .n { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--grey); margin-left: 5px; font-stretch: 100%; vertical-align: .15em; }
 .lab.on .n { color: var(--ash); }
 /* motif cell head: schematic + name */
-.motif { position: absolute; display: flex; gap: var(--sp2); align-items: flex-start; text-align: left; padding: 2px; margin: -2px; }
-.motif .sc { flex: 0 0 auto; height: 30px; color: inherit; }
-.motif .sc svg { height: 30px; width: auto; display: block; }
-.motif .sc .mol path { stroke-width: 1.4; }
-.motif .nm { font-family: var(--display); font-size: var(--t2); line-height: 1.12; font-weight: calc(400 + 500 * var(--m)); font-stretch: 90%; white-space: normal; }
-.motif.empty .nm { color: var(--grey); }
+.motif { position: absolute; display: flex; flex-direction: column; gap: 1px; align-items: flex-start; text-align: left; padding: 2px 3px; margin: -2px -3px; }
+.motif .nm { font-family: var(--display); font-size: var(--t2); line-height: 1.1; font-weight: calc(400 + 500 * var(--m)); font-stretch: 90%; white-space: nowrap; }
+.motif .sc { font-family: var(--mono); font-size: 13px; line-height: 1.2; color: inherit; white-space: nowrap; letter-spacing: -.02em; }
+.motif.empty .nm, .motif.empty .sc { color: var(--grey); }
 .motif:hover .nm { text-decoration: underline; text-underline-offset: .14em; }
 .motif.on { background: var(--ink); color: var(--bone); }
 /* cell hit areas (selection by cell) */
-.hit { position: absolute; cursor: pointer; }
+.hit { position: absolute; cursor: pointer; overflow: hidden; }
 .hit:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .hit.on { background: color-mix(in srgb, var(--ink) 7%, transparent); }
-.hit .gap { position: absolute; left: 8px; top: 6px; font-size: var(--t1); color: var(--grey); opacity: 0; transition: opacity var(--fast); pointer-events: none; }
+.hit .gap { position: absolute; left: 6px; top: 4px; white-space: nowrap; font-size: var(--t1); color: var(--grey); opacity: 0; transition: opacity var(--fast); pointer-events: none; }
 .hit:hover .gap { opacity: 1; }
 
 /* glyph slots and glyphs: the objects that move */
 .slots { position: absolute; inset: 0; pointer-events: none; }
+/* functional-group tracks, drawn at run time from a glyph to the class it makes */
+.tracks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.tracks .tk { fill: none; stroke: var(--ink); stroke-linecap: round; }
+.tracks .tk.sel { stroke: color-mix(in srgb, var(--ink) 50%, var(--bone)); }
+.tracks .tkh { fill: var(--ink); }
+.tracks .tkh.sel { fill: color-mix(in srgb, var(--ink) 50%, var(--bone)); }
 .slot { position: absolute; width: 18px; height: 18px; }
 .gl {
   position: absolute; left: 0; top: 0; width: 18px; height: 18px; display: block; pointer-events: auto; color: var(--ink);
@@ -280,7 +285,7 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 .qcount { font-family: var(--mono); font-size: var(--t2); font-variant-numeric: tabular-nums; }
 .qhead { display: grid; grid-template-columns: var(--sp8) minmax(0, 1fr); align-items: baseline; column-gap: var(--sp4); padding: var(--sp5) var(--gut) 0 0; }
 .qhead .code { font-family: var(--mono); font-size: var(--t1); color: var(--grey); padding-left: var(--gut); }
-.qhead .fn { margin: 0; font-family: var(--display); font-size: var(--t6); line-height: 1; font-stretch: 84%; font-weight: calc(300 + 600 * var(--m)); transition: --m 1100ms var(--ease); }
+.qhead .fn { grid-column: 2; margin: 0; font-family: var(--display); font-size: var(--t6); line-height: 1; font-stretch: 84%; font-weight: calc(300 + 600 * var(--m)); transition: --m 1100ms var(--ease); }
 .qhead .fn.hide { color: var(--grey); font-weight: 300; }
 .qhead .fa { grid-column: 2; font-size: var(--t3); color: var(--grey); margin-top: var(--sp2); }
 .qhead .fa b { color: var(--ink); font-weight: 600; }
@@ -342,7 +347,7 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 .ch::after { content: ''; position: absolute; inset: 0; background: var(--sweep); mix-blend-mode: difference; transform: scaleX(0); transform-origin: left; pointer-events: none; }
 .ch .kc { justify-self: start; vertical-align: 0; }
 .ch .cn { font-family: var(--display); font-size: var(--t4); line-height: 1.1; font-stretch: 90%; font-weight: 560; display: flex; align-items: center; gap: var(--sp3); }
-.ch .cn .sc svg { height: 32px; width: auto; display: block; }
+.ch .cn .sc { font-family: var(--mono); font-size: var(--t2); font-weight: 400; min-width: 11em; color: var(--grey); }
 .ch .v { font-size: var(--t2); display: flex; gap: var(--sp2); align-items: center; white-space: nowrap; }
 .ch .v svg { width: 16px; height: 16px; }
 .ch .v path { fill: none; stroke: currentColor; stroke-width: 2.4; }
@@ -376,15 +381,15 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 .fbk .primary { align-self: end; }
 .fbk .primary:focus-visible { outline-color: var(--bone); }
 .fbk .fmap { display: flex; gap: var(--sp4); align-items: center; margin: var(--sp2) 0; }
-.fbk .fmap svg { width: 260px; height: auto; flex: 0 0 auto; }
-.fbk .fmap .d { fill: color-mix(in srgb, var(--bone) 28%, transparent); }
+.fbk .fmap svg { height: auto; flex: 0 0 auto; max-width: 100%; }
+.fbk .fmap .d { fill: color-mix(in srgb, var(--bone) 45%, transparent); }
 .fbk .fmap .me { fill: var(--bone); }
 .fbk .fmap .pk { fill: none; stroke: var(--bone); stroke-width: 1.6; stroke-dasharray: 3 2; }
 .fbk .fmap .mf { fill: none; stroke: var(--bone); stroke-width: 1.4; }
 .fbk .fmap .ln { stroke: color-mix(in srgb, var(--bone) 22%, transparent); fill: none; }
 .fbk .fmap .tk { stroke: var(--bone); stroke-width: 3; fill: none; }
 .fbk .fmap .alt { stroke: var(--bone); stroke-width: 1.6; stroke-dasharray: 4 3; fill: none; }
-.fbk .fmap text { fill: var(--ash); font: 500 10px var(--body); }
+.fbk .fmap text { fill: var(--ash); font: 500 12px var(--body); paint-order: stroke; stroke: var(--ink); stroke-width: 4px; }
 .fbk .fmap text.on { fill: var(--bone); font-weight: 700; }
 .fbk .fmap .cap { font-size: var(--t2); max-width: 40ch; }
 .keys { position: absolute; right: var(--gut); bottom: var(--sp4); display: flex; gap: var(--sp4); font-size: var(--t1); color: var(--grey); z-index: 5; align-items: center; }
@@ -404,8 +409,8 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 .plist .ph { font-family: var(--display); font-size: var(--t4); line-height: 1.1; font-weight: calc(400 + 500 * var(--m)); font-stretch: 90%; padding: var(--sp1) 4px; margin: 0 -4px; min-height: 36px; }
 .plist .ph.on { background: var(--ink); color: var(--bone); }
 .plist .ph.empty { color: var(--grey); }
-.plist .pl { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: var(--sp2); align-items: start; padding: 2px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
-.plist .pl .lb { font-size: var(--t1); line-height: 1.25; padding: 7px 4px; margin-left: -4px; text-align: left; font-weight: calc(400 + 400 * var(--m)); }
+.plist .pl { display: grid; grid-template-columns: 7.6em minmax(0, 1fr); gap: var(--sp2); align-items: start; padding: 2px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
+.plist .pl .lb { font-size: 14px; line-height: 1.25; padding: 7px 4px; margin-left: -4px; text-align: left; font-weight: calc(400 + 400 * var(--m)); }
 .plist .pl .lb.on { background: var(--ink); color: var(--bone); }
 .plist .pl .lb.empty { color: var(--grey); }
 .plist .pl .gs { display: flex; flex-wrap: wrap; gap: 0; min-height: 34px; align-items: center; }
@@ -422,7 +427,8 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
   .arr { font-size: var(--t3); line-height: 1.3; }
   .arr .vw { padding: 6px 0; }
   .arr .vw .k { display: none; }
-  .sample { position: absolute; right: var(--gut); top: var(--sp2); }
+  .sample { position: static; }
+  .read.idle { display: none; }
   .map { grid-area: 2 / 1; overflow-y: auto; overflow-x: hidden; padding: 0 var(--gut); }
   .stage { height: auto; min-height: 100%; }
   .read { grid-area: 3 / 1; border-left: 0; border-top: 1px solid var(--ink); padding: var(--sp2) var(--gut); gap: var(--sp2); max-height: 40vh; overflow-y: auto; }

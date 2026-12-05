@@ -752,16 +752,16 @@ window.ATLAS = {
    "id": "cyclohexenone",
    "name": "cyclohexenone",
    "short": "cyclohexenone",
-   "smarts": "[#8]=[#6]1[#6:1]=[#6:2][#6][#6][#6]1",
-   "disconnection": "Robinson annulation: disconnect the ring C=C (aldol) and then the Michael bond: ketone + methyl vinyl ketone.",
+   "smarts": "[#8]=[#6:1]1[#6:2]=[#6:3][#6:4][#6:5][#6:6]1",
+   "disconnection": "Robinson annulation: disconnect the ring C=C (aldol) and then the Michael bond: ketone + methyl vinyl ketone. Checked only as 'a ring atom is in a new C–C bond': by bond count alone the atom map cannot tell which ring of the product is the old one.",
    "glyph": "O=C1–C=C–C–C–C1",
-   "bond": "CC"
+   "bond": "ring"
   },
   {
    "id": "dicarbonyl15",
    "name": "1,5-dicarbonyl",
    "short": "1,5-diC=O",
-   "smarts": "[#8]=[#6:1][#6:2][#6:3][#6:4][#6:5]=[#8]",
+   "smarts": "[#8]=[#6:1]~[#6:2]~[#6:3]~[#6:4]~[#6:5]=[#8]",
    "disconnection": "Michael: disconnect C2–C3 (or C3–C4): an enolate (or enamine) + an enone.",
    "glyph": "O=C–C–C–C–C=O",
    "bond": "CC"
@@ -914,7 +914,7 @@ window.ATLAS = {
    "id": "dicarbonyl16",
    "name": "1,6-dicarbonyl",
    "short": "1,6-diC=O",
-   "smarts": "[#8]=[#6:1][#6][#6][#6][#6][#6:2]=[#8]",
+   "smarts": "[#8]=[#6:1]~[#6]~[#6]~[#6]~[#6]~[#6:2]=[#8]",
    "disconnection": "Reconnect C1 to C6: a cyclohexene, cleaved by ozonolysis or OsO4/NaIO4.",
    "glyph": "O=C–C4–C=O",
    "bond": "broken"
@@ -1092,8 +1092,8 @@ window.ATLAS = {
     "sulfonate"
    ],
    "fromPartner": [],
-   "dOx": null,
-   "cc": true,
+   "dOx": 0,
+   "cc": false,
    "ccBroken": false,
    "source": "n",
    "sink": "LG",
@@ -1124,9 +1124,7 @@ window.ATLAS = {
    "ccHeuristic": true,
    "ccMapped": false,
    "flags": [
-    "cc: heuristic says True, atom mapping says False; no override recorded",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be 0)",
-    "C–C bond formed but no motif assigned"
+    "cc override (not formed): The tosyl group's aryl and methyl carbons come in with TsCl, which is not drawn as a reactant, so the product's largest carbon component grows without any C–C bond being made. The atom map agrees (no new C–C)."
    ],
    "provisional": [
     "source",
@@ -1654,8 +1652,8 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Nu → sp³ C–LG), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
-    "to: nothing gained; the product's groups at (or next to) the change are listed"
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed"
    ],
    "provisional": [
     "source",
@@ -1828,7 +1826,7 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Acidity, basicity, nucleophilicity), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
     "axis: from → to moves -2 on the oxidation axis but dOx (per carbon) is +0"
    ],
    "provisional": [
@@ -1895,8 +1893,8 @@ window.ATLAS = {
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Nu → sp³ C–LG), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
-    "to: nothing gained; the product's groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -1965,7 +1963,7 @@ window.ATLAS = {
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -2254,7 +2252,7 @@ window.ATLAS = {
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed"
+    "from: nothing lost from the substrate; its groups at the change are listed"
    ],
    "provisional": [
     "source",
@@ -2312,7 +2310,7 @@ window.ATLAS = {
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed"
+    "from: nothing lost from the substrate; its groups at the change are listed"
    ],
    "provisional": [
     "source",
@@ -2370,7 +2368,7 @@ window.ATLAS = {
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed"
+    "from: nothing lost from the substrate; its groups at the change are listed"
    ],
    "provisional": [
     "source",
@@ -2436,8 +2434,8 @@ window.ATLAS = {
    "ccMapped": true,
    "flags": [
     "cat: derived from family (E⁺ → arene (SEAr)), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
-    "to: nothing gained; the product's groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -2507,7 +2505,7 @@ window.ATLAS = {
    "ccMapped": true,
    "flags": [
     "cat: derived from family (E⁺ → arene (SEAr)), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -2530,7 +2528,7 @@ window.ATLAS = {
    "chunk": "CM2031/I14",
    "marks": 3.64,
    "from": [
-    "arene"
+    "ch"
    ],
    "to": [
     "acid"
@@ -2568,7 +2566,7 @@ window.ATLAS = {
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed"
+    "from: nothing lost from the substrate; a C–H bond reacts, so C–H"
    ],
    "provisional": [
     "source",
@@ -3897,9 +3895,9 @@ window.ATLAS = {
     "lactone"
    ],
    "fromPartner": [],
-   "dOx": 0,
+   "dOx": -1,
    "cc": false,
-   "ccBroken": true,
+   "ccBroken": false,
    "source": "Hm",
    "sink": "CO",
    "sink2": null,
@@ -3909,9 +3907,7 @@ window.ATLAS = {
    "reagentRule": "'NaBH4' in exReagent",
    "motif": null,
    "motifStatus": null,
-   "motifsMatched": [
-    "betasub"
-   ],
+   "motifsMatched": [],
    "items": [
     "lx-nabh4-p",
     "lx-nabh4-r"
@@ -3929,12 +3925,9 @@ window.ATLAS = {
    "mainProduct": "CC1CCC(=O)O1",
    "oxShift": -2,
    "ccHeuristic": false,
-   "ccMapped": true,
+   "ccMapped": false,
    "flags": [
-    "cc: heuristic says False, atom mapping says True; no override recorded",
-    "axis: from → to moves -2 on the oxidation axis but dOx (per carbon) is +0",
-    "dOx 0 at carbon with a redox reagent (hydride): the change is at a heteroatom, or carbon levels cancel",
-    "a C–C bond is broken"
+    "axis: from → to moves -2 on the oxidation axis but dOx (per carbon) is -1"
    ],
    "provisional": [
     "source",
@@ -4672,7 +4665,7 @@ window.ATLAS = {
     "ketone"
    ],
    "to": [
-    "arene"
+    "ch"
    ],
    "fromPartner": [],
    "dOx": -2,
@@ -4708,7 +4701,7 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Reduction (H₂, metal)), not filed in round 2",
-    "to: nothing gained; the product's groups at (or next to) the change are listed"
+    "to: nothing gained; the group is replaced by H, so C–H"
    ],
    "provisional": [
     "source",
@@ -5026,7 +5019,7 @@ window.ATLAS = {
     "aldehyde"
    ],
    "fromPartner": [],
-   "dOx": 2,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -5061,6 +5054,7 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Oxidation), not filed in round 2",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (2) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -5090,7 +5084,7 @@ window.ATLAS = {
     "ketone"
    ],
    "fromPartner": [],
-   "dOx": 3,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -5125,6 +5119,7 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Oxidation), not filed in round 2",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (3) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -5153,7 +5148,7 @@ window.ATLAS = {
     "ketone"
    ],
    "fromPartner": [],
-   "dOx": 3,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -5188,7 +5183,7 @@ window.ATLAS = {
    "flags": [
     "cat: derived from family (Oxidation), not filed in round 2",
     "main product: the first product has one carbon, so the largest (CCC(C)=O) is used",
-    "axis: from → to moves +1 on the oxidation axis but dOx (per carbon) is +3",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (3) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -5215,7 +5210,7 @@ window.ATLAS = {
     "ketone"
    ],
    "fromPartner": [],
-   "dOx": 5,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -5249,7 +5244,7 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Oxidation), not filed in round 2",
-    "axis: from → to moves +1 on the oxidation axis but dOx (per carbon) is +5",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (5) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -5278,7 +5273,7 @@ window.ATLAS = {
     "ester"
    ],
    "fromPartner": [],
-   "dOx": 3,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -5288,9 +5283,11 @@ window.ATLAS = {
    "ssBasis": "Table seed (detached)",
    "reagentClass": "oxidant",
    "reagentRule": "'O3' in exReagent",
-   "motif": null,
-   "motifStatus": "unconfirmed",
-   "motifsMatched": [],
+   "motif": "dicarbonyl16",
+   "motifStatus": "confirmed",
+   "motifsMatched": [
+    "dicarbonyl16"
+   ],
    "items": [
     "lx-selective-ozonolysis-p",
     "lx-selective-ozonolysis-r"
@@ -5311,8 +5308,8 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Oxidation), not filed in round 2",
-    "a C–C bond is broken",
-    "motif dicarbonyl16 unconfirmed: the SMARTS does not match the product"
+    "dOx null: a C–C bond is broken, so the per-carbon sum (3) overcounts; read the from → to classes instead",
+    "a C–C bond is broken"
    ],
    "provisional": [
     "source",
@@ -6120,7 +6117,7 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Nu → C=O), not filed in round 2",
-    "to: nothing gained; the product's groups at (or next to) the change are listed"
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed"
    ],
    "provisional": [
     "source",
@@ -6143,7 +6140,7 @@ window.ATLAS = {
     "ketone"
    ],
    "to": [
-    "arene"
+    "ch"
    ],
    "fromPartner": [],
    "dOx": -2,
@@ -6179,7 +6176,7 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Reduction (H₂, metal)), not filed in round 2",
-    "to: nothing gained; the product's groups at (or next to) the change are listed"
+    "to: nothing gained; the group is replaced by H, so C–H"
    ],
    "provisional": [
     "source",
@@ -6205,7 +6202,7 @@ window.ATLAS = {
     "amide"
    ],
    "fromPartner": [],
-   "dOx": 1,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -6238,6 +6235,7 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: family '1,2-shift to O or N' is not in round 2; derived from source/sink (None→None)",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (1) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -6264,7 +6262,7 @@ window.ATLAS = {
     "ester"
    ],
    "fromPartner": [],
-   "dOx": 2,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -6297,7 +6295,7 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: family '1,2-shift to O or N' is not in round 2; derived from source/sink (None→None)",
-    "axis: from → to moves +1 on the oxidation axis but dOx (per carbon) is +2",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (2) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -6326,7 +6324,7 @@ window.ATLAS = {
     "acid"
    ],
    "fromPartner": [],
-   "dOx": 4,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": "en",
@@ -6359,7 +6357,7 @@ window.ATLAS = {
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "axis: from → to moves +1 on the oxidation axis but dOx (per carbon) is +4",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (4) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -6425,8 +6423,8 @@ window.ATLAS = {
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
-    "to: nothing gained; the product's groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -6494,8 +6492,8 @@ window.ATLAS = {
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
-    "to: nothing gained; the product's groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -6557,7 +6555,7 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
     "axis: from → to moves -1 on the oxidation axis but dOx (per carbon) is +1"
    ],
    "provisional": [
@@ -6592,7 +6590,7 @@ window.ATLAS = {
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
+   "ssNote": "Filed as the Table seed files kinetic-enolate: the alkyl halide is a C–LG sink, not the family's E⁺.",
    "ssBasis": "Claude (atlas)",
    "reagentClass": "base",
    "reagentRule": "'LDA' in exReagent",
@@ -6624,8 +6622,8 @@ window.ATLAS = {
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
-    "to: nothing gained; the product's groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -6662,7 +6660,7 @@ window.ATLAS = {
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "A nitrile anion, filed with enolates.",
+   "ssNote": "A nitrile anion, filed with enolates; C–LG sink as for kinetic-enolate.",
    "ssBasis": "Claude (atlas)",
    "reagentClass": "base",
    "reagentRule": "'LDA' in exReagent",
@@ -6694,8 +6692,8 @@ window.ATLAS = {
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
-    "to: nothing gained; the product's groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -6733,14 +6731,15 @@ window.ATLAS = {
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
+   "ssNote": "Filed as the Table seed files kinetic-enolate: the alkyl halide is a C–LG sink, not the family's E⁺.",
    "ssBasis": "Claude (atlas)",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
    "motif": "alphasub",
    "motifStatus": "confirmed",
    "motifsMatched": [
-    "alphasub"
+    "alphasub",
+    "betasub"
    ],
    "items": [
     "lx-malonic-ester-p",
@@ -6765,7 +6764,7 @@ window.ATLAS = {
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -2)",
+    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -4)",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -6803,7 +6802,7 @@ window.ATLAS = {
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
+   "ssNote": "Filed as the Table seed files kinetic-enolate: the alkyl halide is a C–LG sink, not the family's E⁺.",
    "ssBasis": "Claude (atlas)",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
@@ -6835,7 +6834,7 @@ window.ATLAS = {
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "to: nothing gained; the product's groups at (or next to) the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)",
     "a C–C bond is broken"
    ],
@@ -6866,7 +6865,7 @@ window.ATLAS = {
     "ketone"
    ],
    "fromPartner": [],
-   "dOx": 1,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -6900,8 +6899,8 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "to: nothing gained; the product's groups at (or next to) the change are listed",
-    "axis: from → to moves -1 on the oxidation axis but dOx (per carbon) is +1",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (1) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -7433,7 +7432,7 @@ window.ATLAS = {
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Aldol and Claisen), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)",
     "motif note: The product is a nitroalkene, not a carbonyl; the motif SMARTS accepts NO2 as the acceptor."
    ],
@@ -7504,7 +7503,7 @@ window.ATLAS = {
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -7806,9 +7805,11 @@ window.ATLAS = {
    "ssBasis": "Claude (atlas)",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
-   "motif": null,
-   "motifStatus": "unconfirmed",
-   "motifsMatched": [],
+   "motif": "cyclohexenone",
+   "motifStatus": "confirmed",
+   "motifsMatched": [
+    "cyclohexenone"
+   ],
    "items": [
     "lx-robinson-p",
     "lx-robinson-r"
@@ -7832,9 +7833,8 @@ window.ATLAS = {
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Nu → C=C–C=O), not filed in round 2",
-    "to: nothing gained; the product's groups at (or next to) the change are listed",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -2)",
-    "motif cyclohexenone unconfirmed: the SMARTS matches the product but not at a bond the reaction made"
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
+    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -2)"
    ],
    "provisional": [
     "source",
@@ -8153,8 +8153,8 @@ window.ATLAS = {
    "ccMapped": true,
    "flags": [
     "cat: family 'Umpolung' is not in round 2; derived from source/sink (C→LG)",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
-    "to: nothing gained; the product's groups at (or next to) the change are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -8185,7 +8185,7 @@ window.ATLAS = {
    "fromPartner": [],
    "dOx": 0,
    "cc": false,
-   "ccBroken": true,
+   "ccBroken": false,
    "source": "n",
    "sink": "E",
    "sink2": null,
@@ -8213,11 +8213,9 @@ window.ATLAS = {
    "mainProduct": "CCCC=O",
    "oxShift": 0,
    "ccHeuristic": false,
-   "ccMapped": true,
+   "ccMapped": false,
    "flags": [
-    "cat: family 'Umpolung' is not in round 2; derived from source/sink (n→E)",
-    "cc: heuristic says False, atom mapping says True; no override recorded",
-    "a C–C bond is broken"
+    "cat: family 'Umpolung' is not in round 2; derived from source/sink (n→E)"
    ],
    "provisional": [
     "source",
@@ -8247,7 +8245,7 @@ window.ATLAS = {
    ],
    "dOx": null,
    "cc": true,
-   "ccBroken": true,
+   "ccBroken": false,
    "source": "en",
    "sink": "BC",
    "sink2": null,
@@ -8260,8 +8258,7 @@ window.ATLAS = {
    "motifsMatched": [
     "dicarbonyl15",
     "alphasub",
-    "betasub",
-    "ketoneacyl"
+    "betasub"
    ],
    "items": [
     "lx-stork-enamine-p",
@@ -8286,8 +8283,7 @@ window.ATLAS = {
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Nu → C=C–C=O), not filed in round 2",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)",
-    "a C–C bond is broken"
+    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
     "source",
@@ -8412,7 +8408,7 @@ window.ATLAS = {
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
-    "to: nothing gained; the product's groups at (or next to) the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -2)"
    ],
    "provisional": [
@@ -8541,7 +8537,7 @@ window.ATLAS = {
    "chunk": "CM2031/Q9",
    "marks": 3.14,
    "from": [
-    "alkene"
+    "ch"
    ],
    "to": [
     "alkylhalide"
@@ -8575,13 +8571,12 @@ window.ATLAS = {
    "substrate": "C1=CCCCC1",
    "partners": [],
    "mainProduct": "BrC1C=CCCC1",
-   "oxShift": 0,
+   "oxShift": 1,
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Radicals), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
-    "axis: from → to moves +0 on the oxidation axis but dOx (per carbon) is +1"
+    "from: nothing lost from the substrate; a C–H bond reacts, so C–H"
    ],
    "provisional": [
     "source",
@@ -8667,7 +8662,7 @@ window.ATLAS = {
     "phenol"
    ],
    "fromPartner": [],
-   "dOx": 3,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -8701,8 +8696,8 @@ window.ATLAS = {
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Radicals), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at (or next to) the change are listed",
-    "axis: from → to moves +1 on the oxidation axis but dOx (per carbon) is +3",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (3) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
