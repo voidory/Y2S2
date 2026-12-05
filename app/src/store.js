@@ -20,6 +20,14 @@ export const store = {
   prefs: read(KEY_PREFS, { module: null }),
   persistent: write('y2s2.probe', 1),
 
+  // Decisions on the Resolve page: {issueId: {choice, note, t}}. Saved in the progress file, so Claude can read them.
+  setDecision(id, d) {
+    this.progress.decisions = { ...(this.progress.decisions || {}) };
+    if (d) this.progress.decisions[id] = { ...d, t: Date.now() }; else delete this.progress.decisions[id];
+    write(KEY_PROGRESS, this.progress);
+  },
+  unsavedDecisions() { return Object.values(this.progress.decisions || {}).filter(d => d.t > (this.progress.savedAt || 0)).length; },
+
   addAttempt(at) {
     if (!validAttempt(at)) return false;
     if (this.progress.attempts.some(a => a.id === at.id)) return false;
@@ -35,7 +43,7 @@ export const store = {
     this.progress.savedCount = this.progress.attempts.length;
     write(KEY_PROGRESS, this.progress);
     const d = new Date().toISOString().slice(0, 10);
-    download(`y2s2-progress-${d}.json`, JSON.stringify({ format: 'y2s2-progress/1', attempts: this.progress.attempts }, null, 1));
+    download(`y2s2-progress-${d}.json`, JSON.stringify({ format: 'y2s2-progress/1', attempts: this.progress.attempts, decisions: this.progress.decisions || {} }, null, 1));
   },
 
   // Merge a progress file into what is stored, deduplicating by attempt id (so two devices can be combined).
@@ -44,6 +52,10 @@ export const store = {
     const have = new Set(this.progress.attempts.map(a => a.id));
     const added = obj.attempts.filter(a => validAttempt(a) && !have.has(a.id));
     this.progress.attempts.push(...added);
+    // Decisions: the newer one wins.
+    const dec = { ...(this.progress.decisions || {}) };
+    for (const [k, v] of Object.entries(obj.decisions || {})) if (v && (typeof v.choice === 'string' || v.choice === null) && (!dec[k] || (v.t || 0) > (dec[k].t || 0))) dec[k] = v;
+    this.progress.decisions = dec;
     this.progress.savedCount = this.progress.attempts.length;
     write(KEY_PROGRESS, this.progress);
     return added.length;
@@ -108,6 +120,7 @@ export function mergePacks(packs) {
   const lexicon = new Map();
   const molecules = {};
   const schemes = {};
+  const issues = new Map();
   for (const p of packs) {
     for (const m of p.modules) {
       const cur = modules.get(m.code) || { ...m, chunks: [] };
@@ -120,6 +133,20 @@ export function mergePacks(packs) {
     for (const e of p.lexicon || []) lexicon.set(e.id, e);
     Object.assign(molecules, p.molecules || {});
     Object.assign(schemes, p.schemes || {});
+    for (const i of p.issues || []) issues.set(i.id, i);
   }
-  return { modules: [...modules.values()], items: [...items.values()], lexicon: [...lexicon.values()], molecules, schemes };
+  return { modules: [...modules.values()], items: [...items.values()], lexicon: [...lexicon.values()], molecules, schemes, issues: [...issues.values()] };
+}
+
+// Parking: an item tied to an open issue stays out of practice until every such issue is settled, i.e. the user
+// picked the option the item already follows (asIs). Another choice waits for Claude to rewrite the item.
+export function issueState(issue, decisions = {}) {
+  const d = decisions[issue.id];
+  if (!d?.choice) return 'open';
+  const o = (issue.options || []).find(x => x.id === d.choice);
+  return o?.asIs ? 'settled' : 'waiting';
+}
+export function unparked(items, issues, decisions = {}) {
+  const byId = new Map(issues.map(i => [i.id, i]));
+  return items.filter(it => !(it.parked || []).some(id => !byId.has(id) || issueState(byId.get(id), decisions) !== 'settled'));
 }

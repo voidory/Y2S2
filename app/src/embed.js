@@ -14,7 +14,10 @@ function viewState(name) {
   if (name !== 'atlas') return {};
   const items = new Map(app.content.items.map(i => [i.id, i]));
   const refOf = a => (a.chunk.startsWith('CM2031/') ? a.ref || items.get(a.item)?.entry || null : null);
-  return { atlas: refState(store.progress.attempts, refOf) };
+  // Lexicon entries whose drills are held out by an open issue (Resolve page): Atlas asks nothing about them.
+  const live = new Set(app.content.items.map(i => i.id));
+  const parked = [...new Set(app.allItems.filter(i => i.entry && !live.has(i.id)).map(i => i.entry))];
+  return { atlas: refState(store.progress.attempts, refOf), parked };
 }
 // The build strips from each view the @font-face rules the app already has (build_app.py); hand them in here.
 let faces = null;
@@ -28,7 +31,7 @@ function buildFrame(name) {
   else el.srcdoc = html.replace('<head>', `<head><style>${fontFaces()}</style><script>window.__Y2__ = ${JSON.stringify(viewState(name)).replace(/</g, '\\u003c')};<\/script>`);
   el.addEventListener('load', () => { if (ui.page === name) focusFrame(name); });
   embedHost.append(el);
-  frames[name] = { el, n: store.progress.attempts.length };
+  frames[name] = { el, n: store.progress.attempts.length, live: app.content.items.length };
 }
 function focusFrame(name) { const f = frames[name]?.el; if (f) { f.focus(); try { f.contentWindow.focus(); } catch { /* cross-origin: never here */ } } }
 export function showEmbed(name) {
@@ -36,7 +39,7 @@ export function showEmbed(name) {
   if (name) document.body.dataset.embed = name; else delete document.body.dataset.embed;
   for (const [k, f] of Object.entries(frames)) f.el.hidden = k !== name;
   if (!name) return;
-  if (!frames[name] || (name === 'atlas' && frames[name].n !== store.progress.attempts.length)) buildFrame(name);
+  if (!frames[name] || (name === 'atlas' && (frames[name].n !== store.progress.attempts.length || frames[name].live !== app.content.items.length))) buildFrame(name);
   if (app.content.modules.some(m => m.code === EMBEDS[name].module)) store.setPref('module', EMBEDS[name].module);
   focusFrame(name);
 }

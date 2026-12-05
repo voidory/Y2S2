@@ -715,7 +715,11 @@
    "Protonation to the β-hydroxy ketone",
    "Dehydration (E1cB) to the conjugated C=C"
   ],
-  "key": "The key draws these steps with the chain on an ACP thioester; it continues to the final pyrone, which this part does not ask for."
+  "key": "The key draws these steps with the chain on an ACP thioester; it continues to the final pyrone, which this part does not ask for.",
+  "basis": {
+   "kind": "claude",
+   "ref": "the steps follow the key's biosynthetic scheme; the arrow-by-arrow mechanism is Claude's, from the standard textbook mechanism"
+  }
  },
  {
   "paper": "final AY20/21",
@@ -741,6 +745,10 @@
    "Deprotonation α to a ring C=O, enolate, O-protonation (first enol)",
    "Same again at the other ring C=O: aromatic ring"
   ],
-  "key": "The key gives the full biosynthetic scheme rather than separate arrows for this step."
+  "key": "The key gives the full biosynthetic scheme rather than separate arrows for this step.",
+  "basis": {
+   "kind": "claude",
+   "ref": "the result follows the key's scheme; the arrow-by-arrow mechanism is Claude's, from the standard textbook mechanism"
+  }
  }
 ]

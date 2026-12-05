@@ -42,6 +42,7 @@ from rdkit.Chem import AllChem, rdCIPLabeler
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from heldout_guard import AUDIT_PAPER, HeldOutError, base_kind, check_row, load_held_out  # noqa: E402
+import cm2031_issues  # noqa: E402
 from molsvg import mol_svg  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -364,7 +365,13 @@ def build(entries, audit, held, lexicon, chunks):
 def build_pack(items_dir=ITEMS_DIR, audit_path=AUDIT, manifest_path=None):
     held = load_held_out(manifest_path) if manifest_path else load_held_out()
     audit = load_audit(audit_path)
-    items, schemes, molecules = build(load_entries(items_dir), audit, held, load_lexicon(), skill_to_chunk())
+    lexicon = load_lexicon()
+    items, schemes, molecules = build(load_entries(items_dir), audit, held, lexicon, skill_to_chunk())
+    # Open problems (modules/CM2031/issues.json): their items stay out of practice until the user decides.
+    issues, parked, _ = cm2031_issues.resolve(cm2031_issues.load(), item_id, {i["id"] for i in items}, set(lexicon), held, MODULE)
+    for it in items:
+        if it["id"] in parked:
+            it["parked"] = parked[it["id"]]
     papers = sorted({i["author"] for i in items})
     todo = sorted(k for k in audit if item_id(*k) not in {i["id"] for i in items})
     pack = {
@@ -378,6 +385,7 @@ def build_pack(items_dir=ITEMS_DIR, audit_path=AUDIT, manifest_path=None):
         "items": items,
         "schemes": schemes,
         "molecules": molecules,
+        "issues": issues,
     }
     return pack, held, todo
 
@@ -388,7 +396,8 @@ def main():
     n_papers = len({i["author"] for i in pack["items"]})
     print(f"Wrote {OUT.relative_to(ROOT)}: {len(pack['items'])} items from {n_papers} papers, "
           f"{len(pack['schemes'])} schemes, {len(pack['molecules'])} molecules. "
-          f"Audit rows not yet authored: {len(todo)}.")
+          f"Audit rows not yet authored: {len(todo)}. Open issues: {len(pack['issues'])}, "
+          f"parking {sum(1 for i in pack['items'] if i.get('parked'))} items.")
 
 
 if __name__ == "__main__":

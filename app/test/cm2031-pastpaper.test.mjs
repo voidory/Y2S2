@@ -65,3 +65,30 @@ test('no held-out paper leaks into the past-paper items', () => {
     for (const bad of forbidden) assert.ok(!blob.includes(bad), `${it.id}: mentions ${bad}`);
   }
 });
+
+test('open issues park their items until the option they already follow is picked', async () => {
+  const { issueState, unparked } = await import('../src/store.js');
+  assert.ok(content.issues.length > 0, 'issues travel in the pack');
+  const all = content.items, byId = new Map(all.map(i => [i.id, i]));
+  for (const iss of content.issues) {
+    assert.equal(iss.options.filter(o => o.asIs).length, 1, `${iss.id}: one asIs option`);
+    for (const id of iss.items) assert.ok(byId.has(id), `${iss.id}: item ${id}`);
+    if (iss.park) for (const id of iss.items) assert.ok(byId.get(id).parked.includes(iss.id), `${iss.id}: ${id} parked`);
+  }
+  const parked = all.filter(i => i.parked);
+  assert.ok(parked.some(i => i.entry) && parked.some(i => !i.entry), 'past-paper items and lexicon drills are both parked');
+  // Nothing decided: every parked item is out.
+  assert.equal(unparked(all, content.issues, {}).length, all.length - parked.length);
+  // Kharasch: a non-asIs choice keeps it out; the asIs choice brings its items back.
+  const kh = content.issues.find(i => i.id === 'kharasch');
+  const asIs = kh.options.find(o => o.asIs).id, other = kh.options.find(o => !o.asIs).id;
+  assert.equal(issueState(kh, {}), 'open');
+  assert.equal(issueState(kh, { kharasch: { choice: other } }), 'waiting');
+  assert.equal(issueState(kh, { kharasch: { choice: null, note: 'x' } }), 'open', 'a note alone decides nothing');
+  const back = unparked(all, content.issues, { kharasch: { choice: asIs } });
+  const khItems = all.filter(i => (i.parked || []).length === 1 && i.parked[0] === 'kharasch');
+  assert.ok(khItems.length >= 2 && khItems.every(i => back.includes(i)), 'settled kharasch items return');
+  assert.ok(unparked(all, content.issues, { kharasch: { choice: other } }).every(i => !khItems.includes(i)));
+  // An item parked by an issue that is not loaded stays out.
+  assert.equal(unparked([{ id: 'x', parked: ['missing'] }], [], {}).length, 0);
+});

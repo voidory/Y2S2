@@ -8779,17 +8779,17 @@
     "lx-kharasch-p",
     "lx-kharasch-r"
    ],
-   "ex": "CCCCC=C>>CCCCC(Cl)CC(Cl)(Cl)Cl",
+   "ex": "CCCCC=C>>CCCCC(CCl)C(Cl)(Cl)Cl",
    "exReagent": "CCl4, hν",
    "reactants": [
     "C=CCCCC"
    ],
    "products": [
-    "CCCCC(Cl)CC(Cl)(Cl)Cl"
+    "CCCCC(CCl)C(Cl)(Cl)Cl"
    ],
    "substrate": "C=CCCCC",
    "partners": [],
-   "mainProduct": "CCCCC(Cl)CC(Cl)(Cl)Cl",
+   "mainProduct": "CCCCC(CCl)C(Cl)(Cl)Cl",
    "oxShift": 1,
    "ccHeuristic": true,
    "ccMapped": true,

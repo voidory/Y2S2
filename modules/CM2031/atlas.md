@@ -318,7 +318,7 @@ No unconfirmed candidates.
 
 C–C bond formed, no motif assigned:
 
-- `kharasch` (Kharasch addition): `CCCCC=C>>CCCCC(Cl)CC(Cl)(Cl)Cl`
+- `kharasch` (Kharasch addition): `CCCCC=C>>CCCCC(CCl)C(Cl)(Cl)Cl`
 
 Confirmed, and the product also shows other motifs at a new bond (`motifsMatched`; only the candidate is tagged):
 

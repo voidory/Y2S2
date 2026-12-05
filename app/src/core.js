@@ -6,7 +6,7 @@
 
 import { TEX_MACROS } from './gen.js';
 import { movesMastery } from './model.js';
-import { BUNDLED_PACKS, mergePacks, store } from './store.js';
+import { BUNDLED_PACKS, issueState, mergePacks, store, unparked } from './store.js';
 import { detect } from './detect.js';
 import { fixOf } from './plan.js';
 
@@ -16,7 +16,7 @@ export const stage = $('stage');
 export const read = $('read');
 export const dock = $('dock');
 // Loaded content, replaced by loadContent (pages read app.content, never a copy).
-export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {}, schemes: {} }, lexById: new Map() };
+export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {}, schemes: {}, issues: [] }, lexById: new Map(), allItems: [] };
 export const ui = { page: 'practise', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null };
 // Set by main.js and home.js, so that modules loaded earlier can call them without an import cycle.
 export const hooks = { route: () => {}, homeSpec: () => null };
@@ -102,6 +102,12 @@ export async function loadContent() {
   }
   app.content = mergePacks([...app.bundled, ...store.packs]);
   app.lexById = new Map(app.content.lexicon.map(e => [e.id, e]));
+  app.allItems = app.content.items;
+  applyParking();
+}
+// Items tied to an unsettled issue (Resolve page) are left out of everything that practises.
+export function applyParking() {
+  app.content.items = unparked(app.allItems, app.content.issues, store.progress.decisions);
 }
 export const currentModule = () => app.content.modules.find(m => m.code === store.prefs.module) || app.content.modules[0];
 export const modOf = code => app.content.modules.find(m => m.code === code);
@@ -186,9 +192,10 @@ export const when = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric
 export const PAGES = ['practise', 'atlas', 'forms', 'stats', 'log'];
 export function nav() {
   const cur = { session: 'practise', chunk: 'practise' }[ui.page] || ui.page;
-  const n = findings().flags.length, un = store.unsaved();
+  const n = findings().flags.length, un = store.unsaved(), ud = store.unsavedDecisions();
+  const open = app.content.issues.filter(i => issueState(i, store.progress.decisions) === 'open').length;
   top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a><p class="nav" role="navigation" aria-label="Pages">${PAGES.map((p, i) => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>${p}${p === 'stats' && n ? `<span class="badge" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
-    <span class="right">${un > 0 ? `<a class="unsaved" href="#/files">${plural(un, 'attempt')} not saved to a file</a>` : ''}<a href="#/lexicon"${cur === 'lexicon' ? ' aria-current="page"' : ''}>lexicon</a><a href="#/files"${cur === 'files' ? ' aria-current="page"' : ''}>files</a></span>`;
+    <span class="right">${un > 0 || ud > 0 ? `<a class="unsaved" href="#/files">${[un && plural(un, 'attempt'), ud && plural(ud, 'decision')].filter(Boolean).join(' and ')} not saved to a file</a>` : ''}${app.content.issues.length ? `<a href="#/resolve"${cur === 'resolve' ? ' aria-current="page"' : ''}>resolve${open ? `<span class="badge" title="${plural(open, 'open problem')}">${open}</span>` : ''}</a>` : ''}<a href="#/lexicon"${cur === 'lexicon' ? ' aria-current="page"' : ''}>lexicon</a><a href="#/files"${cur === 'files' ? ' aria-current="page"' : ''}>files</a></span>`;
 }
 export const noContent = () => {
   stage.innerHTML = '<div class="pg"><h1>No content loaded</h1><p class="lede">Load a content pack on the Files page.</p></div>';

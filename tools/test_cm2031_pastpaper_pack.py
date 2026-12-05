@@ -130,8 +130,23 @@ def test_every_answer_is_labelled():
     check(raises(ValueError, lambda: gen.basis_of({"paper": "x", "q": "1", "basis": {"kind": "claude"}})), "basis needs a ref")
 
 
+def test_issues_validate():
+    import cm2031_issues as ci
+    held = load_held_out()
+    good = {"id": "a", "category": "unchecked", "title": "t", "problem": "p", "items": [["final AY20/21", "2(g) R"]],
+            "options": [{"id": "x", "label": "x", "asIs": True}, {"id": "y", "label": "y"}]}
+    ids = {gen.item_id("final AY20/21", "2(g) R")}
+    out, parked, _ = ci.resolve([good], gen.item_id, ids, set(), held)
+    check(parked == {gen.item_id("final AY20/21", "2(g) R"): ["a"]}, "an issue parks its item")
+    check(raises(ValueError, lambda: ci.resolve([good, good], gen.item_id, ids, set(), held)), "duplicate id must abort")
+    check(raises(KeyError, lambda: ci.resolve([{**good, "items": [["final AY20/21", "9"]]}], gen.item_id, ids, set(), held)), "unknown item must abort")
+    check(raises(HeldOutError, lambda: ci.resolve([{**good, "items": [["final AY24/25", "1"]]}], gen.item_id, ids, set(), held)), "held-out paper must abort")
+    check(raises(ValueError, lambda: ci.resolve([{**good, "options": [{"id": "x", "label": "x"}, {"id": "y", "label": "y"}]}], gen.item_id, ids, set(), held)), "exactly one asIs option")
+    check(raises(HeldOutError, lambda: ci.resolve([{**good, "problem": "see CA1_Answers_Merged p18"}], gen.item_id, ids, set(), held)), "issue text citing a compilation must abort")
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
         t()
-    print(f"ok: {len(tests)} tests (held-out guard, stereo checks, committed pack current, every audit row authored, every answer labelled).")
+    print(f"ok: {len(tests)} tests (held-out guard, stereo checks, committed pack current, every audit row authored, every answer labelled, issues validated).")

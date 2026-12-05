@@ -40,6 +40,9 @@
    "source": "CM2031 CA1 AY20/21 Q1(1)B (past paper)",
    "lex": [
     "e2-zaitsev-hofmann"
+   ],
+   "parked": [
+    "tbubr-naoh"
    ]
   },
   {
@@ -249,6 +252,9 @@
    "source": "CM2031 CA1 AY21/22 Q1(3)D (past paper)",
    "lex": [
     "epoxide-grignard"
+   ],
+   "parked": [
+    "epoxide-grignard"
    ]
   },
   {
@@ -267,6 +273,9 @@
    "source": "CM2031 CA1 AY21/22 Q1(4)E (past paper)",
    "lex": [
     "halolactonisation"
+   ],
+   "parked": [
+    "lactonisation-name"
    ]
   },
   {
@@ -375,6 +384,9 @@
    "source": "CM2031 CA1 AY21/22 Q3 (past paper)",
    "lex": [
     "benzyne"
+   ],
+   "parked": [
+    "amine-ratio"
    ]
   },
   {
@@ -424,6 +436,9 @@
    "source": "CM2031 CA1 AY22/23 Q1(2)C (past paper)",
    "lex": [
     "halolactonisation"
+   ],
+   "parked": [
+    "beta-lactone"
    ]
   },
   {
@@ -509,6 +524,9 @@
    "source": "CM2031 CA1 AY22/23 Q2(2) (past paper)",
    "lex": [
     "sn2-cyclohexane"
+   ],
+   "parked": [
+    "cycloalkane-provisional"
    ]
   },
   {
@@ -599,6 +617,9 @@
    "source": "CM2031 CA1 AY23/24 Q1(3)D (past paper)",
    "lex": [
     "snar"
+   ],
+   "parked": [
+    "snar-or-benzyne"
    ]
   },
   {
@@ -696,6 +717,9 @@
     "epoxide-opening-basic",
     "sn2-cyanide",
     "tosylation"
+   ],
+   "parked": [
+    "ca1-2324-q3"
    ]
   },
   {
@@ -730,6 +754,9 @@
    "source": "CM2031 CA1 AY24/25 Q1(1)B (past paper)",
    "lex": [
     "epoxidation"
+   ],
+   "parked": [
+    "epoxide-face"
    ]
   },
   {
@@ -816,6 +843,9 @@
    "source": "CM2031 CA1 AY24/25 Q2(1) (past paper)",
    "lex": [
     "base-vs-nucleophile"
+   ],
+   "parked": [
+    "halide-benzene"
    ]
   },
   {
@@ -836,6 +866,9 @@
    "lex": [
     "smiles-rearrangement",
     "snar"
+   ],
+   "parked": [
+    "smiles-name"
    ]
   },
   {
@@ -860,6 +893,9 @@
     "tosylate-sn2",
     "sn2-cyanide",
     "nitrile-hydrolysis"
+   ],
+   "parked": [
+    "styrene-hydration"
    ]
   },
   {
@@ -1064,6 +1100,9 @@
    "source": "CM2031 CA2 AY21/22 QC(i) (past paper)",
    "lex": [
     "pka-ladder"
+   ],
+   "parked": [
+    "pka-order"
    ]
   },
   {
@@ -1388,6 +1427,9 @@
    "lex": [
     "cyanide-conjugate",
     "hard-soft-addition"
+   ],
+   "parked": [
+    "nacn-enal"
    ]
   },
   {
@@ -1766,6 +1808,9 @@
    "lex": [
     "kharasch",
     "radical-stability"
+   ],
+   "parked": [
+    "kharasch"
    ]
   },
   {
@@ -1785,6 +1830,9 @@
    "lex": [
     "benzyl-ether",
     "catalytic-hydrogenation"
+   ],
+   "parked": [
+    "hydrogenolysis"
    ]
   },
   {
@@ -1802,6 +1850,9 @@
    "lex": [
     "bh3-acid",
     "hydride-ladder"
+   ],
+   "parked": [
+    "borane"
    ]
   },
   {
@@ -1852,6 +1903,9 @@
    "lex": [
     "bulky-hydride-equatorial",
     "small-hydride-axial"
+   ],
+   "parked": [
+    "bulky-hydride"
    ]
   },
   {
@@ -1936,7 +1990,7 @@
    "type": "self",
    "marks": 8,
    "prompt": "In polyketide biosynthesis a heptaketone is cyclised to intermediate <b>A</b>. Show the mechanism. Use B: for a base and H–B<sup>+</sup> for an acid. (* = the rest of the chain, a thioester.)<x-mols s=\"*C(=O)CC(=O)CC(=O)CC(=O)CC(=O)CC(=O)CC(C)=O *C(=O)CC(=O)CC(=O)CC1=CC(=O)CC(=O)C1C(C)=O\" c=\"heptaketone precursor|intermediate A\"></x-mols>",
-   "answer": "<p>An intramolecular aldol condensation. Number the chain from the methyl end (C1 = CH<sub>3</sub>, C2 = first C=O).</p><ol><li>B: removes an H from C3, the CH<sub>2</sub> between the C2 and C4 carbonyls; the enolate forms (arrows: C–H bond to C=C, C=O onto O).</li><li>The enolate carbon C3 attacks the C8 carbonyl carbon: a six-membered ring (C3–C4–C5–C6–C7–C8). The C=O π electrons go onto O.</li><li>H–B<sup>+</sup> protonates the alkoxide: the aldol (a tertiary alcohol at C8).</li><li>Dehydration by E1cB: B: removes the H on C7 (α to the C6 ketone), and the enolate expels OH⁻ (as water after protonation), making the C7=C8 double bond conjugated with the C6 carbonyl.</li></ol><p>The acetyl group (C1–C2) ends up on the ring carbon C3, and the chain continues from C8.</p><p class=\"sm basis\">Course answer: follows the lecturer's answer key.</p><p class=\"open-h\">How the key marks it</p><p>The key draws these steps with the chain on an ACP thioester; it continues to the final pyrone, which this part does not ask for.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"intramolecular-aldol\">Intramolecular aldol</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"aldol\">Aldol reaction</a>.</p>",
+   "answer": "<p>An intramolecular aldol condensation. Number the chain from the methyl end (C1 = CH<sub>3</sub>, C2 = first C=O).</p><ol><li>B: removes an H from C3, the CH<sub>2</sub> between the C2 and C4 carbonyls; the enolate forms (arrows: C–H bond to C=C, C=O onto O).</li><li>The enolate carbon C3 attacks the C8 carbonyl carbon: a six-membered ring (C3–C4–C5–C6–C7–C8). The C=O π electrons go onto O.</li><li>H–B<sup>+</sup> protonates the alkoxide: the aldol (a tertiary alcohol at C8).</li><li>Dehydration by E1cB: B: removes the H on C7 (α to the C6 ketone), and the enolate expels OH⁻ (as water after protonation), making the C7=C8 double bond conjugated with the C6 carbonyl.</li></ol><p>The acetyl group (C1–C2) ends up on the ring carbon C3, and the chain continues from C8.</p><p class=\"sm basis\">Claude-written: the steps follow the key's biosynthetic scheme; the arrow-by-arrow mechanism is Claude's, from the standard textbook mechanism.</p><p class=\"open-h\">How the key marks it</p><p>The key draws these steps with the chain on an ACP thioester; it continues to the final pyrone, which this part does not ask for.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"intramolecular-aldol\">Intramolecular aldol</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"aldol\">Aldol reaction</a>.</p>",
    "rubric": [
     "Enolate formed at the CH<sub>2</sub> next to the terminal acetyl group",
     "Ring closure onto the C=O five carbons along: six-membered ring",
@@ -1948,6 +2002,9 @@
    "lex": [
     "intramolecular-aldol",
     "aldol"
+   ],
+   "parked": [
+    "claude-mechanisms"
    ]
   },
   {
@@ -1972,7 +2029,7 @@
    "type": "self",
    "marks": 2,
    "prompt": "Draw a mechanism for the conversion of <b>A</b> into <b>B</b>.<x-mols s=\"*C(=O)CC(=O)CC(=O)CC1=CC(=O)CC(=O)C1C(C)=O *C(=O)CC(=O)CC(=O)Cc1cc(O)cc(O)c1C(C)=O\" c=\"intermediate A|intermediate B\"></x-mols>",
-   "answer": "<p>Two keto→enol tautomerisations, base-catalysed (B: and H–B<sup>+</sup>):</p><ol><li>B: removes the ring H on the carbon carrying the acetyl group (α to the ring C=O next to it); the enolate's O<sup>−</sup> is protonated by H–B<sup>+</sup>: the first enol OH and a ring C=C.</li><li>B: removes an H from the ring CH<sub>2</sub> between the two former carbonyls; protonating that enolate's O gives the second OH.</li></ol><p>The ring now has three C=C bonds in a row: it is a benzene ring, a resorcinol.</p><p class=\"sm basis\">Course answer: follows the lecturer's answer key.</p><p class=\"open-h\">How the key marks it</p><p>The key gives the full biosynthetic scheme rather than separate arrows for this step.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"aldol\">Aldol reaction</a>.</p>",
+   "answer": "<p>Two keto→enol tautomerisations, base-catalysed (B: and H–B<sup>+</sup>):</p><ol><li>B: removes the ring H on the carbon carrying the acetyl group (α to the ring C=O next to it); the enolate's O<sup>−</sup> is protonated by H–B<sup>+</sup>: the first enol OH and a ring C=C.</li><li>B: removes an H from the ring CH<sub>2</sub> between the two former carbonyls; protonating that enolate's O gives the second OH.</li></ol><p>The ring now has three C=C bonds in a row: it is a benzene ring, a resorcinol.</p><p class=\"sm basis\">Claude-written: the result follows the key's scheme; the arrow-by-arrow mechanism is Claude's, from the standard textbook mechanism.</p><p class=\"open-h\">How the key marks it</p><p>The key gives the full biosynthetic scheme rather than separate arrows for this step.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"aldol\">Aldol reaction</a>.</p>",
    "rubric": [
     "Deprotonation α to a ring C=O, enolate, O-protonation (first enol)",
     "Same again at the other ring C=O: aromatic ring"
@@ -1981,6 +2038,9 @@
    "source": "CM2031 final AY20/21 Q6(c) (past paper)",
    "lex": [
     "aldol"
+   ],
+   "parked": [
+    "claude-mechanisms"
    ]
   },
   {
@@ -2016,6 +2076,9 @@
    "lex": [
     "bh3-acid",
     "hydride-ladder"
+   ],
+   "parked": [
+    "borane"
    ]
   },
   {
@@ -2102,6 +2165,9 @@
    "source": "CM2031 final AY21/22 Q1(f) H (past paper)",
    "lex": [
     "bulky-hydride-equatorial"
+   ],
+   "parked": [
+    "bulky-hydride"
    ]
   },
   {
@@ -2156,6 +2222,9 @@
    "lex": [
     "crossed-aldol",
     "aldol"
+   ],
+   "parked": [
+    "claude-no-key"
    ]
   },
   {
@@ -2242,6 +2311,9 @@
    "source": "CM2031 final AY21/22 Q2(a)ii (past paper)",
    "lex": [
     "hydride-ladder"
+   ],
+   "parked": [
+    "claude-no-key"
    ]
   },
   {
@@ -2286,7 +2358,7 @@
    "type": "self",
    "marks": 8,
    "prompt": "Oxidising this primary alcohol with PDC in dry CH<sub>2</sub>Cl<sub>2</sub> gives the aldehyde; in wet DMF it gives the carboxylic acid. Explain the difference, using structures. (8 marks)<x-scheme e=\"pp-cm2031-f2122-q3-d\"></x-scheme><x-scheme e=\"pp-cm2031-f2122-q3-w\"></x-scheme>",
-   "answer": "<p><b>Both start the same way.</b> The alcohol O attacks Cr and forms a chromate ester R–CH<sub>2</sub>–O–CrO<sub>3</sub><sup>−</sup>. A base removes the H on the carbinol carbon and Cr leaves with the electrons (an E2-like elimination): R–CHO.</p><p><b>Dry CH<sub>2</sub>Cl<sub>2</sub>.</b> There is no water, so the aldehyde has no OH to make a new chromate ester. It stops at the aldehyde.</p><p><b>Wet DMF.</b> Water adds to the aldehyde to give the hydrate, R–CH(OH)<sub>2</sub>. The hydrate has an OH on the same carbon as an H, just like an alcohol, so it forms a second chromate ester, which eliminates to R–CO<sub>2</sub>H.</p><x-mols s=\"CC(C)[C@H]1C[C@@](C)(C(O)O)c2ccccc21\" c=\"the hydrate (gem-diol)\"></x-mols><p class=\"sm basis\">Course answer: follows the lecturer's answer key.</p><p class=\"open-h\">How the key marks it</p><p>The key restates the two reactions without an explanation.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"pcc-pdc-dry\">PCC or PDC, dry: aldehyde</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"pdc-wet\">PDC, wet: acid</a>.</p>",
+   "answer": "<p><b>Both start the same way.</b> The alcohol O attacks Cr and forms a chromate ester R–CH<sub>2</sub>–O–CrO<sub>3</sub><sup>−</sup>. A base removes the H on the carbinol carbon and Cr leaves with the electrons (an E2-like elimination): R–CHO.</p><p><b>Dry CH<sub>2</sub>Cl<sub>2</sub>.</b> There is no water, so the aldehyde has no OH to make a new chromate ester. It stops at the aldehyde.</p><p><b>Wet DMF.</b> Water adds to the aldehyde to give the hydrate, R–CH(OH)<sub>2</sub>. The hydrate has an OH on the same carbon as an H, just like an alcohol, so it forms a second chromate ester, which eliminates to R–CO<sub>2</sub>H.</p><x-mols s=\"CC(C)[C@H]1C[C@@](C)(C(O)O)c2ccccc21\" c=\"the hydrate (gem-diol)\"></x-mols><p class=\"sm basis\">Claude-written: the key restates the two reactions without the explanation the question asks for, so the explanation is Claude's.</p><p class=\"open-h\">How the key marks it</p><p>The key restates the two reactions without an explanation.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"pcc-pdc-dry\">PCC or PDC, dry: aldehyde</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"pdc-wet\">PDC, wet: acid</a>.</p>",
    "rubric": [
     "Chromate ester, then elimination gives the aldehyde",
     "Dry: no water, so no hydrate; stops at CHO",
@@ -2298,6 +2370,9 @@
    "lex": [
     "pcc-pdc-dry",
     "pdc-wet"
+   ],
+   "parked": [
+    "claude-no-key"
    ]
   },
   {
@@ -2306,7 +2381,7 @@
    "type": "self",
    "marks": 10,
    "prompt": "Propose a synthesis of the carboxylic acid from the ketone. No retrosynthesis or mechanisms needed. (10 marks)<x-mols s=\"CC(=O)c1ccccc1 CC(C(=O)O)c1ccccc1\" c=\"starting material|target\"></x-mols>",
-   "answer": "<p>The target has one more carbon than the ketone, attached where the C=O was: a C–CN bond made by S<sub>N</sub>2, then hydrolysis.</p><x-scheme e=\"pp-cm2031-f2122-q4-s1\"></x-scheme><x-scheme e=\"pp-cm2031-f2122-q4-s2\"></x-scheme><x-scheme e=\"pp-cm2031-f2122-q4-s3\"></x-scheme><x-scheme e=\"pp-cm2031-f2122-q4-s4\"></x-scheme><p>Reduce the ketone to the secondary alcohol, make it a leaving group (tosylate), displace with cyanide, and hydrolyse the nitrile to the acid.</p><p class=\"sm basis\">Course answer: follows the lecturer's answer key.</p><p class=\"open-h\">How the key marks it</p><p>The key draws the same intermediates (alcohol, tosylate, nitrile) without reagents; the reagents shown are the standard ones. Reused as CA1 AY24/25 Q3.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"nabh4\">NaBH4</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"tosylation\">Tosylation (retention)</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"tosylate-sn2\">Sulfonate SN2 (NaN3, NaCN, NaX)</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"sn2-cyanide\">Cyanide SN2: one more carbon</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"nitrile-hydrolysis\">Nitrile hydrolysis (acid)</a>.</p>",
+   "answer": "<p>The target has one more carbon than the ketone, attached where the C=O was: a C–CN bond made by S<sub>N</sub>2, then hydrolysis.</p><x-scheme e=\"pp-cm2031-f2122-q4-s1\"></x-scheme><x-scheme e=\"pp-cm2031-f2122-q4-s2\"></x-scheme><x-scheme e=\"pp-cm2031-f2122-q4-s3\"></x-scheme><x-scheme e=\"pp-cm2031-f2122-q4-s4\"></x-scheme><p>Reduce the ketone to the secondary alcohol, make it a leaving group (tosylate), displace with cyanide, and hydrolyse the nitrile to the acid.</p><p class=\"sm basis\">Claude-written: the intermediates (alcohol, tosylate, nitrile) are the key's; the reagents are Claude's, the standard ones.</p><p class=\"open-h\">How the key marks it</p><p>The key draws the same intermediates (alcohol, tosylate, nitrile) without reagents; the reagents shown are the standard ones. Reused as CA1 AY24/25 Q3.</p><p class=\"sm\">Lexicon: <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"nabh4\">NaBH4</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"tosylation\">Tosylation (retention)</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"tosylate-sn2\">Sulfonate SN2 (NaN3, NaCN, NaX)</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"sn2-cyanide\">Cyanide SN2: one more carbon</a>, <a class=\"link\" href=\"#/lexicon\" data-a=\"lex-show\" data-entry=\"nitrile-hydrolysis\">Nitrile hydrolysis (acid)</a>.</p>",
    "rubric": [
     "Reduce C=O to the alcohol",
     "Convert OH to a leaving group (OTs)",
@@ -2321,6 +2396,9 @@
     "tosylate-sn2",
     "sn2-cyanide",
     "nitrile-hydrolysis"
+   ],
+   "parked": [
+    "claude-reagents"
    ]
   },
   {
@@ -2616,6 +2694,9 @@
    "lex": [
     "benzyl-ether",
     "catalytic-hydrogenation"
+   ],
+   "parked": [
+    "hydrogenolysis"
    ]
   },
   {
@@ -2685,6 +2766,9 @@
    "lex": [
     "hwe",
     "wittig"
+   ],
+   "parked": [
+    "hwe-pka"
    ]
   },
   {
@@ -2764,6 +2848,9 @@
     "clemmensen",
     "nitration",
     "nitro-reduction"
+   ],
+   "parked": [
+    "fc-aniline"
    ]
   },
   {
@@ -2869,6 +2956,9 @@
    "source": "CM2031 final AY23/24 Q1(f) H (past paper)",
    "lex": [
     "snar"
+   ],
+   "parked": [
+    "key-other-version"
    ]
   },
   {
@@ -2954,6 +3044,9 @@
    "lex": [
     "enone-reduction",
     "nabh4"
+   ],
+   "parked": [
+    "enone-nabh4"
    ]
   },
   {
@@ -3142,6 +3235,9 @@
    "source": "CM2031 final AY23/24 Q3(b) (past paper)",
    "lex": [
     "aromaticity"
+   ],
+   "parked": [
+    "uracil"
    ]
   },
   {
@@ -3162,6 +3258,9 @@
    "source": "CM2031 final AY23/24 Q4 (past paper)",
    "lex": [
     "mitsunobu"
+   ],
+   "parked": [
+    "claude-mechanisms"
    ]
   },
   {
@@ -3184,6 +3283,9 @@
     "robinson",
     "michael",
     "intramolecular-aldol"
+   ],
+   "parked": [
+    "claude-mechanisms"
    ]
   }
  ],
@@ -5758,5 +5860,894 @@
   "CC1C(=O)CCC1=O": "<svg class=\"mol\" viewBox=\"0 0 127 83\" width=\"127\" height=\"83\" aria-hidden=\"true\"><path d=\"M 63.4,78.2 L 63.4,49\"/><path d=\"M 63.4,49 L 86.9,31.9\"/><path d=\"M 84.3,33.8 L 107.9,41.4\"/><path d=\"M 85.9,28.8 L 109.5,36.5\"/><path d=\"M 86.9,31.9 L 77.9,4.2\"/><path d=\"M 77.9,4.2 L 48.8,4.2\"/><path d=\"M 48.8,4.2 L 39.8,31.9\"/><path d=\"M 40.8,28.8 L 17.2,36.5\"/><path d=\"M 42.4,33.8 L 18.8,41.4\"/><path d=\"M 39.8,31.9 L 63.4,49\"/><path d=\"M 85.8,32.7 L 86.9,31.9 L 86.5,30.5\"/><path d=\"M 78.4,5.5 L 77.9,4.2 L 76.5,4.2\"/><path d=\"M 50.2,4.2 L 48.8,4.2 L 48.3,5.5\"/><path d=\"M 40.2,30.5 L 39.8,31.9 L 40.9,32.7\"/><text x=\"109.7\" y=\"49.1\" font-size=\"16\">O</text><text x=\"7.1\" y=\"49.1\" font-size=\"16\">O</text></svg>",
   "CC1=C2CCC(=O)C2(C)CCC1=O": "<svg class=\"mol\" viewBox=\"0 0 167 86\" width=\"167\" height=\"86\" aria-hidden=\"true\"><path d=\"M 38.4,79.4 L 55.3,55.2\"/><path d=\"M 55.3,55.2 L 84.7,57.8\"/><path d=\"M 58.8,50.2 L 82.1,52.2\"/><path d=\"M 84.7,57.8 L 102.5,81.3\"/><path d=\"M 102.5,81.3 L 130.4,71.6\"/><path d=\"M 130.4,71.6 L 129.8,42.1\"/><path d=\"M 129.9,45.4 L 148.9,31\"/><path d=\"M 126.7,41.2 L 145.7,26.7\"/><path d=\"M 129.8,42.1 L 101.6,33.5\"/><path d=\"M 101.6,33.5 L 120.9,11.2\"/><path d=\"M 101.6,33.5 L 89,6.8\"/><path d=\"M 89,6.8 L 59.6,4.3\"/><path d=\"M 59.6,4.3 L 42.8,28.5\"/><path d=\"M 44.5,26 L 19.6,23.9\"/><path d=\"M 44.1,31.3 L 19.1,29.2\"/><path d=\"M 42.8,28.5 L 55.3,55.2\"/><path d=\"M 101.6,33.5 L 84.7,57.8\"/><path d=\"M 101.6,80.1 L 102.5,81.3 L 103.9,80.8\"/><path d=\"M 129,72.1 L 130.4,71.6 L 130.3,70.1\"/><path d=\"M 129.8,43.6 L 129.8,42.1 L 128.4,41.7\"/><path d=\"M 89.7,8.2 L 89,6.8 L 87.6,6.7\"/><path d=\"M 61.1,4.4 L 59.6,4.3 L 58.8,5.5\"/><path d=\"M 43.6,27.3 L 42.8,28.5 L 43.4,29.9\"/><text x=\"148.3\" y=\"32.7\" font-size=\"16\">O</text><text x=\"8.3\" y=\"34.4\" font-size=\"16\">O</text></svg>",
   "CCC(=O)CCC1(C)C(=O)CCC1=O": "<svg class=\"mol\" viewBox=\"0 0 203 92\" width=\"203\" height=\"92\" aria-hidden=\"true\"><path d=\"M 10.5,38.9 L 38.4,29.9\"/><path d=\"M 38.4,29.9 L 60.2,49.5\"/><path d=\"M 58,47.5 L 52.8,71.8\"/><path d=\"M 63.1,48.6 L 58,72.9\"/><path d=\"M 60.2,49.5 L 88.2,40.5\"/><path d=\"M 88.2,40.5 L 110,60.2\"/><path d=\"M 110,60.2 L 138,51.1\"/><path d=\"M 138,51.1 L 144.1,79.8\"/><path d=\"M 138,51.1 L 167.2,48\"/><path d=\"M 163.9,48.4 L 179.5,65.7\"/><path d=\"M 167.9,44.8 L 183.4,62.2\"/><path d=\"M 167.2,48 L 173.3,19.3\"/><path d=\"M 173.3,19.3 L 147.9,4.6\"/><path d=\"M 147.9,4.6 L 126,24.2\"/><path d=\"M 128.5,22.1 L 103.8,16.8\"/><path d=\"M 127.4,27.2 L 102.7,22\"/><path d=\"M 126,24.2 L 138,51.1\"/><path d=\"M 37,30.3 L 38.4,29.9 L 39.5,30.8\"/><path d=\"M 59.2,48.6 L 60.2,49.5 L 61.6,49.1\"/><path d=\"M 86.8,40.9 L 88.2,40.5 L 89.3,41.5\"/><path d=\"M 108.9,59.2 L 110,60.2 L 111.4,59.7\"/><path d=\"M 165.7,48.2 L 167.2,48 L 167.5,46.6\"/><path d=\"M 173,20.7 L 173.3,19.3 L 172,18.6\"/><path d=\"M 149.2,5.3 L 147.9,4.6 L 146.8,5.6\"/><path d=\"M 127.1,23.3 L 126,24.2 L 126.6,25.6\"/><text x=\"49.1\" y=\"86.6\" font-size=\"16\">O</text><text x=\"181.8\" y=\"78.2\" font-size=\"16\">O</text><text x=\"92.3\" y=\"26.4\" font-size=\"16\">O</text></svg>"
- }
+ },
+ "issues": [
+  {
+   "id": "rule-key-vs-notes",
+   "category": "rule",
+   "title": "When a lecturer's key contradicts the lecture notes, which wins?",
+   "lex": [],
+   "problem": "Decision 11 says the notes beat tutor-made solutions, but it says nothing about a lecturer's own key against the lecturer's notes. Two cases below depend on this (hydrogenolysis, borane).",
+   "take": "My provisional split: follow the notes where they work the same reaction (hydrogenolysis, Qiao L9), and the key where the notes only have a general table (borane, Ito T5). Keys show what was marked; notes show what was taught.",
+   "options": [
+    {
+     "id": "split",
+     "label": "The split above (notes for a worked example, key against a general table)",
+     "asIs": true
+    },
+    {
+     "id": "notes",
+     "label": "Notes always win"
+    },
+    {
+     "id": "key",
+     "label": "The key always wins (it shows the marking)"
+    }
+   ],
+   "park": false,
+   "items": [],
+   "refs": [],
+   "categoryName": "Rules to set first"
+  },
+  {
+   "id": "rule-script",
+   "category": "rule",
+   "title": "Does the CA2 AY23/24 handwritten script count as the course?",
+   "lex": [],
+   "problem": "Every CA2 AY23/24 answer rests on a photographed handwritten script, not a lecturer's key. Its author is unknown. Only one of its answers is in doubt (NaCN on an enal, below); the other 12 agree with the notes and the textbook.",
+   "take": "Treat it as unofficial: use it where it agrees with the notes, but don't let it decide a case the course leaves open.",
+   "options": [
+    {
+     "id": "unofficial",
+     "label": "Unofficial: it cannot decide a case on its own",
+     "asIs": true
+    },
+    {
+     "id": "course",
+     "label": "Course: treat it like a key"
+    }
+   ],
+   "park": false,
+   "items": [],
+   "refs": [],
+   "categoryName": "Rules to set first"
+  },
+  {
+   "id": "hydrogenolysis",
+   "category": "key-vs-notes",
+   "title": "H₂/Pd-C on benzyl ethers: the keys contradict Qiao's notes",
+   "lex": [
+    "benzyl-ether"
+   ],
+   "problem": "The two finals keys draw hydrogenolysis in ways the notes don't teach, and not consistently with each other.",
+   "course": "Qiao, Lecture 9 pp14–16 (and the protecting-groups summary): H₂, Pd/C removes a benzyl ether and leaves the alcohol; alkenes are reduced too.",
+   "key": "Final AY22/23 1(n): both OBn groups become H, and the aryl Cl is lost. Final AY20/21 2(h): OBn → OH, but the C=C is kept and the TMS ether is removed.",
+   "textbook": "Agrees with the notes: R–OBn → R–OH + toluene; C=C reduced; silyl ethers untouched; aryl C–Cl cut only slowly. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Follow the notes. The keys disagree with each other as well as with the notes, so they look like drawing slips.",
+   "options": [
+    {
+     "id": "notes",
+     "label": "Follow the notes (OBn → OH, C=C reduced)",
+     "asIs": true
+    },
+    {
+     "id": "key",
+     "label": "Follow each key as drawn"
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave both out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-f2021-q2hs",
+    "pp-cm2031-f2223-q1ns"
+   ],
+   "refs": [
+    "final AY20/21 Q2(h) S",
+    "final AY22/23 Q1(n) S"
+   ],
+   "categoryName": "The key contradicts the lecture notes"
+  },
+  {
+   "id": "borane",
+   "category": "key-vs-notes",
+   "title": "Borane selectivity: the keys spare an aldehyde or ketone",
+   "lex": [
+    "bh3-acid"
+   ],
+   "problem": "Two finals keys have BH₃ reduce an acid (or an amide) and leave an aldehyde (or a ketone) untouched.",
+   "course": "Ito, Topic 5 hydride table: as recorded in the lexicon on 2 Dec, it shows BH₃ reducing aldehydes and ketones quickly as well (page not re-checked today).",
+   "key": "Final AY20/21 3(a): BH₃ is the reagent for acid → CH₂OH with the aldehyde kept. Final AY21/22 1(b): BH₃ reduces the amide and keeps the ketone.",
+   "textbook": "BH₃ reduces acids and amides fastest, but aldehydes and ketones also react quickly, so neither would survive in practice. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Follow the keys: two keys from two years agree, and they show what was marked.",
+   "options": [
+    {
+     "id": "key",
+     "label": "Follow the keys (BH₃ is selective for the acid or amide)",
+     "asIs": true
+    },
+    {
+     "id": "notes",
+     "label": "Follow the table (BH₃ reduces both)"
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave both out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-f2021-q3a",
+    "pp-cm2031-f2122-q1bb"
+   ],
+   "refs": [
+    "final AY20/21 Q3(a)",
+    "final AY21/22 Q1(b) B"
+   ],
+   "categoryName": "The key contradicts the lecture notes"
+  },
+  {
+   "id": "nacn-enal",
+   "category": "course-silent",
+   "title": "NaCN on an α,β-unsaturated aldehyde: 1,2 or 1,4?",
+   "lex": [
+    "cyanide-conjugate"
+   ],
+   "problem": "The course shows cyanide adding to an enone, never to an enal. The only answer for this box is the unofficial handwritten script.",
+   "course": "Qiao's reaction map (CA2/All Reactions.docx): cyanide adds 1,4 to cyclohex-2-enone. Nothing on enals.",
+   "key": "The handwritten script (unofficial) draws the 1,4 adduct, 2-formylcyclopentane-1-carbonitrile.",
+   "textbook": "Nucleophiles, cyanide included, add 1,2 to α,β-unsaturated aldehydes (the aldehyde C=O is very electrophilic), giving the cyanohydrin. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "1,2 (textbook), unless you count the script as course. The item currently says 1,2.",
+   "options": [
+    {
+     "id": "textbook",
+     "label": "1,2: the cyanohydrin (textbook)",
+     "asIs": true
+    },
+    {
+     "id": "script",
+     "label": "1,4, as the script draws"
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c22324-q1box6"
+   ],
+   "refs": [
+    "CA2 AY23/24 Q1 box 6"
+   ],
+   "categoryName": "The course does not cover it"
+  },
+  {
+   "id": "kharasch",
+   "category": "course-vs-textbook",
+   "title": "Kharasch addition (CCl₄, light): where do Cl and CCl₃ go?",
+   "lex": [
+    "kharasch"
+   ],
+   "problem": "The course and the textbook put Cl and CCl₃ on opposite carbons.",
+   "course": "Qiao, revision 2 p35 (Question 9, answer B, with Qiao's handwritten reason) and the final AY20/21 key: CCl₃ ends on the more substituted carbon and Cl on the less substituted one. Qiao's reason: the radical forms on the more substituted carbon.",
+   "textbook": "•CCl₃ adds first, to the less substituted carbon; the more substituted radical then takes Cl from CCl₄. So Cl ends on the more substituted carbon (the anti-Markovnikov pattern of HBr with peroxides). Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Write the course version in this module: both of Qiao's documents agree, and Qiao sets the questions.",
+   "options": [
+    {
+     "id": "course",
+     "label": "Write the course version: CCl₃ on the more substituted carbon",
+     "asIs": true
+    },
+    {
+     "id": "textbook",
+     "label": "Write the textbook version: Cl on the more substituted carbon"
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-f2021-q2gr"
+   ],
+   "refs": [
+    "final AY20/21 Q2(g) R"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "fc-aniline",
+   "category": "course-vs-textbook",
+   "title": "Friedel–Crafts acylation on aniline",
+   "lex": [
+    "fc-acylation"
+   ],
+   "problem": "The key's route acylates aniline directly, which the textbook says fails.",
+   "course": "Final AY22/23 key: benzene → nitrobenzene → aniline → Friedel–Crafts acylation (para) → reduction. Ito's map (Topic 2 answer p8) shows Friedel–Crafts with no limit on anilines.",
+   "textbook": "Friedel–Crafts fails on anilines: the NH₂ binds AlCl₃ and deactivates the ring. Acylate benzene first (acylate, reduce, nitrate, reduce), or protect the amine as an acetanilide. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "The key's route is what the lecturer marked. The textbook route avoids a real failure and would likely also score, but that is a guess.",
+   "options": [
+    {
+     "id": "course",
+     "label": "Write the course version: the key's route",
+     "asIs": true
+    },
+    {
+     "id": "textbook",
+     "label": "Write the textbook version: acylate benzene first"
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-f2223-q5"
+   ],
+   "refs": [
+    "final AY22/23 Q5"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "ca1-2324-q3",
+   "category": "course-vs-textbook",
+   "title": "CA1 AY23/24 Q3: three doubtful steps in the key's route",
+   "lex": [
+    "e1-dehydration",
+    "hx-addition",
+    "e2-zaitsev-hofmann"
+   ],
+   "problem": "The key's route to the nitrile ether has three steps the textbook says go differently. The key also accepts other reasonable routes.",
+   "course": "The key: aq. H₂SO₄ → 3-methylbut-1-ene; HBr → 2-bromo-3-methylbutane; t-BuONa → 2-methylbut-2-ene; mCPBA; NaCN; MeI. It accepts other reasonable routes.",
+   "textbook": "A primary alcohol does not dehydrate cleanly by E1, and the cation rearranges. HBr goes through a secondary cation that shifts H, giving mainly 2-bromo-2-methylbutane. Bulky t-BuONa gives mainly the less substituted (Hofmann) alkene. Methylating the alcohol needs a base first (NaH). Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Either should score, since the key accepts other routes. The textbook route is safer if a marker reads the steps closely.",
+   "options": [
+    {
+     "id": "course",
+     "label": "Write the course version: the key's route",
+     "asIs": true
+    },
+    {
+     "id": "textbook",
+     "label": "Write the textbook version: TsCl/t-BuOK, HBr, NaOEt, then the same epoxide steps"
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c12324-q3"
+   ],
+   "refs": [
+    "CA1 AY23/24 Q3"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "enone-nabh4",
+   "category": "course-vs-textbook",
+   "title": "NaBH₄ on an enone: saturated or allylic alcohol?",
+   "lex": [
+    "enone-reduction"
+   ],
+   "problem": "The course says NaBH₄ gives only the saturated alcohol; the textbook says a mixture.",
+   "course": "Ito, Topic 5 notes: NaBH₄ 0:100 (all saturated alcohol); LiAlH₄ 85:15 (mainly allylic). The final AY23/24 key draws the saturated alcohol.",
+   "textbook": "NaBH₄ alone usually gives a mixture of 1,2- and 1,4-reduction; Luche conditions (NaBH₄, CeCl₃) give the allylic alcohol. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Write the course version: the notes and the key agree.",
+   "options": [
+    {
+     "id": "course",
+     "label": "Write the course version: the saturated alcohol",
+     "asIs": true
+    },
+    {
+     "id": "textbook",
+     "label": "Write the textbook version: a 1,2/1,4 mixture"
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-f2324-q1im"
+   ],
+   "refs": [
+    "final AY23/24 Q1(i) M"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "uracil",
+   "category": "course-vs-textbook",
+   "title": "Is uracil aromatic?",
+   "lex": [],
+   "problem": "The key counts uracil among the aromatic compounds.",
+   "course": "Final AY23/24 key: aromatic are 1, 4, 5, 6 (uracil) and 8.",
+   "textbook": "Uracil is at most weakly aromatic: its C=O groups take π density out of the ring. It is usually drawn as the dione and treated as a heteroaromatic only loosely. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Write the key's list: it is what scored.",
+   "options": [
+    {
+     "id": "course",
+     "label": "Write the course version: uracil counts as aromatic",
+     "asIs": true
+    },
+    {
+     "id": "textbook",
+     "label": "Write the textbook version: leave uracil out"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-f2324-q3b"
+   ],
+   "refs": [
+    "final AY23/24 Q3(b)"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "tbubr-naoh",
+   "category": "course-vs-textbook",
+   "title": "t-BuBr with aqueous NaOH: alkene only?",
+   "lex": [
+    "e2-zaitsev-hofmann"
+   ],
+   "problem": "The key gives only the alkene.",
+   "course": "CA1 AY20/21 key: 2-methylpropene only (E2).",
+   "textbook": "A tertiary bromide in aqueous NaOH also gives some alcohol by S<sub>N</sub>1. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Write the alkene, as the key does.",
+   "options": [
+    {
+     "id": "course",
+     "label": "Write the course version: the alkene",
+     "asIs": true
+    },
+    {
+     "id": "textbook",
+     "label": "Write the textbook version: alkene plus some alcohol"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c12021-q11b"
+   ],
+   "refs": [
+    "CA1 AY20/21 Q1(1)B"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "epoxide-grignard",
+   "category": "course-vs-textbook",
+   "title": "Grignard on a trisubstituted epoxide",
+   "lex": [],
+   "problem": "The key opens the epoxide cleanly with a Grignard reagent.",
+   "course": "CA1 AY21/22 key: Ph attacks the less hindered carbon; OH and Ph trans; no stereochemistry at the isopropenyl carbon.",
+   "textbook": "Grignard reagents often rearrange trisubstituted epoxides (MgBr₂ acts as a Lewis acid); organocuprates are the usual reagent for this opening. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Write the key's product.",
+   "options": [
+    {
+     "id": "course",
+     "label": "Write the course version: the key's product",
+     "asIs": true
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c12122-q13d"
+   ],
+   "refs": [
+    "CA1 AY21/22 Q1(3)D"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "beta-lactone",
+   "category": "course-vs-textbook",
+   "title": "Bromolactonisation giving a four-membered β-lactone",
+   "lex": [
+    "halolactonisation"
+   ],
+   "problem": "The key draws a β-lactone where a five-membered lactone or a dibromide looks more likely.",
+   "course": "CA1 AY22/23 key: the β-lactone, cis-fused, Br trans to the lactone O. It also accepts the trans-dibromide.",
+   "textbook": "Five-membered (γ) lactones usually form most easily; a β-lactone is strained and rarely the product. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Write the key's β-lactone; the dibromide also scores.",
+   "options": [
+    {
+     "id": "course",
+     "label": "Write the course version: the β-lactone",
+     "asIs": true
+    },
+    {
+     "id": "dibromide",
+     "label": "Write the dibromide (the key accepts it too)"
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c12223-q12c"
+   ],
+   "refs": [
+    "CA1 AY22/23 Q1(2)C"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "halide-benzene",
+   "category": "course-vs-textbook",
+   "title": "Halide nucleophilicity in benzene",
+   "lex": [],
+   "problem": "The key uses benzene as the solvent that shows the intrinsic order (F⁻ best).",
+   "course": "CA1 AY24/25 key: intrinsic order from H–X and C–X bond strengths (seen in benzene), reversed in water by hydrogen bonding.",
+   "textbook": "Halide salts barely dissolve in benzene. The intrinsic order is shown in polar aprotic solvents (DMSO, DMF) or the gas phase. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Write the key's argument.",
+   "options": [
+    {
+     "id": "course",
+     "label": "Write the course version: the key's argument with benzene",
+     "asIs": true
+    },
+    {
+     "id": "textbook",
+     "label": "Write the textbook version: use DMSO/DMF for the intrinsic order"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c12425-q21"
+   ],
+   "refs": [
+    "CA1 AY24/25 Q2(1)"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "styrene-hydration",
+   "category": "course-vs-textbook",
+   "title": "Acid-catalysed hydration of styrene",
+   "lex": [],
+   "problem": "The key's route hydrates styrene with acid, which also polymerises it.",
+   "course": "CA1 AY24/25 key: styrene, H₃O⁺ → 1-phenylethanol; TsCl; NaCN; hydrolysis.",
+   "textbook": "Acid also polymerises styrene. Oxymercuration (Hg(OAc)₂, H₂O; then NaBH₄) is the cleaner Markovnikov hydration, and the course uses it in CA1 AY22/23 Q3. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Write the key's route; oxymercuration is a safe alternative, but whether this key accepts it is not known.",
+   "options": [
+    {
+     "id": "course",
+     "label": "Write the course version: acid hydration",
+     "asIs": true
+    },
+    {
+     "id": "oxymercuration",
+     "label": "Write oxymercuration instead"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c12425-q3"
+   ],
+   "refs": [
+    "CA1 AY24/25 Q3"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "pka-order",
+   "category": "course-vs-textbook",
+   "title": "CA2 AY21/22 C(i): the key accepted two acidity orders",
+   "lex": [],
+   "problem": "The key accepted a second order that the pKa values don't support.",
+   "course": "CA2 AY21/22 key: D > C > A > B > E, and also D > C > B > A > E.",
+   "textbook": "Only the first fits: the β-diketone C–H (pKa about 9) is more acidic than the alcohol O–H (16–18). Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Write the first order; both scored.",
+   "options": [
+    {
+     "id": "first",
+     "label": "Teach the first order only",
+     "asIs": true
+    },
+    {
+     "id": "both",
+     "label": "Teach both as accepted"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c22122-qci"
+   ],
+   "refs": [
+    "CA2 AY21/22 QC(i)"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "bulky-hydride",
+   "category": "course-vs-textbook",
+   "title": "LiEt₃BH on 4-tert-butylcyclohexanone: the 96:4 figure",
+   "lex": [
+    "bulky-hydride-equatorial"
+   ],
+   "problem": "The notes give a figure I could not confirm, and the face selectivity of the two items has not been checked.",
+   "course": "Ito, Topic 5 notes: LiEt₃BH gives 96:4 axial OH. Both keys draw the axial alcohol.",
+   "textbook": "L-Selectride is the usual example of a bulky hydride giving the axial alcohol; LiEt₃BH (Super-Hydride) is less bulky, and its selectivity on this ketone may be lower. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Write the notes' answer (axial OH). The ratio is the only doubt.",
+   "options": [
+    {
+     "id": "course",
+     "label": "Write the course version: axial OH",
+     "asIs": true
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave them out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-f2021-q3e",
+    "pp-cm2031-f2122-q1fh"
+   ],
+   "refs": [
+    "final AY20/21 Q3(e)",
+    "final AY21/22 Q1(f) H"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "hwe-pka",
+   "category": "course-vs-textbook",
+   "title": "HWE against Wittig: which α-H is more acidic?",
+   "lex": [
+    "hwe"
+   ],
+   "problem": "The key compares the phosphonate with a Wittig salt using pKa values; which salt it means changes the answer.",
+   "course": "Final AY22/23 key: the phosphonate α-H is more acidic; it quotes pKa about 22.4 for the Wittig salt.",
+   "textbook": "True against a non-stabilised Wittig salt (DMSO pKa about 22 against about 19 for the phosphonate), not against an ester-stabilised one (about 9). These values are Claude's from memory. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+   "take": "Write the key's comparison; check the question's salt when you study it.",
+   "options": [
+    {
+     "id": "course",
+     "label": "Write the course version: the key's comparison",
+     "asIs": true
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-f2223-q3a"
+   ],
+   "refs": [
+    "final AY22/23 Q3(a)"
+   ],
+   "categoryName": "Course and textbook differ"
+  },
+  {
+   "id": "key-other-version",
+   "category": "key-gap",
+   "title": "Final AY23/24 1(f): the key answers a different question",
+   "lex": [],
+   "problem": "The exam paper has the N-methyl anilide (PhN(Me)⁻Li⁺); the key's copy has PhNH⁻Li⁺ and draws the N–H product.",
+   "take": "The item keeps the CH₃ (adapted from the key). The S<sub>N</sub>Ar step is the same either way.",
+   "options": [
+    {
+     "id": "as-is",
+     "label": "Keep the adapted answer (N-CH₃ kept)",
+     "asIs": true
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-f2324-q1fh"
+   ],
+   "refs": [
+    "final AY23/24 Q1(f) H"
+   ],
+   "categoryName": "No usable key answer (Claude-written)"
+  },
+  {
+   "id": "claude-no-key",
+   "category": "key-gap",
+   "title": "Parts with no answer in the key (Claude-written)",
+   "lex": [],
+   "problem": "The key gives nothing for these parts, so the answers are Claude's.",
+   "key": "1(i) M and 2(a)ii: no answer. 3: the key restates the two reactions without the explanation the question asks for.",
+   "take": "Check each against the notes when you study the topic: Qiao L5 (crossed aldol), Ito T5 (hydrides), Ito T6 (PDC).",
+   "options": [
+    {
+     "id": "as-is",
+     "label": "Keep Claude's answers",
+     "asIs": true
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave them out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-f2122-q1im",
+    "pp-cm2031-f2122-q2aii",
+    "pp-cm2031-f2122-q3"
+   ],
+   "refs": [
+    "final AY21/22 Q1(i) M",
+    "final AY21/22 Q2(a)ii",
+    "final AY21/22 Q3"
+   ],
+   "categoryName": "No usable key answer (Claude-written)"
+  },
+  {
+   "id": "claude-mechanisms",
+   "category": "key-gap",
+   "title": "Mechanisms the key does not draw (Claude-written)",
+   "lex": [],
+   "problem": "These questions ask for mechanisms; the key gives only the structures or a whole scheme. The arrow-by-arrow steps are Claude's, from the standard textbook mechanisms, not checked against the lecture notes.",
+   "key": "AY23/24 Q4: the Mitsunobu intermediate only. Q5: the Robinson product only. AY20/21 6(a) and 6(c): the full biosynthetic scheme, not separate arrows.",
+   "take": "Compare with Ito's Mitsunobu slides (Topic 1) and Qiao's Robinson slides (L6) before relying on them; I can do that check if you ask.",
+   "options": [
+    {
+     "id": "as-is",
+     "label": "Keep Claude's mechanisms",
+     "asIs": true
+    },
+    {
+     "id": "check",
+     "label": "Ask Claude to check them against the notes first"
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave them out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-f2324-q4",
+    "pp-cm2031-f2324-q5",
+    "pp-cm2031-f2021-q6a",
+    "pp-cm2031-f2021-q6c"
+   ],
+   "refs": [
+    "final AY23/24 Q4",
+    "final AY23/24 Q5",
+    "final AY20/21 Q6(a)",
+    "final AY20/21 Q6(c)"
+   ],
+   "categoryName": "No usable key answer (Claude-written)"
+  },
+  {
+   "id": "claude-reagents",
+   "category": "key-gap",
+   "title": "Final AY21/22 Q4: reagents the key leaves out",
+   "lex": [],
+   "problem": "The key draws the intermediates (alcohol, tosylate, nitrile) without reagents. The reagents in the item are Claude's (the standard ones).",
+   "options": [
+    {
+     "id": "as-is",
+     "label": "Keep the standard reagents",
+     "asIs": true
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-f2122-q4"
+   ],
+   "refs": [
+    "final AY21/22 Q4"
+   ],
+   "categoryName": "No usable key answer (Claude-written)"
+  },
+  {
+   "id": "lactonisation-name",
+   "category": "unchecked",
+   "title": "Is iodolactonisation taught by name?",
+   "lex": [
+    "halolactonisation"
+   ],
+   "problem": "The audit could not find the word “lactonisation” in the notes text, so whether the course teaches this reaction is unconfirmed. The chemistry is standard.",
+   "take": "Look for it in Ito Topic 4 (alkene additions) as page images; the text layer misses structures.",
+   "options": [
+    {
+     "id": "as-is",
+     "label": "Keep the item as it is now",
+     "asIs": true
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c12122-q14e"
+   ],
+   "refs": [
+    "CA1 AY21/22 Q1(4)E"
+   ],
+   "categoryName": "Not yet checked against the notes"
+  },
+  {
+   "id": "amine-ratio",
+   "category": "unchecked",
+   "title": "Benzyne amination: the 1-/2-amine ratio",
+   "lex": [],
+   "problem": "The steric reason for the major product is the key's; the experimental ratio has not been checked.",
+   "options": [
+    {
+     "id": "as-is",
+     "label": "Keep the item as it is now",
+     "asIs": true
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c12122-q3"
+   ],
+   "refs": [
+    "CA1 AY21/22 Q3"
+   ],
+   "categoryName": "Not yet checked against the notes"
+  },
+  {
+   "id": "cycloalkane-provisional",
+   "category": "unchecked",
+   "title": "CA1 AY22/23 2(2): provisional chemistry",
+   "lex": [],
+   "problem": "The audit marked this as provisional: it rests on Topic 1 plus the cycloalkane stereochemistry notes, not on a worked example.",
+   "options": [
+    {
+     "id": "as-is",
+     "label": "Keep the item as it is now",
+     "asIs": true
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c12223-q22"
+   ],
+   "refs": [
+    "CA1 AY22/23 Q2(2)"
+   ],
+   "categoryName": "Not yet checked against the notes"
+  },
+  {
+   "id": "snar-or-benzyne",
+   "category": "unchecked",
+   "title": "CA1 AY23/24 1(3)D: S<sub>N</sub>Ar or benzyne?",
+   "lex": [],
+   "problem": "The key gives the product without naming the mechanism. The item files it under S<sub>N</sub>Ar; a benzyne route would also give some of the meta isomer.",
+   "options": [
+    {
+     "id": "as-is",
+     "label": "Keep the item as it is now",
+     "asIs": true
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c12324-q13d"
+   ],
+   "refs": [
+    "CA1 AY23/24 Q1(3)D"
+   ],
+   "categoryName": "Not yet checked against the notes"
+  },
+  {
+   "id": "epoxide-face",
+   "category": "unchecked",
+   "title": "CA1 AY24/25 1(1)B: face of epoxidation",
+   "lex": [],
+   "problem": "The face selectivity is the key's steric argument; it has not been checked against the notes.",
+   "options": [
+    {
+     "id": "as-is",
+     "label": "Keep the item as it is now",
+     "asIs": true
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c12425-q11b"
+   ],
+   "refs": [
+    "CA1 AY24/25 Q1(1)B"
+   ],
+   "categoryName": "Not yet checked against the notes"
+  },
+  {
+   "id": "smiles-name",
+   "category": "unchecked",
+   "title": "Is the Smiles rearrangement taught?",
+   "lex": [
+    "smiles-rearrangement"
+   ],
+   "problem": "The audit could not find “Smiles rearrangement” in the notes text, so the item's place in the course is provisional. It is an S<sub>N</sub>Ar, which the course teaches.",
+   "options": [
+    {
+     "id": "as-is",
+     "label": "Keep the item as it is now",
+     "asIs": true
+    },
+    {
+     "id": "leave-out",
+     "label": "Leave it out of the bank"
+    }
+   ],
+   "park": true,
+   "items": [
+    "pp-cm2031-c12425-q22"
+   ],
+   "refs": [
+    "CA1 AY24/25 Q2(2)"
+   ],
+   "categoryName": "Not yet checked against the notes"
+  },
+  {
+   "id": "azide-reductants",
+   "category": "unchecked",
+   "title": "Azide reduction: which reagents?",
+   "lex": [
+    "azide-reduction"
+   ],
+   "problem": "Ito's summary chart (Topic 2 answer p12) shows Zn/HCl only. Other reductants in the lexicon entry are Claude's addition.",
+   "options": [
+    {
+     "id": "as-is",
+     "label": "Keep the extra reagents, labelled",
+     "asIs": true
+    },
+    {
+     "id": "chart",
+     "label": "Zn/HCl only, as the chart"
+    }
+   ],
+   "park": true,
+   "items": [],
+   "refs": [],
+   "categoryName": "Not yet checked against the notes"
+  }
+ ]
 }

@@ -106,3 +106,10 @@ from the rendered question and key pages into `modules/CM2031/pastpaper/<kind>-a
 
 Done: every non-held-out audit row: 48 CA1 (AY20/21–AY24/25), 39 CA2 (AY21/22–AY23/24) and 94 finals
 (AY20/21–AY23/24), 181 items. The generator prints any audit row added later that has no item.
+
+## Parked problems (decision 15)
+`modules/CM2031/issues.json` lists every open problem; `tools/cm2031_issues.py` validates it (ids, categories, one
+`asIs` option, items and lexicon ids that exist, no held-out paper or file) and the generator marks the affected items
+`parked: [issue ids]` and ships the issues in the pack (`issues`). The app keeps parked items out of practice until
+every issue that parks them is settled on the resolve page. To apply a user's decision: read `decisions` in their
+progress file, rewrite the items to match if the choice was not `asIs`, then remove the issue (or set `park: false`).

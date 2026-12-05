@@ -579,7 +579,11 @@
      ]
     ]
    }
-  ]
+  ],
+  "basis": {
+   "kind": "claude",
+   "ref": "the key restates the two reactions without the explanation the question asks for, so the explanation is Claude's"
+  }
  },
  {
   "paper": "final AY21/22",
@@ -640,7 +644,11 @@
    "Cyanide S<sub>N</sub>2",
    "Hydrolyse CN to CO<sub>2</sub>H"
   ],
-  "key": "The key draws the same intermediates (alcohol, tosylate, nitrile) without reagents; the reagents shown are the standard ones. Reused as CA1 AY24/25 Q3."
+  "key": "The key draws the same intermediates (alcohol, tosylate, nitrile) without reagents; the reagents shown are the standard ones. Reused as CA1 AY24/25 Q3.",
+  "basis": {
+   "kind": "claude",
+   "ref": "the intermediates (alcohol, tosylate, nitrile) are the key's; the reagents are Claude's, the standard ones"
+  }
  },
  {
   "paper": "final AY21/22",
