@@ -1,0 +1,121 @@
+// Sessions: what a practice or triage session draws, in what order, at what stage. Pure functions, no DOM:
+// tested in app/test/plan.test.mjs.
+//
+// A spec describes a session:
+//   mode   'solve' (practise items) | 'triage' (name each question's chunk, solve nothing)
+//   code   module code; scope as in model.js inScope
+//   chunks chunk keys to draw from (null = every chunk in scope); seq = an explicit chunk per question
+//   order  'sched' (the scheduler's priority) | 'weak' | 'due' | 'inter' (chunks take turns)
+//   n      questions (Infinity = until stopped); stage = fixed stage, or a list (one per question), or null (the chunk's own)
+//   items  item ids allowed (null = all); label, plan = what Stats set it up for (shown as a banner)
+
+import { rank } from './model.js';
+
+export const ORDERS = [
+  ['sched', 'the scheduler’s order', 'marks × gap to target × how overdue'],
+  ['weak', 'weakest first', 'lowest mastery first'],
+  ['inter', 'interleaved', 'chunks take turns'],
+  ['due', 'most overdue first', 'longest since you last tried'],
+];
+
+// Order the candidate rows (from model.js rank) for the next pick.
+function ordered(rows, order, counts) {
+  const r = [...rows];
+  if (order === 'weak') r.sort((a, b) => (a.v.seen ? a.v.m : 0) - (b.v.seen ? b.v.m : 0) || b.p - a.p);
+  else if (order === 'due') r.sort((a, b) => (b.v.seen ? b.v.elapsed : Infinity) - (a.v.seen ? a.v.elapsed : Infinity) || b.p - a.p);
+  else if (order === 'inter') r.sort((a, b) => (counts[a.key] || 0) - (counts[b.key] || 0) || b.p - a.p);
+  return r; // 'sched': rank's order already
+}
+
+// The next question of a solve session, or null when the session is complete or nothing fits.
+// `ss` = { picks: [{ key, item }], skipped: Set of item ids }.
+export function sessionPick(content, attempts, spec, ss, now = Date.now()) {
+  const done = ss.picks.length;
+  if (done >= (spec.n ?? Infinity)) return null;
+  const { list, state, slipGens } = rank(content, attempts, now, spec.code || null, spec.chunks || spec.seq ? 'all' : spec.scope || 'all');
+  const allowed = it => (!spec.items || spec.items.includes(it.id)) && !ss.skipped?.has(it.id);
+  const itemsOf = key => content.items.filter(i => i.chunk === key && allowed(i));
+  let rows = list.filter(r => r.hasItems && !r.out && itemsOf(r.key).length);
+  if (spec.seq) rows = rows.filter(r => r.key === spec.seq[done % spec.seq.length]);
+  else if (spec.chunks) rows = rows.filter(r => spec.chunks.includes(r.key));
+  if (!rows.length) return null;
+  const counts = {};
+  for (const p of ss.picks) counts[p.key] = (counts[p.key] || 0) + 1;
+  const last = ss.picks.at(-1)?.key;
+  const sorted = ordered(rows, spec.order || 'sched', counts);
+  const choice = sorted.find(r => r.key !== last) || sorted[0];
+  const used = new Set(ss.picks.map(p => p.item));
+  const seen = state[choice.key]?.lastItem || {};
+  // Within the chunk: not yet used this session, then items that can show an open slip, then least recently seen.
+  const items = itemsOf(choice.key).sort((x, y) => (used.has(x.id) - used.has(y.id)) || (slipGens.has(y.gen) - slipGens.has(x.gen)) || (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
+  const st = Array.isArray(spec.stage) ? spec.stage[Math.min(done, spec.stage.length - 1)] : spec.stage ?? choice.v.stage;
+  return { ...choice, item: items[0], stage: st };
+}
+
+// Stems for a triage round: items drawn across the spec's chunks, never the same chunk twice running.
+// `weight` (a chunk key) gets about half the stems. `rand` returns [0, 1).
+export function triageStems(content, spec, rand = Math.random) {
+  const keys = new Set(spec.chunks || content.items.filter(i => !spec.code || i.chunk.startsWith(`${spec.code}/`)).map(i => i.chunk));
+  const pool = content.items.filter(i => keys.has(i.chunk));
+  if (new Set(pool.map(i => i.chunk)).size < 2) return [];
+  const n = Number.isFinite(spec.n) ? spec.n : 10;
+  const out = [];
+  const byChunk = {};
+  for (const it of pool) (byChunk[it.chunk] ??= []).push(it);
+  const chunkKeys = Object.keys(byChunk);
+  while (out.length < n) {
+    const prev = out.at(-1)?.chunk;
+    let key;
+    if (spec.weight && byChunk[spec.weight] && prev !== spec.weight && rand() < 0.5) key = spec.weight;
+    else { const opts = chunkKeys.filter(k => k !== prev); key = opts[Math.floor(rand() * opts.length)]; }
+    const its = byChunk[key];
+    out.push(its[Math.floor(rand() * its.length)]);
+  }
+  return out;
+}
+
+// Up to `n` other chunks with items in the same area, nearest in the module's order first.
+export function neighbours(content, key, n = 2) {
+  const [code, id] = key.split('/');
+  const mod = content.modules.find(m => m.code === code);
+  if (!mod) return [];
+  const withItems = new Set(content.items.map(i => i.chunk));
+  const ids = mod.chunks.map(c => c.id);
+  const at = ids.indexOf(id);
+  return mod.chunks.filter(c => c.id !== id && c.id[0] === id[0] && withItems.has(`${code}/${c.id}`))
+    .sort((a, b) => Math.abs(ids.indexOf(a.id) - at) - Math.abs(ids.indexOf(b.id) - at)).slice(0, n).map(c => `${code}/${c.id}`);
+}
+
+// The fix each finding offers (detect.js): a label, the plan in words, and the session spec that carries it out.
+export const FIXES = {
+  scaffold: { label: 'Drill it without help', plan: 'five questions at the independent stage, no hints, mixed with two neighbouring chunks' },
+  decay: { label: 'Space it out', plan: 'one question now, then one a day for three more days, never twice on the same day' },
+  'spot:spot': { label: 'Triage drill', plan: 'ten question stems from this chunk and its neighbours; name the chunk, solve nothing' },
+  'spot:solve': { label: 'Back to worked, then guided', plan: 'two worked examples, then three guided questions with the intermediate steps' },
+  confusion: { label: 'Contrast drill', plan: 'six stems, three from each chunk; name which one each belongs to' },
+  habit: { label: 'One check across chunks', plan: 'six questions from these chunks where this slip can happen; check that step before the answer' },
+  slow: { label: 'Timed set', plan: 'four questions at the timed stage, at CA pace' },
+};
+export const fixOf = f => FIXES[f.kind === 'spot' ? `spot:${f.sub}` : f.kind];
+
+export function fixSpec(f, content) {
+  const k = f.chunks[0], code = k.split('/')[0];
+  const fx = fixOf(f);
+  const base = { code, label: `${fx.label} · ${f.chunks.map(c => c.split('/')[1]).join(', ')}`, plan: fx.plan, order: 'sched', fix: f.key };
+  const nb = neighbours(content, k);
+  switch (f.kind === 'spot' ? `spot:${f.sub}` : f.kind) {
+    case 'scaffold': return { ...base, mode: 'solve', seq: [k, nb[0] || k, k, nb[1] || k, k], n: 5, stage: 2 };
+    case 'decay': return { ...base, mode: 'solve', seq: [k], n: 1, stage: null };
+    case 'spot:spot': return { ...base, mode: 'triage', chunks: [k, ...neighbours(content, k, 3)], weight: k, n: 10 };
+    case 'spot:solve': return { ...base, mode: 'solve', seq: [k], n: 5, stage: [0, 0, 1, 1, 1] };
+    case 'confusion': return { ...base, mode: 'triage', chunks: f.chunks, n: 6 };
+    case 'habit': {
+      const gen = f.slip.startsWith('any.') ? null : f.slip.split('.')[0];
+      const items = content.items.filter(i => f.chunks.includes(i.chunk) && i.type === 'numeric' && (!gen || i.gen === gen)).map(i => i.id);
+      return { ...base, mode: 'solve', chunks: f.chunks, items, order: 'inter', n: 6, stage: 2 };
+    }
+    case 'slow': return { ...base, mode: 'solve', seq: [k], n: 4, stage: 3 };
+    default: return { ...base, mode: 'solve', chunks: f.chunks, n: 5 };
+  }
+}
+
