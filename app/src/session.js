@@ -5,7 +5,7 @@ import { STEPS, cleanSeed, diagnose, slipInfo, slipState } from './slips.js';
 import { ERRORS, ERROR_HINT, STAGES, itemGens, targetSecs } from './model.js';
 import { store } from './store.js';
 import { fixSpec, sessionPick, triageStems } from './plan.js';
-import { $, app, areaName, checkHTML, currentModule, differsHTML, dock, esc, findings, fmtTime, go, hooks, idOf, KC, modOf, nameOf, nav, plural, rand32, read, rich, say, setTimer, stage, stopTimer, toast, ui, uid } from './core.js';
+import { $, app, areaName, beyondHTML, checkHTML, currentModule, differsHTML, dock, esc, findings, fmtTime, go, hooks, idOf, KC, modOf, nameOf, nav, plural, rand32, read, rich, say, setTimer, stage, stopTimer, taughtHTML, toast, ui, uid } from './core.js';
 
 let S = null;            // the running session: { spec, ss, results, cur, tri, done }
 const TRIAGE_SECS = 20;
@@ -71,7 +71,7 @@ function renderQuestion() {
   const secs = Math.round(((c.end || Date.now()) - c.start) / 1000);
   const source = it.author === 'claude' ? 'Claude-written' : esc(it.source || '');
   const e = it.entry ? app.lexById.get(it.entry) : null;
-  const notes = e ? differsHTML(e) + checkHTML(e) : '';
+  const notes = e ? taughtHTML(e) + beyondHTML(e) + differsHTML(e) + checkHTML(e) : '';
   const model = `<h2>Model answer</h2><div class="ans">${rich(it.answer)}</div>`;
   const after = e ? `${notes}${e.key ? `<p class="open-h">How the keys mark it</p><p>${e.key}</p>` : ''}
     <p class="sm">${esc(e.name)}${e.seen?.length ? `. Seen in ${esc(e.seen.join(', '))}` : ''}. <a class="link" href="#/lexicon" data-a="lex-show" data-entry="${esc(e.id)}">Open in the lexicon</a></p>` : '';

@@ -87,6 +87,13 @@ export function differsHTML(e) {
     <div><dt>Textbook</dt><dd>${d.textbook} <small>${d.ref}</small></dd></div>
     <div><dt>Write</dt><dd>${d.use}</dd></div></dl>`).join('')}</section>`;
 }
+// Where the course teaches an entry, and the claims in it that the notes don't make (labelled; never marked as answers).
+const ENTRY_BASIS = { key: 'not in the notes; rests on a lecturer’s answer key', textbook: 'not in the notes and not examined; textbook only' };
+export const taughtHTML = e => (e?.taught ? `<p class="taught"><b>Taught:</b> ${e.taught}${e.basis ? ` <span class="basis">(${ENTRY_BASIS[e.basis] || esc(e.basis)})</span>` : ''}</p>` : '');
+export function beyondHTML(e) {
+  if (!e?.beyond?.length) return '';
+  return `<section class="beyond"><h3>Beyond the notes</h3><ul>${e.beyond.map(b => `<li>${b.says} <small>${b.kind === 'textbook' ? `Textbook: ${b.ref}` : 'Claude-written reasoning or example; not in the notes.'}</small></li>`).join('')}</ul></section>`;
+}
 export const checkHTML = e => (e?.check ? `<section class="unsettled"><h3><span class="qm" aria-hidden="true">?</span>Not settled</h3><p>${e.check}</p></section>` : '');
 export const neqBadge = e => (e?.differs ? '<span class="neq-badge" title="Course and textbook differ"><span class="neq" aria-hidden="true">≠</span>Course ≠ textbook</span>' : '');
 

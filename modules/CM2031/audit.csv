@@ -108,7 +108,7 @@ final AY22/23,1(j) N–O,6,predict,org.carbonyl-misc,variant,reagents,Qiao; fina
 final AY22/23,1(k) P,3,predict,org.aldol-claisen,routine,reagents,Qiao,ok,Knoevenagel
 final AY22/23,1(l) Q,3,predict,org.enolate-alkylation,routine,reagents,Qiao,ok,LDA alkylation of nitrile
 final AY22/23,1(m) R,3,predict,org.radical,routine,reagents,Qiao,ok,Giese addition (AIBN/Bu3SnH)
-final AY22/23,1(n) S,3,predict,org.protecting-group,routine,reagents,Qiao,doubtful: key's S loses the O of both OBn groups; hydrogenolysis should leave OH,H2/Pd-C on benzyl ethers
+final AY22/23,1(n) S,3,predict,org.protecting-group,routine,reagents,Qiao,doubtful: key's S loses the O of both OBn groups; hydrogenolysis should leave OH (its loss of the aryl Cl matches Qiao L9 p16),H2/Pd-C on benzyl ethers
 final AY22/23,1(o) T,3,predict,org.protecting-group,routine,reagents (1.0 equiv),Qiao,ok,TBS on primary OH
 final AY22/23,2(a),3,explain,org.acid-base-rank,routine,structures,Qiao / Ito T3,ok,Pyridine > pyrazine > pyrrole
 final AY22/23,2(b),5,explain,org.acid-base-rank,routine,—,Qiao,ok,Electronegative second N; lone pair in aromatic sextet

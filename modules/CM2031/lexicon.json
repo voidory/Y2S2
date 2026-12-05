@@ -7,13 +7,21 @@
   "skill": "org.sn2",
   "reagent": "Good nucleophile (N3⁻, CN⁻, RS⁻, I⁻, RO⁻) in a polar aprotic solvent (DMF, DMSO, acetone)",
   "change": "The nucleophile replaces the leaving group (Br, I, OTs, OMs)",
-  "rule": "Backside attack, so the carbon inverts. Rate: methyl > 1° > 2°; 3° does not react by SN2. Allylic and benzylic are fastest; vinylic and aryl halides do not react.",
+  "rule": "Backside attack, so the carbon inverts. Rate: methyl > 1° > 2°; 3° does not react by SN2. Allylic and benzylic halides react faster; aryl halides do not react. Polar aprotic solvents speed it up.",
   "ex": "C[C@H](Br)CC>>C[C@@H](N=[N+]=[N-])CC",
   "exReagent": "NaN3, DMF",
   "seen": [
    "CA1 AY21/22 1(5)F",
    "CA1 AY23/24 1(2)C",
    "final AY23/24 1(g)J"
+  ],
+  "taught": "Ito Topic 1 answer pp6, 9–11, 34–35; Topic 3 answer p11 (no SN2 at an aryl carbon)",
+  "beyond": [
+   {
+    "says": "Vinylic halides do not react by SN2 either.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): SN2 at sp2 carbon. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "CC[C@H](C)Br"
@@ -43,6 +51,7 @@
    "CA1 AY24/25 3",
    "final AY21/22 4"
   ],
+  "taught": "Ito Topic 2 answer pp12–13 (C1 synthon: NaCN); Qiao L1 p47 (nitrile hydrolysis); Ito Topic 5 answer p21 (nitrile reduction)",
   "reactants": [
    "BrCCCc1ccccc1"
   ],
@@ -66,6 +75,7 @@
    "CA1 AY24/25 3",
    "final AY21/22 4"
   ],
+  "taught": "Ito Topic 1 answer p27",
   "reactants": [
    "CC[C@@H](C)O"
   ],
@@ -96,6 +106,14 @@
    "final AY22/23 1(h)K",
    "final AY23/24 4"
   ],
+  "taught": "Ito Topic 1 answer pp32–33",
+  "beyond": [
+   {
+    "says": "Phthalimide and HN3 also serve as the acidic nucleophile (the notes use a carboxylic acid).",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): the Mitsunobu reaction. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
    "CC[C@@H](C)O",
    "O=C(O)c1ccccc1"
@@ -117,11 +135,19 @@
   "skill": "org.sn2",
   "reagent": "PBr3",
   "change": "R–OH → R–Br",
-  "rule": "The O is activated on phosphorus, then bromide attacks from the back: inversion. Works for 1° and 2° alcohols, without carbocation rearrangement.",
+  "rule": "The O is activated on phosphorus, then bromide attacks from the back: inversion.",
   "ex": "C[C@@H](O)CC>>C[C@H](Br)CC",
   "exReagent": "PBr3",
   "seen": [
    "final AY20/21 1(d)H"
+  ],
+  "taught": "Ito Topic 1 answer p31",
+  "beyond": [
+   {
+    "says": "Works for 1° and 2° alcohols, without carbocation rearrangement.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): alcohols with PBr3. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "CC[C@@H](C)O"
@@ -149,6 +175,7 @@
   "seen": [
    "final AY23/24 1(g)I"
   ],
+  "taught": "Ito Topic 1 answer pp29–30",
   "reactants": [
    "CC[C@@H](C)O"
   ],
@@ -176,6 +203,8 @@
    "CA1 AY22/23 1(1)A"
   ],
   "key": "The key labels it SNi′ and draws the transposed chloride.",
+  "taught": "not in the notes",
+  "basis": "key",
   "reactants": [
    "C=CC(C)O"
   ],
@@ -191,12 +220,20 @@
   "skill": "org.sn1",
   "reagent": "Weak nucleophile in a polar protic solvent (H2O, ROH), often warm",
   "change": "3° (or benzylic) R–X → R–OH or R–OR'",
-  "rule": "Through a planar carbocation: a stereocentre at that carbon gives both configurations (racemic, or both diastereomers). The cation can rearrange (hydride or methyl shift) to a more stable one. E1 competes.",
+  "rule": "Through a planar carbocation: a stereocentre at that carbon gives both configurations (racemic, or both diastereomers). E1 competes.",
   "ex": "CC(C)(C)Br>>CC(C)(C)O",
   "exReagent": "H2O",
   "seen": [
    "CA1 AY20/21 1(1)A",
    "CA1 AY21/22 1(1)A"
+  ],
+  "taught": "Ito Topic 1 answer pp16, 36–38, 40–45",
+  "beyond": [
+   {
+    "says": "The cation can rearrange (hydride or methyl shift) to a more stable one.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): carbocation rearrangements. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "CC(C)(C)Br"
@@ -213,8 +250,8 @@
   "skill": "org.elimination",
   "reagent": "Strong base: NaOEt/EtOH (small) or t-BuOK (bulky)",
   "change": "H–C–C–X → C=C",
-  "rule": "A small base gives mainly the more substituted alkene (Zaitsev). A bulky base (t-BuOK, LDA) removes the most accessible H and gives the less substituted alkene (Hofmann).",
-  "ex": "CCC(C)(C)Br>>CCC(C)=C",
+  "rule": "A strong base on a secondary or tertiary halide gives E2; a strongly basic, hindered base (t-BuO⁻, DBU) gives E2 even on an unhindered primary halide (Ito's SN/E table). Where two alkenes can form, the notes' quiz (MeO⁻ on a tertiary iodide) draws both.",
+  "ex": "CCCCI>>CCC=C",
   "exReagent": "t-BuOK",
   "seen": [
    "CA1 AY20/21 1(1)B",
@@ -238,11 +275,19 @@
     "use": "Draw the alkene, as the key does."
    }
   ],
+  "taught": "Ito Topic 1 answer pp15–17 (E2 quizzes and the SN/E table)",
+  "beyond": [
+   {
+    "says": "A small base gives mainly the more substituted alkene (Zaitsev); a bulky base (t-BuOK, LDA) removes the most accessible H and gives the less substituted alkene (Hofmann). The notes use neither name.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): E2 regiochemistry. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
-   "CCC(C)(C)Br"
+   "CCCCI"
   ],
   "products": [
-   "C=C(C)CC"
+   "C=CCC"
   ]
  },
  {
@@ -261,6 +306,7 @@
    "CA1 AY24/25 1(1)A"
   ],
   "key": "The anti-periplanar product scores. The Zaitsev alkene got 0.5.",
+  "taught": "Ito Cyclohexane notes p7 (which E2 is faster) and p8 (draw the chair)",
   "reactants": [
    "C[C@@H]1CCCC[C@H]1Br"
   ],
@@ -282,7 +328,7 @@
   "skill": "org.elimination",
   "reagent": "Conc. H2SO4 or H3PO4, heat",
   "change": "Alcohol → alkene",
-  "rule": "E1 through a carbocation: the more substituted alkene, and rearrangement if a more stable cation is one shift away. 3° > 2° alcohols; 1° alcohols are poor substrates and tend to rearrange.",
+  "rule": "E1 through a carbocation, under acid.",
   "ex": "CCC(C)(C)O>>CC=C(C)C",
   "exReagent": "H2SO4, heat",
   "seen": [
@@ -297,6 +343,14 @@
     "textbook": "Primary alcohols dehydrate poorly, and the alkene rearranges towards the more substituted one.",
     "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): acid-catalysed dehydration of alcohols. Standard account; chapter and page not checked, as neither book is in Sources.",
     "use": "The key's step (aq H2SO4 → the terminal alkene). The key accepts any reasonable route."
+   }
+  ],
+  "taught": "Ito Topic 1 answer p16 (E1 in the SN/E table); Topic 4 answer p5 (the reverse: acid hydration through a carbocation)",
+  "beyond": [
+   {
+    "says": "Gives the more substituted alkene, with rearrangement if a more stable cation is one shift away; 3° > 2° alcohols, and 1° alcohols are poor substrates.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): acid-catalysed dehydration. Standard account; chapter and page not checked, as neither book is in Sources."
    }
   ],
   "reactants": [
@@ -322,6 +376,7 @@
    "CA1 AY23/24 1(1)A"
   ],
   "key": "Double alkylation to the pyrrolidine scores; the open-chain product was also accepted.",
+  "taught": "Ito Topic 3 answer p5 (pyridine + MeI); Topic 1 answer p23 (NH3 over-alkylates)",
   "reactants": [
    "Nc1ccccc1",
    "BrCCCCBr"
@@ -338,11 +393,19 @@
   "skill": "org.sn2",
   "reagent": "One equivalent of a nucleophile with several C–X bonds present",
   "change": "Only the most SN2-reactive C–X reacts",
-  "rule": "Allylic or benzylic > primary > secondary; vinylic and aryl C–X do not react by SN2.",
+  "rule": "Allylic or benzylic > primary > secondary; aryl C–X does not react by SN2.",
   "ex": "BrCC=CCCCBr>>N#CCC=CCCCBr",
   "exReagent": "NaCN (1 equiv)",
   "seen": [
    "CA1 AY22/23 1(5)F"
+  ],
+  "taught": "Ito Topic 1 answer pp9–11, 14 (the CA1 AY22/23 question is on p14); Topic 3 answer p11",
+  "beyond": [
+   {
+    "says": "Vinylic C–X does not react by SN2 either.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): SN2 at sp2 carbon. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "BrCC=CCCCBr"
@@ -359,10 +422,11 @@
   "skill": "org.sn2",
   "reagent": "SN2 on a substituted cyclohexane (explain-type)",
   "change": "Which leaving group can react",
-  "rule": "Backside attack has to reach the σ* orbital from the face opposite the leaving group. In a locked chair, an axial leaving group is open to backside attack; an equatorial one has its backside blocked by the ring. Explain with the chair drawn.",
+  "rule": "In a locked chair (t-Bu equatorial) the axial leaving group reacts faster: the nucleophile comes in from the equatorial side, opposite it. An equatorial leaving group needs the nucleophile to come in axially, past the axial H atoms on that face. Explain with the chair and the transition state drawn, as the notes do.",
   "seen": [
    "CA1 AY22/23 2(2)"
-  ]
+  ],
+  "taught": "Ito Cyclohexane notes p6 (which SN2 is faster) and p8"
  },
  {
   "id": "tosylate-sn2",
@@ -441,12 +505,19 @@
   "skill": "org.organometallic",
   "reagent": "NaNH2 (or n-BuLi, or EtMgBr) on a terminal alkyne",
   "change": "R–C≡C–H → R–C≡C⁻ (acetylide)",
-  "rule": "The sp C–H has pKa about 25, so a base stronger than that (NH2⁻, pKa of NH3 about 38) removes it. NaOH and NaOEt are not strong enough.",
+  "rule": "The sp C–H has pKa about 25 (Qiao: 24), so a base whose conjugate acid is much weaker removes it: NaNH2 (NH3 pKa 36 in Ito's notes, 38 in Qiao's), or n-BuLi or EtMgBr (alkane pKa 50; Qiao L2 p23). Anhydrous conditions.",
   "ex": "C#CCCC>>[C-]#CCCC.[Na+]",
   "exReagent": "NaNH2",
   "seen": [
    "CA1 AY24/25 1(2)C",
    "CA2 AY22/23 a–b"
+  ],
+  "taught": "Ito Topic 2.5 p17; Qiao L2 p23",
+  "beyond": [
+   {
+    "says": "NaOH and NaOEt are not strong enough (water 15, ethanol 16 are far below 25).",
+    "kind": "claude"
+   }
   ],
   "reactants": [
    "C#CCCC"
@@ -471,6 +542,7 @@
    "CA2 AY22/23 a–b",
    "final AY20/21 4"
   ],
+  "taught": "Ito Topic 2.5 pp19–20; Qiao L2 p26",
   "reactants": [
    "C#CC",
    "CCCBr"
@@ -494,6 +566,7 @@
    "CA2 AY22/23 c",
    "final AY23/24 1(l)S"
   ],
+  "taught": "Qiao L2 pp24–25",
   "reactants": [
    "C#CC",
    "O=Cc1ccccc1"
@@ -522,6 +595,7 @@
    "CA2 AY22/23 d",
    "final AY20/21 4"
   ],
+  "taught": "Ito Topic 2.5 p14; Topic 5 answer p33",
   "reactants": [
    "CCC#CCC"
   ],
@@ -543,6 +617,7 @@
   "seen": [
    "final AY23/24 1(l)T"
   ],
+  "taught": "Ito Topic 2.5 pp15–16; Topic 5 answer p37",
   "reactants": [
    "CCC#CCC"
   ],
@@ -562,6 +637,7 @@
   "ex": "CCCCC#C>>CCCCC(C)=O",
   "exReagent": "HgSO4, H2SO4, H2O",
   "seen": [],
+  "taught": "Ito Topic 2.5 pp10–11 (cat. Hg(OAc)2, H3O+; HgSO4 also works)",
   "reactants": [
    "C#CCCCC"
   ],
@@ -575,17 +651,25 @@
   "topic": "Ito 2.5",
   "family": "E⁺ → π",
   "skill": "org.alkene-addition",
-  "reagent": "Disiamylborane or 9-BBN, then H2O2, NaOH",
-  "change": "Terminal alkyne → aldehyde",
-  "rule": "Anti-Markovnikov: B (then OH) goes to the terminal carbon, and the enol tautomerises to the aldehyde. A bulky borane stops after one addition.",
-  "ex": "CCCCC#C>>CCCCCC=O",
-  "exReagent": "9-BBN; H2O2, NaOH",
+  "reagent": "BH3, then H2O2, NaOH",
+  "change": "Internal alkyne → ketone",
+  "rule": "Ito's notes: BH3 then H2O2, NaOH on an internal alkyne gives the enol, which tautomerises to the ketone.",
+  "ex": "CCC#CCC>>CCCC(=O)CC",
+  "exReagent": "BH3; H2O2, NaOH",
   "seen": [],
+  "taught": "Ito Topic 2.5 p12 shows only BH3 on an internal alkyne (3-hexyne → ketone)",
+  "beyond": [
+   {
+    "says": "On a terminal alkyne a bulky borane (disiamylborane, 9-BBN) adds once, anti-Markovnikov, and gives the aldehyde.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): hydroboration of alkynes. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
-   "C#CCCCC"
+   "CCC#CCC"
   ],
   "products": [
-   "CCCCCC=O"
+   "CCCC(=O)CC"
   ]
  },
  {
@@ -596,11 +680,19 @@
   "skill": "org.sear",
   "reagent": "Any electrophilic aromatic substitution",
   "change": "Where the electrophile goes",
-  "rule": "Activating groups (OH, OR, NR2, NHCOR, alkyl) direct ortho/para; halogens deactivate but still direct ortho/para; EWGs (NO2, CN, C=O, SO3H, CF3, NR3+) deactivate and direct meta. With two groups, the stronger activator wins; when both direct to the same position, that position is used.",
+  "rule": "Ito's table: CH3, OH and NH2 activate and direct ortho/para; F, Cl, Br and I deactivate but direct ortho/para; NO2, CN, CHO, CO2R, COR and CO2H deactivate and direct meta. The notes call the table an appendix.",
   "ex": "Cc1ccc([N+](=O)[O-])cc1>>Cc1ccc([N+](=O)[O-])cc1Br",
   "exReagent": "Br2, FeBr3",
   "seen": [
    "CA1 AY20/21 3"
+  ],
+  "taught": "Ito Topic 3 answer p10 (Table 16.2, given as an appendix) and p22",
+  "beyond": [
+   {
+    "says": "Also OR, NR2 and NHCOR (activating, o/p) and SO3H, CF3 and NR3+ (deactivating, meta). With two groups the stronger activator wins; when both direct to the same position, that position is used.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): directing effects in electrophilic aromatic substitution. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "Cc1ccc([N+](=O)[O-])cc1"
@@ -624,6 +716,7 @@
    "CA1 AY20/21 3",
    "final AY22/23 5"
   ],
+  "taught": "Ito Topic 3 answer p10; Topic 2 answer p8 (map); Topic 5 answer p42 (NO2 → NH2)",
   "reactants": [
    "Cc1ccccc1"
   ],
@@ -639,11 +732,19 @@
   "skill": "org.sear",
   "reagent": "Br2/FeBr3 or Cl2/AlCl3",
   "change": "Ar–H → Ar–X",
-  "rule": "The Lewis acid makes the halogen electrophilic. Phenols and anilines need no catalyst and brominate at every ortho/para position.",
+  "rule": "The Lewis acid makes the halogen electrophilic.",
   "ex": "O=[N+]([O-])c1ccccc1>>O=[N+]([O-])c1cccc(Br)c1",
   "exReagent": "Br2, FeBr3",
   "seen": [
    "CA1 AY20/21 3"
+  ],
+  "taught": "Ito Topic 2 answer p8 (map: X2, cat. FeX3)",
+  "beyond": [
+   {
+    "says": "Phenols and anilines need no catalyst and brominate at every ortho/para position.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): halogenation of activated arenes. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "O=[N+]([O-])c1ccccc1"
@@ -660,11 +761,19 @@
   "skill": "org.sear",
   "reagent": "R–Cl, AlCl3",
   "change": "Ar–H → Ar–R",
-  "rule": "Goes through a carbocation, so the alkyl group can rearrange (1-chloropropane gives cumene). The product is more reactive than the start, so polyalkylation is a risk. It fails on deactivated rings and on anilines.",
+  "rule": "Goes through a carbocation, so the alkyl group can rearrange: the final AY20/21 key gives cumene from a propyl chloride.",
   "ex": "c1ccccc1.CCCCl>>CC(C)c1ccccc1",
   "exReagent": "AlCl3",
   "seen": [
    "final AY20/21 1(b)D"
+  ],
+  "taught": "Ito Topic 2 answer p8 (map: RCl, AlCl3); final AY20/21 1(b) key (rearrangement to cumene)",
+  "beyond": [
+   {
+    "says": "The product is more reactive than the start, so polyalkylation is a risk; it fails on deactivated rings and on anilines.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): Friedel–Crafts alkylation. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "c1ccccc1",
@@ -682,7 +791,7 @@
   "skill": "org.sear",
   "reagent": "RCOCl, AlCl3",
   "change": "Ar–H → Ar–COR",
-  "rule": "The acylium ion does not rearrange, and the ketone deactivates the ring, so it acylates once. Acylate, then reduce (Clemmensen or Wolff–Kishner), to put on a straight-chain alkyl group. The course key (final AY22/23 Q5) acylates an aniline; the textbook says it fails on anilines and strongly deactivated rings (see ≠).",
+  "rule": "Acylate, then reduce the C=O to CH2, to put on a straight-chain alkyl group (final AY20/21 1(b)). The course key (final AY22/23 Q5) acylates an aniline; the textbook says it fails on anilines and strongly deactivated rings (see ≠).",
   "ex": "c1ccccc1.CC(=O)Cl>>CC(=O)c1ccccc1",
   "exReagent": "AlCl3",
   "seen": [
@@ -697,6 +806,14 @@
     "textbook": "Friedel–Crafts fails on anilines: the NH2 binds AlCl3 and deactivates the ring.",
     "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): Friedel–Crafts reactions and their limits. Standard account; chapter and page not checked, as neither book is in Sources.",
     "use": "The key's route (acylate the aniline). Label it as the course answer."
+   }
+  ],
+  "taught": "Ito Topic 2 answer p8 (map: RCOCl, AlCl3)",
+  "beyond": [
+   {
+    "says": "The acylium ion does not rearrange, and the ketone deactivates the ring, so it acylates once.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): Friedel–Crafts acylation. Standard account; chapter and page not checked, as neither book is in Sources."
    }
   ],
   "reactants": [
@@ -715,11 +832,19 @@
   "skill": "org.oxidation",
   "reagent": "KMnO4 (or K2Cr2O7, H2SO4), heat",
   "change": "Ar–CH2R or Ar–CH3 → Ar–COOH",
-  "rule": "Needs at least one benzylic H; tert-butyl groups are untouched. Turns an ortho/para director (alkyl) into a meta director (COOH), so order the steps with that in mind.",
+  "rule": "Turns an ortho/para director (alkyl) into a meta director (COOH), so order the steps with that in mind (Ito's 1,2-disubstituted benzene slide).",
   "ex": "Cc1ccc([N+](=O)[O-])cc1Br>>OC(=O)c1ccc([N+](=O)[O-])cc1Br",
   "exReagent": "KMnO4, heat",
   "seen": [
    "CA1 AY20/21 3"
+  ],
+  "taught": "Ito Topic 2 answer p8 (map: KMnO4, H2O, heat; cumene → benzoic acid) and p9 (EDG/EWG order of steps)",
+  "beyond": [
+   {
+    "says": "Needs at least one benzylic H; tert-butyl groups are untouched.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): side-chain oxidation. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "Cc1ccc([N+](=O)[O-])cc1Br"
@@ -734,15 +859,23 @@
   "topic": "Ito 3",
   "family": "Nu → arene",
   "skill": "org.diazonium",
-  "reagent": "NaNO2, HCl (or HBF4), 0–5 °C",
+  "reagent": "NaNO2, HCl (or HBF4), below 0 °C",
   "change": "Ar–NH2 → Ar–N2+",
-  "rule": "Cold, or the diazonium salt decomposes. N2 is a superb leaving group, so the diazonium is the gateway to Sandmeyer, Balz–Schiemann, iodide, phenol and azo coupling.",
+  "rule": "Kept cold (the notes: below 0 °C). N2 is a superb leaving group, so the diazonium salt leads to phenol (H2O, heat), Sandmeyer (CuX), fluoride (BF4⁻, heat), iodide (KI) and Ar–H (H3PO2). Ito marks the mechanisms of these replacements \"not tested\"; the mechanism of diazonium formation is shown.",
   "ex": "Nc1cccc2ccccc12>>N#[N+]c1cccc2ccccc12",
-  "exReagent": "NaNO2, HCl, 0 °C",
+  "exReagent": "NaNO2, HCl, below 0 °C",
   "seen": [
    "CA1 AY20/21 1(3)D",
    "CA1 AY23/24 1(4)E",
    "final AY21/22 1(c)"
+  ],
+  "taught": "Ito Topic 3 answer p13 (NaNO2, HCl, below 0 °C; HBF4 gives the BF4⁻ salt) and p14",
+  "beyond": [
+   {
+    "says": "Azo coupling also starts from the diazonium salt.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): diazonium salts. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "Nc1cccc2ccccc12"
@@ -765,6 +898,7 @@
   "seen": [
    "final AY21/22 1(c)"
   ],
+  "taught": "Ito Topic 3 answer p14; Topic 2 answer p8 (map)",
   "reactants": [
    "N#[N+]c1ccccc1"
   ],
@@ -787,6 +921,7 @@
    "CA1 AY23/24 1(4)F",
    "final AY22/23 1(c)"
   ],
+  "taught": "Ito Topic 3 answer pp13–14 (\"fluorination\"; the notes do not name it)",
   "reactants": [
    "N#[N+]c1ccccc1"
   ],
@@ -806,6 +941,13 @@
   "ex": "N#[N+]c1ccccc1>>Ic1ccccc1",
   "exReagent": "KI",
   "seen": [],
+  "taught": "Ito Topic 3 answer p14",
+  "beyond": [
+   {
+    "says": "H3PO2 removing the group lets an NH2 be used only to steer substitution and then deleted.",
+    "kind": "claude"
+   }
+  ],
   "reactants": [
    "N#[N+]c1ccccc1"
   ],
@@ -828,6 +970,8 @@
    "CA1 AY20/21 1(3)E",
    "CA1 AY21/22 1(7)H"
   ],
+  "taught": "not in the notes",
+  "basis": "key",
   "reactants": [
    "N#[N+]c1ccccc1",
    "COc1ccccc1"
@@ -844,7 +988,7 @@
   "skill": "org.snar",
   "reagent": "Nucleophile (RO⁻, R2NH, RS⁻) on an aryl halide with an EWG ortho or para",
   "change": "Ar–X → Ar–Nu",
-  "rule": "Addition then elimination through a Meisenheimer anion; its negative charge must reach the NO2 or C=O by resonance, so the EWG has to be ortho or para to the leaving group. F is the best leaving group because the addition step is rate-determining. A meta EWG does not activate.",
+  "rule": "Addition then elimination through an anion whose negative charge must reach the NO2 or C=O by resonance, so the EWG has to be ortho or para to the leaving group; a meta EWG does not activate. Ito's two requirements: an EWG ortho or para, and a heteroatom nucleophile. Never confuse it with SEAr, where an EWG directs meta.",
   "ex": "Clc1ccc([N+](=O)[O-])cc1[N+](=O)[O-]>>COc1ccc([N+](=O)[O-])cc1[N+](=O)[O-]",
   "exReagent": "NaOMe, MeOH",
   "seen": [
@@ -855,6 +999,19 @@
    "final AY23/24 1(f)H"
   ],
   "key": "Expect the Meisenheimer resonance structure with the charge on NO2 in 3-mark mechanism items. The CA1 AY22/23 key warns that the typical wrong answer comes from SEAr thinking.",
+  "taught": "Ito Topic 3 answer pp18–22",
+  "beyond": [
+   {
+    "says": "F is the best leaving group because the addition step is rate-determining.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): nucleophilic aromatic substitution. Standard account; chapter and page not checked, as neither book is in Sources."
+   },
+   {
+    "says": "The anion is called the Meisenheimer complex (the notes draw it without the name).",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): nucleophilic aromatic substitution. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
    "O=[N+]([O-])c1ccc(Cl)c([N+](=O)[O-])c1"
   ],
@@ -876,6 +1033,8 @@
   "seen": [
    "CA1 AY24/25 2(2)"
   ],
+  "taught": "not in the notes",
+  "basis": "key",
   "reactants": [
    "NCCOc1ccc([N+](=O)[O-])cc1"
   ],
@@ -891,7 +1050,7 @@
   "skill": "org.benzyne",
   "reagent": "NaNH2 (or LiNH2) in NH3 on an aryl halide with no activating EWG",
   "change": "Ar–X → Ar–NH2 through a benzyne",
-  "rule": "Elimination (needs an H ortho to X), then addition at either end of the triple bond. A substituent gives a mixture: 4-chlorotoluene gives m- and p-toluidine. An inductively withdrawing group ortho to the benzyne (OMe, F, CF3) steers the nucleophile to the far (meta) carbon; sterics favour attack away from a neighbouring group. A tethered nucleophile can trap the benzyne inside the molecule.",
+  "rule": "Elimination (needs an H ortho to X), then addition at either end of the triple bond, so a substituent gives a mixture: 4-chlorotoluene gives m- and p-toluidine; 1-chloro-2-isopropylbenzene gives the ortho and meta amines (Ito's quizzes).",
   "ex": "Clc1ccccc1>>Nc1ccccc1",
   "exReagent": "NaNH2, NH3(l)",
   "seen": [
@@ -902,6 +1061,14 @@
    "final AY22/23 1(f)H"
   ],
   "key": "Keys reward the meta amine as major, with 0.5 for the other regioisomer. The final AY22/23 key draws para + meta.",
+  "taught": "Ito Topic 3 answer pp15–17",
+  "beyond": [
+   {
+    "says": "An inductively withdrawing group ortho to the benzyne (OMe, F, CF3) steers the nucleophile to the far (meta) carbon; sterics favour attack away from a neighbouring group; a tethered nucleophile can trap the benzyne inside the molecule.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): benzyne regiochemistry. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
    "Clc1ccccc1"
   ],
@@ -917,7 +1084,7 @@
   "skill": "org.aromaticity",
   "reagent": "Explain-type: is it aromatic?",
   "change": "Classify a ring",
-  "rule": "Aromatic if cyclic, planar, fully conjugated and 4n+2 π electrons (2, 6, 10); antiaromatic with 4n. Count lone pairs only if they sit in a p orbital in the ring: pyrrole's N lone pair is in the sextet; pyridine's is not. Ions: Cp⁻ (6π) and tropylium (6π) are aromatic; the cycloheptatrienyl anion (8π) is antiaromatic. Azulene (10π) is aromatic; pentalene (8π) is not.",
+  "rule": "Aromatic if cyclic, planar, conjugated and 4n+2 π electrons (2, 6, 10); antiaromatic with 4n (cyclobutadiene, pentalene). Count lone pairs only if they sit in a p orbital in the ring: pyrrole's N lone pair is in the sextet; pyridine's is not. Ions: Cp⁻ (6π) and the tropylium cation (6π) are aromatic. Naphthalene is 10π.",
   "seen": [
    "CA1 AY20/21 2(1)",
    "CA1 AY22/23 2(1)",
@@ -925,7 +1092,15 @@
    "final AY23/24 3(a)",
    "final AY23/24 3(b)"
   ],
-  "key": "The keys want the chain of reasoning: low pKa ← stable conjugate base ← aromatic anion."
+  "key": "The keys want the chain of reasoning: low pKa ← stable conjugate base ← aromatic anion.",
+  "taught": "Ito Topic 3 answer pp4–9",
+  "beyond": [
+   {
+    "says": "The cycloheptatrienyl anion (8π) is antiaromatic; azulene (10π) is aromatic (azulene is in Ito's quiz on p9).",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): aromaticity. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ]
  },
  {
   "id": "heteroaromatic-basicity",
@@ -935,11 +1110,19 @@
   "skill": "org.acid-base-rank",
   "reagent": "Explain-type: rank basicity",
   "change": "Order N bases",
-  "rule": "Pyrrole is barely basic: its N lone pair is part of the aromatic sextet. Pyridine's lone pair is sp2 and in the ring plane, free to bond H+. Alkyl groups raise basicity (2,6-lutidine > pyridine); a second ring N lowers it inductively (pyrazine < pyridine).",
+  "rule": "Pyrrole's N lone pair is part of the aromatic sextet, so it is neither basic nor nucleophilic. Pyridine's lone pair is sp2, in the ring plane and not part of the sextet, so pyridine is a base and a nucleophile (HCl, MeI).",
   "seen": [
    "CA1 AY21/22 2(1)",
    "final AY22/23 2(a)",
    "final AY22/23 2(b)"
+  ],
+  "taught": "Ito Topic 3 answer p5",
+  "beyond": [
+   {
+    "says": "Alkyl groups raise basicity (2,6-lutidine > pyridine); a second ring N lowers it inductively (pyrazine < pyridine).",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): basicity of heteroaromatic amines. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ]
  },
  {
@@ -957,6 +1140,14 @@
   "seen": [
    "CA1 AY20/21 1(4)F",
    "final AY20/21 1(e)I"
+  ],
+  "taught": "Ito Topic 4 answer pp3–4",
+  "beyond": [
+   {
+    "says": "NBS in water does the same as Br2/H2O.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): halohydrin formation. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "CC1=CCCCC1"
@@ -989,6 +1180,7 @@
   ],
   "key": "CA1 AY22/23 drew a β-lactone and also accepted the dibromide.",
   "check": "The CA1 AY22/23 key draws a β-lactone (four-membered). Whether that is reasonable depends on the substrate; five-membered lactones usually form most easily.",
+  "taught": "Ito Topic 4 answer p4 (I2 with a tethered OH closes a cyclic ether, the same idea); the lactone itself is in the keys only",
   "reactants": [
    "C=CCCC(=O)O"
   ],
@@ -1009,11 +1201,19 @@
   "skill": "org.alkene-addition",
   "reagent": "Hg(OAc)2, H2O; then NaBH4",
   "change": "Alkene → alcohol",
-  "rule": "Markovnikov, through a mercurinium ion, so no carbocation rearrangement (unlike acid-catalysed hydration).",
+  "rule": "Markovnikov, through a mercurinium ion.",
   "ex": "C=C1CCCCC1>>CC1(O)CCCCC1",
   "exReagent": "Hg(OAc)2, H2O; NaBH4",
   "seen": [
    "CA1 AY22/23 3"
+  ],
+  "taught": "Ito Topic 2.5 p10 (recall); Topic 2 answer p12 (map)",
+  "beyond": [
+   {
+    "says": "No carbocation forms, so there is no rearrangement (unlike acid-catalysed hydration).",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): oxymercuration. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "C=C1CCCCC1"
@@ -1030,24 +1230,30 @@
   "skill": "org.alkene-addition",
   "reagent": "BH3·THF; then H2O2, NaOH",
   "change": "Alkene → alcohol",
-  "rule": "Anti-Markovnikov (OH on the less substituted carbon) and syn: H and OH add to the same face, so 1-methylcyclohexene gives trans-2-methylcyclohexanol.",
-  "ex": "CC1=CCCCC1>>C[C@@H]1CCCC[C@H]1O",
+  "rule": "Anti-Markovnikov: B, and then OH, goes to the less substituted carbon, through a four-centred transition state.",
+  "ex": "CC1=CCCCC1>>CC1CCCCC1O",
   "exReagent": "BH3·THF; H2O2, NaOH",
-  "rel": "trans",
   "seen": [],
+  "taught": "Ito Topic 4 answer p6; Topic 2.5 p12",
+  "beyond": [
+   {
+    "says": "Syn addition: H and OH add to the same face, so 1-methylcyclohexene gives trans-2-methylcyclohexanol.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): hydroboration–oxidation. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
    "CC1=CCCCC1"
   ],
   "products": [
-   "C[C@@H]1CCCC[C@H]1O"
+   "CC1CCCCC1O"
   ],
   "cip": {
-   "C[C@@H]1CCCC[C@H]1O": [
-    "1R",
-    "6R"
+   "CC1CCCCC1O": [
+    "1?",
+    "6?"
    ]
-  },
-  "relFound": "trans"
+  }
  },
  {
   "id": "hx-addition",
@@ -1057,7 +1263,7 @@
   "skill": "org.alkene-addition",
   "reagent": "HBr (no peroxide); compare HBr with ROOR",
   "change": "Alkene → alkyl bromide",
-  "rule": "Ionic: Markovnikov, Br on the more substituted carbon, via the more stable carbocation. With peroxides (radical chain), Br adds to the less substituted carbon.",
+  "rule": "Ionic: Markovnikov, Br on the more substituted carbon, via the more stable carbocation.",
   "ex": "CC=C>>CC(C)Br",
   "exReagent": "HBr",
   "seen": [
@@ -1071,6 +1277,14 @@
     "textbook": "The secondary cation shifts H to the tertiary one, so 2-bromo-2-methylbutane is the main product.",
     "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): electrophilic addition of HX; carbocation rearrangement. Standard account; chapter and page not checked, as neither book is in Sources.",
     "use": "The key's product, in that route. The key accepts any reasonable route."
+   }
+  ],
+  "taught": "Ito Topic 2.5 p6 (alkene + HBr through the carbocation, recall); Topic 4 answer p5",
+  "beyond": [
+   {
+    "says": "With peroxides (radical chain), Br adds to the less substituted carbon.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): radical addition of HBr. Standard account; chapter and page not checked, as neither book is in Sources."
    }
   ],
   "reactants": [
@@ -1088,7 +1302,7 @@
   "skill": "org.epoxidation",
   "reagent": "mCPBA",
   "change": "Alkene → epoxide",
-  "rule": "Concerted syn addition, so the alkene geometry is kept. The more electron-rich (more substituted) alkene reacts first. The reagent approaches the less hindered face.",
+  "rule": "Concerted (one step), so the alkene geometry is kept. The reagent approaches the less hindered face (the CA1 AY24/25 key).",
   "ex": "CC1=CCC(CC1)C(C)=C>>CC12OC1CC(CC2)C(C)=C",
   "exReagent": "mCPBA (1 equiv)",
   "seen": [
@@ -1098,6 +1312,14 @@
    "CA1 AY23/24 3"
   ],
   "key": "CA1 AY24/25: epoxide anti to the isopropyl group; the other face got 0.5.",
+  "taught": "Ito Topic 4 answer p8; Topic 6 answer pp11, 14",
+  "beyond": [
+   {
+    "says": "The more electron-rich (more substituted) alkene reacts first.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): epoxidation with peroxy acids. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
    "C=C(C)C1CC=C(C)CC1"
   ],
@@ -1128,6 +1350,7 @@
    "CA1 AY20/21 1(5)G",
    "CA1 AY22/23 1(1)B"
   ],
+  "taught": "Ito Topic 4 answer p9 (the notes do not name it)",
   "reactants": [
    "OC1C=CCCC1"
   ],
@@ -1160,6 +1383,7 @@
    "CA1 AY23/24 3",
    "CA1 AY24/25 1(2)D"
   ],
+  "taught": "Ito Topic 4 answer p10",
   "reactants": [
    "C1CCC2OC2C1"
   ],
@@ -1188,6 +1412,7 @@
   "seen": [
    "CA1 AY20/21 2(2)"
   ],
+  "taught": "Ito Topic 4 answer pp10–11",
   "reactants": [
    "CC1(C)CO1"
   ],
@@ -1210,6 +1435,7 @@
    "CA1 AY21/22 1(3)D",
    "CA2 AY21/22 A2"
   ],
+  "taught": "Qiao L2 pp8–9, 26",
   "reactants": [
    "CC1CO1",
    "[Br][Mg][c]1ccccc1"
@@ -1238,6 +1464,7 @@
   "seen": [
    "CA1 AY22/23 3"
   ],
+  "taught": "Ito Topic 2 answer p12 (map: mCPBA, then NaOH → trans-diol); Topic 4 answer p10; Topic 6 answer p15 (OsO4)",
   "reactants": [
    "CC1=CCCCC1"
   ],
@@ -1260,14 +1487,15 @@
   "skill": "org.carbonyl-reactivity",
   "reagent": "Explain-type: which hydride reduces what (Ito's table)",
   "change": "Choose a reducing agent for one group in the presence of another",
-  "rule": "LiAlH4 reduces almost everything: aldehydes, ketones, esters and acids to alcohols, amides and nitriles to amines. NaBH4 reduces aldehydes, ketones and imines, but not esters, acids or amides. NaBH3CN reduces only imines and iminium ions. DIBAL-H stops esters (and nitriles) at the aldehyde at low temperature. BH3 is electrophilic: it reduces acids and amides fastest, and also aldehydes and ketones, but esters only slowly. Nucleophilic hydrides prefer electron-poor carbonyls; BH3 prefers electron-rich ones.",
+  "rule": "Ito's table: LiAlH4 reduces imines, aldehydes, ketones, esters and acids (to alcohols), and amides and nitriles (to amines). NaBH4 reduces imines, aldehydes and ketones, not esters, amides or acids. NaBH3CN reduces only imines. DIBAL-H reduces esters and nitriles only partly (to the aldehyde). BH3 reduces imines, aldehydes, ketones, amides and acids, but not esters. BH3 is electrophilic: it reacts with the acid first to give an acyl borate (p23).",
   "seen": [
    "final AY20/21 3(a)",
    "final AY20/21 3(b)",
    "final AY20/21 3(c)",
    "final AY21/22 2(a)i",
    "final AY23/24 1(a)A–B"
-  ]
+  ],
+  "taught": "Ito Topic 5 answer pp8, 10, 15, 17, 21–23, 28"
  },
  {
   "id": "nabh4",
@@ -1284,6 +1512,7 @@
    "final AY20/21 3(b)",
    "final AY21/22 1(a)A"
   ],
+  "taught": "Ito Topic 5 answer pp8, 11–12",
   "reactants": [
    "CCOC(=O)CCC(C)=O"
   ],
@@ -1311,6 +1540,7 @@
    "final AY21/22 1(b)B",
    "final AY23/24 1(a)A"
   ],
+  "taught": "Ito Topic 5 answer pp8, 11",
   "reactants": [
    "CC(=O)N(C)C"
   ],
@@ -1326,11 +1556,19 @@
   "skill": "org.reduction",
   "reagent": "LiAlH4 on a molecule with both an acid and an ester",
   "change": "Both → CH2OH",
-  "rule": "LiAlH4 reduces both. Compare LiBH4 (ester only) and BH3 (acid only).",
+  "rule": "LiAlH4 reduces both. Compare BH3 (acid only).",
   "ex": "OC(=O)CCCC(=O)OC>>OCCCCCO",
   "exReagent": "LiAlH4; H3O+",
   "seen": [
    "final AY23/24 1(a)A"
+  ],
+  "taught": "Ito Topic 5 answer p8 (table)",
+  "beyond": [
+   {
+    "says": "LiBH4 reduces the ester only.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): complex metal hydrides. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "COC(=O)CCCC(=O)O"
@@ -1347,11 +1585,20 @@
   "skill": "org.reduction",
   "reagent": "LiBH4, THF",
   "change": "Ester → 1° alcohol, with a carboxylic acid left alone",
-  "rule": "Stronger than NaBH4 (Li+ activates the C=O), so esters react; the acid is just deprotonated to the carboxylate, which is not reduced.",
+  "rule": "LiBH4 reduces the ester and leaves the carboxylic acid (the final AY23/24 1(a) key).",
   "ex": "OC(=O)CCCC(=O)OC>>OC(=O)CCCCO",
   "exReagent": "LiBH4",
   "seen": [
    "final AY23/24 1(a)B"
+  ],
+  "taught": "not in the notes",
+  "basis": "key",
+  "beyond": [
+   {
+    "says": "Stronger than NaBH4 (Li+ activates the C=O), so esters react; the acid is just deprotonated to the carboxylate, which is not reduced.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): complex metal hydrides. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "COC(=O)CCCC(=O)O"
@@ -1368,7 +1615,7 @@
   "skill": "org.reduction",
   "reagent": "BH3·THF",
   "change": "Carboxylic acid → 1° alcohol, with an ester left alone",
-  "rule": "The acid reacts with BH3 first to form an acyloxyborane, which is reduced fast. Esters react only slowly.",
+  "rule": "The acid reacts with BH3 first (giving H2) to form a triacyl borate, which BH3 then reduces. Esters do not react (Ito's table).",
   "ex": "OC(=O)CCCC(=O)OC>>COC(=O)CCCCO",
   "exReagent": "BH3·THF",
   "seen": [
@@ -1385,6 +1632,7 @@
     "use": "The keys' pattern: BH3 goes for the acid or the amide."
    }
   ],
+  "taught": "Ito Topic 5 answer pp22–23",
   "reactants": [
    "COC(=O)CCCC(=O)O"
   ],
@@ -1400,13 +1648,21 @@
   "skill": "org.reduction",
   "reagent": "DIBAL-H (1 equiv), −78 °C; then H3O+",
   "change": "Ester → aldehyde (also nitrile → aldehyde, Weinreb amide → aldehyde)",
-  "rule": "At −78 °C the tetrahedral aluminium intermediate does not collapse until work-up, so a second hydride cannot add. With excess or when warmer it gives the alcohol, and any aldehyde already present goes to the alcohol.",
+  "rule": "The tetrahedral aluminium intermediate is semistable and does not collapse until work-up, so a second hydride cannot add (Weinreb amides form a still more stable chelate).",
   "ex": "CCOC(=O)c1ccccc1>>O=Cc1ccccc1",
   "exReagent": "DIBAL-H, −78 °C; H3O+",
   "seen": [
    "final AY20/21 3(c)"
   ],
   "key": "Final AY20/21 3(c): the ester goes to CHO while an existing CHO goes to CH2OH.",
+  "taught": "Ito Topic 5 answer pp18–20",
+  "beyond": [
+   {
+    "says": "At −78 °C with 1 equiv; with excess, or warmer, it gives the alcohol.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): DIBAL-H reductions. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
    "CCOC(=O)c1ccccc1"
   ],
@@ -1427,6 +1683,7 @@
   "exReagent": "NaBH4",
   "rel": "trans",
   "seen": [],
+  "taught": "Ito Topic 5 answer pp24–27",
   "reactants": [
    "CC(C)(C)C1CCC(=O)CC1"
   ],
@@ -1459,6 +1716,7 @@
   ],
   "key": "Follow Ito's notes: LiBEt3H counts as bulky and gives the axial (cis) alcohol.",
   "check": "Ito's notes give 96:4 (axial OH) with LiBEt3H. I could not confirm that figure; L-Selectride is the usual textbook example of a bulky hydride. Follow the notes.",
+  "taught": "Ito Topic 5 answer pp24–27",
   "reactants": [
    "CC(C)(C)C1CCC(=O)CC1"
   ],
@@ -1487,6 +1745,8 @@
   "seen": [
    "final AY22/23 1(a)A"
   ],
+  "taught": "not in the notes",
+  "basis": "key",
   "reactants": [
    "O=C1CC2CCC1C2"
   ],
@@ -1509,7 +1769,7 @@
   "skill": "org.reduction",
   "reagent": "Hydride on an α,β-unsaturated ketone",
   "change": "Allylic alcohol (1,2) or saturated alcohol (1,4 then 1,2)",
-  "rule": "Ito's notes on cyclohexenone: LiAlH4 (hard) gives the allylic alcohol, 85:15. NaBH4 (soft) gives only the saturated alcohol, 0:100: it adds 1,4 first, then reduces the ketone. NaBH4 with CeCl3 (Luche) gives the allylic alcohol.",
+  "rule": "Ito's notes on cyclopent-2-enone: LiAlH4 (hard) gives the allylic alcohol, 85:15. NaBH4 (soft) gives only the saturated alcohol, 0:100: it adds 1,4 first, then reduces the ketone.",
   "ex": "O=C1C=CCCC1>>OC1CCCCC1",
   "exReagent": "NaBH4",
   "seen": [
@@ -1527,6 +1787,14 @@
     "use": "Ito's numbers."
    }
   ],
+  "taught": "Ito Topic 5 answer p13",
+  "beyond": [
+   {
+    "says": "NaBH4 with CeCl3 (Luche) gives the allylic alcohol.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): reduction of enones. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
    "O=C1C=CCCC1"
   ],
@@ -1541,13 +1809,14 @@
   "family": "Reduction",
   "skill": "org.reduction",
   "reagent": "H2, Pd/C",
-  "change": "C=C and C≡C → alkane; leaves C=O and the benzene ring",
-  "rule": "Syn addition of H2 across the face that binds the catalyst. It also removes benzyl ethers (hydrogenolysis) and reduces NO2 to NH2. Lindlar's catalyst stops alkynes at the Z alkene.",
+  "change": "C=C and C≡C → alkane; ketones and esters survive mild conditions",
+  "rule": "Syn addition of H2 across the face that binds the catalyst; less hindered alkenes react faster (Ito p32). It also removes benzyl ethers (hydrogenolysis), reduces NO2 to NH2 and cuts C–Cl, C–Br and C–I bonds (not C–F); ketones and esters survive mild conditions (Qiao L9 p16). Lindlar's catalyst stops alkynes at the Z alkene. The benzene ring: Qiao says it is reduced only under more forcing conditions; Ito's Topic 5 p38 draws H2, Pd/C taking benzene to cyclohexane (parked on the resolve page).",
   "ex": "CC(=O)/C=C/c1ccccc1>>CC(=O)CCc1ccccc1",
   "exReagent": "H2, Pd/C",
   "seen": [
    "final AY23/24 1(j)Q"
   ],
+  "taught": "Ito Topic 5 answer pp29–33, 38, 42; Qiao L9 pp14–16",
   "reactants": [
    "CC(=O)/C=C/c1ccccc1"
   ],
@@ -1571,6 +1840,7 @@
    "final AY22/23 1(e)G",
    "final AY23/24 1(b)C"
   ],
+  "taught": "Ito Topic 5 answer pp38–40, 43",
   "reactants": [
    "COc1ccccc1"
   ],
@@ -1590,6 +1860,7 @@
   "ex": "OC(=O)c1ccccc1>>OC(=O)C1C=CCC=C1",
   "exReagent": "Li, NH3(l), EtOH",
   "seen": [],
+  "taught": "Ito Topic 5 answer p41",
   "reactants": [
    "O=C(O)c1ccccc1"
   ],
@@ -1605,11 +1876,20 @@
   "skill": "org.reduction",
   "reagent": "Zn(Hg), conc. HCl",
   "change": "C=O → CH2 (usually an aryl ketone from Friedel–Crafts acylation)",
-  "rule": "Acidic conditions; compare Wolff–Kishner, which is basic. Acylation followed by Clemmensen gives straight-chain alkylbenzenes without the rearrangement of Friedel–Crafts alkylation.",
+  "rule": "Zn(Hg), conc. HCl reduces an aryl ketone C=O to CH2 (the final AY20/21 1(b) key). Acidic; Wolff–Kishner does the same in base.",
   "ex": "CC(=O)c1ccccc1>>CCc1ccccc1",
   "exReagent": "Zn(Hg), HCl",
   "seen": [
    "final AY20/21 1(b)F"
+  ],
+  "taught": "named only, Qiao L9 p32 (\"alternative to the Wolff–Kishner and the Clemmensen reductions\"); Ito Topic 5 answer p34 (Zn/acid)",
+  "basis": "key",
+  "beyond": [
+   {
+    "says": "Acylation followed by Clemmensen gives straight-chain alkylbenzenes without the rearrangement of Friedel–Crafts alkylation.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): Clemmensen reduction. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "CC(=O)c1ccccc1"
@@ -1624,7 +1904,7 @@
   "topic": "Ito 5",
   "family": "Reduction",
   "skill": "org.reduction",
-  "reagent": "Sn (or Fe), HCl; or H2, Pd/C",
+  "reagent": "Zn (or Sn, Fe), HCl; or H2, Pd/C",
   "change": "Ar–NO2 → Ar–NH2",
   "rule": "Turns a meta-directing deactivator into a strong ortho/para activator, and opens the diazonium route.",
   "ex": "CCCc1ccc([N+](=O)[O-])cc1>>CCCc1ccc(N)cc1",
@@ -1632,6 +1912,7 @@
   "seen": [
    "final AY22/23 5"
   ],
+  "taught": "Ito Topic 5 answer p42 (Zn, Sn or Fe with HCl; H2 with Pd/C, Ni or Pt); Topic 2 answer p8 (map: Zn, HCl)",
   "reactants": [
    "CCCc1ccc([N+](=O)[O-])cc1"
   ],
@@ -1693,6 +1974,7 @@
   "seen": [
    "final AY21/22 3"
   ],
+  "taught": "Ito Topic 6 answer pp2–7",
   "reactants": [
    "OCCc1ccccc1"
   ],
@@ -1706,7 +1988,7 @@
   "topic": "Ito 6",
   "family": "Oxidation",
   "skill": "org.oxidation",
-  "reagent": "PDC in DMF (wet); or Jones (CrO3, H2SO4, acetone)",
+  "reagent": "PDC in DMF (wet); PCC in DMF on Ito's map",
   "change": "1° alcohol → carboxylic acid",
   "rule": "Water adds to the aldehyde to give the hydrate, RCH(OH)2, whose OH Cr(VI) oxidises again. Explain-type: dry gives the aldehyde, wet gives the acid.",
   "ex": "OCCc1ccccc1>>OC(=O)Cc1ccccc1",
@@ -1715,6 +1997,14 @@
    "final AY21/22 3"
   ],
   "key": "Final AY21/22 Q3 (8 marks) wants the hydrate step explicitly.",
+  "taught": "Ito Topic 6 answer pp2–6",
+  "beyond": [
+   {
+    "says": "Jones reagent (CrO3, H2SO4, acetone) also takes a primary alcohol to the acid. The notes show Jones reagent but not its product.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): chromium(VI) oxidations. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
    "OCCc1ccccc1"
   ],
@@ -1736,6 +2026,7 @@
   "seen": [
    "final AY22/23 1(g)I"
   ],
+  "taught": "Ito Topic 6 answer p10",
   "reactants": [
    "O=C/C=C/c1ccccc1"
   ],
@@ -1749,7 +2040,7 @@
   "topic": "Ito 6",
   "family": "Oxidation",
   "skill": "org.oxidation",
-  "reagent": "OsO4 (catalytic), NMO (Upjohn); or cold, dilute, basic KMnO4",
+  "reagent": "OsO4 (stoichiometric, then H2O; or catalytic with NMO)",
   "change": "Alkene → syn (cis) 1,2-diol",
   "rule": "Concerted cyclic osmate ester, so both OH groups add to the same face. Compare epoxidation then opening, which gives the anti (trans) diol.",
   "ex": "C1=CCCCC1>>O[C@@H]1CCCC[C@@H]1O",
@@ -1757,6 +2048,14 @@
   "rel": "cis",
   "seen": [
    "final AY23/24 1(d)E"
+  ],
+  "taught": "Ito Topic 6 answer pp15–16",
+  "beyond": [
+   {
+    "says": "Cold, dilute, basic KMnO4 also gives the syn diol.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): syn dihydroxylation. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "C1=CCCCC1"
@@ -1786,6 +2085,7 @@
   "seen": [
    "final AY23/24 1(d)F"
   ],
+  "taught": "Ito Topic 6 answer p17",
   "reactants": [
    "O[C@@H]1CCCC[C@@H]1O"
   ],
@@ -1801,11 +2101,23 @@
   "skill": "org.oxidation",
   "reagent": "OsO4 (catalytic), NaIO4",
   "change": "Alkene → two carbonyls (like ozonolysis with a reductive work-up)",
-  "rule": "Dihydroxylation, then periodate cleavage, in one pot; NaIO4 also regenerates the OsO4. 1-Methylcyclohexene gives 6-oxoheptanal.",
+  "rule": "Dihydroxylation, then periodate cleavage, in one pot (cat. OsO4, NaIO4).",
   "ex": "CC1=CCCCC1>>CC(=O)CCCCC=O",
   "exReagent": "OsO4 (cat.), NaIO4",
   "seen": [
    "final AY22/23 1(d)F"
+  ],
+  "taught": "Ito Topic 6 answer p17",
+  "beyond": [
+   {
+    "says": "NaIO4 also reoxidises the osmium, which is why OsO4 can be catalytic.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): the Lemieux–Johnson oxidation. Standard account; chapter and page not checked, as neither book is in Sources."
+   },
+   {
+    "says": "1-Methylcyclohexene gives 6-oxoheptanal.",
+    "kind": "claude"
+   }
   ],
   "reactants": [
    "CC1=CCCCC1"
@@ -1820,13 +2132,21 @@
   "topic": "Ito 6",
   "family": "Oxidation",
   "skill": "org.oxidation",
-  "reagent": "O3, CH2Cl2, −78 °C; then Me2S (or Zn, AcOH)",
+  "reagent": "O3, then Me2S (or PPh3)",
   "change": "C=C → two C=O (aldehydes and ketones)",
-  "rule": "Each alkene carbon becomes a carbonyl carbon; a terminal =CH2 becomes formaldehyde. A work-up with H2O2 oxidises the aldehydes to acids instead.",
+  "rule": "Each alkene carbon becomes a carbonyl carbon; a terminal =CH2 becomes formaldehyde. With NaBH4 as the work-up the carbonyls are reduced on to alcohols (Ito p19).",
   "ex": "C=C(C)CC>>C=O.CCC(C)=O",
   "exReagent": "O3; Me2S",
   "seen": [
    "final AY20/21 1(a)A–C"
+  ],
+  "taught": "Ito Topic 6 answer pp19–21",
+  "beyond": [
+   {
+    "says": "Zn, AcOH also works as the reductive work-up; an H2O2 work-up oxidises the aldehydes to acids.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): ozonolysis. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "C=C(C)CC"
@@ -1850,6 +2170,8 @@
   "seen": [
    "final AY20/21 1(a)A–C"
   ],
+  "taught": "not in the notes (KMnO4 appears only as the side-chain oxidant on Ito's map)",
+  "basis": "key",
   "reactants": [
    "C=C(C)CC"
   ],
@@ -1873,6 +2195,7 @@
    "final AY21/22 1(e)G"
   ],
   "key": "Final AY21/22 follows it with NaBH4, which reduces the new aldehyde and leaves the ester.",
+  "taught": "Ito Topic 6 answer p21",
   "reactants": [
    "COC1=CCC=CC1"
   ],
@@ -1888,7 +2211,7 @@
   "skill": "org.acid-base-rank",
   "reagent": "Explain-type: rank acidity or decide whether a base is strong enough",
   "change": "Order acids; pick a base",
-  "rule": "A base removes an H whose pKa is lower than that of the base's own conjugate acid. Approximate pKa values: alkane 50, alkene 44, NH3 38, ester α-H 25, terminal alkyne 25, ketone α-H 19–20, alcohol 16–18, water 15.7, β-dicarbonyl 9–11, phenol 10, carboxylic acid 4–5. To rank, argue from the stability of the conjugate base: charge on a larger or more electronegative atom, resonance, induction, sp > sp2 > sp3, aromaticity, then solvation and sterics.",
+  "rule": "A base removes an H whose pKa is lower than that of the base's own conjugate acid. Course values: alkane 50, alkene 44, NH3 38 (Ito: 36), amide α-H 28, ester α-H 25, nitrile α-H 25, terminal alkyne 25 (Qiao L2: 24), ketone α-H 20, alcohol 16–17, water 15 (Ito: 15.7), malonate 13, β-keto ester 11, phenol 10, nitroalkane 10, β-diketone 9, carboxylic acid 5. To rank, argue from the stability of the conjugate base: electronegativity and atom size, induction, resonance (Qiao L1 p12), and s character, sp > sp2 > sp3 (Ito).",
   "seen": [
    "final AY20/21 5(a)",
    "final AY21/22 2(c)",
@@ -1896,7 +2219,15 @@
    "CA2 AY21/22 C(i)",
    "CA2 AY23/24 2a"
   ],
-  "key": "CA2 AY23/24 2a ranks α-H acidity amide < ester < ketone < β-diketone, from least to most acidic. CA1 AY24/25 2(1): solvation in water can reverse the intrinsic order."
+  "key": "CA2 AY23/24 2a ranks α-H acidity amide < ester < ketone < β-diketone, from least to most acidic. CA1 AY24/25 2(1): solvation in water can reverse the intrinsic order.",
+  "taught": "Qiao L1 pp11–20; L2 p23; Ito Topic 2.5 p17",
+  "beyond": [
+   {
+    "says": "Aromaticity of the conjugate base, solvation and sterics can also decide an order.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): acidity. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ]
  },
  {
   "id": "base-vs-nucleophile",
@@ -1906,13 +2237,21 @@
   "skill": "org.acid-base-rank",
   "reagent": "Explain-type: basicity against nucleophilicity",
   "change": "Rank nucleophiles",
-  "rule": "Basicity is thermodynamic (affinity for H+); nucleophilicity is kinetic (rate of attack on carbon). Bulky bases (t-BuO⁻, LDA) are strong bases but poor nucleophiles. In protic solvents nucleophilicity rises down a group (I⁻ > Br⁻ > Cl⁻; RS⁻ > RO⁻) because the larger ion is less solvated and more polarisable. Enolates are more nucleophilic than enamines, which beat enols, which beat alkenes.",
+  "rule": "Basicity is thermodynamic (the conjugate acid's pKa); nucleophilicity is kinetic (the SN2 rate constant). Bulk lowers nucleophilicity more than basicity: EtO⁻ > i-PrO⁻ > t-BuO⁻ as nucleophiles, the reverse as bases. Across a row nucleophilicity falls with basicity; down a group it rises in solution (I⁻ > Br⁻ > Cl⁻; SH⁻ > OH⁻). Enolates are more reactive than enamines, which beat enol ethers (Qiao L7 p8).",
   "seen": [
    "final AY20/21 5(b)",
    "CA1 AY23/24 2(1)",
    "CA2 AY23/24 2b"
   ],
-  "key": "CA1 AY23/24 2(1): carboxylate < tertiary alkoxide (sterics) < primary alkoxide < thiolate."
+  "key": "CA1 AY23/24 2(1): carboxylate < tertiary alkoxide (sterics) < primary alkoxide < thiolate.",
+  "taught": "Qiao L1 pp23–26; L7 p8; Ito Topic 1 answer pp19–22, 34–35",
+  "beyond": [
+   {
+    "says": "LDA is a strong base but a poor nucleophile; the larger ion is less solvated and more polarisable.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): basicity and nucleophilicity. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ]
  },
  {
   "id": "organometallic-formation",
@@ -1926,6 +2265,7 @@
   "ex": "CCCBr>>CCC[Mg]Br",
   "exReagent": "Mg, Et2O",
   "seen": [],
+  "taught": "Qiao L2 pp11–16, 20",
   "reactants": [
    "CCCBr"
   ],
@@ -1947,6 +2287,7 @@
   "seen": [
    "CA2 AY23/24 1 boxes 1–2"
   ],
+  "taught": "Qiao L2 pp19–21; L1 p41 (Grignard + CO2)",
   "reactants": [
    "Brc1ccccc1",
    "[Li][CH2]CCC"
@@ -1971,6 +2312,7 @@
    "final AY20/21 2(f)",
    "final AY22/23 1(i)"
   ],
+  "taught": "Qiao L1 pp31–39; L2 pp6–9",
   "reactants": [
    "CC[CH2][Mg][Br]",
    "CC=O"
@@ -1998,6 +2340,7 @@
   "seen": [
    "CA2 AY21/22 A1"
   ],
+  "taught": "Qiao L1 p39",
   "reactants": [
    "CCOC(C)=O",
    "[CH3][Mg][Br]"
@@ -2021,6 +2364,7 @@
    "final AY20/21 2(a)J",
    "CA2 AY23/24 1 boxes 1–2"
   ],
+  "taught": "Qiao L1 p41",
   "reactants": [
    "[Br][Mg][c]1ccccc1",
    "O=C=O"
@@ -2041,6 +2385,7 @@
   "ex": "CC(=O)N(C)OC.CCC[Mg]Br>>CCCC(C)=O",
   "exReagent": "Et2O; H3O+",
   "seen": [],
+  "taught": "Qiao L1 pp40, 48; Ito Topic 5 answer pp19–20 (the chelate)",
   "reactants": [
    "CON(C)C(C)=O",
    "CC[CH2][Mg][Br]"
@@ -2061,6 +2406,8 @@
   "ex": "O=C1C=CCCC1.[Li+].C[Cu-]C>>CC1CCCC(=O)C1",
   "exReagent": "Me2CuLi; H3O+",
   "seen": [],
+  "taught": "not in the notes: cuprates appear only with acid chlorides, marked \"not tested\" (Qiao L1 pp40, 49)",
+  "basis": "textbook",
   "reactants": [
    "O=C1C=CCCC1",
    "[Li+]",
@@ -2112,6 +2459,7 @@
    "final AY20/21 4",
    "final AY22/23 4(b)"
   ],
+  "taught": "Ito Topic 5 answer p12; Qiao L9 pp4, 12; protecting summary p3",
   "reactants": [
    "CCC(C)=O",
    "OCCO"
@@ -2126,13 +2474,21 @@
   "topic": "Qiao L3",
   "family": "Nu → C=O",
   "skill": "org.carbonyl-misc",
-  "reagent": "Primary amine RNH2, mild acid catalysis (about pH 4–5)",
+  "reagent": "Primary amine RNH2, acid catalysis",
   "change": "C=O → C=N–R (imine) + H2O",
-  "rule": "Addition, then loss of water. Too much acid protonates the amine and stops it; too little fails to activate loss of OH. NH2OH gives an oxime; N2H4 gives a hydrazone.",
+  "rule": "Addition, then loss of water. NH2OH gives an oxime; N2H4 gives a hydrazone; a secondary amine gives an enamine (Qiao L3 p12).",
   "ex": "CCC(C)=O.CN>>CCC(C)=NC",
   "exReagent": "H+ (cat.)",
   "seen": [
    "CA2 AY22/23 m–n"
+  ],
+  "taught": "Qiao L3 pp12–13; Ito Topic 5 answer p16",
+  "beyond": [
+   {
+    "says": "Best at about pH 4–5: too much acid protonates the amine and stops it; too little fails to activate loss of OH.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): imine formation. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "CCC(C)=O",
@@ -2154,6 +2510,7 @@
   "ex": "O=C1CCCCC1.C1CCNC1>>C1CCC(=CC1)N1CCCC1",
   "exReagent": "TsOH, remove water",
   "seen": [],
+  "taught": "Qiao L3 p12; L7 pp6–8",
   "reactants": [
    "O=C1CCCCC1",
    "C1CCNC1"
@@ -2178,6 +2535,13 @@
    "final AY21/22 1(g)",
    "final AY23/24 1(e)G",
    "CA2 AY22/23 o–p"
+  ],
+  "taught": "Ito Topic 5 answer p16; Qiao L3 p14",
+  "beyond": [
+   {
+    "says": "An amino ketone closes a ring: 6-aminohexan-2-one gives 2-methylpiperidine.",
+    "kind": "claude"
+   }
   ],
   "reactants": [
    "CC(=O)CCCCN"
@@ -2207,6 +2571,7 @@
    "CA2 AY22/23 e",
    "final AY23/24 1(i)O"
   ],
+  "taught": "Qiao L3 pp15–16",
   "reactants": [
    "CCC(=O)c1ccccc1"
   ],
@@ -2222,7 +2587,7 @@
   "skill": "org.carbonyl-misc",
   "reagent": "NH2OH (oxime), then H2SO4 (or PCl5), heat",
   "change": "Ketone → amide; cyclic ketone → lactam (ring grows by one N)",
-  "rule": "The group anti to the oxime OH migrates to N. Ketoximes mostly form with the larger group anti, so in practice the larger group (aryl, more substituted alkyl) ends up on N: acetophenone gives acetanilide; butanone gives N-ethylacetamide.",
+  "rule": "Oxime, then acid: a 1,2-alkyl migration from C to N, so a cyclic ketone gives the ring-expanded lactam (cyclohexanone → caprolactam, Qiao L3 p17).",
   "ex": "CC(=O)c1ccccc1>>CC(=O)Nc1ccccc1",
   "exReagent": "NH2OH; H2SO4, heat",
   "seen": [
@@ -2230,6 +2595,14 @@
    "final AY21/22 1(h)",
    "CA2 AY22/23 f",
    "CA2 AY23/24 1 box 3"
+  ],
+  "taught": "Qiao L3 pp17–18",
+  "beyond": [
+   {
+    "says": "The group anti to the oxime OH migrates; ketoximes mostly form with the larger group anti, so the larger group (aryl, more substituted alkyl) ends up on N: acetophenone gives acetanilide; butanone gives N-ethylacetamide.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): the Beckmann rearrangement. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "CC(=O)c1ccccc1"
@@ -2246,7 +2619,7 @@
   "skill": "org.oxidation",
   "reagent": "mCPBA (or another peracid)",
   "change": "Ketone → ester; cyclic ketone → lactone (an O inserted next to the C=O)",
-  "rule": "The more substituted group migrates to O: 3° > 2° ≈ aryl > 1° > methyl. It migrates with its configuration kept (retention). Butanone gives ethyl acetate.",
+  "rule": "The more substituted group migrates to O: tertiary > secondary > phenyl > primary > methyl (Ito). Peracid strength: CF3CO3H > mCPBA > PhCO3H > MeCO3H. Butanone gives ethyl acetate.",
   "ex": "CCC(C)=O>>CCOC(C)=O",
   "exReagent": "mCPBA",
   "seen": [
@@ -2255,6 +2628,14 @@
    "final AY23/24 1(c)D",
    "CA2 AY21/22 A4",
    "CA2 AY23/24 1 box 10"
+  ],
+  "taught": "Ito Topic 6 answer pp11–13; Qiao L3 pp11, 18",
+  "beyond": [
+   {
+    "says": "The migrating group keeps its configuration (retention).",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): the Baeyer–Villiger oxidation. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "CCC(C)=O"
@@ -2276,6 +2657,14 @@
   "exReagent": "Br2 (excess), NaOH",
   "seen": [
    "CA2 AY21/22 A3"
+  ],
+  "taught": "Qiao L3 pp30, 32–33",
+  "beyond": [
+   {
+    "says": "I2/NaOH giving yellow CHI3 is the test for a methyl ketone.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): the iodoform test. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "CC(C)=O"
@@ -2301,6 +2690,7 @@
    "CA2 AY21/22 B(ii)",
    "CA2 AY21/22 B(iii)"
   ],
+  "taught": "Qiao L4 pp14, 18–21",
   "reactants": [
    "CC1CCCCC1=O",
    "CI"
@@ -2329,6 +2719,7 @@
   "seen": [
    "final AY22/23 1(b)B"
   ],
+  "taught": "Qiao L4 pp18–21",
   "reactants": [
    "CC1CCCCC1=O",
    "CI"
@@ -2345,7 +2736,7 @@
   "skill": "org.carbonyl-misc",
   "reagent": "Br2 (or Cl2) in AcOH",
   "change": "One α-H → α-Br",
-  "rule": "Through the enol, which forms on the more substituted side, so halogen goes to the more substituted α-carbon. The product's enol forms more slowly, so it stops at one halogen (unlike the haloform reaction in base).",
+  "rule": "Through the enol, whose formation is rate-determining (the same rate for Cl, Br and I). The product's enol forms more slowly, so it stops at one halogen, unlike the haloform reaction in base (Qiao L3 p34 compares the two).",
   "ex": "CC(=O)CC>>CC(=O)C(C)Br",
   "exReagent": "Br2, AcOH",
   "seen": [
@@ -2353,6 +2744,14 @@
    "CA2 AY23/24 1 box 4"
   ],
   "key": "Keys put the halogen on the more substituted α-carbon.",
+  "taught": "Qiao L3 pp31, 34",
+  "beyond": [
+   {
+    "says": "The enol forms on the more substituted side, so the halogen goes to the more substituted α-carbon (the keys agree).",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): α-halogenation. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
    "CCC(C)=O"
   ],
@@ -2377,6 +2776,7 @@
   "ex": "CC(C)=O.C=CCBr>>C=CCCC(C)=O",
   "exReagent": "LDA; allyl bromide",
   "seen": [],
+  "taught": "Qiao L4 pp7, 14–16",
   "reactants": [
    "CC(C)=O",
    "C=CCBr"
@@ -2393,12 +2793,13 @@
   "skill": "org.enolate-alkylation",
   "reagent": "LDA on a nitrile; then R–X",
   "change": "α-Alkylated nitrile",
-  "rule": "The α-H of a nitrile (pKa about 31) is removed by LDA just as a ketone's is.",
+  "rule": "The α-H of a nitrile (pKa 25 in Qiao's table) is removed by LDA just as a ketone's is.",
   "ex": "CC#N.BrCc1ccccc1>>N#CCCc1ccccc1",
   "exReagent": "LDA; BnBr",
   "seen": [
    "final AY22/23 1(l)Q"
   ],
+  "taught": "Qiao L4 p16; L1 p19 (NC–CH3 pKa 25)",
   "reactants": [
    "CC#N",
    "BrCc1ccccc1"
@@ -2415,11 +2816,19 @@
   "skill": "org.enolate-alkylation",
   "reagent": "Diethyl malonate, NaOEt, R–X; then H3O+, heat",
   "change": "R–X → R–CH2–COOH (a substituted acetic acid)",
-  "rule": "The doubly activated CH2 (pKa about 13) is alkylated once or twice; hydrolysis and heating then lose one CO2. A 1,4-dihalide alkylates twice and closes a cyclopentane.",
+  "rule": "The doubly activated CH2 (pKa 13) is alkylated once or twice; hydrolysis and heating then lose one CO2.",
   "ex": "CCOC(=O)CC(=O)OCC.BrCCCCBr>>OC(=O)C1CCCC1",
   "exReagent": "NaOEt (2 equiv); H3O+, heat",
   "seen": [
    "CA2 AY22/23 k–l"
+  ],
+  "taught": "Qiao L4 pp9–12",
+  "beyond": [
+   {
+    "says": "A 1,4-dihalide alkylates twice and closes a cyclopentane.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): the malonic ester synthesis. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "CCOC(=O)CC(=O)OCC",
@@ -2444,6 +2853,7 @@
    "CA2 AY23/24 3a",
    "final AY20/21 2(b)"
   ],
+  "taught": "Qiao L4 p13",
   "reactants": [
    "CCOC(=O)CC(C)=O",
    "C=CCBr"
@@ -2468,6 +2878,7 @@
    "CA2 AY21/22 A5",
    "CA2 AY22/23 k–l"
   ],
+  "taught": "Qiao L4 p10",
   "reactants": [
    "CC(=O)CC(=O)O"
   ],
@@ -2484,11 +2895,19 @@
   "skill": "org.enolate-alkylation",
   "reagent": "PhSeCl (on the enolate or enol); then H2O2",
   "change": "Ketone → α,β-unsaturated ketone",
-  "rule": "α-Selenation, oxidation to the selenoxide, then a syn elimination that puts in the C=C.",
+  "rule": "α-Selenation of the enolate (LDA, PhSeCl), oxidation to the selenoxide with H2O2, then elimination that puts in the C=C.",
   "ex": "O=C1CCCCC1>>O=C1C=CCCC1",
   "exReagent": "PhSeCl; H2O2",
   "seen": [
    "CA2 AY22/23 h"
+  ],
+  "taught": "Qiao L4 p17",
+  "beyond": [
+   {
+    "says": "The elimination is syn (a cyclic transition state).",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): selenoxide elimination. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "O=C1CCCCC1"
@@ -2509,6 +2928,7 @@
   "ex": "CC=O.CC=O>>CC=CC=O",
   "exReagent": "NaOH, heat",
   "seen": [],
+  "taught": "Qiao L5 pp11–12",
   "reactants": [
    "CC=O",
    "CC=O"
@@ -2531,6 +2951,14 @@
   "seen": [
    "final AY21/22 1(i)M",
    "final AY23/24 1(h)K"
+  ],
+  "taught": "Qiao L5 pp14–17",
+  "beyond": [
+   {
+    "says": "Called the Claisen–Schmidt reaction; the conjugated E-enone forms.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): crossed aldol reactions. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "O=Cc1ccccc1",
@@ -2556,6 +2984,13 @@
    "CA2 AY23/24 1 box 5"
   ],
   "key": "CA2 AY23/24 box 5 runs it backwards: identify the dialdehyde.",
+  "taught": "Qiao L5 p13 (hexane-2,5-dione → 3-methylcyclopent-2-enone)",
+  "beyond": [
+   {
+    "says": "Octane-2,7-dione gives 1-acetyl-2-methylcyclopentene.",
+    "kind": "claude"
+   }
+  ],
   "reactants": [
    "CC(=O)CCCCC(C)=O"
   ],
@@ -2571,11 +3006,19 @@
   "skill": "org.aldol-claisen",
   "reagent": "Ester, NaOEt (the same alkoxide as the ester), then H3O+",
   "change": "Two esters → β-keto ester",
-  "rule": "The ester enolate attacks a second ester and EtO⁻ leaves. The product's doubly activated CH is deprotonated at once, which drives the equilibrium, so the ester needs two α-H. An ester with no α-H can only be the electrophile.",
+  "rule": "The ester enolate attacks a second ester and EtO⁻ leaves. The product's doubly activated CH is deprotonated at once (the \"stabilised carbanion\", inert), which drives the reaction.",
   "ex": "CCOC(C)=O.CCOC(C)=O>>CCOC(=O)CC(C)=O",
   "exReagent": "NaOEt; H3O+",
   "seen": [
    "CA2 AY21/22 C(ii)"
+  ],
+  "taught": "Qiao L5 p20",
+  "beyond": [
+   {
+    "says": "So the ester needs two α-H; an ester with no α-H can only be the electrophile.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): the Claisen condensation. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "CCOC(C)=O",
@@ -2602,6 +3045,7 @@
    "CA2 AY23/24 1 box 7"
   ],
   "key": "CA2 AY22/23 asks for the retro-Dieckmann disconnection.",
+  "taught": "Qiao L5 p21 (a 1,7-diester gives the six-membered ring)",
   "reactants": [
    "CCOC(=O)CCCCC(=O)OCC"
   ],
@@ -2620,13 +3064,21 @@
   "topic": "Qiao L5-6",
   "family": "Enolates",
   "skill": "org.aldol-claisen",
-  "reagent": "Aldehyde + active methylene compound (malonate, cyanoacetate), weak base (piperidine)",
+  "reagent": "Aldehyde + diethyl malonate, NaOEt (Qiao)",
   "change": "Alkylidene malonate (C=C)",
-  "rule": "An aldol condensation with a very acidic CH2, so a weak amine base suffices and dehydration follows at once.",
+  "rule": "A cross-aldol condensation with malonate as the nucleophile; dehydration gives the alkylidene malonate.",
   "ex": "O=Cc1ccccc1.CCOC(=O)CC(=O)OCC>>CCOC(=O)C(=Cc1ccccc1)C(=O)OCC",
-  "exReagent": "piperidine",
+  "exReagent": "NaOEt",
   "seen": [
    "final AY22/23 1(k)P"
+  ],
+  "taught": "Qiao L5 p15 (malonate + PhCHO, NaOEt)",
+  "beyond": [
+   {
+    "says": "Because the CH2 is so acidic, a weak amine base (piperidine) is usually enough.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): the Knoevenagel condensation. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "O=Cc1ccccc1",
@@ -2650,6 +3102,7 @@
   "seen": [
    "CA2 AY23/24 3b"
   ],
+  "taught": "Qiao L5 p23 (NaOH; pKa 10); L6 p7",
   "reactants": [
    "C[N+](=O)[O-]",
    "CC=O"
@@ -2673,6 +3126,7 @@
    "CA2 AY21/22 A6",
    "CA2 AY22/23 o–p"
   ],
+  "taught": "Qiao L5 p24",
   "reactants": [
    "CC(C)=O",
    "C=[N+](C)C"
@@ -2695,6 +3149,7 @@
   "seen": [
    "CA2 AY22/23 i–j"
   ],
+  "taught": "Qiao L5 pp26–32; L6 pp5–8",
   "reactants": [
    "O=C1C=CCCC1",
    "CCOC(=O)CC(=O)OCC"
@@ -2723,6 +3178,7 @@
    "CA2 AY22/23 i–j",
    "final AY23/24 1(i)N"
   ],
+  "taught": "Qiao L5 pp29–30, 36; L6 p7",
   "reactants": [
    "O=C1C=CCCC1",
    "CNC"
@@ -2742,11 +3198,11 @@
   "topic": "Qiao L5-6",
   "family": "Nu → C=C–C=O",
   "skill": "org.michael-robinson",
-  "reagent": "NaCN (or KCN) on an enone",
+  "reagent": "NaCN, CH3CO2H (acidic conditions) on an enone",
   "change": "β-Cyano ketone",
-  "rule": "The lecture map shows cyanide adding 1,4 to cyclohexenone.",
+  "rule": "Qiao's Lecture 5 shows cyanide adding 1,4 to an enone under acidic conditions (NaCN, CH3CO2H).",
   "ex": "O=C1C=CCCC1>>N#CC1CCCC(=O)C1",
-  "exReagent": "NaCN",
+  "exReagent": "NaCN, CH3CO2H",
   "seen": [
    "CA2 AY23/24 1 box 6"
   ],
@@ -2760,6 +3216,7 @@
     "use": "1,4 for enones, as Qiao draws. For an enal there is no lecturer evidence; the textbook answer is 1,2."
    }
   ],
+  "taught": "Qiao L5 p30 (NaCN, CH3CO2H: 1,4 in acidic conditions)",
   "reactants": [
    "O=C1C=CCCC1"
   ],
@@ -2786,6 +3243,7 @@
   "seen": [
    "CA2 AY23/24 1 box 9"
   ],
+  "taught": "Qiao L5 p37, marked \"extra reading\"",
   "reactants": [
    "O=C1C=CCCC1"
   ],
@@ -2817,6 +3275,7 @@
    "CA2 AY23/24 1 box 8"
   ],
   "key": "A recurring 10-mark mechanism in the finals; CA2 asks for the retro-Robinson disconnection.",
+  "taught": "Qiao L6 pp10–14 (via the thermodynamic enolate, p13)",
   "reactants": [
    "O=C1CCCCC1",
    "C=CC(C)=O"
@@ -2838,10 +3297,18 @@
   "skill": "org.michael-robinson",
   "reagent": "Explain-type: 1,2 against 1,4 addition",
   "change": "Predict where a nucleophile adds to an enone",
-  "rule": "Hard, reactive, charge-dense nucleophiles (RLi, RMgBr, LiAlH4, NaBH4 with CeCl3) add 1,2 to the C=O under kinetic control. Soft or stabilised ones (R2CuLi, malonate and β-keto ester enolates, amines, thiols, CN⁻, HOO⁻) add 1,4 to the β-carbon.",
+  "rule": "Hard, charge-dense nucleophiles (RLi, RMgBr, LiAlH4) add 1,2 to the C=O. Soft or stabilised ones (malonate and β-keto ester enolates, amines, thiols, CN⁻ in acid, HOO⁻) add 1,4 to the β-carbon. In Ito's notes NaBH4 counts as soft: it adds 1,4 to an enone.",
   "seen": [
    "CA2 AY22/23 i–j",
    "CA2 AY23/24 1 box 6"
+  ],
+  "taught": "Qiao L5 pp27–30 (HSAB); Ito Topic 5 answer pp13–14",
+  "beyond": [
+   {
+    "says": "Cuprates (R2CuLi) add 1,4; NaBH4 with CeCl3 adds 1,2.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): 1,2- against 1,4-addition. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ]
  },
  {
@@ -2859,6 +3326,14 @@
    "final AY20/21 2(e)P",
    "final AY21/22 1(j)",
    "final AY23/24 1(j)P"
+  ],
+  "taught": "Qiao L7 pp22–26",
+  "beyond": [
+   {
+    "says": "The driving force is the strong P=O bond in Ph3P=O.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): the Wittig reaction. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "O=C1CCCCC1",
@@ -2885,6 +3360,14 @@
   ],
   "key": "Final AY22/23 3(a): the phosphonate α-H is more acidic than the Wittig salt's, because the ester stabilises the carbanion.",
   "check": "The key's claim holds against a non-stabilised Wittig salt (DMSO pKa about 22 against about 19 for the phosphonate) but not against an ester-stabilised one (about 9). These pKa values are from memory; check which salt the question compares.",
+  "taught": "Qiao L7 pp28–29, 36, 39",
+  "beyond": [
+   {
+    "says": "The phosphate by-product is water-soluble, unlike Ph3P=O.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): the Horner–Wadsworth–Emmons reaction. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
    "O=Cc1ccccc1",
    "CCOC(=O)CP(=O)(OCC)OCC"
@@ -2901,12 +3384,19 @@
   "skill": "org.carbonyl-misc",
   "reagent": "Me3S+ I⁻ with a strong base (dimethylsulfonium methylide)",
   "change": "Ketone or aldehyde → epoxide (one more carbon)",
-  "rule": "The ylide adds to C=O and Me2S leaves, closing the ring. The epoxide is then often opened by a Grignard at the less hindered CH2.",
+  "rule": "The ylide adds to C=O and Me2S leaves, closing the ring. On an enone the sulfonium ylide adds 1,2 (epoxide) and the sulfoxonium ylide 1,4 (cyclopropane) (Qiao L7 p33).",
   "ex": "O=C1CCCCC1>>C1CCC2(CC1)CO2",
   "exReagent": "Me3S+ I⁻, NaH, DMSO",
   "seen": [
    "final AY20/21 2(f)Q",
    "final AY22/23 1(i)"
+  ],
+  "taught": "Qiao L7 pp30–33",
+  "beyond": [
+   {
+    "says": "The epoxide is then often opened by a Grignard at the less hindered CH2.",
+    "kind": "claude"
+   }
   ],
   "reactants": [
    "O=C1CCCCC1"
@@ -2923,12 +3413,20 @@
   "skill": "org.carbonyl-misc",
   "reagent": "1,3-Dithiane, n-BuLi; then R–X; then HgCl2, H2O (or Raney Ni)",
   "change": "Acyl anion equivalent: R–X → R–CHO (or R–C(O)–R′), or R–CH3 with Raney Ni",
-  "rule": "The C–H between the two S atoms (pKa about 31) is deprotonated, reversing the normal polarity of a carbonyl carbon (umpolung). HgCl2 hydrolyses back to C=O; Raney Ni removes both S and gives CH2.",
+  "rule": "The C–H between the two S atoms is removed by n-BuLi, reversing the normal polarity of a carbonyl carbon (umpolung: an acyl anion equivalent). HgCl2 hydrolyses back to C=O; Raney Ni removes both S and gives CH2.",
   "ex": "C1CSCSC1.CCCBr>>CCCC1SCCCS1",
   "exReagent": "n-BuLi; 1-bromopropane",
   "seen": [
    "final AY21/22 1(k)",
    "final AY22/23 1(j)"
+  ],
+  "taught": "Qiao L7 pp11–17; L9 p32 (Raney Ni)",
+  "beyond": [
+   {
+    "says": "That C–H has pKa about 31.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): 1,3-dithiane chemistry. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "C1CSCSC1",
@@ -2952,6 +3450,7 @@
   "seen": [
    "final AY21/22 1(k)"
   ],
+  "taught": "Qiao L7 p15 (mechanism marked \"not tested\")",
   "reactants": [
    "CCCC1SCCCS1"
   ],
@@ -2967,10 +3466,18 @@
   "skill": "org.carbonyl-misc",
   "reagent": "Enamine + Michael acceptor (or reactive alkyl halide); then H3O+",
   "change": "α-Substituted ketone",
-  "rule": "The neutral enamine reacts at its α-carbon like an enolate, but monoalkylates cleanly; hydrolysis gives back the C=O.",
+  "rule": "The neutral enamine reacts at its α-carbon like an enolate (alkylation, or 1,4-addition); hydrolysis gives back the C=O.",
   "ex": "C1CCC(=CC1)N1CCCC1.C=CC(C)=O>>CC(=O)CCC1CCCCC1=O",
   "exReagent": "then H3O+",
   "seen": [],
+  "taught": "Qiao L7 pp8–10",
+  "beyond": [
+   {
+    "says": "It monoalkylates cleanly.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): the Stork enamine reaction. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
    "C1=C(N2CCCC2)CCCC1",
    "C=CC(C)=O"
@@ -2996,6 +3503,7 @@
   "ex": "BrC1CCCCC1>>C1CCCCC1",
   "exReagent": "Bu3SnH, AIBN",
   "seen": [],
+  "taught": "Qiao L8 pp14, 19",
   "reactants": [
    "BrC1CCCCC1"
   ],
@@ -3019,6 +3527,7 @@
    "final AY23/24 1(k)R"
   ],
   "key": "Final AY23/24 asks you to identify acrylonitrile from the product.",
+  "taught": "Qiao L8 pp24–26",
   "reactants": [
    "BrC1CCCCC1",
    "C=CC#N"
@@ -3039,7 +3548,8 @@
   "seen": [
    "final AY21/22 2(b)",
    "final AY23/24 2(b)"
-  ]
+  ],
+  "taught": "Qiao L8 pp7–10"
  },
  {
   "id": "hbr-peroxide",
@@ -3053,6 +3563,8 @@
   "ex": "CC=C>>CCCBr",
   "exReagent": "HBr, ROOR",
   "seen": [],
+  "taught": "not in the notes",
+  "basis": "textbook",
   "reactants": [
    "C=CC"
   ],
@@ -3072,6 +3584,8 @@
   "ex": "C1=CCCCC1>>BrC1CCCC=C1",
   "exReagent": "NBS, hν",
   "seen": [],
+  "taught": "not in the notes",
+  "basis": "textbook",
   "reactants": [
    "C1=CCCCC1"
   ],
@@ -3135,6 +3649,7 @@
   "seen": [
    "final AY21/22 1(l)S–T"
   ],
+  "taught": "Qiao L8 pp21–22; Ito Topic 2 answer p8 (map)",
   "reactants": [
    "CC(C)c1ccccc1"
   ],
@@ -3160,6 +3675,7 @@
    "final AY22/23 4(b)"
   ],
   "key": "Final AY22/23 4(a) asks you to criticise a route in which a Grignard meets an unprotected ketone.",
+  "taught": "Qiao L9 pp4, 12; protecting summary p3; Ito Topic 5 answer p12",
   "reactants": [
    "CCOC(=O)CCC(C)=O",
    "OCCO"
@@ -3176,11 +3692,19 @@
   "skill": "org.protecting-group",
   "reagent": "TBSCl, imidazole, DMF; removed with TBAF (F⁻) or acid",
   "change": "R–OH → R–OTBS",
-  "rule": "Bulky, so a primary OH reacts faster than a secondary one. Stable to base, Grignards and most oxidants; fluoride removes it because the Si–F bond is very strong.",
+  "rule": "Rate of protection: TMSCl > TBSCl > TBDPSCl, and 1° > 2° > 3° alcohol, so a primary OH can be protected selectively (Qiao L9 p18). Fluoride removes it because the Si–F bond is very strong.",
   "ex": "OCCCC(C)O>>CC(O)CCCO[Si](C)(C)C(C)(C)C",
   "exReagent": "TBSCl (1 equiv), imidazole",
   "seen": [
    "final AY22/23 1(o)T"
+  ],
+  "taught": "Qiao L9 pp17–18, 21; protecting summary p2",
+  "beyond": [
+   {
+    "says": "Stable to base, Grignards and most oxidants.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): silyl ether protecting groups. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
   ],
   "reactants": [
    "CC(O)CCCO"
@@ -3202,7 +3726,7 @@
   "skill": "org.protecting-group",
   "reagent": "Put on with NaH, BnBr; taken off with H2, Pd/C",
   "change": "R–OBn → R–OH (hydrogenolysis), giving toluene",
-  "rule": "Stable to acid, base and most reagents. Hydrogenolysis cuts the benzylic C–O bond and leaves the alcohol. The same H2/Pd-C also reduces C=C bonds.",
+  "rule": "Stable to acid, base and most reagents. Hydrogenolysis cuts the benzylic C–O bond and leaves the alcohol; the same H2/Pd-C also reduces C=C bonds. Na in liquid NH3 also removes it and leaves alkenes alone (Qiao L9 p14).",
   "ex": "CCCCOCc1ccccc1>>CCCCO.Cc1ccccc1",
   "exReagent": "H2, Pd/C",
   "seen": [
@@ -3227,10 +3751,18 @@
   "skill": "org.protecting-group",
   "reagent": "Dihydropyran (DHP), TsOH; removed with H3O+",
   "change": "R–OH → R–OTHP (an acetal)",
-  "rule": "An acetal, so stable to base and nucleophiles and removed by aqueous acid. Creates a new stereocentre, giving diastereomers.",
+  "rule": "An acetal, so stable to base and nucleophiles and removed by aqueous acid.",
   "ex": "CCCCO.C1=COCCC1>>CCCCOC1CCCCO1",
   "exReagent": "DHP, TsOH",
   "seen": [],
+  "taught": "Qiao L9 p13; protecting summary p1",
+  "beyond": [
+   {
+    "says": "It creates a new stereocentre, giving diastereomers.",
+    "kind": "textbook",
+    "ref": "Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): THP ethers. Standard account; chapter and page not checked, as neither book is in Sources."
+   }
+  ],
   "reactants": [
    "CCCCO",
    "C1=COCCC1"

@@ -443,21 +443,21 @@
     ],
     "above": "H<sub>2</sub>, Pd/C",
     "p": [
-     "O=C1CC(O)CC2CCC(COc3cc(O)ccc3Cl)CC12"
+     "O=C1CC(O)CC2CCC(COc3cc(O)ccc3)CC12"
     ]
    }
   },
   "prompt": "Give <b>S</b>.<x-scheme e=\"@a\" hide=\"p\"></x-scheme>",
-  "answer": "<x-scheme e=\"@a\"></x-scheme><p>H<sub>2</sub>/Pd-C, as Qiao's Lecture 9 says: both benzyl ethers undergo hydrogenolysis (the benzylic C–O bond breaks), giving the free secondary alcohol and the phenol (plus toluene), and both ring C=C are hydrogenated. The ketone is not reduced, and the CH<sub>2</sub>–OAr ether is not benzylic, so it stays. The notes do not cover aryl C–Cl under H<sub>2</sub>/Pd-C; textbooks say it is cut only slowly (faster with added base), so it is kept.</p><x-mols s=\"O=C1CCCC2CCC(COc3ccccc3)CC12\" c=\"the key's product\"></x-mols>",
+  "answer": "<x-scheme e=\"@a\"></x-scheme><p>H<sub>2</sub>/Pd-C, as Qiao's Lecture 9 (pp14–16) says: both benzyl ethers undergo hydrogenolysis (the benzylic C–O bond breaks), giving the free secondary alcohol and the phenol (plus toluene); both ring C=C are hydrogenated; and the aryl C–Cl bond is reduced to C–H, because the notes say carbon–halogen bonds other than C–F are easily reduced (p16, where an aryl Br is lost). The ketone is not reduced, and the CH<sub>2</sub>–OAr ether is not benzylic, so it stays.</p><x-mols s=\"O=C1CCCC2CCC(COc3ccccc3)CC12\" c=\"the key's product\"></x-mols>",
   "rubric": [
    "Both OBn → OH (alcohol and phenol)",
-   "Both C=C reduced",
+   "Both C=C reduced; aryl Cl → H",
    "Ketone and the aryl ether kept"
   ],
-  "key": "The key replaces both OBn groups and the Cl with H, against the notes.",
+  "key": "The key also removes the Cl (as the notes say), but replaces both OBn groups with H, against the notes.",
   "basis": {
    "kind": "notes",
-   "ref": "Qiao, Lecture 9 pp14–16: H<sub>2</sub>, Pd/C removes a benzyl ether and leaves the alcohol; alkenes are reduced too"
+   "ref": "Qiao, Lecture 9 pp14–16: H<sub>2</sub>, Pd/C removes a benzyl ether and leaves the alcohol; alkenes and C–halogen bonds (not C–F) are reduced too"
   }
  },
  {

@@ -348,6 +348,13 @@ body[data-embed] .stage, body[data-embed] .read, body[data-embed] .dock { displa
 .neq-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; white-space: nowrap; vertical-align: .1em; }
 .differs, .unsettled { border-left: 3px solid var(--ink); padding: 2px 0 2px var(--sp4); margin: var(--sp4) 0; max-width: 64ch; }
 .unsettled { border-left-style: dotted; }
+.beyond { border-left: 3px dashed var(--grey); padding: 2px 0 2px var(--sp4); margin: var(--sp4) 0; max-width: 64ch; }
+.beyond h3 { font-family: var(--display); font-stretch: 92%; font-size: var(--t3); font-weight: 600; margin: 0 0 6px; }
+.beyond ul { margin: 0; padding-left: 1.1em; }
+.beyond li { margin: 0 0 6px; }
+.beyond small { display: block; color: var(--grey); font-size: 12px; }
+.taught { font-size: 13px; color: var(--grey); max-width: 64ch; margin: var(--sp3, 8px) 0; }
+.taught b { color: var(--ink); font-weight: 600; }
 .differs h3, .unsettled h3 { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-stretch: 92%; font-size: var(--t3); font-weight: 600; margin: 0 0 6px; }
 .differs dl { margin: 0 0 12px; }
 .differs dl + dl { border-top: 1px solid var(--hair); padding-top: 10px; }

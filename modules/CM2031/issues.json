@@ -62,15 +62,15 @@
   "lex": [
    "benzyl-ether"
   ],
-  "problem": "The two finals keys draw hydrogenolysis in ways the notes don't teach, and not consistently with each other.",
-  "course": "Qiao, Lecture 9 pp14–16 (and the protecting-groups summary): H₂, Pd/C removes a benzyl ether and leaves the alcohol; alkenes are reduced too.",
-  "key": "Final AY22/23 1(n): both OBn groups become H, and the aryl Cl is lost. Final AY20/21 2(h): OBn → OH, but the C=C is kept and the TMS ether is removed.",
-  "textbook": "Agrees with the notes: R–OBn → R–OH + toluene; C=C reduced; silyl ethers untouched; aryl C–Cl cut only slowly. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
-  "take": "Follow the notes. The keys disagree with each other as well as with the notes, so they look like drawing slips.",
+  "problem": "The two finals keys draw hydrogenolysis in ways the notes don't teach for the benzyl ethers, and not consistently with each other.",
+  "course": "Qiao, Lecture 9 pp14–16 (and the protecting-groups summary): H₂, Pd/C removes a benzyl ether and leaves the alcohol (plus toluene); alkenes are reduced too; carbon–halogen bonds other than C–F are easily reduced (p16, where an aryl Br is lost); ketones and esters survive mild conditions.",
+  "key": "Final AY22/23 1(n): both OBn groups become H, and the aryl Cl is lost (the Cl loss matches the notes). Final AY20/21 2(h): OBn → OH, but the C=C is kept and the TMS ether is removed.",
+  "textbook": "Agrees with the notes on the benzyl ethers: R–OBn → R–OH + toluene; C=C reduced; silyl ethers untouched. Aryl C–Cl is usually cut more slowly than the notes suggest. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+  "take": "Follow the notes: OBn → OH, C=C reduced, and (in AY22/23) the aryl Cl removed, as Qiao's p16 example does with an aryl Br. The keys' loss of the OBn oxygen, and AY20/21's kept C=C and lost TMS, look like drawing slips.",
   "options": [
    {
     "id": "notes",
-    "label": "Follow the notes (OBn → OH, C=C reduced)",
+    "label": "Follow the notes (OBn → OH, C=C reduced, aryl Cl → H)",
     "asIs": true
    },
    {
@@ -137,10 +137,10 @@
    "cyanide-conjugate"
   ],
   "problem": "The course shows cyanide adding to an enone, never to an enal. The only answer for this box is the unofficial handwritten script.",
-  "course": "Qiao's reaction map (CA2/All Reactions.docx): cyanide adds 1,4 to cyclohex-2-enone. Nothing on enals.",
+  "course": "Qiao, Lecture 5 p30: NaCN with CH₃CO₂H adds 1,4 to an enone (\"1,4-addition of ⁻CN in acidic conditions\"). The reaction map (CA2/All Reactions.docx) also shows cyanide adding 1,4 to cyclohex-2-enone. Nothing on enals.",
   "key": "The handwritten script (unofficial) draws the 1,4 adduct, 2-formylcyclopentane-1-carbonitrile.",
   "textbook": "Nucleophiles, cyanide included, add 1,2 to α,β-unsaturated aldehydes (the aldehyde C=O is very electrophilic), giving the cyanohydrin. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
-  "take": "1,2 (textbook), unless you count the script as course. The item currently says 1,2.",
+  "take": "1,2 (textbook) if the enal's aldehyde decides it; 1,4 if you read Qiao's p30 as covering any enone-type acceptor, which is what the script does. The item currently says 1,2.",
   "options": [
    {
     "id": "textbook",
@@ -276,7 +276,7 @@
    "enone-reduction"
   ],
   "problem": "The course says NaBH₄ gives only the saturated alcohol; the textbook says a mixture.",
-  "course": "Ito, Topic 5 notes: NaBH₄ 0:100 (all saturated alcohol); LiAlH₄ 85:15 (mainly allylic). The final AY23/24 key draws the saturated alcohol.",
+  "course": "Ito, Topic 5 answer p13, on cyclopent-2-enone: NaBH₄ 0:100 (all saturated alcohol); LiAlH₄ 85:15 (mainly allylic). The final AY23/24 key draws the saturated alcohol.",
   "textbook": "NaBH₄ alone usually gives a mixture of 1,2- and 1,4-reduction; Luche conditions (NaBH₄, CeCl₃) give the allylic alcohol. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
   "take": "Write the course version: the notes and the key agree.",
   "options": [
@@ -866,6 +866,67 @@
    {
     "id": "chart",
     "label": "Zn/HCl only, as the chart"
+   }
+  ],
+  "park": true
+ },
+ {
+  "id": "benzene-hydrogenation",
+  "category": "course-vs-textbook",
+  "title": "Does H₂/Pd-C reduce a benzene ring? The two lecturers' notes differ",
+  "items": [
+   [
+    "final AY22/23",
+    "1(n) S"
+   ]
+  ],
+  "lex": [
+   "catalytic-hydrogenation"
+  ],
+  "problem": "Ito's notes draw benzene going to cyclohexane with H₂, Pd/C and no special conditions; Qiao's notes say aromatic rings are reduced only under more forcing conditions. The lexicon and the items follow Qiao (the ring survives).",
+  "course": "Ito, Topic 5 answer p38 (\"Metal-catalyzed hydrogenation\": benzene → cyclohexane, H₂, Pd/C; the intermediates \"difficult to isolate\"); also Ito's map, Topic 2 answer p8. Qiao, Lecture 9 p16: \"Aromatic rings are only reduced under more forcing conditions.\"",
+  "textbook": "Benzene is hydrogenated only at high pressure or with Rh or Pt; under the usual H₂, Pd/C conditions the ring survives. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+  "take": "Qiao's statement fits the questions as set (H₂, Pd/C on a protected molecule, with no conditions given); Ito's slide shows that benzene can be hydrogenated, without saying how hard it is. Keep the ring unless a question says forcing conditions.",
+  "options": [
+   {
+    "id": "qiao",
+    "label": "Keep the ring under ordinary H₂, Pd/C (Qiao, textbook)",
+    "asIs": true
+   },
+   {
+    "id": "ito",
+    "label": "Reduce the ring too (Ito's slide)"
+   },
+   {
+    "id": "leave-out",
+    "label": "Leave the affected items out of the bank"
+   }
+  ],
+  "park": true
+ },
+ {
+  "id": "not-taught-not-examined",
+  "category": "course-silent",
+  "title": "Lexicon entries the course neither teaches nor examines",
+  "items": [],
+  "lex": [
+   "cuprate-conjugate",
+   "hbr-peroxide",
+   "nbs-allylic"
+  ],
+  "problem": "Three lexicon entries come from the textbook alone: no lecture notes cover them and no audited key uses them. By the minimal-theory rule they earn no marks.",
+  "course": "Cuprates appear only with acid chlorides, marked \"not tested\" (Qiao L1 pp40, 49); their 1,4-addition to enones is not in the notes. HBr with peroxides and NBS allylic bromination are not in Qiao's radical lecture (L8) or Ito's alkene notes.",
+  "textbook": "All three are standard: R₂CuLi adds 1,4; HBr/ROOR gives the anti-Markovnikov bromide; NBS brominates the allylic position. Clayden 2nd ed. / McMurry 8th ed. (the course's recommended texts; standard account, page not checked).",
+  "take": "Drop them, unless you want them as background. They were added when the lexicon was first built, before the minimal-theory check.",
+  "options": [
+   {
+    "id": "keep",
+    "label": "Keep them in the bank, labelled textbook",
+    "asIs": true
+   },
+   {
+    "id": "drop",
+    "label": "Drop them from the lexicon"
    }
   ],
   "park": true

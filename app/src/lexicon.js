@@ -1,6 +1,6 @@
 // Lexicon: the CM2031 reagent lookup, filtered by topic, chunk, search and course-vs-textbook.
 
-import { $, app, checkHTML, chunkOf, differsHTML, dock, esc, go, nameOf, neqBadge, plural, read, schemeHTML, stage, ui } from './core.js';
+import { $, app, beyondHTML, checkHTML, chunkOf, differsHTML, dock, esc, go, nameOf, neqBadge, plural, read, schemeHTML, stage, taughtHTML, ui } from './core.js';
 
 export const entries = n => `${n} ${n === 1 ? 'entry' : 'entries'}`;
 export function renderLexicon() {
@@ -39,7 +39,7 @@ function lexEntryHTML(e) {
     ${e.r ? schemeHTML(e) : ''}
     <dl class="lx-body"><div><dt>Reagent</dt><dd>${e.reagent}</dd></div><div><dt>Change</dt><dd>${e.change}</dd></div><div><dt>Rule</dt><dd>${e.rule}</dd></div>
       ${e.key ? `<div><dt>Keys</dt><dd>${e.key}</dd></div>` : ''}${e.seen?.length ? `<div><dt>Seen in</dt><dd>${e.seen.map(esc).join(', ')}</dd></div>` : ''}</dl>
-    ${differsHTML(e)}${checkHTML(e)}
+    ${taughtHTML(e)}${beyondHTML(e)}${differsHTML(e)}${checkHTML(e)}
     ${first ? `<div class="acts"><button type="button" class="act-w" data-a="practise-item" data-key="${esc(e.chunk)}" data-item="${esc(first.id)}">Practise this</button><span class="sm">${plural(its.length, 'drill')}</span></div>` : ''}
   </article>`;
 }
