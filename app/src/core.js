@@ -178,7 +178,7 @@ export const PAGES = ['practise', 'atlas', 'forms', 'stats', 'log'];
 export function nav() {
   const cur = { session: 'practise', chunk: 'practise' }[ui.page] || ui.page;
   const n = findings().flags.length, un = store.unsaved();
-  top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a><p class="nav" role="navigation" aria-label="Pages">${PAGES.map((p, i) => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>${p}${p === 'stats' && n ? `<span class="fl" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
+  top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a><p class="nav" role="navigation" aria-label="Pages">${PAGES.map((p, i) => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>${p}${p === 'stats' && n ? `<span class="badge" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
     <span class="right">${un > 0 ? `<a class="unsaved" href="#/files">${plural(un, 'attempt')} not saved to a file</a>` : ''}<a href="#/lexicon"${cur === 'lexicon' ? ' aria-current="page"' : ''}>lexicon</a><a href="#/files"${cur === 'files' ? ' aria-current="page"' : ''}>files</a></span>`;
 }
 export const noContent = () => {

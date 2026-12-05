@@ -30,7 +30,7 @@ function findingsHTML(F, p) {
   return `<section class="fl"><p class="big"><b>${F.flags.length}</b> pattern${F.flags.length > 1 ? 's' : ''} in ${F.total} attempts${dis}</p>
     <ol>${F.flags.map((f, i) => `<li class="f${i === 0 ? ' top' : ''}">
       <p class="cd">${f.chunks.map(k => esc(idOf(k))).join('<span class="amp">·</span>')}</p>
-      <div class="bd"><h3>${esc(f.name)}<span class="ch">${f.chunks.map(k => esc(nameOf(k))).join(' and ')}</span></h3>
+      <div class="bd"><h3>${esc(f.name)}<span class="chn">${f.chunks.map(k => esc(nameOf(k))).join(' and ')}</span></h3>
         <p class="says">${esc(f.says)}</p>
         <p class="ev">${f.evidence.map(([l, xs]) => `<span class="evl">${esc(l)}</span><span class="dots">${xs.map(a => `<span title="${when(a.t)}${a.note ? `: ${esc(a.note)}` : ''}${a.secs && f.kind === 'slow' ? `: ${a.secs} s` : ''}">${['confusion', 'habit', 'slow'].includes(f.kind) ? '×' : dot(a)}</span>`).join('')}</span>`).join('')}</p>
         ${f.kind === 'confusion' ? `<p class="sm">${f.evidence[0][1].map(a => `${when(a.t)}: ${esc(a.note)}`).join(' · ')}</p>` : ''}

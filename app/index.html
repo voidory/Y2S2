@@ -131,7 +131,7 @@ sub, sup { font-size: .68em; line-height: 0; }
 .katex { font-size: 1.06em; }
 .katex-display { margin: .4em 0; text-align: left; }
 .katex-display > .katex { text-align: left; }
-.sample { font-size: var(--t1); color: var(--grey); white-space: nowrap; }
+.sm { font-size: 13px; color: var(--grey); }
 .kc { font-family: var(--mono); font-size: 10px; color: var(--grey); border: 1px solid var(--hair); padding: 0 4px; margin-left: 6px; vertical-align: .15em; }
 
 /* ---- the frame every design shares: top line, stage, readout column, dock */
@@ -140,7 +140,6 @@ sub, sup { font-size: .68em; line-height: 0; }
 .stage { grid-area: 2 / 1; overflow-y: auto; min-height: 0; border-top: 2px solid var(--ink); padding: 0 var(--gut) var(--sp6); scrollbar-gutter: stable; }
 .read { grid-area: 2 / 2; overflow-y: auto; min-height: 0; border-top: 2px solid var(--ink); border-left: 1px solid var(--hair); padding: var(--sp4) var(--gut) var(--sp6); font-size: var(--t2); }
 .read h2 { font-family: var(--display); font-weight: 600; font-stretch: 92%; font-size: var(--t4); line-height: 1.1; margin: 0 0 var(--sp2); }
-.read .sm { font-size: 13px; color: var(--grey); }
 .read .hd2 { font-family: var(--display); font-weight: 700; font-stretch: 92%; margin: var(--sp4) 0 var(--sp1); }
 .read dl { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--sp4); margin: var(--sp3) 0; }
 .read dt { color: var(--grey); }
@@ -173,7 +172,6 @@ sub, sup { font-size: .68em; line-height: 0; }
 .unsaved:hover { text-decoration: underline; }
 
 /* ---- practice (shared) */
-.pv { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100%; }
 .ptop { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp5); align-items: center; padding: var(--sp3) 0 0; }
 .back { font-family: var(--display); font-size: var(--t3); font-stretch: 92%; display: inline-flex; align-items: center; gap: 6px; }
 .back:hover { text-decoration: underline; }
@@ -194,17 +192,8 @@ sub, sup { font-size: .68em; line-height: 0; }
 .stagew .sl { color: var(--grey); font-weight: 200; }
 .pbody { overflow-y: auto; padding: var(--sp5) 0 var(--sp6); min-height: 0; }
 .prompt { font-size: var(--t4); line-height: 1.45; max-width: 46ch; margin: 0; }
-.rx { display: flex; align-items: center; gap: var(--sp5); flex-wrap: wrap; margin: var(--sp4) 0; }
-.rx .mol { width: auto; height: 150px; }
-.rx .arrow { display: grid; justify-items: center; min-width: 170px; }
-.rx .arrow .above { font-size: var(--t3); padding-bottom: 4px; }
-.rx .arrow svg { width: 100%; height: 14px; }
-.rx .arrow path { stroke: var(--ink); stroke-width: 1.6; fill: none; }
-.rx .arrow path.hd { fill: var(--ink); stroke: none; }
-.rx .blank { width: 190px; height: 150px; border: 1.5px dashed var(--ink); display: grid; place-items: center; color: var(--grey); font-size: 13px; text-align: center; padding: var(--sp3); }
 .answer { display: flex; align-items: baseline; gap: var(--sp3); flex: 1 1 auto; font-family: var(--display); font-size: var(--t5); font-stretch: 88%; font-weight: 300; }
-.answer input { width: 7.5em; font-family: var(--mono); font-size: var(--t4); border: 0; border-bottom: 2px solid var(--ink); background: transparent; padding: 2px 4px; }
-.answer input:focus { outline: none; border-bottom-color: var(--act); }
+.answer input { width: 7.5em; }
 .answer .unit { font-family: var(--body); font-size: var(--t4); }
 .verdict { font-family: var(--display); font-size: var(--t5); font-stretch: 88%; font-weight: 600; margin: var(--sp5) 0 var(--sp2); }
 .verdict.no { font-weight: 400; }
@@ -219,12 +208,6 @@ sub, sup { font-size: .68em; line-height: 0; }
 .errs button[aria-pressed="true"] { background: var(--ink); color: var(--bone); }
 .errs .sl { color: var(--grey); font-weight: 200; }
 .errhint { font-size: 13px; color: var(--grey); min-height: 1.4em; margin: 0; }
-.reveal { display: block; font-family: var(--display); font-size: var(--t3); font-stretch: 92%; font-weight: 600; margin: var(--sp3) 0 var(--sp1); }
-.reveal::before { content: '+ '; color: var(--grey); font-weight: 400; }
-.reveal[aria-expanded="true"]::before { content: '− '; }
-.reveal:hover { text-decoration: underline; }
-.rv { margin: 0 0 var(--sp3); }
-.rv[hidden] { display: none; }
 
 /* ---- log (shared) */
 .lg { max-width: 1100px; }
@@ -244,7 +227,6 @@ sub, sup { font-size: .68em; line-height: 0; }
 .errsum button { font-weight: 600; text-decoration: underline; text-decoration-color: var(--hair); text-decoration-thickness: 2px; text-underline-offset: .14em; }
 .errsum button[aria-pressed="true"] { background: var(--ink); color: var(--bone); text-decoration: none; }
 
-
 @media (max-width: 760px) {
   :root { --gut: 16px; }
   body { overflow: auto; }
@@ -258,18 +240,14 @@ sub, sup { font-size: .68em; line-height: 0; }
   .start { font-size: var(--t4); }
   .nav { font-size: var(--t3); }
   .lg li { grid-template-columns: 44px minmax(0, 1fr) 70px; }
-  .lg li .cd, .lg li .src, .lg li .sec, .lg li .tm2 { display: none; }
-  .rx .mol { height: 110px; }
-  .rx .arrow { min-width: 120px; }
-  .rx .blank { width: 150px; height: 110px; }
+  .lg li .cd, .lg li .src, .lg li .sec { display: none; }
 }
 .mark { margin: 0; font-family: var(--display); font-size: var(--t4); font-weight: 800; font-stretch: 80%; line-height: 1.1; letter-spacing: -.01em; }
-.sent .w[data-act] { cursor: pointer; }
-.start[disabled] { cursor: not-allowed; }
 a.start { text-decoration: none; }
 .plan { margin: var(--sp3) 0 0; border-left: 3px solid var(--act); padding: 2px 0 2px var(--sp3); font-size: var(--t2); max-width: 80ch; }
 .plan span { color: var(--grey); font-size: 13px; }
-.pv { display: flex; flex-direction: column; } .pv .pbody { flex: 1 1 auto; }
+.pv { display: flex; flex-direction: column; height: 100%; }
+.pv .pbody { flex: 1 1 auto; }
 /* Round 7 Practise (home) */
 .ix { padding-top: var(--sp4); }
 .mods { margin: 0 0 var(--sp4); font-family: var(--display); font-size: var(--t6); line-height: 1; font-stretch: 84%; font-weight: 250; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .1em; }
@@ -310,7 +288,6 @@ a.start { text-decoration: none; }
 .sx .big { font-family: var(--display); font-size: var(--t5); font-stretch: 88%; font-weight: 300; line-height: 1.15; margin: 0 0 var(--sp3); }
 .sx .big b { font-weight: 800; }
 .sx .big .sm { font-family: var(--body); font-size: 13px; color: var(--grey); margin-left: var(--sp3); }
-.sm { font-size: 13px; color: var(--grey); }
 .warm { padding-bottom: var(--sp5); border-bottom: 2px solid var(--ink); }
 .meter { position: relative; height: 6px; background: color-mix(in srgb, var(--ink) 12%, transparent); max-width: 560px; }
 .meter i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
@@ -319,7 +296,7 @@ a.start { text-decoration: none; }
 .f .cd { margin: 0; font-family: var(--display); font-size: var(--t5); font-stretch: 84%; font-weight: 800; line-height: 1; }
 .f .cd .amp { font-weight: 200; color: var(--grey); padding: 0 .12em; }
 .f h3 { margin: 0; font-family: var(--display); font-size: var(--t4); font-stretch: 90%; font-weight: 600; line-height: 1.15; }
-.f h3 .ch { display: block; font-family: var(--body); font-size: 13px; font-weight: 400; color: var(--grey); margin-top: 2px; }
+.f h3 .chn { display: block; font-family: var(--body); font-size: 13px; font-weight: 400; color: var(--grey); margin-top: 2px; }
 .f .says { margin: var(--sp2) 0; max-width: 62ch; }
 .ev { display: flex; flex-wrap: wrap; gap: 4px var(--sp4); align-items: baseline; margin: var(--sp2) 0 0; }
 .evl { font-size: 13px; color: var(--grey); }
@@ -343,14 +320,12 @@ a.start { text-decoration: none; }
 .ruler .today { font-family: var(--mono); font-size: 11px; border-left: 2px solid var(--ink); padding-left: 4px; height: 42px; line-height: 1; }
 .ruler .mock { width: 0; height: 24px; border-left: 1px dashed var(--ink); }
 .ruler .as { height: 46px; border-left: 3px solid var(--ink); padding-left: 5px; font-family: var(--display); font-stretch: 90%; font-size: var(--t3); line-height: 1; transform: translateX(-1.5px); }
-.ru .cols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 var(--sp5); margin-top: var(--sp3); }
-.ru .col { min-width: 0; }
+.ru .cols { gap: 0 var(--sp5); margin-top: var(--sp3); }
 .chd { display: grid; margin: 0; padding: var(--sp2) 0; border-top: 3px solid var(--ink); gap: 2px; }
 .chd .an { font-family: var(--display); font-size: var(--t4); font-stretch: 86%; font-weight: 700; line-height: 1; }
 .chd .ad { font-family: var(--mono); font-size: var(--t1); color: var(--grey); }
 .chd .ab { font-size: 13px; color: var(--grey); }
 .chd .ab b { color: var(--ink); }
-.ru .col ol { list-style: none; margin: 0; padding: 0; }
 .row { display: grid; grid-template-columns: 2.8em minmax(0, 1fr) auto; column-gap: var(--sp2); padding: 5px 0 7px; border-bottom: 1px solid var(--hair); align-items: baseline; }
 .row .id { font-family: var(--mono); font-size: var(--t1); color: var(--grey); }
 .row .fg { font-style: normal; font-family: var(--display); font-weight: 800; color: var(--ink); margin-left: 3px; }
@@ -365,7 +340,7 @@ a.start { text-decoration: none; }
 .dets .st { font-family: var(--mono); font-size: 11px; color: var(--grey); }
 .dets li.on .st { color: var(--ink); font-weight: 600; }
 .dets li.off b { color: var(--grey); font-weight: 500; }
-.nav .fl { font-family: var(--mono); font-size: 10px; background: var(--ink); color: var(--bone); padding: 0 4px; margin-left: 3px; vertical-align: .5em; }
+.nav .badge { font-family: var(--mono); font-size: 10px; background: var(--ink); color: var(--bone); padding: 0 4px; margin-left: 3px; vertical-align: .5em; }
 @media (max-width: 1100px) { .f { grid-template-columns: 5em minmax(0, 1fr); } .f .act { grid-column: 2; } .ru .cols { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .f { grid-template-columns: minmax(0, 1fr); gap: var(--sp2); } .f .act { grid-column: 1; } }
 
@@ -412,10 +387,8 @@ body[data-embed] .stage, body[data-embed] .read, body[data-embed] .dock { displa
 .steps .lab { font-size: 13px; color: var(--grey); margin: 0; }
 .step { display: grid; grid-template-columns: minmax(0, 1fr) 9em auto; gap: var(--sp3); align-items: baseline; }
 .step input, .answer input { font-family: var(--mono); font-size: var(--t3); border: 0; border-bottom: 2px solid var(--ink); background: transparent; padding: 2px 4px; }
-.step input:focus { outline: none; border-bottom-color: var(--act); }
+.step input:focus, .answer input:focus { outline: none; border-bottom-color: var(--act); }
 .step .unit { font-size: 14px; }
-.ticket .note { flex: 1 1 100%; margin: -8px 0 0; font-size: 12px; color: var(--grey); }
-.ticket.wrap { flex-wrap: wrap; }
 .verdict .of { font-weight: 300; }
 .say { margin: var(--sp2) 0; max-width: 62ch; }
 .step-check { list-style: none; margin: var(--sp2) 0; padding: 0; font-size: 14px; }
@@ -436,7 +409,6 @@ body[data-embed] .stage, body[data-embed] .read, body[data-embed] .dock { displa
 .lognote { color: var(--act); font-size: 13px; min-height: 1.2em; margin: 0; }
 .read .ans { font-size: var(--t2); }
 .read .ans p { margin: 0 0 .5em; }
-.read .rv { border-left: 2px solid var(--hair); padding-left: var(--sp3); }
 .read .open-h { font-family: var(--display); font-size: var(--t3); font-stretch: 92%; font-weight: 700; margin: var(--sp4) 0 var(--sp1); }
 .summary { list-style: none; margin: var(--sp4) 0; padding: 0; border-top: 2px solid var(--ink); max-width: 900px; }
 .summary li { display: grid; grid-template-columns: 3em minmax(0, 1fr) 7em 8em; gap: var(--sp3); padding: 6px 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
@@ -524,7 +496,7 @@ a.mark { color: inherit; text-decoration: none; }
 .row a.nm:hover { text-decoration: underline; }
 .lg a.cd { color: var(--grey); text-decoration: none; }
 .lg li.tri .nm { color: var(--grey); font-weight: 400; }
-.read .ans, .read .rv { overflow-x: auto; overflow-y: hidden; }
+.read .ans { overflow-x: auto; overflow-y: hidden; }
 .read .katex-display { overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
 </style>
 </head>
@@ -1846,7 +1818,7 @@ const PAGES = ['practise', 'atlas', 'forms', 'stats', 'log'];
 function nav() {
   const cur = { session: 'practise', chunk: 'practise' }[ui.page] || ui.page;
   const n = findings().flags.length, un = store.unsaved();
-  top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a><p class="nav" role="navigation" aria-label="Pages">${PAGES.map((p, i) => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>${p}${p === 'stats' && n ? `<span class="fl" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
+  top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a><p class="nav" role="navigation" aria-label="Pages">${PAGES.map((p, i) => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>${p}${p === 'stats' && n ? `<span class="badge" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
     <span class="right">${un > 0 ? `<a class="unsaved" href="#/files">${plural(un, 'attempt')} not saved to a file</a>` : ''}<a href="#/lexicon"${cur === 'lexicon' ? ' aria-current="page"' : ''}>lexicon</a><a href="#/files"${cur === 'files' ? ' aria-current="page"' : ''}>files</a></span>`;
 }
 const noContent = () => {
@@ -2341,7 +2313,7 @@ function findingsHTML(F, p) {
   return `<section class="fl"><p class="big"><b>${F.flags.length}</b> pattern${F.flags.length > 1 ? 's' : ''} in ${F.total} attempts${dis}</p>
     <ol>${F.flags.map((f, i) => `<li class="f${i === 0 ? ' top' : ''}">
       <p class="cd">${f.chunks.map(k => esc(idOf(k))).join('<span class="amp">·</span>')}</p>
-      <div class="bd"><h3>${esc(f.name)}<span class="ch">${f.chunks.map(k => esc(nameOf(k))).join(' and ')}</span></h3>
+      <div class="bd"><h3>${esc(f.name)}<span class="chn">${f.chunks.map(k => esc(nameOf(k))).join(' and ')}</span></h3>
         <p class="says">${esc(f.says)}</p>
         <p class="ev">${f.evidence.map(([l, xs]) => `<span class="evl">${esc(l)}</span><span class="dots">${xs.map(a => `<span title="${when(a.t)}${a.note ? `: ${esc(a.note)}` : ''}${a.secs && f.kind === 'slow' ? `: ${a.secs} s` : ''}">${['confusion', 'habit', 'slow'].includes(f.kind) ? '×' : dot(a)}</span>`).join('')}</span>`).join('')}</p>
         ${f.kind === 'confusion' ? `<p class="sm">${f.evidence[0][1].map(a => `${when(a.t)}: ${esc(a.note)}`).join(' · ')}</p>` : ''}
