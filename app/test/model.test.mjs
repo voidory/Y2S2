@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { replay, view, rank } from '../src/model.js';
+import { replay, view, rank, reviewQueue, doneToday } from '../src/model.js';
 import { sessionPick } from '../src/plan.js';
 import { generate, GENS, markNumeric, sigFigs, fill, unfilled } from '../src/gen.js';
 import { mergePacks } from '../src/store.js';
@@ -77,6 +77,46 @@ test('generator physics spot checks', () => {
   assert.ok(Math.abs(y.ans - 90) < 1e-9);
   const a = GENS.revAdiabaticWork.solve({ n: 1, T1: 300, V1: 8, V2: 1 });
   assert.ok(Math.abs(a.T2 - 1200) < 1e-6); // (8)^(2/3) = 4
+});
+
+test('reviewQueue surfaces an overdue seen chunk and excludes today/never-seen/out-of-scope/no-items', () => {
+  const t0 = 1e12, now = t0 + 30 * DAY;
+  const attempts = [
+    A('CM2041/T1', t0, 1),            // overdue: last attempt 30 days ago, h0 = 2 -> due = 15
+    A('CM2041/T4', now - 0.2 * DAY, 1), // attempted today -> elapsed < 1 -> not due
+  ];
+  const q = reviewQueue(content, attempts, now, 'CM2041', 'all');
+  const keys = q.map(r => r.key);
+  assert.ok(keys.includes('CM2041/T1'), 'overdue seen chunk is in the queue');
+  assert.ok(!keys.includes('CM2041/T4'), 'a chunk attempted today is not due');
+  assert.ok(q.every(r => r.v.seen), 'never-seen chunks are excluded');
+  assert.ok(q.every(r => r.hasItems && !r.out), 'no-items and out-of-scope chunks are excluded');
+  // out of scope: a T chunk is excluded when the scope is the K area
+  assert.ok(!reviewQueue(content, attempts, now, 'CM2041', 'area:K').some(r => r.key === 'CM2041/T1'));
+  // doneToday mirrors the exclusion
+  assert.equal(doneToday(view(replay([A('CM2041/T4', now - 0.2 * DAY, 1)])['CM2041/T4'], now)), true);
+  assert.equal(doneToday(view(replay([A('CM2041/T1', t0, 1)])['CM2041/T1'], now)), false);
+});
+
+test('reviewQueue is invariant under attempt reordering and under merge-by-id (export/import)', () => {
+  const t0 = 1e12, now = t0 + 40 * DAY;
+  const attempts = [
+    A('CM2041/T1', t0 + 0 * DAY, 1),
+    A('CM2041/T1', t0 + 3 * DAY, 1),
+    A('CM2041/T4', t0 + 1 * DAY, 1),
+    A('CM2041/K3', t0 + 2 * DAY, 0),
+    A('CM2041/K3', t0 + 5 * DAY, 1),
+  ];
+  const base = reviewQueue(content, attempts, now, 'CM2041', 'all').map(r => r.key);
+  // shuffle: a reversed log must yield the same queue (view() is a pure function of timestamps)
+  const shuffled = reviewQueue(content, [...attempts].reverse(), now, 'CM2041', 'all').map(r => r.key);
+  assert.deepEqual(shuffled, base, 'order-independent');
+  // merge: concatenate the log with a second-device copy (same ids) as store.importProgress would, deduped by id
+  const dupMerged = [...attempts, ...attempts];
+  const byId = [...new Map(dupMerged.map(a => [a.id, a])).values()];
+  const merged = reviewQueue(content, byId, now, 'CM2041', 'all').map(r => r.key);
+  assert.deepEqual(merged, base, 'merge-by-id yields the same queue');
+  assert.ok(base.length >= 2, 'the fixture actually produces a queue');
 });
 
 test('sig figs and numeric marking', () => {

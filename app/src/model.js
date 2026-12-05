@@ -144,6 +144,26 @@ export function rank(content, attempts, now = Date.now(), moduleCode = null, sco
   return { list: out.sort((x, y) => y.p - x.p), state: st, slipGens };
 }
 
+// "Done today": the last mastery-moving attempt was under a day ago. elapsed = days since that attempt, so
+// elapsed < 1 means within the last 24h, matching how view()/home.js already say "today". Timezone-independent
+// (pure attempt-timestamp arithmetic). False for a never-seen chunk.
+export const doneToday = v => (v.seen && v.elapsed != null && v.elapsed < 1);
+
+// Chunks due for review now. Spacing is DERIVED from the memory half-life h, not stored as next-due dates:
+// a chunk is due once at least one half-life has passed since its last mastery-moving attempt (view().due = d/h >= 1).
+// Because view() depends only on the attempt timestamps, this queue is a pure function of the attempt log, so it is
+// identical under any ordering of the attempts and survives export/import merge-by-id (duplicate ids removed) and
+// attempts arriving from another device. No background timer is needed: the chunk simply resurfaces each day until a
+// spaced success grows h. Returns in-scope, seen, has-items rows with due >= 1, most overdue first (due desc, then
+// elapsed desc). Each row carries the rank() fields plus dueIn = (1 - due) * h days (<= 0 when overdue).
+export function reviewQueue(content, attempts, now = Date.now(), moduleCode = null, scope = 'all') {
+  const { list } = rank(content, attempts, now, moduleCode, scope);
+  return list
+    .filter(r => r.hasItems && !r.out && r.v.seen && r.v.due >= 1)
+    .map(r => ({ ...r, dueIn: (1 - r.v.due) * r.v.h }))
+    .sort((a, b) => b.v.due - a.v.due || b.v.elapsed - a.v.elapsed);
+}
+
 export const itemGens = content => Object.fromEntries(content.items.filter(i => i.gen).map(i => [i.id, i.gen]));
 
 export function targetSecs(marks) { return Math.round(marks * PARAMS.secsPerMark); }

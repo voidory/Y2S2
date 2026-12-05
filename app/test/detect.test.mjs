@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { detect } from '../src/detect.js';
 import { fixSpec, fixOf, sessionPick, triageStems, neighbours } from '../src/plan.js';
+import { rank } from '../src/model.js';
 import { mergePacks } from '../src/store.js';
 
 const content = mergePacks(['cm2041', 'cm2031'].map(n => JSON.parse(readFileSync(new URL(`../content/${n}.json`, import.meta.url)))));
@@ -79,6 +80,37 @@ test('every fix sets up a session the content can fill', () => {
     if (fl.kind === 'slow') assert.ok(ss.picks.every(x => x.stage === 3));
     if (fl.sub === 'solve') assert.deepEqual(ss.picks.map(x => x.stage), [0, 0, 1, 1, 1]);
   }
+});
+
+test('the decay fix tags a review session and still yields exactly one pick', () => {
+  const spec = fixSpec({ kind: 'decay', chunks: ['CM2041/K1'], key: 'decay' }, content);
+  assert.equal(spec.n, 1);
+  assert.equal(spec.review, true);
+  const ss = { picks: [], skipped: new Set() };
+  let p, picks = 0;
+  while ((p = sessionPick(content, [], spec, ss, NOW))) { ss.picks.push({ key: p.key, item: p.item.id }); picks++; }
+  assert.equal(picks, 1, 'decay runs one question now');
+});
+
+test('same-day guard: the scheduler avoids a today-chunk when another is free, but a fix/manual choice overrides it', () => {
+  // K1 fails several times TODAY (big mastery gap, elapsed < 1) so it ranks first by raw priority, while the other
+  // K chunks were answered right a few days ago. Without the guard the scheduler would hand K1 again the same day.
+  const attempts = [];
+  for (const k of ['K2', 'K3', 'K4', 'K5', 'K6']) for (let i = 0; i < 4; i++) attempts.push(at(`CM2041/${k}`, NOW - (3 - i * 0.5) * DAY, { score: 1 }));
+  for (let i = 0; i < 4; i++) attempts.push(at('CM2041/K1', NOW - (0.5 - i * 0.1) * DAY, { score: 0 }));
+  // Sanity: raw rank really does put the today chunk first, so the guard is what moves it.
+  const rawTop = rank(content, attempts, NOW, 'CM2041', 'area:K').list.filter(r => r.hasItems && !r.out)[0];
+  assert.equal(rawTop.key, 'CM2041/K1', 'the today chunk ranks first by raw priority');
+  assert.ok(rawTop.v.elapsed < 1, 'and it was attempted today');
+  // scheduler/scope-driven path (no explicit chunks/seq): the guard must send it to another in-scope chunk
+  const sched = sessionPick(content, attempts, { mode: 'solve', code: 'CM2041', scope: 'area:K' }, { picks: [] }, NOW);
+  assert.notEqual(sched.key, 'CM2041/K1', 'guard de-prioritises the chunk done today while another is available');
+  // explicit chunks of only the today chunk: the user chose it, guard does NOT apply — the pick still comes back
+  const onlyToday = sessionPick(content, attempts, { mode: 'solve', code: 'CM2041', chunks: ['CM2041/K1'] }, { picks: [] }, NOW);
+  assert.equal(onlyToday.key, 'CM2041/K1', 'an explicit chunk choice overrides the guard');
+  // fix spec (seq) of the today chunk: hard override, a pick comes back
+  const fix = sessionPick(content, attempts, { mode: 'solve', code: 'CM2041', seq: ['CM2041/K1'], n: 1 }, { picks: [] }, NOW);
+  assert.equal(fix.key, 'CM2041/K1', 'a fix sequence overrides the guard');
 });
 
 test('sessions: scope, order, interleaving and length', () => {
