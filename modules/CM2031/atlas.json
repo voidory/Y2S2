@@ -979,8 +979,8 @@
    "source": "n",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "NaN3 labelled nucleophile; SN2 drawn",
+   "ssBasis": "notes: T1A p2, p35",
    "reagentClass": "nucleophile",
    "reagentRule": "'NaN3' in exReagent",
    "motif": null,
@@ -1005,11 +1005,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T1A p2, p35",
+   "filingBasis": "notes"
   },
   {
    "id": "sn2-cyanide",
@@ -1035,8 +1033,8 @@
    "source": "C",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "KCN labelled SN2",
+   "ssBasis": "notes: Q1 p42; T2A p12",
    "reagentClass": "nucleophile",
    "reagentRule": "'NaCN' in exReagent",
    "motif": "nitrileC",
@@ -1066,11 +1064,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q1 p42; T2A p12",
+   "filingBasis": "notes",
    "motifCandidate": "nitrileC"
   },
   {
@@ -1095,10 +1092,10 @@
    "cc": false,
    "ccBroken": false,
    "source": "n",
-   "sink": "LG",
+   "sink": "COLG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "Ito calls the O→S step \"acyl substitution\" (TsCl is the electrophile); filed with CO–LG, not C–LG",
+   "ssBasis": "notes: T1A p27",
    "reagentClass": "electrophile",
    "reagentRule": "'TsCl' in exReagent",
    "motif": null,
@@ -1123,13 +1120,12 @@
    "ccHeuristic": true,
    "ccMapped": false,
    "flags": [
+    "source/sink: notes (T1A p27) give n→COLG; was n→LG (Table seed (entry))",
     "cc override (not formed): The tosyl group's aryl and methyl carbons come in with TsCl, which is not drawn as a reactant, so the product's largest carbon component grows without any C–C bond being made. The atom map agrees (no new C–C)."
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T1A p27",
+   "filingBasis": "notes"
   },
   {
    "id": "mitsunobu",
@@ -1157,8 +1153,8 @@
    "source": "n",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "The carboxylate attacks the carbon of the activated (O–P⁺) alcohol.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Step 3 SN2: carboxylate attacks C–O–P⁺",
+   "ssBasis": "notes: T1A p33",
    "reagentClass": "other",
    "reagentRule": "override: PPh3/DEAD is a redox pair that activates the OH; none of the classes fits.",
    "motif": null,
@@ -1189,11 +1185,9 @@
     "cat: derived from family (Nu → sp³ C–LG), not filed in round 2",
     "axis: from → to moves +2 on the oxidation axis but dOx (per carbon) is +0"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T1A p33",
+   "filingBasis": "notes"
   },
   {
    "id": "pbr3",
@@ -1219,8 +1213,8 @@
    "source": "n",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "Filed like tosylation: O attacks P first, then Br⁻ does the SN2 (inversion).",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Step 1 O attacks P; step 2 Br⁻ SN2 at C (filed by the C step)",
+   "ssBasis": "notes: T1A p31",
    "reagentClass": "electrophile",
    "reagentRule": "'PBr3' in exReagent",
    "motif": null,
@@ -1247,11 +1241,9 @@
    "flags": [
     "cat: derived from family (Nu → sp³ C–LG), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T1A p31",
+   "filingBasis": "notes"
   },
   {
    "id": "socl2-sni",
@@ -1277,8 +1269,8 @@
    "source": "n",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "Step 1 \"acyl substitution\" at S; step 2 SNi: Cl delivered to C, C–O breaks",
+   "ssBasis": "notes: T1A p30",
    "reagentClass": "electrophile",
    "reagentRule": "'SOCl2' in exReagent",
    "motif": null,
@@ -1305,11 +1297,9 @@
    "flags": [
     "cat: derived from family (SOCl₂ and SNi), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T1A p30",
+   "filingBasis": "notes"
   },
   {
    "id": "socl2-allylic",
@@ -1335,8 +1325,8 @@
    "source": "n",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "As socl2-sni",
+   "ssBasis": "notes: T1A p29-30",
    "reagentClass": "electrophile",
    "reagentRule": "'SOCl2' in exReagent",
    "motif": null,
@@ -1363,11 +1353,9 @@
    "flags": [
     "cat: derived from family (SOCl₂ and SNi), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T1A p29-30",
+   "filingBasis": "notes"
   },
   {
    "id": "sn1",
@@ -1393,8 +1381,8 @@
    "source": "n",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "Ionisation first; then the nucleophile adds (filed by the bond made)",
+   "ssBasis": "notes: T1A p38, p45",
    "reagentClass": "nucleophile",
    "reagentRule": "'H2O' in exReagent",
    "motif": null,
@@ -1421,11 +1409,9 @@
    "flags": [
     "cat: derived from family (SN1), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T1A p38, p45",
+   "filingBasis": "notes"
   },
   {
    "id": "e2-zaitsev-hofmann",
@@ -1451,8 +1437,8 @@
    "source": "n",
    "sink": "H",
    "sink2": "LG",
-   "ssNote": "The seed spans two sinks (H and LG); the first is used.",
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "Base (MeO⁻) takes the β-H while I⁻ leaves; both alkenes drawn; t-BuO⁻ is \"strongly basic, hindered\"",
+   "ssBasis": "notes: T1A p16-17",
    "reagentClass": "base",
    "reagentRule": "'t-BuOK' in exReagent",
    "motif": null,
@@ -1477,11 +1463,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T1A p16-17",
+   "filingBasis": "notes"
   },
   {
    "id": "e2-antiperiplanar",
@@ -1507,8 +1491,8 @@
    "source": "n",
    "sink": "H",
    "sink2": "LG",
-   "ssNote": "The seed spans two sinks (H and LG); the first is used.",
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "E2 arrows: base to β-H, C–H to C=C, C–X breaks",
+   "ssBasis": "notes: T1A p15, p17",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
    "motif": null,
@@ -1533,11 +1517,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T1A p15, p17",
+   "filingBasis": "notes"
   },
   {
    "id": "e1-dehydration",
@@ -1563,8 +1545,8 @@
    "source": "n",
    "sink": "H",
    "sink2": "LG",
-   "ssNote": "The seed spans two sinks (H and LG); the first is used.",
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "E1: protonate OH, lose water, then a base takes the β-H; filed as E2 is (H⁺ sink)",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "acid",
    "reagentRule": "'H2SO4' in exReagent",
    "motif": null,
@@ -1589,11 +1571,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook"
   },
   {
    "id": "n-alkylation",
@@ -1621,10 +1601,10 @@
    "source": "n",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
-   "reagentClass": "base",
-   "reagentRule": "'base' in exReagent",
+   "ssNote": "The amine's N lone pair attacks C–I (was filed reagent class \"base\")",
+   "ssBasis": "notes: T1A p23",
+   "reagentClass": "nucleophile",
+   "reagentRule": "notes (T1A p23); keyword rule gave base",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
@@ -1654,11 +1634,9 @@
     "from: nothing lost from the substrate; its groups at the change are listed",
     "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T1A p23",
+   "filingBasis": "notes"
   },
   {
    "id": "sn2-chemoselectivity",
@@ -1684,8 +1662,8 @@
    "source": "C",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "Cyanide is the nucleophile.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Allylic C–X reacts first (p12 rates; p14 past CA1 item with NaN3, 1 equiv)",
+   "ssBasis": "notes: T1A p12, p14",
    "reagentClass": "nucleophile",
    "reagentRule": "'NaCN' in exReagent",
    "motif": "nitrileC",
@@ -1716,11 +1694,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "T1A p12, p14",
+   "filingBasis": "notes",
    "motifCandidate": "nitrileC"
   },
   {
@@ -1743,10 +1720,10 @@
    "source": "n",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
-   "reagentClass": "other",
-   "reagentRule": "no keyword matched",
+   "ssNote": "SN2 on a ring (axial approach); T1A pages on SN2 apply, no ring example found",
+   "ssBasis": "textbook (notes: notes silent)",
+   "reagentClass": "nucleophile",
+   "reagentRule": "notes (notes silent); keyword rule gave other",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
@@ -1767,11 +1744,9 @@
     "cat: derived from family (Nu → sp³ C–LG), not filed in round 2",
     "explain-type: no example reaction; from/to, dOx, cc and motif left empty"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook"
   },
   {
    "id": "tosylate-sn2",
@@ -1794,17 +1769,20 @@
    "dOx": 0,
    "cc": false,
    "ccBroken": false,
-   "source": null,
-   "sink": null,
+   "source": "n",
+   "sink": "LG",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "NaN3 on R–OTs in the summary chart",
+   "ssBasis": "notes: T2A p12",
    "reagentClass": "nucleophile",
    "reagentRule": "'NaN3' in exReagent",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-tosylate-sn2-p",
+    "lx-tosylate-sn2-r"
+   ],
    "ex": "C[C@@H](OS(=O)(=O)c1ccc(C)cc1)CC>>C[C@H](N=[N+]=[N-])CC",
    "exReagent": "NaN3, DMF",
    "reactants": [
@@ -1820,13 +1798,12 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Nu → sp³ C–LG), not filed in round 2"
+    "cat: derived from family (Nu → sp³ C–LG), not filed in round 2",
+    "source/sink: notes (T2A p12) give n→LG; was None→None (Table seed (detached))"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T2A p12",
+   "filingBasis": "notes"
   },
   {
    "id": "azide-reduction",
@@ -1852,14 +1829,17 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
-   "reagentClass": "acid",
-   "reagentRule": "'HCl' in exReagent",
+   "ssNote": "Zn/HCl in the chart; no mechanism shown (redox)",
+   "ssBasis": "notes: T2A p12",
+   "reagentClass": "dissolving",
+   "reagentRule": "notes (T2A p12); keyword rule gave acid",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-azide-reduction-p",
+    "lx-azide-reduction-r"
+   ],
    "ex": "[N-]=[N+]=NCCc1ccccc1>>NCCc1ccccc1",
    "exReagent": "Zn, HCl",
    "reactants": [
@@ -1877,11 +1857,9 @@
    "flags": [
     "cat: derived from family (Reduction (H₂, metal)), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T2A p12",
+   "filingBasis": "notes"
   },
   {
    "id": "acyl-chloride-amide",
@@ -1906,17 +1884,20 @@
    "dOx": 0,
    "cc": false,
    "ccBroken": false,
-   "source": null,
-   "sink": null,
+   "source": "n",
+   "sink": "COLG",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
-   "reagentClass": "other",
-   "reagentRule": "no keyword matched",
+   "ssNote": "By analogy with Q9 p37 (alcohol on an acid chloride)",
+   "ssBasis": "textbook (notes: T2A p12)",
+   "reagentClass": "nucleophile",
+   "reagentRule": "notes (T2A p12); keyword rule gave other",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-acyl-chloride-amide-p",
+    "lx-acyl-chloride-amide-r"
+   ],
    "ex": "ClC(=O)c1ccccc1.CNC>>CN(C)C(=O)c1ccccc1",
    "exReagent": "Me2NH",
    "reactants": [
@@ -1935,13 +1916,12 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Nu → C=O), not filed in round 2"
+    "cat: derived from family (Nu → C=O), not filed in round 2",
+    "source/sink: notes (T2A p12) give n→COLG; was None→None (Table seed (detached))"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T2A p12",
+   "filingBasis": "textbook"
   },
   {
    "id": "acetylide-formation",
@@ -1967,8 +1947,8 @@
    "source": "n",
    "sink": "H",
    "sink2": null,
-   "ssNote": "NH₂⁻ takes the alkyne's H.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "T25 p17 shows the equilibrium and pKa values (25 vs 36), no arrows",
+   "ssBasis": "textbook (notes: T25 p19)",
    "reagentClass": "base",
    "reagentRule": "'NaNH2' in exReagent",
    "motif": null,
@@ -1998,11 +1978,9 @@
     "from: nothing lost from the substrate; its groups at the change are listed",
     "axis: from → to moves -2 on the oxidation axis but dOx (per carbon) is +0"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T25 p19",
+   "filingBasis": "textbook"
   },
   {
    "id": "acetylide-alkylation",
@@ -2030,8 +2008,8 @@
    "source": "C",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Arrow from the acetylide C to C–X; \"react as nucleophiles as well as bases\"",
+   "ssBasis": "notes: T25 p19",
    "reagentClass": "base",
    "reagentRule": "'NaNH2' in exReagent",
    "motif": "alkyneC",
@@ -2067,11 +2045,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "T25 p19",
+   "filingBasis": "notes",
    "motifCandidate": "alkyneC"
   },
   {
@@ -2100,8 +2077,8 @@
    "source": "C",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "As a Grignard adds to C=O (Q1 p39)",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "base",
    "reagentRule": "'NaNH2' in exReagent",
    "motif": "alcohol11",
@@ -2136,11 +2113,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook",
    "motifCandidate": "alcohol11"
   },
   {
@@ -2167,8 +2143,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Syn addition of H2; no arrows",
+   "ssBasis": "notes: T25 p14",
    "reagentClass": "h2metal",
    "reagentRule": "'H2, Lindlar' in exReagent",
    "motif": null,
@@ -2193,11 +2169,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T25 p14",
+   "filingBasis": "notes"
   },
   {
    "id": "dissolving-metal-alkyne",
@@ -2223,8 +2197,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Electron transfer from Na, protonation from EtOH",
+   "ssBasis": "notes: T5A p37",
    "reagentClass": "dissolving",
    "reagentRule": "'Na, NH3' in exReagent",
    "motif": null,
@@ -2251,11 +2225,9 @@
    "flags": [
     "cat: derived from family (Reduction (H₂, metal)), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p37",
+   "filingBasis": "notes"
   },
   {
    "id": "alkyne-hydration",
@@ -2281,8 +2253,8 @@
    "source": "pi",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "Hg(II) catalysed; enol then tautomerisation",
+   "ssBasis": "notes: T25 p10",
    "reagentClass": "electrophile",
    "reagentRule": "'HgSO4' in exReagent",
    "motif": null,
@@ -2307,11 +2279,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T25 p10",
+   "filingBasis": "notes"
   },
   {
    "id": "alkyne-hydroboration",
@@ -2337,10 +2307,10 @@
    "source": "pi",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
-   "reagentClass": "hydride",
-   "reagentRule": "'9-BBN' in exReagent",
+   "ssNote": "Ito uses BH3 (enol, then ketone); B is drawn as the δ+ electrophile the π bond attacks",
+   "ssBasis": "notes: T25 p12; T4A p6",
+   "reagentClass": "electrophile",
+   "reagentRule": "notes (T25 p12; T4A p6); keyword rule gave hydride",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
@@ -2365,11 +2335,9 @@
    "flags": [
     "dOx 0 at carbon with a redox reagent (hydride): the change is at a heteroatom, or carbon levels cancel"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T25 p12; T4A p6",
+   "filingBasis": "notes"
   },
   {
    "id": "sear-directing",
@@ -2395,8 +2363,8 @@
    "source": "ar",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "Generic E⁺ scheme",
+   "ssBasis": "notes: T3A p11, p22",
    "reagentClass": "electrophile",
    "reagentRule": "'Br2' in exReagent",
    "motif": null,
@@ -2423,11 +2391,9 @@
    "flags": [
     "from: nothing lost from the substrate; its groups at the change are listed"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T3A p11, p22",
+   "filingBasis": "notes"
   },
   {
    "id": "nitration",
@@ -2453,8 +2419,8 @@
    "source": "ar",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "Arene π attacks NO2⁺",
+   "ssBasis": "notes: T3A p10",
    "reagentClass": "electrophile",
    "reagentRule": "'HNO3' in exReagent",
    "motif": null,
@@ -2481,11 +2447,9 @@
    "flags": [
     "from: nothing lost from the substrate; its groups at the change are listed"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T3A p10",
+   "filingBasis": "notes"
   },
   {
    "id": "halogenation-arene",
@@ -2511,8 +2475,8 @@
    "source": "ar",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "SEAr with Br⁺ from Br2/FeBr3; T3A p10-11 show the generic E⁺ scheme",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "electrophile",
    "reagentRule": "'Br2' in exReagent",
    "motif": null,
@@ -2539,11 +2503,9 @@
    "flags": [
     "from: nothing lost from the substrate; its groups at the change are listed"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook"
   },
   {
    "id": "fc-alkylation",
@@ -2571,8 +2533,8 @@
    "source": "ar",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "SEAr; T3A p10 lists alkylation without arrows",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "electrophile",
    "reagentRule": "'AlCl3' in exReagent",
    "motif": "arylC",
@@ -2608,11 +2570,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook",
    "motifCandidate": "arylC"
   },
   {
@@ -2641,8 +2602,8 @@
    "source": "ar",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "SEAr; T3A p10 lists acylation without arrows",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "electrophile",
    "reagentRule": "'AlCl3' in exReagent",
    "motif": "ketoneacyl",
@@ -2678,11 +2639,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook",
    "motifCandidate": "ketoneacyl"
   },
   {
@@ -2709,8 +2669,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "KMnO4 side-chain oxidation; T2A p8 chart shows it without a mechanism",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "oxidant",
    "reagentRule": "'KMnO4' in exReagent",
    "motif": null,
@@ -2737,11 +2697,9 @@
    "flags": [
     "from: nothing lost from the substrate; a C–H bond reacts, so C–H"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook"
   },
   {
    "id": "diazotisation",
@@ -2766,11 +2724,11 @@
    "dOx": 0,
    "cc": false,
    "ccBroken": false,
-   "source": null,
-   "sink": null,
+   "source": "n",
+   "sink": "E",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "The amine N lone pair attacks N=O⁺ (nitrosonium); was filed outside the grid",
+   "ssBasis": "notes: T3A p13",
    "reagentClass": "electrophile",
    "reagentRule": "'NaNO2' in exReagent",
    "motif": null,
@@ -2794,12 +2752,12 @@
    "oxShift": 0,
    "ccHeuristic": false,
    "ccMapped": false,
-   "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "flags": [
+    "source/sink: notes (T3A p13) give n→E; was None→None (Table seed (detached))"
+   ],
+   "provisional": [],
+   "notesRef": "T3A p13",
+   "filingBasis": "notes"
   },
   {
    "id": "sandmeyer",
@@ -2825,8 +2783,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Notes: \"Mechanisms Not Tested\" for diazonium reactions",
+   "ssBasis": "notes: T3A p14",
    "reagentClass": "nucleophile",
    "reagentRule": "'CuCN' in exReagent",
    "motif": "nitrileC",
@@ -2857,11 +2815,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "T3A p14",
+   "filingBasis": "notes",
    "motifCandidate": "nitrileC"
   },
   {
@@ -2890,8 +2847,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "\"Mechanisms Not Tested\"",
+   "ssBasis": "notes: T3A p14",
    "reagentClass": "acid",
    "reagentRule": "'HBF4' in exReagent",
    "motif": null,
@@ -2916,11 +2873,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T3A p14",
+   "filingBasis": "notes"
   },
   {
    "id": "diazonium-other",
@@ -2946,8 +2901,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "\"Mechanisms Not Tested\"",
+   "ssBasis": "notes: T3A p14",
    "reagentClass": "nucleophile",
    "reagentRule": "'KI' in exReagent",
    "motif": null,
@@ -2974,11 +2929,9 @@
    "flags": [
     "cat: derived from family (Diazonium salts), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T3A p14",
+   "filingBasis": "notes"
   },
   {
    "id": "azo-coupling",
@@ -3004,10 +2957,10 @@
    "source": "ar",
    "sink": "E",
    "sink2": null,
-   "ssNote": "The diazonium ion is the E⁺.",
-   "ssBasis": "Claude (atlas)",
-   "reagentClass": "other",
-   "reagentRule": "no keyword matched",
+   "ssNote": "The diazonium ion is the E⁺ (class was \"other\")",
+   "ssBasis": "textbook (notes: notes silent)",
+   "reagentClass": "electrophile",
+   "reagentRule": "notes (notes silent); keyword rule gave other",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
@@ -3036,11 +2989,9 @@
     "cat: derived from family (E⁺ → arene (SEAr)), not filed in round 2",
     "axis: from → to moves +0 on the oxidation axis but dOx (per carbon) is +1"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook"
   },
   {
    "id": "snar",
@@ -3066,10 +3017,10 @@
    "source": "n",
    "sink": "ARLG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
-   "reagentClass": "base",
-   "reagentRule": "'NaOMe' in exReagent",
+   "ssNote": "\"Nucleophile: heteroatom nucleophiles\"; addition–elimination (rc was base)",
+   "ssBasis": "notes: T3A p18, p22",
+   "reagentClass": "nucleophile",
+   "reagentRule": "notes (T3A p18, p22); keyword rule gave base",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
@@ -3094,11 +3045,9 @@
    "flags": [
     "cat: derived from family (SNAr), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T3A p18, p22",
+   "filingBasis": "notes"
   },
   {
    "id": "smiles-rearrangement",
@@ -3124,8 +3073,8 @@
    "source": "n",
    "sink": "ARLG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Intramolecular SNAr (T3A p18-19 for SNAr)",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "base",
    "reagentRule": "'base' in exReagent",
    "motif": null,
@@ -3152,11 +3101,9 @@
    "flags": [
     "cat: derived from family (SNAr), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook"
   },
   {
    "id": "benzyne",
@@ -3164,7 +3111,7 @@
    "family": "Nu → arene",
    "fam": "bz",
    "skill": "org.benzyne",
-   "cat": "out",
+   "cat": "sigma",
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I8",
@@ -3179,11 +3126,11 @@
    "dOx": 0,
    "cc": false,
    "ccBroken": false,
-   "source": null,
-   "sink": null,
-   "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "source": "n",
+   "sink": "H",
+   "sink2": "LG",
+   "ssNote": "First arrow: NH2⁻ takes the H ortho to Cl as Cl leaves; then NH2⁻ adds to benzyne; was filed outside the grid; filed as E2 is (H⁺ with C–LG as second sink)",
+   "ssBasis": "notes: T3A p15",
    "reagentClass": "base",
    "reagentRule": "'NaNH2' in exReagent",
    "motif": null,
@@ -3208,13 +3155,13 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Benzyne), not filed in round 2"
+    "cat: derived from family (Benzyne), not filed in round 2",
+    "source/sink: notes (T3A p15) give n→H; was None→None (Table seed (detached))",
+    "cat: out → sigma, set with the notes filing"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T3A p15",
+   "filingBasis": "notes"
   },
   {
    "id": "aromaticity",
@@ -3236,8 +3183,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Criteria (cyclic, conjugated, planar, 4n+2) and quiz; no reaction",
+   "ssBasis": "notes: T3A p4-9",
    "reagentClass": "other",
    "reagentRule": "no keyword matched",
    "motif": null,
@@ -3260,11 +3207,9 @@
     "cat: derived from family (Aromaticity), not filed in round 2",
     "explain-type: no example reaction; from/to, dOx, cc and motif left empty"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T3A p4-9",
+   "filingBasis": "notes"
   },
   {
    "id": "heteroaromatic-basicity",
@@ -3286,8 +3231,8 @@
    "source": "n",
    "sink": "H",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Pyridine's sp2 lone pair takes H⁺ (HCl); pyrrole's lone pair is in the ring and does not",
+   "ssBasis": "notes: T3A p5-6",
    "reagentClass": "other",
    "reagentRule": "no keyword matched",
    "motif": null,
@@ -3310,11 +3255,9 @@
     "cat: derived from family (Acidity, basicity, nucleophilicity), not filed in round 2",
     "explain-type: no example reaction; from/to, dOx, cc and motif left empty"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T3A p5-6",
+   "filingBasis": "notes"
   },
   {
    "id": "bromohydrin",
@@ -3341,8 +3284,8 @@
    "source": "pi",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "Br2 (bromonium), then water opens it",
+   "ssBasis": "notes: T4A p4",
    "reagentClass": "electrophile",
    "reagentRule": "'NBS' in exReagent",
    "motif": null,
@@ -3367,11 +3310,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T4A p4",
+   "filingBasis": "notes"
   },
   {
    "id": "halolactonisation",
@@ -3399,8 +3340,8 @@
    "source": "pi",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Drawn for I2 with an internal OH (halonium, then the O closes the ring); the lactone version is the same pattern",
+   "ssBasis": "notes: T4A p4",
    "reagentClass": "electrophile",
    "reagentRule": "'Br2' in exReagent",
    "motif": null,
@@ -3428,11 +3369,9 @@
     "cat: derived from family (E⁺ → π), not filed in round 2",
     "axis: from → to moves +0 on the oxidation axis but dOx (per carbon) is +1"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T4A p4",
+   "filingBasis": "notes"
   },
   {
    "id": "oxymercuration",
@@ -3458,8 +3397,8 @@
    "source": "pi",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Mercurinium ion, water opens it, NaBH4 removes Hg",
+   "ssBasis": "notes: T25 p10",
    "reagentClass": "electrophile",
    "reagentRule": "'Hg(OAc)2' in exReagent",
    "motif": null,
@@ -3486,11 +3425,9 @@
    "flags": [
     "cat: derived from family (E⁺ → π), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T25 p10",
+   "filingBasis": "notes"
   },
   {
    "id": "hydroboration",
@@ -3516,10 +3453,10 @@
    "source": "pi",
    "sink": "E",
    "sink2": null,
-   "ssNote": "Borane is the electrophile.",
-   "ssBasis": "Claude (atlas)",
-   "reagentClass": "hydride",
-   "reagentRule": "'BH3' in exReagent",
+   "ssNote": "π bond attacks the empty p orbital of B (δ+); the class is electrophile here, hydride only towards C=O",
+   "ssBasis": "notes: T4A p6",
+   "reagentClass": "electrophile",
+   "reagentRule": "notes (T4A p6); keyword rule gave hydride",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
@@ -3545,11 +3482,9 @@
     "cat: derived from family (E⁺ → π), not filed in round 2",
     "dOx 0 at carbon with a redox reagent (hydride): the change is at a heteroatom, or carbon levels cancel"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T4A p6",
+   "filingBasis": "notes"
   },
   {
    "id": "hx-addition",
@@ -3575,8 +3510,8 @@
    "source": "pi",
    "sink": "H",
    "sink2": null,
-   "ssNote": "H⁺ is the electrophile: filed under H⁺, not E⁺.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Alkene is protonated first (acid-catalysed hydration drawn as for HBr)",
+   "ssBasis": "notes: T4A p5",
    "reagentClass": "electrophile",
    "reagentRule": "'HBr' in exReagent",
    "motif": null,
@@ -3603,11 +3538,9 @@
    "flags": [
     "cat: derived from family (E⁺ → π), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T4A p5",
+   "filingBasis": "notes"
   },
   {
    "id": "epoxidation",
@@ -3633,8 +3566,8 @@
    "source": "pi",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "Alkene attacks the peracid O; concerted",
+   "ssBasis": "notes: T4A p8",
    "reagentClass": "oxidant",
    "reagentRule": "'mCPBA' in exReagent",
    "motif": "dioxy12",
@@ -3664,11 +3597,10 @@
     "cat: derived from family (Epoxidation), not filed in round 2"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "T4A p8",
+   "filingBasis": "notes",
    "motifCandidate": "dioxy12"
   },
   {
@@ -3695,8 +3627,8 @@
    "source": "pi",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "As epoxidation, directed by H-bonding",
+   "ssBasis": "notes: T4A p9",
    "reagentClass": "oxidant",
    "reagentRule": "'mCPBA' in exReagent",
    "motif": "dioxy12",
@@ -3726,11 +3658,10 @@
     "cat: derived from family (Epoxidation), not filed in round 2"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "T4A p9",
+   "filingBasis": "notes",
    "motifCandidate": "dioxy12"
   },
   {
@@ -3758,8 +3689,8 @@
    "source": "C",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "Its example uses CN⁻, a carbon nucleophile; the family placement (n) is overridden.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Nu attacks the epoxide C (the example's CN⁻ is a C nucleophile)",
+   "ssBasis": "notes: T4A p7",
    "reagentClass": "nucleophile",
    "reagentRule": "'NaCN' in exReagent",
    "motif": "alcohol12",
@@ -3791,11 +3722,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "T4A p7",
+   "filingBasis": "notes",
    "motifCandidate": "alcohol12"
   },
   {
@@ -3823,8 +3753,8 @@
    "source": "n",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "Protonate O, then the Nu attacks C",
+   "ssBasis": "notes: T4A p7",
    "reagentClass": "acid",
    "reagentRule": "'H2SO4' in exReagent",
    "motif": "dioxy12",
@@ -3855,11 +3785,10 @@
     "motif note: The product was already 1,2-dioxygenated (as the epoxide); the reaction adds a new C–O bond, which is what the check sees."
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "T4A p7",
+   "filingBasis": "notes",
    "motifCandidate": "dioxy12"
   },
   {
@@ -3888,8 +3817,8 @@
    "source": "C",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "RMgBr is a carbon nucleophile; the family placement (n) is overridden.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Retrosynthesis: 2° alcohol ⇒ PhMgBr + epoxide (no arrows; the C–O bond breaks)",
+   "ssBasis": "notes: Q2 p9",
    "reagentClass": "organometallic",
    "reagentRule": "'MgBr' in exReagent",
    "motif": "alcohol12",
@@ -3924,11 +3853,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q2 p9",
+   "filingBasis": "notes",
    "motifCandidate": "alcohol12"
   },
   {
@@ -3955,8 +3883,8 @@
    "source": "pi",
    "sink": "E",
    "sink2": null,
-   "ssNote": "First step (epoxidation).",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "First step is epoxidation, then opening",
+   "ssBasis": "notes: T4A p7-8",
    "reagentClass": "oxidant",
    "reagentRule": "'mCPBA' in exReagent",
    "motif": "dioxy12",
@@ -3986,11 +3914,10 @@
     "cat: derived from family (E⁺ → π), not filed in round 2"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "T4A p7-8",
+   "filingBasis": "notes",
    "motifCandidate": "dioxy12"
   },
   {
@@ -4013,8 +3940,8 @@
    "source": "Hm",
    "sink": "CO",
    "sink2": null,
-   "ssNote": "The seed files this explain entry under C=O and C=O+LG with no source.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "The lecturer's reactivity table (LiAlH4, NaBH4, NaBH3CN, DIBAL, BH3 × imine…acid)",
+   "ssBasis": "notes: T5A p10, p15, p17",
    "reagentClass": "other",
    "reagentRule": "no keyword matched",
    "motif": null,
@@ -4037,11 +3964,9 @@
     "cat: derived from family (Carbonyl reactivity), not filed in round 2",
     "explain-type: no example reaction; from/to, dOx, cc and motif left empty"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p10, p15, p17",
+   "filingBasis": "notes"
   },
   {
    "id": "nabh4",
@@ -4070,8 +3995,8 @@
    "source": "Hm",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "H from B to the C=O carbon (four-centred), then H⁺ work-up",
+   "ssBasis": "notes: T5A p11",
    "reagentClass": "hydride",
    "reagentRule": "'NaBH4' in exReagent",
    "motif": null,
@@ -4098,11 +4023,9 @@
    "flags": [
     "axis: from → to moves -2 on the oxidation axis but dOx (per carbon) is -1"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p11",
+   "filingBasis": "notes"
   },
   {
    "id": "lialh4",
@@ -4130,8 +4053,8 @@
    "source": "Hm",
    "sink": "COLG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "Same hydride arrow (drawn on a ketone); p12 reduces the ester",
+   "ssBasis": "notes: T5A p11-12",
    "reagentClass": "hydride",
    "reagentRule": "'LiAlH4' in exReagent",
    "motif": null,
@@ -4156,11 +4079,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p11-12",
+   "filingBasis": "notes"
   },
   {
    "id": "lialh4-acid-ester",
@@ -4189,8 +4110,8 @@
    "source": "Hm",
    "sink": "COLG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "As lialh4",
+   "ssBasis": "notes: T5A p11-12",
    "reagentClass": "hydride",
    "reagentRule": "'LiAlH4' in exReagent",
    "motif": null,
@@ -4217,11 +4138,9 @@
    "flags": [
     "cat: round 2's hydride rule extended to this entry"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p11-12",
+   "filingBasis": "notes"
   },
   {
    "id": "libh4",
@@ -4249,8 +4168,8 @@
    "source": "Hm",
    "sink": "COLG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Not in Ito's hydride table (T5A p10); LiBH4 reduces esters",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "hydride",
    "reagentRule": "'LiBH4' in exReagent",
    "motif": null,
@@ -4277,11 +4196,9 @@
    "flags": [
     "cat: round 2's hydride rule extended to this entry"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook"
   },
   {
    "id": "bh3-acid",
@@ -4309,8 +4226,8 @@
    "source": "Hm",
    "sink": "COLG",
    "sink2": null,
-   "ssNote": "Borane first coordinates the acid as a Lewis acid, so 'hydride source' is a simplification.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Step 1: the acid and BH3 give a triacyl borate and H2 (\"electrophilically activated by B\"); step 2: BH3 reduces the acyl borate",
+   "ssBasis": "notes: T5A p23",
    "reagentClass": "hydride",
    "reagentRule": "'BH3' in exReagent",
    "motif": null,
@@ -4337,11 +4254,9 @@
    "flags": [
     "cat: round 2's hydride rule extended to this entry"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p23",
+   "filingBasis": "notes"
   },
   {
    "id": "dibal",
@@ -4369,8 +4284,8 @@
    "source": "Hm",
    "sink": "COLG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Ester drawn: hydride to C=O, stable hemiacetal–Al until work-up",
+   "ssBasis": "notes: T5A p18",
    "reagentClass": "hydride",
    "reagentRule": "'DIBAL' in exReagent",
    "motif": null,
@@ -4397,11 +4312,9 @@
    "flags": [
     "cat: round 2's hydride rule extended to this entry"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p18",
+   "filingBasis": "notes"
   },
   {
    "id": "small-hydride-axial",
@@ -4429,8 +4342,8 @@
    "source": "Hm",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "H⁻ arrow to C=O, axial attack",
+   "ssBasis": "notes: T5A p26",
    "reagentClass": "hydride",
    "reagentRule": "'NaBH4' in exReagent",
    "motif": null,
@@ -4457,11 +4370,9 @@
    "flags": [
     "cat: round 2's hydride rule extended to this entry"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p26",
+   "filingBasis": "notes"
   },
   {
    "id": "bulky-hydride-equatorial",
@@ -4489,8 +4400,8 @@
    "source": "Hm",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "H⁻ arrow to C=O, equatorial attack",
+   "ssBasis": "notes: T5A p25",
    "reagentClass": "hydride",
    "reagentRule": "'LiBEt3H' in exReagent",
    "motif": null,
@@ -4517,11 +4428,9 @@
    "flags": [
     "cat: round 2's hydride rule extended to this entry"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p25",
+   "filingBasis": "notes"
   },
   {
    "id": "norbornanone",
@@ -4549,8 +4458,8 @@
    "source": "Hm",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Attack from the less hindered (exo) face; the hydride arrow as T5A p25-26",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "hydride",
    "reagentRule": "'NaBH4' in exReagent",
    "motif": null,
@@ -4577,11 +4486,9 @@
    "flags": [
     "cat: round 2's hydride rule extended to this entry"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook"
   },
   {
    "id": "enone-reduction",
@@ -4607,10 +4514,10 @@
    "cc": false,
    "ccBroken": false,
    "source": "Hm",
-   "sink": "CO",
+   "sink": "BC",
    "sink2": null,
-   "ssNote": "The example shows both C=O and C=C reduced; filed under the 1,2-attack.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Ito: NaBH4 attacks the soft β-carbon first (0:100), LiAlH4 the hard C=O (85:15); so NaBH4 on an enone is filed H⁻ → β-C (was H⁻ → C=O)",
+   "ssBasis": "notes: T5A p13",
    "reagentClass": "hydride",
    "reagentRule": "'NaBH4' in exReagent",
    "motif": null,
@@ -4635,13 +4542,12 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: round 2's hydride rule extended to this entry"
+    "cat: round 2's hydride rule extended to this entry",
+    "source/sink: notes (T5A p13) give Hm→BC; was Hm→CO (Claude (atlas))"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p13",
+   "filingBasis": "notes"
   },
   {
    "id": "catalytic-hydrogenation",
@@ -4667,8 +4573,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "No arrows",
+   "ssBasis": "notes: T5A p31, p38",
    "reagentClass": "h2metal",
    "reagentRule": "'H2, Pd' in exReagent",
    "motif": null,
@@ -4695,11 +4601,9 @@
    "flags": [
     "cat: derived from family (Reduction (H₂, metal)), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p31, p38",
+   "filingBasis": "notes"
   },
   {
    "id": "birch-edg",
@@ -4725,8 +4629,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Electron transfer, protonation, ×2",
+   "ssBasis": "notes: T5A p38-39",
    "reagentClass": "dissolving",
    "reagentRule": "'Li, NH3' in exReagent",
    "motif": null,
@@ -4754,11 +4658,9 @@
     "cat: derived from family (Reduction (H₂, metal)), not filed in round 2",
     "axis: from → to moves +2 on the oxidation axis but dOx (per carbon) is -1"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p38-39",
+   "filingBasis": "notes"
   },
   {
    "id": "birch-ewg",
@@ -4784,8 +4686,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Electron transfer, protonation",
+   "ssBasis": "notes: T5A p38",
    "reagentClass": "dissolving",
    "reagentRule": "'Li, NH3' in exReagent",
    "motif": null,
@@ -4813,11 +4715,9 @@
     "cat: derived from family (Reduction (H₂, metal)), not filed in round 2",
     "axis: from → to moves +2 on the oxidation axis but dOx (per carbon) is -1"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p38",
+   "filingBasis": "notes"
   },
   {
    "id": "clemmensen",
@@ -4843,8 +4743,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "\"Electron-transfer reduction by dissolving metals: Zn/acid\"",
+   "ssBasis": "notes: T5A p34",
    "reagentClass": "dissolving",
    "reagentRule": "'Zn(Hg)' in exReagent",
    "motif": null,
@@ -4872,11 +4772,9 @@
     "cat: derived from family (Reduction (H₂, metal)), not filed in round 2",
     "to: nothing gained; the group is replaced by H, so C–H"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p34",
+   "filingBasis": "notes"
   },
   {
    "id": "nitro-reduction",
@@ -4902,8 +4800,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "\"Mechanism Not Tested\"; Zn (or Sn, Fe)/HCl, or H2 Pd/C",
+   "ssBasis": "notes: T5A p42",
    "reagentClass": "dissolving",
    "reagentRule": "'Sn, HCl' in exReagent",
    "motif": null,
@@ -4931,11 +4829,9 @@
     "cat: derived from family (Reduction (H₂, metal)), not filed in round 2",
     "dOx 0 at carbon with a redox reagent (dissolving): the change is at a heteroatom, or carbon levels cancel"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p42",
+   "filingBasis": "notes"
   },
   {
    "id": "nitrile-lialh4",
@@ -4943,7 +4839,7 @@
    "family": "Reduction",
    "fam": "red",
    "skill": "org.reduction",
-   "cat": "out",
+   "cat": "piel",
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I13",
@@ -4958,17 +4854,20 @@
    "dOx": -2,
    "cc": false,
    "ccBroken": false,
-   "source": null,
-   "sink": null,
+   "source": "Hm",
+   "sink": "CO",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Hydride adds to C≡N twice (imine anion, then the N-dialuminium amide); C≡N filed with C=O",
+   "ssBasis": "notes: T5A p21",
    "reagentClass": "hydride",
    "reagentRule": "'LiAlH4' in exReagent",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-nitrile-lialh4-p",
+    "lx-nitrile-lialh4-r"
+   ],
    "ex": "N#CCc1ccccc1>>NCCc1ccccc1",
    "exReagent": "LiAlH4; H3O+",
    "reactants": [
@@ -4984,13 +4883,13 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Reduction (H₂, metal)), not filed in round 2"
+    "cat: derived from family (Reduction (H₂, metal)), not filed in round 2",
+    "source/sink: notes (T5A p21) give Hm→CO; was None→None (Table seed (detached))",
+    "cat: out → piel, re-derived from the notes' source/sink"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p21",
+   "filingBasis": "notes"
   },
   {
    "id": "dibal-nitrile",
@@ -4998,7 +4897,7 @@
    "family": "Reduction",
    "fam": "red",
    "skill": "org.reduction",
-   "cat": "out",
+   "cat": "piel",
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I13",
@@ -5013,17 +4912,20 @@
    "dOx": -1,
    "cc": false,
    "ccBroken": false,
-   "source": null,
-   "sink": null,
+   "source": "Hm",
+   "sink": "CO",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "One hydride to C≡N at −78 °C, imine, then H⁺ hydrolysis; C≡N filed with C=O",
+   "ssBasis": "notes: T5A p21",
    "reagentClass": "hydride",
    "reagentRule": "'DIBAL' in exReagent",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-dibal-nitrile-p",
+    "lx-dibal-nitrile-r"
+   ],
    "ex": "N#CCc1ccccc1>>O=CCc1ccccc1",
    "exReagent": "DIBAL-H, −78 °C; H3O+",
    "reactants": [
@@ -5039,13 +4941,13 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Reduction (H₂, metal)), not filed in round 2"
+    "cat: derived from family (Reduction (H₂, metal)), not filed in round 2",
+    "source/sink: notes (T5A p21) give Hm→CO; was None→None (Table seed (detached))",
+    "cat: out → piel, re-derived from the notes' source/sink"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T5A p21",
+   "filingBasis": "notes"
   },
   {
    "id": "pcc-pdc-dry",
@@ -5071,8 +4973,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "No arrows on the summary pages",
+   "ssBasis": "notes: T6A p3, p5",
    "reagentClass": "oxidant",
    "reagentRule": "'PCC' in exReagent",
    "motif": null,
@@ -5097,11 +4999,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T6A p3, p5",
+   "filingBasis": "notes"
   },
   {
    "id": "pdc-wet",
@@ -5127,8 +5027,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "PDC in DMF: via the aldehyde to the acid",
+   "ssBasis": "notes: T6A p5",
    "reagentClass": "oxidant",
    "reagentRule": "'PDC' in exReagent",
    "motif": null,
@@ -5153,11 +5053,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T6A p5",
+   "filingBasis": "notes"
   },
   {
    "id": "pinnick",
@@ -5165,7 +5063,7 @@
    "family": "Oxidation",
    "fam": "ox",
    "skill": "org.oxidation",
-   "cat": "out",
+   "cat": "piel",
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I14",
@@ -5181,11 +5079,11 @@
    "dOx": 1,
    "cc": false,
    "ccBroken": false,
-   "source": null,
-   "sink": null,
+   "source": "n",
+   "sink": "CO",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Chlorite O⁻ attacks the protonated aldehyde C, then fragmentation; the alkene scavenges HOCl (was filed outside the grid)",
+   "ssBasis": "notes: T6A p10",
    "reagentClass": "oxidant",
    "reagentRule": "'NaClO2' in exReagent",
    "motif": null,
@@ -5210,13 +5108,13 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Oxidation), not filed in round 2"
+    "cat: derived from family (Oxidation), not filed in round 2",
+    "source/sink: notes (T6A p10) give n→CO; was None→None (Table seed (detached))",
+    "cat: out → piel, re-derived from the notes' source/sink"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T6A p10",
+   "filingBasis": "notes"
   },
   {
    "id": "oso4-diol",
@@ -5242,8 +5140,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Cycloaddition to the osmate ester, then hydrolysis",
+   "ssBasis": "notes: T6A p15-16",
    "reagentClass": "oxidant",
    "reagentRule": "'OsO4' in exReagent",
    "motif": "dioxy12",
@@ -5273,11 +5171,10 @@
     "cat: derived from family (Oxidation), not filed in round 2"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "T6A p15-16",
+   "filingBasis": "notes",
    "motifCandidate": "dioxy12"
   },
   {
@@ -5304,8 +5201,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Cyclic periodate ester, fragmentation",
+   "ssBasis": "notes: T6A p17",
    "reagentClass": "oxidant",
    "reagentRule": "'NaIO4' in exReagent",
    "motif": "dicarbonyl16",
@@ -5337,11 +5234,10 @@
     "a C–C bond is broken"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "T6A p17",
+   "filingBasis": "notes",
    "motifCandidate": "dicarbonyl16"
   },
   {
@@ -5369,8 +5265,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "OsO4 then NaIO4",
+   "ssBasis": "notes: T6A p17",
    "reagentClass": "oxidant",
    "reagentRule": "'OsO4' in exReagent",
    "motif": "dicarbonyl16",
@@ -5402,11 +5298,10 @@
     "a C–C bond is broken"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "T6A p17",
+   "filingBasis": "notes",
    "motifCandidate": "dicarbonyl16"
   },
   {
@@ -5433,8 +5328,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "1,3-dipolar cycloaddition, retro, recombination; Me2S or NaBH4 work-up",
+   "ssBasis": "notes: T6A p20",
    "reagentClass": "oxidant",
    "reagentRule": "'O3' in exReagent",
    "motif": null,
@@ -5465,11 +5360,9 @@
     "dOx null: a C–C bond is broken, so the per-carbon sum (3) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "T6A p20",
+   "filingBasis": "notes"
   },
   {
    "id": "kmno4-cleavage",
@@ -5495,8 +5388,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Hot KMnO4 cleaves C=C; no mechanism in the notes",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "oxidant",
    "reagentRule": "'KMnO4' in exReagent",
    "motif": null,
@@ -5526,11 +5419,9 @@
     "dOx null: a C–C bond is broken, so the per-carbon sum (5) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook"
   },
   {
    "id": "selective-ozonolysis",
@@ -5558,8 +5449,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Same mechanism as ozonolysis",
+   "ssBasis": "notes: T6A p20",
    "reagentClass": "oxidant",
    "reagentRule": "'O3' in exReagent",
    "motif": "dicarbonyl16",
@@ -5591,11 +5482,10 @@
     "a C–C bond is broken"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "T6A p20",
+   "filingBasis": "notes",
    "motifCandidate": "dicarbonyl16"
   },
   {
@@ -5618,8 +5508,8 @@
    "source": "n",
    "sink": "H",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Acid–base equilibria and pKa",
+   "ssBasis": "notes: Q1 p9-11",
    "reagentClass": "base",
    "reagentRule": "'base' in reagent",
    "motif": null,
@@ -5642,11 +5532,9 @@
     "cat: derived from family (Acidity, basicity, nucleophilicity), not filed in round 2",
     "explain-type: no example reaction; from/to, dOx, cc and motif left empty"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q1 p9-11",
+   "filingBasis": "notes"
   },
   {
    "id": "base-vs-nucleophile",
@@ -5668,8 +5556,8 @@
    "source": "n",
    "sink": "H",
    "sink2": null,
-   "ssNote": "About H⁺ against C–LG competition.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "\"acid–base: target H⁺; electrophile–nucleophile: target C⁺ or C=O\"",
+   "ssBasis": "notes: Q1 p23, p26",
    "reagentClass": "other",
    "reagentRule": "no keyword matched",
    "motif": null,
@@ -5692,11 +5580,9 @@
     "cat: derived from family (Acidity, basicity, nucleophilicity), not filed in round 2",
     "explain-type: no example reaction; from/to, dOx, cc and motif left empty"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q1 p23, p26",
+   "filingBasis": "notes"
   },
   {
    "id": "organometallic-formation",
@@ -5722,8 +5608,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Qiao labels R–X + Mg \"metal–halogen exchange\"",
+   "ssBasis": "notes: Q1 p32",
    "reagentClass": "organometallic",
    "reagentRule": "'Mg' in exReagent",
    "motif": null,
@@ -5748,11 +5634,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q1 p32",
+   "filingBasis": "notes"
   },
   {
    "id": "li-halogen-exchange",
@@ -5778,8 +5662,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Li–X exchange; product carbanion must be more stable than n-BuLi",
+   "ssBasis": "notes: Q2 p20-21",
    "reagentClass": "organometallic",
    "reagentRule": "'n-BuLi' in exReagent",
    "motif": null,
@@ -5809,11 +5693,9 @@
     "not counted as partner (no atom in the main product): [Li][CH2]CCC",
     "axis: from → to moves -1 on the oxidation axis but dOx (per carbon) is +0"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q2 p20-21",
+   "filingBasis": "notes"
   },
   {
    "id": "grignard-carbonyl",
@@ -5841,8 +5723,8 @@
    "source": "C",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "CH3MgBr attacks C=O",
+   "ssBasis": "notes: Q1 p39",
    "reagentClass": "organometallic",
    "reagentRule": "'RMg' in reagent",
    "motif": "alcohol11",
@@ -5875,11 +5757,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q1 p39",
+   "filingBasis": "notes",
    "motifCandidate": "alcohol11"
   },
   {
@@ -5908,8 +5789,8 @@
    "source": "C",
    "sink": "COLG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "\"acyl substitution\", then a second addition",
+   "ssBasis": "notes: Q1 p39",
    "reagentClass": "organometallic",
    "reagentRule": "'MgBr' in exReagent",
    "motif": "alcohol11",
@@ -5942,11 +5823,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be 0)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q1 p39",
+   "filingBasis": "notes",
    "motifCandidate": "alcohol11"
   },
   {
@@ -5975,8 +5855,8 @@
    "source": "C",
    "sink": "CO",
    "sink2": null,
-   "ssNote": "CO2 is filed under C=O.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "PhMgBr + CO2, then aq. HCl",
+   "ssBasis": "notes: Q1 p41",
    "reagentClass": "organometallic",
    "reagentRule": "'RMg' in reagent",
    "motif": "acidCO2",
@@ -6011,11 +5891,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q1 p41",
+   "filingBasis": "notes",
    "motifCandidate": "acidCO2"
   },
   {
@@ -6044,8 +5923,8 @@
    "source": "C",
    "sink": "COLG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Q1 p40, p48 show it without arrows; the chelated intermediate stops a second addition",
+   "ssBasis": "textbook (notes: Q1 p40, p48)",
    "reagentClass": "organometallic",
    "reagentRule": "'RMg' in reagent",
    "motif": "ketoneacyl",
@@ -6079,11 +5958,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q1 p40, p48",
+   "filingBasis": "textbook",
    "motifCandidate": "ketoneacyl"
   },
   {
@@ -6112,8 +5990,8 @@
    "source": "C",
    "sink": "BC",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "Q6 p5 draws 1,4-addition with a generic nucleophile",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "organometallic",
    "reagentRule": "'CuLi' in exReagent",
    "motif": "betasub",
@@ -6147,11 +6025,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook",
    "motifCandidate": "betasub"
   },
   {
@@ -6175,17 +6052,20 @@
    "dOx": 0,
    "cc": false,
    "ccBroken": false,
-   "source": null,
-   "sink": null,
+   "source": "n",
+   "sink": "CO",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
-   "reagentClass": "other",
-   "reagentRule": "no keyword matched",
+   "ssNote": "N is protonated first (H3O⁺), then water attacks the nitrile C (the bond-forming step; C≡N filed with C=O); tautomerise to the amide, which hydrolyses to the acid + NH4⁺",
+   "ssBasis": "notes: Q1 p47",
+   "reagentClass": "acid",
+   "reagentRule": "notes (Q1 p47); keyword rule gave other",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-nitrile-hydrolysis-p",
+    "lx-nitrile-hydrolysis-r"
+   ],
    "ex": "N#CCc1ccccc1>>OC(=O)Cc1ccccc1",
    "exReagent": "H3O+, heat",
    "reactants": [
@@ -6201,13 +6081,12 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Nu → C=O), not filed in round 2"
+    "cat: derived from family (Nu → C=O), not filed in round 2",
+    "source/sink: notes (Q1 p47) give n→CO; was None→None (Table seed (detached))"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q1 p47",
+   "filingBasis": "notes"
   },
   {
    "id": "acetal",
@@ -6235,8 +6114,8 @@
    "source": "n",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "\"with O-nucleophile\": ROH adds to C=O, \"catalysed by acid\"",
+   "ssBasis": "notes: Q3 p9",
    "reagentClass": "acid",
    "reagentRule": "'TsOH' in exReagent",
    "motif": null,
@@ -6268,11 +6147,9 @@
    "flags": [
     "cat: derived from family (Nu → C=O), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q3 p9",
+   "filingBasis": "notes"
   },
   {
    "id": "imine",
@@ -6300,8 +6177,8 @@
    "source": "n",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "\"with N-nucleophile\": 1° amine adds to C=O, imine",
+   "ssBasis": "notes: Q3 p12",
    "reagentClass": "acid",
    "reagentRule": "'H+' in exReagent",
    "motif": null,
@@ -6331,11 +6208,9 @@
    "flags": [
     "cat: derived from family (Nu → C=O), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q3 p12",
+   "filingBasis": "notes"
   },
   {
    "id": "enamine",
@@ -6363,8 +6238,8 @@
    "source": "n",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "2° amine condenses with the ketone, weak acid",
+   "ssBasis": "notes: Q7 p6",
    "reagentClass": "acid",
    "reagentRule": "'TsOH' in exReagent",
    "motif": null,
@@ -6394,11 +6269,9 @@
    "flags": [
     "cat: derived from family (Nu → C=O), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q7 p6",
+   "filingBasis": "notes"
   },
   {
    "id": "reductive-amination",
@@ -6424,8 +6297,8 @@
    "source": "n",
    "sink": "CO",
    "sink2": null,
-   "ssNote": "First step (imine formation); the hydride step is not drawn.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Imine from the amine, then NaBH4",
+   "ssBasis": "notes: Q3 p14",
    "reagentClass": "hydride",
    "reagentRule": "'NaBH4' in exReagent",
    "motif": null,
@@ -6453,11 +6326,9 @@
     "cat: derived from family (Nu → C=O), not filed in round 2",
     "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q3 p14",
+   "filingBasis": "notes"
   },
   {
    "id": "wolff-kishner",
@@ -6465,7 +6336,7 @@
    "family": "Reduction",
    "fam": "red",
    "skill": "org.carbonyl-misc",
-   "cat": "out",
+   "cat": "piel",
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
@@ -6480,11 +6351,11 @@
    "dOx": -2,
    "cc": false,
    "ccBroken": false,
-   "source": null,
-   "sink": null,
+   "source": "n",
+   "sink": "CO",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Filed under \"N-nucleophile application\" of C=O addition: hydrazone first, then KOH, heat (was filed outside the grid)",
+   "ssBasis": "notes: Q3 p15",
    "reagentClass": "base",
    "reagentRule": "'KOH' in exReagent",
    "motif": null,
@@ -6510,13 +6381,13 @@
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Reduction (H₂, metal)), not filed in round 2",
+    "source/sink: notes (Q3 p15) give n→CO; was None→None (Table seed (detached))",
+    "cat: out → piel, re-derived from the notes' source/sink",
     "to: nothing gained; the group is replaced by H, so C–H"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q3 p15",
+   "filingBasis": "notes"
   },
   {
    "id": "beckmann",
@@ -6524,7 +6395,7 @@
    "family": "1,2-shift to O or N",
    "fam": null,
    "skill": "org.carbonyl-misc",
-   "cat": "out",
+   "cat": "piel",
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q4",
@@ -6539,11 +6410,11 @@
    "dOx": null,
    "cc": false,
    "ccBroken": true,
-   "source": null,
-   "sink": null,
+   "source": "n",
+   "sink": "CO",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Oxime formation (N-nucleophile to C=O), then acid-induced 1,2-alkyl migration; Qiao groups it with C=O additions (was filed outside the grid)",
+   "ssBasis": "notes: Q3 p6, p18",
    "reagentClass": "acid",
    "reagentRule": "'H2SO4' in exReagent",
    "motif": null,
@@ -6569,14 +6440,14 @@
    "ccMapped": false,
    "flags": [
     "cat: family '1,2-shift to O or N' is not in round 2; derived from source/sink (None→None)",
+    "source/sink: notes (Q3 p6, p18) give n→CO; was None→None (Table seed (detached))",
+    "cat: out → piel, re-derived from the notes' source/sink",
     "dOx null: a C–C bond is broken, so the per-carbon sum (1) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q3 p6, p18",
+   "filingBasis": "notes"
   },
   {
    "id": "baeyer-villiger",
@@ -6584,7 +6455,7 @@
    "family": "1,2-shift to O or N",
    "fam": null,
    "skill": "org.oxidation",
-   "cat": "out",
+   "cat": "piel",
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I14",
@@ -6599,11 +6470,11 @@
    "dOx": null,
    "cc": false,
    "ccBroken": true,
-   "source": null,
-   "sink": null,
+   "source": "n",
+   "sink": "CO",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Qiao files it as nucleophilic addition of the per-acid O to C=O (after protonation), then 1,2-alkyl migration (was filed outside the grid)",
+   "ssBasis": "notes: Q3 p11, p18",
    "reagentClass": "oxidant",
    "reagentRule": "'mCPBA' in exReagent",
    "motif": null,
@@ -6629,14 +6500,14 @@
    "ccMapped": false,
    "flags": [
     "cat: family '1,2-shift to O or N' is not in round 2; derived from source/sink (None→None)",
+    "source/sink: notes (Q3 p11, p18) give n→CO; was None→None (Table seed (detached))",
+    "cat: out → piel, re-derived from the notes' source/sink",
     "dOx null: a C–C bond is broken, so the per-carbon sum (2) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q3 p11, p18",
+   "filingBasis": "notes"
   },
   {
    "id": "haloform",
@@ -6664,8 +6535,8 @@
    "source": "en",
    "sink": "E",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "\"X⁺: halogenation (X2)\"",
+   "ssBasis": "notes: Q5 p9",
    "reagentClass": "electrophile",
    "reagentRule": "'Br2' in exReagent",
    "motif": null,
@@ -6694,11 +6565,9 @@
     "dOx null: a C–C bond is broken, so the per-carbon sum (4) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q5 p9",
+   "filingBasis": "notes"
   },
   {
    "id": "kinetic-enolate",
@@ -6726,8 +6595,8 @@
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "LDA, THF, −78 °C: \"needs 100% enolate formation\"",
+   "ssBasis": "notes: Q4 p14",
    "reagentClass": "base",
    "reagentRule": "'LDA' in exReagent",
    "motif": "alphasub",
@@ -6762,11 +6631,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q4 p14",
+   "filingBasis": "notes",
    "motifCandidate": "alphasub"
   },
   {
@@ -6795,8 +6663,8 @@
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "Weaker base, higher T, reversible; then RX (\"C⁺: alkylation (RX)\")",
+   "ssBasis": "notes: Q4 p18, p21; Q5 p9",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
    "motif": "alphasub",
@@ -6831,11 +6699,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q4 p18, p21; Q5 p9",
+   "filingBasis": "notes",
    "motifCandidate": "alphasub"
   },
   {
@@ -6862,8 +6729,8 @@
    "source": "en",
    "sink": "E",
    "sink2": null,
-   "ssNote": "The enol attacks Br2.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "\"X⁺: halogenation (X2)\" with the enol as C-nucleophile",
+   "ssBasis": "notes: Q5 p9",
    "reagentClass": "electrophile",
    "reagentRule": "'Br2' in exReagent",
    "motif": null,
@@ -6892,11 +6759,9 @@
     "from: nothing lost from the substrate; its groups at the change are listed",
     "axis: from → to moves -1 on the oxidation axis but dOx (per carbon) is +1"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q5 p9",
+   "filingBasis": "notes"
   },
   {
    "id": "enolate-alkylation",
@@ -6924,8 +6789,8 @@
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "Filed as the Table seed files kinetic-enolate: the alkyl halide is a C–LG sink, not the family's E⁺.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "LDA enolate C attacks C–Br (arrow drawn)",
+   "ssBasis": "notes: Q4 p14",
    "reagentClass": "base",
    "reagentRule": "'LDA' in exReagent",
    "motif": "alphasub",
@@ -6961,11 +6826,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q4 p14",
+   "filingBasis": "notes",
    "motifCandidate": "alphasub"
   },
   {
@@ -6994,8 +6858,8 @@
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "A nitrile anion, filed with enolates; C–LG sink as for kinetic-enolate.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "LDA nitrile anion, then CH3–I",
+   "ssBasis": "notes: Q4 p16",
    "reagentClass": "base",
    "reagentRule": "'LDA' in exReagent",
    "motif": "alphasub",
@@ -7031,11 +6895,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q4 p16",
+   "filingBasis": "notes",
    "motifCandidate": "alphasub"
   },
   {
@@ -7065,8 +6928,8 @@
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "Filed as the Table seed files kinetic-enolate: the alkyl halide is a C–LG sink, not the family's E⁺.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Malonate enolate (NaOEt) attacks R–X (\"C⁺ electrophiles\"); then hydrolysis, decarboxylation",
+   "ssBasis": "notes: Q4 p9-10",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
    "motif": "alphasub",
@@ -7102,11 +6965,10 @@
     "a C–C bond is broken"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q4 p9-10",
+   "filingBasis": "notes",
    "motifCandidate": "alphasub"
   },
   {
@@ -7136,8 +6998,8 @@
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "Filed as the Table seed files kinetic-enolate: the alkyl halide is a C–LG sink, not the family's E⁺.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Enolate C attacks X–CH2CH3 (C- over O-alkylation, HSAB)",
+   "ssBasis": "notes: Q4 p27",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
    "motif": "alphasub",
@@ -7173,11 +7035,10 @@
     "a C–C bond is broken"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q4 p27",
+   "filingBasis": "notes",
    "motifCandidate": "alphasub"
   },
   {
@@ -7205,8 +7066,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Pericyclic (six-membered transition state): no single source and sink.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Cyclic six-membered mechanism drawn (enol, then keto)",
+   "ssBasis": "notes: Q4 p10",
    "reagentClass": "other",
    "reagentRule": "no keyword matched",
    "motif": null,
@@ -7237,11 +7098,9 @@
     "dOx null: a C–C bond is broken, so the per-carbon sum (1) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q4 p10",
+   "filingBasis": "notes"
   },
   {
    "id": "selenoxide-elimination",
@@ -7267,8 +7126,8 @@
    "source": "en",
    "sink": "E",
    "sink2": null,
-   "ssNote": "First step (enolate + PhSeCl); the C=C forms in a later syn elimination.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "\"with Se-electrophile\": LDA enolate + PhSeCl; H2O2 then syn elimination (arrows drawn for that step)",
+   "ssBasis": "notes: Q4 p17",
    "reagentClass": "electrophile",
    "reagentRule": "'PhSeCl' in exReagent",
    "motif": null,
@@ -7295,11 +7154,9 @@
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q4 p17",
+   "filingBasis": "notes"
   },
   {
    "id": "aldol",
@@ -7327,8 +7184,8 @@
    "source": "en",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "Enolate attacks the aldehyde C=O; then E1cB dehydration",
+   "ssBasis": "notes: Q5 p11-12",
    "reagentClass": "base",
    "reagentRule": "'NaOH' in exReagent",
    "motif": "abunsat",
@@ -7363,11 +7220,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q5 p11-12",
+   "filingBasis": "notes",
    "motifCandidate": "abunsat"
   },
   {
@@ -7396,8 +7252,8 @@
    "source": "en",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "As aldol",
+   "ssBasis": "notes: Q5 p12, p15",
    "reagentClass": "base",
    "reagentRule": "'NaOH' in exReagent",
    "motif": "abunsat",
@@ -7432,11 +7288,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q5 p12, p15",
+   "filingBasis": "notes",
    "motifCandidate": "abunsat"
   },
   {
@@ -7463,8 +7318,8 @@
    "source": "en",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "As aldol",
+   "ssBasis": "notes: Q5 p11-12",
    "reagentClass": "base",
    "reagentRule": "'NaOH' in exReagent",
    "motif": "abunsat",
@@ -7496,11 +7351,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q5 p11-12",
+   "filingBasis": "notes",
    "motifCandidate": "abunsat"
   },
   {
@@ -7528,8 +7382,8 @@
    "source": "en",
    "sink": "COLG",
    "sink2": null,
-   "ssNote": "The sink is an ester: C=O+LG, not the family's C=O.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Enolate attacks the ester C=O; EtO⁻ leaves",
+   "ssBasis": "notes: Q5 p20",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
    "motif": "dioxy13",
@@ -7565,11 +7419,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q5 p20",
+   "filingBasis": "notes",
    "motifCandidate": "dioxy13"
   },
   {
@@ -7597,8 +7450,8 @@
    "source": "en",
    "sink": "COLG",
    "sink2": null,
-   "ssNote": "The sink is an ester: C=O+LG, not the family's C=O.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Intramolecular Claisen (arrows drawn)",
+   "ssBasis": "notes: Q5 p21",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
    "motif": "dioxy13",
@@ -7631,11 +7484,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q5 p21",
+   "filingBasis": "notes",
    "motifCandidate": "dioxy13"
   },
   {
@@ -7664,8 +7516,8 @@
    "source": "en",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "\"Using malonate as the Nu⁻\"",
+   "ssBasis": "notes: Q5 p15",
    "reagentClass": "base",
    "reagentRule": "'piperidine' in exReagent",
    "motif": "abunsat",
@@ -7700,11 +7552,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q5 p15",
+   "filingBasis": "notes",
    "motifCandidate": "abunsat"
   },
   {
@@ -7733,8 +7584,8 @@
    "source": "en",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "Nitronate (pKa 10) attacks the aldehyde C=O; then dehydration",
+   "ssBasis": "notes: Q5 p23",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
    "motif": "abunsat",
@@ -7771,11 +7622,10 @@
     "motif note: The product is a nitroalkene, not a carbonyl; the motif SMARTS accepts NO2 as the acceptor."
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q5 p23",
+   "filingBasis": "notes",
    "motifCandidate": "abunsat"
   },
   {
@@ -7804,8 +7654,8 @@
    "source": "en",
    "sink": "CO",
    "sink2": null,
-   "ssNote": "The sink is an iminium ion, filed under C=O.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Enol attacks the iminium cation (filed with C=O)",
+   "ssBasis": "notes: Q5 p24",
    "reagentClass": "acid",
    "reagentRule": "'AcOH' in exReagent",
    "motif": "amino13",
@@ -7841,11 +7691,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q5 p24",
+   "filingBasis": "notes",
    "motifCandidate": "amino13"
   },
   {
@@ -7872,8 +7721,8 @@
    "source": "en",
    "sink": "BC",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "Stabilised enolate adds 1,4 (arrows drawn)",
+   "ssBasis": "notes: Q6 p6",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
    "motif": "dicarbonyl15",
@@ -7908,11 +7757,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q6 p6",
+   "filingBasis": "notes",
    "motifCandidate": "dicarbonyl15"
   },
   {
@@ -7939,8 +7787,8 @@
    "source": "n",
    "sink": "BC",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (entry)",
+   "ssNote": "Q6 p5 1,4-addition with a generic nucleophile",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "nucleophile",
    "reagentRule": "'HNMe2' in exReagent",
    "motif": "betasub",
@@ -7974,11 +7822,10 @@
     "motif note: The new bond is C–N, not C–C; the β-substituted motif is checked for any new bond."
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook",
    "motifCandidate": "betasub"
   },
   {
@@ -8006,8 +7853,8 @@
    "source": "C",
    "sink": "BC",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Q6 p5 1,4-addition with a generic nucleophile",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "nucleophile",
    "reagentRule": "'NaCN' in exReagent",
    "motif": "betasub",
@@ -8039,11 +7886,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook",
    "motifCandidate": "betasub"
   },
   {
@@ -8071,8 +7917,8 @@
    "source": "n",
    "sink": "BC",
    "sink2": null,
-   "ssNote": "HOO⁻ adds at the β-carbon.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "HOO⁻ adds 1,4, then the enolate closes the epoxide",
+   "ssBasis": "textbook (notes: notes silent)",
    "reagentClass": "oxidant",
    "reagentRule": "'H2O2' in exReagent",
    "motif": "dioxy12",
@@ -8104,11 +7950,10 @@
     "motif note: Also an enone → epoxy ketone; the 1,2-dioxygenated tag refers to the epoxide."
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "notes silent",
+   "filingBasis": "textbook",
    "motifCandidate": "dioxy12"
   },
   {
@@ -8135,8 +7980,8 @@
    "source": "en",
    "sink": "BC",
    "sink2": null,
-   "ssNote": "First step (Michael).",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Michael addition first (thermodynamic enolate), then aldol",
+   "ssBasis": "notes: Q6 p10, p13",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
    "motif": "cyclohexenone",
@@ -8171,11 +8016,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -2)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q6 p10, p13",
+   "filingBasis": "notes",
    "motifCandidate": "cyclohexenone"
   },
   {
@@ -8198,8 +8042,8 @@
    "source": "C",
    "sink": "BC",
    "sink2": null,
-   "ssNote": "About 1,4 against 1,2 (C=O) attack.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Q6 p5 draws 1,2 vs 1,4 with a generic B⁻; T5A p13 hard/soft for hydrides",
+   "ssBasis": "textbook (notes: Q6 p5)",
    "reagentClass": "other",
    "reagentRule": "no keyword matched",
    "motif": null,
@@ -8222,11 +8066,9 @@
     "cat: derived from family (Nu → C=C–C=O), not filed in round 2",
     "explain-type: no example reaction; from/to, dOx, cc and motif left empty"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q6 p5",
+   "filingBasis": "textbook"
   },
   {
    "id": "wittig",
@@ -8254,8 +8096,8 @@
    "source": "C",
    "sink": "CO",
    "sink2": null,
-   "ssNote": "The ylide carbon is the nucleophile.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Ylide carbanion attacks C=O; betaine, oxaphosphetane",
+   "ssBasis": "notes: Q7 p23",
    "reagentClass": "ylide",
    "reagentRule": "'Ph3P=' in exReagent",
    "motif": "alkeneCO",
@@ -8289,11 +8131,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q7 p23",
+   "filingBasis": "notes",
    "motifCandidate": "alkeneCO"
   },
   {
@@ -8322,8 +8163,8 @@
    "source": "C",
    "sink": "CO",
    "sink2": null,
-   "ssNote": "A phosphonate-stabilised carbanion; it could be filed with enolates.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Phosphonate \"carbanion – not an ylide\" attacks C=O; E-alkene",
+   "ssBasis": "notes: Q7 p28-29",
    "reagentClass": "ylide",
    "reagentRule": "override: The example's reagent text is only 'NaH, THF'; the phosphonate is drawn as a reactant.",
    "motif": "alkeneCO",
@@ -8358,11 +8199,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q7 p28-29",
+   "filingBasis": "notes",
    "motifCandidate": "alkeneCO"
   },
   {
@@ -8389,8 +8229,8 @@
    "source": "C",
    "sink": "CO",
    "sink2": null,
-   "ssNote": "The sulfur ylide carbon is the nucleophile.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Ylide carbanion attacks C=O; sulfonium ylide 1,2, sulfoxonium ylide 1,4 on enones",
+   "ssBasis": "notes: Q7 p32-33",
    "reagentClass": "ylide",
    "reagentRule": "'Me3S+' in exReagent",
    "motif": "epoxideCO",
@@ -8422,11 +8262,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q7 p32-33",
+   "filingBasis": "notes",
    "motifCandidate": "epoxideCO"
   },
   {
@@ -8455,8 +8294,8 @@
    "source": "C",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "Dithiane anion + R–X.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Lithiated dithiane attacks CH3–I (drawn as E⁺)",
+   "ssBasis": "notes: Q7 p11, p13",
    "reagentClass": "organometallic",
    "reagentRule": "'n-BuLi' in exReagent",
    "motif": "umpolung",
@@ -8492,11 +8331,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q7 p11, p13",
+   "filingBasis": "notes",
    "motifCandidate": "umpolung"
   },
   {
@@ -8523,8 +8361,8 @@
    "source": "n",
    "sink": "E",
    "sink2": null,
-   "ssNote": "S lone pair → Hg²⁺ (a thiophile).",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "S lone pair coordinates HgCl2; slide marked \"Mechanism Not tested\"",
+   "ssBasis": "notes: Q7 p15",
    "reagentClass": "electrophile",
    "reagentRule": "'HgCl2' in exReagent",
    "motif": null,
@@ -8551,11 +8389,9 @@
    "flags": [
     "cat: family 'Umpolung' is not in round 2; derived from source/sink (n→E)"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q7 p15",
+   "filingBasis": "notes"
   },
   {
    "id": "stork-enamine",
@@ -8583,8 +8419,8 @@
    "source": "en",
    "sink": "BC",
    "sink2": null,
-   "ssNote": "The enamine is filed as an enol equivalent.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "Enamine as Michael donor to the acrylate (the example is the Michael version; Q7 p8 shows the SN2 alkylation version)",
+   "ssBasis": "notes: Q7 p10",
    "reagentClass": "nucleophile",
    "reagentRule": "'amine' in reagent",
    "motif": "dicarbonyl15",
@@ -8620,11 +8456,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q7 p10",
+   "filingBasis": "notes",
    "motifCandidate": "dicarbonyl15"
   },
   {
@@ -8651,8 +8486,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "AIBN, BPO named \"radical initiators\"",
+   "ssBasis": "notes: Q8 p14",
    "reagentClass": "radical",
    "reagentRule": "'AIBN' in exReagent",
    "motif": null,
@@ -8679,11 +8514,9 @@
    "flags": [
     "to: nothing gained; the group is replaced by H, so C–H"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q8 p14",
+   "filingBasis": "notes"
   },
   {
    "id": "giese",
@@ -8711,8 +8544,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Radical addition to alkenes",
+   "ssBasis": "notes: Q8 p14, p27",
    "reagentClass": "radical",
    "reagentRule": "'AIBN' in exReagent",
    "motif": "betasub",
@@ -8746,11 +8579,10 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -2)"
    ],
    "provisional": [
-    "source",
-    "sink",
-    "reagentClass",
     "motif"
    ],
+   "notesRef": "Q8 p14, p27",
+   "filingBasis": "notes",
    "motifCandidate": "betasub"
   },
   {
@@ -8773,8 +8605,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "3° > 2° > 1° > methyl; resonance; EDG and EWG effects",
+   "ssBasis": "notes: Q8 p7-10",
    "reagentClass": "other",
    "reagentRule": "no keyword matched",
    "motif": null,
@@ -8797,11 +8629,9 @@
     "cat: derived from family (Radicals), not filed in round 2",
     "explain-type: no example reaction; from/to, dOx, cc and motif left empty"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q8 p7-10",
+   "filingBasis": "notes"
   },
   {
    "id": "hbr-peroxide",
@@ -8827,8 +8657,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Peroxide initiator",
+   "ssBasis": "notes: Q8 p14",
    "reagentClass": "radical",
    "reagentRule": "'ROOR' in exReagent",
    "motif": null,
@@ -8853,11 +8683,9 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q8 p14",
+   "filingBasis": "notes"
   },
   {
    "id": "nbs-allylic",
@@ -8883,8 +8711,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Radical",
+   "ssBasis": "notes: Q8 p14",
    "reagentClass": "radical",
    "reagentRule": "'hν' in exReagent",
    "motif": null,
@@ -8912,11 +8740,9 @@
     "cat: derived from family (Radicals), not filed in round 2",
     "from: nothing lost from the substrate; a C–H bond reacts, so C–H"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q8 p14",
+   "filingBasis": "notes"
   },
   {
    "id": "kharasch",
@@ -8942,8 +8768,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Radical",
+   "ssBasis": "notes: Q8 p14",
    "reagentClass": "radical",
    "reagentRule": "'hν' in exReagent",
    "motif": null,
@@ -8972,11 +8798,9 @@
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be 0)",
     "C–C bond formed but no motif assigned"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q8 p14",
+   "filingBasis": "notes"
   },
   {
    "id": "cumene-process",
@@ -9002,8 +8826,8 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "Radical chain to CHP, then acid rearrangement to phenol",
+   "ssBasis": "notes: Q8 p21-22",
    "reagentClass": "radical",
    "reagentRule": "'initiator' in exReagent",
    "motif": null,
@@ -9034,11 +8858,9 @@
     "dOx null: a C–C bond is broken, so the per-carbon sum (3) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q8 p21-22",
+   "filingBasis": "notes"
   },
   {
    "id": "acetal-protection",
@@ -9066,8 +8888,8 @@
    "source": "n",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "ROH (diol) adds to C=O, acid catalysed",
+   "ssBasis": "notes: Q3 p9; QP p3",
    "reagentClass": "acid",
    "reagentRule": "'TsOH' in exReagent",
    "motif": null,
@@ -9099,11 +8921,9 @@
    "flags": [
     "cat: derived from family (Protecting groups), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q3 p9; QP p3",
+   "filingBasis": "notes"
   },
   {
    "id": "silyl-ether",
@@ -9129,8 +8949,8 @@
    "source": "n",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "O attacks Si–Cl: filed with C–LG as tosylation is (O attacks S), not under C=O as the protecting-group family is placed.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "ROH attacks Si, X⁻ leaves; imidazole takes the H⁺",
+   "ssBasis": "notes: Q9 p17",
    "reagentClass": "pg",
    "reagentRule": "'TBSCl' in exReagent",
    "motif": null,
@@ -9157,11 +8977,9 @@
    "flags": [
     "cat: derived from family (Protecting groups), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q9 p17",
+   "filingBasis": "notes"
   },
   {
    "id": "benzyl-ether",
@@ -9184,11 +9002,11 @@
    "dOx": -1,
    "cc": false,
    "ccBroken": false,
-   "source": "n",
-   "sink": "CO",
+   "source": null,
+   "sink": null,
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "Deprotection: H2, Pd/C (alkenes also reduced) or Na, liq. NH3 (alkenes tolerated)",
+   "ssBasis": "notes: Q9 p14",
    "reagentClass": "h2metal",
    "reagentRule": "'H2, Pd' in exReagent",
    "motif": null,
@@ -9215,13 +9033,12 @@
    "ccMapped": false,
    "flags": [
     "cat: Claude's override of the family-derived category",
+    "source/sink: notes (Q9 p14) give None→None; was n→CO (Table seed (family))",
     "axis: from → to moves +0 on the oxidation axis but dOx (per carbon) is -1"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q9 p14",
+   "filingBasis": "notes"
   },
   {
    "id": "thp-ether",
@@ -9250,8 +9067,8 @@
    "source": "n",
    "sink": "CO",
    "sink2": null,
-   "ssNote": "ROH adds to the protonated DHP (an oxocarbenium ion), filed under C=O.",
-   "ssBasis": "Claude (atlas)",
+   "ssNote": "DHP is protonated, then ROH attacks the oxocarbenium C",
+   "ssBasis": "notes: Q9 p13",
    "reagentClass": "pg",
    "reagentRule": "'DHP' in exReagent",
    "motif": null,
@@ -9282,11 +9099,9 @@
     "cat: derived from family (Protecting groups), not filed in round 2",
     "axis: from → to moves +1 on the oxidation axis but dOx (per carbon) is +0"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q9 p13",
+   "filingBasis": "notes"
   },
   {
    "id": "tbaf-desilylation",
@@ -9294,7 +9109,7 @@
    "family": "Protecting group",
    "fam": "pg",
    "skill": "org.protecting-group",
-   "cat": "piel",
+   "cat": "sigma",
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q10",
@@ -9310,16 +9125,19 @@
    "cc": false,
    "ccBroken": false,
    "source": "n",
-   "sink": "CO",
+   "sink": "LG",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
-   "reagentClass": "base",
-   "reagentRule": "'NaOMe' in reagent",
+   "ssNote": "F⁻ attacks Si (coordination), alkoxide leaves (elimination), protonation (was filed n → C=O)",
+   "ssBasis": "notes: Q9 p21",
+   "reagentClass": "pg",
+   "reagentRule": "notes (Q9 p21); keyword rule gave base",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-tbaf-desilylation-p",
+    "lx-tbaf-desilylation-r"
+   ],
    "ex": "CCCCO[Si](C)(C)C(C)(C)C>>CCCCO",
    "exReagent": "TBAF, aq. THF",
    "reactants": [
@@ -9335,13 +9153,13 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Protecting groups), not filed in round 2"
+    "cat: derived from family (Protecting groups), not filed in round 2",
+    "source/sink: notes (Q9 p21) give n→LG; was n→CO (Table seed (family))",
+    "cat: piel → sigma, re-derived from the notes' source/sink"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q9 p21",
+   "filingBasis": "notes"
   },
   {
    "id": "acid-chloride",
@@ -9364,17 +9182,20 @@
    "dOx": 0,
    "cc": false,
    "ccBroken": false,
-   "source": null,
-   "sink": null,
+   "source": "n",
+   "sink": "COLG",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
+   "ssNote": "The acid's OH attacks S of SOCl2 (as Ito's \"acyl substitution\" at S for TsCl, SOCl2)",
+   "ssBasis": "notes: Q9 p37",
    "reagentClass": "electrophile",
    "reagentRule": "'SOCl2' in exReagent",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-acid-chloride-p",
+    "lx-acid-chloride-r"
+   ],
    "ex": "OC(=O)c1ccccc1>>ClC(=O)c1ccccc1",
    "exReagent": "SOCl2",
    "reactants": [
@@ -9390,13 +9211,12 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Nu → C=O), not filed in round 2"
+    "cat: derived from family (Nu → C=O), not filed in round 2",
+    "source/sink: notes (Q9 p37) give n→COLG; was None→None (Table seed (detached))"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q9 p37",
+   "filingBasis": "notes"
   },
   {
    "id": "acyl-chloride-ester",
@@ -9421,17 +9241,20 @@
    "dOx": 0,
    "cc": false,
    "ccBroken": false,
-   "source": null,
-   "sink": null,
+   "source": "n",
+   "sink": "COLG",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
-   "reagentClass": "base",
-   "reagentRule": "'Et3N' in reagent",
+   "ssNote": "HOR′ attacks the acyl chloride C=O; NEt3 takes up HCl (class was base)",
+   "ssBasis": "notes: Q9 p37",
+   "reagentClass": "nucleophile",
+   "reagentRule": "notes (Q9 p37); keyword rule gave base",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-acyl-chloride-ester-p",
+    "lx-acyl-chloride-ester-r"
+   ],
    "ex": "ClC(=O)c1ccccc1.CCO>>CCOC(=O)c1ccccc1",
    "exReagent": "EtOH, NEt3",
    "reactants": [
@@ -9450,13 +9273,12 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Nu → C=O), not filed in round 2"
+    "cat: derived from family (Nu → C=O), not filed in round 2",
+    "source/sink: notes (Q9 p37) give n→COLG; was None→None (Table seed (detached))"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q9 p37",
+   "filingBasis": "notes"
   },
   {
    "id": "ester-hydrolysis",
@@ -9479,17 +9301,20 @@
    "dOx": 0,
    "cc": false,
    "ccBroken": false,
-   "source": null,
-   "sink": null,
+   "source": "n",
+   "sink": "COLG",
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
-   "reagentClass": "other",
-   "reagentRule": "no keyword matched",
+   "ssNote": "HO⁻ adds to the ester C=O, RO⁻ leaves; QP p4 shows only reagents",
+   "ssBasis": "textbook (notes: QP p4)",
+   "reagentClass": "base",
+   "reagentRule": "notes (QP p4); keyword rule gave other",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-ester-hydrolysis-p",
+    "lx-ester-hydrolysis-r"
+   ],
    "ex": "CCOC(=O)c1ccccc1>>OC(=O)c1ccccc1",
    "exReagent": "LiOH; H3O+",
    "reactants": [
@@ -9505,13 +9330,12 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Nu → C=O), not filed in round 2"
+    "cat: derived from family (Nu → C=O), not filed in round 2",
+    "source/sink: notes (QP p4) give n→COLG; was None→None (Table seed (detached))"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "QP p4",
+   "filingBasis": "textbook"
   },
   {
    "id": "acetal-hydrolysis",
@@ -9537,14 +9361,17 @@
    "source": "n",
    "sink": "CO",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
-   "reagentClass": "other",
-   "reagentRule": "no keyword matched",
+   "ssNote": "Q9 p13 draws acetal hydrolysis as O protonation, loss of ROH (SN1-like) to the oxocarbenium ion, then water attacks it (the bond-forming step, filed with C=O)",
+   "ssBasis": "notes: Q9 p13 (THP); QP p3",
+   "reagentClass": "acid",
+   "reagentRule": "notes (Q9 p13 (THP); QP p3); keyword rule gave other",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-acetal-hydrolysis-p",
+    "lx-acetal-hydrolysis-r"
+   ],
    "ex": "CC1(c2ccccc2)OCCO1>>CC(=O)c1ccccc1.OCCO",
    "exReagent": "H3O+",
    "reactants": [
@@ -9563,11 +9390,9 @@
    "flags": [
     "cat: derived from family (Protecting groups), not filed in round 2"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q9 p13 (THP); QP p3",
+   "filingBasis": "notes"
   },
   {
    "id": "boc-deprotection",
@@ -9575,7 +9400,7 @@
    "family": "Protecting group",
    "fam": "pg",
    "skill": "org.protecting-group",
-   "cat": "piel",
+   "cat": "acid",
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q10",
@@ -9591,16 +9416,19 @@
    "cc": false,
    "ccBroken": false,
    "source": "n",
-   "sink": "CO",
+   "sink": "H",
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
-   "reagentClass": "other",
-   "reagentRule": "no keyword matched",
+   "ssNote": "First arrow: the carbamate C=O takes H⁺ from TFA; t-Bu⁺ leaves, then CO2 (was filed n → C=O)",
+   "ssBasis": "notes: Q9 p47",
+   "reagentClass": "acid",
+   "reagentRule": "notes (Q9 p47); keyword rule gave other",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-boc-deprotection-p",
+    "lx-boc-deprotection-r"
+   ],
    "ex": "CC(C)(C)OC(=O)NCc1ccccc1>>NCc1ccccc1",
    "exReagent": "TFA",
    "reactants": [
@@ -9617,13 +9445,13 @@
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Protecting groups), not filed in round 2",
+    "source/sink: notes (Q9 p47) give n→H; was n→CO (Table seed (family))",
+    "cat: piel → acid, re-derived from the notes' source/sink",
     "axis: from → to moves -2 on the oxidation axis but dOx (per carbon) is +0"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q9 p47",
+   "filingBasis": "notes"
   },
   {
    "id": "cbz-deprotection",
@@ -9631,7 +9459,7 @@
    "family": "Protecting group",
    "fam": "pg",
    "skill": "org.protecting-group",
-   "cat": "piel",
+   "cat": "out",
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q10",
@@ -9646,17 +9474,20 @@
    "dOx": -1,
    "cc": false,
    "ccBroken": false,
-   "source": "n",
-   "sink": "CO",
+   "source": null,
+   "sink": null,
    "sink2": null,
-   "ssNote": null,
-   "ssBasis": "Table seed (family)",
+   "ssNote": "Hydrogenolysis, then CO2 loss; no polar first step (was filed n → C=O)",
+   "ssBasis": "notes: Q9 p47",
    "reagentClass": "h2metal",
    "reagentRule": "'H2, Pd' in exReagent",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-cbz-deprotection-p",
+    "lx-cbz-deprotection-r"
+   ],
    "ex": "O=C(NCCCC)OCc1ccccc1>>NCCCC.Cc1ccccc1",
    "exReagent": "H2, Pd/C",
    "reactants": [
@@ -9674,13 +9505,13 @@
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Protecting groups), not filed in round 2",
+    "source/sink: notes (Q9 p47) give None→None; was n→CO (Table seed (family))",
+    "cat: piel → out, re-derived from the notes' source/sink",
     "axis: from → to moves -2 on the oxidation axis but dOx (per carbon) is -1"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q9 p47",
+   "filingBasis": "notes"
   },
   {
    "id": "raney-ni",
@@ -9706,14 +9537,17 @@
    "source": null,
    "sink": null,
    "sink2": null,
-   "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
-   "ssBasis": "Table seed (detached)",
-   "reagentClass": "other",
-   "reagentRule": "no keyword matched",
+   "ssNote": "H2, Raney Ni removes the thioacetal to CH2 (class was \"other\")",
+   "ssBasis": "notes: Q7 p13; QP p3",
+   "reagentClass": "h2metal",
+   "reagentRule": "notes (Q7 p13; QP p3); keyword rule gave other",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
-   "items": [],
+   "items": [
+    "lx-raney-ni-p",
+    "lx-raney-ni-r"
+   ],
    "ex": "CC1(c2ccccc2)SCCCS1>>CCc1ccccc1",
    "exReagent": "H2, Raney Ni",
    "reactants": [
@@ -9732,11 +9566,9 @@
     "cat: derived from family (Reduction (H₂, metal)), not filed in round 2",
     "to: nothing gained; the group is replaced by H, so C–H"
    ],
-   "provisional": [
-    "source",
-    "sink",
-    "reagentClass"
-   ]
+   "provisional": [],
+   "notesRef": "Q7 p13; QP p3",
+   "filingBasis": "notes"
   }
  ]
 }

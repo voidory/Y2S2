@@ -54,6 +54,8 @@ compilations probably contain the held-out CM2031 AY25/26 CA1, so treat them as 
 Many PDFs are scans or structure images (`text` column). Render pages with `pdftoppm -r 70 -png` and tile 4 per image to read them. CM2031 papers must always be read as images: the text layer omits all structures.
 
 ## Parked
+- Hosting once the repo is private (Pages needs Pro / Student Pack; offline single HTML works now). User: no work on this until the main app is built and in use.
+- Assessment dates: `calendar.json`, all null until the semester starts. Fill in when known; mocks follow at 7 days before.
 - CM2062: exam format unresolved (AY24/25 paper is 70% MCQ on the nine experiments; AY25/26 outline describes article critique). Revisit when the format is known.
 
 ## Decisions (2 Dec 2026, answers to the state report v1, §2)

@@ -460,7 +460,8 @@
   function provLine(r) {
     const f = (r.provisional || []).filter((x) => ['source', 'sink', 'cat', 'reagentClass', 'motif', 'from', 'to', 'dOx', 'cc'].includes(x));
     const stub = (r.flags || []).includes('stub');
-    return `<p class="sm">${f.length ? 'Filed by Claude, provisional: ' + esc(f.map((x) => ({ reagentClass: 'reagent class', cat: 'category', dOx: 'redox count', cc: 'C–C', from: 'classes in', to: 'classes out' }[x] || x)).join(', ')) + '.' : ''}${stub ? ' Stub tags (stage A not in yet).' : ''}${(r.flags || []).some((x) => /^axis:/.test(x)) ? ' Flagged: this move between levels on the functional-group map is not the redox change at carbon.' : ''}</p>`;
+    const basis = r.notesRef ? (r.filingBasis === 'textbook' ? `Mechanism and reagent class: textbook (the notes show no mechanism). ` : `Mechanism and reagent class from the notes, ${esc(r.notesRef)}. `) : '';
+    return `<p class="sm">${basis}${f.length ? 'Filed by Claude, provisional: ' + esc(f.map((x) => ({ reagentClass: 'reagent class', cat: 'category', dOx: 'redox count', cc: 'C–C', from: 'classes in', to: 'classes out' }[x] || x)).join(', ')) + '.' : ''}${stub ? ' Stub tags (stage A not in yet).' : ''}${(r.flags || []).some((x) => /^axis:/.test(x)) ? ' Flagged: this move between levels on the functional-group map is not the redox change at carbon.' : ''}</p>`;
   }
   function readGlyph(id) {
     const r = R[id], lx = LX[id], p = P[id], el = $('#read'); el.classList.remove('idle');

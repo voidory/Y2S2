@@ -96,6 +96,27 @@ On 5 Dec, 17 of 39 functional-group classes had no outgoing arrow in the Atlas g
   - Not yet checked page by page.
 - **Graph limits that remain:** Boc and Cbz carbamates are detected as `amide` (no carbamate class). 75 of 109 arrows rest on one reaction.
 
+## Filings checked against the notes (5 Dec 2026)
+`filings.json` holds source, sink and reagent class for all 144 entries:
+- 123 are read off the lecturer's arrows or labels in the page images, with the page;
+- 21 are `textbook`, because the notes show no mechanism for them.
+
+Only the 47 motif candidates are still provisional. Changes the notes forced:
+- **Ito files TsCl and SOCl2 activation as "acyl substitution" at S.** So tosylation and SOCl2 on an acid are filed with CO–LG, not C–LG.
+- **Qiao files Baeyer–Villiger, Beckmann and Wolff–Kishner as nucleophilic addition to C=O, then a 1,2-shift or loss of N2.** They were outside the grid and are now n → C=O.
+- **NaBH4 on an enone attacks the β-carbon first** (Ito, T5A p13: NaBH4 0:100, LiAlH4 85:15). It is now filed H⁻ → β-C.
+- **Mechanisms drawn in the notes that we had put outside the grid:**
+  - diazotisation (the amine attacks NO⁺);
+  - benzyne (the first arrow is an E2-like deprotonation);
+  - Pinnick (chlorite adds to C=O);
+  - the nitrile reductions and hydrolysis.
+- **The protecting-group entries:**
+  - TBAF is F⁻ attacking Si (filed with C–LG, like TBS protection);
+  - Cbz removal is hydrogenolysis (outside the grid);
+  - Boc removal starts by protonation (H⁺).
+- **Slides marked "Mechanism(s) Not Tested":** the diazonium follow-ups (T3A p14), ArNO2 reduction (T5A p42), dithiane hydrolysis (Q7 p15), the Gilman + acid chloride route (Q1 p40), and the sordarin synthesis (T6A p18).
+- **Stork enamine:** Q7 p8 alkylates with an alkyl halide (SN2), and Q7 p10 does the Michael version. Our example is the Michael version.
+
 ## Next
 - Match items to Ito's and Qiao's worked examples and tutorials (page images), to settle routine vs variant.
 - Build the reagent lexicon from the audit: every reagent/condition seen, its transformation and its selectivity rule.

@@ -34,6 +34,10 @@ SEED_TABLE = ROOT / "app" / "prototypes" / "round3" / "table" / "tags.js"
 SEED_ARROWS = ROOT / "app" / "prototypes" / "round3" / "arrows" / "tags.js"
 OUT_JSON = ROOT / "modules" / "CM2031" / "atlas.json"
 OUT_MD = ROOT / "modules" / "CM2031" / "atlas.md"
+# Filings checked against the lecture notes (page images): source, sink and reagent class per entry, with the page.
+# A field present here is no longer provisional. Source/sink are read off the lecturer's arrows; a filing that
+# leaves source/sink out (arrows not drawn) settles only the reagent class.
+FILINGS = ROOT / "modules" / "CM2031" / "filings.json"
 
 # ───────────────────────────── functional groups ─────────────────────────────
 # Oxidation level (ox) = Clayden's scheme as Claude remembers it: the number of bonds from the functional carbon to
@@ -740,6 +744,12 @@ def build(problems):
     if problems:
         return None
     lex = json.loads(LEX.read_text())
+    filings = {f["id"]: f for f in json.loads(FILINGS.read_text())}
+    rc_ids = {c[0] for c in REAGENT_CLASSES}
+    src_ids, snk_ids = {x[0] for x in SOURCES}, {x[0] for x in SINKS}
+    for fid in filings:
+        if fid not in {e["id"] for e in lex}:
+            problems.append(f"filing names unknown entry {fid}")
     pack = json.loads(PACK.read_text())
     r2 = js_object(R2, "DATA")["cm2031"]
     t_table = js_object(SEED_TABLE, "TAGS")
@@ -837,6 +847,44 @@ def build(problems):
                    reactants=e.get("reactants", []), products=e.get("products", []),
                    substrate=None, partners=[], mainProduct=None, oxShift=None, ccHeuristic=None, ccMapped=None,
                    flags=flags, provisional=prov)
+        fil = filings.get(eid)
+        if fil:
+            if fil["reagentClass"] not in rc_ids:
+                problems.append(f"filing {eid}: unknown reagent class {fil['reagentClass']}")
+            for k, vocab in (("source", src_ids), ("sink", snk_ids)):
+                if k in fil and fil[k] is not None and fil[k] not in vocab:
+                    problems.append(f"filing {eid}: unknown {k} {fil[k]}")
+            if fil["reagentClass"] != rec["reagentClass"]:
+                rec["reagentRule"] = f"notes ({fil['ref']}); keyword rule gave {rec['reagentClass']}"
+            rec["reagentClass"] = fil["reagentClass"]
+            prov.remove("reagentClass")
+            if "source" in fil and "sink" in fil:
+                changed = (fil["source"], fil["sink"]) != (rec["source"], rec["sink"])
+                if changed:
+                    flags.append(f"source/sink: notes ({fil['ref']}) give {fil['source']}→{fil['sink']}; was {rec['source']}→{rec['sink']} ({rec['ssBasis']})")
+                    if fil["source"] is None:
+                        rec["sink2"] = None
+                rec["source"], rec["sink"] = fil["source"], fil["sink"]
+                rec["ssNote"], rec["ssBasis"] = fil["note"], f"notes: {fil['ref']}"
+                prov.remove("source"); prov.remove("sink")
+                if fil.get("sink2"):
+                    rec["sink2"] = fil["sink2"]
+                if fil.get("cat"):
+                    if fil["cat"] != rec["cat"]:
+                        flags.append(f"cat: {rec['cat']} → {fil['cat']}, set with the notes filing")
+                    rec["cat"] = fil["cat"]
+                elif changed and eid not in r2_entries and eid not in CAT_OVERRIDE:
+                    s_, k_ = fil["source"], fil["sink"]
+                    newcat = "pinu" if s_ in ("pi", "ar", "en") else {"H": "acid", "LG": "sigma", "CO": "piel", "COLG": "piel", "BC": "piel", "ARLG": "piel"}.get(k_, "out")
+                    if newcat != rec["cat"]:
+                        flags.append(f"cat: {rec['cat']} → {newcat}, re-derived from the notes' source/sink")
+                        rec["cat"] = newcat
+            else:
+                rec["ssNote"] = ((rec["ssNote"] or "") + f" Notes ({fil['ref']}): {fil['note']}").strip()
+            rec["notesRef"] = fil["ref"]
+            rec["filingBasis"] = fil.get("basis", "notes")
+            if rec["filingBasis"] == "textbook":
+                rec["ssBasis"] = f"textbook (notes: {fil['ref']})"
         if not e.get("ex"):
             flags.append("explain-type: no example reaction; from/to, dOx, cc and motif left empty")
             reactions.append(rec)
@@ -985,7 +1033,7 @@ def markdown(data, seed_diffs):
           "- **items** = ids of items in `app/content/cm2031.json` whose `entry` is this id.",
           "- **cat** = round 2's per-entry category where the entry was in round 2's sample (35 entries). Otherwise from the round-2 family the entry's lexicon family and skill map to (flagged). Round 2's rule \"hydride reductions are Nu (H⁻) → C=O, with *outside* accepted\" is extended to the other hydride reductions (flagged). "
           "Two lexicon families have no round-2 family (*1,2-shift to O or N*, *Umpolung*): their category comes from source/sink (π, arene or enol source → pinu; H⁺ → acid; C–LG → sigma; C=O, CO–LG, β-C, Ar–LG → piel; otherwise out).",
-          "- **source / sink.** The round-3 Table seed's vocabulary (rows and columns). Per entry: Claude's atlas filing (`SS_EXT` in the script) if given, else the Table's entry tag, else its family placement, else outside the grid. `ssBasis` says which. All provisional.",
+          "- **source / sink.** The round-3 Table seed's vocabulary (rows and columns). Per entry: Claude's atlas filing (`SS_EXT` in the script) if given, else the Table's entry tag, else its family placement, else outside the grid. `ssBasis` says which. Then `modules/CM2031/filings.json` overrides source, sink and reagent class: `notes: <page>` where the lecturer's arrows or labels were read off the page image (123 entries, 5 Dec 2026), `textbook` where the notes show no mechanism (21). Neither is provisional; only motifs still are.",
           "- **motif.** Claude assigns a candidate per entry (`MOTIF_TAG`). It stands only if the motif's SMARTS matches the main product and the matched atoms include a bond the reaction made (or, for 1,6-dicarbonyl, broke). Otherwise `motif` is null, `motifStatus` is `unconfirmed`, and the entry is flagged. `motifsMatched` lists every motif the product shows at a new bond, whatever the candidate; it depends on the atom map and is for information only (acetal formation shows *1,2-dioxygenated* there because the map cannot tell which O leaves).",
           ""]
 

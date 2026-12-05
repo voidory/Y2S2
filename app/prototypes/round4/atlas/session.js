@@ -377,7 +377,9 @@
   }
   function provField(vid, r) {
     const f = { mech: ['source', 'sink'], fg: ['from', 'to', 'cc'], dis: ['motif'], rea: ['reagentClass'] }[vid].filter((x) => prov(r, x));
-    return f.length ? 'Filed by Claude, provisional.' + ((r.flags || []).includes('stub') ? ' Stub tags.' : '') : '';
+    if (f.length) return 'Filed by Claude, provisional.' + ((r.flags || []).includes('stub') ? ' Stub tags.' : '');
+    if ((vid === 'mech' || vid === 'rea') && r.notesRef) return r.filingBasis === 'textbook' ? 'Filed from the textbook: the notes show no mechanism.' : 'From the notes, ' + r.notesRef + '.';
+    return '';
   }
   function markChoices(sel, opts, i) {
     const box = $(sel); box.classList.add('done');

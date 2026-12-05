@@ -17,12 +17,12 @@ Feeds the round-4 Atlas prototype (`app/prototypes/round4/BRIEF.md`, data stage 
 | 88 | with `dOx` computed (38 null because a C–C bond forms) |
 | 38 | forming a C–C bond (`cc`); 12 breaking one |
 | 47 | with a confirmed motif; 0 unconfirmed |
-| 98 | with a source and sink; 46 outside the grid |
-| 130 | with app items (252 items) |
+| 110 | with a source and sink; 34 outside the grid |
+| 144 | with app items (280 items) |
 
-Reactions per category: acid 4, pinu 34, piel 45, sigma 20, out 41.
+Reactions per category: acid 5, pinu 34, piel 48, sigma 22, out 35.
 
-Reactions per reagent class: radical 6, ylide 3, pg 2, organometallic 9, electrophile 20, hydride 15, h2metal 4, dissolving 5, oxidant 15, base 28, acid 10, nucleophile 11, other 16.
+Reactions per reagent class: radical 6, ylide 3, pg 3, organometallic 9, electrophile 23, hydride 13, h2metal 5, dissolving 6, oxidant 15, base 25, acid 12, nucleophile 16, other 8.
 
 ## Rules
 
@@ -35,7 +35,7 @@ Reactions per reagent class: radical 6, ylide 3, pg 2, organometallic 9, electro
 - **marks** = the chunk's audited marks ÷ the number of lexicon entries with that chunk's skill (rounded to 0.01). Chunk = the app chunk whose `skill` equals the entry's.
 - **items** = ids of items in `app/content/cm2031.json` whose `entry` is this id.
 - **cat** = round 2's per-entry category where the entry was in round 2's sample (35 entries). Otherwise from the round-2 family the entry's lexicon family and skill map to (flagged). Round 2's rule "hydride reductions are Nu (H⁻) → C=O, with *outside* accepted" is extended to the other hydride reductions (flagged). Two lexicon families have no round-2 family (*1,2-shift to O or N*, *Umpolung*): their category comes from source/sink (π, arene or enol source → pinu; H⁺ → acid; C–LG → sigma; C=O, CO–LG, β-C, Ar–LG → piel; otherwise out).
-- **source / sink.** The round-3 Table seed's vocabulary (rows and columns). Per entry: Claude's atlas filing (`SS_EXT` in the script) if given, else the Table's entry tag, else its family placement, else outside the grid. `ssBasis` says which. All provisional.
+- **source / sink.** The round-3 Table seed's vocabulary (rows and columns). Per entry: Claude's atlas filing (`SS_EXT` in the script) if given, else the Table's entry tag, else its family placement, else outside the grid. `ssBasis` says which. Then `modules/CM2031/filings.json` overrides source, sink and reagent class: `notes: <page>` where the lecturer's arrows or labels were read off the page image (123 entries, 5 Dec 2026), `textbook` where the notes show no mechanism (21). Neither is provisional; only motifs still are.
 - **motif.** Claude assigns a candidate per entry (`MOTIF_TAG`). It stands only if the motif's SMARTS matches the main product and the matched atoms include a bond the reaction made (or, for 1,6-dicarbonyl, broke). Otherwise `motif` is null, `motifStatus` is `unconfirmed`, and the entry is flagged. `motifsMatched` lists every motif the product shows at a new bond, whatever the candidate; it depends on the atom map and is for information only (acetal formation shows *1,2-dioxygenated* there because the map cannot tell which O leaves).
 
 ## Functional groups (Claude's table; check)
@@ -129,17 +129,17 @@ Tried in this order on the example's reagent text (`exReagent`, with H3O+ work-u
 |---:|---|---|---|---:|
 | 1 | `radical` | radical initiator | `AIBN\|hν\|ROOR\|peroxide\|initiator\|\blight\b` | 6 |
 | 2 | `ylide` | ylide or phosphonate | `Ph3P=\|ylide\|Me3S\+\|\(EtO\)2P\|phosphonate` | 3 |
-| 3 | `pg` | protecting-group reagent | `TBSCl\|TBDMS\|\bDHP\b\|Dihydropyran\|TMSCl` | 2 |
+| 3 | `pg` | protecting-group reagent | `TBSCl\|TBDMS\|\bDHP\b\|Dihydropyran\|TMSCl` | 3 |
 | 4 | `organometallic` | organometallic | `Mg[BI]r\|\bRMg\|RLi\b\|n-BuLi\|t-BuLi\|CuLi\|cuprate\|Grignard\|\bMg\b` | 9 |
-| 5 | `electrophile` | halogen / electrophile | `\bBr2\b\|\bCl2\b\|\bI2\b\|NBS\|HNO3\|AlCl3\|FeBr3\|NaNO2\|HBr\|Hg\(OAc\)2\|HgSO4\|HgCl2\|PhSeCl\|TsCl\|MsCl\|PBr3\|SOCl2` | 20 |
-| 6 | `hydride` | hydride | `NaBH4\|LiAlH4\|LiBH4\|DIBAL\|BH3\|9-BBN\|LiBEt3H\|Selectride\|NaBH3CN\|borane` | 15 |
-| 7 | `h2metal` | H₂ / metal catalyst | `H2,\s*(Pd\|Pt\|Ni\|Lindlar)\|Lindlar` | 4 |
-| 8 | `dissolving` | dissolving metal | `\b(Li\|Na\|K)\b,?\s*(liquid )?NH3\|Zn\(Hg\)\|\bSn\b,?\s*HCl\|\bFe\b,?\s*HCl` | 5 |
+| 5 | `electrophile` | halogen / electrophile | `\bBr2\b\|\bCl2\b\|\bI2\b\|NBS\|HNO3\|AlCl3\|FeBr3\|NaNO2\|HBr\|Hg\(OAc\)2\|HgSO4\|HgCl2\|PhSeCl\|TsCl\|MsCl\|PBr3\|SOCl2` | 23 |
+| 6 | `hydride` | hydride | `NaBH4\|LiAlH4\|LiBH4\|DIBAL\|BH3\|9-BBN\|LiBEt3H\|Selectride\|NaBH3CN\|borane` | 13 |
+| 7 | `h2metal` | H₂ / metal catalyst | `H2,\s*(Pd\|Pt\|Ni\|Lindlar)\|Lindlar` | 5 |
+| 8 | `dissolving` | dissolving metal | `\b(Li\|Na\|K)\b,?\s*(liquid )?NH3\|Zn\(Hg\)\|\bSn\b,?\s*HCl\|\bFe\b,?\s*HCl` | 6 |
 | 9 | `oxidant` | oxidant | `KMnO4\|PCC\|PDC\|CrO3\|Jones\|OsO4\|NaIO4\|HIO4\|\bO3\b\|mCPBA\|peracid\|H2O2\|NaClO2\|NMO\|\bO2\b\|Swern\|Dess` | 15 |
-| 10 | `base` | base | `NaOH\|KOH\|NaOEt\|NaOMe\|t-BuOK\|\bLDA\b\|\bNaH\b\|NaNH2\|LiNH2\|K2CO3\|NaHCO3\|pyridine\|Et3N\|piperidine\|imidazole\|DBU\|\bbase\b\|Base` | 28 |
-| 11 | `acid` | acid | `H2SO4\|H3PO4\|\bHCl\b\|TsOH\|H3O\+\|AcOH\|\bH\+\|HBF4\|BF3` | 10 |
-| 12 | `nucleophile` | nucleophile (Claude's addition) | `NaN3\|NaCN\|KCN\|CuCN\|CuCl\|CuBr\|\bKI\b\|NaI\|HNMe2\|amine\|\bH2O\b\|MeOH\|N2H4\|NH2OH` | 11 |
-| 13 | `other` | other | `(anything)` | 16 |
+| 10 | `base` | base | `NaOH\|KOH\|NaOEt\|NaOMe\|t-BuOK\|\bLDA\b\|\bNaH\b\|NaNH2\|LiNH2\|K2CO3\|NaHCO3\|pyridine\|Et3N\|piperidine\|imidazole\|DBU\|\bbase\b\|Base` | 25 |
+| 11 | `acid` | acid | `H2SO4\|H3PO4\|\bHCl\b\|TsOH\|H3O\+\|AcOH\|\bH\+\|HBF4\|BF3` | 12 |
+| 12 | `nucleophile` | nucleophile (Claude's addition) | `NaN3\|NaCN\|KCN\|CuCN\|CuCl\|CuBr\|\bKI\b\|NaI\|HNMe2\|amine\|\bH2O\b\|MeOH\|N2H4\|NH2OH` | 16 |
+| 13 | `other` | other | `(anything)` | 8 |
 
 ## Source / sink vocabulary (from the round-3 Table seed)
 
@@ -157,7 +157,7 @@ Entries with no source/sink are grouped by the Table's detached groups: redox (r
 |---|---|---|---|---|---:|---|---|---:|---:|
 | `sn2-inversion` | sigma | n → LG | nucleophile | alkylhalide → azide | 0 | ✗ |  | 3.4 | 2 |
 | `sn2-cyanide` | sigma | C → LG | nucleophile | alkylhalide → nitrile | — | ✓ | nitrileC | 3.4 | 2 |
-| `tosylation` | sigma | n → LG | electrophile | alcohol → sulfonate | 0 | ✗ (✓/✗) |  | 3.4 | 2 |
+| `tosylation` | sigma | n → COLG | electrophile | alcohol → sulfonate | 0 | ✗ (✓/✗) |  | 3.4 | 2 |
 | `mitsunobu` | sigma | n → LG | other | alcohol + acid → ester | 0 | ✗ |  | 3.4 | 2 |
 | `pbr3` | sigma | n → LG | electrophile | alcohol → alkylhalide | 0 | ✗ |  | 3.4 | 2 |
 | `socl2-sni` | sigma | n → LG | electrophile | alcohol → alkylhalide | 0 | ✗ |  | 2.0 | 2 |
@@ -166,39 +166,39 @@ Entries with no source/sink are grouped by the Table's detached groups: redox (r
 | `e2-zaitsev-hofmann` | sigma | n → H+LG | base | alkylhalide → alkene | 0 | ✗ |  | 0.67 | 2 |
 | `e2-antiperiplanar` | sigma | n → H+LG | base | alkylhalide → alkene | 0 | ✗ |  | 0.67 | 2 |
 | `e1-dehydration` | sigma | n → H+LG | acid | alcohol → alkene | 0 | ✗ |  | 0.67 | 2 |
-| `n-alkylation` | sigma | n → LG | base | amine + alkylhalide → amine | 0 | ✗ |  | 3.4 | 2 |
+| `n-alkylation` | sigma | n → LG | nucleophile | amine + alkylhalide → amine | 0 | ✗ |  | 3.4 | 2 |
 | `sn2-chemoselectivity` | sigma | C → LG | nucleophile | alkylhalide → nitrile | — | ✓ | nitrileC | 3.4 | 2 |
-| `sn2-cyclohexane` | sigma | n → LG | other | (explain) | — |  |  | 3.4 | 1 |
-| `tosylate-sn2` | sigma | — → — | nucleophile | sulfonate → azide | 0 | ✗ |  | 3.4 | 0 |
-| `azide-reduction` | out | — → — | acid | azide → amine | 0 | ✗ |  | 2.55 | 0 |
-| `acyl-chloride-amide` | piel | — → — | other | acylchloride + amine → amide | 0 | ✗ |  | 4.4 | 0 |
+| `sn2-cyclohexane` | sigma | n → LG | nucleophile | (explain) | — |  |  | 3.4 | 1 |
+| `tosylate-sn2` | sigma | n → LG | nucleophile | sulfonate → azide | 0 | ✗ |  | 3.4 | 2 |
+| `azide-reduction` | out | — → — | dissolving | azide → amine | 0 | ✗ |  | 2.55 | 2 |
+| `acyl-chloride-amide` | piel | n → COLG | nucleophile | acylchloride + amine → amide | 0 | ✗ |  | 4.4 | 2 |
 | `acetylide-formation` | acid | n → H | base | alkyne → organometallic | 0 | ✗ |  | 1.56 | 2 |
 | `acetylide-alkylation` | sigma | C → LG | base | alkyne + alkylhalide → alkyne | — | ✓ | alkyneC | 3.4 | 2 |
 | `acetylide-carbonyl` | piel | C → CO | base | alkyne + aldehyde → alcohol | — | ✓ | alcohol11 | 1.56 | 2 |
 | `lindlar` | out | — → — | h2metal | alkyne → alkene | -1 | ✗ |  | 2.55 | 2 |
 | `dissolving-metal-alkyne` | out | — → — | dissolving | alkyne → alkene | -1 | ✗ |  | 2.55 | 2 |
 | `alkyne-hydration` | pinu | pi → E | electrophile | alkyne → ketone | 0 | ✗ |  | 0.75 | 2 |
-| `alkyne-hydroboration` | pinu | pi → E | hydride | alkyne → aldehyde | 0 | ✗ |  | 0.75 | 2 |
+| `alkyne-hydroboration` | pinu | pi → E | electrophile | alkyne → aldehyde | 0 | ✗ |  | 0.75 | 2 |
 | `sear-directing` | pinu | ar → E | electrophile | arene → arylhalide | 1 | ✗ |  | 1.33 | 2 |
 | `nitration` | pinu | ar → E | electrophile | arene → nitro | 1 | ✗ |  | 1.33 | 2 |
 | `halogenation-arene` | pinu | ar → E | electrophile | arene → arylhalide | 1 | ✗ |  | 1.33 | 2 |
 | `fc-alkylation` | pinu | ar → E | electrophile | arene + alkylhalide → arene | — | ✓ | arylC | 1.33 | 2 |
 | `fc-acylation` | pinu | ar → E | electrophile | arene + acylchloride → ketone | — | ✓ | ketoneacyl | 1.33 | 2 |
 | `benzylic-oxidation` | out | — → — | oxidant | ch → acid | 3 | ✗ |  | 3.64 | 2 |
-| `diazotisation` | out | — → — | electrophile | amine → diazonium | 0 | ✗ |  | 3.75 | 2 |
+| `diazotisation` | out | n → E | electrophile | amine → diazonium | 0 | ✗ |  | 3.75 | 2 |
 | `sandmeyer` | out | — → — | nucleophile | diazonium → nitrile | — | ✓ | nitrileC | 3.75 | 2 |
 | `balz-schiemann` | out | — → — | acid | diazonium → arylhalide | 0 | ✗ |  | 3.75 | 2 |
 | `diazonium-other` | out | — → — | nucleophile | diazonium → arylhalide | 0 | ✗ |  | 3.75 | 2 |
-| `azo-coupling` | pinu | ar → E | other | diazonium → azo | 1 | ✗ |  | 1.33 | 2 |
-| `snar` | piel | n → ARLG | base | arylhalide → ether | 0 | ✗ |  | 7.5 | 2 |
+| `azo-coupling` | pinu | ar → E | electrophile | diazonium → azo | 1 | ✗ |  | 1.33 | 2 |
+| `snar` | piel | n → ARLG | nucleophile | arylhalide → ether | 0 | ✗ |  | 7.5 | 2 |
 | `smiles-rearrangement` | piel | n → ARLG | base | ether → alcohol | 0 | ✗ |  | 7.5 | 2 |
-| `benzyne` | out | — → — | base | arylhalide → amine | 0 | ✗ |  | 11.0 | 2 |
+| `benzyne` | sigma | n → H+LG | base | arylhalide → amine | 0 | ✗ |  | 11.0 | 2 |
 | `aromaticity` | out | — → — | other | (explain) | — |  |  | 22.0 | 1 |
 | `heteroaromatic-basicity` | acid | n → H | other | (explain) | — |  |  | 14.67 | 1 |
 | `bromohydrin` | pinu | pi → E | electrophile | alkene → alkylhalide, alcohol | 1 | ✗ |  | 0.75 | 2 |
 | `halolactonisation` | pinu | pi → E | electrophile | alkene, acid → alkylhalide, lactone | 1 | ✗ |  | 0.75 | 2 |
 | `oxymercuration` | pinu | pi → E | electrophile | alkene → alcohol | 0 | ✗ |  | 0.75 | 2 |
-| `hydroboration` | pinu | pi → E | hydride | alkene → alcohol | 0 | ✗ |  | 0.75 | 2 |
+| `hydroboration` | pinu | pi → E | electrophile | alkene → alcohol | 0 | ✗ |  | 0.75 | 2 |
 | `hx-addition` | pinu | pi → H | electrophile | alkene → alkylhalide | 0 | ✗ |  | 0.75 | 2 |
 | `epoxidation` | pinu | pi → E | oxidant | alkene → epoxide | 1 | ✗ | dioxy12 | 2.0 | 2 |
 | `henbest` | pinu | pi → E | oxidant | alkene → epoxide | 1 | ✗ | dioxy12 | 2.0 | 2 |
@@ -216,17 +216,17 @@ Entries with no source/sink are grouped by the Table's detached groups: redox (r
 | `small-hydride-axial` | piel | Hm → CO | hydride | ketone → alcohol | -1 | ✗ |  | 2.55 | 2 |
 | `bulky-hydride-equatorial` | piel | Hm → CO | hydride | ketone → alcohol | -1 | ✗ |  | 2.55 | 2 |
 | `norbornanone` | piel | Hm → CO | hydride | ketone → alcohol | -1 | ✗ |  | 2.55 | 2 |
-| `enone-reduction` | piel | Hm → CO | hydride | enone → alcohol | -2 | ✗ |  | 2.55 | 2 |
+| `enone-reduction` | piel | Hm → BC | hydride | enone → alcohol | -2 | ✗ |  | 2.55 | 2 |
 | `catalytic-hydrogenation` | out | — → — | h2metal | enone → ketone | -1 | ✗ |  | 2.55 | 2 |
 | `birch-edg` | out | — → — | dissolving | arene → alkene | -1 | ✗ |  | 2.55 | 2 |
 | `birch-ewg` | out | — → — | dissolving | arene → alkene | -1 | ✗ |  | 2.55 | 2 |
 | `clemmensen` | out | — → — | dissolving | ketone → ch | -2 | ✗ |  | 2.55 | 2 |
 | `nitro-reduction` | out | — → — | dissolving | nitro → amine | 0 | ✗ |  | 2.55 | 2 |
-| `nitrile-lialh4` | out | — → — | hydride | nitrile → amine | -2 | ✗ |  | 2.55 | 0 |
-| `dibal-nitrile` | out | — → — | hydride | nitrile → aldehyde | -1 | ✗ |  | 2.55 | 0 |
+| `nitrile-lialh4` | piel | Hm → CO | hydride | nitrile → amine | -2 | ✗ |  | 2.55 | 2 |
+| `dibal-nitrile` | piel | Hm → CO | hydride | nitrile → aldehyde | -1 | ✗ |  | 2.55 | 2 |
 | `pcc-pdc-dry` | out | — → — | oxidant | alcohol → aldehyde | 1 | ✗ |  | 3.64 | 2 |
 | `pdc-wet` | out | — → — | oxidant | alcohol → acid | 2 | ✗ |  | 3.64 | 2 |
-| `pinnick` | out | — → — | oxidant | enone → alkene, acid | 1 | ✗ |  | 3.64 | 2 |
+| `pinnick` | piel | n → CO | oxidant | enone → alkene, acid | 1 | ✗ |  | 3.64 | 2 |
 | `oso4-diol` | out | — → — | oxidant | alkene → diol12 | 1 | ✗ | dioxy12 | 3.64 | 2 |
 | `naio4-cleavage` | out | — → — | oxidant | diol12 → aldehyde | — | ✗ | dicarbonyl16 | 3.64 | 2 |
 | `lemieux-johnson` | out | — → — | oxidant | alkene → aldehyde, ketone | — | ✗ | dicarbonyl16 | 3.64 | 2 |
@@ -242,14 +242,14 @@ Entries with no source/sink are grouped by the Table's detached groups: redox (r
 | `grignard-co2` | piel | C → CO | organometallic | organometallic + co2 → acid | — | ✓ | acidCO2 | 1.56 | 2 |
 | `weinreb-ketone` | piel | C → COLG | organometallic | amide + organometallic → ketone | — | ✓ | ketoneacyl | 1.56 | 2 |
 | `cuprate-conjugate` | piel | C → BC | organometallic | enone + organometallic → ketone | — | ✓ | betasub | 1.56 | 2 |
-| `nitrile-hydrolysis` | piel | — → — | other | nitrile → acid | 0 | ✗ |  | 4.4 | 0 |
+| `nitrile-hydrolysis` | piel | n → CO | acid | nitrile → acid | 0 | ✗ |  | 4.4 | 2 |
 | `acetal` | piel | n → CO | acid | ketone + diol12 → acetal | 0 | ✗ |  | 4.4 | 2 |
 | `imine` | piel | n → CO | acid | ketone + amine → imine | 0 | ✗ |  | 4.4 | 2 |
 | `enamine` | piel | n → CO | acid | ketone + amine → enamine | 0 | ✗ |  | 4.4 | 2 |
 | `reductive-amination` | piel | n → CO | hydride | ketone → amine | -1 | ✗ |  | 4.4 | 2 |
-| `wolff-kishner` | out | — → — | base | ketone → ch | -2 | ✗ |  | 4.4 | 2 |
-| `beckmann` | out | — → — | acid | ketone → amide | — | ✗ |  | 4.4 | 2 |
-| `baeyer-villiger` | out | — → — | oxidant | ketone → ester | — | ✗ |  | 3.64 | 2 |
+| `wolff-kishner` | piel | n → CO | base | ketone → ch | -2 | ✗ |  | 4.4 | 2 |
+| `beckmann` | piel | n → CO | acid | ketone → amide | — | ✗ |  | 4.4 | 2 |
+| `baeyer-villiger` | piel | n → CO | oxidant | ketone → ester | — | ✗ |  | 3.64 | 2 |
 | `haloform` | pinu | en → E | electrophile | ketone → acid | — | ✗ |  | 4.4 | 2 |
 | `kinetic-enolate` | pinu | en → LG | base | ketone + alkylhalide → ketone | — | ✓ | alphasub | 3.12 | 2 |
 | `thermodynamic-enolate` | pinu | en → LG | base | ketone + alkylhalide → ketone | — | ✓ | alphasub | 3.12 | 2 |
@@ -289,16 +289,16 @@ Entries with no source/sink are grouped by the Table's detached groups: redox (r
 | `cumene-process` | out | — → — | radical | arene → phenol | — | ✗ |  | 3.14 | 2 |
 | `acetal-protection` | piel | n → CO | acid | ketone + diol12 → acetal | 0 | ✗ |  | 2.11 | 2 |
 | `silyl-ether` | piel | n → LG | pg | alcohol → silylether | 0 | ✗ |  | 2.11 | 2 |
-| `benzyl-ether` | out | n → CO | h2metal | ether → alcohol | -1 | ✗ |  | 2.11 | 2 |
+| `benzyl-ether` | out | — → — | h2metal | ether → alcohol | -1 | ✗ |  | 2.11 | 2 |
 | `thp-ether` | piel | n → CO | pg | alcohol + alkene, ether → acetal | 0 | ✗ |  | 2.11 | 2 |
-| `tbaf-desilylation` | piel | n → CO | base | silylether → alcohol | 0 | ✗ |  | 2.11 | 0 |
-| `acid-chloride` | piel | — → — | electrophile | acid → acylchloride | 0 | ✗ |  | 4.4 | 0 |
-| `acyl-chloride-ester` | piel | — → — | base | acylchloride + alcohol → ester | 0 | ✗ |  | 4.4 | 0 |
-| `ester-hydrolysis` | piel | — → — | other | ester → acid | 0 | ✗ |  | 2.11 | 0 |
-| `acetal-hydrolysis` | piel | n → CO | other | acetal → ketone | 0 | ✗ |  | 2.11 | 0 |
-| `boc-deprotection` | piel | n → CO | other | amide → amine | 0 | ✗ |  | 2.11 | 0 |
-| `cbz-deprotection` | piel | n → CO | h2metal | amide → amine | -1 | ✗ |  | 2.11 | 0 |
-| `raney-ni` | out | — → — | other | thioacetal → ch | -2 | ✗ |  | 4.4 | 0 |
+| `tbaf-desilylation` | sigma | n → LG | pg | silylether → alcohol | 0 | ✗ |  | 2.11 | 2 |
+| `acid-chloride` | piel | n → COLG | electrophile | acid → acylchloride | 0 | ✗ |  | 4.4 | 2 |
+| `acyl-chloride-ester` | piel | n → COLG | nucleophile | acylchloride + alcohol → ester | 0 | ✗ |  | 4.4 | 2 |
+| `ester-hydrolysis` | piel | n → COLG | base | ester → acid | 0 | ✗ |  | 2.11 | 2 |
+| `acetal-hydrolysis` | piel | n → CO | acid | acetal → ketone | 0 | ✗ |  | 2.11 | 2 |
+| `boc-deprotection` | acid | n → H | acid | amide → amine | 0 | ✗ |  | 2.11 | 2 |
+| `cbz-deprotection` | out | — → — | h2metal | amide → amine | -1 | ✗ |  | 2.11 | 2 |
+| `raney-ni` | out | — → — | h2metal | thioacetal → ch | -2 | ✗ |  | 4.4 | 2 |
 
 ## Needs a chemist's check
 
@@ -442,10 +442,30 @@ Family-level summary of the real disagreements (not just granularity):
 - Kept from round 2: 35 entries.
 - Derived from the round-2 family (96): `mitsunobu`, `pbr3`, `socl2-sni`, `socl2-allylic`, `sn1`, `n-alkylation`, `sn2-chemoselectivity`, `sn2-cyclohexane`, `tosylate-sn2`, `azide-reduction`, `acyl-chloride-amide`, `acetylide-formation`, `acetylide-alkylation`, `dissolving-metal-alkyne`, `fc-alkylation`, `fc-acylation`, `diazonium-other`, `azo-coupling`, `snar`, `smiles-rearrangement`, `benzyne`, `aromaticity`, `heteroaromatic-basicity`, `halolactonisation`, `oxymercuration`, `hydroboration`, `hx-addition`, `epoxidation`, `henbest`, `epoxide-opening-basic`, `epoxide-opening-acidic`, `epoxide-grignard`, `anti-diol`, `hydride-ladder`, `catalytic-hydrogenation`, `birch-edg`, `birch-ewg`, `clemmensen`, `nitro-reduction`, `nitrile-lialh4`, `dibal-nitrile`, `pinnick`, `oso4-diol`, `naio4-cleavage`, `lemieux-johnson`, `ozonolysis-reductive`, `kmno4-cleavage`, `selective-ozonolysis`, `pka-ladder`, `base-vs-nucleophile`, `grignard-co2`, `weinreb-ketone`, `nitrile-hydrolysis`, `acetal`, `imine`, `enamine`, `reductive-amination`, `wolff-kishner`, `alpha-halogenation-acid`, `enolate-alkylation`, `nitrile-alkylation`, `malonic-ester`, `acetoacetic-ester`, `decarboxylation`, `selenoxide-elimination`, `aldol`, `crossed-aldol`, `intramolecular-aldol`, `claisen`, `dieckmann`, `knoevenagel`, `henry`, `mannich`, `cyanide-conjugate`, `nucleophilic-epoxidation`, `robinson`, `hard-soft-addition`, `wittig`, `hwe`, `corey-chaykovsky`, `stork-enamine`, `radical-stability`, `nbs-allylic`, `kharasch`, `cumene-process`, `acetal-protection`, `silyl-ether`, `thp-ether`, `tbaf-desilylation`, `acid-chloride`, `acyl-chloride-ester`, `ester-hydrolysis`, `acetal-hydrolysis`, `boc-deprotection`, `cbz-deprotection`, `raney-ni`.
 - Round 2's hydride rule extended (8): `lialh4-acid-ester`, `libh4`, `bh3-acid`, `dibal`, `small-hydride-axial`, `bulky-hydride-equatorial`, `norbornanone`, `enone-reduction`.
-- Family not in round 2, derived from source/sink: `beckmann` (out), `baeyer-villiger` (out), `dithiane` (sigma), `dithiane-hydrolysis` (out).
+- Family not in round 2, derived from source/sink: `beckmann` (piel), `baeyer-villiger` (piel), `dithiane` (sigma), `dithiane-hydrolysis` (out).
 - Overridden: `benzyl-ether` → out: Its example is the removal (H2, Pd/C hydrogenolysis), not a Nu → C=O step: filed outside, not with protecting groups' π-electrophile category.
 
 ### Other flags
 
+- `tosylation`: source/sink: notes (T1A p27) give n→COLG; was n→LG (Table seed (entry))
+- `tosylate-sn2`: source/sink: notes (T2A p12) give n→LG; was None→None (Table seed (detached))
+- `acyl-chloride-amide`: source/sink: notes (T2A p12) give n→COLG; was None→None (Table seed (detached))
+- `diazotisation`: source/sink: notes (T3A p13) give n→E; was None→None (Table seed (detached))
+- `benzyne`: source/sink: notes (T3A p15) give n→H; was None→None (Table seed (detached))
+- `enone-reduction`: source/sink: notes (T5A p13) give Hm→BC; was Hm→CO (Claude (atlas))
+- `nitrile-lialh4`: source/sink: notes (T5A p21) give Hm→CO; was None→None (Table seed (detached))
+- `dibal-nitrile`: source/sink: notes (T5A p21) give Hm→CO; was None→None (Table seed (detached))
+- `pinnick`: source/sink: notes (T6A p10) give n→CO; was None→None (Table seed (detached))
 - `ozonolysis-reductive`: main product: the first product has one carbon, so the largest (CCC(C)=O) is used
 - `li-halogen-exchange`: not counted as partner (no atom in the main product): [Li][CH2]CCC
+- `nitrile-hydrolysis`: source/sink: notes (Q1 p47) give n→CO; was None→None (Table seed (detached))
+- `wolff-kishner`: source/sink: notes (Q3 p15) give n→CO; was None→None (Table seed (detached))
+- `beckmann`: source/sink: notes (Q3 p6, p18) give n→CO; was None→None (Table seed (detached))
+- `baeyer-villiger`: source/sink: notes (Q3 p11, p18) give n→CO; was None→None (Table seed (detached))
+- `benzyl-ether`: source/sink: notes (Q9 p14) give None→None; was n→CO (Table seed (family))
+- `tbaf-desilylation`: source/sink: notes (Q9 p21) give n→LG; was n→CO (Table seed (family))
+- `acid-chloride`: source/sink: notes (Q9 p37) give n→COLG; was None→None (Table seed (detached))
+- `acyl-chloride-ester`: source/sink: notes (Q9 p37) give n→COLG; was None→None (Table seed (detached))
+- `ester-hydrolysis`: source/sink: notes (QP p4) give n→COLG; was None→None (Table seed (detached))
+- `boc-deprotection`: source/sink: notes (Q9 p47) give n→H; was n→CO (Table seed (family))
+- `cbz-deprotection`: source/sink: notes (Q9 p47) give None→None; was n→CO (Table seed (family))
