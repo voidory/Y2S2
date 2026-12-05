@@ -1,6 +1,6 @@
 {
  "note": "CM2031 atlas, data stage A. Computed by tools/build_atlas.py from modules/CM2031/lexicon.json with RDKit: from/to (functional groups by SMARTS), dOx, cc (heuristic plus listed overrides), motif confirmation. Claude's provisional tags: source, sink, reagentClass, motif candidates, the oxidation levels in `fg`. Each reaction's `provisional` lists its Claude-filed fields; `flags` lists every rule applied and every doubt.",
- "built": "2026-12-04",
+ "built": "2026-12-05",
  "bands": [
   {
    "id": "CH",
@@ -246,9 +246,9 @@
    "short": "RCOOH",
    "ox": 3,
    "band": "CO",
-   "smarts": "[CX3](=O)[OX2H1,OX1-]",
+   "smarts": "[#6][CX3](=O)[OX2H1,OX1-]",
    "kind": "claim",
-   "note": "Includes carboxylate."
+   "note": "Includes carboxylate. The SMARTS includes the α-carbon."
   },
   {
    "id": "lactone",
@@ -326,9 +326,9 @@
    "short": "RCN",
    "ox": 3,
    "band": "N",
-   "smarts": "[CX2]#[NX1]",
+   "smarts": "[#6][CX2]#[NX1]",
    "kind": "claim",
-   "note": "Acid level."
+   "note": "Acid level. The SMARTS includes the α-carbon so that changes there are seen."
   },
   {
    "id": "imine",
@@ -693,7 +693,7 @@
   {
    "id": "pg",
    "name": "protecting-group reagent",
-   "rule": "TBSCl|TBDMS|\\bDHP\\b|Dihydropyran|TMSCl|BnBr"
+   "rule": "TBSCl|TBDMS|\\bDHP\\b|Dihydropyran|TMSCl"
   },
   {
    "id": "organometallic",
@@ -703,7 +703,7 @@
   {
    "id": "electrophile",
    "name": "halogen / electrophile",
-   "rule": "Br2|Cl2|\\bI2\\b|NBS|HNO3|AlCl3|FeBr3|NaNO2|HBr|Hg\\(OAc\\)2|HgSO4|HgCl2|PhSeCl|TsCl|MsCl|PBr3|SOCl2"
+   "rule": "\\bBr2\\b|\\bCl2\\b|\\bI2\\b|NBS|HNO3|AlCl3|FeBr3|NaNO2|HBr|Hg\\(OAc\\)2|HgSO4|HgCl2|PhSeCl|TsCl|MsCl|PBr3|SOCl2"
   },
   {
    "id": "hydride",
@@ -718,7 +718,7 @@
   {
    "id": "dissolving",
    "name": "dissolving metal",
-   "rule": "\\b(Li|Na|K)\\b,?\\s*(liquid )?NH3|NH3\\(l\\)|Zn\\(Hg\\)|\\bSn\\b,?\\s*HCl|\\bFe\\b,?\\s*HCl"
+   "rule": "\\b(Li|Na|K)\\b,?\\s*(liquid )?NH3|Zn\\(Hg\\)|\\bSn\\b,?\\s*HCl|\\bFe\\b,?\\s*HCl"
   },
   {
    "id": "oxidant",
@@ -733,7 +733,7 @@
   {
    "id": "acid",
    "name": "acid",
-   "rule": "H2SO4|H3PO4|\\bHCl\\b|TsOH|H3O\\+|AcOH|\\bH\\+|HBF4|BF3|acid"
+   "rule": "H2SO4|H3PO4|\\bHCl\\b|TsOH|H3O\\+|AcOH|\\bH\\+|HBF4|BF3"
   },
   {
    "id": "nucleophile",
@@ -751,16 +751,16 @@
    "id": "cyclohexenone",
    "name": "cyclohexenone",
    "short": "cyclohexenone",
-   "smarts": "[#8]=[#6]1[#6:1]=[#6:2][#6][#6][#6]1",
-   "disconnection": "Robinson annulation: disconnect the ring C=C (aldol) and then the Michael bond: ketone + methyl vinyl ketone.",
+   "smarts": "[#8]=[#6:1]1[#6:2]=[#6:3][#6:4][#6:5][#6:6]1",
+   "disconnection": "Robinson annulation: disconnect the ring C=C (aldol) and then the Michael bond: ketone + methyl vinyl ketone. Checked only as 'a ring atom is in a new C–C bond': by bond count alone the atom map cannot tell which ring of the product is the old one.",
    "glyph": "O=C1–C=C–C–C–C1",
-   "bond": "CC"
+   "bond": "ring"
   },
   {
    "id": "dicarbonyl15",
    "name": "1,5-dicarbonyl",
    "short": "1,5-diC=O",
-   "smarts": "[#8]=[#6:1][#6:2][#6:3][#6:4][#6:5]=[#8]",
+   "smarts": "[#8]=[#6:1]~[#6:2]~[#6:3]~[#6:4]~[#6:5]=[#8]",
    "disconnection": "Michael: disconnect C2–C3 (or C3–C4): an enolate (or enamine) + an enone.",
    "glyph": "O=C–C–C–C–C=O",
    "bond": "CC"
@@ -913,7 +913,7 @@
    "id": "dicarbonyl16",
    "name": "1,6-dicarbonyl",
    "short": "1,6-diC=O",
-   "smarts": "[#8]=[#6:1][#6][#6][#6][#6][#6:2]=[#8]",
+   "smarts": "[#8]=[#6:1]~[#6]~[#6]~[#6]~[#6]~[#6:2]=[#8]",
    "disconnection": "Reconnect C1 to C6: a cyclohexene, cleaved by ozonolysis or OsO4/NaIO4.",
    "glyph": "O=C–C4–C=O",
    "bond": "broken"
@@ -1091,8 +1091,8 @@
     "sulfonate"
    ],
    "fromPartner": [],
-   "dOx": null,
-   "cc": true,
+   "dOx": 0,
+   "cc": false,
    "ccBroken": false,
    "source": "n",
    "sink": "LG",
@@ -1103,9 +1103,7 @@
    "reagentRule": "'TsCl' in exReagent",
    "motif": null,
    "motifStatus": null,
-   "motifsMatched": [
-    "arylC"
-   ],
+   "motifsMatched": [],
    "items": [
     "lx-tosylation-p",
     "lx-tosylation-r"
@@ -1123,10 +1121,9 @@
    "mainProduct": "CC[C@@H](C)OS(=O)(=O)c1ccc(C)cc1",
    "oxShift": 0,
    "ccHeuristic": true,
-   "ccMapped": true,
+   "ccMapped": false,
    "flags": [
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be 0)",
-    "C–C bond formed but no motif assigned"
+    "cc override (not formed): The tosyl group's aryl and methyl carbons come in with TsCl, which is not drawn as a reactant, so the product's largest carbon component grows without any C–C bond being made. The atom map agrees (no new C–C)."
    ],
    "provisional": [
     "source",
@@ -1162,8 +1159,8 @@
    "sink2": null,
    "ssNote": "The carboxylate attacks the carbon of the activated (O–P⁺) alcohol.",
    "ssBasis": "Claude (atlas)",
-   "reagentClass": "acid",
-   "reagentRule": "'acid' in reagent",
+   "reagentClass": "other",
+   "reagentRule": "override: PPh3/DEAD is a redox pair that activates the OH; none of the classes fits.",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
@@ -1185,12 +1182,12 @@
     "O=C(O)c1ccccc1"
    ],
    "mainProduct": "CC[C@H](C)OC(=O)c1ccccc1",
-   "oxShift": -1,
+   "oxShift": 2,
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Nu → sp³ C–LG), not filed in round 2",
-    "axis: from → to moves -1 on the oxidation axis but dOx (per carbon) is +0"
+    "axis: from → to moves +2 on the oxidation axis but dOx (per carbon) is +0"
    ],
    "provisional": [
     "source",
@@ -1649,14 +1646,13 @@
     "BrCCCCBr"
    ],
    "mainProduct": "c1ccc(N2CCCC2)cc1",
-   "oxShift": -1,
+   "oxShift": 0,
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Nu → sp³ C–LG), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
-    "to: nothing gained; the product's groups at a new bond are listed",
-    "axis: from → to moves -1 on the oxidation axis but dOx (per carbon) is +0"
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed"
    ],
    "provisional": [
     "source",
@@ -1789,7 +1785,7 @@
    "chunk": "CM2031/Q2",
    "marks": 1.56,
    "from": [
-    "ch"
+    "alkyne"
    ],
    "to": [
     "organometallic"
@@ -1824,12 +1820,13 @@
    "substrate": "C#CCCC",
    "partners": [],
    "mainProduct": "[C-]#CCCC",
-   "oxShift": 0,
+   "oxShift": -2,
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Acidity, basicity, nucleophilicity), not filed in round 2",
-    "from: nothing lost from the substrate; a C–H bond reacts, so C–H"
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "axis: from → to moves -2 on the oxidation axis but dOx (per carbon) is +0"
    ],
    "provisional": [
     "source",
@@ -1890,13 +1887,13 @@
     "CCCBr"
    ],
    "mainProduct": "CC#CCCC",
-   "oxShift": 1,
+   "oxShift": 0,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Nu → sp³ C–LG), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
-    "to: nothing gained; the product's groups at a new bond are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -1965,7 +1962,7 @@
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -2254,7 +2251,7 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "from: nothing lost from the substrate; its groups at a new bond are listed"
+    "from: nothing lost from the substrate; its groups at the change are listed"
    ],
    "provisional": [
     "source",
@@ -2312,7 +2309,7 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "from: nothing lost from the substrate; its groups at a new bond are listed"
+    "from: nothing lost from the substrate; its groups at the change are listed"
    ],
    "provisional": [
     "source",
@@ -2370,7 +2367,7 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "from: nothing lost from the substrate; its groups at a new bond are listed"
+    "from: nothing lost from the substrate; its groups at the change are listed"
    ],
    "provisional": [
     "source",
@@ -2431,13 +2428,13 @@
     "CCCCl"
    ],
    "mainProduct": "CC(C)c1ccccc1",
-   "oxShift": -1,
+   "oxShift": 0,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
     "cat: derived from family (E⁺ → arene (SEAr)), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
-    "to: nothing gained; the product's groups at a new bond are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -2502,12 +2499,12 @@
     "CC(=O)Cl"
    ],
    "mainProduct": "CC(=O)c1ccccc1",
-   "oxShift": -1,
+   "oxShift": 2,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
     "cat: derived from family (E⁺ → arene (SEAr)), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -2654,7 +2651,7 @@
    "fromPartner": [],
    "dOx": null,
    "cc": true,
-   "ccBroken": true,
+   "ccBroken": false,
    "source": null,
    "sink": null,
    "sink2": null,
@@ -2662,9 +2659,12 @@
    "ssBasis": "Table seed (detached)",
    "reagentClass": "nucleophile",
    "reagentRule": "'CuCN' in exReagent",
-   "motif": null,
-   "motifStatus": "unconfirmed",
-   "motifsMatched": [],
+   "motif": "nitrileC",
+   "motifStatus": "confirmed",
+   "motifsMatched": [
+    "nitrileC",
+    "arylC"
+   ],
    "items": [
     "lx-sandmeyer-p",
     "lx-sandmeyer-r"
@@ -2684,10 +2684,7 @@
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
-    "dOx: per-carbon sum is 3/2, not a whole number (a carbon was not mapped)",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be None)",
-    "a C–C bond is broken",
-    "motif nitrileC unconfirmed: the SMARTS matches the product but not at a bond the reaction made"
+    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
     "source",
@@ -2831,8 +2828,8 @@
     "azo"
    ],
    "fromPartner": [],
-   "dOx": null,
-   "cc": true,
+   "dOx": 1,
+   "cc": false,
    "ccBroken": false,
    "source": "ar",
    "sink": "E",
@@ -2863,13 +2860,11 @@
    ],
    "mainProduct": "COc1ccc(N=Nc2ccccc2)cc1",
    "oxShift": 0,
-   "ccHeuristic": true,
+   "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
     "cat: derived from family (E⁺ → arene (SEAr)), not filed in round 2",
-    "cc: heuristic says True, atom mapping says False; no override recorded",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be 1)",
-    "C–C bond formed but no motif assigned"
+    "axis: from → to moves +0 on the oxidation axis but dOx (per carbon) is +1"
    ],
    "provisional": [
     "source",
@@ -2965,9 +2960,7 @@
    "reagentRule": "'base' in exReagent",
    "motif": null,
    "motifStatus": null,
-   "motifsMatched": [
-    "alcohol11"
-   ],
+   "motifsMatched": [],
    "items": [
     "lx-smiles-rearrangement-p",
     "lx-smiles-rearrangement-r"
@@ -2985,10 +2978,9 @@
    "mainProduct": "O=[N+]([O-])c1ccc(NCCO)cc1",
    "oxShift": 0,
    "ccHeuristic": false,
-   "ccMapped": true,
+   "ccMapped": false,
    "flags": [
-    "cat: derived from family (SNAr), not filed in round 2",
-    "cc: heuristic says False, atom mapping says True; no override recorded"
+    "cat: derived from family (SNAr), not filed in round 2"
    ],
    "provisional": [
     "source",
@@ -3022,8 +3014,8 @@
    "sink2": null,
    "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
    "ssBasis": "Table seed (detached)",
-   "reagentClass": "dissolving",
-   "reagentRule": "'NH3(l)' in exReagent",
+   "reagentClass": "base",
+   "reagentRule": "'NaNH2' in exReagent",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
@@ -3046,8 +3038,7 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Benzyne), not filed in round 2",
-    "dOx 0 at carbon with a redox reagent (dissolving): the change is at a heteroatom, or carbon levels cancel"
+    "cat: derived from family (Benzyne), not filed in round 2"
    ],
    "provisional": [
     "source",
@@ -4802,8 +4793,8 @@
    "sink2": null,
    "ssNote": "Outside the source × sink grid (redox, radical, metal or a property).",
    "ssBasis": "Table seed (detached)",
-   "reagentClass": "electrophile",
-   "reagentRule": "'Cl2' in exReagent",
+   "reagentClass": "oxidant",
+   "reagentRule": "'PCC' in exReagent",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
@@ -5027,7 +5018,7 @@
     "aldehyde"
    ],
    "fromPartner": [],
-   "dOx": 2,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -5062,6 +5053,7 @@
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Oxidation), not filed in round 2",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (2) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -5091,7 +5083,7 @@
     "ketone"
    ],
    "fromPartner": [],
-   "dOx": 3,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -5126,6 +5118,7 @@
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Oxidation), not filed in round 2",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (3) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -5154,7 +5147,7 @@
     "ketone"
    ],
    "fromPartner": [],
-   "dOx": 1,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -5189,6 +5182,7 @@
    "flags": [
     "cat: derived from family (Oxidation), not filed in round 2",
     "main product: the first product has one carbon, so the largest (CCC(C)=O) is used",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (3) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -5215,7 +5209,7 @@
     "ketone"
    ],
    "fromPartner": [],
-   "dOx": 1,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -5249,6 +5243,7 @@
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Oxidation), not filed in round 2",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (5) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -5277,7 +5272,7 @@
     "ester"
    ],
    "fromPartner": [],
-   "dOx": 3,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -5287,9 +5282,11 @@
    "ssBasis": "Table seed (detached)",
    "reagentClass": "oxidant",
    "reagentRule": "'O3' in exReagent",
-   "motif": null,
-   "motifStatus": "unconfirmed",
-   "motifsMatched": [],
+   "motif": "dicarbonyl16",
+   "motifStatus": "confirmed",
+   "motifsMatched": [
+    "dicarbonyl16"
+   ],
    "items": [
     "lx-selective-ozonolysis-p",
     "lx-selective-ozonolysis-r"
@@ -5310,8 +5307,8 @@
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Oxidation), not filed in round 2",
-    "a C–C bond is broken",
-    "motif dicarbonyl16 unconfirmed: the SMARTS does not match the product"
+    "dOx null: a C–C bond is broken, so the per-carbon sum (3) overcounts; read the from → to classes instead",
+    "a C–C bond is broken"
    ],
    "provisional": [
     "source",
@@ -5492,7 +5489,6 @@
     "arylhalide"
    ],
    "to": [
-    "arene",
     "organometallic"
    ],
    "fromPartner": [],
@@ -5524,15 +5520,13 @@
     "CCCCBr"
    ],
    "substrate": "Brc1ccccc1",
-   "partners": [
-    "[Li][CH2]CCC"
-   ],
+   "partners": [],
    "mainProduct": "[Li][c]1ccccc1",
    "oxShift": -1,
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "to: nothing gained; the product's groups at a new bond are listed",
+    "not counted as partner (no atom in the main product): [Li][CH2]CCC",
     "axis: from → to moves -1 on the oxidation axis but dOx (per carbon) is +0"
    ],
    "provisional": [
@@ -5594,7 +5588,7 @@
     "CC=O"
    ],
    "mainProduct": "CCCC(C)O",
-   "oxShift": -1,
+   "oxShift": 1,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
@@ -5729,7 +5723,7 @@
     "O=C=O"
    ],
    "mainProduct": "O=C(O)c1ccccc1",
-   "oxShift": -1,
+   "oxShift": 3,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
@@ -5766,7 +5760,7 @@
    ],
    "dOx": null,
    "cc": true,
-   "ccBroken": true,
+   "ccBroken": false,
    "source": "C",
    "sink": "COLG",
    "sink2": null,
@@ -5777,7 +5771,6 @@
    "motif": "ketoneacyl",
    "motifStatus": "confirmed",
    "motifsMatched": [
-    "alphasub",
     "ketoneacyl"
    ],
    "items": [
@@ -5803,8 +5796,7 @@
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Nu → C=O), not filed in round 2",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)",
-    "a C–C bond is broken"
+    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
     "source",
@@ -5935,12 +5927,11 @@
     "OCCO"
    ],
    "mainProduct": "CCC1(C)OCCO1",
-   "oxShift": -2,
+   "oxShift": 0,
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Nu → C=O), not filed in round 2",
-    "axis: from → to moves -2 on the oxidation axis but dOx (per carbon) is +0"
+    "cat: derived from family (Nu → C=O), not filed in round 2"
    ],
    "provisional": [
     "source",
@@ -5999,12 +5990,11 @@
     "CN"
    ],
    "mainProduct": "CCC(C)=NC",
-   "oxShift": -1,
+   "oxShift": 0,
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Nu → C=O), not filed in round 2",
-    "axis: from → to moves -1 on the oxidation axis but dOx (per carbon) is +0"
+    "cat: derived from family (Nu → C=O), not filed in round 2"
    ],
    "provisional": [
     "source",
@@ -6063,12 +6053,11 @@
     "C1CCNC1"
    ],
    "mainProduct": "C1=C(N2CCCC2)CCCC1",
-   "oxShift": -1,
+   "oxShift": 0,
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Nu → C=O), not filed in round 2",
-    "axis: from → to moves -1 on the oxidation axis but dOx (per carbon) is +0"
+    "cat: derived from family (Nu → C=O), not filed in round 2"
    ],
    "provisional": [
     "source",
@@ -6127,7 +6116,7 @@
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Nu → C=O), not filed in round 2",
-    "to: nothing gained; the product's groups at a new bond are listed"
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed"
    ],
    "provisional": [
     "source",
@@ -6212,7 +6201,7 @@
     "amide"
    ],
    "fromPartner": [],
-   "dOx": 1,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -6242,10 +6231,10 @@
    "mainProduct": "CC(=O)Nc1ccccc1",
    "oxShift": 1,
    "ccHeuristic": false,
-   "ccMapped": true,
+   "ccMapped": false,
    "flags": [
     "cat: family '1,2-shift to O or N' is not in round 2; derived from source/sink (None→None)",
-    "cc: heuristic says False, atom mapping says True; no override recorded",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (1) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -6272,7 +6261,7 @@
     "ester"
    ],
    "fromPartner": [],
-   "dOx": -1,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -6302,11 +6291,10 @@
    "mainProduct": "CCOC(C)=O",
    "oxShift": 1,
    "ccHeuristic": false,
-   "ccMapped": true,
+   "ccMapped": false,
    "flags": [
     "cat: family '1,2-shift to O or N' is not in round 2; derived from source/sink (None→None)",
-    "cc: heuristic says False, atom mapping says True; no override recorded",
-    "axis: from → to moves +1 on the oxidation axis but dOx (per carbon) is -1",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (2) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -6335,7 +6323,7 @@
     "acid"
    ],
    "fromPartner": [],
-   "dOx": 1,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": "en",
@@ -6368,6 +6356,7 @@
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
+    "dOx null: a C–C bond is broken, so the per-carbon sum (4) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -6429,12 +6418,12 @@
     "CI"
    ],
    "mainProduct": "CC1CCCC(C)C1=O",
-   "oxShift": 1,
+   "oxShift": 0,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
-    "to: nothing gained; the product's groups at a new bond are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -6498,12 +6487,12 @@
     "CI"
    ],
    "mainProduct": "CC1(C)CCCCC1=O",
-   "oxShift": 1,
+   "oxShift": 0,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
-    "to: nothing gained; the product's groups at a new bond are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -6565,7 +6554,7 @@
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
     "axis: from → to moves -1 on the oxidation axis but dOx (per carbon) is +1"
    ],
    "provisional": [
@@ -6600,7 +6589,7 @@
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
+   "ssNote": "Filed as the Table seed files kinetic-enolate: the alkyl halide is a C–LG sink, not the family's E⁺.",
    "ssBasis": "Claude (atlas)",
    "reagentClass": "base",
    "reagentRule": "'LDA' in exReagent",
@@ -6627,13 +6616,13 @@
     "C=CCBr"
    ],
    "mainProduct": "C=CCCC(C)=O",
-   "oxShift": 1,
+   "oxShift": 0,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
-    "to: nothing gained; the product's groups at a new bond are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -6656,10 +6645,10 @@
    "chunk": "CM2031/Q6",
    "marks": 3.12,
    "from": [
-    "ch"
+    "nitrile"
    ],
    "to": [
-    "ch"
+    "nitrile"
    ],
    "fromPartner": [
     "alkylhalide"
@@ -6670,10 +6659,10 @@
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": "A nitrile anion, filed with enolates.",
+   "ssNote": "A nitrile anion, filed with enolates; C–LG sink as for kinetic-enolate.",
    "ssBasis": "Claude (atlas)",
-   "reagentClass": "pg",
-   "reagentRule": "'BnBr' in exReagent",
+   "reagentClass": "base",
+   "reagentRule": "'LDA' in exReagent",
    "motif": "alphasub",
    "motifStatus": "confirmed",
    "motifsMatched": [
@@ -6697,13 +6686,13 @@
     "BrCc1ccccc1"
    ],
    "mainProduct": "N#CCCc1ccccc1",
-   "oxShift": -1,
+   "oxShift": 0,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "from: nothing lost from the substrate; a C–H bond reacts, so C–H",
-    "to: nothing gained; the group is replaced by H, so C–H",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -6741,7 +6730,7 @@
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
+   "ssNote": "Filed as the Table seed files kinetic-enolate: the alkyl halide is a C–LG sink, not the family's E⁺.",
    "ssBasis": "Claude (atlas)",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
@@ -6769,7 +6758,7 @@
     "BrCCCCBr"
    ],
    "mainProduct": "O=C(O)C1CCCC1",
-   "oxShift": -5,
+   "oxShift": -3,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
@@ -6801,7 +6790,6 @@
     "dicarbonyl13"
    ],
    "to": [
-    "alkene",
     "ketone"
    ],
    "fromPartner": [
@@ -6813,15 +6801,14 @@
    "source": "en",
    "sink": "LG",
    "sink2": null,
-   "ssNote": null,
+   "ssNote": "Filed as the Table seed files kinetic-enolate: the alkyl halide is a C–LG sink, not the family's E⁺.",
    "ssBasis": "Claude (atlas)",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
-   "motif": null,
-   "motifStatus": "unconfirmed",
+   "motif": "alphasub",
+   "motifStatus": "confirmed",
    "motifsMatched": [
-    "alkeneCO",
-    "ketoneacyl"
+    "alphasub"
    ],
    "items": [
     "lx-acetoacetic-ester-p",
@@ -6846,11 +6833,9 @@
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "dOx: per-carbon sum is -5/2, not a whole number (a carbon was not mapped)",
-    "to: nothing gained; the product's groups at a new bond are listed",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be None)",
-    "a C–C bond is broken",
-    "motif alphasub unconfirmed: the SMARTS matches the product but not at a bond the reaction made"
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
+    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)",
+    "a C–C bond is broken"
    ],
    "provisional": [
     "source",
@@ -6876,10 +6861,10 @@
     "dicarbonyl13"
    ],
    "to": [
-    "ch"
+    "ketone"
    ],
    "fromPartner": [],
-   "dOx": 1,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -6887,8 +6872,8 @@
    "sink2": null,
    "ssNote": "Pericyclic (six-membered transition state): no single source and sink.",
    "ssBasis": "Claude (atlas)",
-   "reagentClass": "acid",
-   "reagentRule": "'acid' in reagent",
+   "reagentClass": "other",
+   "reagentRule": "no keyword matched",
    "motif": null,
    "motifStatus": null,
    "motifsMatched": [],
@@ -6908,13 +6893,13 @@
    "substrate": "CC(=O)CC(=O)O",
    "partners": [],
    "mainProduct": "CC(C)=O",
-   "oxShift": -3,
+   "oxShift": -1,
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "to: nothing gained; the group is replaced by H, so C–H",
-    "axis: from → to moves -3 on the oxidation axis but dOx (per carbon) is +1",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (1) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -7035,7 +7020,7 @@
     "CC=O"
    ],
    "mainProduct": "CC=CC=O",
-   "oxShift": -1,
+   "oxShift": 1,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
@@ -7072,7 +7057,7 @@
    ],
    "dOx": null,
    "cc": true,
-   "ccBroken": true,
+   "ccBroken": false,
    "source": "en",
    "sink": "CO",
    "sink2": null,
@@ -7080,10 +7065,11 @@
    "ssBasis": "Table seed (family)",
    "reagentClass": "base",
    "reagentRule": "'NaOH' in exReagent",
-   "motif": null,
-   "motifStatus": "unconfirmed",
+   "motif": "abunsat",
+   "motifStatus": "confirmed",
    "motifsMatched": [
-    "ketoneacyl"
+    "abunsat",
+    "alkeneCO"
    ],
    "items": [
     "lx-crossed-aldol-p",
@@ -7103,14 +7089,12 @@
     "CC(C)=O"
    ],
    "mainProduct": "CC(=O)/C=C/c1ccccc1",
-   "oxShift": -1,
+   "oxShift": 1,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Aldol and Claisen), not filed in round 2",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)",
-    "a C–C bond is broken",
-    "motif abunsat unconfirmed: the SMARTS matches the product but not at a bond the reaction made"
+    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
     "source",
@@ -7243,7 +7227,7 @@
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Aldol and Claisen), not filed in round 2",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be 1)"
+    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
     "source",
@@ -7341,7 +7325,7 @@
    ],
    "dOx": null,
    "cc": true,
-   "ccBroken": true,
+   "ccBroken": false,
    "source": "en",
    "sink": "CO",
    "sink2": null,
@@ -7349,9 +7333,12 @@
    "ssBasis": "Table seed (family)",
    "reagentClass": "base",
    "reagentRule": "'piperidine' in exReagent",
-   "motif": null,
-   "motifStatus": "unconfirmed",
-   "motifsMatched": [],
+   "motif": "abunsat",
+   "motifStatus": "confirmed",
+   "motifsMatched": [
+    "abunsat",
+    "alkeneCO"
+   ],
    "items": [
     "lx-knoevenagel-p",
     "lx-knoevenagel-r"
@@ -7375,10 +7362,7 @@
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Aldol and Claisen), not filed in round 2",
-    "dOx: per-carbon sum is 7/2, not a whole number (a carbon was not mapped)",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be None)",
-    "a C–C bond is broken",
-    "motif abunsat unconfirmed: the SMARTS matches the product but not at a bond the reaction made"
+    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
     "source",
@@ -7442,12 +7426,12 @@
     "CC=O"
    ],
    "mainProduct": "C/C=C/[N+](=O)[O-]",
-   "oxShift": -1,
+   "oxShift": 0,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Aldol and Claisen), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)",
     "motif note: The product is a nitroalkene, not a carbonyl; the motif SMARTS accepts NO2 as the acceptor."
    ],
@@ -7518,7 +7502,7 @@
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Enolates), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -7820,9 +7804,11 @@
    "ssBasis": "Claude (atlas)",
    "reagentClass": "base",
    "reagentRule": "'NaOEt' in exReagent",
-   "motif": null,
-   "motifStatus": "unconfirmed",
-   "motifsMatched": [],
+   "motif": "cyclohexenone",
+   "motifStatus": "confirmed",
+   "motifsMatched": [
+    "cyclohexenone"
+   ],
    "items": [
     "lx-robinson-p",
     "lx-robinson-r"
@@ -7846,9 +7832,8 @@
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Nu → C=C–C=O), not filed in round 2",
-    "to: nothing gained; the product's groups at a new bond are listed",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -2)",
-    "motif cyclohexenone unconfirmed: the SMARTS matches the product but not at a bond the reaction made"
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
+    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -2)"
    ],
    "provisional": [
     "source",
@@ -7998,17 +7983,20 @@
    ],
    "dOx": null,
    "cc": true,
-   "ccBroken": true,
+   "ccBroken": false,
    "source": "C",
    "sink": "CO",
    "sink2": null,
    "ssNote": "A phosphonate-stabilised carbanion; it could be filed with enolates.",
    "ssBasis": "Claude (atlas)",
-   "reagentClass": "base",
-   "reagentRule": "'NaH' in exReagent",
-   "motif": null,
-   "motifStatus": "unconfirmed",
-   "motifsMatched": [],
+   "reagentClass": "ylide",
+   "reagentRule": "override: The example's reagent text is only 'NaH, THF'; the phosphonate is drawn as a reactant.",
+   "motif": "alkeneCO",
+   "motifStatus": "confirmed",
+   "motifsMatched": [
+    "abunsat",
+    "alkeneCO"
+   ],
    "items": [
     "lx-hwe-p",
     "lx-hwe-r"
@@ -8032,9 +8020,7 @@
    "ccMapped": true,
    "flags": [
     "cat: derived from family (Nu → C=O), not filed in round 2",
-    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be 1)",
-    "a C–C bond is broken",
-    "motif alkeneCO unconfirmed: the SMARTS matches the product but not at a bond the reaction made"
+    "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
     "source",
@@ -8161,13 +8147,13 @@
     "CCCBr"
    ],
    "mainProduct": "CCCC1SCCCS1",
-   "oxShift": 1,
+   "oxShift": 0,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
     "cat: family 'Umpolung' is not in round 2; derived from source/sink (C→LG)",
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
-    "to: nothing gained; the product's groups at a new bond are listed",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -1)"
    ],
    "provisional": [
@@ -8264,8 +8250,8 @@
    "sink2": null,
    "ssNote": "The enamine is filed as an enol equivalent.",
    "ssBasis": "Claude (atlas)",
-   "reagentClass": "acid",
-   "reagentRule": "'H3O+' in reagent",
+   "reagentClass": "nucleophile",
+   "reagentRule": "'amine' in reagent",
    "motif": "dicarbonyl15",
    "motifStatus": "confirmed",
    "motifsMatched": [
@@ -8291,7 +8277,7 @@
     "C=CC(C)=O"
    ],
    "mainProduct": "CC(=O)CCC1CCCCC1=O",
-   "oxShift": -1,
+   "oxShift": 2,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
@@ -8379,7 +8365,7 @@
     "alkylhalide"
    ],
    "to": [
-    "ch"
+    "nitrile"
    ],
    "fromPartner": [
     "alkene"
@@ -8417,11 +8403,11 @@
     "C=CC#N"
    ],
    "mainProduct": "N#CCCC1CCCCC1",
-   "oxShift": -2,
+   "oxShift": 2,
    "ccHeuristic": true,
    "ccMapped": true,
    "flags": [
-    "to: nothing gained; the group is replaced by H, so C–H",
+    "to: nothing gained; the product's groups at the change (or one bond from a new bond) are listed",
     "dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be -2)"
    ],
    "provisional": [
@@ -8550,7 +8536,7 @@
    "chunk": "CM2031/Q9",
    "marks": 3.14,
    "from": [
-    "alkene"
+    "ch"
    ],
    "to": [
     "alkylhalide"
@@ -8584,13 +8570,12 @@
    "substrate": "C1=CCCCC1",
    "partners": [],
    "mainProduct": "BrC1C=CCCC1",
-   "oxShift": 0,
+   "oxShift": 1,
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Radicals), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
-    "axis: from → to moves +0 on the oxidation axis but dOx (per carbon) is +1"
+    "from: nothing lost from the substrate; a C–H bond reacts, so C–H"
    ],
    "provisional": [
     "source",
@@ -8676,7 +8661,7 @@
     "phenol"
    ],
    "fromPartner": [],
-   "dOx": 3,
+   "dOx": null,
    "cc": false,
    "ccBroken": true,
    "source": null,
@@ -8710,8 +8695,8 @@
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Radicals), not filed in round 2",
-    "from: nothing lost from the substrate; its groups at a new bond are listed",
-    "axis: from → to moves +1 on the oxidation axis but dOx (per carbon) is +3",
+    "from: nothing lost from the substrate; its groups at the change are listed",
+    "dOx null: a C–C bond is broken, so the per-carbon sum (3) overcounts; read the from → to classes instead",
     "a C–C bond is broken"
    ],
    "provisional": [
@@ -8773,12 +8758,11 @@
     "OCCO"
    ],
    "mainProduct": "CCOC(=O)CCC1(C)OCCO1",
-   "oxShift": -2,
+   "oxShift": 0,
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
-    "cat: derived from family (Protecting groups), not filed in round 2",
-    "axis: from → to moves -2 on the oxidation axis but dOx (per carbon) is +0"
+    "cat: derived from family (Protecting groups), not filed in round 2"
    ],
    "provisional": [
     "source",
@@ -8834,10 +8818,9 @@
    "mainProduct": "CC(O)CCCO[Si](C)(C)C(C)(C)C",
    "oxShift": 0,
    "ccHeuristic": false,
-   "ccMapped": true,
+   "ccMapped": false,
    "flags": [
-    "cat: derived from family (Protecting groups), not filed in round 2",
-    "cc: heuristic says False, atom mapping says True; no override recorded"
+    "cat: derived from family (Protecting groups), not filed in round 2"
    ],
    "provisional": [
     "source",
@@ -8857,7 +8840,6 @@
    "chunk": "CM2031/Q10",
    "marks": 4.75,
    "from": [
-    "arene",
     "ether"
    ],
    "to": [
@@ -8958,12 +8940,12 @@
     "C1=COCCC1"
    ],
    "mainProduct": "CCCCOC1CCCCO1",
-   "oxShift": -1,
+   "oxShift": 1,
    "ccHeuristic": false,
    "ccMapped": false,
    "flags": [
     "cat: derived from family (Protecting groups), not filed in round 2",
-    "axis: from → to moves -1 on the oxidation axis but dOx (per carbon) is +0"
+    "axis: from → to moves +1 on the oxidation axis but dOx (per carbon) is +0"
    ],
    "provisional": [
     "source",

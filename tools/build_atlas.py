@@ -87,7 +87,7 @@ FG = [
          note="Choice: 3 = carbonyl (2) + C=C unit (1). Then enone → ketone (hydrogenation) reads −1, ketone → enone (selenoxide) +1, enone → saturated alcohol −2, all matching dOx. It sits with the acids on the axis, which looks odd. Claims the carbonyl and both alkene carbons."),
     dict(id="aldehyde", name="aldehyde", short="RCHO", ox=2, band="CO", kind="claim", smarts="[CX3;H1,H2]=[OX1]", key=(0,), note="Includes formaldehyde."),
     dict(id="ketone", name="ketone", short="R₂CO", ox=2, band="CO", kind="claim", smarts="[#6][CX3](=[OX1])[#6]", key=(1,), note=""),
-    dict(id="acid", name="carboxylic acid", short="RCOOH", ox=3, band="CO", kind="claim", smarts="[CX3](=O)[OX2H1,OX1-]", key=(0,), claim=(0, 2), note="Includes carboxylate."),
+    dict(id="acid", name="carboxylic acid", short="RCOOH", ox=3, band="CO", kind="claim", smarts="[#6][CX3](=O)[OX2H1,OX1-]", key=(1,), claim=(1, 3), note="Includes carboxylate. The SMARTS includes the α-carbon."),
     dict(id="lactone", name="lactone", short="lactone", ox=3, band="CO", kind="claim", smarts="[#6][CX3;R](=O)@[OX2;R][#6]", key=(1,), claim=(1, 3), note="Cyclic ester."),
     dict(id="anhydride", name="anhydride", short="(RCO)₂O", ox=3, band="CO", kind="claim", smarts="[CX3](=O)[OX2][CX3](=O)", key=(0, 3), claim=(0, 2, 3), note=""),
     dict(id="ester", name="ester", short="RCO₂R", ox=3, band="CO", kind="claim", smarts="[#6][CX3](=O)!@[OX2][#6;!$([#6]=O)]", key=(1,), claim=(1, 3), note="Acyclic C(=O)–O."),
@@ -97,7 +97,7 @@ FG = [
     dict(id="dicarbonyl13", name="1,3-dicarbonyl", short="1,3-diC=O", ox=None, band="CO", kind="overlay",
          smarts="[CX3](=O)[CX4][CX3]=O", key=(0, 3),
          note="An overlay on two carbonyl groups, not a carbon of its own: ox is null and it is left out of sums. Counted alongside the ketone/ester groups it spans."),
-    dict(id="nitrile", name="nitrile", short="RCN", ox=3, band="N", kind="claim", smarts="[CX2]#[NX1]", key=(0,), note="Acid level."),
+    dict(id="nitrile", name="nitrile", short="RCN", ox=3, band="N", kind="claim", smarts="[#6][CX2]#[NX1]", key=(1,), note="Acid level. The SMARTS includes the α-carbon so that changes there are seen."),
     dict(id="imine", name="imine / iminium", short="C=N", ox=2, band="N", kind="claim", smarts="[CX3]=[NX2,NX3+]", key=(0,), note=""),
     dict(id="enamine", name="enamine", short="enamine", ox=2, band="N", kind="claim",
          smarts="[NX3;!$(N-C=O);!$([N+]);!$(N-[N,O])]-[CX3]=[CX3]", key=(1, 2), claim=(0, 1, 2),
@@ -126,13 +126,15 @@ LIGAND_RING_ATTACH = Chem.MolFromSmarts("[c;$(c[P,Si]),$(cS(=O)=O)]")  # aryl ri
 #   CC     – some listed atom pair must be a C–C bond the reaction formed;
 #   any    – some listed atom pair must be a bond (any elements) the reaction formed;
 #   CX     – some listed atom must have gained a bond to a heteroatom;
+#   ring   – some listed (ring) atom must be in a C–C bond the reaction formed (the ring was built here; which
+#            ring bond is new can be ambiguous, e.g. in a Robinson product either ring can be read as the old one);
 #   broken – the listed pair were bonded in the substrate and are not in the product (a reconnection).
 MOTIFS = [
-    dict(id="cyclohexenone", name="cyclohexenone", short="cyclohexenone", bond="CC", pairs=[(1, 2)],
-         smarts="[#8]=[#6]1[#6:1]=[#6:2][#6][#6][#6]1", glyph="O=C1–C=C–C–C–C1",
-         disconnection="Robinson annulation: disconnect the ring C=C (aldol) and then the Michael bond: ketone + methyl vinyl ketone."),
+    dict(id="cyclohexenone", name="cyclohexenone", short="cyclohexenone", bond="ring", pairs=[(1,), (2,), (3,), (4,), (5,), (6,)],
+         smarts="[#8]=[#6:1]1[#6:2]=[#6:3][#6:4][#6:5][#6:6]1", glyph="O=C1–C=C–C–C–C1",
+         disconnection="Robinson annulation: disconnect the ring C=C (aldol) and then the Michael bond: ketone + methyl vinyl ketone. Checked only as 'a ring atom is in a new C–C bond': by bond count alone the atom map cannot tell which ring of the product is the old one."),
     dict(id="dicarbonyl15", name="1,5-dicarbonyl", short="1,5-diC=O", bond="CC", pairs=[(2, 3), (3, 4)],
-         smarts="[#8]=[#6:1][#6:2][#6:3][#6:4][#6:5]=[#8]", glyph="O=C–C–C–C–C=O",
+         smarts="[#8]=[#6:1]~[#6:2]~[#6:3]~[#6:4]~[#6:5]=[#8]", glyph="O=C–C–C–C–C=O",
          disconnection="Michael: disconnect C2–C3 (or C3–C4): an enolate (or enamine) + an enone."),
     dict(id="abunsat", name="α,β-unsaturated carbonyl", short="C=C–C=O", bond="CC", pairs=[(1, 2)],
          smarts="[#6:1]=[#6:2]-[$([#6]=[#8]),$([#7+](=[#8])[#8-]),$([#6]#[#7])]", glyph="C=C–C=O",
@@ -183,7 +185,7 @@ MOTIFS = [
          smarts="[#6;$(*-[#8]):1]-[#6;$(*-[#8]):2]", glyph="O–C–C–O",
          disconnection="FGI back to an alkene: dihydroxylation or epoxidation (then opening)."),
     dict(id="dicarbonyl16", name="1,6-dicarbonyl", short="1,6-diC=O", bond="broken", pairs=[(1, 2)],
-         smarts="[#8]=[#6:1][#6][#6][#6][#6][#6:2]=[#8]", glyph="O=C–C4–C=O",
+         smarts="[#8]=[#6:1]~[#6]~[#6]~[#6]~[#6]~[#6:2]=[#8]", glyph="O=C–C4–C=O",
          disconnection="Reconnect C1 to C6: a cyclohexene, cleaved by ozonolysis or OsO4/NaIO4."),
 ]
 MOTIF_BY_ID = {m["id"]: m for m in MOTIFS}
@@ -226,7 +228,8 @@ MOTIF_NOTE = {
 # Overrides: entries where Claude judges the heuristic wrong. Filled in after reading the heuristic against the
 # MCS-based second opinion (see `ccMap` in the per-entry data); each has a reason.
 CC_OVERRIDE = {
-    # id: (value, reason)
+    "tosylation": (False, "The tosyl group's aryl and methyl carbons come in with TsCl, which is not drawn as a reactant, so the "
+                          "product's largest carbon component grows without any C–C bond being made. The atom map agrees (no new C–C)."),
 }
 
 # ───────────────────────────── reagent classes ─────────────────────────────
@@ -235,15 +238,15 @@ CC_OVERRIDE = {
 REAGENT_CLASSES = [
     ("radical", "radical initiator", r"AIBN|hν|ROOR|peroxide|initiator|\blight\b"),
     ("ylide", "ylide or phosphonate", r"Ph3P=|ylide|Me3S\+|\(EtO\)2P|phosphonate"),
-    ("pg", "protecting-group reagent", r"TBSCl|TBDMS|\bDHP\b|Dihydropyran|TMSCl|BnBr"),
+    ("pg", "protecting-group reagent", r"TBSCl|TBDMS|\bDHP\b|Dihydropyran|TMSCl"),
     ("organometallic", "organometallic", r"Mg[BI]r|\bRMg|RLi\b|n-BuLi|t-BuLi|CuLi|cuprate|Grignard|\bMg\b"),
-    ("electrophile", "halogen / electrophile", r"Br2|Cl2|\bI2\b|NBS|HNO3|AlCl3|FeBr3|NaNO2|HBr|Hg\(OAc\)2|HgSO4|HgCl2|PhSeCl|TsCl|MsCl|PBr3|SOCl2"),
+    ("electrophile", "halogen / electrophile", r"\bBr2\b|\bCl2\b|\bI2\b|NBS|HNO3|AlCl3|FeBr3|NaNO2|HBr|Hg\(OAc\)2|HgSO4|HgCl2|PhSeCl|TsCl|MsCl|PBr3|SOCl2"),
     ("hydride", "hydride", r"NaBH4|LiAlH4|LiBH4|DIBAL|BH3|9-BBN|LiBEt3H|Selectride|NaBH3CN|borane"),
     ("h2metal", "H₂ / metal catalyst", r"H2,\s*(Pd|Pt|Ni|Lindlar)|Lindlar"),
-    ("dissolving", "dissolving metal", r"\b(Li|Na|K)\b,?\s*(liquid )?NH3|NH3\(l\)|Zn\(Hg\)|\bSn\b,?\s*HCl|\bFe\b,?\s*HCl"),
+    ("dissolving", "dissolving metal", r"\b(Li|Na|K)\b,?\s*(liquid )?NH3|Zn\(Hg\)|\bSn\b,?\s*HCl|\bFe\b,?\s*HCl"),
     ("oxidant", "oxidant", r"KMnO4|PCC|PDC|CrO3|Jones|OsO4|NaIO4|HIO4|\bO3\b|mCPBA|peracid|H2O2|NaClO2|NMO|\bO2\b|Swern|Dess"),
     ("base", "base", r"NaOH|KOH|NaOEt|NaOMe|t-BuOK|\bLDA\b|\bNaH\b|NaNH2|LiNH2|K2CO3|NaHCO3|pyridine|Et3N|piperidine|imidazole|DBU|\bbase\b|Base"),
-    ("acid", "acid", r"H2SO4|H3PO4|\bHCl\b|TsOH|H3O\+|AcOH|\bH\+|HBF4|BF3|acid"),
+    ("acid", "acid", r"H2SO4|H3PO4|\bHCl\b|TsOH|H3O\+|AcOH|\bH\+|HBF4|BF3"),
     ("nucleophile", "nucleophile (Claude's addition)", r"NaN3|NaCN|KCN|CuCN|CuCl|CuBr|\bKI\b|NaI|HNMe2|amine|\bH2O\b|MeOH|N2H4|NH2OH"),
     ("other", "other", r""),
 ]
@@ -311,8 +314,8 @@ SS_EXT = {
     "acetal": ("n", "CO", ""), "imine": ("n", "CO", ""), "enamine": ("n", "CO", ""),
     "reductive-amination": ("n", "CO", "First step (imine formation); the hydride step is not drawn."),
     "alpha-halogenation-acid": ("en", "E", "The enol attacks Br2."),
-    "enolate-alkylation": ("en", "LG", ""), "nitrile-alkylation": ("en", "LG", "A nitrile anion, filed with enolates."),
-    "malonic-ester": ("en", "LG", ""), "acetoacetic-ester": ("en", "LG", ""),
+    "enolate-alkylation": ("en", "LG", "Filed as the Table seed files kinetic-enolate: the alkyl halide is a C–LG sink, not the family's E⁺."), "nitrile-alkylation": ("en", "LG", "A nitrile anion, filed with enolates; C–LG sink as for kinetic-enolate."),
+    "malonic-ester": ("en", "LG", "Filed as the Table seed files kinetic-enolate: the alkyl halide is a C–LG sink, not the family's E⁺."), "acetoacetic-ester": ("en", "LG", "Filed as the Table seed files kinetic-enolate: the alkyl halide is a C–LG sink, not the family's E⁺."),
     "decarboxylation": (None, None, "Pericyclic (six-membered transition state): no single source and sink."),
     "selenoxide-elimination": ("en", "E", "First step (enolate + PhSeCl); the C=C forms in a later syn elimination."),
     "claisen": ("en", "COLG", "The sink is an ester: C=O+LG, not the family's C=O."),
@@ -370,45 +373,103 @@ def find_groups(m):
     return out
 
 
+def _typed(m, mask, typing):
+    """Copy of m for MCS: masked atoms become unmatchable dummies; typing 'hyb' puts element+hybridisation in the isotope."""
+    rw = Chem.RWMol(m)
+    for at in rw.GetAtoms():
+        if at.GetIdx() in mask:
+            at.SetAtomicNum(0)
+            at.SetFormalCharge(0)
+            at.SetIsotope(900 + at.GetIdx())
+        elif typing == "hyb":
+            at.SetIsotope(at.GetAtomicNum() * 10 + int(m.GetAtomWithIdx(at.GetIdx()).GetHybridization()))
+    mm = rw.GetMol()
+    mm.UpdatePropertyCache(strict=False)
+    Chem.FastFindRings(mm)
+    return mm
+
+
+MCS_VARIANTS = [  # (atom typing, bond comparison, ring atoms only match ring atoms)
+    ("elem", rdFMCS.BondCompare.CompareAny, False),
+    ("elem", rdFMCS.BondCompare.CompareAny, True),
+    ("elem", rdFMCS.BondCompare.CompareOrderExact, False),
+    ("hyb", rdFMCS.BondCompare.CompareAny, False),
+]
+
+
+def edit_cost(a, b, mp, used_b):
+    """How plausible a mapping of a onto b is (smaller = better): bonds made or broken at the mapped atoms, a C–C bond
+    counting double (C–C bonds are rarely made or broken), plus one per carbon left unmapped while b still has an
+    unmapped carbon it could have gone to. Ties: more atoms mapped, then more bond orders and H counts kept."""
+    img = set(mp.values()) | set(used_b)
+    inv = {v: k for k, v in mp.items()}
+
+    def w(m, i, j):
+        return 2 if m.GetAtomWithIdx(i).GetAtomicNum() == 6 and m.GetAtomWithIdx(j).GetAtomicNum() == 6 else 1
+    cost = 0
+    for x in mp:
+        for bd in a.GetAtomWithIdx(x).GetBonds():
+            y = bd.GetOtherAtomIdx(x)
+            if y not in mp:
+                cost += w(a, x, y)
+            elif b.GetBondBetweenAtoms(mp[x], mp[y]) is None:
+                cost += w(a, x, y) / 2
+    for x in inv:
+        for bd in b.GetAtomWithIdx(x).GetBonds():
+            y = bd.GetOtherAtomIdx(x)
+            if y not in inv:
+                cost += w(b, x, y)
+            elif a.GetBondBetweenAtoms(inv[x], inv[y]) is None:
+                cost += w(b, x, y) / 2
+    free_a = sum(1 for at in a.GetAtoms() if at.GetAtomicNum() == 6 and at.GetIdx() not in mp)
+    free_b = sum(1 for at in b.GetAtoms() if at.GetAtomicNum() == 6 and at.GetIdx() not in img)
+    cost += min(free_a, free_b)
+    agree = sum(1 for x in mp for y in mp if x < y and a.GetBondBetweenAtoms(x, y) and b.GetBondBetweenAtoms(mp[x], mp[y])
+                and a.GetBondBetweenAtoms(x, y).GetBondType() == b.GetBondBetweenAtoms(mp[x], mp[y]).GetBondType())
+    hs = sum(1 for x in mp if a.GetAtomWithIdx(x).GetTotalNumHs() == b.GetAtomWithIdx(mp[x]).GetTotalNumHs())
+    return (cost, -len(mp), -agree, -hs)
+
+
+def edit_cost_masked(a, b, mp, mask_a, mask_b):
+    """edit_cost with atoms of a that are already mapped elsewhere (mask_a) removed from consideration."""
+    if not mask_a:
+        return edit_cost(a, b, mp, mask_b)
+    rw = Chem.RWMol(a)
+    keep = [i for i in range(a.GetNumAtoms()) if i not in mask_a]
+    for i in sorted(mask_a, reverse=True):
+        rw.RemoveAtom(i)
+    new = {old: n for n, old in enumerate(keep)}
+    return edit_cost(rw.GetMol(), b, {new[k]: v for k, v in mp.items()}, mask_b)
+
+
 def mcs_map(a, b, mask_a=(), mask_b=()):
-    """Map atoms of a onto b by MCS (elements compared, any bond order). Masked atoms are replaced by dummies first.
-    Returns {a_idx: b_idx}."""
-    def masked(m, mask):
-        if not mask:
-            return m
-        rw = Chem.RWMol(m)
-        for i in mask:
-            rw.GetAtomWithIdx(i).SetAtomicNum(0)
-            rw.GetAtomWithIdx(i).SetFormalCharge(0)
-        mm = rw.GetMol()
-        mm.UpdatePropertyCache(strict=False)
-        Chem.FastFindRings(mm)
-        return mm
-    ma, mb = masked(a, mask_a), masked(b, mask_b)
-    p = rdFMCS.MCSParameters()
-    p.AtomTyper = rdFMCS.AtomCompare.CompareElements
-    p.BondTyper = rdFMCS.BondCompare.CompareAny
-    p.BondCompareParameters.RingMatchesRingOnly = False
-    p.BondCompareParameters.CompleteRingsOnly = False
-    p.AtomCompareParameters.MatchChiralTag = False
-    p.Timeout = 10
-    res = rdFMCS.FindMCS([ma, mb], p)
-    if not res.numAtoms:
-        return {}
-    q = Chem.MolFromSmarts(res.smartsString)
-    # dummies in the masked copies must not be matched: they have atomic number 0 and the query uses elements
-    best = None
-    for ia in ma.GetSubstructMatches(q, uniquify=False, useChirality=False, maxMatches=50):
-        if any(ma.GetAtomWithIdx(i).GetAtomicNum() == 0 for i in ia):
+    """Map atoms of a onto b. Candidates come from several MCS variants (and every embedding of each); the one that
+    makes or breaks the fewest bonds wins (minimum chemical distance). Masked atoms take no part. Returns {a_idx: b_idx}."""
+    best, best_score = {}, None
+    for typing, bond_cmp, ring_only in MCS_VARIANTS:
+        ma, mb = _typed(a, set(mask_a), typing), _typed(b, set(mask_b), typing)
+        p = rdFMCS.MCSParameters()
+        p.AtomTyper = rdFMCS.AtomCompare.CompareIsotopes if typing == "hyb" else rdFMCS.AtomCompare.CompareElements
+        p.BondTyper = bond_cmp
+        p.BondCompareParameters.RingMatchesRingOnly = ring_only
+        p.BondCompareParameters.CompleteRingsOnly = False
+        p.AtomCompareParameters.MatchChiralTag = False
+        p.Timeout = 5
+        res = rdFMCS.FindMCS([ma, mb], p)
+        if not res.numAtoms:
             continue
-        for ib in mb.GetSubstructMatches(q, uniquify=False, useChirality=False, maxMatches=200):
-            if any(mb.GetAtomWithIdx(i).GetAtomicNum() == 0 for i in ib):
-                continue
-            best = dict(zip(ia, ib))
-            break
-        if best:
-            break
-    return best or {}
+        q = Chem.MolFromSmarts(res.smartsString)
+        ias = [m for m in ma.GetSubstructMatches(q, uniquify=False, useChirality=False, maxMatches=200)
+               if not any(i in mask_a for i in m)]
+        ibs = [m for m in mb.GetSubstructMatches(q, uniquify=False, useChirality=False, maxMatches=400)
+               if not any(i in mask_b for i in m)]
+        for ia in ias[:40]:
+            for ib in ibs:
+                mp = dict(zip(ia, ib))
+                sc = edit_cost_masked(a, b, mp, mask_a, mask_b)
+                if best_score is None or sc < best_score:
+                    best, best_score = mp, sc
+    return best
 
 
 def carbon_components(m):
@@ -447,8 +508,17 @@ def clayden_level(m, idx):
     return lv
 
 
+# Where the keyword rules give the wrong class: id → (class, reason). Provisional like the rest.
+REAGENT_OVERRIDE = {
+    "hwe": ("ylide", "The example's reagent text is only 'NaH, THF'; the phosphonate is drawn as a reactant."),
+    "mitsunobu": ("other", "PPh3/DEAD is a redox pair that activates the OH; none of the classes fits."),
+}
+
+
 def classify_reagent(e):
-    texts = [re.sub(r"H3O\+", "", e.get("exReagent", "")), e.get("reagent", "")]
+    if e["id"] in REAGENT_OVERRIDE:
+        return REAGENT_OVERRIDE[e["id"]][0], "override", REAGENT_OVERRIDE[e["id"]][1]
+    texts = [re.sub(r"H3O\+", "", e.get("exReagent", "")), re.sub(r"H3O\+", "", e.get("reagent", ""))]
     for t in texts:
         for cid, _, rx in REAGENT_CLASSES[:-1]:
             if re.search(rx, t):
@@ -479,16 +549,24 @@ def analyse(e):
     used = {i: set() for i in range(len(P))}
     order_p = [main] + [i for i in px if i != main]
     for pj in order_p:
-        for ri in [sub] + [i for i in rx if i != sub]:
-            done = {ra for (r, ra) in amap if r == ri}
-            if len(done) == R[ri].GetNumAtoms():
-                continue
-            mp = mcs_map(R[ri], P[pj], mask_a=done, mask_b=used[pj])
-            if pj != main and len(mp) < 2:
-                continue
-            for ra, pa in mp.items():
-                amap[(ri, ra)] = (pj, pa)
-                used[pj].add(pa)
+        # pass 1: one fragment per reactant (substrate first); pass 2: further fragments of each (a migrating group),
+        # so a substrate's leftover atoms cannot take the place of a partner's
+        for rnd in (1, 2):
+            for ri in [sub] + [i for i in rx if i != sub]:
+                while True:
+                    done = {ra for (r, ra) in amap if r == ri}
+                    if len(done) == R[ri].GetNumAtoms():
+                        break
+                    mp = mcs_map(R[ri], P[pj], mask_a=done, mask_b=used[pj])
+                    carbons = [ra for ra in mp if R[ri].GetAtomWithIdx(ra).GetAtomicNum() == 6]
+                    # a first fragment of one carbon is kept (MeI, a CO2 by-product); later fragments need two atoms
+                    if not mp or (len(mp) < 2 and not (rnd == 1 and carbons)):
+                        break
+                    for ra, pa in mp.items():
+                        amap[(ri, ra)] = (pj, pa)
+                        used[pj].add(pa)
+                    if rnd == 1:
+                        break
     inv = {v: k for k, v in amap.items()}
 
     def bonded_in_reactant(p1, p2):
@@ -499,6 +577,8 @@ def analyse(e):
     for pj in px:
         for b in P[pj].GetBonds():
             x, y = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
+            if (pj, x) not in inv and (pj, y) not in inv:
+                continue  # both atoms came in with a reagent not drawn in the example (Ts, TBS, CN): not made here
             if not bonded_in_reactant((pj, x), (pj, y)):
                 new_bonds.add((pj, min(x, y), max(x, y)))
     broken = set()      # (r, a1, a2) reactant bonds between mapped atoms that are absent in the products
@@ -513,6 +593,12 @@ def analyse(e):
     new_cc = [(p, x, y) for (p, x, y) in new_bonds if P[p].GetAtomWithIdx(x).GetAtomicNum() == 6 and P[p].GetAtomWithIdx(y).GetAtomicNum() == 6]
     broken_cc = [(r, x, y) for (r, x, y) in broken if R[r].GetAtomWithIdx(x).GetAtomicNum() == 6 and R[r].GetAtomWithIdx(y).GetAtomicNum() == 6]
     touched_p = {(p, a) for (p, x, y) in new_bonds for a in (x, y)}
+    near_p = touched_p | {(p, nb.GetIdx()) for (p, a) in touched_p for nb in P[p].GetAtomWithIdx(a).GetNeighbors()}
+    # atoms whose H count changed also count as touched (deprotonation, C–H substitution)
+    for (ri, ra), (pj, pa) in amap.items():
+        if R[ri].GetAtomWithIdx(ra).GetTotalNumHs() != P[pj].GetAtomWithIdx(pa).GetTotalNumHs():
+            touched_p.add((pj, pa))
+    near_p |= touched_p
 
     # partners: other carbon reactants with at least one atom in the main product
     partners = [ri for ri in rx if ri != sub and any(amap.get((ri, a), (None,))[0] == main for a in range(R[ri].GetNumAtoms()))]
@@ -524,7 +610,8 @@ def analyse(e):
     cS = Counter(g for g, _, _ in G[sub])
     cPart = Counter(g for ri in partners for g, _, _ in G[ri])
     cP = Counter(g for g, _, _ in GP)
-    lost = (cS + cPart) - cP
+    cAllP = Counter(g for pj in px for g, _, _ in (GP if pj == main else find_groups(P[pj])))
+    lost = (cS + cPart) - cAllP   # a group that leaves intact in a by-product (Bn → toluene) is not consumed
     gained = cP - (cS + cPart)
     lostS = Counter({g: min(n, cS[g]) for g, n in lost.items() if cS[g]})
     lostP = lost - lostS
@@ -534,23 +621,30 @@ def analyse(e):
     basis = []
     if not from_:
         hit = []
-        for g, key, match in G[sub]:
-            imgs = [amap.get((sub, a)) for a in match]
-            if any(im in touched_p for im in imgs if im) or any((sub, min(x, y), max(x, y)) in broken for x in match for y in match):
-                hit.append(g)
+        for zone in (touched_p,):  # the substrate's groups at the change (a new bond or a changed H count)
+            for g, key, match in G[sub]:
+                imgs = [amap.get((sub, a)) for a in match]
+                if any(im in zone for im in imgs if im) or any((sub, min(x, y), max(x, y)) in broken for x in match for y in match):
+                    hit.append(g)
+            if hit:
+                break
         from_ = list(dict.fromkeys(hit)) or ["ch"]
-        basis.append("from: nothing lost from the substrate; " + ("its groups at a new bond are listed" if hit else "a C–H bond reacts, so C–H"))
+        basis.append("from: nothing lost from the substrate; " + ("its groups at the change are listed" if hit else "a C–H bond reacts, so C–H"))
     if not to:
-        hit = [g for g, key, match in GP if any((main, a) in touched_p for a in match)]
+        hit = []
+        for zone in (touched_p, near_p):
+            hit = [g for g, key, match in GP if any((main, a) in zone for a in match)]
+            if hit:
+                break
         to = list(dict.fromkeys(hit)) or ["ch"]
-        basis.append("to: nothing gained; " + ("the product's groups at a new bond are listed" if hit else "the group is replaced by H, so C–H"))
+        basis.append("to: nothing gained; " + ("the product's groups at the change (or one bond from a new bond) are listed" if hit else "the group is replaced by H, so C–H"))
     if not (cS or cP):
         flags.append("no functional groups detected")
 
     # cc heuristic
     pc, pr = carbon_components(P[main])
     rcs = [carbon_components(R[ri]) for ri in rx]
-    cc_heur = pc > max(c for c, _ in rcs) or pr > max(r for _, r in rcs)
+    cc_heur = pc > max(c for c, _ in rcs) or pr > sum(r for _, r in rcs)
     cc_map = bool(new_cc)
 
     # dOx: per-carbon Clayden level, summed over every reactant carbon that maps into a product
@@ -568,8 +662,9 @@ def analyse(e):
     def oxsum(ids):
         vals = [FG_BY_ID[g]["ox"] for g in ids if FG_BY_ID[g]["kind"] != "overlay"]
         return None if any(v is None for v in vals) else sum(vals)
-    lost_ids = list((lostS + lostP).elements()) or [g for g in from_]
-    gain_ids = list(gained.elements()) or [g for g in to]
+    # the substrate's arrow only (partners have their own arrows): from → to, with multiplicity where known
+    lost_ids = list(lostS.elements()) or list(from_)
+    gain_ids = list(gained.elements()) or list(to)
     shift = None
     if oxsum(gain_ids) is not None and oxsum(lost_ids) is not None:
         shift = oxsum(gain_ids) - oxsum(lost_ids)
@@ -587,6 +682,10 @@ def analyse(e):
                         continue
                     key = (main, min(x, y), max(x, y))
                     if key in new_bonds and (mo["bond"] == "any" or key in new_cc):
+                        return True
+                elif mo["bond"] == "ring":
+                    x = at[pair[0]]
+                    if any((main, min(x, y), max(x, y)) in new_cc for y in [nb.GetIdx() for nb in P[main].GetAtomWithIdx(x).GetNeighbors()]):
                         return True
                 elif mo["bond"] == "CX":
                     x = at[pair[0]]
@@ -712,12 +811,15 @@ def build(problems):
         av = None
         if aseed:
             av = ("+".join(A2T_SRC[s["id"]] for s in aseed["src"]) or "none", A2T_SNK[aseed["snk"]["id"]])
-        if tv or av:
-            def same(t, a):
-                return t is not None and a is not None and (t == "*" and a == "none" or any(p == t for p in a.split("|")) or t in a.split("+") or a in str(t).split("+"))
-            agree = tv is not None and av is not None and same(tv[0], av[0]) and same(tv[1], av[1])
-            if not agree:
-                seed_diffs.append(dict(id=eid, fam=fam, table=tv, arrows=av, used=(src, snk)))
+        def overlap(t, a):  # do the two seeds' values share any reading?
+            ts, as_ = set(re.split(r"[|+]", str(t))), set(re.split(r"[|+]", str(a)))
+            return bool(ts & as_) or (t == "*" and a == "none")
+        if tv and av and not (overlap(tv[0], av[0]) and overlap(tv[1], av[1])):
+            seed_diffs.append(dict(id=eid, fam=fam, table=tv, arrows=av, used=(src, snk), kind="disagree"))
+        if eid in SS_EXT and (tv or av):
+            ref = tv or av
+            if not (overlap(ref[0], src) and overlap(ref[1], snk)):
+                seed_diffs.append(dict(id=eid, fam=fam, table=tv, arrows=av, used=(src, snk), kind="departs", why=SS_EXT[eid][2]))
         # reagent class
         rc, rc_from, rc_hit = classify_reagent(e)
         # marks and items
@@ -729,7 +831,7 @@ def build(problems):
                    catAccept=accept, catNote=catnote, chunk=f"CM2031/{ch['id']}" if ch else None, marks=marks,
                    **{"from": [], "to": []}, fromPartner=[], dOx=None, cc=None, ccBroken=None,
                    source=src, sink=snk, sink2=sink2, ssNote=ssnote or None, ssBasis=ssbasis,
-                   reagentClass=rc, reagentRule=f"{rc_hit!r} in {rc_from}" if rc_hit else "no keyword matched",
+                   reagentClass=rc, reagentRule=(f"override: {rc_hit}" if rc_from == "override" else f"{rc_hit!r} in {rc_from}") if rc_hit else "no keyword matched",
                    motif=None, motifStatus=None, motifsMatched=[],
                    items=items_by_entry.get(eid, []), ex=e.get("ex"), exReagent=e.get("exReagent"),
                    reactants=e.get("reactants", []), products=e.get("products", []),
@@ -767,6 +869,12 @@ def build(problems):
         if cc:
             rec["dOx"] = None
             flags.append(f"dOx null: a C–C bond forms, so the change in level reflects the new C–C bond, not redox (per-carbon sum would be {a['dox_carbon']})")
+        elif rec["ccBroken"]:
+            # Summing per-carbon levels over a broken C–C bond counts both new C–heteroatom ends
+            # (Baeyer–Villiger +2, haloform +4, ozonolysis +3), which reads as several redox steps.
+            # Leave it null; the from → to classes carry the change.
+            rec["dOx"] = None
+            flags.append(f"dOx null: a C–C bond is broken, so the per-carbon sum ({a['dox_carbon']}) overcounts; read the from → to classes instead")
         else:
             rec["dOx"] = a["dox_carbon"]
             if a["dox_carbon"] is not None and a["shift"] is not None and a["shift"] != a["dox_carbon"]:
@@ -861,19 +969,24 @@ def markdown(data, seed_diffs):
           "Other carbon-bearing reactants with at least one atom in the main product are **partners** (`partners`); their lost groups are in `fromPartner` and also counted in `from`'s accounting. Counter-ions (no carbon) are ignored.",
           "- **Main product.** The first listed product, unless it has at most one carbon (then the largest; only ozonolysis-reductive).",
           "- **from / to.** Groups are counted (as multisets) in the substrate, the partners and the main product. `from` = groups the substrate loses; `fromPartner` = groups the partners lose; `to` = groups the main product gains. "
-          "If the substrate loses nothing, `from` lists its groups at a bond the reaction made (for example the arene in SEAr, the ketone in enolate alkylation) or else `ch` (a C–H bond reacts). "
-          "If nothing is gained, `to` lists the product's groups at a new bond, or else `ch` (the group is replaced by H). Bonds made and broken come from an MCS atom map (elements compared, any bond order) of each reactant onto the products.",
+          "A group that leaves intact in a by-product (the benzyl of a benzyl ether, as toluene) is not counted as lost. "
+          "If the substrate loses nothing, `from` lists its groups at the change (a new bond, or an atom whose H count changed: the arene in SEAr, the ketone in enolate alkylation, the alkyne in acetylide formation) or else `ch` (a C–H bond reacts). "
+          "If nothing is gained, `to` lists the product's groups at the change, else those one bond from a new bond (the nitrile in the Giese reaction), else `ch` (the group is replaced by H).",
+          "- **Atom map.** Bonds made and broken come from an atom map of each reactant onto the products: the substrate first, then partners, then leftover fragments (a migrating group), then by-products. "
+          "Each step takes candidates from four MCS variants (elements or element+hybridisation; any or exact bond order; ring-only or not) and every embedding of each, and keeps the one that makes or breaks the fewest bonds (a C–C bond counts double; a carbon left unmapped while the product still has a free carbon costs one). "
+          "Bonds between two atoms that both came in with an undrawn reagent (Ts, TBS, CN) are not counted as made. The map is a heuristic: where two readings cost the same (the two rings of a Robinson product; which O leaves in acetal formation) it can pick either.",
           "- **dOx.** Per-carbon oxidation level (bonds to N, O, S or halogen by bond order, plus half of each C–C π bond, so a C=C unit counts 1 and C≡C 2) summed over every reactant carbon that maps into a product, after minus before. "
           "Null when a C–C bond forms: the functional carbon's level then changes because a C–C bond replaced a C–heteroatom bond (Grignard addition reads −1), which is not a redox step. "
-          "`oxShift` is the move along the functional-group axis (sum of `ox` of groups gained minus lost); when it differs from dOx the entry is flagged, so the map's horizontal moves can be checked.",
-          "- **cc.** Heuristic: the main product's largest carbon-only connected component is larger than every reactant's, or it has more all-carbon rings (intramolecular closures). "
+          "`oxShift` is the move of the substrate's arrow along the functional-group axis: Σ`ox` of `to` minus Σ`ox` of `from` (with multiplicity, partners left out; they have their own arrows). Where it differs from dOx (and no C–C bond forms) the entry is flagged, so the map's horizontal moves can be checked. "
+          "Known sources of difference: an ester's or lactone's alkoxy carbon is invisible to the group table (Mitsunobu, halolactonisation), pair groups against single-carbon groups, and C–C cleavage (both halves count in dOx).",
+          "- **cc.** Heuristic: the main product's largest carbon-only connected component is larger than every reactant's, or it has more all-carbon rings than all reactants together (intramolecular closures). "
           "`ccMapped` is a second opinion from the atom map (some product C–C bond joins atoms that were not bonded in one reactant). Overrides are listed below with reasons.",
           "- **marks** = the chunk's audited marks ÷ the number of lexicon entries with that chunk's skill (rounded to 0.01). Chunk = the app chunk whose `skill` equals the entry's.",
           "- **items** = ids of items in `app/content/cm2031.json` whose `entry` is this id.",
           "- **cat** = round 2's per-entry category where the entry was in round 2's sample (35 entries). Otherwise from the round-2 family the entry's lexicon family and skill map to (flagged). Round 2's rule \"hydride reductions are Nu (H⁻) → C=O, with *outside* accepted\" is extended to the other hydride reductions (flagged). "
           "Two lexicon families have no round-2 family (*1,2-shift to O or N*, *Umpolung*): their category comes from source/sink (π, arene or enol source → pinu; H⁺ → acid; C–LG → sigma; C=O, CO–LG, β-C, Ar–LG → piel; otherwise out).",
           "- **source / sink.** The round-3 Table seed's vocabulary (rows and columns). Per entry: Claude's atlas filing (`SS_EXT` in the script) if given, else the Table's entry tag, else its family placement, else outside the grid. `ssBasis` says which. All provisional.",
-          "- **motif.** Claude assigns a candidate per entry (`MOTIF_TAG`). It stands only if the motif's SMARTS matches the main product and the matched atoms include a bond the reaction made (or, for 1,6-dicarbonyl, broke). Otherwise `motif` is null, `motifStatus` is `unconfirmed`, and the entry is flagged. `motifsMatched` lists every motif the product shows at a new bond, whatever the candidate.",
+          "- **motif.** Claude assigns a candidate per entry (`MOTIF_TAG`). It stands only if the motif's SMARTS matches the main product and the matched atoms include a bond the reaction made (or, for 1,6-dicarbonyl, broke). Otherwise `motif` is null, `motifStatus` is `unconfirmed`, and the entry is flagged. `motifsMatched` lists every motif the product shows at a new bond, whatever the candidate; it depends on the atom map and is for information only (acetal formation shows *1,2-dioxygenated* there because the map cannot tell which O leaves).",
           ""]
 
     # groups
@@ -893,7 +1006,7 @@ def markdown(data, seed_diffs):
           "Bands: " + "; ".join(f"`{b['id']}` {b['name']}" for b in data["bands"]) + ".", ""]
 
     # motifs
-    L += ["## Motifs", "", "Atom maps mark the atoms checked. `bond`: CC = a listed pair must be a C–C bond the reaction made; any = any new bond; CX = a listed carbon gained a bond to a heteroatom; broken = the pair was bonded in the substrate and is not now.", "",
+    L += ["## Motifs", "", "Atom maps mark the atoms checked. `bond`: CC = a listed pair must be a C–C bond the reaction made; any = any new bond; CX = a listed carbon gained a bond to a heteroatom; ring = a listed ring atom is in a C–C bond the reaction made; broken = the pair was bonded in the substrate and is not now.", "",
           "| id | name | bond | SMARTS | disconnection | entries (confirmed) |", "|---|---|---|---|---|---|"]
     for m in data["motifs"]:
         ents = [r["id"] for r in R if r["motif"] == m["id"]]
@@ -916,7 +1029,7 @@ def markdown(data, seed_diffs):
 
     # per-entry
     L += ["## Per entry", "",
-          "`dOx` — = null. `cc` ✓ formed, ✗ not, (h/m) = heuristic/mapping when they differ. Motif in italics = unconfirmed candidate. Ratio = marks per entry.", "",
+          "`dOx` — = null. `cc` ✓ formed, ✗ not, (h/m) = heuristic/mapping when they differ. Motif in italics = unconfirmed candidate. marks = the chunk's marks ÷ its entries. A source/sink of — → — is outside the grid (see the detached groups).", "",
           "| id | cat | source → sink | reagent | from → to | dOx | cc | motif | marks | items |", "|---|---|---|---|---|---:|---|---|---:|---:|"]
     for r in R:
         ft = (", ".join(r["from"]) + (" + " + ", ".join(r["fromPartner"]) if r["fromPartner"] else "") + " → " + ", ".join(r["to"])) if r["ex"] else "(explain)"
@@ -973,23 +1086,40 @@ def markdown(data, seed_diffs):
         for f in r["flags"]:
             if f.startswith("axis:") or f.startswith("dOx 0") or f.startswith("dOx:"):
                 L.append(f"- `{r['id']}`: {f}")
+    f = lambda v: "—" if v is None else f"{v[0] or 'none'} → {v[1] or 'none'}"
     L += ["", "### Source / sink: where the two round-3 seeds disagree", "",
-          "Both seeds are Claude's earlier provisional filings, at family level. The Arrows seed's vocabulary is mapped onto the Table's for the comparison (Arrows' *Nu* = n or C⁻; *C=O* = C=O or CO–LG; *H–C* = H⁺; *strained C–O* = C–LG). "
-          "A dash means that seed has no placement (the family is detached / gets no ribbons).", "",
+          "Both seeds are Claude's earlier provisional filings. The Table seed files 23 entries one by one and places other families; the Arrows seed works only at family level. "
+          "For the comparison the Arrows vocabulary is mapped onto the Table's (Arrows' *Nu* = n or C⁻; *C=O* = C=O or CO–LG; *H–C* = H⁺; *strained C–O* = C–LG; *S* has no Table column). "
+          "Rows are listed only where both seeds place the entry and share no reading. Where one seed is silent (family detached, or not placed) nothing is listed.", "",
           "| id | round-2 family | Table seed | Arrows seed | used here |", "|---|---|---|---|---|"]
-    for d in seed_diffs:
-        f = lambda v: "—" if v is None else f"{v[0]} → {v[1]}"
+    for d in [d for d in seed_diffs if d["kind"] == "disagree"]:
         L.append(f"| `{d['id']}` | {d['fam']} | {f(d['table'])} | {f(d['arrows'])} | {f(d['used'])} |")
+    L += ["", "Where my atlas filing departs from the seed placement (Table seed where it has one, else Arrows):", "",
+          "| id | seed | used here | why |", "|---|---|---|---|"]
+    for d in [d for d in seed_diffs if d["kind"] == "departs"]:
+        L.append(f"| `{d['id']}` | {f(d['table'] or d['arrows'])} | {f(d['used'])} | {md_escape(d['why'])} |")
     L += ["", "Family-level summary of the real disagreements (not just granularity):", "",
           "- **sni** (SOCl2): Table files the sink as C–LG; Arrows as S (\"ROH → S, then C–Cl\": only the first sink). Used: C–LG.",
           "- **sn1**: Table gives a lone-pair source; Arrows gives none (\"C–LG ionises first\"). Used: Table's.",
           "- **elim**: Table spans H⁺ and C–LG; Arrows names only H–C. Used: H⁺ as `sink`, C–LG as `sink2`.",
           "- **coreact** (hydride ladder): Table has a wildcard source over C=O and CO–LG; Arrows has no source. Used: H⁻ → C=O (mine).",
+          "- **enol** (alkylations): the Table files kinetic- and thermodynamic-enolate as enolate → C–LG; the Arrows family is enolate → E⁺. Used: C–LG for every alkylation (haloform, α-halogenation and selenoxide stay E⁺).",
+          "- **conj** (michael): the Table files the source as the enolate; the Arrows family says Nu. Used: enolate (also for robinson and stork-enamine).",
           "- **taut**: Table's sink is H⁺, Arrows' is E⁺ (from the category). No lexicon entry is in this family, so nothing here uses it.",
           "- **nuco** with hydrides (nabh4, lialh4): Arrows has two sources (Nu, H⁻) at family level; the Table splits by entry. Granularity, not a conflict.",
           "- Entries the seeds place by family but whose example says otherwise are overridden in `SS_EXT` (epoxide-opening-basic and epoxide-grignard: carbon nucleophiles, not lone pairs; claisen/dieckmann: ester sink; silyl-ether: O → Si, not C=O).", ""]
+    L += ["### Category", ""]
+    der = [r["id"] for r in R if any(x.startswith("cat: derived from family") for x in r["flags"])]
+    ext = [r["id"] for r in R if any(x.startswith("cat: round 2's hydride rule") for x in r["flags"])]
+    ss = [r for r in R if any(x.startswith("cat: family '") for x in r["flags"])]
+    ov = [r for r in R if any(x.startswith("cat: Claude's override") for x in r["flags"])]
+    L += [f"- Kept from round 2: {sum(1 for r in R if not any(x.startswith('cat:') for x in r['flags']))} entries.",
+          f"- Derived from the round-2 family ({len(der)}): " + ", ".join(f"`{i}`" for i in der) + ".",
+          f"- Round 2's hydride rule extended ({len(ext)}): " + ", ".join(f"`{i}`" for i in ext) + ".",
+          "- Family not in round 2, derived from source/sink: " + ", ".join(f"`{r['id']}` ({r['cat']})" for r in ss) + ".",
+          "- Overridden: " + "; ".join(f"`{r['id']}` → {r['cat']}: {r['catNote'].rstrip('.')}" for r in ov) + ".", ""]
     L += ["### Other flags", ""]
-    skip = ("motif", "axis:", "dOx", "cc:", "cc override", "from:", "to:", "explain-type", "C–C bond formed but", "a C–C bond is broken")
+    skip = ("motif", "axis:", "dOx", "cc:", "cc override", "from:", "to:", "explain-type", "C–C bond formed but", "a C–C bond is broken", "cat:")
     for r in R:
         fs = [f for f in r["flags"] if not f.startswith(skip)]
         if fs:
