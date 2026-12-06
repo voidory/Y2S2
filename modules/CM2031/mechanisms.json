@@ -2977,5 +2977,449 @@
    "[OH3+]"
   ],
   "endSay": "Cyclohex-2-enone: conjugation with C=O makes it the more stable isomer."
+ },
+ {
+  "id": "chromate-ester",
+  "entry": "pcc-pdc-dry",
+  "source": "Ito Topic 6 answer p4 (Cr(VI) chromate ester: the C–H electrons form C=O, the O–Cr bond breaks, Cr=O goes onto O; Cr(VI) → Cr(IV))",
+  "basis": "notes",
+  "note": "The notes draw the chromate ester already formed (no arrows for its formation) and the three arrows of its breakdown; where the H goes is left implicit. Here it leaves as H+ and the Cr–O− picks it up (step 2, Claude's). The Cr reagent is drawn as the simple chromate ester the notes show, whatever the source (PCC, PDC, Jones).",
+  "steps": [
+   {
+    "label": "C–H breaks, Cr reduced",
+    "say": "The C–H electrons form the C=O π bond, the O–Cr bond breaks onto Cr, and a Cr=O π bond moves onto O: Cr(VI) becomes Cr(IV).",
+    "smiles": "c1ccccc1C[CH:1]([H:6])[O:2][Cr:10](=[O:11])(=[O:12])[OH:13]",
+    "arrows": [
+     "6-1>1-2",
+     "2-10>10",
+     "10-11>11"
+    ]
+   },
+   {
+    "label": "proton returns",
+    "say": "The Cr–O− takes the proton (not drawn in the notes).",
+    "smiles": "c1ccccc1C[CH:1]=[O:2].[H+:6].[O-:11][Cr:10](=[O:12])[OH:13]",
+    "place": [
+     {
+      "atom": 6,
+      "at": 11,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:11>6"
+    ]
+   }
+  ],
+  "end": [
+   "O=CCc1ccccc1",
+   "O=[Cr](O)O"
+  ],
+  "endSay": "Primary alcohol → aldehyde, Cr(VI) → Cr(IV). In dry CH2Cl2 it stops here: no water, so no hydrate to oxidise again."
+ },
+ {
+  "id": "chromate-hydrate",
+  "entry": "pdc-wet",
+  "source": "Ito Topic 6 answer p6 (in wet DMF the aldehyde hydrate forms a chromate ester and breaks down the same way, to the acid)",
+  "basis": "notes",
+  "note": "The notes show hydrate formation as an equilibrium (± H2O) without arrows; the drawing starts from the hydrate's chromate ester. Step 2 is Claude's, as in the chromate-ester mechanism.",
+  "steps": [
+   {
+    "label": "C–H breaks, Cr reduced",
+    "say": "Same three arrows as for the alcohol: the C–H electrons form C=O, O–Cr breaks onto Cr, Cr=O moves onto O.",
+    "smiles": "c1ccccc1C[C:1]([OH:7])([H:6])[O:2][Cr:10](=[O:11])(=[O:12])[OH:13]",
+    "arrows": [
+     "6-1>1-2",
+     "2-10>10",
+     "10-11>11"
+    ]
+   },
+   {
+    "label": "proton returns",
+    "say": "The Cr–O− takes the proton (not drawn in the notes).",
+    "smiles": "c1ccccc1C[C:1]([OH:7])=[O:2].[H+:6].[O-:11][Cr:10](=[O:12])[OH:13]",
+    "place": [
+     {
+      "atom": 6,
+      "at": 11,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:11>6"
+    ]
+   }
+  ],
+  "end": [
+   "OC(=O)Cc1ccccc1",
+   "O=[Cr](O)O"
+  ],
+  "endSay": "Water lets the aldehyde form its hydrate, which is oxidised in turn: the carboxylic acid. That is why PDC in wet DMF goes on to the acid."
+ },
+ {
+  "id": "swern",
+  "entry": "pcc-pdc-dry",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 6 answer p9: Swern oxidation",
+  "source": "Ito Topic 6 answer p9 (DMSO attacks oxalyl chloride; Cl− attacks S, releasing CO2, CO and Cl−: chloro(dimethyl)sulfonium; the alcohol replaces Cl on S; Et3N makes the ylide; the CH2− takes the H on the alcohol carbon)",
+  "basis": "notes",
+  "note": "The notes go from the alcohol attacking S straight to the alkoxysulfonium ion; the O–H proton removed by Et3N is step 5 here (Claude's). The substrate is the lexicon's 2-phenylethanol.",
+  "steps": [
+   {
+    "label": "DMSO adds",
+    "say": "The DMSO oxygen attacks a C=O of oxalyl chloride; the π electrons move onto O.",
+    "smiles": "[CH3:42][S+:41]([CH2:40][H:44])[O-:43].[Cl:50][C:51](=[O:52])[C:53](=[O:54])[Cl:55]",
+    "place": [
+     {
+      "atom": 43,
+      "at": 51,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:43>51",
+     "51-52>52"
+    ]
+   },
+   {
+    "label": "Cl− leaves",
+    "say": "The C=O reforms and chloride leaves: an activated DMSO (S+–O–C(=O)COCl).",
+    "smiles": "[CH3:42][S+:41]([CH2:40][H:44])[O:43][C:51]([O-:52])([Cl:50])[C:53](=[O:54])[Cl:55]",
+    "arrows": [
+     "lp:52>51",
+     "51-50>50"
+    ]
+   },
+   {
+    "label": "fragment",
+    "say": "Chloride attacks S and the S–O bond breaks; the rest falls apart into CO2, CO and Cl−. Left: the chloro(dimethyl)sulfonium ion.",
+    "smiles": "[CH3:42][S+:41]([CH2:40][H:44])[O:43][C:51](=[O:52])[C:53](=[O:54])[Cl:55].[Cl-:50]",
+    "place": [
+     {
+      "atom": 50,
+      "at": 41,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:50>41",
+     "41-43>43-51",
+     "51-53>53",
+     "lp:54>53",
+     "53-55>55"
+    ],
+    "leaves": [
+     "[O:43]=[C:51]=[O:52]",
+     "[C-:53]#[O+:54]",
+     "[Cl-:55]"
+    ]
+   },
+   {
+    "label": "alcohol on S",
+    "say": "The alcohol O attacks S and chloride leaves (at −78 °C).",
+    "smiles": "[CH3:42][S+:41]([CH2:40][H:44])[Cl:50].c1ccccc1C[CH:1]([H:6])[O:2][H:7]",
+    "joins": [
+     "c1ccccc1C[CH:1]([H:6])[O:2][H:7]"
+    ],
+    "place": [
+     {
+      "atom": 2,
+      "at": 41,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:2>41",
+     "41-50>50"
+    ],
+    "leaves": [
+     "[Cl-:50]"
+    ]
+   },
+   {
+    "label": "lose H+",
+    "say": "Et3N removes the O–H proton: the alkoxysulfonium ion (not drawn in the notes).",
+    "smiles": "[CH3:42][S+:41]([CH2:40][H:44])[O+:2]([H:7])[CH:1]([H:6])Cc1ccccc1.[N:60](CC)(CC)CC",
+    "joins": [
+     "[N:60](CC)(CC)CC"
+    ],
+    "place": [
+     {
+      "atom": 60,
+      "at": 7,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:60>7",
+     "7-2>2"
+    ],
+    "leaves": [
+     "[H:7][N+:60](CC)(CC)CC"
+    ]
+   },
+   {
+    "label": "ylide",
+    "say": "Et3N removes a proton from an S–CH3: a sulfur ylide (CH2−–S+).",
+    "smiles": "[CH3:42][S+:41]([CH2:40][H:44])[O:2][CH:1]([H:6])Cc1ccccc1.[N:61](CC)(CC)CC",
+    "joins": [
+     "[N:61](CC)(CC)CC"
+    ],
+    "place": [
+     {
+      "atom": 61,
+      "at": 44,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:61>44",
+     "44-40>40"
+    ],
+    "leaves": [
+     "[H:44][N+:61](CC)(CC)CC"
+    ]
+   },
+   {
+    "label": "H transfer",
+    "say": "Through a five-membered ring, the CH2− takes the H on the alcohol carbon; its C–H electrons form C=O and the O–S bond breaks: the aldehyde and Me2S.",
+    "smiles": "[CH3:42][S+:41]([CH2-:40])[O:2][CH:1]([H:6])Cc1ccccc1",
+    "template": "[CH2:40]1[S+:41]([CH3:42])[O:2][CH:1](Cc2ccccc2)[C:6]1",
+    "arrows": [
+     "lp:40>6",
+     "6-1>1-2",
+     "2-41>41"
+    ]
+   }
+  ],
+  "end": [
+   "O=CCc1ccccc1",
+   "CSC"
+  ],
+  "endSay": "Aldehyde, no over-oxidation (no water, no metal). Me2S is the smelly by-product."
+ },
+ {
+  "id": "pinnick-mech",
+  "entry": "pinnick",
+  "source": "Ito Topic 6 answer p10 (chlorite adds to the protonated aldehyde; a six-membered ring transfers the C–H to O=Cl and HOCl leaves)",
+  "basis": "notes",
+  "note": "The notes start from the protonated aldehyde (the buffer is acidic) and do not draw the protonation. The scavenger (2-methyl-2-butene) that removes HOCl is drawn there without arrows and is not drawn here. Chlorite is drawn charge-separated (O−–Cl+–O−, RDKit's form of O=Cl–O−), so the notes' arrow from Cl=O appears here as one from O−.",
+  "steps": [
+   {
+    "label": "chlorite adds",
+    "say": "Chlorite's O− attacks the protonated C=O; the π electrons move onto O.",
+    "smiles": "[H:20][O+:2]=[C:1]([H:6])/[CH:3]=[CH:4]/c1ccccc1.[O-:30][Cl+:31][O-:32]",
+    "place": [
+     {
+      "atom": 30,
+      "at": 1,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:30>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "fragment",
+    "say": "In a six-membered ring: the chlorite O− takes the H, the C–H electrons form C=O, and the O–Cl bond breaks: the acid and HOCl.",
+    "smiles": "[H:20][O:2][C:1]([H:6])([O:30][Cl+:31][O-:32])/[CH:3]=[CH:4]/c1ccccc1",
+    "template": "[OH:2][C:1]1(/C=C/c2ccccc2)[O:30][Cl+:31][O:32][C:6]1",
+    "arrows": [
+     "lp:32>6",
+     "6-1>1-30",
+     "30-31>31"
+    ]
+   }
+  ],
+  "end": [
+   "OC(=O)/C=C/c1ccccc1",
+   "OCl"
+  ],
+  "endSay": "Aldehyde → acid. Mild: the C=C is untouched; the scavenger mops up HOCl so it does not attack the alkene."
+ },
+ {
+  "id": "baeyer-villiger-mech",
+  "entry": "baeyer-villiger",
+  "source": "Ito Topic 6 answer p11 (peracid adds to C=O; the OH lone pair pushes, the more substituted group migrates to O and ArCO2− leaves)",
+  "basis": "notes",
+  "note": "The notes go from the addition straight to the neutral adduct (HO–C–O–O–COAr); the proton transfer that gets there (step 2) and the final loss of H+ (step 4) are Claude's.",
+  "steps": [
+   {
+    "label": "peracid adds",
+    "say": "The peracid's O–H oxygen attacks the C=O carbon; the π electrons move onto O.",
+    "smiles": "[CH3:8][CH2:7][C:1](=[O:2])[CH3:3].[H:20][O:4][O:5][C:6](=[O:9])c1cccc(Cl)c1",
+    "place": [
+     {
+      "atom": 4,
+      "at": 1,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:4>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "proton transfer",
+    "say": "The proton moves from O+ to O− (not drawn in the notes).",
+    "smiles": "[CH3:8][CH2:7][C:1]([O-:2])([CH3:3])[O+:4]([H:20])[O:5][C:6](=[O:9])c1cccc(Cl)c1",
+    "arrows": [
+     "lp:2>20",
+     "20-4>4"
+    ]
+   },
+   {
+    "label": "migration",
+    "say": "The OH lone pair pushes back; the ethyl group (more substituted) moves from C to O with its bonding pair, and the weak O–O bond breaks: ArCO2− leaves.",
+    "smiles": "[CH3:8][CH2:7][C:1]([O:2][H:20])([CH3:3])[O:4][O:5][C:6](=[O:9])c1cccc(Cl)c1",
+    "arrows": [
+     "lp:2>1",
+     "1-7>7-4",
+     "4-5>5"
+    ],
+    "layout": "fresh"
+   },
+   {
+    "label": "lose H+",
+    "say": "The carboxylate takes the proton back (not drawn in the notes).",
+    "smiles": "[CH3:8][CH2:7][O:4][C:1](=[O+:2][H:20])[CH3:3].[O-:5][C:6](=[O:9])c1cccc(Cl)c1",
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 5,
+      "at": 20,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:5>20",
+     "20-2>2"
+    ]
+   }
+  ],
+  "end": [
+   "CCOC(C)=O",
+   "OC(=O)c1cccc(Cl)c1"
+  ],
+  "endSay": "O goes in next to C=O on the side of the group that migrates best (3° > 2° ≈ Ph > 1° > CH3), with retention."
+ },
+ {
+  "id": "oso4-cyclo",
+  "entry": "oso4-diol",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 6 answer p15: cyclohexene with OsO4",
+  "source": "Ito Topic 6 answer p15 (concerted [3+2]: both C–O bonds form on one face; Os(VIII) → Os(VI) osmate ester; hydrolysis gives the syn diol)",
+  "basis": "notes",
+  "note": "The notes draw two arrows (C=C π to O, O to C); the third, Os=O π onto Os, is the bookkeeping that makes Os(VIII) Os(VI). The hydrolysis has no arrows. The cis ring fusion of the osmate ester is checked by RDKit through a carbon stand-in.",
+  "steps": [
+   {
+    "label": "[3+2], one face",
+    "say": "In one step, the C=C π electrons bond to one O, an Os=O π pair moves onto Os, and a second Os=O pair bonds to the other carbon. Both C–O bonds form on the same face.",
+    "smiles": "[CH:1]1=[CH:2]CCCC1.[O:10]=[Os:11](=[O:12])(=O)=O",
+    "place": [
+     {
+      "atom": 10,
+      "at": 2,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "1-2>2-10",
+     "10-11>11",
+     "11-12>12-1"
+    ]
+   }
+  ],
+  "end": [
+   "O=[Os]1(=O)O[C@@H]2CCCC[C@@H]2O1"
+  ],
+  "endSay": "The cyclic osmate ester; water then cuts the Os–O bonds: cis-cyclohexane-1,2-diol (syn addition)."
+ },
+ {
+  "id": "periodate-cleavage",
+  "entry": "naio4-cleavage",
+  "source": "Ito Topic 6 answer p17 (cyclic periodate ester of the 1,2-diol; the C–C bond breaks as both C=O form; I(VII) → I(V))",
+  "basis": "notes",
+  "note": "The notes draw the cyclic periodate ester already formed (no arrows for its formation) and its breakdown. Na+ is left out: ONa is drawn as OH and the negative charge is put on I (same species, formal charge placed where RDKit accepts it).",
+  "steps": [
+   {
+    "label": "C–C breaks",
+    "say": "The C–C electrons form one C=O, that O–I bond breaks onto I, and the other O–I pair forms the second C=O: two carbonyls, I(VII) → I(V).",
+    "smiles": "[O:1]1[C@@H:2]2CCCC[C@@H:3]2[O:4][I-:5]1(=O)(O)O",
+    "arrows": [
+     "3-2>2-1",
+     "1-5>5",
+     "5-4>4-3"
+    ]
+   }
+  ],
+  "end": [
+   "O=CCCCCC=O",
+   "O=[I-](O)O"
+  ],
+  "endSay": "A 1,2-diol is cut into two carbonyls; a ring diol opens to a dialdehyde."
+ },
+ {
+  "id": "ozonolysis-mech",
+  "entry": "ozonolysis-reductive",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 6 answer p20: ozonolysis of 2-methylbut-1-ene",
+  "source": "Ito Topic 6 answer p20 (1,3-dipolar cycloaddition to the molozonide; retro-1,3-dipolar cycloaddition to a carbonyl oxide and an aldehyde; 1,3-dipolar cycloaddition again to the ozonide)",
+  "basis": "notes",
+  "note": "The notes use R and R'; here R, R' = H/H and Me/Et (2-methylbut-1-ene), with the carbonyl oxide on the more substituted carbon. The Me2S work-up has no arrows and is not drawn.",
+  "steps": [
+   {
+    "label": "[3+2]",
+    "say": "Ozone adds across the C=C in one step: the molozonide (primary ozonide).",
+    "smiles": "[CH2:5]=[C:6]([CH3:7])[CH2:8][CH3:9].[O-:1][O+:2]=[O:3]",
+    "place": [
+     {
+      "atom": 2,
+      "at": 5,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:1>5",
+     "5-6>6-3",
+     "3-2>2"
+    ]
+   },
+   {
+    "label": "retro-[3+2]",
+    "say": "The molozonide falls apart the other way: the C–C and an O–O bond break, giving formaldehyde and a carbonyl oxide.",
+    "smiles": "[O:1]1[CH2:5][C:6]([CH3:7])([CH2:8][CH3:9])[O:3][O:2]1",
+    "arrows": [
+     "6-5>5-1",
+     "1-2>2",
+     "lp:3>6"
+    ]
+   },
+   {
+    "label": "[3+2] again",
+    "say": "The two pieces recombine the other way round: the ozonide (secondary ozonide).",
+    "smiles": "[CH2:5]=[O:1].[O-:2][O+:3]=[C:6]([CH3:7])[CH2:8][CH3:9]",
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 5,
+      "at": 2,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:2>5",
+     "5-1>1-6",
+     "6-3>3"
+    ]
+   }
+  ],
+  "end": [
+   "CCC1(C)OCOO1"
+  ],
+  "endSay": "Me2S (or Zn) then reduces the ozonide: butan-2-one and formaldehyde. NaBH4 instead gives the alcohols."
  }
 ]

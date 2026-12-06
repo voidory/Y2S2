@@ -76,7 +76,7 @@ Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide �
   - axial vs equatorial hydride attack (pp25–26, stereo)
   - Birch reduction (pp39, 41, 43)
   - enol-ether hydrolysis (p40)
-- **T6:**
+- **T6** (all eight added on 6 Dec. The chromate ester and periodate ester are drawn already formed, as in the notes; the OsO4 and ozonide work-ups have no arrows and are not drawn. Claude-added steps: the proton return in the chromate cases, the O–H deprotonation before the Swern ylide, the proton transfers in Baeyer–Villiger. Chlorite is drawn charge-separated and periodate's charge sits on I, because that is how RDKit accepts them):
   - chromate ester (p4)
   - PDC via the hydrate (p6)
   - Swern (p9)
