@@ -15,6 +15,9 @@
  "end": ["O=C1CCC2CCCCC2=C1", "[OH-]"], "endSay": "..."}
 ```
 
+- **Where it shows**: `entry` (a lexicon id: shown in the open entry and on its chunk page) or, for a past-paper case with no matching reagent entry, `skill` (an audit slug: shown on that chunk page only).
+- **case** `"past"` with a **title** naming the paper and part (e.g. "Past paper, final AY20/21 Q6(a): … (8 marks)"): the mechanism follows that question's own structures, so the end is not required to contain the lexicon example's product. Without `case`, it must (see below), and the title defaults to "Mechanism: <entry name>". An entry or chunk can carry several mechanisms.
+- **labels** `{map: text}` names dummy atoms (`[*:n]`): `"B"` is a generic base, drawn B: when neutral and B⁺ when protonated (as in keys that allow "B:" and "H–B⁺"); any other text is drawn as written (`"R"` for the rest of a chain). Unmapped dummies in `end` are drawn as R.
 - **smiles**: the species at the start of the step. Every atom an arrow touches carries a map number; a hydrogen that moves is written as its own `[H:n]` atom. Write rings in Kekulé form where the arrows need a particular double bond (it is kept as written).
 - **arrows**: `lp:a>b` (a lone pair on a makes a bond to b), `a-b>b` (the bond breaks onto b), `a-b>b-c` (the bond's electrons form b–c). A trailing ` +` or ` -` forces the side the arrow bows to.
 - **leaves** / **joins**: species set aside after a step (EtOH, Cl⁻) and species brought in at a step (a second ethanal, EtOH as proton source).
@@ -23,5 +26,7 @@
 ## What the build checks
 
 For every step, the arrows are applied to the graph (bond orders and formal charges; hydrogen counts held fixed) and the result must equal the next step's species (after `leaves` and `joins`), or `end` after the last step. P⁺–X⁻ and P=X count as the same. Stereo is not judged by the arrows; instead the entry's product (from the lexicon, stereo included) must be among the `end` species. Any failure stops the build.
+
+Phenyl and CO2Et groups are drawn as abbreviations unless an arrow touches them.
 
 The check proves the arrows are consistent with the structures. It does not prove the chemistry is the course's: that rests on `source` and `basis`, and is said in the app under each mechanism.

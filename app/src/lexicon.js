@@ -43,7 +43,7 @@ function lexEntryHTML(e) {
   return `<li class="lx open" id="lx-${esc(e.id)}">
     <header class="lx-head"><h2>${e.nameHTML || esc(e.name)}</h2>${neqBadge(e)}<button type="button" class="link lx-close" data-a="lex-open" data-entry="${esc(e.id)}" aria-expanded="true">close</button></header>
     <p class="lx-meta">${esc(e.topic.replace('-', '–'))} · ${esc(e.family)}${chunk ? ` · <a href="#/chunk/${esc(e.chunk)}">${esc(chunk.name)}</a>` : ''}</p>
-    ${e.r ? schemeHTML(e) : ''}${mechHTML(e)}
+    ${e.r ? schemeHTML(e) : ''}${mechHTML(e.mech)}
     <dl class="lx-body"><div><dt>Reagent</dt><dd>${e.reagent}</dd></div><div><dt>Change</dt><dd>${e.change}</dd></div><div><dt>Rule</dt><dd>${e.rule}</dd></div>
       ${e.key ? `<div><dt>Keys</dt><dd>${e.key}</dd></div>` : ''}${e.seen?.length ? `<div><dt>Seen in</dt><dd>${e.seen.map(esc).join(', ')}</dd></div>` : ''}</dl>
     ${taughtHTML(e)}${beyondHTML(e)}${differsHTML(e)}${checkHTML(e)}

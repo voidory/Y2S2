@@ -13,7 +13,8 @@ compares the result with the next step, or with `end` after the last one. Stereo
 end SMILES is compared with the lexicon product separately (build_lexicon.py), stereo included.
 """
 import math, re
-from rdkit import Chem
+from rdkit import Chem, RDLogger
+RDLogger.DisableLog("rdApp.warning")
 from rdkit.Chem import rdDepictor
 from rdkit.Geometry import Point2D, Point3D
 from rdkit.Chem.Draw import rdMolDraw2D
@@ -369,6 +370,31 @@ def draw(m, arrows):
     return f'<svg class="mol" viewBox="{x0:.0f} {y0:.0f} {vw:.0f} {vh:.0f}" width="{vw:.0f}" height="{vh:.0f}" aria-hidden="true">{"".join(out)}</svg>'
 
 
+def labelled(m, labels):
+    """Dummy atoms get their label from the mechanism's `labels` ({map: text}); a base drawn as B shows B: when
+    neutral and B+ when protonated."""
+    for a in m.GetAtoms():
+        t = labels.get(str(a.GetAtomMapNum()))
+        if a.GetAtomicNum() == 0 and t:
+            if t == "B":
+                t = "B<sup>+</sup>" if a.GetFormalCharge() > 0 else "B:"
+            a.SetProp("atomLabel", t)
+    return m
+
+
+def end_svgs(mech):
+    """The end species, drawn like the steps (labels kept), without arrows."""
+    out = []
+    for s in mech["end"]:
+        m = labelled(condense(load(s)), mech.get("labels", {}))
+        for a in m.GetAtoms():                      # an unmapped dummy in an end species is the rest of the chain
+            if a.GetAtomicNum() == 0 and not a.HasProp("atomLabel"):
+                a.SetProp("atomLabel", "R")
+        rdDepictor.Compute2DCoords(m)
+        out.append(draw(m, []))
+    return out
+
+
 def render(mech):
     """{steps: [{svg, say, label}], end: [smiles]} for the pack. Steps share coordinates through their map numbers:
     each step starts from the previous one's layout unless it says "layout": "fresh" or "like": <step number>."""
@@ -379,7 +405,7 @@ def render(mech):
         if i in coords:
             return coords[i]
         st = steps[i]
-        m = condense(load(st["smiles"]))
+        m = labelled(condense(load(st["smiles"])), mech.get("labels", {}))
         like = None
         if "like" in st:
             j = st["like"] - 1

@@ -191,14 +191,22 @@ def main():
                 molecules[smi] = ""
         return smi
 
-    mech_of = {}
+    mech_of, chunk_mechs = defaultdict(list), defaultdict(list)
     lex_ids = {e["id"]: e for e in LEX}
+    skills = {sk for _, sk, *_ in CHUNKS}
     from rdkit import Chem
     for M in MECH:
         bad = mechsvg.check(M)
-        e = lex_ids.get(M["entry"])
-        if e is None:
+        e = lex_ids.get(M.get("entry"))
+        if M.get("entry") and e is None:
             bad.append(f"mechanism {M['id']}: no lexicon entry {M['entry']}")
+        if not M.get("entry") and M.get("skill") not in skills:
+            bad.append(f"mechanism {M['id']}: needs a lexicon entry or a chunk skill")
+        if M.get("case") == "past":
+            if not M.get("title"):
+                bad.append(f"mechanism {M['id']}: a past-paper case needs a title naming the paper")
+        elif e is None:
+            bad.append(f"mechanism {M['id']}: only a past-paper case may hang on a chunk without a lexicon entry")
         elif e.get("products"):
             ends = {Chem.MolToSmiles(Chem.MolFromSmiles(x)) for x in M["end"]}
             if e["products"][0] not in ends:
@@ -211,8 +219,14 @@ def main():
         basis = f"Arrows from {chem(M['source'])} ({MECH_BASIS[M['basis']]}); every step checked by RDKit: the arrows turn each structure into the next."
         if M.get("note"):
             basis += " " + chem(M["note"])
-        mech_of[M["entry"]] = {"steps": [{**st, "say": chem(st["say"]), **({"label": chem(st["label"])} if st.get("label") else {})} for st in mechsvg.render(M)],
-                               "end": [draw(x) for x in M["end"]], "endSay": chem(M.get("endSay", "")), "basis": basis}
+        title = chem(M["title"]) if M.get("title") else f"Mechanism: {chem(e['name'])}"
+        out = {"id": M["id"], "title": title,
+               "steps": [{**st, "say": chem(st["say"]), **({"label": chem(st["label"])} if st.get("label") else {})} for st in mechsvg.render(M)],
+               "endSvg": mechsvg.end_svgs(M), "endSay": chem(M.get("endSay", "")), "basis": basis}
+        if e is not None:
+            mech_of[e["id"]].append(out)
+        else:
+            chunk_mechs[M["skill"]].append(out)
 
     for e in LEX:
         if e["skill"] not in chunk_of:
@@ -259,6 +273,10 @@ def main():
             prompt, rubric = RULE_ITEMS[e["id"]]
             items.append({**base, "id": f"lx-{e['id']}-x", "ask": "rule", "marks": 2 if len(rubric) <= 3 else 3,
                           "prompt": chem(prompt), "answer": f"<p>{entry['rule']}</p>", "rubric": [chem(x) for x in rubric]})
+
+    for c in chunks:
+        if chunk_mechs.get(c["skill"]):
+            c["mechs"] = chunk_mechs[c["skill"]]
 
     unused = set(RULE_ITEMS) - {e["id"] for e in LEX if not e.get("ex")}
     if unused:

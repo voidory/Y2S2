@@ -32,7 +32,7 @@
  {
   "id": "robinson",
   "entry": "robinson",
-  "source": "Final AY21/22 key, Q5 (cyclohexanone + MVK, NaOEt/EtOH); dehydration as two steps (E1cB) following Qiao L5 p12",
+  "source":"final AY21/22 key, Q5 (cyclohexanone + MVK, NaOEt/EtOH); dehydration as two steps (E1cB) following Qiao L5 p12",
   "basis": "key",
   "note": "The key draws the dehydration as one picture (base takes the H while OH leaves); the notes (L5 p12) draw it as E1cB in two steps, so it is drawn that way here. Na+ is left out.",
   "steps": [
@@ -646,5 +646,264 @@
    "[I-]"
   ],
   "endSay": "Alkylation at the less substituted α-carbon (kinetic control)."
+ },
+ {
+  "id": "polyketide-cyclisation",
+  "skill": "org.aldol-claisen",
+  "case": "past",
+  "title": "Past paper, final AY20/21 Q6(a): polyketide cyclisation (8 marks)",
+  "source":"final AY20/21 key, Q6 (B: and H–B⁺ as the question's hint allows)",
+  "basis": "key",
+  "note": "R is the rest of the chain (COCH2COCH2CO–S–ACP in the paper). The key protonates the alkoxide and the leaving OH with H–B⁺ in the same picture as the C–C or C=C step; that is kept here.",
+  "labels": {
+   "50": "B",
+   "51": "B",
+   "99": "R"
+  },
+  "steps": [
+   {
+    "label": "enolate",
+    "say": "B: removes an H from the CH2 between the first two C=O groups; the electrons move onto the first C=O oxygen.",
+    "smiles": "[CH3:1][C:2](=[O:21])[CH:3]([H:30])[C:4](=[O:41])[CH2:5][C:6](=[O:61])[CH2:7][C:8](=[O:81])[CH2:9][*:99].[*:50]",
+    "place": [
+     {
+      "atom": 50,
+      "at": 30,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:50>30",
+     "30-3>3-2",
+     "2-21>21"
+    ],
+    "leaves": [
+     "[*+:50][H:30]"
+    ]
+   },
+   {
+    "label": "aldol",
+    "say": "The enolate carbon attacks the fourth C=O (closing a six-membered ring); H–B⁺ protonates its oxygen.",
+    "smiles": "[CH3:1][C:2]([O-:21])=[CH:3][C:4](=[O:41])[CH2:5][C:6](=[O:61])[CH2:7][C:8](=[O:81])[CH2:9][*:99].[H:52][*+:51]",
+    "joins": [
+     "[H:52][*+:51]"
+    ],
+    "place": [
+     {
+      "atom": 52,
+      "at": 81,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:21>21-2",
+     "2-3>3-8",
+     "8-81>81",
+     "lp:81>52",
+     "52-51>51"
+    ],
+    "leaves": [
+     "[*:51]"
+    ]
+   },
+   {
+    "label": "dehydration",
+    "say": "B: removes an H from the ring CH2 next to the C–OH; the electrons move onto the neighbouring C=O oxygen.",
+    "smiles": "[CH3:1][C:2](=[O:21])[CH:3]1[C:4](=[O:41])[CH2:5][C:6](=[O:61])[CH:7]([H:70])[C:8]1([OH:81])[CH2:9][*:99].[*:50]",
+    "joins": [
+     "[*:50]"
+    ],
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 50,
+      "at": 70,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:50>70",
+     "70-7>7-6",
+     "6-61>61"
+    ],
+    "leaves": [
+     "[*+:50][H:70]"
+    ]
+   },
+   {
+    "label": "dehydration",
+    "say": "The enolate re-forms C=O and makes the ring C=C; the OH, protonated by H–B⁺, leaves as water. This is intermediate A.",
+    "smiles": "[CH3:1][C:2](=[O:21])[CH:3]1[C:4](=[O:41])[CH2:5][C:6]([O-:61])=[CH:7][C:8]1([O:81][H:82])[CH2:9][*:99].[H:53][*+:51]",
+    "joins": [
+     "[H:53][*+:51]"
+    ],
+    "place": [
+     {
+      "atom": 53,
+      "at": 81,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:61>61-6",
+     "6-7>7-8",
+     "8-81>81",
+     "lp:81>53",
+     "53-51>51"
+    ],
+    "leaves": [
+     "[H:82][O:81][H:53]",
+     "[*:51]"
+    ]
+   }
+  ],
+  "end": [
+   "CC(=O)C1C(=O)CC(=O)C=C1C[*]"
+  ],
+  "endSay": "Intermediate A: intramolecular aldol, then loss of water (through the enolate) to the cyclohexenone."
+ },
+ {
+  "id": "polyketide-aromatisation",
+  "skill": "org.enol-keto",
+  "case": "past",
+  "title": "Past paper, final AY20/21 Q6(c): intermediate A to B (2 marks)",
+  "source":"final AY20/21 key, Q6 (the two enolisations in its scheme)",
+  "basis": "key",
+  "note": "The key marks this part 3; the question paper says 2. R as in Q6(a).",
+  "labels": {
+   "50": "B",
+   "51": "B",
+   "99": "R"
+  },
+  "steps": [
+   {
+    "label": "tautomerism",
+    "say": "B: removes the ring H next to the acetyl group while H–B⁺ protonates the neighbouring C=O: the first enol.",
+    "smiles": "[CH3:1][C:2](=[O:21])[C:3]1([H:31])[C:4](=[O:41])[CH2:5][C:6](=[O:61])[CH:7]=[C:8]1[CH2:9][*:99].[*:50].[H:54][*+:51]",
+    "place": [
+     {
+      "atom": 50,
+      "at": 31,
+      "dist": 1.6
+     },
+     {
+      "atom": 54,
+      "at": 41,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:50>31",
+     "31-3>3-4",
+     "4-41>41",
+     "lp:41>54",
+     "54-51>51"
+    ],
+    "leaves": [
+     "[*+:50][H:31]",
+     "[*:51]"
+    ]
+   },
+   {
+    "label": "tautomerism",
+    "say": "The same again at the ring CH2 and the other C=O: the ring is now aromatic. This is intermediate B.",
+    "smiles": "[CH3:1][C:2](=[O:21])[C:3]1=[C:4]([OH:41])[CH:5]([H:55])[C:6](=[O:61])[CH:7]=[C:8]1[CH2:9][*:99].[*:50].[H:56][*+:51]",
+    "joins": [
+     "[*:50]",
+     "[H:56][*+:51]"
+    ],
+    "place": [
+     {
+      "atom": 50,
+      "at": 55,
+      "dist": 1.6
+     },
+     {
+      "atom": 56,
+      "at": 61,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:50>55",
+     "55-5>5-6",
+     "6-61>61",
+     "lp:61>56",
+     "56-51>51"
+    ],
+    "leaves": [
+     "[*+:50][H:55]",
+     "[*:51]"
+    ]
+   }
+  ],
+  "end": [
+   "CC(=O)c1c(O)cc(O)cc1C[*]"
+  ],
+  "endSay": "A and B are tautomers (part (b), 2 marks; the key's answer is “tautomers”). Only H atoms and π bonds have moved; B is a phenol."
+ },
+ {
+  "id": "smiles-rearrangement",
+  "entry": "smiles-rearrangement",
+  "case": "past",
+  "title": "Past paper, CA1 AY24/25 2(2): Smiles rearrangement (4 marks)",
+  "source": "CA1 AY24/25 key, Q2(2) (its intermediates and arrows)",
+  "basis": "key",
+  "note": "The key shows the phenoxide, the spiro intermediate and the sulfinate; the deprotonation arrows (step 1) and the S=O arrow in step 3 are added so every electron pair is accounted for. The key puts the ring charge on one carbon; it is also spread onto the CN group. After H⁺ the key draws ArSO2–H (H on S); sulfinic acids are usually written ArS(=O)OH (H on O). The mechanism stops at the sulfinate, which both agree on.",
+  "steps": [
+   {
+    "label": "deprotonation",
+    "say": "Hydroxide removes the phenol H: a phenoxide.",
+    "smiles": "[H:2][O:1][c:10]1[cH:15][cH:14][cH:13][cH:12][c:11]1[S:30](=[O:31])(=[O:32])[C:20]1=[CH:21][CH:22]=[C:23]([C:26]#[N:27])[CH:24]=[CH:25]1.[OH-:40]",
+    "place": [
+     {
+      "atom": 40,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:40>2",
+     "2-1>1"
+    ],
+    "leaves": [
+     "[H:2][OH:40]"
+    ]
+   },
+   {
+    "label": "addition",
+    "say": "The phenoxide O attacks the carbon of the CN-substituted ring that carries the sulfone (ipso): a spiro Meisenheimer intermediate.",
+    "smiles": "[O-:1][c:10]1[cH:15][cH:14][cH:13][cH:12][c:11]1[S:30](=[O:31])(=[O:32])[C:20]1=[CH:21][CH:22]=[C:23]([C:26]#[N:27])[CH:24]=[CH:25]1",
+    "like": 3,
+    "swing": [
+     {
+      "atoms": [
+       1
+      ],
+      "about": 10,
+      "deg": -25
+     }
+    ],
+    "arrows": [
+     "lp:1>20",
+     "20-21>21"
+    ]
+   },
+   {
+    "label": "elimination",
+    "say": "The ring re-forms and the C–S bond breaks: the aryl group has moved from S to O, leaving a sulfinate.",
+    "smiles": "[O:1]1[c:10]2[cH:15][cH:14][cH:13][cH:12][c:11]2[S:30](=[O:31])(=[O:32])[C:20]13[CH-:21][CH:22]=[C:23]([C:26]#[N:27])[CH:24]=[CH:25]3",
+    "layout": "fresh",
+    "arrows": [
+     "lp:21>21-20",
+     "20-30>30",
+     "30-31>31"
+    ]
+   }
+  ],
+  "end": [
+   "N#Cc1ccc(Oc2ccccc2S(=O)[O-])cc1"
+  ],
+  "endSay": "Intramolecular SNAr: the O–aryl bond replaces the S–aryl bond. H⁺ then gives the sulfinic acid."
  }
 ]

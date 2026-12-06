@@ -73,11 +73,10 @@ function math(s) {
 }
 // A reaction drawn as a mechanism: steps drawn at build time (RDKit structures, curved arrows placed from atom
 // coordinates; tools/mechsvg.py), then the products. The arrows are hand-written data, so each mechanism names its basis.
-export function mechHTML(e, { title = 'Mechanism' } = {}) {
-  const M = e?.mech;
-  if (!M) return '';
-  return `<section class="mech"><h3>${title}</h3><div class="mech-row">${M.steps.map((st, i) => `<figure class="mech-step">${st.svg}<figcaption><b>${i + 1}</b>${st.label && st.label !== M.steps[i - 1]?.label ? `<i class="mech-lab">${st.label}</i>` : ''} ${st.say}</figcaption></figure>`).join('<span class="mech-to" aria-hidden="true">→</span>')}${M.end?.length ? `<span class="mech-to" aria-hidden="true">→</span><figure class="mech-step mech-end"><span class="mech-mols">${M.end.map(molHTML).join('<span class="plus">+</span>')}</span>${M.endSay ? `<figcaption>${M.endSay}</figcaption>` : ''}</figure>` : ''}</div>
-    <p class="mech-basis">${M.basis}</p></section>`;
+// Curved-arrow mechanisms (tools/mechsvg.py): a list, each with its title, steps, end species and basis.
+export function mechHTML(list) {
+  return (list || []).map(M => `<section class="mech"><h3>${M.title}</h3><div class="mech-row">${M.steps.map((st, i) => `<figure class="mech-step">${st.svg}<figcaption><b>${i + 1}</b>${st.label && st.label !== M.steps[i - 1]?.label ? `<i class="mech-lab">${st.label}</i>` : ''} ${st.say}</figcaption></figure>`).join('<span class="mech-to" aria-hidden="true">→</span>')}${M.endSvg?.length ? `<span class="mech-to" aria-hidden="true">→</span><figure class="mech-step mech-end"><span class="mech-mols">${M.endSvg.join('<span class="plus">+</span>')}</span>${M.endSay ? `<figcaption>${M.endSay}</figcaption>` : ''}</figure>` : ''}</div>
+    <p class="mech-basis">${M.basis}</p></section>`).join('');
 }
 // The lexicon entries of a chunk that have a reaction to draw.
 export const chunkSchemes = key => app.content.lexicon.filter(e => e.chunk === key && e.r);

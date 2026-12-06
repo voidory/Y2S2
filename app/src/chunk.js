@@ -14,7 +14,7 @@ export function renderChunk(key) {
   const v = list.find(x => x.key === key).v;
   const items = app.content.items.filter(i => i.chunk === key);
   const lexIn = app.content.lexicon.filter(e => e.chunk === key), lexDiff = lexIn.filter(e => e.differs).length;
-  const drawn = lexIn.filter(e => e.r), mechs = lexIn.filter(e => e.mech);
+  const drawn = lexIn.filter(e => e.r), mechs = [...lexIn.flatMap(e => e.mech || []), ...(chunk.mechs || [])];
   const atts = store.progress.attempts.filter(a => a.chunk === key && !isTriage(a)).sort((a, b) => b.t - a.t);
   const tri = store.progress.attempts.filter(a => a.chunk === key && a.kind === 'triage');
   const facts = [['area', esc(areaName(mod, id[0]))], ['kind', esc(KIND[chunk.kind] || chunk.kind || '')], ['marks', chunk.marks],
@@ -26,13 +26,13 @@ export function renderChunk(key) {
   stage.innerHTML = `<div class="pg wide"><div class="chead" style="--m:${v.seen ? v.m.toFixed(3) : 0}"><span class="code">${esc(code)} ${esc(id)}</span><h1>${esc(chunk.name)}</h1></div>
     <p class="lede">${peekWords(esc(chunk.blurb || ''), lexIn)}</p>
     <dl class="facts">${facts.map(([k, x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl>
-    ${mechs.map(e => mechHTML(e, { title: `Mechanism: ${e.nameHTML || esc(e.name)}` })).join('')}
+    ${mechHTML(mechs)}
     ${drawn.length ? `<h2 class="h2">Reactions <span class="sm">${entries(lexIn.length)}${lexDiff ? `, ${lexDiff} where the course and the textbook differ` : ''} · <button type="button" class="link" data-a="lex-chunk" data-key="${esc(key)}">open them in the lexicon</button></span></h2>
       <div class="strip" role="list">${drawn.map(e => `<a class="strip-i" role="listitem" href="#/lexicon" data-a="lex-show" data-entry="${esc(e.id)}"><b>${e.nameHTML || esc(e.name)}${e.differs ? ' <span class="neq" title="Course and textbook differ">≠</span>' : ''}</b><span class="thumb">${schemeHTML(e)}</span></a>`).join('')}</div>`
       : lexIn.length ? `<p><button type="button" class="link" data-a="lex-chunk" data-key="${esc(key)}">${entries(lexIn.length)} in the lexicon</button>${lexDiff ? `, ${lexDiff} where the course and the textbook differ` : ''}.</p>` : ''}
     <h2 class="h2">Questions <span class="sm">${items.length}</span></h2>${items.length ? `<table class="itbl"><thead><tr><th>Question</th><th>Kind</th><th>Marks</th><th>Basis</th><th><span class="vh">Action</span></th></tr></thead><tbody>${items.map(it => {
       const ent = it.entry && app.lexById.get(it.entry);
-      const q = ent ? `<span class="thumb">${rich(it.prompt)}</span>` : `<span class="clamp">${rich(blankFill(it.prompt).replace(/<figure[\s\S]*?<\/figure>|<table[\s\S]*?<\/table>/g, ' (figure) '))}</span>`;
+      const q = ent ? `<span class="thumb">${rich(it.prompt)}</span>` : `<span class="clamp">${rich(blankFill(it.prompt).replace(/<figure[\s\S]*?<\/figure>|<table[\s\S]*?<\/table>/g, ' (figure) ').replace(/<x-(?:mols|scheme)\b[^>]*><\/x-(?:mols|scheme)>/g, ' (structures) '))}</span>`;
       return `<tr><td class="q">${q}${ent ? `<small>${ent.nameHTML || esc(ent.name)} ${neqBadge(ent)}</small>` : ''}</td><td>${ent ? ASK[it.ask] || 'Self-marked' : it.type === 'numeric' ? 'Numeric' : 'Self-marked'}</td><td class="n">${plural(it.marks, 'mark')}</td>
         <td class="sm">${it.author === 'claude' ? (ent ? 'Claude-written drill' : 'Claude-written') : esc(it.source)}</td><td><button type="button" class="act-w" data-a="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Try</button></td></tr>`; }).join('')}</tbody></table>` : '<p class="sm">No items yet.</p>'}
     <h2 class="h2">Attempts</h2>${atts.length ? `<ol class="tbl">${atts.slice(0, 30).map(a => `<li><span>${when(a.t)} · ${Math.round(a.score * a.marks * 10) / 10} of ${a.marks} at ${STAGES[a.stage] || ''}${a.err ? ` · <b>${esc(a.err)}</b>` : ''}</span><span class="n">${fmtTime(a.secs || 0)}</span><span></span></li>`).join('')}</ol>` : '<p class="sm">No attempts yet.</p>'}</div>`;
