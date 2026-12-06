@@ -53,7 +53,7 @@ export const MEMORY_ERRORS = new Set(['recall', 'selection']);
 const isMemoryFailure = err => !err || MEMORY_ERRORS.has(err);
 
 function fresh() {
-  return { a: 1, b: 1, h: PARAMS.h0, last: null, stage: 0, streak: 0, fails: 0, n: 0, lastErr: null, repeat: false, lastItem: {} };
+  return { a: 1, b: 1, h: PARAMS.h0, last: null, stage: 0, streak: 0, fails: 0, n: 0, free: 0, lastErr: null, repeat: false, lastItem: {} };
 }
 
 // Attempt kinds that measure something other than the chunk, so they never move mastery:
@@ -92,6 +92,7 @@ export function replay(attempts, keyOf = a => a.chunk) {
     s.a += ws * at.score;
     s.b += w * (1 - at.score);
     s.n += 1;
+    if (stage >= PARAMS.growStage) s.free += 1; // unassisted (independent, timed): what the mastery display waits for
     s.last = at.t;
     if (at.item != null) s.lastItem[at.item] = at.t;
 
@@ -112,7 +113,7 @@ export function replay(attempts, keyOf = a => a.chunk) {
 
 // State of one chunk as of `now`: mastery m in [0,1], confidence in [0,1), days since last attempt, how due.
 export function view(s, now) {
-  if (!s) return { m: 0.5, conf: 0, seen: false, stage: 0, due: 0, elapsed: null, repeat: false, n: 0, h: PARAMS.h0, R: null };
+  if (!s) return { m: 0.5, conf: 0, seen: false, stage: 0, due: 0, elapsed: null, repeat: false, n: 0, free: 0, h: PARAMS.h0, R: null };
   const d = (now - s.last) / DAY;
   const r = Math.pow(2, -d / s.h);
   const a = 1 + (s.a - 1) * r, b = 1 + (s.b - 1) * r;
@@ -121,7 +122,7 @@ export function view(s, now) {
   const stage = r < PARAMS.stageDecayR && s.stage > 0 ? s.stage - 1 : s.stage;
   return {
     m: a / (a + b), conf: e / (e + 3), seen: true, stage, R: r,
-    due: d / s.h, elapsed: d, repeat: s.repeat, n: s.n, h: s.h, lastErr: s.lastErr,
+    due: d / s.h, elapsed: d, repeat: s.repeat, n: s.n, free: s.free ?? 0, h: s.h, lastErr: s.lastErr,
   };
 }
 

@@ -32,6 +32,11 @@ export const rand32 = () => (Math.random() * 2 ** 32) >>> 0;
 export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 export const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 export const pct = m => `${Math.round(m * 100)}%`;
+// Mastery is shown only once a chunk has an unassisted attempt (independent or timed): before that the estimate is
+// mostly the prior plus attempts made with the answer or a hint in view. `shownM` feeds the --m weight; `mastText`
+// the label ('new' = never tried, 'learning' = tried only at worked or guided).
+export const shownM = v => (v?.seen && v.free ? v.m : 0);
+export const mastText = (v, none = 'new') => (!v?.seen ? none : v.free ? pct(v.m) : 'learning');
 export const isTriage = a => !movesMastery(a);
 export const KC = k => `<span class="kc" style="color:inherit;border-color:currentColor">${k}</span>`;
 export const WORD = { CM2041: 'physical', CM2031: 'organic' };

@@ -3,7 +3,7 @@
 import { PARAMS, STAGES, rank, reviewQueue, doneToday } from './model.js';
 import { store } from './store.js';
 import { ORDERS } from './plan.js';
-import { KC, KIND, WORD, app, chunkSchemes, schemeHTML, areaName, asName, currentModule, dock, esc, findings, homePrefs, hooks, idOf, noContent, openMenu, pct, plural, read, say, scopeOf, scopeWord, scopes, setHome, setScope, stage, ui } from './core.js';
+import { KC, KIND, WORD, app, chunkSchemes, schemeHTML, areaName, asName, currentModule, dock, esc, findings, homePrefs, hooks, idOf, noContent, openMenu, mastText, pct, plural, read, say, shownM, scopeOf, scopeWord, scopes, setHome, setScope, stage, ui } from './core.js';
 import { startSession, startFix } from './session.js';
 
 const LEN = [[5, 'five'], [10, 'ten'], [20, 'twenty'], ['all', 'as many']];
@@ -21,7 +21,7 @@ export function renderHome() {
   const pick = H.sel.size ? null : list.find(r => r.hasItems && !r.out);
   const areas = [...new Set(mod.chunks.map(c => c.id[0]))];
   const total = mod.chunks.reduce((t, c) => t + c.marks, 0);
-  const at = list.filter(r => r.v.seen && r.v.m >= PARAMS.target).reduce((t, r) => t + r.chunk.marks, 0);
+  const at = list.filter(r => r.v.seen && r.v.free && r.v.m >= PARAMS.target).reduce((t, r) => t + r.chunk.marks, 0);
   stage.innerHTML = `<div class="ix">
     <p class="mods" role="tablist" aria-label="Module">${app.content.modules.map(m => `<button type="button" role="tab" data-a="mod" data-code="${esc(m.code)}" aria-selected="${m.code === mod.code}">${esc(WORD[m.code] || m.code)}<span class="cc">${esc(m.code)}</span></button>`).join('<span class="sl">/</span>')}
       <span class="tally">${Math.round(100 * at / total)}% of ${total} audited marks at the ${pct(PARAMS.target)} target</span></p>
@@ -30,8 +30,8 @@ export function renderHome() {
       return `<section class="col"><h2 class="ah">${esc(areaName(mod, a))}<span>${mk} marks</span></h2><ol>${cs.map(c => {
         const r = ui.rows[c.id], v = r.v;
         const cls = ['ch', `t${tier(c.marks)}`, r.out ? 'out' : '', r.hasItems ? '' : 'none', H.sel.has(c.id) ? 'sel' : '', pick && pick.chunk.id === c.id ? 'pick' : ''].join(' ');
-        return `<li><button type="button" class="${cls}" data-a="ch" data-id="${esc(c.id)}" style="--m:${v.seen ? v.m.toFixed(3) : 0}" aria-pressed="${H.sel.has(c.id)}"${r.hasItems ? '' : ' aria-disabled="true"'}>
-          <span class="id">${esc(c.id)}</span><span class="nm">${esc(c.name)}</span><span class="pc">${!r.hasItems ? 'no items' : v.seen ? pct(v.m) : 'new'}</span>${v.lastErr ? `<span class="le">${esc(v.lastErr)}${v.repeat ? ' (twice)' : ''}</span>` : ''}</button></li>`;
+        return `<li><button type="button" class="${cls}" data-a="ch" data-id="${esc(c.id)}" style="--m:${shownM(v).toFixed(3)}" aria-pressed="${H.sel.has(c.id)}"${r.hasItems ? '' : ' aria-disabled="true"'}>
+          <span class="id">${esc(c.id)}</span><span class="nm">${esc(c.name)}</span><span class="pc">${!r.hasItems ? 'no items' : mastText(v)}</span>${v.lastErr ? `<span class="le">${esc(v.lastErr)}${v.repeat ? ' (twice)' : ''}</span>` : ''}</button></li>`;
       }).join('')}</ol></section>`;
     }).join('')}</div></div>`;
   H.pick = pick;
@@ -72,7 +72,7 @@ function homeRead() {
   }
   const c = r.chunk, v = r.v, key = r.key;
   const tri = store.progress.attempts.filter(a => a.chunk === key && a.kind === 'triage');
-  read.innerHTML = `<h2>${esc(c.id)} ${esc(c.name)}</h2><dl><dt>marks</dt><dd>${c.marks}</dd><dt>mastery</dt><dd>${v.seen ? pct(v.m) : 'untried'}</dd>
+  read.innerHTML = `<h2>${esc(c.id)} ${esc(c.name)}</h2><dl><dt>marks</dt><dd>${c.marks}</dd><dt>mastery</dt><dd>${mastText(v, 'untried')}</dd>
     <dt>stage</dt><dd>${v.seen ? STAGES[v.stage] : '–'}</dd><dt>last</dt><dd>${v.seen ? (doneToday(v) ? 'today — come back tomorrow' : v.due >= 1 ? `${Math.round(v.elapsed)} d ago, due for review` : `${Math.round(v.elapsed)} d ago`) : '–'}</dd>
     ${v.lastErr ? `<dt>last error</dt><dd>${esc(v.lastErr)}${v.repeat ? ', twice' : ''}</dd>` : ''}${tri.length ? `<dt>triage</dt><dd>${tri.filter(a => a.score >= 1).length} of ${tri.length} named</dd>` : ''}
     <dt>in</dt><dd>${esc((c.scope || []).map(asName).join(', ') || '–')}</dd></dl>

@@ -3,7 +3,7 @@
 import { slipInfo } from './slips.js';
 import { CALIBRATION_MIN, PARAMS, calibration, rank } from './model.js';
 import { store } from './store.js';
-import { app, asName, assessments, chunkSchemes, currentModule, detectPrefs, dock, dot, esc, findings, idOf, modOf, nameOf, nav, noContent, openMenu, pct, read, rich, say, schemeHTML, setDetect, stage, ui, when, WORD } from './core.js';
+import { app, asName, assessments, chunkSchemes, currentModule, detectPrefs, dock, dot, esc, findings, idOf, mastText, modOf, nameOf, nav, noContent, openMenu, pct, read, rich, say, schemeHTML, setDetect, shownM, stage, ui, when, WORD } from './core.js';
 
 export function renderStats() {
   if (!app.content.modules.length) return noContent();
@@ -57,9 +57,9 @@ function runupHTML(F, code) {
       <span class="today" style="left:0">today</span>${as.map(a => `<span class="mock" style="left:${x(a.t - 7 * DAY)}"></span><span class="as" style="left:${x(a.t)}"><b>${asName(a.id)}</b></span>`).join('')}</div>
     <div class="cols" style="--n:${as.length}">${as.map(a => {
       const cs = mod.chunks.filter(c => (c.scope || []).includes(a.id)).sort((p, q) => q.marks - p.marks);
-      const below = cs.filter(c => { const v = byId[c.id]?.v; return !v?.seen || v.m < PARAMS.target; }).length;
+      const below = cs.filter(c => { const v = byId[c.id]?.v; return !v?.seen || !v.free || v.m < PARAMS.target; }).length;
       return `<section class="col"><p class="chd"><span class="an">${asName(a.id)}</span><span class="ad">${fmt(a.t)}${a.placeholder ? '*' : ''} · ${Math.round((a.t - NOW) / DAY)} days · mock ${fmt(a.t - 7 * DAY)}</span><span class="ab"><b>${below}</b> of ${cs.length} below target</span></p>
-        <ol>${cs.map(c => { const v = byId[c.id]?.v, m = v?.seen ? v.m : 0; return `<li class="row" style="--m:${m.toFixed(3)}"><span class="id">${esc(c.id)}${flagged.has(`${code}/${c.id}`) ? '<i class="fg" title="a pattern names this chunk">!</i>' : ''}</span><a class="nm" href="#/chunk/${esc(`${code}/${c.id}`)}">${esc(c.name)}</a><span class="mk">${v?.seen ? pct(m) : 'new'}</span><span class="bar"><i style="width:${(m * 100).toFixed(0)}%"></i><u style="left:${PARAMS.target * 100}%"></u></span></li>`; }).join('')}</ol></section>`;
+        <ol>${cs.map(c => { const v = byId[c.id]?.v, m = shownM(v); return `<li class="row" style="--m:${m.toFixed(3)}"><span class="id">${esc(c.id)}${flagged.has(`${code}/${c.id}`) ? '<i class="fg" title="a pattern names this chunk">!</i>' : ''}</span><a class="nm" href="#/chunk/${esc(`${code}/${c.id}`)}">${esc(c.name)}</a><span class="mk">${mastText(v)}</span><span class="bar"><i style="width:${(m * 100).toFixed(0)}%"></i><u style="left:${PARAMS.target * 100}%"></u></span></li>`; }).join('')}</ol></section>`;
     }).join('')}</div></section>`;
 }
 

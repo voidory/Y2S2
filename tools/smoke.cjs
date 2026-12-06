@@ -146,7 +146,7 @@ async function baselines(browser) {
     'chunk-T5': () => go('chunk/CM2041/T5'),
     // A past-paper item with a redrawn figure, at the worked stage, then marked: rubric marks and the source note.
     'item-ask': async () => { await go('chunk/CM2041/S3'); await p.click('[data-a="practise-item"][data-item="pp-cm2041-f2324-q4ac"]'); await p.waitForTimeout(400); },
-    'item-mark': async () => { await go('chunk/CM2041/T5'); await p.click('[data-a="practise-item"][data-item="pp-cm2041-f2223-q1c"]'); await p.waitForTimeout(300); await p.click('[data-a="s-hide"]'); await p.waitForTimeout(200); await p.click('[data-a="s-reveal"]'); await p.waitForTimeout(300); await p.evaluate(() => { document.querySelector('#stage, .stage').scrollTop = 0; }); },
+    'item-mark': async () => { await go('chunk/CM2041/T5'); await p.click('[data-a="practise-item"][data-item="pp-cm2041-f2223-q1c"]'); await p.waitForTimeout(300); await p.click('[data-a="s-stage"][data-stage="0"]'); await p.waitForTimeout(200); await p.click('[data-a="s-hide"]'); await p.waitForTimeout(200); await p.click('[data-a="s-reveal"]'); await p.waitForTimeout(300); await p.evaluate(() => { document.querySelector('#stage, .stage').scrollTop = 0; }); },
   };
   const out = path.join(os.tmpdir(), 'y2s2-baselines');
   fs.mkdirSync(BASE, { recursive: true });

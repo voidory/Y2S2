@@ -189,3 +189,31 @@ test('calibration compares the logged prediction with the score, and counts conf
   assert.equal(C.conf.find(r => r.conf === 'sure').n, 80);
   assert.ok(CALIBRATION_MIN > 0);
 });
+
+test('past-paper items: last at worked and guided, first unseen at independent, never served at worked', async () => {
+  const { isPast } = await import('../src/plan.js');
+  const pp = JSON.parse(readFileSync(new URL('../content/cm2041-pastpapers.json', import.meta.url)));
+  const both = mergePacks([pack, pp]);
+  const key = 'CM2041/K1', t0 = 1e12;
+  const spec = s => ({ chunks: [key], stage: s });
+  assert.ok(!isPast(sessionPick(both, [], spec(0), { picks: [] }, t0).item));
+  assert.ok(!isPast(sessionPick(both, [], spec(1), { picks: [] }, t0).item));
+  const ind = sessionPick(both, [], spec(2), { picks: [] }, t0);
+  assert.ok(isPast(ind.item));
+  // Once that item is seen, another unseen past-paper item comes before it.
+  const again = sessionPick(both, [A(key, t0, 1, 2, null, ind.item.id)], spec(2), { picks: [] }, t0 + DAY);
+  assert.ok(isPast(again.item) && again.item.id !== ind.item.id);
+  // A chunk with only past-paper items, at the scheduler's worked stage, is served at guided.
+  const onlyPast = { ...both, items: both.items.filter(isPast) };
+  const p = sessionPick(onlyPast, [], { chunks: [key] }, { picks: [] }, t0);
+  assert.ok(isPast(p.item));
+  assert.equal(p.stage, 1);
+});
+
+test('mastery waits for an unassisted attempt: worked and guided attempts leave free at 0', () => {
+  const t0 = 1e12;
+  const st = replay([A('c', t0, 1, 0), A('c', t0 + 1, 1, 1)]);
+  assert.equal(view(st.c, t0 + 2).free, 0);
+  const st2 = replay([A('c', t0, 1, 0), A('c', t0 + 1, 1, 2)]);
+  assert.equal(view(st2.c, t0 + 2).free, 1);
+});

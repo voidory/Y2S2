@@ -3,7 +3,7 @@
 import { slipInfo, slipState } from './slips.js';
 import { ERRORS, STAGES, itemGens } from './model.js';
 import { download, errorsCSV, readFile, store } from './store.js';
-import { app, dock, esc, fmtTime, hooks, idOf, isTriage, loadContent, nameOf, peek, plural, read, rich, stage, toast, ui } from './core.js';
+import { app, dock, esc, fmtTime, hooks, idOf, isTriage, loadContent, nameOf, peek, plural, read, rich, shownM, stage, toast, ui } from './core.js';
 import { resetSession } from './session.js';
 
 // The lexicon entry an attempt was on (organic drills), so its row can show the reaction on hover.
@@ -21,7 +21,7 @@ export function renderLog() {
   const n = e => done.filter(a => a.err === e).length;
   const slips = Object.values(slipState(store.progress.attempts, itemGens(app.content))).filter(x => slipInfo(x.key)).sort((a, b) => b.open - a.open || b.last - a.last);
   const src = a => (a.kind === 'atlas' || a.kind === 'map' ? 'atlas' : a.src === 'forms' ? 'forms' : a.kind === 'triage' ? 'triage' : 'practice');
-  const row = a => { const v = ui.rows[idOf(a.chunk)]?.v; return `<li style="--m:${v?.seen ? v.m.toFixed(3) : 0}">
+  const row = a => { const v = ui.rows[idOf(a.chunk)]?.v; return `<li style="--m:${shownM(v).toFixed(3)}">
     <span class="tm">${new Date(a.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span><a class="cd" href="#/chunk/${esc(a.chunk)}">${esc(idOf(a.chunk))}</a>
     <span class="nm">${entryOf(a) ? peek(entryOf(a).id, esc(nameOf(a.chunk))) : esc(nameOf(a.chunk))}</span><span class="sc">${Math.round(a.score * (a.marks ?? 1) * 10) / 10} of ${a.marks ?? 1}</span>
     <span class="er">${a.err ? `<b>${esc(a.err)}</b>` : ''}${a.slip && slipInfo(a.slip) ? ` <small>${rich(slipInfo(a.slip).label)}</small>` : ''}</span><span class="src">${src(a)}${a.stage != null ? ` · ${STAGES[a.stage]}` : ''}</span><span class="sec">${fmtTime(a.secs || 0)}</span></li>`; };

@@ -27,6 +27,12 @@ function ordered(rows, order, counts) {
   return r; // 'sched': rank's order already
 }
 
+// Past-paper items are scarce and are the real test, so the stage decides who goes first. At independent and timed:
+// unseen past-paper items, then any unseen item, then the least recently seen. At worked and guided: Claude-written
+// and generated items first. A past-paper item is never served at worked (its model answer would be read before any
+// attempt): a scheduler-chosen worked stage becomes guided for it. An explicit stage in the spec is left alone.
+export const isPast = it => /\(past paper\)\s*$/.test(it.source || '');
+
 // The next question of a solve session, or null when the session is complete or nothing fits.
 // `ss` = { picks: [{ key, item }] made so far, skipped?: Set of item ids }. The last pick's chunk is avoided when
 // there is another choice (interleaving).
@@ -60,9 +66,12 @@ export function sessionPick(content, attempts, spec, ss, now = Date.now()) {
   const choice = pool.find(r => r.key !== last) || pool[0];
   const used = new Set(ss.picks.map(p => p.item));
   const seen = state[choice.key]?.lastItem || {};
-  // Within the chunk: not yet used this session, then items that can show an open slip, then least recently seen.
-  const items = itemsOf(choice.key, skip).sort((x, y) => (used.has(x.id) - used.has(y.id)) || (slipGens.has(y.gen) - slipGens.has(x.gen)) || (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
-  const st = Array.isArray(spec.stage) ? spec.stage[Math.min(done, spec.stage.length - 1)] : spec.stage ?? choice.v.stage;
+  let st = Array.isArray(spec.stage) ? spec.stage[Math.min(done, spec.stage.length - 1)] : spec.stage ?? choice.v.stage;
+  // Within the chunk: not yet used this session, then by stage (above), then items that can show an open slip,
+  // then least recently seen.
+  const tier = it => (st >= 2 ? (isPast(it) && !(it.id in seen) ? 0 : it.id in seen ? 2 : 1) : isPast(it) ? 1 : 0);
+  const items = itemsOf(choice.key, skip).sort((x, y) => (used.has(x.id) - used.has(y.id)) || tier(x) - tier(y) || (slipGens.has(y.gen) - slipGens.has(x.gen)) || (seen[x.id] ?? 0) - (seen[y.id] ?? 0));
+  if (st === 0 && spec.stage == null && isPast(items[0])) st = 1;
   return { ...choice, item: items[0], stage: st };
 }
 

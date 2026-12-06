@@ -3,7 +3,7 @@
 import { blankFill } from './gen.js';
 import { PARAMS, STAGES, rank } from './model.js';
 import { store } from './store.js';
-import { ASK, KIND, app, areaName, asName, chunkOf, dock, esc, findings, fmtTime, isTriage, mechHTML, modOf, neqBadge, pct, peek, plural, read, rich, schemeHTML, stage, when } from './core.js';
+import { ASK, KIND, app, areaName, asName, chunkOf, dock, esc, findings, fmtTime, isTriage, mechHTML, modOf, neqBadge, pct, peek, shownM, plural, read, rich, schemeHTML, stage, when } from './core.js';
 import { startSession } from './session.js';
 import { entries } from './lexicon.js';
 
@@ -18,12 +18,12 @@ export function renderChunk(key) {
   const atts = store.progress.attempts.filter(a => a.chunk === key && !isTriage(a)).sort((a, b) => b.t - a.t);
   const tri = store.progress.attempts.filter(a => a.chunk === key && a.kind === 'triage');
   const facts = [['area', esc(areaName(mod, id[0]))], ['kind', esc(KIND[chunk.kind] || chunk.kind || '')], ['marks', chunk.marks],
-    ['stage', v.seen ? STAGES[v.stage] : 'not started'], ['mastery', v.seen ? `${pct(v.m)} (target ${pct(PARAMS.target)})` : 'untried'],
+    ['stage', v.seen ? STAGES[v.stage] : 'not started'], ['mastery', v.seen && v.free ? `${pct(v.m)} (target ${pct(PARAMS.target)})` : v.seen ? 'learning: shown after a first attempt at independent or timed' : 'untried'],
     ...(v.seen ? [['half-life', `${v.h.toFixed(1)} days`], ['last', v.elapsed < 1 ? 'today' : `${Math.round(v.elapsed)} days ago`]] : []),
     ...(v.lastErr ? [['last error', `${esc(v.lastErr)}${v.repeat ? ', twice' : ''}`]] : []),
     ...(tri.length ? [['triage', `${tri.filter(a => a.score >= 1).length} of ${tri.length} named`]] : []),
     ['in', esc((chunk.scope || []).map(asName).join(', ') || '–')]];
-  stage.innerHTML = `<div class="pg wide"><div class="chead" style="--m:${v.seen ? v.m.toFixed(3) : 0}"><span class="code">${esc(code)} ${esc(id)}</span><h1>${esc(chunk.name)}</h1></div>
+  stage.innerHTML = `<div class="pg wide"><div class="chead" style="--m:${shownM(v).toFixed(3)}"><span class="code">${esc(code)} ${esc(id)}</span><h1>${esc(chunk.name)}</h1></div>
     <p class="lede">${peekWords(esc(chunk.blurb || ''), lexIn)}</p>
     <dl class="facts">${facts.map(([k, x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl>
     ${mechHTML(mechs)}

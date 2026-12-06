@@ -5,7 +5,7 @@ import { STEPS, cleanSeed, diagnose, slipInfo, slipState } from './slips.js';
 import { ERRORS, ERROR_HINT, STAGES, itemGens, targetSecs } from './model.js';
 import { store } from './store.js';
 import { fixSpec, sessionPick, triageStems } from './plan.js';
-import { $, app, areaName, beyondHTML, checkHTML, currentModule, differsHTML, dock, esc, findings, fmtTime, go, hooks, idOf, KC, modOf, nameOf, nav, plural, rand32, read, rich, say, setTimer, stage, stopTimer, taughtHTML, toast, ui, uid } from './core.js';
+import { $, app, areaName, beyondHTML, checkHTML, currentModule, differsHTML, dock, esc, findings, fmtTime, go, hooks, idOf, KC, modOf, nameOf, nav, plural, rand32, read, rich, say, setTimer, shownM, stage, stopTimer, taughtHTML, toast, ui, uid } from './core.js';
 
 let S = null;            // the running session: { spec, ss, results, cur, tri, done }
 const TRIAGE_SECS = 20;
@@ -129,7 +129,7 @@ function renderQuestion() {
   }
   const v = pick.v;
   stage.innerHTML = `<div class="pv qin enter">${ptop(S.results.length, S.results.map(r => r.score >= 1), timerText(c, secs, target))}
-    <div class="phead" style="--m:${v.seen ? v.m.toFixed(3) : 0}"><a class="code" href="#/chunk/${esc(pick.key)}">${esc(pick.chunk.id)}</a><h2 class="fn">${esc(pick.chunk.name)}</h2>
+    <div class="phead" style="--m:${shownM(v).toFixed(3)}"><a class="code" href="#/chunk/${esc(pick.key)}">${esc(pick.chunk.id)}</a><h2 class="fn">${esc(pick.chunk.name)}</h2>
       <p class="stagew" role="group" aria-label="Stage for this question">${STAGES.map((s, i) => `<button type="button" data-a="s-stage" data-stage="${i}" aria-pressed="${i === st}"${c.phase === 'ask' ? '' : ' disabled'}>${s}</button>`).join('<span class="sl">/</span>')}</p>
       <p class="fa">${plural(marks, 'mark')} · ${source}</p></div>
     ${planBanner()}
@@ -335,7 +335,8 @@ export function sessionKey(e, typing) {
     if (e.key === 'Enter' && e.target.matches?.('[data-step]')) { e.preventDefault(); checkNumeric(); }
     return;
   }
-  if (c.phase === 'mark' && e.key === 'Enter' && !e.target.matches?.('[data-tick]')) { e.preventDefault(); logAttempt(false); return; }
+  // Enter logs from anywhere in the marking phase, a ticked rubric box included (Enter never toggles a checkbox).
+  if (c.phase === 'mark' && e.key === 'Enter' && !e.target.matches?.('textarea')) { e.preventDefault(); logAttempt(false); return; }
   if (typing || onButton) return;
   if (c.phase === 'ask' && c.showModel && e.key === 'Enter') { e.preventDefault(); sessionActions['s-hide'](); }
   else if (c.phase === 'ask' && !c.showModel && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); sessionActions['s-reveal'](); }

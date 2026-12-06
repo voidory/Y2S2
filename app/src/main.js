@@ -24,7 +24,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || menuOpen()) return;
   if (e.altKey) { if (/^Digit[1-5]$/.test(e.code)) { e.preventDefault(); go(PAGES[+e.code.slice(5) - 1]); } return; }
-  const typing = !!e.target.matches?.('input, textarea, select');
+  const typing = !!e.target.matches?.('input:not([type=checkbox]):not([type=radio]), textarea, select');
   if (ui.page === 'session') { sessionKey(e, typing); return; }
   if (typing) return;
   if (/^[1-5]$/.test(e.key)) { go(PAGES[+e.key - 1]); return; }
