@@ -6406,7 +6406,8 @@
    "motifsMatched": [],
    "items": [
     "lx-enamine-p",
-    "lx-enamine-r"
+    "lx-enamine-r",
+    "mx-enamine-mech"
    ],
    "ex": "O=C1CCCCC1.C1CCNC1>>C1CCC(=CC1)N1CCCC1",
    "exReagent": "TsOH, remove water",
@@ -7173,7 +7174,8 @@
    ],
    "items": [
     "lx-acetoacetic-ester-p",
-    "lx-acetoacetic-ester-r"
+    "lx-acetoacetic-ester-r",
+    "mx-acetoacetic-alkylation"
    ],
    "ex": "CCOC(=O)CC(C)=O.C=CCBr>>C=CCCC(C)=O",
    "exReagent": "NaOEt; allyl bromide; NaOH; H3O+, heat",
@@ -7239,7 +7241,8 @@
    "motifsMatched": [],
    "items": [
     "lx-decarboxylation-p",
-    "lx-decarboxylation-r"
+    "lx-decarboxylation-r",
+    "mx-decarboxylation-mech"
    ],
    "ex": "CC(=O)CC(=O)O>>CC(C)=O.O=C=O",
    "exReagent": "heat",
@@ -7299,7 +7302,8 @@
    "motifsMatched": [],
    "items": [
     "lx-selenoxide-elimination-p",
-    "lx-selenoxide-elimination-r"
+    "lx-selenoxide-elimination-r",
+    "mx-selenoxide-mech"
    ],
    "ex": "O=C1CCCCC1>>O=C1C=CCCC1",
    "exReagent": "PhSeCl; H2O2",
@@ -7429,7 +7433,8 @@
    ],
    "items": [
     "lx-crossed-aldol-p",
-    "lx-crossed-aldol-r"
+    "lx-crossed-aldol-r",
+    "mx-lda-cross-aldol"
    ],
    "ex": "O=Cc1ccccc1.CC(C)=O>>CC(=O)/C=C/c1ccccc1",
    "exReagent": "NaOH, EtOH",
@@ -7495,7 +7500,8 @@
    ],
    "items": [
     "lx-intramolecular-aldol-p",
-    "lx-intramolecular-aldol-r"
+    "lx-intramolecular-aldol-r",
+    "mx-intramolecular-aldol-mech"
    ],
    "ex": "CC(=O)CCCCC(C)=O>>CC(=O)C1=C(C)CCC1",
    "exReagent": "NaOH, heat",
@@ -7629,7 +7635,8 @@
    ],
    "items": [
     "lx-dieckmann-p",
-    "lx-dieckmann-r"
+    "lx-dieckmann-r",
+    "mx-dieckmann-mech"
    ],
    "ex": "CCOC(=O)CCCCC(=O)OCC>>CCOC(=O)C1CCCC1=O",
    "exReagent": "NaOEt; H3O+",
@@ -7762,7 +7769,8 @@
    ],
    "items": [
     "lx-henry-p",
-    "lx-henry-r"
+    "lx-henry-r",
+    "mx-henry-mech"
    ],
    "ex": "C[N+](=O)[O-].CC=O>>C/C=C/[N+](=O)[O-]",
    "exReagent": "NaOEt",
@@ -7832,7 +7840,8 @@
    ],
    "items": [
     "lx-mannich-p",
-    "lx-mannich-r"
+    "lx-mannich-r",
+    "mx-mannich-mech"
    ],
    "ex": "CC(C)=O.C=[N+](C)C>>CN(C)CCC(C)=O",
    "exReagent": "AcOH",
@@ -7901,7 +7910,8 @@
    "items": [
     "lx-michael-p",
     "lx-michael-r",
-    "mx-michael"
+    "mx-michael",
+    "mx-nitro-michael"
    ],
    "ex": "O=C1C=CCCC1.CCOC(=O)CC(=O)OCC>>CCOC(=O)C(C1CCCC(=O)C1)C(=O)OCC",
    "exReagent": "NaOEt, EtOH",
@@ -7965,7 +7975,9 @@
    ],
    "items": [
     "lx-hetero-michael-p",
-    "lx-hetero-michael-r"
+    "lx-hetero-michael-r",
+    "mx-amine-conjugate",
+    "mx-thiol-conjugate"
    ],
    "ex": "O=C1C=CCCC1.CNC>>CN(C)C1CCCC(=O)C1",
    "exReagent": "HNMe2",
@@ -8032,7 +8044,8 @@
    ],
    "items": [
     "lx-cyanide-conjugate-p",
-    "lx-cyanide-conjugate-r"
+    "lx-cyanide-conjugate-r",
+    "mx-cyanide-conjugate-mech"
    ],
    "ex": "O=C1C=CCCC1>>N#CC1CCCC(=O)C1",
    "exReagent": "NaCN, CH3CO2H",
@@ -8158,7 +8171,8 @@
    ],
    "items": [
     "lx-robinson-p",
-    "lx-robinson-r"
+    "lx-robinson-r",
+    "mx-robinson"
    ],
    "ex": "O=C1CCCCC1.C=CC(C)=O>>O=C1CCC2CCCCC2=C1",
    "exReagent": "NaOEt, EtOH, heat",
@@ -8274,7 +8288,8 @@
    ],
    "items": [
     "lx-wittig-p",
-    "lx-wittig-r"
+    "lx-wittig-r",
+    "mx-wittig-notes"
    ],
    "ex": "O=C1CCCCC1.C=P(c1ccccc1)(c1ccccc1)c1ccccc1>>C=C1CCCCC1",
    "exReagent": "Ph3P=CH2",
@@ -8342,7 +8357,8 @@
    ],
    "items": [
     "lx-hwe-p",
-    "lx-hwe-r"
+    "lx-hwe-r",
+    "mx-hwe-mech"
    ],
    "ex": "O=Cc1ccccc1.CCOC(=O)CP(=O)(OCC)OCC>>CCOC(=O)/C=C/c1ccccc1",
    "exReagent": "NaH, THF",
@@ -8408,7 +8424,9 @@
    ],
    "items": [
     "lx-corey-chaykovsky-p",
-    "lx-corey-chaykovsky-r"
+    "lx-corey-chaykovsky-r",
+    "mx-corey-chaykovsky-mech",
+    "mx-sulfoxonium-cyclopropane"
    ],
    "ex": "O=C1CCCCC1>>C1CCC2(CC1)CO2",
    "exReagent": "Me3S+ I⁻, NaH, DMSO",
@@ -8472,7 +8490,8 @@
    ],
    "items": [
     "lx-dithiane-p",
-    "lx-dithiane-r"
+    "lx-dithiane-r",
+    "mx-dithiane-mech"
    ],
    "ex": "C1CSCSC1.CCCBr>>CCCC1SCCCS1",
    "exReagent": "n-BuLi; 1-bromopropane",
@@ -8599,7 +8618,9 @@
    ],
    "items": [
     "lx-stork-enamine-p",
-    "lx-stork-enamine-r"
+    "lx-stork-enamine-r",
+    "mx-stork-alkylation",
+    "mx-stork-michael"
    ],
    "ex": "C1CCC(=CC1)N1CCCC1.C=CC(C)=O>>CC(=O)CCC1CCCCC1=O",
    "exReagent": "then H3O+",

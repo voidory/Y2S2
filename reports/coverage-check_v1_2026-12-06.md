@@ -106,10 +106,10 @@ Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide �
   - Henry (p23)
   - Mannich (p24)
   - amine, thiol and cyanide conjugate additions (pp29–30)
-- **L6:**
+- **L6** (6 Dec: the nitro Michael with tetramethylguanidine added, the notes' own arrows. Robinson: the existing mechanism has exactly the notes' pp10–11 arrows, so it is now credited to the notes and is a drill):
   - nitroalkane Michael with an amidine base (p7)
   - Robinson in the notes' own version (pp10–13; the app has only the key version, which is not a drill)
-- **L7:**
+- **L7** (6 Dec: all added on the notes' own substrates where the notes give one. Enamine formation (acetone + Et2NH), Stork alkylation and Michael (each ends at the iminium ion: the proton shift and the hydrolysis have no arrows in the notes), dithiane (BuLi arrow Claude's), Wittig on cyclohexanone, HWE (E product; the drill is parked under the HWE pKa issue, 76 held out), the sulfonium ylide epoxide and the sulfoxonium 1,4 cyclopropane):
   - enamine formation (p7)
   - Stork alkylation and Michael (pp8, 10)
   - dithiane alkylation (pp13, 18)

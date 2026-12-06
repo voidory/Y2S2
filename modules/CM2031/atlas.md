@@ -18,7 +18,7 @@ Feeds the round-4 Atlas prototype (`app/prototypes/round4/BRIEF.md`, data stage 
 | 38 | forming a C–C bond (`cc`); 12 breaking one |
 | 47 | with a confirmed motif; 0 unconfirmed |
 | 112 | with a source and sink; 34 outside the grid |
-| 146 | with app items (335 items) |
+| 146 | with app items (356 items) |
 
 Reactions per category: acid 5, pinu 35, piel 48, sigma 23, out 35.
 
@@ -247,7 +247,7 @@ Entries with no source/sink are grouped by the Table's detached groups: redox (r
 | `nitrile-hydrolysis` | piel | n → CO | acid | nitrile → acid | 0 | ✗ |  | 4.4 | 3 |
 | `acetal` | piel | n → CO | acid | ketone + diol12 → acetal | 0 | ✗ |  | 4.4 | 3 |
 | `imine` | piel | n → CO | acid | ketone + amine → imine | 0 | ✗ |  | 4.4 | 3 |
-| `enamine` | piel | n → CO | acid | ketone + amine → enamine | 0 | ✗ |  | 4.4 | 2 |
+| `enamine` | piel | n → CO | acid | ketone + amine → enamine | 0 | ✗ |  | 4.4 | 3 |
 | `reductive-amination` | piel | n → CO | hydride | ketone → amine | -1 | ✗ |  | 4.4 | 2 |
 | `wolff-kishner` | piel | n → CO | base | ketone → ch | -2 | ✗ |  | 4.4 | 3 |
 | `beckmann` | piel | n → CO | acid | ketone → amide | — | ✗ |  | 4.4 | 3 |
@@ -259,29 +259,29 @@ Entries with no source/sink are grouped by the Table's detached groups: redox (r
 | `enolate-alkylation` | pinu | en → LG | base | ketone + alkylhalide → ketone | — | ✓ | alphasub | 3.12 | 2 |
 | `nitrile-alkylation` | pinu | en → LG | base | nitrile + alkylhalide → nitrile | — | ✓ | alphasub | 3.12 | 2 |
 | `malonic-ester` | pinu | en → LG | base | ester, dicarbonyl13 + alkylhalide → acid | — | ✓ | alphasub | 3.12 | 2 |
-| `acetoacetic-ester` | pinu | en → LG | base | ester, dicarbonyl13 + alkylhalide → ketone | — | ✓ | alphasub | 3.12 | 2 |
-| `decarboxylation` | pinu | — → — | other | acid, dicarbonyl13 → ketone | — | ✗ |  | 3.12 | 2 |
-| `selenoxide-elimination` | pinu | en → E | electrophile | ketone → enone | 1 | ✗ |  | 3.12 | 2 |
+| `acetoacetic-ester` | pinu | en → LG | base | ester, dicarbonyl13 + alkylhalide → ketone | — | ✓ | alphasub | 3.12 | 3 |
+| `decarboxylation` | pinu | — → — | other | acid, dicarbonyl13 → ketone | — | ✗ |  | 3.12 | 3 |
+| `selenoxide-elimination` | pinu | en → E | electrophile | ketone → enone | 1 | ✗ |  | 3.12 | 3 |
 | `aldol` | pinu | en → CO | base | aldehyde + aldehyde → enone | — | ✓ | abunsat | 4.29 | 3 |
-| `crossed-aldol` | pinu | en → CO | base | aldehyde + ketone → enone | — | ✓ | abunsat | 4.29 | 2 |
-| `intramolecular-aldol` | pinu | en → CO | base | ketone → enone | — | ✓ | abunsat | 4.29 | 2 |
+| `crossed-aldol` | pinu | en → CO | base | aldehyde + ketone → enone | — | ✓ | abunsat | 4.29 | 3 |
+| `intramolecular-aldol` | pinu | en → CO | base | ketone → enone | — | ✓ | abunsat | 4.29 | 3 |
 | `claisen` | pinu | en → COLG | base | ester → ketone, dicarbonyl13 | — | ✓ | dioxy13 | 4.29 | 3 |
-| `dieckmann` | pinu | en → COLG | base | ester → ketone, dicarbonyl13 | — | ✓ | dioxy13 | 4.29 | 2 |
+| `dieckmann` | pinu | en → COLG | base | ester → ketone, dicarbonyl13 | — | ✓ | dioxy13 | 4.29 | 3 |
 | `knoevenagel` | pinu | en → CO | base | aldehyde + dicarbonyl13 → alkene | — | ✓ | abunsat | 4.29 | 2 |
-| `henry` | pinu | en → CO | base | nitro + aldehyde → alkene | — | ✓ | abunsat | 4.29 | 2 |
-| `mannich` | pinu | en → CO | acid | ketone + imine → amine | — | ✓ | amino13 | 4.4 | 2 |
-| `michael` | piel | en → BC | base | enone → ketone | — | ✓ | dicarbonyl15 | 5.0 | 3 |
-| `hetero-michael` | piel | n → BC | nucleophile | enone → ketone | 0 | ✗ | betasub | 5.0 | 2 |
-| `cyanide-conjugate` | piel | C → BC | nucleophile | enone → ketone, nitrile | — | ✓ | betasub | 5.0 | 2 |
+| `henry` | pinu | en → CO | base | nitro + aldehyde → alkene | — | ✓ | abunsat | 4.29 | 3 |
+| `mannich` | pinu | en → CO | acid | ketone + imine → amine | — | ✓ | amino13 | 4.4 | 3 |
+| `michael` | piel | en → BC | base | enone → ketone | — | ✓ | dicarbonyl15 | 5.0 | 4 |
+| `hetero-michael` | piel | n → BC | nucleophile | enone → ketone | 0 | ✗ | betasub | 5.0 | 4 |
+| `cyanide-conjugate` | piel | C → BC | nucleophile | enone → ketone, nitrile | — | ✓ | betasub | 5.0 | 3 |
 | `nucleophilic-epoxidation` | piel | n → BC | oxidant | enone → epoxide, ketone | 1 | ✗ | dioxy12 | 5.0 | 2 |
-| `robinson` | piel | en → BC | base | ketone → enone | — | ✓ | cyclohexenone | 5.0 | 2 |
+| `robinson` | piel | en → BC | base | ketone → enone | — | ✓ | cyclohexenone | 5.0 | 3 |
 | `hard-soft-addition` | piel | C → BC | other | (explain) | — |  |  | 5.0 | 1 |
-| `wittig` | piel | C → CO | ylide | ketone + ylide → alkene | — | ✓ | alkeneCO | 4.4 | 2 |
-| `hwe` | piel | C → CO | ylide | aldehyde + phosphonate → alkene | — | ✓ | alkeneCO | 4.4 | 2 |
-| `corey-chaykovsky` | piel | C → CO | ylide | ketone → epoxide | — | ✓ | epoxideCO | 4.4 | 2 |
-| `dithiane` | sigma | C → LG | organometallic | thioacetal + alkylhalide → thioacetal | — | ✓ | umpolung | 4.4 | 2 |
+| `wittig` | piel | C → CO | ylide | ketone + ylide → alkene | — | ✓ | alkeneCO | 4.4 | 3 |
+| `hwe` | piel | C → CO | ylide | aldehyde + phosphonate → alkene | — | ✓ | alkeneCO | 4.4 | 3 |
+| `corey-chaykovsky` | piel | C → CO | ylide | ketone → epoxide | — | ✓ | epoxideCO | 4.4 | 4 |
+| `dithiane` | sigma | C → LG | organometallic | thioacetal + alkylhalide → thioacetal | — | ✓ | umpolung | 4.4 | 3 |
 | `dithiane-hydrolysis` | out | n → E | electrophile | thioacetal → aldehyde | 0 | ✗ |  | 4.4 | 2 |
-| `stork-enamine` | piel | en → BC | nucleophile | enamine + enone → ketone | — | ✓ | dicarbonyl15 | 4.4 | 2 |
+| `stork-enamine` | piel | en → BC | nucleophile | enamine + enone → ketone | — | ✓ | dicarbonyl15 | 4.4 | 4 |
 | `tin-hydride` | out | — → — | radical | alkylhalide → ch | -1 | ✗ |  | 3.14 | 2 |
 | `giese` | out | — → — | radical | alkylhalide + alkene → nitrile | — | ✓ | betasub | 3.14 | 2 |
 | `radical-stability` | out | — → — | other | (explain) | — |  |  | 3.14 | 1 |

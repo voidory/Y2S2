@@ -32,9 +32,9 @@
  {
   "id": "robinson",
   "entry": "robinson",
-  "source": "final AY21/22 key, Q5 (cyclohexanone + MVK, NaOEt/EtOH); dehydration as two steps (E1cB) following Qiao L5 p12",
-  "basis": "key",
-  "note": "The key draws the dehydration as one picture (base takes the H while OH leaves); the notes (L5 p12) draw it as E1cB in two steps, so it is drawn that way here. Na+ is left out.",
+  "source": "Qiao L6 pp10–11 (Robinson annulation of cyclohexanone with MVK, NaOEt/EtOH: deprotonation, 1,4-addition, the enolate in equilibrium, aldol addition, protonation, β-elimination); the same arrows as the final AY21/22 key, Q5",
+  "basis": "notes",
+  "note": "The notes draw the dehydration as E1cB in two steps (L6 p11; also L5 p12); the AY21/22 key draws it as one picture. Na⁺ is left out.",
   "steps": [
    {
     "label": "Michael",
@@ -4999,5 +4999,488 @@
    "N#CC1CCCCC(=O)C1"
   ],
   "endSay": "In acid, cyanide adds 1,4 (the β-cyano ketone); with base it would add 1,2 to the C=O."
+ },
+ {
+  "id": "nitro-michael",
+  "entry": "michael",
+  "case": "notes",
+  "title": "Notes example, Qiao L6 p7: nitrocyclohexane with methyl vinyl ketone",
+  "source": "Qiao L6 p7 (Michael addition of nitro compounds: the amidine base (pKa 13) removes the C–H next to NO2 (pKa 10), the carbanion adds 1,4, the enolate takes the proton back from the protonated base)",
+  "basis": "notes",
+  "note": "All arrows are the notes' own; the anion is drawn on carbon, as the notes draw it. The base is tetramethylguanidine, Me2N–C(=NH)–NMe2.",
+  "steps": [
+   {
+    "label": "deprotonation",
+    "say": "The base's =NH lone pair removes the C–H next to NO2.",
+    "smiles": "[O-:7][N+:8](=[O:9])[C:3]1([H:5])CCCCC1.[H:21][N:20]=C(N(C)C)N(C)C.[CH2:10]=[CH:11][C:12](=[O:13])C",
+    "place": [
+     {
+      "atom": 20,
+      "at": 5,
+      "dist": 1.6
+     },
+     {
+      "atom": 10,
+      "at": 3,
+      "dist": 2.6
+     }
+    ],
+    "arrows": [
+     "lp:20>5",
+     "5-3>3"
+    ]
+   },
+   {
+    "label": "1,4-addition",
+    "say": "The carbanion attacks the β-carbon of MVK; the C=C and C=O electrons move along onto O.",
+    "smiles": "[O-:7][N+:8](=[O:9])[C-:3]1CCCCC1.[H:5][N+:20]([H:21])=C(N(C)C)N(C)C.[CH2:10]=[CH:11][C:12](=[O:13])C",
+    "arrows": [
+     "lp:3>10",
+     "10-11>11-12",
+     "12-13>13"
+    ]
+   },
+   {
+    "label": "protonation",
+    "say": "The enolate takes the proton back from the protonated base, at carbon.",
+    "smiles": "[O-:7][N+:8](=[O:9])[C:3]1([CH2:10][CH:11]=[C:12]([O-:13])C)CCCCC1.[H:5][N+:20]([H:21])=C(N(C)C)N(C)C",
+    "place": [
+     {
+      "atom": 5,
+      "at": 11,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:13>13-12",
+     "12-11>11-5",
+     "5-20>20"
+    ]
+   }
+  ],
+  "end": [
+   "CC(=O)CCC1([N+](=O)[O-])CCCCC1",
+   "CN(C)C(=N)N(C)C"
+  ],
+  "endSay": "The base is only catalytic: it takes the proton and gives it back. A nitro group makes the C–H as acidic as a 1,3-diketone's."
+ },
+ {
+  "id": "enamine-mech",
+  "entry": "enamine",
+  "case": "notes",
+  "title": "Notes example, Qiao L7 p7: acetone with diethylamine",
+  "source": "Qiao L7 p7 (protonation, nucleophilic attack, deprotonation, protonation, β-elimination, deprotonation: the enamine, catalysed by HX)",
+  "basis": "notes",
+  "note": "All arrows are the notes' own, with H⁺ for the notes' HX. The last step differs from the imine: the iminium N has no H, so water removes an α-H instead.",
+  "steps": [
+   {
+    "label": "protonation",
+    "say": "The C=O takes H⁺ from the acid.",
+    "smiles": "[CH3:6][C:1]([CH2:5][H:7])=[O:2].[H+:10].CC[N:3]([H:4])CC",
+    "place": [
+     {
+      "atom": 10,
+      "at": 2,
+      "dist": 1.6
+     },
+     {
+      "atom": 3,
+      "at": 1,
+      "dist": 2.4
+     }
+    ],
+    "arrows": [
+     "lp:2>10"
+    ]
+   },
+   {
+    "label": "nucleophilic attack",
+    "say": "The amine N attacks the C=O⁺ carbon.",
+    "smiles": "[CH3:6][C:1]([CH2:5][H:7])=[O+:2][H:10].CC[N:3]([H:4])CC",
+    "arrows": [
+     "lp:3>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "deprotonation",
+    "say": "The N⁺–H loses its proton.",
+    "smiles": "[CH3:6][C:1]([CH2:5][H:7])([O:2][H:10])[N+:3]([H:4])(CC)CC",
+    "arrows": [
+     "4-3>3"
+    ]
+   },
+   {
+    "label": "protonation",
+    "say": "The OH takes H⁺, so it can leave as water.",
+    "smiles": "[CH3:6][C:1]([CH2:5][H:7])([O:2][H:10])[N:3](CC)CC.[H+:4]",
+    "place": [
+     {
+      "atom": 4,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>4"
+    ]
+   },
+   {
+    "label": "β-elimination",
+    "say": "The N lone pair pushes out water: the iminium ion.",
+    "smiles": "[CH3:6][C:1]([CH2:5][H:7])([O+:2]([H:10])[H:4])[N:3](CC)CC",
+    "arrows": [
+     "lp:3>3-1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "deprotonation",
+    "say": "Water removes an α-H; the C–H electrons form C=C and the C=N⁺ electrons go to N: the enamine.",
+    "smiles": "[CH3:6][C:1]([CH2:5][H:7])=[N+:3](CC)CC.[H:10][O:2][H:4]",
+    "place": [
+     {
+      "atom": 2,
+      "at": 7,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>7",
+     "7-5>5-1",
+     "1-3>3"
+    ]
+   }
+  ],
+  "end": [
+   "C=C(C)N(CC)CC",
+   "[OH3+]"
+  ],
+  "endSay": "Ketone + R2NH (weak acid, −H2O) → enamine, a neutral enolate equivalent ('enol' of nitrogen)."
+ },
+ {
+  "id": "stork-alkylation",
+  "entry": "stork-enamine",
+  "case": "notes",
+  "title": "Notes example, Qiao L7 p8: cyclohexanone pyrrolidine enamine with methyl bromoacetate",
+  "source": "Qiao L7 p8 (the enamine's N pushes, the α-carbon does SN2 on BrCH2CO2CH3: an iminium ion; H2O hydrolysis gives back the ketone)",
+  "basis": "notes",
+  "note": "The arrows are the notes' own (SN2, then the iminium ion). The hydrolysis of the iminium ion back to the ketone is drawn without arrows there and is not drawn here; it is the enamine mechanism run backwards.",
+  "steps": [
+   {
+    "label": "SN2",
+    "say": "The N lone pair pushes, the enamine C=C attacks the CH2–Br, and bromide leaves.",
+    "smiles": "[CH2:5]1CCC[CH:4]=[C:1]1[N:3]1CCCC1.[Br:10][CH2:11][C:12](=O)OC",
+    "place": [
+     {
+      "atom": 11,
+      "at": 4,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:3>3-1",
+     "1-4>4-11",
+     "11-10>10"
+    ]
+   }
+  ],
+  "end": [
+   "COC(=O)CC1CCCCC1=[N+]1CCCC1",
+   "[Br-]"
+  ],
+  "endSay": "An iminium ion; aqueous work-up gives the α-alkylated ketone. Enamines need reactive halides (methyl, allyl, α-halo carbonyl)."
+ },
+ {
+  "id": "stork-michael",
+  "entry": "stork-enamine",
+  "case": "notes",
+  "title": "Notes example, Qiao L7 p10: cyclohexanone pyrrolidine enamine with methyl acrylate",
+  "source": "Qiao L7 p10 (enamines add 1,4 as soft bases: the iminium ion and ester enolate, then proton transfer back to the enamine, then H3O⁺ gives the 1,5-dicarbonyl)",
+  "basis": "notes",
+  "note": "The 1,4-addition arrows are the notes' own. The proton transfer that turns the zwitterion back into an enamine, and the H3O⁺ hydrolysis, have no arrows in the notes and are not drawn.",
+  "steps": [
+   {
+    "label": "1,4-addition",
+    "say": "The N lone pair pushes, the enamine C=C attacks the β-carbon of the acrylate, and the electrons move on to the ester O.",
+    "smiles": "[CH2:5]1CCC[CH:4]=[C:1]1[N:3]1CCCC1.[CH2:10]=[CH:11][C:12](=[O:13])OC",
+    "place": [
+     {
+      "atom": 10,
+      "at": 4,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:3>3-1",
+     "1-4>4-10",
+     "10-11>11-12",
+     "12-13>13"
+    ]
+   }
+  ],
+  "end": [
+   "COC([O-])=CCC1CCCCC1=[N+]1CCCC1"
+  ],
+  "endSay": "Iminium ion + enolate; a proton shift gives the enamine back, and H3O⁺ the 1,5-keto ester."
+ },
+ {
+  "id": "dithiane-mech",
+  "entry": "dithiane",
+  "source": "Qiao L7 p13 (n-BuLi removes the C–H between the two S atoms: the lithiated dithiane, an acyl anion equivalent, then SN2 on the alkyl halide)",
+  "basis": "notes",
+  "note": "The notes draw the anion and the SN2 arrow; the BuLi deprotonation arrow is Claude's. Li⁺ is left out and BuLi is drawn as the butyl anion. The notes use CH3I; the lexicon example uses 1-bromopropane.",
+  "steps": [
+   {
+    "label": "deprotonation",
+    "say": "Butyllithium removes an H from the CH2 between the two S atoms (pKa about 31).",
+    "smiles": "[S:2]1CCC[S:3][CH:1]1[H:4].[CH2-:20]CCC",
+    "place": [
+     {
+      "atom": 20,
+      "at": 4,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:20>4",
+     "4-1>1"
+    ],
+    "leaves": [
+     "[H:4][CH2:20]CCC"
+    ]
+   },
+   {
+    "label": "SN2",
+    "say": "The carbanion attacks the CH2–Br; bromide leaves.",
+    "smiles": "[S:2]1CCC[S:3][CH-:1]1.[Br:10][CH2:11]CC",
+    "joins": [
+     "[Br:10][CH2:11]CC"
+    ],
+    "place": [
+     {
+      "atom": 11,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:1>11",
+     "11-10>10"
+    ],
+    "leaves": [
+     "[Br-:10]"
+    ]
+   }
+  ],
+  "end": [
+   "CCCC1SCCCS1"
+  ],
+  "endSay": "HgCl2/H2O then unmasks the C=O (a ketone); Raney Ni removes the S atoms (CH2)."
+ },
+ {
+  "id": "wittig-notes",
+  "entry": "wittig",
+  "source": "Qiao L7 p23 (synthesis of methylenecyclohexane: the ylide carbon attacks C=O (betaine), O⁻ bonds to P (oxaphosphetane), which falls apart to the alkene and O=PPh3)",
+  "basis": "notes",
+  "note": "All arrows are the notes' own. The ylide is drawn as CH2⁻–P⁺Ph3, one of the two forms the notes give.",
+  "steps": [
+   {
+    "label": "betaine",
+    "say": "The ylide carbon attacks the C=O; the π electrons move onto O.",
+    "smiles": "[O:2]=[C:1]1CCCCC1.[CH2-:3][P+:4](c9ccccc9)(c9ccccc9)c9ccccc9",
+    "place": [
+     {
+      "atom": 3,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:3>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "oxaphosphetane",
+    "say": "The O⁻ bonds to P⁺: a four-membered ring.",
+    "smiles": "[O-:2][C:1]1([CH2:3][P+:4](c9ccccc9)(c9ccccc9)c9ccccc9)CCCCC1",
+    "layout": "fresh",
+    "arrows": [
+     "lp:2>4"
+    ]
+   },
+   {
+    "label": "fragmentation",
+    "say": "The ring falls apart: the C–P electrons form C=C and the C–O electrons form P=O.",
+    "smiles": "[O:2]1[C:1]2([CH2:3][P:4]1(c9ccccc9)(c9ccccc9)c9ccccc9)CCCCC2",
+    "layout": "fresh",
+    "arrows": [
+     "4-3>3-1",
+     "1-2>2-4"
+    ]
+   }
+  ],
+  "end": [
+   "C=C1CCCCC1",
+   "O=P(c1ccccc1)(c1ccccc1)c1ccccc1"
+  ],
+  "endSay": "C=O → C=CH2. The strong P=O bond drives it."
+ },
+ {
+  "id": "hwe-mech",
+  "entry": "hwe",
+  "source": "Qiao L7 p39 (HWE: base removes the C–H, the phosphonate carbanion adds to the aldehyde, the alkoxide attacks P, the four-membered ring loses (R5O)2P(O)O⁻) and p29",
+  "basis": "notes",
+  "note": "The arrows are the notes' own. The base is drawn as ethoxide. The notes draw the E product; the E/Z outcome is not decided by the arrows.",
+  "steps": [
+   {
+    "label": "carbanion",
+    "say": "The base removes the C–H between the ester and the P=O.",
+    "smiles": "CC[O:6][C:5](=[O:7])[CH:3]([H:8])[P:4](=[O:9])(OCC)OCC.CC[O-:20]",
+    "place": [
+     {
+      "atom": 20,
+      "at": 8,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:20>8",
+     "8-3>3"
+    ],
+    "leaves": [
+     "CC[O:20][H:8]"
+    ]
+   },
+   {
+    "label": "addition",
+    "say": "The carbanion attacks the aldehyde C=O; the π electrons move onto O.",
+    "smiles": "CC[O:6][C:5](=[O:7])[CH-:3][P:4](=[O:9])(OCC)OCC.[O:2]=[CH:1]c1ccccc1",
+    "joins": [
+     "[O:2]=[CH:1]c1ccccc1"
+    ],
+    "place": [
+     {
+      "atom": 1,
+      "at": 3,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:3>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "O⁻ attacks P",
+    "say": "The alkoxide attacks P and the P=O π electrons move onto O: a four-membered ring.",
+    "smiles": "CC[O:6][C:5](=[O:7])[CH:3]([P:4](=[O:9])(OCC)OCC)[CH:1]([O-:2])c1ccccc1",
+    "template": "CC[O:6][C:5](=[O:7])[CH:3]1[P:4]([O-:9])(OCC)(OCC)[O:2][CH:1]1c1ccccc1",
+    "arrows": [
+     "lp:2>4",
+     "4-9>9"
+    ]
+   },
+   {
+    "label": "fragmentation",
+    "say": "The ring falls apart: the C–P electrons form C=C, the C–O electrons form P=O, and the phosphate anion leaves.",
+    "smiles": "CC[O:6][C:5](=[O:7])[CH:3]1[P:4]([O-:9])(OCC)(OCC)[O:2][CH:1]1c1ccccc1",
+    "layout": "fresh",
+    "arrows": [
+     "4-3>3-1",
+     "1-2>2-4"
+    ]
+   }
+  ],
+  "end": [
+   "CCOC(=O)/C=C/c1ccccc1",
+   "CCOP(=O)([O-])OCC"
+  ],
+  "endSay": "Aldehyde → E-α,β-unsaturated ester. The by-product is water-soluble, unlike Ph3PO."
+ },
+ {
+  "id": "corey-chaykovsky-mech",
+  "entry": "corey-chaykovsky",
+  "source": "Qiao L7 p32 (the sulfonium ylide CH2⁻ attacks C=O; the alkoxide displaces Me2S: the epoxide)",
+  "basis": "notes",
+  "note": "All arrows are the notes' own. The notes show the same with the sulfoxonium ylide (DMSO leaves).",
+  "steps": [
+   {
+    "label": "addition",
+    "say": "The ylide CH2⁻ attacks the C=O; the π electrons move onto O.",
+    "smiles": "[O:2]=[C:1]1CCCCC1.[CH2-:3][S+:4](C)C",
+    "place": [
+     {
+      "atom": 3,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:3>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "ring closes",
+    "say": "The O⁻ attacks the CH2 and pushes out Me2S (intramolecular SN2): the epoxide.",
+    "smiles": "[O-:2][C:1]1([CH2:3][S+:4](C)C)CCCCC1",
+    "template": "[O:2]1[C:1]2([CH2:3]1)CCCCC2.[S+:4](C)C",
+    "arrows": [
+     "lp:2>3",
+     "3-4>4"
+    ]
+   }
+  ],
+  "end": [
+   "C1CCC2(CC1)CO2",
+   "CSC"
+  ],
+  "endSay": "Ketone → epoxide (one extra CH2). Compare Wittig: a P ylide gives the alkene because P bonds to O; S leaves instead."
+ },
+ {
+  "id": "sulfoxonium-cyclopropane",
+  "entry": "corey-chaykovsky",
+  "case": "notes",
+  "title": "Notes example, Qiao L7 p33: cyclohexenone with the sulfoxonium ylide",
+  "source": "Qiao L7 p33 and p40 (the softer sulfoxonium ylide adds 1,4 (the 1,2 addition is reversible); the enolate carbon displaces DMSO: the cyclopropane)",
+  "basis": "notes",
+  "note": "The arrows are the notes' own (p40). The sulfonium ylide instead adds 1,2 and gives the epoxide (p33).",
+  "steps": [
+   {
+    "label": "1,4-addition",
+    "say": "The ylide CH2⁻ attacks the β-carbon; the C=C and C=O electrons move onto O.",
+    "smiles": "[O:2]=[C:1]1[CH:5]=[CH:6]CCC1.[CH2-:3][S+:4](C)(C)=O",
+    "place": [
+     {
+      "atom": 3,
+      "at": 6,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:3>6",
+     "6-5>5-1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "ring closes",
+    "say": "The enolate re-forms C=O, its α-carbon attacks the CH2 and DMSO leaves: the cyclopropane.",
+    "smiles": "[O-:2][C:1]1=[CH:5][CH:6]([CH2:3][S+:4](C)(C)=O)CCC1",
+    "template": "[O:2]=[C:1]1[CH:5]2[CH:6]([CH2:3]2)CCC1.[S+:4](C)(C)=O",
+    "arrows": [
+     "lp:2>2-1",
+     "1-5>5-3",
+     "3-4>4"
+    ]
+   }
+  ],
+  "end": [
+   "O=C1CCCC2CC12",
+   "CS(C)=O"
+  ],
+  "endSay": "Sulfoxonium (soft) → 1,4 → cyclopropane; sulfonium (hard) → 1,2 → epoxide."
  }
 ]
