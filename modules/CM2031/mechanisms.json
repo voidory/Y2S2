@@ -32,7 +32,7 @@
  {
   "id": "robinson",
   "entry": "robinson",
-  "source":"final AY21/22 key, Q5 (cyclohexanone + MVK, NaOEt/EtOH); dehydration as two steps (E1cB) following Qiao L5 p12",
+  "source": "final AY21/22 key, Q5 (cyclohexanone + MVK, NaOEt/EtOH); dehydration as two steps (E1cB) following Qiao L5 p12",
   "basis": "key",
   "note": "The key draws the dehydration as one picture (base takes the H while OH leaves); the notes (L5 p12) draw it as E1cB in two steps, so it is drawn that way here. Na+ is left out.",
   "steps": [
@@ -365,87 +365,91 @@
  {
   "id": "benzyne",
   "entry": "benzyne",
-  "source": "Ito Topic 3 answer p15 (chlorobenzene + NaNH2 in liquid NH3)",
-  "basis": "notes",
-  "note": "In step 1 the notes draw two arrows (amide to H, C–Cl to Cl); the third, the C–H bond becoming the new π bond, is added so every electron pair is accounted for.",
+  "case": "past",
+  "title": "Past paper, CA1 AY21/22 Q3: 2-bromonaphthalene with NaNH2 (5 marks)",
+  "source": "CA1 AY21/22 key, Q3 (the aryne and both attack sites), arrows as in Ito Topic 3 answer p15",
+  "basis": "key",
+  "note": "The key draws the 1,2-aryne and marks attack at C2 major and C1 minor; the arrows for elimination and protonation follow the notes, with the C–H → π arrow added so every electron pair is accounted for. Drawn here: the major path.",
   "steps": [
    {
     "label": "elimination",
-    "say": "Amide removes the H ortho to Cl; the C–H electrons form a second π bond to the ipso carbon and chloride leaves: benzyne.",
-    "smiles": "[Cl:7][C:1]1=[C:2]([H:8])[CH:3]=[CH:4][CH:5]=[CH:6]1.[NH2-:10]",
+    "say": "Amide removes H1 (next to C–Br); the C–H electrons form a second π bond to C2 and bromide leaves: the 1,2-aryne.",
+    "smiles": "[Br:7][C:2]1=[C:1]([H:8])[C:9]2=[CH:15][CH:14]=[CH:13][CH:12]=[C:10]2[CH:4]=[CH:3]1.[NH2-:20]",
     "place": [
      {
-      "atom": 10,
+      "atom": 20,
       "at": 8,
       "dist": 1.6
      }
     ],
     "arrows": [
-     "lp:10>8",
-     "8-2>2-1",
-     "1-7>7"
+     "lp:20>8",
+     "8-1>1-2",
+     "2-7>7"
     ],
     "leaves": [
-     "[H:8][NH2:10]",
-     "[Cl-:7]"
+     "[H:8][NH2:20]",
+     "[Br-:7]"
     ]
    },
    {
     "label": "addition",
-    "say": "Amide adds to one end of the strained triple bond; the π electrons go to the other carbon (an aryl anion).",
-    "smiles": "[C:1]1#[C:2][CH:3]=[CH:4][CH:5]=[CH:6]1.[NH2-:11]",
+    "say": "Amide adds to C2, the less crowded end (C1 sits next to the other ring's H8, the peri position); the π electrons go to C1.",
+    "smiles": "[C:2]1#[C:1][C:9]2=[CH:15][CH:14]=[CH:13][CH:12]=[C:10]2[CH:4]=[CH:3]1.[NH2-:21]",
     "joins": [
-     "[NH2-:11]"
+     "[NH2-:21]"
     ],
     "place": [
      {
-      "atom": 11,
-      "at": 1,
+      "atom": 21,
+      "at": 2,
       "dist": 2.0
      }
     ],
     "arrows": [
-     "lp:11>1",
-     "1-2>2"
+     "lp:21>2",
+     "2-1>1"
     ]
    },
    {
     "label": "protonation",
-    "say": "The aryl anion takes a proton from NH3, giving aniline and regenerating amide.",
-    "smiles": "[NH2:11][C:1]1=[C-:2][CH:3]=[CH:4][CH:5]=[CH:6]1.[H:12][NH2:13]",
+    "say": "The aryl anion takes a proton from NH3: 2-naphthylamine.",
+    "smiles": "[NH2:21][C:2]1=[C-:1][C:9]2=[CH:15][CH:14]=[CH:13][CH:12]=[C:10]2[CH:4]=[CH:3]1.[H:22][NH2:23]",
     "joins": [
-     "[H:12][NH2:13]"
+     "[H:22][NH2:23]"
     ],
     "place": [
      {
-      "atom": 12,
-      "at": 2,
+      "atom": 22,
+      "at": 1,
       "dist": 1.6
      }
     ],
     "arrows": [
-     "lp:2>12",
-     "12-13>13"
+     "lp:1>22",
+     "22-23>23"
     ]
    }
   ],
   "end": [
-   "Nc1ccccc1",
+   "Nc1ccc2ccccc2c1",
    "[NH2-]"
   ],
-  "endSay": "Elimination then addition. With a substituent on the ring, the amide can add at either end of the triple bond, so a mixture forms."
+  "endSay": "Major: 2-naphthylamine (attack at C2, the less hindered carbon, as the key says). Minor: 1-naphthylamine, from attack at C1."
  },
  {
   "id": "wittig",
   "entry": "wittig",
-  "source": "Qiao L7 p23 (cyclohexanone + Ph3P=CH2 → methylenecyclohexane, via betaine and oxaphosphetane)",
-  "basis": "notes",
-  "note": "The final AY22/23 3(b) key (stabilised ylide) asks for the same mechanism (\"standard Wittig mechanism\").",
+  "case": "past",
+  "title": "Past paper, final AY22/23 3(b): Wittig with a stabilised ylide (6 marks)",
+  "source": "final AY22/23 key, 3(b) (“standard Wittig mechanism, give rise to E alkene”), arrows as in Qiao L7 p23 (betaine, oxaphosphetane) and p26 (trans-oxaphosphetane gives E)",
+  "basis": "key",
+  "note": "The key names the mechanism without drawing it, so the arrows follow the notes. The trans relationship in the oxaphosphetane is checked by RDKit (with C in place of PPh3, which RDKit cannot place in 3D).",
   "steps": [
    {
     "label": "betaine",
-    "say": "The ylide carbon (C⁻ next to P⁺) attacks the C=O carbon; the C=O electrons move onto O.",
-    "smiles": "[O:2]=[C:1]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[CH2-:3][P+:4](c1ccccc1)(c1ccccc1)c1ccccc1",
+    "say": "The ylide carbon (C⁻ next to P⁺, stabilised by the C=O) attacks the aldehyde C=O; its electrons move onto O.",
+    "smiles": "[O:2]=[CH:1][CH2:5]c1ccccc1.[CH3:8][C:6](=[O:7])[CH-:3][P+:4](c9ccccc9)(c9ccccc9)c9ccccc9",
     "place": [
      {
       "atom": 3,
@@ -460,28 +464,30 @@
    },
    {
     "label": "oxaphosphetane",
-    "say": "O⁻ attacks P⁺, closing a four-membered ring (the oxaphosphetane).",
-    "smiles": "[O-:2][C:1]1([CH2:3][P+:4](c2ccccc2)(c2ccccc2)c2ccccc2)[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1",
+    "say": "O⁻ attacks P⁺, closing the four-membered ring. The trans ring (CH2Ph and COCH3 on opposite faces) is the more stable one, and stabilised ylides go through it.",
+    "smiles": "[O-:2][CH:1]([CH2:5]c1ccccc1)[CH:3]([C:6]([CH3:8])=[O:7])[P+:4](c9ccccc9)(c9ccccc9)c9ccccc9",
     "arrows": [
      "lp:2>4"
     ]
    },
    {
     "label": "collapse",
-    "say": "The ring falls apart: the P–C electrons form the C=C and the C–O electrons form P=O.",
-    "smiles": "[O:2]1[C:1]2([CH2:3][P:4]1(c1ccccc1)(c1ccccc1)c1ccccc1)[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]2",
+    "say": "The ring falls apart: the P–C electrons form the C=C and the C–O electrons form P=O. The groups keep their sides, so trans ring gives the E alkene.",
+    "smiles": "[O:2]1[C@H:1]([CH2:5]c2ccccc2)[C@@H:3]([C:6]([CH3:8])=[O:7])[P:4]1(c9ccccc9)(c9ccccc9)c9ccccc9",
+    "rel": "trans",
+    "relSurrogate": "[O:2]1[C@H:1]([CH2:5]c2ccccc2)[C@@H:3]([C:6]([CH3:8])=[O:7])[C:4]1(C)C",
     "layout": "fresh",
     "arrows": [
-     "4-3>3-1",
-     "1-2>2-4"
+     "4-3>3-1 -",
+     "1-2>2-4 -"
     ]
    }
   ],
   "end": [
-   "C=C1CCCCC1",
+   "CC(=O)/C=C/Cc1ccccc1",
    "O=P(c1ccccc1)(c1ccccc1)c1ccccc1"
   ],
-  "endSay": "The new C=C sits exactly where the C=O was. Driving force: the strong P=O bond."
+  "endSay": "The E-enone (trans), as the key gives. Stabilised ylides give E; non-stabilised ones give mainly Z (Qiao L7 p25)."
  },
  {
   "id": "aldol",
@@ -595,14 +601,16 @@
  {
   "id": "kinetic-enolate",
   "entry": "kinetic-enolate",
-  "source": "CA2 AY21/22 key B(iii) (LDA, then propyl bromide), drawn on the lexicon example",
+  "case": "past",
+  "title": "Past paper, CA2 AY21/22 B(iii): LDA, then 1-bromopropane (3 marks)",
+  "source": "CA2 AY21/22 key, B(iii) (its arrows)",
   "basis": "key",
-  "note": "The key's arrows on 2-methylhexan-3-one are drawn here on 2-methylcyclohexanone with MeI (the lexicon example): the same two steps.",
+  "note": "Part (ii) of the same question asks which enolate forms; the key's answer is “kinetic enolate”.",
   "steps": [
    {
     "label": "kinetic enolate",
-    "say": "At −78 °C the bulky LDA removes an H from the less hindered α-carbon (CH2, not CHMe); the C=O electrons move onto O. Fast and irreversible.",
-    "smiles": "[CH3:7][CH:2]1[CH2:3][CH2:4][CH2:5][CH:6]([H:20])[C:1]1=[O:8].CC(C)[N-:30]C(C)C",
+    "say": "LDA removes an H from the less hindered α-carbon (the CH2, not the CHMe2); the C=O electrons move onto O.",
+    "smiles": "[CH3:10][CH:9]([CH3:11])[C:1](=[O:8])[CH:6]([H:20])[CH2:5][CH3:4].CC(C)[N-:30]C(C)C",
     "place": [
      {
       "atom": 30,
@@ -621,38 +629,37 @@
    },
    {
     "label": "alkylation",
-    "say": "The enolate carbon attacks CH3–I by SN2; iodide leaves.",
-    "smiles": "[CH3:7][CH:2]1[CH2:3][CH2:4][CH2:5][CH:6]=[C:1]1[O-:8].[CH3:9][I:10]",
+    "say": "The enolate carbon attacks the CH2 next to Br by SN2; bromide leaves.",
+    "smiles": "[CH3:10][CH:9]([CH3:11])[C:1]([O-:8])=[CH:6][CH2:5][CH3:4].[Br:40][CH2:41][CH2:42][CH3:43]",
     "joins": [
-     "[CH3:9][I:10]"
+     "[Br:40][CH2:41][CH2:42][CH3:43]"
     ],
     "place": [
      {
-      "atom": 9,
+      "atom": 41,
       "at": 6,
-      "away": 5,
       "dist": 2.0
      }
     ],
     "arrows": [
      "lp:8>8-1",
-     "1-6>6-9",
-     "9-10>10"
+     "1-6>6-41",
+     "41-40>40"
     ]
    }
   ],
   "end": [
-   "CC1CCCC(C)C1=O",
-   "[I-]"
+   "CCCC(CC)C(=O)C(C)C",
+   "[Br-]"
   ],
-  "endSay": "Alkylation at the less substituted α-carbon (kinetic control)."
+  "endSay": "Alkylation at the less substituted α-carbon (kinetic control: LDA, −78 °C)."
  },
  {
   "id": "polyketide-cyclisation",
   "skill": "org.aldol-claisen",
   "case": "past",
   "title": "Past paper, final AY20/21 Q6(a): polyketide cyclisation (8 marks)",
-  "source":"final AY20/21 key, Q6 (B: and H–B⁺ as the question's hint allows)",
+  "source": "final AY20/21 key, Q6 (B: and H–B⁺ as the question's hint allows)",
   "basis": "key",
   "note": "R is the rest of the chain (COCH2COCH2CO–S–ACP in the paper). The key protonates the alkoxide and the leaving OH with H–B⁺ in the same picture as the C–C or C=C step; that is kept here.",
   "labels": {
@@ -767,7 +774,7 @@
   "skill": "org.enol-keto",
   "case": "past",
   "title": "Past paper, final AY20/21 Q6(c): intermediate A to B (2 marks)",
-  "source":"final AY20/21 key, Q6 (the two enolisations in its scheme)",
+  "source": "final AY20/21 key, Q6 (the two enolisations in its scheme)",
   "basis": "key",
   "note": "The key marks this part 3; the question paper says 2. R as in Q6(a).",
   "labels": {

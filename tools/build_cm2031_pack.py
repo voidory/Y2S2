@@ -211,6 +211,21 @@ def main():
             ends = {Chem.MolToSmiles(Chem.MolFromSmiles(x)) for x in M["end"]}
             if e["products"][0] not in ends:
                 bad.append(f"mechanism {M['id']}: end {sorted(ends)} lacks the entry's product {e['products'][0]} (stereo included)")
+        for i, st in enumerate(M["steps"], 1):
+            if "rel" not in st:
+                continue
+            # RDKit cannot embed pentavalent P, so a ring's cis/trans is read from a surrogate
+            # that must carry the same chiral tags, with the same neighbour order, as the step.
+            from build_lexicon import ring_relation
+            sur, real = Chem.MolFromSmiles(st["relSurrogate"]), Chem.MolFromSmiles(st["smiles"])
+            def tags(m):
+                return {a.GetAtomMapNum(): (str(a.GetChiralTag()), [n.GetAtomMapNum() for n in a.GetNeighbors()])
+                        for a in m.GetAtoms() if a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED}
+            if tags(sur) != tags(real):
+                bad.append(f"mechanism {M['id']} step {i}: the surrogate's chiral tags differ from the step's")
+            got = ring_relation(sur)
+            if got != st["rel"]:
+                bad.append(f"mechanism {M['id']} step {i}: ring is {got}, not {st['rel']}")
         if M.get("basis") not in MECH_BASIS or not M.get("source"):
             bad.append(f"mechanism {M['id']}: needs a source and a basis in {sorted(MECH_BASIS)}")
         if bad:
