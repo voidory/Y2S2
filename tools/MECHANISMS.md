@@ -23,7 +23,7 @@
 - **smiles**: the species at the start of the step. Every atom an arrow touches carries a map number; a hydrogen that moves is written as its own `[H:n]` atom. Write rings in Kekulé form where the arrows need a particular double bond (it is kept as written).
 - **arrows**: `lp:a>b` (a lone pair on a makes a bond to b), `a-b>b` (the bond breaks onto b), `a-b>b-c` (the bond's electrons form b–c). A trailing ` +` or ` -` forces the side the arrow bows to.
 - **leaves** / **joins**: species set aside after a step (EtOH, Cl⁻) and species brought in at a step (a second ethanal, EtOH as proton source).
-- **Layout**: each step starts from the previous one's coordinates (shared map numbers) unless `"layout": "fresh"` or `"like": <step number>`. `place` moves a fragment so atom `atom` sits `dist` bond lengths from `at` (optionally `away` from an atom, or at a fixed `turn`); otherwise the angle that keeps fragments apart is chosen. `swing` turns listed atoms about one atom (to open a ring-closing gap).
+- **Layout**: each step starts from the previous one's coordinates (shared map numbers) unless `"layout": "fresh"` or `"like": <step number>`. `place` moves a fragment so atom `atom` sits `dist` bond lengths from `at` (optionally `away` from an atom, or at a fixed `turn`); otherwise the angle that keeps fragments apart is chosen. `swing` turns listed atoms about one atom (to open a ring-closing gap). `template` (a mapped SMILES) takes the step's layout from RDKit's drawing of a stand-in species instead: for an intramolecular proton transfer, close a ring through the moving H (written `[C:n]`), so the H is drawn between donor and acceptor (Gabriel, step 5).
 
 ## What the build checks
 

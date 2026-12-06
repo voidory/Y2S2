@@ -1940,7 +1940,7 @@
       "atom": 5,
       "at": 1,
       "away": 4,
-      "dist": 2.0
+      "dist": 2.6
      }
     ],
     "arrows": [
@@ -1971,7 +1971,7 @@
      {
       "atom": 9,
       "at": 8,
-      "dist": 1.8
+      "dist": 2.4
      }
     ],
     "arrows": [
@@ -2245,14 +2245,14 @@
    },
    {
     "label": "proton transfer",
-    "say": "The N⁻ on the butyl arm takes the proton from the N⁺ on the other arm (in practice through the solvent; not drawn in the notes).",
+    "say": "The N⁻ takes the proton from the N⁺ on the other arm (it may go through the solvent; not drawn in the notes).",
     "smiles": "[H:24][N:22]([H:23])[NH+:20]([H:21])[C:11](=[O:10])c2ccccc2[C:12](=[O:13])[N-:1][CH2:4][CH2:41][CH2:42][CH3:43]",
-    "layout": "fresh",
     "arrows": [
      "lp:1>21",
      "21-20>20"
     ],
-    "joins": []
+    "joins": [],
+    "template": "[O:10]=[C:11]1c2ccccc2[C:12](=[O:13])[N:1]([CH2:4][CH2:41][CH2:42][CH3:43])[C:21][N:20]1[N:22]([H:23])[H:24]"
    },
    {
     "label": "second addition",
@@ -2284,7 +2284,8 @@
      {
       "atom": 1,
       "at": 23,
-      "dist": 1.8
+      "away": 22,
+      "dist": 2.2
      }
     ],
     "arrows": [

@@ -433,6 +433,16 @@ def start_svgs(mech):
     return out
 
 
+def template_coords(smiles):
+    """{map: (x, y)} from RDKit's layout of a stand-in species. For an intramolecular proton transfer, close a ring
+    through the moving H (written as [C:n] in the template), so the H is drawn between donor and acceptor."""
+    t = load(smiles)
+    rdDepictor.Compute2DCoords(t)
+    c = t.GetConformer()
+    return {a.GetAtomMapNum(): (c.GetAtomPosition(a.GetIdx()).x, c.GetAtomPosition(a.GetIdx()).y)
+            for a in t.GetAtoms() if a.GetAtomMapNum()}
+
+
 def render(mech):
     """{steps: [{svg, say, label}], end: [smiles]} for the pack. Steps share coordinates through their map numbers:
     each step starts from the previous one's layout unless it says "layout": "fresh" or "like": <step number>."""
@@ -450,6 +460,8 @@ def render(mech):
             if j in stack:
                 raise ValueError(f"{mech['id']}: layout loop at step {i + 1}")
             like = get(j, stack + (i,))
+        elif "template" in st:
+            like = template_coords(st["template"])
         elif st.get("layout") != "fresh" and i > 0:
             like = get(i - 1, stack + (i,))
         coords[i] = layout(m, like, st.get("place", ()), st.get("swing", ()))

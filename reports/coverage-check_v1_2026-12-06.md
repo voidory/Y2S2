@@ -49,7 +49,7 @@ Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide Ã
 ### Missing, by examinability
 
 **A. In scope, drawn with full arrows in the notes, and the kind of thing a final asks (about 35):**
-- **Ito T1:**
+- **Ito T1** (all seven added on 6 Dec, after this report; on the learn page and as drills):
   - amine over-alkylation (p23)
   - Gabriel synthesis (p24)
   - tosylation + SN2 (p27)
