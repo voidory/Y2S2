@@ -1,4 +1,4 @@
-// Dry run of the scheduler: a toy student (skill per chunk that rises with practice and fades between days; success = skill + help by stage) does one 10-question session per module per day with the home page's default spec, using app/src/model.js and plan.js. It exercises the scheduler; it is not a model of a real learner. Usage: node tools/dryrun.mjs [days=21] [seed=1]
+// Dry run of the scheduler: a toy student (skill per chunk that rises with practice and fades between days; success = skill + help by stage) does one N-question session per module per day with the home page's default spec, using app/src/model.js and plan.js. It exercises the scheduler; it is not a model of a real learner. Usage: node tools/dryrun.mjs [days=21] [seed=1] [N=10]
 import { readFileSync } from 'node:fs';
 const R = new URL('../app/', import.meta.url).href;
 const { mergePacks, unparked } = await import(R + 'src/store.js');
@@ -7,7 +7,7 @@ const { replay, view } = await import(R + 'src/model.js');
 const packs = ['cm2041', 'cm2041-pastpapers', 'cm2031', 'cm2031-pastpapers'].map(n => JSON.parse(readFileSync(new URL(`content/${n}.json`, R))));
 const content = mergePacks(packs);
 const all = content.items; content.items = unparked(all, content.issues, {});
-const DAYS = +(process.argv[2] || 21), SEED = +(process.argv[3] || 1);
+const DAYS = +(process.argv[2] || 21), SEED = +(process.argv[3] || 1), N = +(process.argv[4] || 10);
 let s = SEED; const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 const DAY = 864e5, t0 = Date.UTC(2026, 11, 7);
 const ASSIST = [0.45, 0.25, 0, -0.05];
@@ -15,9 +15,9 @@ const sk = {}; // chunk -> {k, last, H}
 const skill = (ch, t) => { const x = (sk[ch] ??= { k: ch.startsWith('CM2031') ? 0.2 : 0.3, last: null, H: 2 }); const d = x.last == null ? 0 : (t - x.last) / DAY; return { x, eff: x.k * Math.pow(2, -d / x.H) }; };
 const attempts = [], log = [];
 for (let day = 0; day < DAYS; day++) for (const [mi, code] of ['CM2041', 'CM2031'].entries()) {
-  const spec = { mode: 'solve', code, scope: 'all', chunks: null, order: 'sched', n: 10 };
+  const spec = { mode: 'solve', code, scope: 'all', chunks: null, order: 'sched', n: N };
   const ss = { picks: [], skipped: new Set() };
-  for (let q = 0; q < 10; q++) {
+  for (let q = 0; q < N; q++) {
     const t = t0 + day * DAY + (17 + mi) * 36e5 + q * 3 * 6e4;
     const p = sessionPick(content, attempts, spec, ss, t);
     if (!p) break;

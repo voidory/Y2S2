@@ -96,7 +96,7 @@ test('same-day guard: the scheduler avoids a today-chunk when another is free, b
   // K1 fails several times TODAY (big mastery gap, elapsed < 1) so it ranks first by raw priority, while the other
   // K chunks were answered right a few days ago. Without the guard the scheduler would hand K1 again the same day.
   const attempts = [];
-  for (const k of ['K2', 'K3', 'K4', 'K5', 'K6']) for (let i = 0; i < 4; i++) attempts.push(at(`CM2041/${k}`, NOW - (3 - i * 0.5) * DAY, { score: 1 }));
+  for (const k of ['K2', 'K3', 'K4', 'K5', 'K6', 'K7']) for (let i = 0; i < 4; i++) attempts.push(at(`CM2041/${k}`, NOW - (3 - i * 0.5) * DAY, { score: 1 }));
   for (let i = 0; i < 4; i++) attempts.push(at('CM2041/K1', NOW - (0.5 - i * 0.1) * DAY, { score: 0 }));
   // Sanity: raw rank really does put the today chunk first, so the guard is what moves it.
   const rawTop = rank(content, attempts, NOW, 'CM2041', 'area:K').list.filter(r => r.hasItems && !r.out)[0];

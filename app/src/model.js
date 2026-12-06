@@ -45,6 +45,8 @@ export const PARAMS = {
   guess: 0.5,       // a success marked a guess counts this much, and never grows h
   stageDecayR: 0.35, // below this freshness a chunk restarts one stage lower
   secsPerMark: 36,  // CA pace: 60 min for 100 marks
+  unseenDue: 3,     // a never-tried chunk counts as fully overdue (the cap for tried ones), so new chunks get introduced
+  floorDays: 7,     // a chunk with items not tried for this long (or never) goes ahead of the rest: one visit a week at least
 };
 
 const DAY = 864e5;
@@ -131,7 +133,7 @@ export function view(s, now) {
 export function priority(v, weight, slip = false) {
   const gap = Math.max(0, PARAMS.target - v.m);
   const unc = 1 - v.conf;
-  const due = v.seen ? 1 + Math.min(2, v.due) : 1;
+  const due = v.seen ? 1 + Math.min(2, v.due) : PARAMS.unseenDue;
   return weight * (gap + PARAMS.uncertaintyBonus * unc) * due * Math.max(v.repeat ? PARAMS.repeatBoost : 1, slip ? PARAMS.slipBoost : 1);
 }
 
@@ -150,6 +152,22 @@ export function inScope(chunk, scope) {
   return (chunk.scope || []).includes(scope);
 }
 
+// Marks a chunk earns inside other chunks' questions. An item's `lex` tags name the lexicon entries its answer uses;
+// each tagged entry's chunk, when it is not the item's own chunk, gets the item's marks shared equally among the
+// chunks it tags. Only past-paper items carry `lex` (CM2031), so this reads the papers, not Claude's drills.
+const usedCache = new WeakMap();
+export function usedMarks(content) {
+  if (usedCache.has(content)) return usedCache.get(content);
+  const chunkOf = new Map((content.lexicon || []).map(e => [e.id, e.chunk]));
+  const out = {};
+  for (const it of content.items || []) {
+    const others = [...new Set((it.lex || []).map(l => chunkOf.get(l)).filter(k => k && k !== it.chunk))];
+    for (const k of others) out[k] = (out[k] || 0) + (it.marks || 0) / others.length;
+  }
+  usedCache.set(content, out);
+  return out;
+}
+
 // Rank every chunk that has items. `content` = { modules: [{code, chunks: [{id, marks}]}], items: [...] }.
 // Chunks outside `scope` are kept in the list (the index still shows them, faded) but get out: true and are never picked.
 export function rank(content, attempts, now = Date.now(), moduleCode = null, scope = 'all') {
@@ -157,20 +175,26 @@ export function rank(content, attempts, now = Date.now(), moduleCode = null, sco
   const withItems = new Set(content.items.map(i => i.chunk));
   const slipGens = openGens(attempts, itemGens(content));
   const slipChunks = new Set(content.items.filter(i => slipGens.has(i.gen)).map(i => i.chunk));
+  const used = usedMarks(content);
   const out = [];
   for (const mod of content.modules) {
     if (moduleCode && mod.code !== moduleCode) continue;
-    const max = Math.max(...mod.chunks.map(c => c.marks || 1));
+    // Weight: the chunk's own audited marks plus the marks it earns inside other questions (usedMarks).
+    const worth = c => (c.marks || 1) + (used[`${mod.code}/${c.id}`] || 0);
+    const max = Math.max(...mod.chunks.map(worth));
     for (const c of mod.chunks) {
       const key = `${mod.code}/${c.id}`;
       const v = view(st[key], now);
-      const weight = Math.sqrt((c.marks || 1) / max);
+      const weight = Math.sqrt(worth(c) / max);
       const slip = slipChunks.has(key);
       const outOf = !inScope(c, scope);
-      out.push({ key, module: mod.code, chunk: c, v, weight, slip, out: outOf, hasItems: withItems.has(key), p: withItems.has(key) && !outOf ? priority(v, weight, slip) : -1 });
+      const p = withItems.has(key) && !outOf ? priority(v, weight, slip) : -1;
+      // Floor: a chunk not tried for floorDays (or never) goes ahead of the rest, heaviest first.
+      const stale = p >= 0 && (!v.seen || v.elapsed >= PARAMS.floorDays);
+      out.push({ key, module: mod.code, chunk: c, v, weight, slip, stale, out: outOf, hasItems: withItems.has(key), p });
     }
   }
-  return { list: out.sort((x, y) => y.p - x.p), state: st, slipGens };
+  return { list: out.sort((x, y) => (y.stale - x.stale) || y.p - x.p), state: st, slipGens };
 }
 
 // "Done today": the last mastery-moving attempt was under a day ago. elapsed = days since that attempt, so

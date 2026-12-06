@@ -225,3 +225,17 @@ test('successes above the current stage move the chunk up; failures above it do 
   const stay = replay([1, 2].map(i => A('c', t0 + i, 0, 2, 'execution')));
   assert.equal(stay.c.stage, 0);
 });
+
+test('scheduler: unseen and week-old chunks go first; marks used inside other questions add weight', async () => {
+  const { usedMarks } = await import('../src/model.js');
+  const t0 = 1e12;
+  // T4 tried 8 days ago goes ahead of chunks tried yesterday, even though they are weaker.
+  const keys = content.modules[0].chunks.map(c => `CM2041/${c.id}`).filter(k => content.items.some(i => i.chunk === k));
+  const at = keys.flatMap(k => k === 'CM2041/T4' ? [A(k, t0, 1)] : [A(k, t0 + 7 * DAY, 0)]);
+  const top = rank(content, at, t0 + 8 * DAY, 'CM2041').list[0];
+  assert.equal(top.key, 'CM2041/T4');
+  assert.ok(top.stale);
+  // usedMarks: an item tagged with another chunk's lexicon entry credits that chunk with its marks.
+  const c = { modules: [], lexicon: [{ id: 'e1', chunk: 'M/B' }, { id: 'e2', chunk: 'M/C' }], items: [{ chunk: 'M/A', marks: 6, lex: ['e1', 'e2'] }, { chunk: 'M/B', marks: 2, lex: ['e1'] }] };
+  assert.deepEqual(usedMarks(c), { 'M/B': 3, 'M/C': 3 });
+});
