@@ -464,7 +464,7 @@
    },
    {
     "label": "oxaphosphetane",
-    "say": "O⁻ attacks P⁺, closing the four-membered ring. The trans ring (CH2Ph and COCH3 on opposite faces) is the more stable one, and stabilised ylides go through it.",
+    "say": "O⁻ attacks P⁺, closing the four-membered ring. The notes draw it two ways: trans (CH2Ph and COCH3 on opposite sides, more stable), which gives the E alkene, and cis (less stable), which gives Z (Qiao L7 p26). Drawn here: trans, since the key gives E.",
     "smiles": "[O-:2][CH:1]([CH2:5]c1ccccc1)[CH:3]([C:6]([CH3:8])=[O:7])[P+:4](c9ccccc9)(c9ccccc9)c9ccccc9",
     "arrows": [
      "lp:2>4"
@@ -487,7 +487,7 @@
    "CC(=O)/C=C/Cc1ccccc1",
    "O=P(c1ccccc1)(c1ccccc1)c1ccccc1"
   ],
-  "endSay": "The E-enone (trans), as the key gives. Stabilised ylides give E; non-stabilised ones give mainly Z (Qiao L7 p25)."
+  "endSay": "The E-enone (trans), as the key gives. The notes: stabilised ylides give the E-alkene, non-stabilised ones favour Z (Qiao L7 p25)."
  },
  {
   "id": "aldol",
