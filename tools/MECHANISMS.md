@@ -17,6 +17,7 @@
 
 - **Where it shows**: `entry` (a lexicon id: shown in the open entry and on its chunk page) or, for a past-paper case with no matching reagent entry, `skill` (an audit slug: shown on that chunk page only).
 - **case** `"past"` with a **title** naming the paper and part (e.g. "Past paper, final AY20/21 Q6(a): … (8 marks)"): the mechanism follows that question's own structures, so the end is not required to contain the lexicon example's product. Without `case`, it must (see below), and the title defaults to "Mechanism: <entry name>". An entry or chunk can carry several mechanisms.
+- **case** `"notes"` with a **title** naming the notes page (e.g. "Notes example, Ito Topic 4 answer p8: cyclohexene with mCPBA"): the mechanism follows the notes' own worked example, so, as for a past-paper case, the end need not contain the lexicon example's product. It must hang on a lexicon entry.
 - **rel** `"cis"`/`"trans"` on a step, with **relSurrogate**: the step's ring relationship, checked at build time by `ring_relation` on the surrogate (RDKit cannot embed pentavalent P, so put C in its place). The surrogate must carry the same chiral tags, with the same neighbour order, as the step's SMILES; the build checks that too (Wittig, step 3).
 - **labels** `{map: text}` names dummy atoms (`[*:n]`): `"B"` is a generic base, drawn B: when neutral and B⁺ when protonated (as in keys that allow "B:" and "H–B⁺"); any other text is drawn as written (`"R"` for the rest of a chain). Unmapped dummies in `end` are drawn as R.
 - **smiles**: the species at the start of the step. Every atom an arrow touches carries a map number; a hydrogen that moves is written as its own `[H:n]` atom. Write rings in Kekulé form where the arrows need a particular double bond (it is kept as written).
@@ -28,6 +29,15 @@
 
 For every step, the arrows are applied to the graph (bond orders and formal charges; hydrogen counts held fixed) and the result must equal the next step's species (after `leaves` and `joins`), or `end` after the last step. P⁺–X⁻ and P=X count as the same. Stereo is not judged by the arrows; instead the entry's product (from the lexicon, stereo included) must be among the `end` species. Any failure stops the build.
 
-Phenyl and CO2Et groups are drawn as abbreviations unless an arrow touches them.
+Phenyl and CO2Et groups are drawn as abbreviations, except a group that contains a mapped atom (an arrow may touch it).
 
 The check proves the arrows are consistent with the structures. It does not prove the chemistry is the course's: that rests on `source` and `basis`, and is said in the app under each mechanism.
+
+## Drills
+
+Every mechanism that is neither a past-paper case nor drawn from a key (`basis: key`, i.e. Robinson) also becomes a
+self-marked drill, `mx-<id>`, on its entry's chunk (`ask: "mechanism"`). The prompt shows the starting structures
+without arrows (`mechsvg.start_svgs`: step 1 as laid out, then every species a later step `joins`, once each) and the
+end species; the answer is the whole mechanism (`<x-mech m="id">`, rendered by `rich()` in `app/src/core.js`). Marks =
+number of steps, one rubric point per step; the hint at guided gives the step labels in order, so label every step.
+Past-paper mechanisms stay out: the past-paper pack asks them as the paper did.

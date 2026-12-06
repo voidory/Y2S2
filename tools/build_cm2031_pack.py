@@ -191,7 +191,7 @@ def main():
                 molecules[smi] = ""
         return smi
 
-    mech_of, chunk_mechs = defaultdict(list), defaultdict(list)
+    mech_of, chunk_mechs, drills = defaultdict(list), defaultdict(list), []
     lex_ids = {e["id"]: e for e in LEX}
     skills = {sk for _, sk, *_ in CHUNKS}
     from rdkit import Chem
@@ -202,9 +202,13 @@ def main():
             bad.append(f"mechanism {M['id']}: no lexicon entry {M['entry']}")
         if not M.get("entry") and M.get("skill") not in skills:
             bad.append(f"mechanism {M['id']}: needs a lexicon entry or a chunk skill")
-        if M.get("case") == "past":
+        if M.get("case") == "notes" and e is None:
+            bad.append(f"mechanism {M['id']}: a notes case needs a lexicon entry")
+        if M.get("case") in ("past", "notes"):
+            # A past-paper case follows the question's own structures; a notes case follows the notes' own example.
+            # Either way the end need not be the lexicon example's product, so the title must name the source.
             if not M.get("title"):
-                bad.append(f"mechanism {M['id']}: a past-paper case needs a title naming the paper")
+                bad.append(f"mechanism {M['id']}: a {M['case']} case needs a title naming its source")
         elif e is None:
             bad.append(f"mechanism {M['id']}: only a past-paper case may hang on a chunk without a lexicon entry")
         elif e.get("products"):
@@ -238,6 +242,12 @@ def main():
         out = {"id": M["id"], "title": title,
                "steps": [{**st, "say": chem(st["say"]), **({"label": chem(st["label"])} if st.get("label") else {})} for st in mechsvg.render(M)],
                "endSvg": mechsvg.end_svgs(M), "endSay": chem(M.get("endSay", "")), "basis": basis}
+        # Mechanism drill (self-marked): the start drawn without arrows, the full mechanism as the answer, one rubric
+        # point per step, the step labels as the guided hint. Past-paper mechanisms stay out (they are the paper's own
+        # question, and the past-paper pack asks them), and so does Robinson, drawn from a key.
+        if M.get("case") != "past" and M.get("basis") != "key":
+            out["startSvg"] = mechsvg.start_svgs(M)
+            drills.append((M, e, out))
         if e is not None:
             mech_of[e["id"]].append(out)
         else:
@@ -288,6 +298,20 @@ def main():
             prompt, rubric = RULE_ITEMS[e["id"]]
             items.append({**base, "id": f"lx-{e['id']}-x", "ask": "rule", "marks": 2 if len(rubric) <= 3 else 3,
                           "prompt": chem(prompt), "answer": f"<p>{entry['rule']}</p>", "rubric": [chem(x) for x in rubric]})
+
+    for M, e, out in drills:
+        labels = [st.get("label") for st in M["steps"]]
+        named = [l for l in labels if l]
+        n = len(M["steps"])
+        hint = f"{n} step{'s' if n > 1 else ''}" + (f": {chem(' → '.join(named))}." if len(named) == n else ".")
+        items.append({"id": f"mx-{M['id']}", "chunk": f"CM2031/{chunk_of[e['skill']]}", "type": "self", "ask": "mechanism",
+                      "entry": e["id"], "marks": len(M["steps"]),
+                      "prompt": f"Draw the mechanism with curved arrows, one step at a time, and the structure after each step.<x-mech m=\"{M['id']}\" show=\"start\"></x-mech>",
+                      "hint": hint,
+                      "answer": f"<x-mech m=\"{M['id']}\"></x-mech>",
+                      "rubric": [f"Step {i}{', ' + chem(l) if l else ''}: arrows from electrons to where they go, and the structure it gives" for i, l in enumerate(labels, 1)],
+                      "author": "claude",
+                      "source": f"Mechanism drill (Claude-written prompt); the mechanism follows {chem(M['source'])} and is checked by RDKit"})
 
     for c in chunks:
         if chunk_mechs.get(c["skill"]):

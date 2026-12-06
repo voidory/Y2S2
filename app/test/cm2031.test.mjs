@@ -80,3 +80,18 @@ test('every lexicon entry says where the course teaches it, and labels what the 
     for (const b of e.beyond || []) assert.ok(!it.answer.includes(b.says), `${it.id}: answer includes a beyond-the-notes claim`);
   }
 });
+
+test('every drawn mechanism except past-paper and key-based ones has a drill: start shown, one rubric point per step', () => {
+  const pk = JSON.parse(readFileSync(new URL('../content/cm2031.json', import.meta.url)));
+  const mechs = [...pk.lexicon.flatMap(e => e.mech || []), ...pk.modules[0].chunks.flatMap(c => c.mechs || [])];
+  const drills = new Map(pk.items.filter(i => i.ask === 'mechanism').map(i => [i.id, i]));
+  for (const M of mechs) {
+    const d = drills.get(`mx-${M.id}`);
+    if (!M.startSvg) { assert.ok(!d, `${M.id}: drill without a start drawing`); continue; }
+    assert.ok(d, `${M.id}: no drill`);
+    assert.equal(d.rubric.length, M.steps.length, `${M.id}: rubric points`);
+    assert.equal(d.marks, M.steps.length, `${M.id}: marks`);
+    assert.match(d.prompt, new RegExp(`<x-mech m="${M.id}" show="start">`));
+  }
+  assert.ok(drills.size >= 15, `only ${drills.size} drills`);
+});

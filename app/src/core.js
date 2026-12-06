@@ -16,7 +16,7 @@ export const stage = $('stage');
 export const read = $('read');
 export const dock = $('dock');
 // Loaded content, replaced by loadContent (pages read app.content, never a copy).
-export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {}, schemes: {}, issues: [] }, lexById: new Map(), allItems: [] };
+export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {}, schemes: {}, issues: [] }, lexById: new Map(), mechById: new Map(), allItems: [] };
 export const ui = { page: 'practise', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null, lexOpen: null };
 // Set by main.js and home.js, so that modules loaded earlier can call them without an import cycle.
 export const hooks = { route: () => {}, homeSpec: () => null };
@@ -42,7 +42,7 @@ export const KC = k => `<span class="kc" style="color:inherit;border-color:curre
 export const WORD = { CM2041: 'physical', CM2031: 'organic' };
 export const AREA_NAME = { T: 'Thermodynamics', K: 'Kinetics', S: 'Interactions and surfaces' };
 export const areaName = (mod, a) => mod?.areas?.[a] || AREA_NAME[a] || a;
-export const ASK = { product: 'Product', reagent: 'Reagents', rule: 'Rule' };
+export const ASK = { product: 'Product', reagent: 'Reagents', rule: 'Rule', mechanism: 'Mechanism' };
 export const BASIS = { notes: "lecturer's notes", key: "lecturer's answer key", script: "handwritten script, not the lecturer's" };
 export const KIND = { computation: 'Computation', data: 'Data to model', derivation: 'Derivation', explanation: 'Explanation', transfer: 'Transfer', recall: 'Recall',
   predict: 'Products and reagents', mechanism: 'Mechanism', synthesis: 'Synthesis' };
@@ -94,7 +94,14 @@ export function rich(s) {
     const e = app.lexById.get(id) || app.content.schemes?.[id];
     if (!e || !e.r) return '';
     return schemeHTML(e, { hide: (attrs.match(/hide="([\w ]*)"/) || [])[1] || '', main: /main="1"/.test(attrs) });
-  }).replace(/<x-mols s="([^"]+)"(?: c="([^"]*)")?><\/x-mols>/g, (m, smi, caps) => molsHTML(smi.split(' '), caps ? caps.split('|') : []));
+  }).replace(/<x-mols s="([^"]+)"(?: c="([^"]*)")?><\/x-mols>/g, (m, smi, caps) => molsHTML(smi.split(' '), caps ? caps.split('|') : []))
+    // A mechanism drill: show="start" draws the starting structures and the end, no arrows; otherwise the whole mechanism.
+    .replace(/<x-mech m="([^"]+)"( show="start")?><\/x-mech>/g, (m, id, start) => {
+      const M = app.mechById.get(id);
+      if (!M) return '';
+      if (!start) return mechHTML([M]);
+      return `<figure class="mech-start"><span class="mech-mols">${(M.startSvg || []).join('<span class="plus">+</span>')}</span><span class="mech-to" aria-hidden="true">→</span><span class="mech-mols">${M.endSvg.join('<span class="plus">+</span>')}</span></figure>`;
+    });
 }
 export function differsHTML(e) {
   if (!e?.differs) return '';
@@ -143,6 +150,7 @@ export async function loadContent() {
   }
   app.content = mergePacks([...app.bundled, ...store.packs]);
   app.lexById = new Map(app.content.lexicon.map(e => [e.id, e]));
+  app.mechById = new Map([...app.content.lexicon.flatMap(e => e.mech || []), ...app.content.modules.flatMap(m => m.chunks.flatMap(c => c.mechs || []))].map(M => [M.id, M]));
   app.allItems = app.content.items;
   applyParking();
 }

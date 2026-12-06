@@ -183,7 +183,22 @@ ABBREV = rdAbbreviations.ParseAbbreviations(
 def condense(m):
     """Phenyl and CO2Et written as labels in the drawing (never an atom an arrow touches)."""
     before = set(maps(m))
-    c = rdAbbreviations.CondenseMolAbbreviations(m, ABBREV, maxCoverage=0.95)
+    # Label every match, drop the ones that would hide a mapped atom (an arrow may touch it), condense the rest.
+    lab = rdAbbreviations.LabelMolAbbreviations(m, ABBREV, maxCoverage=0.95)
+    mapped = {a.GetIdx() for a in lab.GetAtoms() if a.GetAtomMapNum()}
+    keep = [(list(sg.GetAtoms()), list(sg.GetBonds()), sg.GetProp("LABEL"), [(a.aIdx, a.lvIdx, a.id) for a in sg.GetAttachPoints()])
+            for sg in Chem.GetMolSubstanceGroups(lab) if not set(sg.GetAtoms()) & mapped]
+    Chem.ClearMolSubstanceGroups(lab)
+    for atoms, bonds, label, attach in keep:
+        sg = Chem.CreateMolSubstanceGroup(lab, "SUP")
+        for i in atoms:
+            sg.AddAtomWithIdx(i)
+        for b in bonds:
+            sg.AddBondWithIdx(b)
+        sg.SetProp("LABEL", label)
+        for a, lv, i in attach:
+            sg.AddAttachPoint(a, lv, i)
+    c = rdAbbreviations.CondenseAbbreviationSubstanceGroups(lab)
     if set(maps(c)) != before:
         raise ValueError("an abbreviation swallowed a mapped atom")
     return c
@@ -392,6 +407,28 @@ def end_svgs(mech):
                 a.SetProp("atomLabel", "R")
         rdDepictor.Compute2DCoords(m)
         out.append(draw(m, []))
+    return out
+
+
+def start_svgs(mech):
+    """The starting structures, without arrows: step 1 as laid out there, then each species a later step brings in
+    (its `joins`), drawn on its own. Used as the prompt of a mechanism drill."""
+    st = mech["steps"][0]
+    m = labelled(condense(load(st["smiles"])), mech.get("labels", {}))
+    layout(m, None, st.get("place", ()), st.get("swing", ()))
+    out, seen = [draw(m, [])], set()
+    for later in mech["steps"][1:]:
+        for j in later.get("joins", []):
+            jm = labelled(condense(load(j)), mech.get("labels", {}))
+            km = load(j)
+            for a in km.GetAtoms():
+                a.SetAtomMapNum(0)
+            key = Chem.MolToSmiles(Chem.RemoveHs(km))
+            if key in seen:
+                continue
+            seen.add(key)
+            rdDepictor.Compute2DCoords(jm)
+            out.append(draw(jm, []))
     return out
 
 

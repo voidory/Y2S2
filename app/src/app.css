@@ -518,6 +518,7 @@ details.help[open] summary { margin-bottom: var(--sp2); }
 .mech-step .mol { align-self: flex-start; }
 .mech-step .mol .arw { stroke-width: 1.35; }
 .mech-step figcaption { font-size: 13px; line-height: 1.4; }
+.mech-start { margin: var(--sp4) 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp3); }
 .mech-step figcaption b { font-family: var(--mono); font-size: 11px; border: 1px solid var(--ink); padding: 0 4px; margin-right: 4px; }
 .mech-mols { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 60px; }
 .mech-to { align-self: center; font-size: 26px; line-height: 1; }
