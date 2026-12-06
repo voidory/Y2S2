@@ -9,20 +9,20 @@ Feeds the round-4 Atlas prototype (`app/prototypes/round4/BRIEF.md`, data stage 
 
 | count | what |
 |---:|---|
-| 146 | lexicon entries |
-| 138 | with an example reaction (`ex`) |
-| 138 | with both `from` and `to` |
-| 6 | where `from` or `to` is the C–H pseudo-group |
+| 147 | lexicon entries |
+| 139 | with an example reaction (`ex`) |
+| 139 | with both `from` and `to` |
+| 7 | where `from` or `to` is the C–H pseudo-group |
 | 0 | with no groups detected at all |
-| 90 | with `dOx` computed (38 null because a C–C bond forms) |
+| 91 | with `dOx` computed (38 null because a C–C bond forms) |
 | 38 | forming a C–C bond (`cc`); 12 breaking one |
 | 47 | with a confirmed motif; 0 unconfirmed |
-| 112 | with a source and sink; 34 outside the grid |
-| 146 | with app items (356 items) |
+| 112 | with a source and sink; 35 outside the grid |
+| 147 | with app items (364 items) |
 
-Reactions per category: acid 5, pinu 35, piel 48, sigma 23, out 35.
+Reactions per category: acid 5, pinu 35, piel 48, sigma 23, out 36.
 
-Reactions per reagent class: radical 6, ylide 3, pg 3, organometallic 9, electrophile 24, hydride 13, h2metal 5, dissolving 6, oxidant 15, base 26, acid 12, nucleophile 16, other 8.
+Reactions per reagent class: radical 7, ylide 3, pg 3, organometallic 9, electrophile 24, hydride 13, h2metal 5, dissolving 6, oxidant 15, base 26, acid 12, nucleophile 16, other 8.
 
 ## Rules
 
@@ -127,7 +127,7 @@ Tried in this order on the example's reagent text (`exReagent`, with H3O+ work-u
 
 | order | id | name | regex | entries |
 |---:|---|---|---|---:|
-| 1 | `radical` | radical initiator | `AIBN\|hν\|ROOR\|peroxide\|initiator\|\blight\b` | 6 |
+| 1 | `radical` | radical initiator | `AIBN\|hν\|ROOR\|peroxide\|initiator\|\blight\b` | 7 |
 | 2 | `ylide` | ylide or phosphonate | `Ph3P=\|ylide\|Me3S\+\|\(EtO\)2P\|phosphonate` | 3 |
 | 3 | `pg` | protecting-group reagent | `TBSCl\|TBDMS\|\bDHP\b\|Dihydropyran\|TMSCl` | 3 |
 | 4 | `organometallic` | organometallic | `Mg[BI]r\|\bRMg\|RLi\b\|n-BuLi\|t-BuLi\|CuLi\|cuprate\|Grignard\|\bMg\b` | 9 |
@@ -282,13 +282,14 @@ Entries with no source/sink are grouped by the Table's detached groups: redox (r
 | `dithiane` | sigma | C → LG | organometallic | thioacetal + alkylhalide → thioacetal | — | ✓ | umpolung | 4.4 | 3 |
 | `dithiane-hydrolysis` | out | n → E | electrophile | thioacetal → aldehyde | 0 | ✗ |  | 4.4 | 2 |
 | `stork-enamine` | piel | en → BC | nucleophile | enamine + enone → ketone | — | ✓ | dicarbonyl15 | 4.4 | 4 |
-| `tin-hydride` | out | — → — | radical | alkylhalide → ch | -1 | ✗ |  | 3.14 | 2 |
-| `giese` | out | — → — | radical | alkylhalide + alkene → nitrile | — | ✓ | betasub | 3.14 | 2 |
-| `radical-stability` | out | — → — | other | (explain) | — |  |  | 3.14 | 1 |
-| `hbr-peroxide` | out | — → — | radical | alkene → alkylhalide | 0 | ✗ |  | 3.14 | 2 |
-| `nbs-allylic` | out | — → — | radical | ch → alkylhalide | 1 | ✗ |  | 3.14 | 2 |
-| `kharasch` | out | — → — | radical | alkene → alkylhalide | — | ✓ |  | 3.14 | 2 |
-| `cumene-process` | out | — → — | radical | arene → phenol | — | ✗ |  | 3.14 | 2 |
+| `tin-hydride` | out | — → — | radical | alkylhalide → ch | -1 | ✗ |  | 2.75 | 4 |
+| `giese` | out | — → — | radical | alkylhalide + alkene → nitrile | — | ✓ | betasub | 2.75 | 3 |
+| `radical-stability` | out | — → — | other | (explain) | — |  |  | 2.75 | 1 |
+| `hbr-peroxide` | out | — → — | radical | alkene → alkylhalide | 0 | ✗ |  | 2.75 | 2 |
+| `nbs-allylic` | out | — → — | radical | ch → alkylhalide | 1 | ✗ |  | 2.75 | 2 |
+| `kharasch` | out | — → — | radical | alkene → alkylhalide | — | ✓ |  | 2.75 | 2 |
+| `cumene-process` | out | — → — | radical | arene → phenol | — | ✗ |  | 2.75 | 4 |
+| `radical-chlorination` | out | — → — | radical | ch → alkylhalide | 1 | ✗ |  | 2.75 | 3 |
 | `acetal-protection` | piel | n → CO | acid | ketone + diol12 → acetal | 0 | ✗ |  | 2.11 | 2 |
 | `silyl-ether` | piel | n → LG | pg | alcohol → silylether | 0 | ✗ |  | 2.11 | 2 |
 | `benzyl-ether` | out | — → — | h2metal | ether → alcohol | -1 | ✗ |  | 2.11 | 2 |
@@ -361,6 +362,7 @@ Every example has at least one group detected.
 - `wolff-kishner`: ketone → ch
 - `tin-hydride`: alkylhalide → ch
 - `nbs-allylic`: ch → alkylhalide
+- `radical-chlorination`: ch → alkylhalide
 - `raney-ni`: thioacetal → ch
 
 `from` equals `to` (the group is kept; the change is next to it or at its other side):
@@ -442,7 +444,7 @@ Family-level summary of the real disagreements (not just granularity):
 ### Category
 
 - Kept from round 2: 35 entries.
-- Derived from the round-2 family (98): `mitsunobu`, `pbr3`, `socl2-sni`, `socl2-allylic`, `sn1`, `n-alkylation`, `gabriel`, `sn2-chemoselectivity`, `sn2-cyclohexane`, `tosylate-sn2`, `azide-reduction`, `acyl-chloride-amide`, `acetylide-formation`, `acetylide-alkylation`, `dissolving-metal-alkyne`, `fc-alkylation`, `fc-acylation`, `diazonium-other`, `azo-coupling`, `snar`, `smiles-rearrangement`, `benzyne`, `aromaticity`, `heteroaromatic-basicity`, `dibromination`, `halolactonisation`, `oxymercuration`, `hydroboration`, `hx-addition`, `epoxidation`, `henbest`, `epoxide-opening-basic`, `epoxide-opening-acidic`, `epoxide-grignard`, `anti-diol`, `hydride-ladder`, `catalytic-hydrogenation`, `birch-edg`, `birch-ewg`, `clemmensen`, `nitro-reduction`, `nitrile-lialh4`, `dibal-nitrile`, `pinnick`, `oso4-diol`, `naio4-cleavage`, `lemieux-johnson`, `ozonolysis-reductive`, `kmno4-cleavage`, `selective-ozonolysis`, `pka-ladder`, `base-vs-nucleophile`, `grignard-co2`, `weinreb-ketone`, `nitrile-hydrolysis`, `acetal`, `imine`, `enamine`, `reductive-amination`, `wolff-kishner`, `alpha-halogenation-acid`, `enolate-alkylation`, `nitrile-alkylation`, `malonic-ester`, `acetoacetic-ester`, `decarboxylation`, `selenoxide-elimination`, `aldol`, `crossed-aldol`, `intramolecular-aldol`, `claisen`, `dieckmann`, `knoevenagel`, `henry`, `mannich`, `cyanide-conjugate`, `nucleophilic-epoxidation`, `robinson`, `hard-soft-addition`, `wittig`, `hwe`, `corey-chaykovsky`, `stork-enamine`, `radical-stability`, `nbs-allylic`, `kharasch`, `cumene-process`, `acetal-protection`, `silyl-ether`, `thp-ether`, `tbaf-desilylation`, `acid-chloride`, `acyl-chloride-ester`, `ester-hydrolysis`, `acetal-hydrolysis`, `boc-deprotection`, `cbz-deprotection`, `raney-ni`.
+- Derived from the round-2 family (99): `mitsunobu`, `pbr3`, `socl2-sni`, `socl2-allylic`, `sn1`, `n-alkylation`, `gabriel`, `sn2-chemoselectivity`, `sn2-cyclohexane`, `tosylate-sn2`, `azide-reduction`, `acyl-chloride-amide`, `acetylide-formation`, `acetylide-alkylation`, `dissolving-metal-alkyne`, `fc-alkylation`, `fc-acylation`, `diazonium-other`, `azo-coupling`, `snar`, `smiles-rearrangement`, `benzyne`, `aromaticity`, `heteroaromatic-basicity`, `dibromination`, `halolactonisation`, `oxymercuration`, `hydroboration`, `hx-addition`, `epoxidation`, `henbest`, `epoxide-opening-basic`, `epoxide-opening-acidic`, `epoxide-grignard`, `anti-diol`, `hydride-ladder`, `catalytic-hydrogenation`, `birch-edg`, `birch-ewg`, `clemmensen`, `nitro-reduction`, `nitrile-lialh4`, `dibal-nitrile`, `pinnick`, `oso4-diol`, `naio4-cleavage`, `lemieux-johnson`, `ozonolysis-reductive`, `kmno4-cleavage`, `selective-ozonolysis`, `pka-ladder`, `base-vs-nucleophile`, `grignard-co2`, `weinreb-ketone`, `nitrile-hydrolysis`, `acetal`, `imine`, `enamine`, `reductive-amination`, `wolff-kishner`, `alpha-halogenation-acid`, `enolate-alkylation`, `nitrile-alkylation`, `malonic-ester`, `acetoacetic-ester`, `decarboxylation`, `selenoxide-elimination`, `aldol`, `crossed-aldol`, `intramolecular-aldol`, `claisen`, `dieckmann`, `knoevenagel`, `henry`, `mannich`, `cyanide-conjugate`, `nucleophilic-epoxidation`, `robinson`, `hard-soft-addition`, `wittig`, `hwe`, `corey-chaykovsky`, `stork-enamine`, `radical-stability`, `nbs-allylic`, `kharasch`, `cumene-process`, `radical-chlorination`, `acetal-protection`, `silyl-ether`, `thp-ether`, `tbaf-desilylation`, `acid-chloride`, `acyl-chloride-ester`, `ester-hydrolysis`, `acetal-hydrolysis`, `boc-deprotection`, `cbz-deprotection`, `raney-ni`.
 - Round 2's hydride rule extended (8): `lialh4-acid-ester`, `libh4`, `bh3-acid`, `dibal`, `small-hydride-axial`, `bulky-hydride-equatorial`, `norbornanone`, `enone-reduction`.
 - Family not in round 2, derived from source/sink: `beckmann` (piel), `baeyer-villiger` (piel), `dithiane` (sigma), `dithiane-hydrolysis` (out).
 - Overridden: `benzyl-ether` → out: Its example is the removal (H2, Pd/C hydrogenolysis), not a Nu → C=O step: filed outside, not with protecting groups' π-electrophile category.

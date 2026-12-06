@@ -39,7 +39,7 @@ const OVERRIDE = {
   'thermodynamic-enolate': 'Thermo. enolate', 'alpha-halogenation-acid': 'α-Br (acid)', 'enolate-alkylation': 'Enolate + RX', 'nitrile-alkylation': 'Nitrile + RX',
   'acetoacetic-ester': 'Acetoacetic', 'selenoxide-elimination': 'Selenoxide', 'intramolecular-aldol': 'Intramol. aldol', 'hetero-michael': 'Hetero-Michael',
   'cyanide-conjugate': 'CN⁻ 1,4', 'nucleophilic-epoxidation': 'H₂O₂ epox.', 'hard-soft-addition': '1,2 or 1,4', 'hwe': 'HWE', 'corey-chaykovsky': 'S-ylide epox.',
-  'dithiane': 'Dithiane + RX', 'dithiane-hydrolysis': 'Dithiane off', 'stork-enamine': 'Stork enamine', 'giese': 'Giese', 'weinreb-ketone': 'Weinreb', 'tin-hydride': 'Bu₃SnH (–X)', 'radical-stability': 'Radical stability',
+  'dithiane': 'Dithiane + RX', 'dithiane-hydrolysis': 'Dithiane off', 'stork-enamine': 'Stork enamine', 'giese': 'Giese', 'radical-chlorination': 'Cl₂, hν', 'weinreb-ketone': 'Weinreb', 'tin-hydride': 'Bu₃SnH (–X)', 'radical-stability': 'Radical stability',
   'hbr-peroxide': 'HBr, ROOR', 'nbs-allylic': 'NBS allylic', 'acetal-protection': 'Acetal (PG)', 'silyl-ether': 'TBS ether', 'benzyl-ether': 'Bn ether', 'thp-ether': 'THP ether',
   'decarboxylation': 'Decarboxylation', 'sn1': 'SN1', 'hydride-ladder': 'H⁻ ladder', 'balz-schiemann': 'Balz–Schiemann',
   'nitrile-lialh4': 'RCN + LiAlH₄', 'dibal-nitrile': 'RCN + DIBAL', 'tosylate-sn2': 'ROTs + Nu', 'azide-reduction': 'N₃ → NH₂',

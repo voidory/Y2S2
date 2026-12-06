@@ -8,6 +8,16 @@ every atom an arrow touches (explicit [H:n] for a hydrogen that moves), plus arr
   "a-b>b-c"   the a-b bond's electrons form a bond b-c (or raise its order)
   append " +" or " -" to force the side the arrow bows to (default: away from the molecule)
 
+Single-electron (fishhook) arrows start with "~" and move one electron:
+
+  "~rad:a>b"    the unpaired electron on a goes to make half of a bond a-b
+  "~a-b>a"      one electron of the a-b bond goes to a (two such arrows, one to each end, are a homolysis)
+  "~a-b>b-c"    one electron of the a-b bond goes to make half of a bond b-c
+
+A bond changes order only when two half-bonds meet (two fishhooks into the same new bond, or out of the same old
+one); an odd number is an error. Fishhooks change no charges; the radicals are read off the frozen hydrogen counts
+and must move as the arrows say (each electron that lands on an atom alone is a new radical there).
+
 check() applies every arrow to the step's graph (bond orders and formal charges; hydrogen counts held fixed) and
 compares the result with the next step, or with `end` after the last one. Stereo is not judged by the arrows: the
 end SMILES is compared with the lexicon product separately (build_lexicon.py), stereo included.
@@ -20,17 +30,55 @@ from rdkit.Geometry import Point2D, Point3D
 from rdkit.Chem.Draw import rdMolDraw2D
 from molsvg import BOND, LINE, FONT, _num
 
-ARROW = re.compile(r"^(?:lp:(\d+)|(\d+)-(\d+))>(?:(\d+)|(\d+)-(\d+))(?: ([+-]))?$")
+ARROW = re.compile(r"^(~)?(?:(lp|rad):(\d+)|(\d+)-(\d+))>(?:(\d+)|(\d+)-(\d+))(?: ([+-]))?$")
 
 
 def parse_arrow(s):
+    """(source, destination, side); a fishhook's source is ("rad", a) or ("hbond", a, b), its destination as usual."""
     m = ARROW.match(s.strip())
     if not m:
         raise ValueError(f"cannot read arrow {s!r}")
-    lp, a, b, t, t1, t2, side = m.groups()
-    src = ("lp", int(lp)) if lp else ("bond", int(a), int(b))
+    hook, kind, lp, a, b, t, t1, t2, side = m.groups()
+    if kind == "rad" and not hook or kind == "lp" and hook:
+        raise ValueError(f"arrow {s!r}: 'rad:' goes with a fishhook (~), 'lp:' with a full arrow")
+    if kind:
+        src = (kind, int(lp))
+    else:
+        src = ("hbond" if hook else "bond", int(a), int(b))
     dst = ("atom", int(t)) if t else ("pair", int(t1), int(t2))
+    if kind == "rad" and dst[0] == "atom":           # ~rad:a>c means the half bond a-c
+        dst = ("pair", int(lp), dst[1])
     return src, dst, {"+": 1, "-": -1}.get(side)
+
+
+def is_hook(src):
+    return src[0] in ("rad", "hbond")
+
+
+def hook_effect(src, dst):
+    """(half-bond changes {pair: ±1}, unpaired-electron changes {map: ±1}) for one fishhook."""
+    half, rad = {}, {}
+    key = lambda x, y: (min(x, y), max(x, y))
+    if src[0] == "rad":
+        a = src[1]; rad[a] = rad.get(a, 0) - 1
+        if dst[0] != "pair" or a not in dst[1:]:
+            raise ValueError(f"the electron on {a} can only make a bond from {a}")
+        c = dst[2] if dst[1] == a else dst[1]
+        half[key(a, c)] = half.get(key(a, c), 0) + 1
+    else:
+        a, b = src[1], src[2]
+        half[key(a, b)] = half.get(key(a, b), 0) - 1
+        if dst[0] == "atom":
+            if dst[1] not in (a, b):
+                raise ValueError(f"one electron of {a}-{b} can only go to {a} or {b}, or into a bond from one of them")
+            rad[dst[1]] = rad.get(dst[1], 0) + 1
+        else:
+            if dst[1] not in (a, b):
+                raise ValueError(f"one electron of {a}-{b} into pair {dst[1]}-{dst[2]}: the pair must start at {a} or {b}")
+            # the electron stays with its atom (dst[1]) and pairs up in the new bond; the atom it left keeps its own
+            other = b if dst[1] == a else a
+            k2 = key(dst[1], dst[2]); half[k2] = half.get(k2, 0) + 1
+    return half, rad
 
 
 def load(smiles):
@@ -108,9 +156,30 @@ def push(m, arrows):
     Chem.Kekulize(rw, clearAromaticFlags=True)
     idx = maps(rw)
     ORD = {1: Chem.BondType.SINGLE, 2: Chem.BondType.DOUBLE, 3: Chem.BondType.TRIPLE}
+    halves, rads = {}, {}
+    full = []
     for s in arrows:
         src, dst, _ = parse_arrow(s)
-        lose, gain, q = bond_effect(src, dst)
+        if is_hook(src):
+            h, r = hook_effect(src, dst)
+            for k, v in h.items():
+                halves[k] = halves.get(k, 0) + v
+            for k, v in r.items():
+                rads[k] = rads.get(k, 0) + v
+        else:
+            full.append(s)
+    for pr, v in halves.items():
+        if v % 2:
+            raise ValueError(f"fishhooks leave half a bond {pr[0]}-{pr[1]}: an electron needs a partner")
+    hook_lose = [pr for pr, v in halves.items() for _ in range(-v // 2) if v < 0]
+    hook_gain = [pr for pr, v in halves.items() for _ in range(v // 2) if v > 0]
+    before = {n: rw.GetAtomWithIdx(i).GetNumRadicalElectrons() for n, i in idx.items()}
+    for s in full + (["~"] if hook_lose or hook_gain else []):
+        if s == "~":
+            lose, gain, q = hook_lose, hook_gain, {}
+        else:
+            src, dst, _ = parse_arrow(s)
+            lose, gain, q = bond_effect(src, dst)
         for n in [x for pr in lose + gain for x in pr]:
             if n not in idx:
                 raise ValueError(f"arrow {s!r}: no atom mapped {n}")
@@ -131,8 +200,17 @@ def push(m, arrows):
                 b.SetBondType(ORD[int(b.GetBondTypeAsDouble()) + 1])
         for n, d in q.items():
             at = rw.GetAtomWithIdx(idx[n]); at.SetFormalCharge(at.GetFormalCharge() + d)
+    for a in rw.GetAtoms():
+        a.SetNumRadicalElectrons(0)                 # recomputed by sanitising from the frozen H counts
     out = rw.GetMol()
     Chem.SanitizeMol(out, KEEP_KEKULE)
+    if rads:
+        o = maps(out)
+        for n in set(before) | set(rads):
+            want = before.get(n, 0) + rads.get(n, 0)
+            got = out.GetAtomWithIdx(o[n]).GetNumRadicalElectrons()
+            if got != want:
+                raise ValueError(f"atom {n} ends with {got} unpaired electron(s), but the fishhooks leave it {want}")
     return out
 
 
@@ -303,8 +381,12 @@ def draw(m, arrows):
     """SVG of molecule m (coordinates already set) with the curved arrows."""
     d0 = Chem.Mol(m)
     idx = maps(d0)
+    nrad = {}
     for a in d0.GetAtoms():
         a.SetAtomMapNum(0)
+        if a.GetNumRadicalElectrons():              # drawn as our own dots; RDKit's would double them
+            nrad[a.GetIdx()] = a.GetNumRadicalElectrons()
+            a.SetNoImplicit(True); a.SetNumExplicitHs(a.GetTotalNumHs()); a.SetNumRadicalElectrons(0)
     d = rdMolDraw2D.MolDraw2DSVG(-1, -1, -1, -1, True)
     o = d.drawOptions()
     o.fixedBondLength = BOND; o.useBWAtomPalette(); o.clearBackground = False; o.padding = 0.14
@@ -316,7 +398,7 @@ def draw(m, arrows):
     allP = [(lambda p: (p.x, p.y))(d.GetDrawCoords(i)) for i in range(d0.GetNumAtoms())]
     labelled = {n for n, i in idx.items() if d0.GetAtomWithIdx(i).GetSymbol() != "C" or d0.GetAtomWithIdx(i).GetFormalCharge()}
     w, h = (float(v) for v in re.search(r"width='([\d.]+)px' height='([\d.]+)px'", raw).groups())
-    out = _svg_parts(raw)
+    out = [x for x in _svg_parts(raw) if not x.startswith("<circle")]   # RDKit's radical dots are too small: ours below
 
     def crowd(x, y):
         return sum(1 / (0.5 + math.hypot(x - p[0], y - p[1]) / BOND) ** 2 for p in allP)
@@ -330,9 +412,35 @@ def draw(m, arrows):
         L = math.hypot(vx, vy) or 1
         return (vx / L, vy / L)
 
+    dots = {}                                       # radical electrons: a dot on the open side of the atom
+    for at in d0.GetAtoms():
+        k = nrad.get(at.GetIdx(), 0)
+        if not k:
+            continue
+        i = at.GetIdx(); x, y = allP[i]
+        nb = [allP[b.GetIdx()] for b in at.GetNeighbors()]
+        if nb:
+            vx, vy = x - sum(p[0] for p in nb) / len(nb), y - sum(p[1] for p in nb) / len(nb)
+            L = math.hypot(vx, vy)
+            vx, vy = (vx / L, vy / L) if L > 1e-3 else (0.0, -1.0)
+        else:
+            vx, vy = 0.0, -1.0                      # a lone atom: the dot above its label
+        lab = at.GetSymbol() != "C" or at.GetFormalCharge() or at.HasProp("atomLabel")
+        r = (11 if len(at.GetSymbol()) > 1 or at.HasProp("atomLabel") or at.GetTotalNumHs() else 9) if lab or not nb else 6
+        for j in range(k):                          # two dots (a biradical carbon) side by side
+            off = (j - (k - 1) / 2) * 5
+            X, Y = x + vx * r - vy * off, y + vy * r + vx * off
+            out.append(f'<circle class=f cx="{X:.1f}" cy="{Y:.1f}" r="2.2"/>')
+            dots.setdefault(i, (X, Y))
     for s in arrows:
         src, dst, side = parse_arrow(s)
-        if src[0] == "lp":
+        hook = is_hook(src)
+        rad_src = src[0] == "rad"
+        if hook:
+            src = ("lp", src[1]) if src[0] == "rad" else ("bond", src[1], src[2])
+        if src[0] == "lp" and rad_src and idx[src[1]] in dots:
+            S = dots[idx[src[1]]]                  # a radical's fishhook starts at its dot
+        elif src[0] == "lp":
             a = src[1]; ox, oy = outward(a)
             r = 8 if a in labelled else 4
             S = (P[a][0] + ox * r, P[a][1] + oy * r)
@@ -373,9 +481,13 @@ def draw(m, arrows):
         C = ((S[0] + E[0]) / 2 + nx * bow, (S[1] + E[1]) / 2 + ny * bow)
         hx, hy = E[0] - C[0], E[1] - C[1]; HL = math.hypot(hx, hy) or 1; hx, hy = hx / HL, hy / HL
         a1 = (E[0] - hx * 7 - hy * 3.2, E[1] - hy * 7 + hx * 3.2); a2 = (E[0] - hx * 7 + hy * 3.2, E[1] - hy * 7 - hx * 3.2)
+        if hook:                                    # fishhook: one barb, on the outside of the curve
+            barb = a1 if (a1[0] - E[0]) * nx + (a1[1] - E[1]) * ny > 0 else a2
+            head = f'<path class="arw" d="M{E[0]:.1f},{E[1]:.1f} L{barb[0]:.1f},{barb[1]:.1f}"/>'
+        else:
+            head = f'<path class="f" d="M{E[0]:.1f},{E[1]:.1f} L{a1[0]:.1f},{a1[1]:.1f} L{a2[0]:.1f},{a2[1]:.1f}Z"/>'
         # Each arrow is its own group, so the learn page can show them one at a time.
-        out.append(f'<g class="ar"><path class="arw" d="M{S[0]:.1f},{S[1]:.1f} Q{C[0]:.1f},{C[1]:.1f} {E[0]:.1f},{E[1]:.1f}"/>'
-                   f'<path class="f" d="M{E[0]:.1f},{E[1]:.1f} L{a1[0]:.1f},{a1[1]:.1f} L{a2[0]:.1f},{a2[1]:.1f}Z"/></g>')
+        out.append(f'<g class="ar"><path class="arw{" hk" if hook else ""}" d="M{S[0]:.1f},{S[1]:.1f} Q{C[0]:.1f},{C[1]:.1f} {E[0]:.1f},{E[1]:.1f}"/>{head}</g>')
         for X, Y in (S, C, E):                          # grow the canvas if an arrow bows past the edge
             pass
     xs = [float(v) for v in re.findall(r"[MQL ](-?[\d.]+),", " ".join(out[-len(arrows):]))] if arrows else []
@@ -394,6 +506,8 @@ def labelled(m, labels):
         if a.GetAtomicNum() == 0 and t:
             if t == "B":
                 t = "B<sup>+</sup>" if a.GetFormalCharge() > 0 else "B:"
+            a.SetProp("atomLabel", t)
+        elif t:                                     # a real atom drawn with a written label (methane's CH3)
             a.SetProp("atomLabel", t)
     return m
 

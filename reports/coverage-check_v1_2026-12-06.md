@@ -137,6 +137,8 @@ Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide Ã
 
 These need half-headed (fishhook) arrows. `mechsvg` cannot draw them yet.
 
+- **Done (6 Dec):** `mechsvg` now draws and checks fishhook arrows. Added from Qiao L8: methane chlorination (p18, new lexicon entry `radical-chlorination`), Bu3SnH/AIBN on iodocyclohexane (p19), Giese with ethyl acrylate (p26), the 5-exo cyclisation (p31), cumene autoxidation with BPO (pp21â€“22) and the cumene hydroperoxide rearrangement to phenol + acetone (two proton-transfer steps there are Claude's). The generic step types (p16) are not drawn separately; each mechanism shows them. Still out: Birch and Li/NH3 (T5), which need single-electron transfer from a metal, not yet supported.
+
 ## 3. A scope statement that changes the picture (new, needs you)
 Qiao's revision 2 (p10) lists the AY25/26 final format: "Mechanism question (exclude chapter 8 & 9)".
 - **Reading 1:** in Qiao's own numbering, Topic 8 = carbonyl and Topic 9 = radicals. That would remove most of group A's

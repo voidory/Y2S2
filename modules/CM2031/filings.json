@@ -116,6 +116,7 @@
 {"id": "pdc-wet", "ref": "T6A p5", "note": "PDC in DMF: via the aldehyde to the acid", "reagentClass": "oxidant", "source": null, "sink": null},
 {"id": "pinnick", "ref": "T6A p10", "note": "Chlorite O⁻ attacks the protonated aldehyde C, then fragmentation; the alkene scavenges HOCl (was filed outside the grid)", "reagentClass": "oxidant", "source": "n", "sink": "CO"},
 {"id": "pka-ladder", "ref": "Q1 p9-11", "note": "Acid–base equilibria and pKa", "reagentClass": "base", "source": "n", "sink": "H"},
+{"id": "radical-chlorination", "ref": "Q8 p18", "note": "Chain: homolysis, H abstraction, Cl abstraction", "reagentClass": "radical", "source": null, "sink": null},
 {"id": "radical-stability", "ref": "Q8 p7-10", "note": "3° > 2° > 1° > methyl; resonance; EDG and EWG effects", "reagentClass": "other", "source": null, "sink": null},
 {"id": "raney-ni", "ref": "Q7 p13; QP p3", "note": "H2, Raney Ni removes the thioacetal to CH2 (class was \"other\")", "reagentClass": "h2metal", "source": null, "sink": null},
 {"id": "reductive-amination", "ref": "Q3 p14", "note": "Imine from the amine, then NaBH4", "reagentClass": "hydride", "source": "n", "sink": "CO"},

@@ -3708,6 +3708,26 @@
   ]
  },
  {
+  "id": "radical-chlorination",
+  "name": "Radical chlorination of an alkane",
+  "topic": "Qiao L8",
+  "family": "Radical",
+  "skill": "org.radical",
+  "reagent": "Cl2, hν (light)",
+  "change": "R–H → R–Cl (+ HCl)",
+  "rule": "Radical chain: light splits Cl2 (initiation); Cl• takes H from the alkane and the alkyl radical takes Cl from Cl2, making Cl• again (propagation); two radicals combine (termination).",
+  "ex": "C>>CCl",
+  "exReagent": "Cl2, hν",
+  "seen": [],
+  "taught": "Qiao L8 p18",
+  "reactants": [
+   "C"
+  ],
+  "products": [
+   "CCl"
+  ]
+ },
+ {
   "id": "acetal-protection",
   "name": "Acetal protection",
   "topic": "Qiao L9",

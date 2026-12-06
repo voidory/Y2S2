@@ -1164,6 +1164,13 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Example** (O2, initiator; H3O+): `CC(C)c1ccccc1>>Oc1ccccc1.CC(C)=O`
 - **Seen:** final AY21/22 1(l)S–T
 
+### Radical chlorination of an alkane — Cl2, hν (light)
+`radical-chlorination` · skill `org.radical`
+- **Change:** R–H → R–Cl (+ HCl)
+- **Rule:** Radical chain: light splits Cl2 (initiation); Cl• takes H from the alkane and the alkyl radical takes Cl from Cl2, making Cl• again (propagation); two radicals combine (termination).
+- **Taught:** Qiao L8 p18
+- **Example** (Cl2, hν): `C>>CCl`
+
 ## Qiao L9
 
 ### Acetal protection — Ethylene glycol, TsOH (remove water); later H3O+

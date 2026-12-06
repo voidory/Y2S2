@@ -5482,5 +5482,535 @@
    "CS(C)=O"
   ],
   "endSay": "Sulfoxonium (soft) → 1,4 → cyclopropane; sulfonium (hard) → 1,2 → epoxide."
+ },
+ {
+  "id": "radical-chlorination-mech",
+  "entry": "radical-chlorination",
+  "source": "Qiao L8 p18 (chlorination of methane: initiation, Cl–Cl homolysis by light; propagation, H abstraction by Cl• and Cl abstraction by CH3•; termination, two radicals combine)",
+  "basis": "notes",
+  "labels": {
+   "3": "CH<sub>3</sub>"
+  },
+  "note": "All arrows are the notes' own fishhooks (one electron each). Termination (any two radicals combining) is not drawn as a step: it ends a chain rather than making the product.",
+  "steps": [
+   {
+    "label": "initiation",
+    "say": "Light splits Cl–Cl evenly: one electron to each Cl (homolysis), two Cl•.",
+    "smiles": "[Cl:1][Cl:2]",
+    "arrows": [
+     "~1-2>1",
+     "~1-2>2"
+    ],
+    "leaves": [
+     "[Cl:2]"
+    ]
+   },
+   {
+    "label": "H abstraction",
+    "say": "Cl• takes an H from methane: one electron from the C–H bond pairs with Cl's, the other stays on C. HCl and CH3•.",
+    "smiles": "[Cl:1].[H:4][CH3:3]",
+    "joins": [
+     "[H:4][CH3:3]"
+    ],
+    "place": [
+     {
+      "atom": 4,
+      "at": 1,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "~rad:1>1-4",
+     "~4-3>4-1",
+     "~4-3>3"
+    ],
+    "leaves": [
+     "[Cl:1][H:4]"
+    ]
+   },
+   {
+    "label": "Cl abstraction",
+    "say": "CH3• takes a Cl from Cl2, making CH3Cl and a new Cl•, which carries the chain on.",
+    "smiles": "[CH3:3].[Cl:5][Cl:6]",
+    "joins": [
+     "[Cl:5][Cl:6]"
+    ],
+    "place": [
+     {
+      "atom": 5,
+      "at": 3,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "~rad:3>3-5",
+     "~5-6>5-3",
+     "~5-6>6"
+    ]
+   }
+  ],
+  "end": [
+   "CCl",
+   "[Cl]"
+  ],
+  "endSay": "Two propagation steps repeat: each uses one radical and makes another. Termination: X• + •Y → X–Y (X, Y = Cl or CH3)."
+ },
+ {
+  "id": "tin-hydride-mech",
+  "entry": "tin-hydride",
+  "case": "notes",
+  "title": "Notes example, Qiao L8 p19: iodocyclohexane with Bu3SnH and AIBN",
+  "source": "Qiao L8 p19 (reduction of an alkyl iodide by HSnBu3: AIBN homolysis and H abstraction from HSnBu3 (initiation); I abstraction by Bu3Sn• and H abstraction by the cyclohexyl radical (propagation))",
+  "basis": "notes",
+  "note": "All arrows are the notes' own fishhooks. Bu is drawn as a label. The second AIBN radical starts another chain and is set aside.",
+  "labels": {
+   "51": "Bu",
+   "52": "Bu",
+   "53": "Bu",
+   "61": "Bu",
+   "62": "Bu",
+   "63": "Bu",
+   "71": "Bu",
+   "72": "Bu",
+   "73": "Bu"
+  },
+  "steps": [
+   {
+    "label": "initiation",
+    "say": "On heating, AIBN's two C–N bonds break evenly (homolysis); the electrons from N pair up to make N≡N. N2 leaves, two cyano-isopropyl radicals.",
+    "smiles": "N#C[C:1](C)(C)[N:2]=[N:3][C:4](C)(C)C#N",
+    "arrows": [
+     "~1-2>1",
+     "~1-2>2-3",
+     "~4-3>4",
+     "~4-3>3-2"
+    ],
+    "leaves": [
+     "[N:2]#[N:3]",
+     "N#C[C:4](C)C"
+    ]
+   },
+   {
+    "label": "initiation: H abstraction",
+    "say": "The radical takes H from Bu3Sn–H: Bu3Sn•, the chain carrier.",
+    "smiles": "N#C[C:1](C)C.[H:5][Sn:6]([*:51])([*:52])[*:53]",
+    "joins": [
+     "[H:5][Sn:6]([*:51])([*:52])[*:53]"
+    ],
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 5,
+      "at": 1,
+      "dist": 1.9
+     }
+    ],
+    "arrows": [
+     "~rad:1>1-5",
+     "~5-6>5-1",
+     "~5-6>6"
+    ],
+    "leaves": [
+     "N#C[C:1](C)(C)[H:5]"
+    ]
+   },
+   {
+    "label": "I abstraction",
+    "say": "Bu3Sn• takes I from iodocyclohexane (Sn–I is strong): the cyclohexyl radical.",
+    "smiles": "[Sn:6]([*:51])([*:52])[*:53].[I:7][CH:8]1CCCCC1",
+    "joins": [
+     "[I:7][CH:8]1CCCCC1"
+    ],
+    "place": [
+     {
+      "atom": 7,
+      "at": 6,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "~rad:6>6-7",
+     "~7-8>7-6",
+     "~7-8>8"
+    ],
+    "leaves": [
+     "[I:7][Sn:6]([*:51])([*:52])[*:53]"
+    ]
+   },
+   {
+    "label": "H abstraction",
+    "say": "The cyclohexyl radical takes H from another Bu3Sn–H: cyclohexane, and Bu3Sn• again.",
+    "smiles": "[CH:8]1CCCCC1.[H:9][Sn:10]([*:61])([*:62])[*:63]",
+    "joins": [
+     "[H:9][Sn:10]([*:61])([*:62])[*:63]"
+    ],
+    "place": [
+     {
+      "atom": 9,
+      "at": 8,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "~rad:8>8-9",
+     "~9-10>9-8",
+     "~9-10>10"
+    ],
+    "leaves": [
+     "[Sn:10]([*:61])([*:62])[*:63]"
+    ]
+   }
+  ],
+  "end": [
+   "C1CCCCC1"
+  ],
+  "endSay": "R–I → R–H. Bu3Sn• (set aside here) takes I from the next R–I: steps 3 and 4 are the chain."
+ },
+ {
+  "id": "giese-mech",
+  "entry": "giese",
+  "case": "notes",
+  "title": "Notes example, Qiao L8 p26: iodocyclohexane with ethyl acrylate, Bu3SnH and AIBN",
+  "source": "Qiao L8 p26 (propagation: I abstraction by Bu3Sn•; the electron-rich cyclohexyl radical adds to the electron-poor alkene; the new radical takes H from HSnBu3)",
+  "basis": "notes",
+  "note": "All arrows are the notes' own fishhooks. Initiation (AIBN, then H abstraction from HSnBu3) is the same as for the Bu3SnH reduction and starts the drawing at Bu3Sn•. Bu is drawn as a label.",
+  "labels": {
+   "51": "Bu",
+   "52": "Bu",
+   "53": "Bu",
+   "61": "Bu",
+   "62": "Bu",
+   "63": "Bu",
+   "71": "Bu",
+   "72": "Bu",
+   "73": "Bu"
+  },
+  "steps": [
+   {
+    "label": "I abstraction",
+    "say": "Bu3Sn• takes I from iodocyclohexane: the cyclohexyl radical.",
+    "smiles": "[Sn:6]([*:51])([*:52])[*:53].[I:7][CH:8]1CCCCC1",
+    "place": [
+     {
+      "atom": 7,
+      "at": 6,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "~rad:6>6-7",
+     "~7-8>7-6",
+     "~7-8>8"
+    ],
+    "leaves": [
+     "[I:7][Sn:6]([*:51])([*:52])[*:53]"
+    ]
+   },
+   {
+    "label": "addition",
+    "say": "The electron-rich radical adds to the CH2 end of the electron-poor alkene; one π electron pairs with it, the other goes to the carbon next to CO2Et.",
+    "smiles": "[CH:8]1CCCCC1.[CH2:10]=[CH:11]C(=O)OCC",
+    "joins": [
+     "[CH2:10]=[CH:11]C(=O)OCC"
+    ],
+    "place": [
+     {
+      "atom": 10,
+      "at": 8,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "~rad:8>8-10",
+     "~10-11>10-8",
+     "~10-11>11"
+    ]
+   },
+   {
+    "label": "H abstraction",
+    "say": "The radical next to the ester takes H from Bu3Sn–H: the product and Bu3Sn• again.",
+    "smiles": "C1CCCC[CH:8]1[CH2:10][CH:11]C(=O)OCC.[H:12][Sn:13]([*:61])([*:62])[*:63]",
+    "joins": [
+     "[H:12][Sn:13]([*:61])([*:62])[*:63]"
+    ],
+    "place": [
+     {
+      "atom": 12,
+      "at": 11,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "~rad:11>11-12",
+     "~12-13>12-11",
+     "~12-13>13"
+    ],
+    "leaves": [
+     "[Sn:13]([*:61])([*:62])[*:63]"
+    ]
+   }
+  ],
+  "end": [
+   "CCOC(=O)CCC1CCCCC1"
+  ],
+  "endSay": "A C–C bond from R–I and an electron-poor alkene. It works because the alkyl radical adds to the alkene faster than it takes H from Bu3SnH."
+ },
+ {
+  "id": "radical-cyclisation",
+  "entry": "tin-hydride",
+  "case": "notes",
+  "title": "Notes example, Qiao L8 p31: 5-exo radical cyclisation with Bu3SnH",
+  "source": "Qiao L8 p31 (intramolecular addition: Br abstraction by Bu3Sn•, the primary radical adds to the ring alkene making a five-membered ring, H abstraction from HSnBu3)",
+  "basis": "notes",
+  "note": "The steps and their order are the notes'; they draw the radicals, and the fishhooks here follow their p26 style. Bu is drawn as a label. The radical closes the five-membered ring (5 and 6-membered rings are favoured).",
+  "labels": {
+   "51": "Bu",
+   "52": "Bu",
+   "53": "Bu",
+   "61": "Bu",
+   "62": "Bu",
+   "63": "Bu",
+   "71": "Bu",
+   "72": "Bu",
+   "73": "Bu"
+  },
+  "steps": [
+   {
+    "label": "Br abstraction",
+    "say": "Bu3Sn• takes Br: a primary radical at the end of the chain.",
+    "smiles": "[Sn:6]([*:51])([*:52])[*:53].[Br:10][CH2:1][CH2:2][CH2:3][CH:4]1[CH:15]=[CH:16]CCC1",
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 6,
+      "at": 10,
+      "dist": 2.6
+     }
+    ],
+    "arrows": [
+     "~rad:6>6-10",
+     "~10-1>10-6",
+     "~10-1>1"
+    ],
+    "leaves": [
+     "[Br:10][Sn:6]([*:51])([*:52])[*:53]"
+    ]
+   },
+   {
+    "label": "5-exo addition",
+    "say": "The radical adds to the near alkene carbon: a five-membered ring, the radical now on the ring carbon.",
+    "smiles": "[CH2:1][CH2:2][CH2:3][CH:4]1[CH:15]=[CH:16]CCC1",
+    "template": "[CH2:1]1[CH2:2][CH2:3][CH:4]2[CH:15]1[CH:16]CCC2",
+    "arrows": [
+     "~rad:1>1-15",
+     "~15-16>15-1",
+     "~15-16>16"
+    ]
+   },
+   {
+    "label": "H abstraction",
+    "say": "The ring radical takes H from Bu3Sn–H: the bicyclic product and Bu3Sn•.",
+    "smiles": "[CH2:1]1[CH2:2][CH2:3][CH:4]2[CH:15]1[CH:16]CCC2.[H:12][Sn:13]([*:61])([*:62])[*:63]",
+    "joins": [
+     "[H:12][Sn:13]([*:61])([*:62])[*:63]"
+    ],
+    "place": [
+     {
+      "atom": 12,
+      "at": 16,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "~rad:16>16-12",
+     "~12-13>12-16",
+     "~12-13>13"
+    ],
+    "leaves": [
+     "[Sn:13]([*:61])([*:62])[*:63]"
+    ]
+   }
+  ],
+  "end": [
+   "C1CCC2CCCC2C1"
+  ],
+  "endSay": "Br → a new ring. 5- and 6-membered rings close faster than the radical can take H from Bu3SnH."
+ },
+ {
+  "id": "cumene-autoxidation",
+  "entry": "cumene-process",
+  "case": "notes",
+  "title": "Notes example, Qiao L8 pp21–22: cumene to cumene hydroperoxide",
+  "source": "Qiao L8 p21 (initiation: benzoyl peroxide O–O homolysis) and p22 (PhCO2• takes the benzylic H; the cumyl radical combines with O2, a stable biradical; the peroxyl radical takes H from the next cumene: CHP)",
+  "basis": "notes",
+  "note": "All arrows are the notes' own fishhooks. O2 is drawn as the biradical •O–O•, as in the notes. Step 1 of the notes (cumene from benzene and propene, an electrophilic substitution) and the acid rearrangement are separate mechanisms.",
+  "steps": [
+   {
+    "label": "initiation",
+    "say": "Heat splits the weak O–O bond of benzoyl peroxide evenly: two PhCO2•.",
+    "smiles": "O=C(c1ccccc1)[O:1][O:2]C(=O)c1ccccc1",
+    "arrows": [
+     "~1-2>1",
+     "~1-2>2"
+    ],
+    "leaves": [
+     "[O:2]C(=O)c1ccccc1"
+    ]
+   },
+   {
+    "label": "H abstraction",
+    "say": "PhCO2• takes the benzylic H of cumene: the cumyl radical, stabilised by the ring.",
+    "smiles": "O=C(c1ccccc1)[O:1].C[C:3]([H:4])(C)c1ccccc1",
+    "joins": [
+     "C[C:3]([H:4])(C)c1ccccc1"
+    ],
+    "place": [
+     {
+      "atom": 4,
+      "at": 1,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "~rad:1>1-4",
+     "~4-3>4-1",
+     "~4-3>3"
+    ],
+    "leaves": [
+     "O=C(c1ccccc1)[O:1][H:4]"
+    ]
+   },
+   {
+    "label": "recombination",
+    "say": "The cumyl radical combines with one radical end of O2: a peroxyl radical.",
+    "smiles": "C[C:3](C)c1ccccc1.[O:5][O:6]",
+    "joins": [
+     "[O:5][O:6]"
+    ],
+    "place": [
+     {
+      "atom": 5,
+      "at": 3,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "~rad:3>3-5",
+     "~rad:5>5-3"
+    ]
+   },
+   {
+    "label": "H abstraction",
+    "say": "The peroxyl radical takes the benzylic H of the next cumene: CHP and a new cumyl radical, which carries the chain.",
+    "smiles": "C[C:3](C)([O:5][O:6])c1ccccc1.C[C:7]([H:8])(C)c1ccccc1",
+    "joins": [
+     "C[C:7]([H:8])(C)c1ccccc1"
+    ],
+    "place": [
+     {
+      "atom": 8,
+      "at": 6,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "~rad:6>6-8",
+     "~8-7>8-6",
+     "~8-7>7"
+    ]
+   }
+  ],
+  "end": [
+   "CC(C)(OO)c1ccccc1",
+   "C[C](C)c1ccccc1"
+  ],
+  "endSay": "Cumene hydroperoxide (CHP); steps 3 and 4 repeat. Acid then rearranges CHP to phenol and acetone."
+ },
+ {
+  "id": "chp-rearrangement",
+  "entry": "cumene-process",
+  "source": "Qiao L8 p22 (CHP to phenol: protonate, phenyl migrates to O as water leaves, the oxocarbenium ion takes water, the hemiketal falls apart to acetone and phenol)",
+  "basis": "notes",
+  "note": "The arrows are the notes' own (curved, two-electron: this half is ionic). The notes draw the cation as Me2C⁺–OPh ↔ Me2C=O⁺Ph; it is drawn here in the first form. The proton lost from the added water (step 4) and the phenoxide's protonation (step 6) are Claude's.",
+  "steps": [
+   {
+    "label": "protonate",
+    "say": "The terminal O of the O–OH takes H⁺.",
+    "smiles": "C[C:1](C)([O:2][O:3][H:4])[c:10]1ccccc1.[H+:5]",
+    "place": [
+     {
+      "atom": 5,
+      "at": 3,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:3>5"
+    ]
+   },
+   {
+    "label": "Ph migrates",
+    "say": "Phenyl moves from C to O as water leaves (the O–O bond breaks): a cation on C, stabilised by the O.",
+    "smiles": "C[C:1](C)([O:2][O+:3]([H:4])[H:5])[c:10]1ccccc1",
+    "arrows": [
+     "1-10>10-2",
+     "2-3>3"
+    ]
+   },
+   {
+    "label": "water adds",
+    "say": "Water attacks the cation.",
+    "smiles": "C[C+:1](C)[O:2][c:10]1ccccc1.[H:4][O:3][H:5]",
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 3,
+      "at": 1,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:3>1"
+    ]
+   },
+   {
+    "label": "lose H⁺",
+    "say": "The added water loses a proton: the hemiketal.",
+    "smiles": "C[C:1](C)([O:2][c:10]1ccccc1)[O+:3]([H:4])[H:5]",
+    "arrows": [
+     "5-3>3"
+    ]
+   },
+   {
+    "label": "collapse",
+    "say": "The O–H electrons form C=O and the C–OPh bond breaks: acetone and phenoxide.",
+    "smiles": "C[C:1](C)([O:2][c:10]1ccccc1)[O:3][H:4].[H+:5]",
+    "arrows": [
+     "4-3>3-1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "protonate",
+    "say": "Phenoxide takes a proton: phenol.",
+    "smiles": "C[C:1](C)=[O:3].[O-:2][c:10]1ccccc1.[H+:5].[H+:4]",
+    "place": [
+     {
+      "atom": 5,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>5"
+    ]
+   }
+  ],
+  "end": [
+   "Oc1ccccc1",
+   "CC(C)=O",
+   "[H+]"
+  ],
+  "endSay": "Cumene + O2 → phenol + acetone: the industrial route to both. The acid is regenerated."
  }
 ]

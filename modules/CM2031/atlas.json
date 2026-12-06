@@ -8660,7 +8660,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q9",
-   "marks": 3.14,
+   "marks": 2.75,
    "from": [
     "alkylhalide"
    ],
@@ -8683,7 +8683,9 @@
    "motifsMatched": [],
    "items": [
     "lx-tin-hydride-p",
-    "lx-tin-hydride-r"
+    "lx-tin-hydride-r",
+    "mx-tin-hydride-mech",
+    "mx-radical-cyclisation"
    ],
    "ex": "BrC1CCCCC1>>C1CCCCC1",
    "exReagent": "Bu3SnH, AIBN",
@@ -8716,7 +8718,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q9",
-   "marks": 3.14,
+   "marks": 2.75,
    "from": [
     "alkylhalide"
    ],
@@ -8743,7 +8745,8 @@
    ],
    "items": [
     "lx-giese-p",
-    "lx-giese-r"
+    "lx-giese-r",
+    "mx-giese-mech"
    ],
    "ex": "BrC1CCCCC1.C=CC#N>>N#CCCC1CCCCC1",
    "exReagent": "Bu3SnH, AIBN",
@@ -8783,7 +8786,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q9",
-   "marks": 3.14,
+   "marks": 2.75,
    "from": [],
    "to": [],
    "fromPartner": [],
@@ -8831,7 +8834,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q9",
-   "marks": 3.14,
+   "marks": 2.75,
    "from": [
     "alkene"
    ],
@@ -8885,7 +8888,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q9",
-   "marks": 3.14,
+   "marks": 2.75,
    "from": [
     "ch"
    ],
@@ -8942,7 +8945,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q9",
-   "marks": 3.14,
+   "marks": 2.75,
    "from": [
     "alkene"
    ],
@@ -9000,7 +9003,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/Q9",
-   "marks": 3.14,
+   "marks": 2.75,
    "from": [
     "arene"
    ],
@@ -9023,7 +9026,9 @@
    "motifsMatched": [],
    "items": [
     "lx-cumene-process-p",
-    "lx-cumene-process-r"
+    "lx-cumene-process-r",
+    "mx-cumene-autoxidation",
+    "mx-chp-rearrangement"
    ],
    "ex": "CC(C)c1ccccc1>>Oc1ccccc1.CC(C)=O",
    "exReagent": "O2, initiator; H3O+",
@@ -9048,6 +9053,64 @@
    ],
    "provisional": [],
    "notesRef": "Q8 p21-22",
+   "filingBasis": "notes"
+  },
+  {
+   "id": "radical-chlorination",
+   "name": "Radical chlorination of an alkane",
+   "family": "Radical",
+   "fam": "rad",
+   "skill": "org.radical",
+   "cat": "out",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/Q9",
+   "marks": 2.75,
+   "from": [
+    "ch"
+   ],
+   "to": [
+    "alkylhalide"
+   ],
+   "fromPartner": [],
+   "dOx": 1,
+   "cc": false,
+   "ccBroken": false,
+   "source": null,
+   "sink": null,
+   "sink2": null,
+   "ssNote": "Chain: homolysis, H abstraction, Cl abstraction",
+   "ssBasis": "notes: Q8 p18",
+   "reagentClass": "radical",
+   "reagentRule": "'hν' in exReagent",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [
+    "lx-radical-chlorination-p",
+    "lx-radical-chlorination-r",
+    "mx-radical-chlorination-mech"
+   ],
+   "ex": "C>>CCl",
+   "exReagent": "Cl2, hν",
+   "reactants": [
+    "C"
+   ],
+   "products": [
+    "CCl"
+   ],
+   "substrate": "C",
+   "partners": [],
+   "mainProduct": "CCl",
+   "oxShift": 1,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Radicals), not filed in round 2",
+    "from: nothing lost from the substrate; a C–H bond reacts, so C–H"
+   ],
+   "provisional": [],
+   "notesRef": "Q8 p18",
    "filingBasis": "notes"
   },
   {
