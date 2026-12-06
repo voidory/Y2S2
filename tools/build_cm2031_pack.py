@@ -14,11 +14,14 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from molsvg import mol_svg  # noqa: E402
+import mechsvg  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEX = json.loads((ROOT / "modules" / "CM2031" / "lexicon.json").read_text())
 AUDIT = list(csv.DictReader((ROOT / "modules" / "CM2031" / "audit.csv").open()))
 OUT = ROOT / "app" / "content" / "cm2031.json"
+MECH = json.loads((ROOT / "modules" / "CM2031" / "mechanisms.json").read_text())
+MECH_BASIS = {"key": "a lecturer's key", "notes": "the lecture notes", "claude": "Claude-written, not from the course"}
 
 # id, skill, name, two-line short label (| breaks the line), scope
 CHUNKS = [
@@ -188,6 +191,29 @@ def main():
                 molecules[smi] = ""
         return smi
 
+    mech_of = {}
+    lex_ids = {e["id"]: e for e in LEX}
+    from rdkit import Chem
+    for M in MECH:
+        bad = mechsvg.check(M)
+        e = lex_ids.get(M["entry"])
+        if e is None:
+            bad.append(f"mechanism {M['id']}: no lexicon entry {M['entry']}")
+        elif e.get("products"):
+            ends = {Chem.MolToSmiles(Chem.MolFromSmiles(x)) for x in M["end"]}
+            if e["products"][0] not in ends:
+                bad.append(f"mechanism {M['id']}: end {sorted(ends)} lacks the entry's product {e['products'][0]} (stereo included)")
+        if M.get("basis") not in MECH_BASIS or not M.get("source"):
+            bad.append(f"mechanism {M['id']}: needs a source and a basis in {sorted(MECH_BASIS)}")
+        if bad:
+            problems.extend(bad)
+            continue
+        basis = f"Arrows from {chem(M['source'])} ({MECH_BASIS[M['basis']]}); every step checked by RDKit: the arrows turn each structure into the next."
+        if M.get("note"):
+            basis += " " + chem(M["note"])
+        mech_of[M["entry"]] = {"steps": [{**st, "say": chem(st["say"]), **({"label": chem(st["label"])} if st.get("label") else {})} for st in mechsvg.render(M)],
+                               "end": [draw(x) for x in M["end"]], "endSay": chem(M.get("endSay", "")), "basis": basis}
+
     for e in LEX:
         if e["skill"] not in chunk_of:
             problems.append(f"{e['id']}: skill {e['skill']} has no chunk")
@@ -206,6 +232,8 @@ def main():
             "beyond": [{**b, "says": chem(b["says"])} for b in e.get("beyond", [])],
             "text": " ".join([e["name"], e["reagent"], e["change"], e["rule"], e.get("exReagent", ""), e["family"]]).lower(),
         }
+        if e["id"] in mech_of:
+            entry["mech"] = mech_of[e["id"]]
         entry = {k: v for k, v in entry.items() if v not in ("", [], None)}
         lexicon.append(entry)
         base = {"chunk": key, "type": "self", "marks": 1, "entry": e["id"], "author": "claude",

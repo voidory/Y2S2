@@ -1,0 +1,650 @@
+[
+ {
+  "id": "sn2-inversion",
+  "entry": "sn2-inversion",
+  "source": "Ito Topic 1 answer p6 (I⁻ + CH3Br), applied to the lexicon example",
+  "basis": "notes",
+  "note": "The notes draw the two arrows on CH3Br; the same two arrows are drawn here on (S)-2-bromobutane so the inversion shows.",
+  "steps": [
+   {
+    "say": "A lone pair on the end N of azide attacks the carbon from the side opposite Br (backside); as the C–N bond forms, the C–Br bond breaks and Br leaves as bromide. One step.",
+    "smiles": "[CH3:1][CH2:2][C@H:3]([CH3:4])[Br:5].[N-:6]=[N+:7]=[N-:8]",
+    "place": [
+     {
+      "atom": 6,
+      "at": 3,
+      "away": 5,
+      "dist": 2.2
+     }
+    ],
+    "arrows": [
+     "lp:6>3",
+     "3-5>5"
+    ]
+   }
+  ],
+  "end": [
+   "CC[C@@H](C)N=[N+]=[N-]",
+   "[Br-]"
+  ],
+  "endSay": "The other three groups flip over like an umbrella: the carbon inverts, (S) to (R)."
+ },
+ {
+  "id": "robinson",
+  "entry": "robinson",
+  "source": "Final AY21/22 key, Q5 (cyclohexanone + MVK, NaOEt/EtOH); dehydration as two steps (E1cB) following Qiao L5 p12",
+  "basis": "key",
+  "note": "The key draws the dehydration as one picture (base takes the H while OH leaves); the notes (L5 p12) draw it as E1cB in two steps, so it is drawn that way here. Na+ is left out.",
+  "steps": [
+   {
+    "label": "Michael",
+    "say": "Ethoxide removes an α-H; the C=O electrons move onto O. This gives the enolate.",
+    "smiles": "[O:2]=[C:1]1[CH:3]([H:20])[CH2:4][CH2:5][CH2:6][CH2:7]1.[CH3:32][CH2:31][O-:30]",
+    "place": [
+     {
+      "atom": 30,
+      "at": 20,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:30>20",
+     "20-3>3-1",
+     "1-2>2"
+    ],
+    "leaves": [
+     "[CH3:32][CH2:31][O:30][H:20]"
+    ]
+   },
+   {
+    "label": "Michael",
+    "say": "1,4-addition: the enolate carbon attacks the β-carbon of MVK; the C=C and then the C=O electrons move along to O.",
+    "smiles": "[O-:2][C:1]1=[CH:3][CH2:4][CH2:5][CH2:6][CH2:7]1.[CH2:8]=[CH:9][C:10](=[O:11])[CH3:12]",
+    "joins": [
+     "[CH2:8]=[CH:9][C:10](=[O:11])[CH3:12]"
+    ],
+    "place": [
+     {
+      "atom": 8,
+      "at": 3,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:2>2-1",
+     "1-3>3-8",
+     "8-9>9-10",
+     "10-11>11"
+    ]
+   },
+   {
+    "label": "proton transfer",
+    "say": "The new enolate takes a proton from EtOH at carbon, giving the 1,5-diketone.",
+    "smiles": "[O:2]=[C:1]1[CH:3]([CH2:8][CH:9]=[C:10]([O-:11])[CH3:12])[CH2:4][CH2:5][CH2:6][CH2:7]1.[H:20][O:30][CH2:31][CH3:32]",
+    "joins": [
+     "[H:20][O:30][CH2:31][CH3:32]"
+    ],
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 20,
+      "at": 9,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:11>11-10",
+     "10-9>9-20",
+     "20-30>30"
+    ]
+   },
+   {
+    "label": "proton transfer",
+    "say": "Ethoxide removes an H from the methyl group, making the enolate that can close a six-membered ring.",
+    "smiles": "[O:2]=[C:1]1[CH:3]([CH2:8][CH2:9][C:10](=[O:11])[CH2:12][H:21])[CH2:4][CH2:5][CH2:6][CH2:7]1.[O-:30][CH2:31][CH3:32]",
+    "place": [
+     {
+      "atom": 30,
+      "at": 21,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:30>21",
+     "21-12>12-10",
+     "10-11>11"
+    ],
+    "leaves": [
+     "[H:21][O:30][CH2:31][CH3:32]"
+    ]
+   },
+   {
+    "label": "aldol",
+    "say": "Ring-closing aldol: the enolate carbon attacks the ring C=O; its electrons move onto O.",
+    "smiles": "[O:2]=[C:1]1[CH:3]([CH2:8][CH2:9][C:10]([O-:11])=[CH2:12])[CH2:4][CH2:5][CH2:6][CH2:7]1",
+    "like": 6,
+    "arrows": [
+     "lp:11>11-10",
+     "10-12>12-1",
+     "1-2>2"
+    ],
+    "swing": [
+     {
+      "atoms": [
+       9,
+       10,
+       11,
+       12
+      ],
+      "about": 8,
+      "deg": 28
+     },
+     {
+      "atoms": [
+       2
+      ],
+      "about": 1,
+      "deg": 40
+     }
+    ]
+   },
+   {
+    "label": "aldol",
+    "say": "The alkoxide takes a proton from EtOH: the β-hydroxy ketone (the aldol).",
+    "smiles": "[O-:2][C:1]12[CH:3]([CH2:8][CH2:9][C:10](=[O:11])[CH2:12]1)[CH2:4][CH2:5][CH2:6][CH2:7]2.[H:22][O:30][CH2:31][CH3:32]",
+    "joins": [
+     "[H:22][O:30][CH2:31][CH3:32]"
+    ],
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 22,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>22",
+     "22-30>30"
+    ]
+   },
+   {
+    "label": "dehydration (E1cB)",
+    "say": "Ethoxide removes the α-H between the C=O and the C–OH, giving an enolate again.",
+    "smiles": "[H:22][O:2][C:1]12[CH:3]([CH2:8][CH2:9][C:10](=[O:11])[CH:12]1[H:23])[CH2:4][CH2:5][CH2:6][CH2:7]2.[O-:30][CH2:31][CH3:32]",
+    "place": [
+     {
+      "atom": 30,
+      "at": 23,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:30>23",
+     "23-12>12-10",
+     "10-11>11"
+    ],
+    "leaves": [
+     "[H:23][O:30][CH2:31][CH3:32]"
+    ]
+   },
+   {
+    "label": "dehydration (E1cB)",
+    "say": "The enolate re-forms C=O and pushes out hydroxide: the conjugated enone.",
+    "smiles": "[H:22][O:2][C:1]12[CH:3]([CH2:8][CH2:9][C:10]([O-:11])=[CH:12]1)[CH2:4][CH2:5][CH2:6][CH2:7]2",
+    "arrows": [
+     "lp:11>11-10",
+     "10-12>12-1",
+     "1-2>2"
+    ]
+   }
+  ],
+  "end": [
+   "O=C1CCC2CCCCC2=C1",
+   "[OH-]"
+  ],
+  "endSay": "Michael addition, then intramolecular aldol condensation: a new six-membered ring with the C=C conjugated to the C=O."
+ },
+ {
+  "id": "mitsunobu",
+  "entry": "mitsunobu",
+  "source": "Ito Topic 1 answer p33 (mechanism of the Mitsunobu reaction, steps 1–3)",
+  "basis": "notes",
+  "note": "The final AY23/24 key gives only the alkoxyphosphonium intermediate, so the arrows follow the notes. The notes' R, R′ are drawn here as the lexicon example, (S)-butan-2-ol and benzoic acid.",
+  "steps": [
+   {
+    "label": "activation",
+    "say": "PPh3 attacks N of DEAD; the N=N electrons move onto the other N (a betaine).",
+    "smiles": "CCOC(=O)[N:21]=[N:22]C(=O)OCC.[P:30](c1ccccc1)(c1ccccc1)c1ccccc1",
+    "place": [
+     {
+      "atom": 30,
+      "at": 21,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:30>21",
+     "21-22>22"
+    ]
+   },
+   {
+    "label": "activation",
+    "say": "The N anion takes the acid's proton, giving the carboxylate (the nucleophile for later).",
+    "smiles": "CCOC(=O)[N:21]([P+:30](c1ccccc1)(c1ccccc1)c1ccccc1)[N-:22]C(=O)OCC.[H:40][O:41]C(=O)c1ccccc1",
+    "joins": [
+     "[H:40][O:41]C(=O)c1ccccc1"
+    ],
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 40,
+      "at": 22,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:22>40",
+     "40-41>41"
+    ],
+    "leaves": [
+     "[O-:41]C(=O)c1ccccc1"
+    ]
+   },
+   {
+    "label": "alcohol activation",
+    "say": "The alcohol O attacks P+; the P–N bond breaks onto N.",
+    "smiles": "CCOC(=O)[N:21]([P+:30](c1ccccc1)(c1ccccc1)c1ccccc1)[NH:22]C(=O)OCC.[CH3:11][C@H:10]([O:12][H:13])[CH2:14][CH3:15]",
+    "joins": [
+     "[CH3:11][C@H:10]([O:12][H:13])[CH2:14][CH3:15]"
+    ],
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 12,
+      "at": 30,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:12>30",
+     "30-21>21"
+    ]
+   },
+   {
+    "label": "alcohol activation",
+    "say": "The N anion takes the proton from O+, leaving the alkoxyphosphonium ion: OH has become a good leaving group (O–PPh3+).",
+    "smiles": "CCOC(=O)[N-:21][NH:22]C(=O)OCC.[CH3:11][C@H:10]([O+:12]([H:13])[P+:30](c1ccccc1)(c1ccccc1)c1ccccc1)[CH2:14][CH3:15]",
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 21,
+      "at": 13,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:21>13",
+     "13-12>12"
+    ],
+    "leaves": [
+     "CCOC(=O)N([H:13])[NH]C(=O)OCC"
+    ]
+   },
+   {
+    "label": "SN2",
+    "say": "The carboxylate attacks the carbon from the back; Ph3P=O leaves. The carbon inverts.",
+    "smiles": "[CH3:11][C@H:10]([O:12][P+:30](c1ccccc1)(c1ccccc1)c1ccccc1)[CH2:14][CH3:15].[O-:41]C(=O)c1ccccc1",
+    "joins": [
+     "[O-:41]C(=O)c1ccccc1"
+    ],
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 41,
+      "at": 10,
+      "away": 12,
+      "dist": 2.2
+     }
+    ],
+    "arrows": [
+     "lp:41>10",
+     "10-12>12"
+    ]
+   }
+  ],
+  "end": [
+   "C[C@H](OC(=O)c1ccccc1)CC",
+   "O=P(c1ccccc1)(c1ccccc1)c1ccccc1"
+  ],
+  "endSay": "Ester with inversion; the strong P=O bond pays for it. Byproducts: Ph3P=O and the reduced hydrazine (EtO2C–NH–NH–CO2Et)."
+ },
+ {
+  "id": "snar",
+  "entry": "snar",
+  "source": "Ito Topic 3 answer pp18–20 (addition–elimination, the Meisenheimer complex and its resonance onto NO2)",
+  "basis": "notes",
+  "note": "The notes show the Meisenheimer complex as resonance forms rather than arrows; here the arrows push the charge straight onto the para NO2 group, which is the form the keys mark (CA1 AY21/22 2(2)).",
+  "steps": [
+   {
+    "label": "addition",
+    "say": "Methoxide adds to the carbon bearing Cl; the ring electrons move round onto the para NO2 group (the Meisenheimer complex). Ring aromaticity is lost; this step is slow.",
+    "smiles": "[Cl:7][C:1]1=[C:2]([N+](=O)[O-])[CH:3]=[C:4]([N+:30](=[O:31])[O-:32])[CH:5]=[CH:6]1.[CH3:21][O-:20]",
+    "place": [
+     {
+      "atom": 20,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:20>1",
+     "1-2>2-3",
+     "3-4>4-30",
+     "30-31>31"
+    ]
+   },
+   {
+    "label": "elimination",
+    "say": "The charge flows back: the N–O⁻ re-forms N=O, the ring re-forms, and chloride leaves. Aromaticity returns.",
+    "smiles": "[Cl:7][C:1]1([O:20][CH3:21])[C:2]([N+](=O)[O-])=[CH:3][C:4](=[N+:30]([O-:31])[O-:32])[CH:5]=[CH:6]1",
+    "arrows": [
+     "lp:31>31-30",
+     "30-4>4-3",
+     "3-2>2-1",
+     "1-7>7"
+    ]
+   }
+  ],
+  "end": [
+   "COc1ccc([N+](=O)[O-])cc1[N+](=O)[O-]",
+   "[Cl-]"
+  ],
+  "endSay": "Net: OMe replaces Cl. Only an NO2 (or C=O) ortho or para to the leaving group can take the charge, so a meta EWG does not help."
+ },
+ {
+  "id": "benzyne",
+  "entry": "benzyne",
+  "source": "Ito Topic 3 answer p15 (chlorobenzene + NaNH2 in liquid NH3)",
+  "basis": "notes",
+  "note": "In step 1 the notes draw two arrows (amide to H, C–Cl to Cl); the third, the C–H bond becoming the new π bond, is added so every electron pair is accounted for.",
+  "steps": [
+   {
+    "label": "elimination",
+    "say": "Amide removes the H ortho to Cl; the C–H electrons form a second π bond to the ipso carbon and chloride leaves: benzyne.",
+    "smiles": "[Cl:7][C:1]1=[C:2]([H:8])[CH:3]=[CH:4][CH:5]=[CH:6]1.[NH2-:10]",
+    "place": [
+     {
+      "atom": 10,
+      "at": 8,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:10>8",
+     "8-2>2-1",
+     "1-7>7"
+    ],
+    "leaves": [
+     "[H:8][NH2:10]",
+     "[Cl-:7]"
+    ]
+   },
+   {
+    "label": "addition",
+    "say": "Amide adds to one end of the strained triple bond; the π electrons go to the other carbon (an aryl anion).",
+    "smiles": "[C:1]1#[C:2][CH:3]=[CH:4][CH:5]=[CH:6]1.[NH2-:11]",
+    "joins": [
+     "[NH2-:11]"
+    ],
+    "place": [
+     {
+      "atom": 11,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:11>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "protonation",
+    "say": "The aryl anion takes a proton from NH3, giving aniline and regenerating amide.",
+    "smiles": "[NH2:11][C:1]1=[C-:2][CH:3]=[CH:4][CH:5]=[CH:6]1.[H:12][NH2:13]",
+    "joins": [
+     "[H:12][NH2:13]"
+    ],
+    "place": [
+     {
+      "atom": 12,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>12",
+     "12-13>13"
+    ]
+   }
+  ],
+  "end": [
+   "Nc1ccccc1",
+   "[NH2-]"
+  ],
+  "endSay": "Elimination then addition. With a substituent on the ring, the amide can add at either end of the triple bond, so a mixture forms."
+ },
+ {
+  "id": "wittig",
+  "entry": "wittig",
+  "source": "Qiao L7 p23 (cyclohexanone + Ph3P=CH2 → methylenecyclohexane, via betaine and oxaphosphetane)",
+  "basis": "notes",
+  "note": "The final AY22/23 3(b) key (stabilised ylide) asks for the same mechanism (\"standard Wittig mechanism\").",
+  "steps": [
+   {
+    "label": "betaine",
+    "say": "The ylide carbon (C⁻ next to P⁺) attacks the C=O carbon; the C=O electrons move onto O.",
+    "smiles": "[O:2]=[C:1]1[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1.[CH2-:3][P+:4](c1ccccc1)(c1ccccc1)c1ccccc1",
+    "place": [
+     {
+      "atom": 3,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:3>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "oxaphosphetane",
+    "say": "O⁻ attacks P⁺, closing a four-membered ring (the oxaphosphetane).",
+    "smiles": "[O-:2][C:1]1([CH2:3][P+:4](c2ccccc2)(c2ccccc2)c2ccccc2)[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]1",
+    "arrows": [
+     "lp:2>4"
+    ]
+   },
+   {
+    "label": "collapse",
+    "say": "The ring falls apart: the P–C electrons form the C=C and the C–O electrons form P=O.",
+    "smiles": "[O:2]1[C:1]2([CH2:3][P:4]1(c1ccccc1)(c1ccccc1)c1ccccc1)[CH2:5][CH2:6][CH2:7][CH2:8][CH2:9]2",
+    "layout": "fresh",
+    "arrows": [
+     "4-3>3-1",
+     "1-2>2-4"
+    ]
+   }
+  ],
+  "end": [
+   "C=C1CCCCC1",
+   "O=P(c1ccccc1)(c1ccccc1)c1ccccc1"
+  ],
+  "endSay": "The new C=C sits exactly where the C=O was. Driving force: the strong P=O bond."
+ },
+ {
+  "id": "aldol",
+  "entry": "aldol",
+  "source": "Qiao L5 p11 (aldol addition, NaOEt/EtOH) and p12 (dehydration, NaOH)",
+  "basis": "notes",
+  "note": "The notes draw the addition with ethoxide and the dehydration with hydroxide; both are drawn as in the notes.",
+  "steps": [
+   {
+    "label": "aldol addition",
+    "say": "Ethoxide removes an α-H; the electrons move onto O (enolate).",
+    "smiles": "[O:2]=[CH:1][CH2:3][H:20].[CH3:32][CH2:31][O-:30]",
+    "place": [
+     {
+      "atom": 30,
+      "at": 20,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:30>20",
+     "20-3>3-1",
+     "1-2>2"
+    ],
+    "leaves": [
+     "[H:20][O:30][CH2:31][CH3:32]"
+    ]
+   },
+   {
+    "label": "aldol addition",
+    "say": "The enolate carbon attacks the C=O of a second ethanal; its electrons move onto O.",
+    "smiles": "[O-:2][CH:1]=[CH2:3].[O:5]=[CH:4][CH3:6]",
+    "joins": [
+     "[O:5]=[CH:4][CH3:6]"
+    ],
+    "place": [
+     {
+      "atom": 4,
+      "at": 3,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:2>2-1",
+     "1-3>3-4",
+     "4-5>5"
+    ]
+   },
+   {
+    "label": "aldol addition",
+    "say": "The alkoxide takes a proton from EtOH: the aldol (a β-hydroxy aldehyde).",
+    "smiles": "[O:2]=[CH:1][CH2:3][CH:4]([O-:5])[CH3:6].[H:21][O:30][CH2:31][CH3:32]",
+    "joins": [
+     "[H:21][O:30][CH2:31][CH3:32]"
+    ],
+    "place": [
+     {
+      "atom": 21,
+      "at": 5,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:5>21",
+     "21-30>30"
+    ],
+    "leaves": [
+     "[O-:30][CH2:31][CH3:32]"
+    ]
+   },
+   {
+    "label": "dehydration (E1cB)",
+    "say": "On heating with NaOH, hydroxide removes the α-H again (enolate).",
+    "smiles": "[O:2]=[CH:1][CH:3]([H:22])[CH:4]([OH:5])[CH3:6].[OH-:40]",
+    "joins": [
+     "[OH-:40]"
+    ],
+    "place": [
+     {
+      "atom": 40,
+      "at": 22,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:40>22",
+     "22-3>3-1",
+     "1-2>2"
+    ],
+    "leaves": [
+     "[H:22][OH:40]"
+    ]
+   },
+   {
+    "label": "dehydration (E1cB)",
+    "say": "The enolate re-forms C=O and pushes out hydroxide: the conjugated enal.",
+    "smiles": "[O-:2][CH:1]=[CH:3][CH:4]([OH:5])[CH3:6]",
+    "arrows": [
+     "lp:2>2-1",
+     "1-3>3-4",
+     "4-5>5"
+    ]
+   }
+  ],
+  "end": [
+   "CC=CC=O",
+   "[OH-]"
+  ],
+  "endSay": "Aldol condensation: the C=C forms conjugated with the C=O (E isomer)."
+ },
+ {
+  "id": "kinetic-enolate",
+  "entry": "kinetic-enolate",
+  "source": "CA2 AY21/22 key B(iii) (LDA, then propyl bromide), drawn on the lexicon example",
+  "basis": "key",
+  "note": "The key's arrows on 2-methylhexan-3-one are drawn here on 2-methylcyclohexanone with MeI (the lexicon example): the same two steps.",
+  "steps": [
+   {
+    "label": "kinetic enolate",
+    "say": "At −78 °C the bulky LDA removes an H from the less hindered α-carbon (CH2, not CHMe); the C=O electrons move onto O. Fast and irreversible.",
+    "smiles": "[CH3:7][CH:2]1[CH2:3][CH2:4][CH2:5][CH:6]([H:20])[C:1]1=[O:8].CC(C)[N-:30]C(C)C",
+    "place": [
+     {
+      "atom": 30,
+      "at": 20,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:30>20",
+     "20-6>6-1",
+     "1-8>8"
+    ],
+    "leaves": [
+     "CC(C)[N:30]([H:20])C(C)C"
+    ]
+   },
+   {
+    "label": "alkylation",
+    "say": "The enolate carbon attacks CH3–I by SN2; iodide leaves.",
+    "smiles": "[CH3:7][CH:2]1[CH2:3][CH2:4][CH2:5][CH:6]=[C:1]1[O-:8].[CH3:9][I:10]",
+    "joins": [
+     "[CH3:9][I:10]"
+    ],
+    "place": [
+     {
+      "atom": 9,
+      "at": 6,
+      "away": 5,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:8>8-1",
+     "1-6>6-9",
+     "9-10>10"
+    ]
+   }
+  ],
+  "end": [
+   "CC1CCCC(C)C1=O",
+   "[I-]"
+  ],
+  "endSay": "Alkylation at the less substituted α-carbon (kinetic control)."
+ }
+]

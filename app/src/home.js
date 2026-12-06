@@ -1,13 +1,13 @@
-// Practise (home): the chunk index, its readout, and the dock sentence that sets up a session.
+// Practice (home): the chunk index, its readout, and the dock sentence that sets up a session.
 
 import { PARAMS, STAGES, rank, reviewQueue, doneToday } from './model.js';
 import { store } from './store.js';
 import { ORDERS } from './plan.js';
-import { KC, KIND, WORD, app, areaName, asName, currentModule, dock, esc, findings, homePrefs, hooks, idOf, noContent, openMenu, pct, plural, read, say, scopeOf, scopeWord, scopes, setHome, setScope, stage, ui } from './core.js';
+import { KC, KIND, WORD, app, chunkSchemes, schemeHTML, areaName, asName, currentModule, dock, esc, findings, homePrefs, hooks, idOf, noContent, openMenu, pct, plural, read, say, scopeOf, scopeWord, scopes, setHome, setScope, stage, ui } from './core.js';
 import { startSession, startFix } from './session.js';
 
 const LEN = [[5, 'five'], [10, 'ten'], [20, 'twenty'], ['all', 'as many']];
-const MODES = [['solve', 'Practise', 'solve each question'], ['triage', 'Name', 'triage: name the chunk of each question, solve nothing']];
+const MODES = [['solve', 'Solve', 'solve each question'], ['triage', 'Name', 'triage: name the chunk of each question, solve nothing']];
 const H = { sel: new Set(), code: null };
 const tier = m => (m >= 50 ? 3 : m >= 20 ? 2 : 1);
 
@@ -34,6 +34,7 @@ export function renderHome() {
           <span class="id">${esc(c.id)}</span><span class="nm">${esc(c.name)}</span><span class="pc">${!r.hasItems ? 'no items' : v.seen ? pct(v.m) : 'new'}</span>${v.lastErr ? `<span class="le">${esc(v.lastErr)}${v.repeat ? ' (twice)' : ''}</span>` : ''}</button></li>`;
       }).join('')}</ol></section>`;
     }).join('')}</div></div>`;
+  H.pick = pick;
   homeRead();
   homeDock(mod, pick);
 }
@@ -61,10 +62,12 @@ function homeRead() {
     const head = !F.active ? `<p class="hd2" style="margin-top:0">Stats</p><p class="sm">Patterns are looked for after ${F.need} attempts; ${F.total} so far.</p>`
       : fl.length ? `<h2>From Stats</h2>${fl.map(f => `<div class="fx"><p class="fxn">${f.chunks.map(idOf).join(' · ')}: ${esc(f.name.toLowerCase())}</p><p class="sm">${esc(f.says.split('. ')[0].replace(/\.$/, ''))}.</p><button type="button" class="fxb" data-a="fix" data-key="${esc(f.key)}">▸ ${esc(f.fix.label)}</button></div>`).join('')}<p><a class="link" href="#/stats">All ${plural(F.flags.length, 'pattern')}, with the evidence →</a></p>`
       : `<p class="hd2" style="margin-top:0">Stats</p><p class="sm">No patterns in ${esc(mod.code)} right now (${F.total} attempts read).</p>`;
-    read.innerHTML = `${head}${reviewRead(mod)}<h2 style="margin-top:var(--sp5)">How to read it</h2><p>Each line is a chunk. <b>Size</b> is the marks it carried in past papers; <b>weight</b> is your mastery, so the page darkens as you learn.</p>
-      <p>The <span style="color:var(--act)">▸</span> marks what the scheduler would give you next. Faded chunks are outside the scope set in the sentence below.</p>
-      <p>Click chunks to practise only those; click again to clear.</p>
-      <p class="hd2">Keys</p><p class="sm">1–5 pages · M module · S start · T practise or name</p>`;
+    const nx = H.pick && chunkSchemes(H.pick.key);
+    read.innerHTML = `${head}${reviewRead(mod)}${nx?.length ? `<p class="hd2">Next up: ${esc(H.pick.chunk.name)}</p>${specimens(nx, 2)}` : ''}
+      <details class="help"><summary>How to read it</summary><p>Each line is a chunk. <b>Size</b> is the marks it carried in past papers; <b>weight</b> is your mastery, so the page darkens as you learn.</p>
+      <p>The <span style="color:var(--act)">▸</span> marks what the scheduler would give you next. Faded chunks are outside the scope set in the sentence below. Point at a chunk to see it here${mod.code === 'CM2031' ? ', with its reactions' : ''}.</p>
+      <p>Click chunks to work on only those; click again to clear.</p>
+      <p class="hd2">Keys</p><p class="sm">1–5 pages · M module · S start · T solve or name</p></details>`;
     return;
   }
   const c = r.chunk, v = r.v, key = r.key;
@@ -74,7 +77,13 @@ function homeRead() {
     ${v.lastErr ? `<dt>last error</dt><dd>${esc(v.lastErr)}${v.repeat ? ', twice' : ''}</dd>` : ''}${tri.length ? `<dt>triage</dt><dd>${tri.filter(a => a.score >= 1).length} of ${tri.length} named</dd>` : ''}
     <dt>in</dt><dd>${esc((c.scope || []).map(asName).join(', ') || '–')}</dd></dl>
     <p class="sm">${esc(KIND[c.kind] || c.kind || '')} · ${v.seen ? plural(v.n, 'attempt') : 'no attempts yet'}</p>
-    <p><a class="link" href="#/chunk/${esc(key)}">Open ${esc(c.id)}: items, attempts →</a></p>`;
+    ${specimens(chunkSchemes(key), 3)}
+    <p><a class="link" href="#/chunk/${esc(key)}">Open ${esc(c.id)}: ${chunkSchemes(key).length ? 'reactions, ' : ''}items, attempts →</a></p>`;
+}
+// A chunk's first reactions, drawn small in the readout (organic chunks only: physical chunks have no structures).
+function specimens(es, n) {
+  if (!es.length) return '';
+  return `<div class="spec">${es.slice(0, n).map(e => `<p class="spec-n">${e.nameHTML || esc(e.name)}${e.mech ? ' <span class="sm">· mechanism drawn</span>' : ''}</p>${schemeHTML(e)}`).join('')}${es.length > n ? `<p class="sm">+ ${es.length - n} more on the chunk page</p>` : ''}</div>`;
 }
 
 function homeDock(mod, pick) {
@@ -82,7 +91,7 @@ function homeDock(mod, pick) {
   const what = sel.length ? `<span class="w" data-a="clear" title="Clear the selection">${sel.length === 1 ? esc(ui.rows[sel[0]].chunk.name) : `${sel.length} chosen chunks`}</span>`
     : `<span class="w" data-a="scope" aria-haspopup="menu">${esc(scopeWord(mod, scopeOf(mod.code)))}</span>`;
   const len = `<span class="w" data-a="len" aria-haspopup="menu">${(LEN.find(l => String(l[0]) === String(hp.len)) || LEN[1])[1]}</span>`;
-  const modeW = `<span class="w" data-a="mode" aria-haspopup="menu">${hp.mode === 'triage' ? 'Name' : 'Practise'}</span>`;
+  const modeW = `<span class="w" data-a="mode" aria-haspopup="menu">${hp.mode === 'triage' ? 'Name' : 'Solve'}</span>`;
   const sent = hp.mode === 'triage'
     ? `${modeW} the chunk of ${len} questions from ${what}.`
     : `${modeW} ${len} questions from ${what}, <span class="w" data-a="ord" aria-haspopup="menu">${(ORDERS.find(o => o[0] === hp.order) || ORDERS[0])[1]}</span>${pick ? `<span class="nx">, starting with ${esc(pick.chunk.name)}</span>` : ''}.`;
@@ -125,7 +134,7 @@ export const homeActions = {
   fix: el => { const f = flagByKey(el.dataset.key); if (f) startFix(f); },
 };
 
-// Keys on the practise page: M module, S start, T practise or name.
+// Keys on the practice page: M module, S start, T solve or name.
 export function homeKey(e) {
   if (!app.content.modules.length) return;
   if (e.key === 'm' && app.content.modules.length > 1) { const i = app.content.modules.indexOf(currentModule()); store.setPref('module', app.content.modules[(i + 1) % app.content.modules.length].code); renderHome(); }

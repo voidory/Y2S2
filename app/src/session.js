@@ -104,7 +104,7 @@ function renderQuestion() {
       dk = `<form class="ticket" data-form="numeric"><label class="answer"><span>Answer</span><input id="v" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Your answer"><span class="unit">${rich(T(it.unit || ''))}</span></label>
         <button type="button" class="quiet" data-a="s-skip">skip</button><button class="start" type="submit">Check ${KC('Enter')}</button></form>`;
     } else if (c.showModel) {
-      main = '<p class="say">Study the model answer on the right, then hide it and write your own from memory.</p>';
+      main = '<p class="say">Study the model answer <span class="where-side">beside the question</span><span class="where-below">below</span>, then hide it and write your own from memory.</p>';
       aside = model + notes;
       dk = `<div class="ticket"><p class="sent">Read it, then hide it and write it.</p><button type="button" class="quiet" data-a="s-skip">skip</button><button type="button" class="start" data-a="s-hide">Hide and answer ${KC('Enter')}</button></div>`;
     } else {
@@ -135,6 +135,8 @@ function renderQuestion() {
     ${planBanner()}
     <div class="pbody" id="pbody">${c.phase === 'ask' && c.because?.length ? `<p class="because">Picked to check an open slip: ${c.because.map(s => rich(slipInfo(s.key)?.label || '')).join('; ')}.</p>` : ''}<div class="prompt">${rich(T(it.prompt))}</div>${main}</div></div>`;
   read.innerHTML = aside;
+  // An answer or a worked example is study material, not help: the readout widens to sit beside the question.
+  document.body.dataset.read = c.showModel || c.phase !== 'ask' || (it.type === 'numeric' && st === 0) ? 'wide' : '';
   dock.innerHTML = dk;
   const inp = stage.querySelector('[data-step]') || $('v');
   if (inp) inp.focus({ preventScroll: true });
@@ -168,7 +170,7 @@ function diagHTML(c) {
   const lab = m => `${rich(m.slip.label)}${m.extra ? `, and ${rich(m.extra.label).toLowerCase()}` : ''}`;
   const fix = m => `<p>${rich(m.slip.fix)}</p>${m.extra ? `<p>${rich(m.extra.fix)}</p>` : ''}`;
   if (c.slipBy === 'none') return `<div class="diag">${steps}<p>Noted: not that slip.${where} Name what went wrong below.</p></div>`;
-  if (!d.matches.length) return `<div class="diag">${steps}<h3>No slip I know gives this number</h3><p>${where.trim() || 'Compare your working with the worked solution on the right.'}</p><p class="sm">Your numbers are kept in the log, so new slips can be added from what you actually do.</p></div>`;
+  if (!d.matches.length) return `<div class="diag">${steps}<h3>No slip I know gives this number</h3><p>${where.trim() || 'Compare your working with the worked solution <span class="where-side">beside it</span><span class="where-below">below</span>.'}</p><p class="sm">Your numbers are kept in the log, so new slips can be added from what you actually do.</p></div>`;
   if (d.matches.length === 1) {
     const m = d.matches[0];
     return `<div class="diag">${steps}<h3>Your number fits a slip</h3><p><b>${lab(m)}.</b></p>${fix(m)}
@@ -232,7 +234,7 @@ function renderSummary() {
     <div class="pbody">${planBanner()}${R.length ? `<p class="verdict">${full} of ${R.length} at full marks.</p>
       <ol class="summary">${R.map(r => `<li><span class="cd">${esc(idOf(r.key))}</span><span>${esc(nameOf(r.key))}</span><span class="sc">${Math.round(r.score * r.marks * 10) / 10} of ${r.marks} · ${STAGES[r.stage]}</span><span class="er">${r.err ? `<b>${esc(r.err)}</b>` : ''}</span></li>`).join('')}</ol>
       <p class="say">Every attempt is in the log with its error class. The scheduler has re-ranked the chunks: a repeated error class or an open slip pulls its chunk forward.</p>`
-      : '<p class="verdict no">Nothing to practise.</p><p class="say">No chunk in this set has items. Choose other chunks or a wider scope on the practice page.</p>'}</div></div>`;
+      : '<p class="verdict no">No questions here.</p><p class="say">No chunk in this set has items. Choose other chunks or a wider scope on the practice page.</p>'}</div></div>`;
   read.innerHTML = `<h2>Session</h2><p class="sm">${F.active ? `Stats reads ${F.total} attempts and shows ${plural(F.flags.length, 'pattern')}.` : `Stats starts looking for patterns at ${F.need} attempts; ${F.total} so far.`}</p><p><a class="link" href="#/stats">Stats →</a></p>`;
   dock.innerHTML = `<div class="ticket"><p class="sent">${R.length ? 'Again, the same way?' : 'Back to the index.'}</p><button type="button" class="quiet" data-a="s-back">practice</button>${R.length ? `<button type="button" class="start" data-a="s-again"><span class="tri"></span>Again</button>` : ''}</div>`;
 }

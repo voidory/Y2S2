@@ -14,6 +14,8 @@ The app follows the round 7 shell (`app/prototypes/round7/`, `reports/design-rou
 - On a task page, the task is the largest thing. Help sits in the readout column.
 - Course ≠ textbook is marked in ink (a black ≠ and a left rule), never vermilion: it is information, not an action. It shows on the lexicon entry and in practice at the worked and guided stages and after reveal, with how strong the course evidence is (notes, answer key, handwritten script).
 - A slip diagnosis is information, so it is set in ink (a left rule). It says "fits", never "you did", and always offers "Not this one".
+- Structures go where the words are: a reagent or reaction name can be a peek (dotted underline; its scheme pops up on hover, focus or tap). Thumbnails are the same RDKit drawing scaled down, never a separate image. Mechanism arrows are ink like the bonds; a mechanism always says its source and that RDKit checked the arrows.
+- When a page has nothing for the readout column, the column goes (`body[data-read=none]`); when an answer is shown, it widens (`data-read=wide`).
 - A Stats finding shows its evidence (one dot per attempt) and says it is a proxy. Placeholder dates carry an asterisk and say so.
 
 ## Typography

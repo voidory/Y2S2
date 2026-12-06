@@ -3,7 +3,7 @@
 import { slipInfo } from './slips.js';
 import { CALIBRATION_MIN, PARAMS, calibration, rank } from './model.js';
 import { store } from './store.js';
-import { WORD, app, asName, assessments, currentModule, detectPrefs, dock, dot, esc, findings, idOf, modOf, nameOf, nav, noContent, openMenu, pct, read, rich, say, setDetect, stage, ui, when } from './core.js';
+import { app, asName, assessments, chunkSchemes, currentModule, detectPrefs, dock, dot, esc, findings, idOf, modOf, nameOf, nav, noContent, openMenu, pct, read, rich, say, schemeHTML, setDetect, stage, ui, when, WORD } from './core.js';
 
 export function renderStats() {
   if (!app.content.modules.length) return noContent();
@@ -17,13 +17,13 @@ export function renderStats() {
     <p class="hd2">How sure</p><p class="sm">Each pattern is a proxy, chosen by Claude's judgement from general findings on scaffolding, spacing and overconfidence; none is checked against your marks yet. After each mock, the patterns that predicted lost marks stay and the rest are dropped. "Not useful" is recorded for the same check.</p>`;
   const topF = F.flags[0];
   dock.innerHTML = `<div class="ticket"><p class="sent">Look for patterns after <span class="w" data-a="st-min" aria-haspopup="menu">${p.minTotal}</span> attempts, with <span class="w" data-a="st-side" aria-haspopup="menu">${p.minSide}</span> on each side.</p>
-    ${topF ? `<button type="button" class="start" data-a="fix" data-key="${esc(topF.key)}"><span class="tri"></span>${esc(topF.fix.label)} · ${topF.chunks.map(idOf).join(', ')}</button>` : `<button type="button" class="start" data-a="start-default"><span class="tri"></span>Practise next</button>`}</div>`;
+    ${topF ? `<button type="button" class="start" data-a="fix" data-key="${esc(topF.key)}"><span class="tri"></span>${esc(topF.fix.label)} · ${topF.chunks.map(idOf).join(', ')}</button>` : `<button type="button" class="start" data-a="start-default"><span class="tri"></span>Next question</button>`}</div>`;
 }
 function findingsHTML(F, p) {
   if (!F.active) {
     return `<section class="warm"><p class="big">Not looking yet: <b>${F.total}</b> of ${F.need} attempts.</p>
       <div class="meter" aria-hidden="true"><i style="width:${Math.min(100, 100 * F.total / F.need)}%"></i></div>
-      <p class="sm">Below ${F.need} attempts, a pattern is more likely to be chance than you. Keep practising; patterns appear here once there is enough to go on.</p></section>`;
+      <p class="sm">Below ${F.need} attempts, a pattern is more likely to be chance than you. Keep going; patterns appear here once there is enough to go on.</p></section>`;
   }
   const dis = p.dismissed.length ? `<span class="sm"> · ${p.dismissed.length} dismissed <button type="button" class="link" data-a="st-undismiss">restore</button></span>` : '';
   if (!F.flags.length) return `<section class="warm"><p class="big">Watching ${F.total} attempts. <b>No patterns</b> yet.${dis}</p><p class="sm">Each pattern needs ${p.minSide} attempts on each side of its comparison on one chunk. The list on the right says what each one waits for.</p></section>`;
@@ -33,7 +33,7 @@ function findingsHTML(F, p) {
       <div class="bd"><h3>${esc(f.name)}<span class="chn">${f.chunks.map(k => esc(nameOf(k))).join(' and ')}</span></h3>
         <p class="says">${esc(f.says)}</p>
         <p class="ev">${f.evidence.map(([l, xs]) => `<span class="evl">${esc(l)}</span><span class="dots">${xs.map(a => `<span title="${when(a.t)}${a.note ? `: ${esc(a.note)}` : ''}${a.secs && f.kind === 'slow' ? `: ${a.secs} s` : ''}">${['confusion', 'habit', 'slow'].includes(f.kind) ? '×' : dot(a)}</span>`).join('')}</span>`).join('')}</p>
-        ${f.kind === 'confusion' ? `<p class="sm">${f.evidence[0][1].map(a => `${when(a.t)}: ${esc(a.note)}`).join(' · ')}</p>` : ''}
+        ${f.kind === 'confusion' ? `<p class="sm">${f.evidence[0][1].map(a => `${when(a.t)}: ${esc(a.note)}`).join(' · ')}</p>${pairHTML(f.chunks)}` : ''}
         ${f.kind === 'habit' ? `<p class="sm">${rich(slipInfo(f.slip)?.label || f.slip)} · ${f.evidence[0][1].map(a => `${when(a.t)} ${esc(idOf(a.chunk))}`).join(' · ')}</p>` : ''}
       </div>
       <div class="act"><button type="button" class="fixb" data-a="fix" data-key="${esc(f.key)}">▸ ${esc(f.fix.label)}</button><p class="sm">${esc(f.fix.plan)}</p><button type="button" class="link" data-a="st-dismiss" data-key="${esc(f.key)}">not useful</button></div></li>`).join('')}</ol></section>`;
@@ -84,4 +84,11 @@ function calibrationHTML() {
     <p class="sm">${C.n} attempts with a prediction. Prediction error (Brier score, lower is better): <b>${C.brier.toFixed(3)}</b>, against <b>${C.base.toFixed(3)}</b> for always guessing your average score. ${better ? 'The scheduler predicts better than that guess.' : '<b>The scheduler predicts no better than that guess</b>: its settings do not fit you yet.'}</p>
     <table class="dat"><tr><th>expected score</th><th>attempts</th><th>mean expected</th><th>mean actual</th></tr>${C.bins.map(b => `<tr><td>${pct(b.lo)}–${pct(b.hi)}</td><td>${b.n}</td><td>${b.n ? pct(b.pred) : '–'}</td><td>${b.n ? pct(b.score) : '–'}</td></tr>`).join('')}</table>
     ${confRows.length ? `<p class="sm">Full marks by how sure you said you were: ${confRows.map(r => `${esc(r.conf)} ${pct(r.full)} of ${r.n}`).join(' · ')}.${C.rated < 20 ? ' Too few to read much into yet.' : ''}</p>` : ''}</section>`;
+}
+
+// Two organic chunks you mix up, side by side: each one's first reaction, so the contrast is in view.
+function pairHTML(keys) {
+  const ex = keys.map(k => chunkSchemes(k)[0]);
+  if (ex.some(e => !e)) return '';
+  return `<div class="pair">${ex.map((e, i) => `<div><p class="sm">${esc(idOf(keys[i]))} · ${e.nameHTML || esc(e.name)}</p><span class="thumb">${schemeHTML(e)}</span></div>`).join('')}</div>`;
 }

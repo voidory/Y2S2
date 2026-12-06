@@ -34,7 +34,7 @@ function issueHTML(i) {
   const lex = (i.lex || []).map(id => app.lexById.get(id)).filter(Boolean);
   const drills = app.allItems.filter(x => (x.parked || []).includes(i.id) && x.entry).length;
   const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '');
-  const affects = [i.refs?.length ? `Questions: ${i.refs.map(esc).join(', ')}` : '', lex.length ? `Lexicon: ${lex.map(e => `<a class="link" href="#/lexicon" data-a="lex-show" data-entry="${esc(e.id)}">${esc(e.name)}</a>`).join(', ')}${drills ? ` (${plural(drills, 'drill')})` : ''}` : '',
+  const affects = [i.refs?.length ? `Questions: ${i.refs.map(esc).join(', ')}` : '', lex.length ? `Lexicon: ${lex.map(e => `<a class="link" href="#/lexicon" data-a="lex-show" data-entry="${esc(e.id)}"${e.r ? ` data-peek="${esc(e.id)}"` : ''}>${esc(e.name)}</a>`).join(', ')}${drills ? ` (${plural(drills, 'drill')})` : ''}` : '',
     i.park ? '' : 'Nothing is held out for this one.'].filter(Boolean).join(' · ');
   const effect = !i.park ? '' : st === 'settled' ? 'Back in practice.' : st === 'waiting' ? 'Held out until Claude rewrites the questions to match your choice.' : 'Held out of practice until you decide.';
   return `<article class="iss" id="iss-${esc(i.id)}" data-state="${st}">

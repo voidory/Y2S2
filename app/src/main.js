@@ -40,6 +40,7 @@ function route() {
   ui.page = known.includes(r) ? r : 'practise';
   ui.hover = null;
   document.body.dataset.page = ui.page;
+  document.body.dataset.read = '';
   nav();
   showEmbed(EMBEDS[ui.page] ? ui.page : null);
   if (EMBEDS[ui.page]) return;
@@ -58,6 +59,9 @@ const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)
 hooks.route = route;
 
 window.addEventListener('hashchange', route);
+// Phones: the dock slides away while you scroll down and comes back when you scroll up (CSS: body.dock-away).
+let lastY = 0;
+window.addEventListener('scroll', () => { const y = window.scrollY; document.body.classList.toggle('dock-away', y > lastY && y > 60); lastY = y; }, { passive: true });
 window.addEventListener('beforeunload', e => { if (!store.persistent && store.unsaved() > 0) { e.preventDefault(); e.returnValue = ''; } });
 
 (async () => { await loadContent(); route(); })();

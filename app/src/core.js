@@ -17,7 +17,7 @@ export const read = $('read');
 export const dock = $('dock');
 // Loaded content, replaced by loadContent (pages read app.content, never a copy).
 export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {}, schemes: {}, issues: [] }, lexById: new Map(), allItems: [] };
-export const ui = { page: 'practise', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null };
+export const ui = { page: 'practise', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null, lexOpen: null };
 // Set by main.js and home.js, so that modules loaded earlier can call them without an import cycle.
 export const hooks = { route: () => {}, homeSpec: () => null };
 // One interval at a time (the session clock); the router stops it.
@@ -71,9 +71,21 @@ function math(s) {
     catch { return esc(m); }
   });
 }
+// A reaction drawn as a mechanism: steps drawn at build time (RDKit structures, curved arrows placed from atom
+// coordinates; tools/mechsvg.py), then the products. The arrows are hand-written data, so each mechanism names its basis.
+export function mechHTML(e, { title = 'Mechanism' } = {}) {
+  const M = e?.mech;
+  if (!M) return '';
+  return `<section class="mech"><h3>${title}</h3><div class="mech-row">${M.steps.map((st, i) => `<figure class="mech-step">${st.svg}<figcaption><b>${i + 1}</b>${st.label && st.label !== M.steps[i - 1]?.label ? `<i class="mech-lab">${st.label}</i>` : ''} ${st.say}</figcaption></figure>`).join('<span class="mech-to" aria-hidden="true">→</span>')}${M.end?.length ? `<span class="mech-to" aria-hidden="true">→</span><figure class="mech-step mech-end"><span class="mech-mols">${M.end.map(molHTML).join('<span class="plus">+</span>')}</span>${M.endSay ? `<figcaption>${M.endSay}</figcaption>` : ''}</figure>` : ''}</div>
+    <p class="mech-basis">${M.basis}</p></section>`;
+}
+// The lexicon entries of a chunk that have a reaction to draw.
+export const chunkSchemes = key => app.content.lexicon.filter(e => e.chunk === key && e.r);
+// A word that shows its reaction on hover, focus or tap: <x-peek e="entry-id">text</x-peek> in content, or peek() in code.
+export const peek = (id, text) => `<span class="peek-t" data-peek="${esc(id)}" tabindex="0">${text}</span>`;
 export function rich(s) {
   if (!s) return '';
-  return math(String(s)).replace(/<x-scheme e="([^"]+)"((?: \w+="[^"]*")*)><\/x-scheme>/g, (m, id, attrs) => {
+  return math(String(s)).replace(/<x-peek e="([^"]+)">([\s\S]*?)<\/x-peek>/g, (m, id, t) => (app.lexById.has(id) ? peek(id, t) : t)).replace(/<x-scheme e="([^"]+)"((?: \w+="[^"]*")*)><\/x-scheme>/g, (m, id, attrs) => {
     // Lexicon entries first; past-paper packs carry their own reactions in `schemes`.
     const e = app.lexById.get(id) || app.content.schemes?.[id];
     if (!e || !e.r) return '';
@@ -95,6 +107,24 @@ export function beyondHTML(e) {
   return `<section class="beyond"><h3>Beyond the notes</h3><ul>${e.beyond.map(b => `<li>${b.says} <small>${b.kind === 'textbook' ? `Textbook: ${b.ref}` : 'Claude-written reasoning or example; not in the notes.'}</small></li>`).join('')}</ul></section>`;
 }
 export const checkHTML = e => (e?.check ? `<section class="unsettled"><h3><span class="qm" aria-hidden="true">?</span>Not settled</h3><p>${e.check}</p></section>` : '');
+// Peek popover: one at a time, fixed to the viewport, placed under the word (above it near the bottom).
+let peekEl = null;
+const hidePeek = () => { peekEl?.remove(); peekEl = null; };
+function showPeek(t) {
+  const e = app.lexById.get(t.dataset.peek);
+  if (!e || !e.r) return;
+  hidePeek();
+  peekEl = document.createElement('div');
+  peekEl.className = 'peek'; peekEl.setAttribute('role', 'tooltip');
+  peekEl.innerHTML = `<b>${e.nameHTML || esc(e.name)}</b>${schemeHTML(e)}`;
+  document.body.appendChild(peekEl);
+  const r = t.getBoundingClientRect(), h = peekEl.offsetHeight;
+  peekEl.style.left = `${Math.max(8, Math.min(r.left, innerWidth - peekEl.offsetWidth - 8))}px`;
+  peekEl.style.top = `${r.bottom + h + 12 > innerHeight ? Math.max(8, r.top - h - 6) : r.bottom + 6}px`;
+}
+document.addEventListener('mouseover', e => { const t = e.target.closest?.('[data-peek]'); if (t) showPeek(t); else if (peekEl && !e.target.closest?.('.peek')) hidePeek(); });
+document.addEventListener('focusin', e => { const t = e.target.closest?.('[data-peek]'); if (t) showPeek(t); else hidePeek(); });
+document.addEventListener('scroll', hidePeek, true);
 export const neqBadge = e => (e?.differs ? '<span class="neq-badge" title="Course and textbook differ"><span class="neq" aria-hidden="true">≠</span>Course ≠ textbook</span>' : '');
 
 /* =========================== Content, prefs, small helpers =========================== */
@@ -208,5 +238,5 @@ export function nav() {
 }
 export const noContent = () => {
   stage.innerHTML = '<div class="pg"><h1>No content loaded</h1><p class="lede">Load a content pack on the Files page.</p></div>';
-  read.innerHTML = ''; dock.innerHTML = '<div class="ticket"><p class="sent">Nothing to practise yet.</p><a class="start" href="#/files">Files</a></div>';
+  read.innerHTML = ''; dock.innerHTML = '<div class="ticket"><p class="sent">Nothing to work on yet.</p><a class="start" href="#/files">Files</a></div>';
 };

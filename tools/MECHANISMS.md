@@ -1,0 +1,27 @@
+# CM2031 mechanisms
+
+`modules/CM2031/mechanisms.json` holds the curved-arrow mechanisms. `tools/build_cm2031_pack.py` checks each one with `tools/mechsvg.py`, draws it and attaches it to its lexicon entry as `mech`. The app shows it in the open lexicon entry and on the chunk page (`mechHTML` in `app/src/core.js`).
+
+## An entry
+
+```json
+{"id": "robinson", "entry": "robinson",
+ "source": "Final AY21/22 key, Q5 ...", "basis": "key | notes | claude",
+ "note": "where the drawing departs from the source, and why",
+ "steps": [{"label": "Michael", "say": "one or two sentences",
+            "smiles": "[O:2]=[C:1]1[CH:3]([H:20])... .[CH3:32][CH2:31][O-:30]",
+            "arrows": ["lp:30>20", "20-3>3-1", "1-2>2"],
+            "leaves": ["[CH3:32][CH2:31][O:30][H:20]"], "joins": [], "place": [], "like": 5, "layout": "fresh", "swing": []}],
+ "end": ["O=C1CCC2CCCCC2=C1", "[OH-]"], "endSay": "..."}
+```
+
+- **smiles**: the species at the start of the step. Every atom an arrow touches carries a map number; a hydrogen that moves is written as its own `[H:n]` atom. Write rings in Kekulé form where the arrows need a particular double bond (it is kept as written).
+- **arrows**: `lp:a>b` (a lone pair on a makes a bond to b), `a-b>b` (the bond breaks onto b), `a-b>b-c` (the bond's electrons form b–c). A trailing ` +` or ` -` forces the side the arrow bows to.
+- **leaves** / **joins**: species set aside after a step (EtOH, Cl⁻) and species brought in at a step (a second ethanal, EtOH as proton source).
+- **Layout**: each step starts from the previous one's coordinates (shared map numbers) unless `"layout": "fresh"` or `"like": <step number>`. `place` moves a fragment so atom `atom` sits `dist` bond lengths from `at` (optionally `away` from an atom, or at a fixed `turn`); otherwise the angle that keeps fragments apart is chosen. `swing` turns listed atoms about one atom (to open a ring-closing gap).
+
+## What the build checks
+
+For every step, the arrows are applied to the graph (bond orders and formal charges; hydrogen counts held fixed) and the result must equal the next step's species (after `leaves` and `joins`), or `end` after the last step. P⁺–X⁻ and P=X count as the same. Stereo is not judged by the arrows; instead the entry's product (from the lexicon, stereo included) must be among the `end` species. Any failure stops the build.
+
+The check proves the arrows are consistent with the structures. It does not prove the chemistry is the course's: that rests on `source` and `basis`, and is said in the app under each mechanism.

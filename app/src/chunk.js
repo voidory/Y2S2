@@ -3,7 +3,7 @@
 import { blankFill } from './gen.js';
 import { PARAMS, STAGES, rank } from './model.js';
 import { store } from './store.js';
-import { ASK, KIND, app, areaName, asName, chunkOf, dock, esc, findings, fmtTime, isTriage, modOf, neqBadge, pct, plural, read, rich, stage, when } from './core.js';
+import { ASK, KIND, app, areaName, asName, chunkOf, dock, esc, findings, fmtTime, isTriage, mechHTML, modOf, neqBadge, pct, peek, plural, read, rich, schemeHTML, stage, when } from './core.js';
 import { startSession } from './session.js';
 import { entries } from './lexicon.js';
 
@@ -14,23 +14,49 @@ export function renderChunk(key) {
   const v = list.find(x => x.key === key).v;
   const items = app.content.items.filter(i => i.chunk === key);
   const lexIn = app.content.lexicon.filter(e => e.chunk === key), lexDiff = lexIn.filter(e => e.differs).length;
+  const drawn = lexIn.filter(e => e.r), mechs = lexIn.filter(e => e.mech);
   const atts = store.progress.attempts.filter(a => a.chunk === key && !isTriage(a)).sort((a, b) => b.t - a.t);
   const tri = store.progress.attempts.filter(a => a.chunk === key && a.kind === 'triage');
-  stage.innerHTML = `<div class="pg"><div class="chead" style="--m:${v.seen ? v.m.toFixed(3) : 0}"><span class="code">${esc(code)} ${esc(id)}</span><h1>${esc(chunk.name)}</h1></div>
-    <p class="lede">${esc(chunk.blurb || '')}</p>
-    ${lexIn.length ? `<p><button type="button" class="link" data-a="lex-chunk" data-key="${esc(key)}">${entries(lexIn.length)} in the lexicon</button>${lexDiff ? `, ${lexDiff} where the course and the textbook differ` : ''}.</p>` : ''}
-    <h2 class="h2">Items</h2>${items.length ? `<ol class="items">${items.map(it => { const ent = it.entry && app.lexById.get(it.entry); return `<li><span>${ent ? `${ASK[it.ask] || ''}: ${ent.nameHTML || esc(ent.name)} ${neqBadge(ent)}` : rich(blankFill(it.prompt))}
-      <small>${it.type === 'numeric' ? 'Numeric, fresh numbers each time' : 'Self-marked against a rubric'} · ${plural(it.marks, 'mark')} · ${it.author === 'claude' ? 'Claude-written' : esc(it.source)}</small></span>
-      <button type="button" class="act-w" data-a="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Practise</button></li>`; }).join('')}</ol>` : '<p class="sm">No items yet.</p>'}
+  const facts = [['area', esc(areaName(mod, id[0]))], ['kind', esc(KIND[chunk.kind] || chunk.kind || '')], ['marks', chunk.marks],
+    ['stage', v.seen ? STAGES[v.stage] : 'not started'], ['mastery', v.seen ? `${pct(v.m)} (target ${pct(PARAMS.target)})` : 'untried'],
+    ...(v.seen ? [['half-life', `${v.h.toFixed(1)} days`], ['last', v.elapsed < 1 ? 'today' : `${Math.round(v.elapsed)} days ago`]] : []),
+    ...(v.lastErr ? [['last error', `${esc(v.lastErr)}${v.repeat ? ', twice' : ''}`]] : []),
+    ...(tri.length ? [['triage', `${tri.filter(a => a.score >= 1).length} of ${tri.length} named`]] : []),
+    ['in', esc((chunk.scope || []).map(asName).join(', ') || '–')]];
+  stage.innerHTML = `<div class="pg wide"><div class="chead" style="--m:${v.seen ? v.m.toFixed(3) : 0}"><span class="code">${esc(code)} ${esc(id)}</span><h1>${esc(chunk.name)}</h1></div>
+    <p class="lede">${peekWords(esc(chunk.blurb || ''), lexIn)}</p>
+    <dl class="facts">${facts.map(([k, x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl>
+    ${mechs.map(e => mechHTML(e, { title: `Mechanism: ${e.nameHTML || esc(e.name)}` })).join('')}
+    ${drawn.length ? `<h2 class="h2">Reactions <span class="sm">${entries(lexIn.length)}${lexDiff ? `, ${lexDiff} where the course and the textbook differ` : ''} · <button type="button" class="link" data-a="lex-chunk" data-key="${esc(key)}">open them in the lexicon</button></span></h2>
+      <div class="strip" role="list">${drawn.map(e => `<a class="strip-i" role="listitem" href="#/lexicon" data-a="lex-show" data-entry="${esc(e.id)}"><b>${e.nameHTML || esc(e.name)}${e.differs ? ' <span class="neq" title="Course and textbook differ">≠</span>' : ''}</b><span class="thumb">${schemeHTML(e)}</span></a>`).join('')}</div>`
+      : lexIn.length ? `<p><button type="button" class="link" data-a="lex-chunk" data-key="${esc(key)}">${entries(lexIn.length)} in the lexicon</button>${lexDiff ? `, ${lexDiff} where the course and the textbook differ` : ''}.</p>` : ''}
+    <h2 class="h2">Questions <span class="sm">${items.length}</span></h2>${items.length ? `<table class="itbl"><thead><tr><th>Question</th><th>Kind</th><th>Marks</th><th>Basis</th><th><span class="vh">Action</span></th></tr></thead><tbody>${items.map(it => {
+      const ent = it.entry && app.lexById.get(it.entry);
+      const q = ent ? `<span class="thumb">${rich(it.prompt)}</span>` : `<span class="clamp">${rich(blankFill(it.prompt).replace(/<figure[\s\S]*?<\/figure>|<table[\s\S]*?<\/table>/g, ' (figure) '))}</span>`;
+      return `<tr><td class="q">${q}${ent ? `<small>${ent.nameHTML || esc(ent.name)} ${neqBadge(ent)}</small>` : ''}</td><td>${ent ? ASK[it.ask] || 'Self-marked' : it.type === 'numeric' ? 'Numeric' : 'Self-marked'}</td><td class="n">${plural(it.marks, 'mark')}</td>
+        <td class="sm">${it.author === 'claude' ? (ent ? 'Claude-written drill' : 'Claude-written') : esc(it.source)}</td><td><button type="button" class="act-w" data-a="practise-item" data-key="${esc(key)}" data-item="${esc(it.id)}">Try</button></td></tr>`; }).join('')}</tbody></table>` : '<p class="sm">No items yet.</p>'}
     <h2 class="h2">Attempts</h2>${atts.length ? `<ol class="tbl">${atts.slice(0, 30).map(a => `<li><span>${when(a.t)} · ${Math.round(a.score * a.marks * 10) / 10} of ${a.marks} at ${STAGES[a.stage] || ''}${a.err ? ` · <b>${esc(a.err)}</b>` : ''}</span><span class="n">${fmtTime(a.secs || 0)}</span><span></span></li>`).join('')}</ol>` : '<p class="sm">No attempts yet.</p>'}</div>`;
   const fl = findings().flags.filter(f => f.chunks.includes(key));
-  read.innerHTML = `<h2>${esc(id)}</h2><dl><dt>area</dt><dd>${esc(areaName(mod, id[0]))}</dd><dt>kind</dt><dd>${esc(KIND[chunk.kind] || chunk.kind || '')}</dd><dt>marks</dt><dd>${chunk.marks}</dd>
-    <dt>stage</dt><dd>${v.seen ? STAGES[v.stage] : 'not started'}</dd><dt>mastery</dt><dd>${v.seen ? `${pct(v.m)} (target ${pct(PARAMS.target)})` : 'untried'}</dd>
-    ${v.seen ? `<dt>half-life</dt><dd>${v.h.toFixed(1)} days</dd><dt>last</dt><dd>${v.elapsed < 1 ? 'today' : `${Math.round(v.elapsed)} days ago`}</dd>` : ''}
-    ${v.lastErr ? `<dt>last error</dt><dd>${esc(v.lastErr)}${v.repeat ? ', twice' : ''}</dd>` : ''}${tri.length ? `<dt>triage</dt><dd>${tri.filter(a => a.score >= 1).length} of ${tri.length} named</dd>` : ''}
-    <dt>in</dt><dd>${esc((chunk.scope || []).map(asName).join(', ') || '–')}</dd></dl>
-    ${fl.length ? `<p class="hd2">From Stats</p>${fl.map(f => `<div class="fx"><p class="fxn">${esc(f.name)}</p><button type="button" class="fxb" data-a="fix" data-key="${esc(f.key)}">▸ ${esc(f.fix.label)}</button></div>`).join('')}` : ''}`;
-  dock.innerHTML = `<div class="ticket"><p class="sent">Practise five questions from ${esc(chunk.name)}.</p><a class="quiet" href="#/practise">index</a>${items.length ? `<button type="button" class="start" data-a="practise-chunk" data-key="${esc(key)}"><span class="tri"></span>Start</button>` : ''}</div>`;
+  // The readout only carries Stats findings here; with none, the stage takes the full width.
+  read.innerHTML = fl.length ? `<h2>From Stats</h2>${fl.map(f => `<div class="fx"><p class="fxn">${esc(f.name)}</p><button type="button" class="fxb" data-a="fix" data-key="${esc(f.key)}">▸ ${esc(f.fix.label)}</button></div>`).join('')}` : '';
+  document.body.dataset.read = fl.length ? '' : 'none';
+  dock.innerHTML = `<div class="ticket"><p class="sent">Five questions from ${esc(chunk.name)}.</p><a class="quiet" href="#/practise">index</a>${items.length ? `<button type="button" class="start" data-a="practise-chunk" data-key="${esc(key)}"><span class="tri"></span>Start</button>` : ''}</div>`;
+}
+
+// Reagent words in a chunk's description that name one of its reactions become peeks: the short reagent above the
+// arrow (TsCl, PBr3) or a named reaction's first word (Mitsunobu). Whole words, first occurrence only.
+function peekWords(text, lexIn) {
+  const plain = h => String(h || '').replace(/<[^>]+>/g, '');
+  const seen = new Set();
+  for (const e of lexIn.filter(x => x.r)) {
+    const words = [plain(e.above).split(/[,;(]/)[0].trim(), /^[A-Z][a-z]{3,}/.test(e.name) ? e.name.split(/[\s:–-]/)[0] : ''].filter(w => w && w.length > 2 && !/\s/.test(w));
+    for (const w of words) {
+      if (seen.has(w)) continue;
+      const re = new RegExp(`(^|[\\s(;,])(${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=[\\s),;.:]|$)`);
+      if (re.test(text)) { text = text.replace(re, (m, pre, word) => `${pre}${peek(e.id, word)}`); seen.add(w); }
+    }
+  }
+  return text;
 }
 
 const focusModule = key => { const code = String(key).split('/')[0]; if (modOf(code)) store.setPref('module', code); };
