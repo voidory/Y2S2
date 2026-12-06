@@ -217,3 +217,11 @@ test('mastery waits for an unassisted attempt: worked and guided attempts leave 
   const st2 = replay([A('c', t0, 1, 0), A('c', t0 + 1, 1, 2)]);
   assert.equal(view(st2.c, t0 + 2).free, 1);
 });
+
+test('successes above the current stage move the chunk up; failures above it do not move it', () => {
+  const t0 = 1e12;
+  const up = replay([1, 2, 3].map(i => A('c', t0 + i, 1, 1)));
+  assert.equal(up.c.stage, 1);
+  const stay = replay([1, 2].map(i => A('c', t0 + i, 0, 2, 'execution')));
+  assert.equal(stay.c.stage, 0);
+});

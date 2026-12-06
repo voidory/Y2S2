@@ -99,8 +99,9 @@ export function replay(attempts, keyOf = a => a.chunk) {
     s.repeat = !!at.err && at.err === s.lastErr;
     s.lastErr = at.err || null;
 
-    // Stage moves only count attempts made at the chunk's current stage.
-    if (at.stage === s.stage) {
+    // Stage moves count attempts at the chunk's current stage, and successes above it (a past-paper item is served
+    // at guided while its chunk is still at worked, plan.js; a failure above the current stage does not count).
+    if (at.stage === s.stage || (at.stage > s.stage && at.score >= 0.8)) {
       if (at.score >= 0.8) { s.streak += 1; s.fails = 0; }
       else if (at.score < 0.5) { s.fails += 1; s.streak = 0; }
       else { s.streak = 0; s.fails = 0; }
