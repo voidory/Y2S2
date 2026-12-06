@@ -7,7 +7,7 @@ import csv, json, re, pathlib, sys
 
 APP = pathlib.Path(__file__).resolve().parent.parent / "app"
 SRC = APP / "src"
-ORDER = ["gen", "slips", "model", "store", "detect", "plan", "core", "session", "home", "stats", "log", "lexicon", "chunk", "resolve", "embed", "main"]
+ORDER = ["gen", "slips", "model", "store", "detect", "plan", "core", "session", "home", "stats", "log", "lexicon", "chunk", "resolve", "learn", "embed", "main"]
 PACKS = ["cm2041.json", "cm2041-pastpapers.json", "cm2041-notes.json", "cm2031.json", "cm2031-pastpapers.json"]
 
 EXPORTS = {}  # module -> names it exports, filled in ORDER so each import can be checked against what came before

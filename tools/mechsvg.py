@@ -373,12 +373,13 @@ def draw(m, arrows):
         C = ((S[0] + E[0]) / 2 + nx * bow, (S[1] + E[1]) / 2 + ny * bow)
         hx, hy = E[0] - C[0], E[1] - C[1]; HL = math.hypot(hx, hy) or 1; hx, hy = hx / HL, hy / HL
         a1 = (E[0] - hx * 7 - hy * 3.2, E[1] - hy * 7 + hx * 3.2); a2 = (E[0] - hx * 7 + hy * 3.2, E[1] - hy * 7 - hx * 3.2)
-        out.append(f'<path class="arw" d="M{S[0]:.1f},{S[1]:.1f} Q{C[0]:.1f},{C[1]:.1f} {E[0]:.1f},{E[1]:.1f}"/>'
-                   f'<path class="f" d="M{E[0]:.1f},{E[1]:.1f} L{a1[0]:.1f},{a1[1]:.1f} L{a2[0]:.1f},{a2[1]:.1f}Z"/>')
+        # Each arrow is its own group, so the learn page can show them one at a time.
+        out.append(f'<g class="ar"><path class="arw" d="M{S[0]:.1f},{S[1]:.1f} Q{C[0]:.1f},{C[1]:.1f} {E[0]:.1f},{E[1]:.1f}"/>'
+                   f'<path class="f" d="M{E[0]:.1f},{E[1]:.1f} L{a1[0]:.1f},{a1[1]:.1f} L{a2[0]:.1f},{a2[1]:.1f}Z"/></g>')
         for X, Y in (S, C, E):                          # grow the canvas if an arrow bows past the edge
             pass
-    xs = [float(v) for v in re.findall(r"[MQL ](-?[\d.]+),", " ".join(out[-2 * len(arrows):]))] if arrows else []
-    ys = [float(v) for v in re.findall(r",(-?[\d.]+)", " ".join(out[-2 * len(arrows):]))] if arrows else []
+    xs = [float(v) for v in re.findall(r"[MQL ](-?[\d.]+),", " ".join(out[-len(arrows):]))] if arrows else []
+    ys = [float(v) for v in re.findall(r",(-?[\d.]+)", " ".join(out[-len(arrows):]))] if arrows else []
     x0, y0 = min([0] + [x - 4 for x in xs]), min([0] + [y - 4 for y in ys])
     x1, y1 = max([w] + [x + 4 for x in xs]), max([h] + [y + 4 for y in ys])
     vw, vh = x1 - x0, y1 - y0
