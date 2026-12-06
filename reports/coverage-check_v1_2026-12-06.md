@@ -1,0 +1,152 @@
+# Coverage check, v1 (6 Dec 2026)
+
+The question: are all the provided questions, and all the mechanisms drawn in the notes, already in the app?
+Answer: **all the past papers are; most of the rest is not.**
+
+## Method and how sure
+- **Questions:** compared `manifest.csv` with the sources of every app item. Past papers were checked part by part against
+  both audits (rows and marks). Certain.
+- **Mechanisms:**
+  - Rendered every page of the Ito answer notes (T1–T6, plus T2.5), Qiao L1–L9, revision 2, Review 1 key and the five
+    tutorials. That is about 600 pages, 12 per tile, at 40 dpi.
+  - Listed every page that shows curved arrows doing chemistry (not resonance only).
+  - At that resolution I can miss a small arrow inside a busy slide, or tell resonance arrows from mechanism arrows
+    wrongly. I'd expect the list to be about 90 % complete.
+  - I did not re-read the blank Ito notes where an answer version exists.
+  - Held-out files were not opened.
+
+## 1. Provided questions
+
+| source | in the app? |
+|---|---|
+| CM2041 past papers (7 open papers, 53 parts, 650 marks) | yes, every part and every mark |
+| CM2031 past papers (12 open papers, 181 parts, 558 marks) | yes, every part and every mark |
+| CM2041 CA1 AY21/22 (question paper, no solutions) | **no** |
+| CM2041 tutorials I–III, 1st/2nd-Law exercise sheets (47 answers computed in `exercises.csv`) | **no**: catalogued, not turned into items |
+| CM2041 Revision for Ch 1–2 + Solution 8 (20 pp) | **no** |
+| CM2041 worked examples in the notes | partly: the 7 notes-only chunks ask them another way; the examples themselves are not items |
+| CM2031 tutorials 1–5 (10 questions: synthesis, product prediction, 2 mechanisms; no answers given) | **no** |
+| CM2031 Review 1 + key (CA2 debrief items, pKa ranking, 10 MCQs with answers) | **no** |
+| CM2031 revision 2 (CA2 AY25/26 debrief with marking notes, 9 MCQs with answers) | **no** (only Q9 is cited, as a basis) |
+| `Exam Practice Questions [Hard].docx` (4 parts: LiBEt3H, double reductive amination, a 4-box aldol scheme, alkyne/Birch) | **no** |
+| In-lecture quizzes (Wooclap) and "home practice" slides, both lecturers, ~40 items | **no** as items; their reactions are mostly in the lexicon drills |
+| `All Reactions.docx` | not questions: Qiao's reaction maps, already used for the lexicon |
+
+Two cautions before any of this goes in:
+- Some Review 1 and `[Hard]` items look lifted from exam papers. Review 1 p17 shows "Question 4 (a) … (5 marks)". Neither
+  file says which paper. If one is the held-out CA2 AY24/25 or final AY24/25, adding it would unblind a mock. I can't
+  check without opening the held-out paper. Your call: open a held-out paper only to compare, or add these files only
+  after the mocks.
+- The tutorials and most quizzes have no key. Their items would be `basis: claude`.
+
+## 2. Mechanisms drawn in the notes
+
+### Already in the app (25)
+SN2, SN1, E2, SNi (SOCl2/ether), Mitsunobu, HX addition, acid hydration/E1, epoxidation, both epoxide openings, nitration,
+SNAr, benzyne, NaBH4, Grignard addition, acid α-bromination, aldol, Claisen, Michael. Also, from past-paper keys:
+Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide ×2.
+
+### Missing, by examinability
+
+**A. In scope, drawn with full arrows in the notes, and the kind of thing a final asks (about 35):**
+- **Ito T1:**
+  - amine over-alkylation (p23)
+  - Gabriel synthesis (p24)
+  - tosylation + SN2 (p27)
+  - acyl substitution via the tetrahedral intermediate (p28)
+  - SOCl2/pyridine (p29)
+  - PBr3 (p31)
+  - SN1 of t-BuOH + HBr (p44)
+- **T2.5:**
+  - Hg(II) hydration + tautomerism (p11)
+  - alkyne hydroboration → enol → ketone (p12)
+  - Na/NH3 reduction of an alkyne (p16; T5 p37)
+  - acetylide SN2 (p19)
+- **T4:**
+  - bromonium dibromination (p3)
+  - hydroboration transition state (p6)
+  - directed epoxidation of an allylic alcohol (p9)
+- **T5:**
+  - hydride reduction of an amide via the iminium (p7)
+  - LiAlH4 (p11)
+  - DIBAL with a ketone or ester (p18)
+  - Weinreb amide (p19)
+  - nitrile reduction (p21)
+  - BH3 with an acid (p23)
+  - axial vs equatorial hydride attack (pp25–26, stereo)
+  - Birch reduction (pp39, 41, 43)
+  - enol-ether hydrolysis (p40)
+- **T6:**
+  - chromate ester (p4)
+  - PDC via the hydrate (p6)
+  - Swern (p9)
+  - Pinnick (p10)
+  - Baeyer–Villiger (p11; Qiao L3 p11)
+  - OsO4 (pp15–16)
+  - periodate cleavage (p17)
+  - ozonolysis (p20)
+- **Qiao L1:**
+  - ester + 2 RMgX (p39)
+  - acid hydrolysis of a nitrile (p47)
+  - Gilman reagent + acid chloride (p48)
+- **L3:**
+  - acetal formation and hydrolysis (p10)
+  - imine, enamine, hydrazone and oxime condensations (p13, set as "draw the mechanism" home practice)
+  - Wolff–Kishner (p16)
+  - Beckmann (p17)
+  - acid- and base-catalysed tautomerism (p27)
+  - haloform (pp32–33)
+- **L4:**
+  - malonate alkylation + decarboxylation (pp10, 13)
+  - selenoxide elimination (p17)
+- **L5:**
+  - intramolecular aldol (p13, which is also a tutorial question)
+  - LDA cross-aldol (p17)
+  - Dieckmann (p21)
+  - Henry (p23)
+  - Mannich (p24)
+  - amine, thiol and cyanide conjugate additions (pp29–30)
+- **L6:**
+  - nitroalkane Michael with an amidine base (p7)
+  - Robinson in the notes' own version (pp10–13; the app has only the key version, which is not a drill)
+- **L7:**
+  - enamine formation (p7)
+  - Stork alkylation and Michael (pp8, 10)
+  - dithiane alkylation (pp13, 18)
+  - Wittig in the notes' own version (p23; the app has only the past-paper case)
+  - HWE (pp29, 39)
+  - sulfur ylides: epoxide, and cyclopropane by 1,2 vs 1,4 addition (pp32–33, 40)
+
+**B. Drawn, but the lecturer flags them as out of scope:**
+- **L9 protecting groups (about 14 mechanisms):** MOM, THP, silyl on/off, Fischer, Steglich, t-Bu ester, Boc/Cbz. The
+  goal "propose mechanism for protecting and deprotecting reactions" is struck through on p5.
+- **Marked "not tested":**
+  - T3 diazonium reactions
+  - T5 ArNO2 reduction
+  - L7 thioacetal formation and hydrolysis, Arbuzov
+  - L8 tandem radical additions
+- **Labelled "extra reading" or beyond:** L7 Julia and Peterson; L5 p37 nucleophilic epoxidation.
+
+**C. Radicals (L8, about 6):**
+- the steps: homolysis, abstraction, addition and combination
+- methane chlorination chain
+- Bu3SnH reduction
+- cumene → phenol
+- Giese addition
+- 5-exo cyclisation
+
+These need half-headed (fishhook) arrows. `mechsvg` cannot draw them yet.
+
+## 3. A scope statement that changes the picture (new, needs you)
+Qiao's revision 2 (p10) lists the AY25/26 final format: "Mechanism question (exclude chapter 8 & 9)".
+- **Reading 1:** in Qiao's own numbering, Topic 8 = carbonyl and Topic 9 = radicals. That would remove most of group A's
+  Qiao half.
+- **Reading 2:** it means lectures 8 and 9 by file name, i.e. radicals and protecting groups. That matches the struck
+  goal in L9.
+- **Evidence against reading 1:** every open final set a 10-mark Qiao carbonyl mechanism (AY20/21 Q6, AY21/22 Q5,
+  AY22/23 3(b), AY23/24 Q5).
+
+I can't settle this from the files. It is worth one email to Qiao. Until then I would build group A, Ito's half first:
+it is in scope on both readings.
+
+Recorded in `modules/CM2031/notes.md` (Scope statements for AY25/26).

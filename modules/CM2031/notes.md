@@ -10,6 +10,12 @@
 - Unknown author: `Exam/CM2031 Exam Practice Questions [Hard].docx`; summary sheets HSAB, SN_or_E, S_P_B_Name, Product_Flow.
 - Not in Sources but cited by Ito's answer keys: AY19/20 sem 1 CA1, AY20/21 sem 1 final. The course apparently ran in semester 1 before. Worth asking seniors or the library for them.
 
+## Scope statements for AY25/26 (found 6 Dec in the coverage check)
+- Qiao revision 2 p10, "Final exam format": fill in the box; short answer; (retro)synthesis; "Mechanism question (exclude chapter 8 & 9)". Ambiguous. In Qiao's own topic numbering, 8 = carbonyl and 9 = radicals. His slide titles number the radical lecture 9 and protecting groups 10, but the files are named Lecture 8 and 9. Past finals set a 10-mark Qiao carbonyl mechanism every year (AY20/21 Q6, AY21/22 Q5, AY22/23 3(b), AY23/24 Q5). So "carbonyl excluded" would be a real change. Ask the lecturer.
+- Qiao L9 (protecting groups) p5: the goal "Propose mechanism for protecting and deprotecting reactions" is struck through.
+- Review 1 p2–3: CA2 AY25/26 is fill-in-the-box and short answer, with "No mechanism drawing".
+- Ito Topic 3 p14 and Topic 5 p42: diazonium-salt reactions and ArNO2 reduction are marked "Mechanisms Not Tested". Qiao L7 p14–15 (thioacetal formation and hydrolysis) and p38 (Arbuzov) are marked "not tested". L8 p36: tandem radical additions are "not tested".
+
 ## Held-out
 Final AY24/25, CA1 AY25/26, CA2 AY24/25, plus the `CA1_*_Merged` compilations.
 
