@@ -96,10 +96,10 @@ Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide Ã
   - Beckmann (p17)
   - acid- and base-catalysed tautomerism (p27)
   - haloform (pp32â€“33)
-- **L4:**
+- **L4** (6 Dec: added as the notes' p13 acetoacetic alkylation (enolate + SN2, Claude's arrows: the notes draw none) and the cyclic decarboxylation (notes' arrows, then Claude's two acid tautomerisation steps to the ketone); the ester hydrolysis between them has no arrows in the notes and is not drawn. Selenoxide syn elimination added, starting at the selenoxide as the notes do):
   - malonate alkylation + decarboxylation (pp10, 13)
   - selenoxide elimination (p17)
-- **L5:**
+- **L5** (6 Dec: all added. The intramolecular aldol is the notes' 'Mechanism??' and Tutorial 5 Q1, with no answer anywhere, so the arrows are Claude's; it uses the notes' hexane-2,5-dione, while the lexicon drill uses octane-2,7-dione. The LDA cross-aldol (cyclohexanone + MeCHO), Henry (MeNO2 + PhCHO), Mannich (pentan-3-one), thiol (BnSH + methyl acrylate) and cyanide (cycloheptenone) cases use the notes' own substrates. The Dieckmann drawing uses the lexicon's 1,6-diester, five-membered ring; the notes draw the 1,7 case. The cyanide drill is parked under the NaCN/enal issue (75 held out)):
   - intramolecular aldol (p13, which is also a tutorial question)
   - LDA cross-aldol (p17)
   - Dieckmann (p21)
