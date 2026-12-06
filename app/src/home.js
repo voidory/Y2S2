@@ -20,18 +20,20 @@ export function renderHome() {
   ui.rows = Object.fromEntries(list.map(r => [r.chunk.id, r]));
   const pick = H.sel.size ? null : list.find(r => r.hasItems && !r.out);
   const areas = [...new Set(mod.chunks.map(c => c.id[0]))];
-  const total = mod.chunks.reduce((t, c) => t + c.marks, 0);
-  const at = list.filter(r => r.v.seen && r.v.free && r.v.m >= PARAMS.target).reduce((t, r) => t + r.chunk.marks, 0);
+  // Notes-only chunks (content/cm2041-notes.json) carry a nominal weight, not audited marks, so they stay out of the tallies.
+  const audited = c => !c.notes;
+  const total = mod.chunks.filter(audited).reduce((t, c) => t + c.marks, 0);
+  const at = list.filter(r => audited(r.chunk) && r.v.seen && r.v.free && r.v.m >= PARAMS.target).reduce((t, r) => t + r.chunk.marks, 0);
   stage.innerHTML = `<div class="ix">
     <p class="mods" role="tablist" aria-label="Module">${app.content.modules.map(m => `<button type="button" role="tab" data-a="mod" data-code="${esc(m.code)}" aria-selected="${m.code === mod.code}">${esc(WORD[m.code] || m.code)}<span class="cc">${esc(m.code)}</span></button>`).join('<span class="sl">/</span>')}
       <span class="tally">${Math.round(100 * at / total)}% of ${total} audited marks at the ${pct(PARAMS.target)} target</span></p>
     <div class="cols" style="--n:${areas.length}">${areas.map(a => {
-      const cs = mod.chunks.filter(c => c.id[0] === a), mk = cs.reduce((t, c) => t + c.marks, 0);
+      const cs = mod.chunks.filter(c => c.id[0] === a), mk = cs.filter(audited).reduce((t, c) => t + c.marks, 0);
       return `<section class="col"><h2 class="ah">${esc(areaName(mod, a))}<span>${mk} marks</span></h2><ol>${cs.map(c => {
         const r = ui.rows[c.id], v = r.v;
-        const cls = ['ch', `t${tier(c.marks)}`, r.out ? 'out' : '', r.hasItems ? '' : 'none', H.sel.has(c.id) ? 'sel' : '', pick && pick.chunk.id === c.id ? 'pick' : ''].join(' ');
+        const cls = ['ch', `t${c.notes ? 1 : tier(c.marks)}`, c.notes ? 'nt' : '', r.out ? 'out' : '', r.hasItems ? '' : 'none', H.sel.has(c.id) ? 'sel' : '', pick && pick.chunk.id === c.id ? 'pick' : ''].join(' ');
         return `<li><button type="button" class="${cls}" data-a="ch" data-id="${esc(c.id)}" style="--m:${shownM(v).toFixed(3)}" aria-pressed="${H.sel.has(c.id)}"${r.hasItems ? '' : ' aria-disabled="true"'}>
-          <span class="id">${esc(c.id)}</span><span class="nm">${esc(c.name)}</span><span class="pc">${!r.hasItems ? 'no items' : mastText(v)}</span>${v.lastErr ? `<span class="le">${esc(v.lastErr)}${v.repeat ? ' (twice)' : ''}</span>` : ''}</button></li>`;
+          <span class="id">${esc(c.id)}</span><span class="nm">${esc(c.name)}</span><span class="pc">${!r.hasItems ? 'no items' : mastText(v)}</span>${c.notes ? '<span class="nn">notes only: on no open paper</span>' : ''}${v.lastErr ? `<span class="le">${esc(v.lastErr)}${v.repeat ? ' (twice)' : ''}</span>` : ''}</button></li>`;
       }).join('')}</ol></section>`;
     }).join('')}</div></div>`;
   H.pick = pick;
@@ -72,7 +74,7 @@ function homeRead() {
   }
   const c = r.chunk, v = r.v, key = r.key;
   const tri = store.progress.attempts.filter(a => a.chunk === key && a.kind === 'triage');
-  read.innerHTML = `<h2>${esc(c.id)} ${esc(c.name)}</h2><dl><dt>marks</dt><dd>${c.marks}</dd><dt>mastery</dt><dd>${mastText(v, 'untried')}</dd>
+  read.innerHTML = `<h2>${esc(c.id)} ${esc(c.name)}</h2><dl><dt>marks</dt><dd>${c.notes ? 'none on open papers (from the notes)' : c.marks}</dd><dt>mastery</dt><dd>${mastText(v, 'untried')}</dd>
     <dt>stage</dt><dd>${v.seen ? STAGES[v.stage] : '–'}</dd><dt>last</dt><dd>${v.seen ? (doneToday(v) ? 'today — come back tomorrow' : v.due >= 1 ? `${Math.round(v.elapsed)} d ago, due for review` : `${Math.round(v.elapsed)} d ago`) : '–'}</dd>
     ${v.lastErr ? `<dt>last error</dt><dd>${esc(v.lastErr)}${v.repeat ? ', twice' : ''}</dd>` : ''}${tri.length ? `<dt>triage</dt><dd>${tri.filter(a => a.score >= 1).length} of ${tri.length} named</dd>` : ''}
     <dt>in</dt><dd>${esc((c.scope || []).map(asName).join(', ') || '–')}</dd></dl>

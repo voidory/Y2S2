@@ -4,7 +4,7 @@ const R = new URL('../app/', import.meta.url).href;
 const { mergePacks, unparked } = await import(R + 'src/store.js');
 const { sessionPick, isPast } = await import(R + 'src/plan.js');
 const { replay, view } = await import(R + 'src/model.js');
-const packs = ['cm2041', 'cm2041-pastpapers', 'cm2031', 'cm2031-pastpapers'].map(n => JSON.parse(readFileSync(new URL(`content/${n}.json`, R))));
+const packs = ['cm2041', 'cm2041-pastpapers', 'cm2041-notes', 'cm2031', 'cm2031-pastpapers'].map(n => JSON.parse(readFileSync(new URL(`content/${n}.json`, R))));
 const content = mergePacks(packs);
 const all = content.items; content.items = unparked(all, content.issues, {});
 const DAYS = +(process.argv[2] || 21), SEED = +(process.argv[3] || 1), N = +(process.argv[4] || 10);

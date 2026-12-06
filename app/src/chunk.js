@@ -17,7 +17,7 @@ export function renderChunk(key) {
   const drawn = lexIn.filter(e => e.r), mechs = [...lexIn.flatMap(e => e.mech || []), ...(chunk.mechs || [])];
   const atts = store.progress.attempts.filter(a => a.chunk === key && !isTriage(a)).sort((a, b) => b.t - a.t);
   const tri = store.progress.attempts.filter(a => a.chunk === key && a.kind === 'triage');
-  const facts = [['area', esc(areaName(mod, id[0]))], ['kind', esc(KIND[chunk.kind] || chunk.kind || '')], ['marks', chunk.marks],
+  const facts = [['area', esc(areaName(mod, id[0]))], ['kind', esc(KIND[chunk.kind] || chunk.kind || '')], ['marks', chunk.notes ? 'none on open papers: a notes-only chunk, weighted as 4 marks' : chunk.marks],
     ['stage', v.seen ? STAGES[v.stage] : 'not started'], ['mastery', v.seen && v.free ? `${pct(v.m)} (target ${pct(PARAMS.target)})` : v.seen ? 'learning: shown after a first attempt at independent or timed' : 'untried'],
     ...(v.seen ? [['half-life', `${v.h.toFixed(1)} days`], ['last', v.elapsed < 1 ? 'today' : `${Math.round(v.elapsed)} days ago`]] : []),
     ...(v.lastErr ? [['last error', `${esc(v.lastErr)}${v.repeat ? ', twice' : ''}`]] : []),

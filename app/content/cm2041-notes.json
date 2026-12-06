@@ -1,0 +1,434 @@
+{
+ "format": "y2s2-content/1",
+ "name": "CM2041 notes-only chunks",
+ "note": "Chunks the notes teach with a worked example or an exercise, but no open paper examines. Chosen by a fixed rule: every notes section with a worked example or an exercise with an answer, whose examples no audit row cites in taught_at. Weighted as 4 marks each. Items are Claude-written and ask the notes examples another way (inverted, or a new case); answers are computed. No past-paper text.",
+ "modules": [
+  {
+   "code": "CM2041",
+   "name": "Physical chemistry: thermodynamics, kinetics, surfaces",
+   "chunks": [
+    {
+     "id": "K8",
+     "name": "Rates by species and units of k",
+     "kind": "computation",
+     "short": "Rate|defs",
+     "blurb": "Rate of reaction against rates of formation and consumption, and the units of k for each order. Goto Ch 1 Examples 1–2 and the units slide (p 28). Notes only: on no open paper.",
+     "marks": 4,
+     "notes": true
+    },
+    {
+     "id": "T7",
+     "name": "Partial derivatives of equations of state",
+     "kind": "derivation",
+     "short": "Partial|derivs",
+     "blurb": "Partial derivatives of p(T, V<sub>m</sub>) for an equation of state, expansion coefficient and compressibility, reciprocal and cyclic rules. Thermo I Examples 3–8. Notes only: on no open paper.",
+     "marks": 4,
+     "notes": true
+    },
+    {
+     "id": "T8",
+     "name": "Heat capacities",
+     "kind": "computation",
+     "short": "Heat|capacity",
+     "blurb": "q = mcΔT, C<sub>p</sub> − C<sub>V</sub> = R, and integrating a temperature-dependent C<sub>p</sub>. Thermo II Examples 3 and 9. Notes only: on no open paper.",
+     "marks": 4,
+     "notes": true
+    },
+    {
+     "id": "T9",
+     "name": "Standard reaction enthalpy and entropy",
+     "kind": "computation",
+     "short": "ΔrH°|ΔrS°",
+     "blurb": "Reaction enthalpy and entropy from tabulated formation enthalpies and standard entropies. Thermo II Example 10, Thermo III Example 5. Notes only: on no open paper.",
+     "marks": 4,
+     "notes": true
+    },
+    {
+     "id": "T10",
+     "name": "Gibbs energy and equilibrium",
+     "kind": "computation",
+     "short": "ΔG and K",
+     "blurb": "ΔrG = ΔrG° + RT ln Q, ΔrG° = −RT ln K, extent of reaction and van't Hoff. Thermo IV Examples 1–6. Notes only: on no open paper.",
+     "marks": 4,
+     "notes": true
+    },
+    {
+     "id": "S5",
+     "name": "Dipole moments and polarisability",
+     "kind": "computation",
+     "short": "μ and α",
+     "blurb": "Dipole moment from partial charges, vector sum of two dipoles, induced dipole and polarisability volume. Goto Ch 3 pp 8–9, Examples 1–2. Notes only: on no open paper.",
+     "marks": 4,
+     "notes": true
+    },
+    {
+     "id": "S6",
+     "name": "Solution, colloid or suspension",
+     "kind": "recall",
+     "short": "Colloids",
+     "blurb": "Classifying a mixture by particle size and its properties (Tyndall effect, filtration, settling). Goto Ch 4 pp 2–4, 15. Notes only: on no open paper.",
+     "marks": 4,
+     "notes": true
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "n-k8-rate-species",
+   "chunk": "CM2041/K8",
+   "type": "numeric",
+   "gen": "rateBySpecies",
+   "marks": 2,
+   "sf": 2,
+   "unit": "mmol dm⁻³ s⁻¹",
+   "prompt": "For $ {=a}\\,\\mathrm{A} + {=b}\\,\\mathrm{B} \\longrightarrow \\mathrm{C} + {=d}\\,\\mathrm{D}$, B is used up at {rB} mmol dm<sup>−3</sup> s<sup>−1</sup>. At what rate does D form?",
+   "hint": "$v = -\\dfrac{1}{b}\\dfrac{\\dd\\conc{B}}{\\dd t} = \\dfrac{1}{d}\\dfrac{\\dd\\conc{D}}{\\dd t}$.",
+   "worked": "$$v = \\frac{1}{{=b}}\\times{=rB} = {=v}\\un{mmol\\,dm^{-3}\\,s^{-1}}, \\qquad \\frac{\\dd\\conc{D}}{\\dd t} = {=d}\\,v$$ So D forms at <b>{ans} mmol dm<sup>−3</sup> s<sup>−1</sup></b>.",
+   "source": "Claude-written practice item (notes: Goto Ch 1 Example 1, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-k8-species-n2o5",
+   "chunk": "CM2041/K8",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Write the rate of reaction for $2\\,\\mathrm{N_2O_5} \\longrightarrow 4\\,\\mathrm{NO_2} + \\mathrm{O_2}$ in terms of each species. If O<sub>2</sub> forms at $1.5 \\times 10^{-4}\\un{mol\\,dm^{-3}\\,s^{-1}}$, how fast are N<sub>2</sub>O<sub>5</sub> used up and NO<sub>2</sub> formed?",
+   "hint": "Divide each rate by its coefficient; reactants get a minus sign.",
+   "answer": "$$v = -\\frac{1}{2}\\frac{\\dd\\conc{N_2O_5}}{\\dd t} = \\frac{1}{4}\\frac{\\dd\\conc{NO_2}}{\\dd t} = \\frac{\\dd\\conc{O_2}}{\\dd t}$$ With $v = 1.5 \\times 10^{-4}\\un{mol\\,dm^{-3}\\,s^{-1}}$: N<sub>2</sub>O<sub>5</sub> is used up at $3.0 \\times 10^{-4}$ and NO<sub>2</sub> forms at $6.0 \\times 10^{-4}\\un{mol\\,dm^{-3}\\,s^{-1}}$.",
+   "rubric": [
+    "Rate expression with the right coefficients and signs",
+    "N<sub>2</sub>O<sub>5</sub> consumption, 3.0 × 10<sup>−4</sup>",
+    "NO<sub>2</sub> formation, 6.0 × 10<sup>−4</sup>"
+   ],
+   "source": "Claude-written practice item (notes: Goto Ch 1 Examples 1–2, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-k8-units",
+   "chunk": "CM2041/K8",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Give the units of $k$ (concentrations in mol dm<sup>−3</sup>, time in s) for (a) rate $= k\\conc{A}^2\\conc{B}$, (b) rate $= k\\conc{A}^{1/2}\\conc{B}$, (c) rate $= k$.",
+   "hint": "Rate is always mol dm<sup>−3</sup> s<sup>−1</sup>; for overall order $n$, $k$ has units (mol dm<sup>−3</sup>)<sup>1−n</sup> s<sup>−1</sup>.",
+   "answer": "(a) Overall order 3: $\\mathrm{dm^6\\,mol^{-2}\\,s^{-1}}$. (b) Overall order 3/2: $\\mathrm{dm^{3/2}\\,mol^{-1/2}\\,s^{-1}}$. (c) Zero order: $\\mathrm{mol\\,dm^{-3}\\,s^{-1}}$, the units of the rate itself.",
+   "rubric": [
+    "Third order",
+    "Order 3/2",
+    "Zero order"
+   ],
+   "source": "Claude-written practice item (notes: Goto Ch 1 p 28, units of rate constants, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t7-hard-sphere",
+   "chunk": "CM2041/T7",
+   "type": "self",
+   "marks": 4,
+   "prompt": "A gas obeys $p(V_\\mathrm{m} - b) = RT$ with $b$ constant. Find $\\left(\\dfrac{\\partial p}{\\partial T}\\right)_{V_\\mathrm{m}}$ and $\\left(\\dfrac{\\partial p}{\\partial V_\\mathrm{m}}\\right)_T$, then show that the mixed second derivative is the same in either order.",
+   "hint": "Write $p = \\dfrac{RT}{V_\\mathrm{m} - b}$ first, then differentiate holding the other variable fixed.",
+   "answer": "$$p = \\frac{RT}{V_\\mathrm{m} - b}, \\qquad \\left(\\frac{\\partial p}{\\partial T}\\right)_{V_\\mathrm{m}} = \\frac{R}{V_\\mathrm{m} - b}, \\qquad \\left(\\frac{\\partial p}{\\partial V_\\mathrm{m}}\\right)_T = -\\frac{RT}{(V_\\mathrm{m} - b)^2}$$ Differentiating the first by $V_\\mathrm{m}$ and the second by $T$ both give $-\\dfrac{R}{(V_\\mathrm{m} - b)^2}$.",
+   "rubric": [
+    "Rearranged for $p$",
+    "$(\\partial p/\\partial T)_{V_\\mathrm{m}}$",
+    "$(\\partial p/\\partial V_\\mathrm{m})_T$ with its sign",
+    "Both mixed derivatives shown equal"
+   ],
+   "weights": [
+    0.5,
+    1,
+    1.5,
+    1
+   ],
+   "source": "Claude-written practice item (notes: Thermo I Examples 3–4, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t7-virial",
+   "chunk": "CM2041/T7",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Truncated virial equation: $p = \\dfrac{RT}{V_\\mathrm{m}}\\left(1 + \\dfrac{B}{V_\\mathrm{m}}\\right)$, with $B$ taken as constant. Find $\\left(\\dfrac{\\partial p}{\\partial T}\\right)_{V_\\mathrm{m}}$ and $\\left(\\dfrac{\\partial p}{\\partial V_\\mathrm{m}}\\right)_T$.",
+   "hint": "Expand first: $p = \\dfrac{RT}{V_\\mathrm{m}} + \\dfrac{BRT}{V_\\mathrm{m}^2}$.",
+   "answer": "$$\\left(\\frac{\\partial p}{\\partial T}\\right)_{V_\\mathrm{m}} = \\frac{R}{V_\\mathrm{m}}\\left(1 + \\frac{B}{V_\\mathrm{m}}\\right), \\qquad \\left(\\frac{\\partial p}{\\partial V_\\mathrm{m}}\\right)_T = -\\frac{RT}{V_\\mathrm{m}^2} - \\frac{2BRT}{V_\\mathrm{m}^3}$$ With $B = 0$ both reduce to the ideal-gas results.",
+   "rubric": [
+    "$(\\partial p/\\partial T)_{V_\\mathrm{m}}$",
+    "$(\\partial p/\\partial V_\\mathrm{m})_T$, both terms",
+    "Checks the $B = 0$ limit"
+   ],
+   "weights": [
+    1,
+    1.5,
+    0.5
+   ],
+   "source": "Claude-written practice item (notes: Thermo I Examples 3–4 and the virial equation, p 18, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t7-alpha-kappa",
+   "chunk": "CM2041/T7",
+   "type": "self",
+   "marks": 4,
+   "prompt": "For the gas $p(V_\\mathrm{m} - b) = RT$, find the expansion coefficient $\\alpha = \\dfrac{1}{V}\\left(\\dfrac{\\partial V}{\\partial T}\\right)_p$ and the isothermal compressibility $\\kappa_T = -\\dfrac{1}{V}\\left(\\dfrac{\\partial V}{\\partial p}\\right)_T$. Do they reduce to $1/T$ and $1/p$ when $b = 0$?",
+   "hint": "Solve for $V$: $V = \\dfrac{nRT}{p} + nb$.",
+   "answer": "$$V = \\frac{nRT}{p} + nb, \\quad \\left(\\frac{\\partial V}{\\partial T}\\right)_p = \\frac{nR}{p}, \\quad \\left(\\frac{\\partial V}{\\partial p}\\right)_T = -\\frac{nRT}{p^2}$$ $$\\alpha = \\frac{R}{pV_\\mathrm{m}} = \\frac{V_\\mathrm{m} - b}{TV_\\mathrm{m}}, \\qquad \\kappa_T = \\frac{RT}{p^2V_\\mathrm{m}} = \\frac{V_\\mathrm{m} - b}{pV_\\mathrm{m}}$$ With $b = 0$, $V_\\mathrm{m} - b = V_\\mathrm{m}$, so $\\alpha = 1/T$ and $\\kappa_T = 1/p$, as for the ideal gas.",
+   "rubric": [
+    "$V$ as a function of $T$ and $p$",
+    "$\\alpha$",
+    "$\\kappa_T$",
+    "The $b = 0$ check"
+   ],
+   "weights": [
+    1,
+    1.25,
+    1.25,
+    0.5
+   ],
+   "source": "Claude-written practice item (notes: Thermo I Example 6, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t7-cyclic",
+   "chunk": "CM2041/T7",
+   "type": "self",
+   "marks": 3,
+   "prompt": "For a perfect gas, work out $\\left(\\dfrac{\\partial p}{\\partial V}\\right)_T$, $\\left(\\dfrac{\\partial V}{\\partial T}\\right)_p$ and $\\left(\\dfrac{\\partial T}{\\partial p}\\right)_V$, and show that their product is $-1$.",
+   "hint": "Write each variable in terms of the other two from $pV = nRT$ before differentiating.",
+   "answer": "$$\\left(\\frac{\\partial p}{\\partial V}\\right)_T = -\\frac{nRT}{V^2}, \\quad \\left(\\frac{\\partial V}{\\partial T}\\right)_p = \\frac{nR}{p}, \\quad \\left(\\frac{\\partial T}{\\partial p}\\right)_V = \\frac{V}{nR}$$ Product: $-\\dfrac{nRT}{V^2}\\cdot\\dfrac{nR}{p}\\cdot\\dfrac{V}{nR} = -\\dfrac{nRT}{pV} = -1$, the cyclic rule.",
+   "rubric": [
+    "The three derivatives",
+    "Product simplified with $pV = nRT$",
+    "Result $-1$"
+   ],
+   "weights": [
+    1.5,
+    1,
+    0.5
+   ],
+   "source": "Claude-written practice item (notes: Thermo I Example 7 and the cyclic rule, p 50, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t8-final-temp",
+   "chunk": "CM2041/T8",
+   "type": "numeric",
+   "gen": "heatToTemp",
+   "marks": 2,
+   "sf": 3,
+   "unit": "°C",
+   "prompt": "{q} kJ of heat goes into a {m} g metal block (specific heat capacity {c} J g<sup>−1</sup> K<sup>−1</sup>) at {Ti} °C. What is its final temperature?",
+   "hint": "$q = mc\\Delta T$; keep $q$ in J.",
+   "worked": "$$\\Delta T = \\frac{q}{mc} = \\frac{{=q} \\times 10^{3}\\un{J}}{{=m}\\un{g} \\times {=c}\\un{J\\,g^{-1}\\,K^{-1}}} = {=dT}\\un{K}$$ Final temperature: <b>{ans} °C</b>.",
+   "source": "Claude-written practice item (notes: Thermo II Example 3, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t8-cp-poly",
+   "chunk": "CM2041/T8",
+   "type": "numeric",
+   "gen": "cpPolyDeltaU",
+   "marks": 4,
+   "sf": 3,
+   "unit": "kJ",
+   "prompt": "A perfect gas has $C_{p,\\mathrm{m}} = ({=a} + {=b}\\,T/\\mathrm{K})\\un{J\\,K^{-1}\\,mol^{-1}}$. {n} mol of it is heated at constant volume from {T1} K to {T2} K. Find $\\Delta U$.",
+   "hint": "At constant volume $\\Delta U = \\int nC_{V,\\mathrm{m}}\\,\\dd T$, with $C_{V,\\mathrm{m}} = C_{p,\\mathrm{m}} - R$.",
+   "worked": "$$\\Delta H = n\\left[a(T_2 - T_1) + \\tfrac{b}{2}(T_2^2 - T_1^2)\\right] = {=dH}\\un{kJ}$$ $$\\Delta U = \\Delta H - nR(T_2 - T_1)$$ So $\\Delta U$ = <b>{ans} kJ</b>.",
+   "source": "Claude-written practice item (notes: Thermo II Example 9, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t8-cp-cv",
+   "chunk": "CM2041/T8",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Why is $C_p$ larger than $C_V$ for a gas? Show that $C_{p,\\mathrm{m}} - C_{V,\\mathrm{m}} = R$ for a perfect gas.",
+   "hint": "Start from $H = U + pV$ and differentiate with respect to $T$.",
+   "answer": "At constant pressure the gas expands as it warms, so part of the heat goes into work against the surroundings and a larger heat is needed for the same rise in temperature. For a perfect gas, $H = U + pV = U + nRT$, so $\\dfrac{\\dd H}{\\dd T} = \\dfrac{\\dd U}{\\dd T} + nR$, i.e. $C_p = C_V + nR$, or $C_{p,\\mathrm{m}} - C_{V,\\mathrm{m}} = R$ per mole.",
+   "rubric": [
+    "Expansion work at constant pressure",
+    "$H = U + nRT$ for a perfect gas",
+    "Differentiated to $C_{p,\\mathrm{m}} - C_{V,\\mathrm{m}} = R$"
+   ],
+   "source": "Claude-written practice item (notes: Thermo II, heat capacities and Example 9, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t9-alkane",
+   "chunk": "CM2041/T9",
+   "type": "numeric",
+   "gen": "alkaneFormation",
+   "marks": 3,
+   "sf": 3,
+   "unit": "kJ mol⁻¹",
+   "prompt": "The standard enthalpy of combustion of the alkane C$_{n}$H$_{2n+2}$ with $n = {=n}$ is ${=dcH}\\un{kJ\\,mol^{-1}}$ (water as liquid). With $\\Delta_\\mathrm{f}H^\\circ$(CO<sub>2</sub>, g) $= -393.51$ and $\\Delta_\\mathrm{f}H^\\circ$(H<sub>2</sub>O, l) $= -285.83\\un{kJ\\,mol^{-1}}$, find the alkane's standard enthalpy of formation.",
+   "hint": "Balance the combustion first; then $\\Delta_\\mathrm{c}H^\\circ = \\sum\\nu\\Delta_\\mathrm{f}H^\\circ(\\text{products}) - \\Delta_\\mathrm{f}H^\\circ(\\text{alkane})$, with O<sub>2</sub> at zero.",
+   "worked": "C$_n$H$_{2n+2}$ burns to $n$ CO<sub>2</sub> and $n + 1$ H<sub>2</sub>O: $$\\sum\\nu\\Delta_\\mathrm{f}H^\\circ(\\text{products}) = {=prod}\\un{kJ\\,mol^{-1}}$$ $$\\Delta_\\mathrm{f}H^\\circ = {=prod} - ({=dcH})$$ So $\\Delta_\\mathrm{f}H^\\circ$ = <b>{ans} kJ mol<sup>−1</sup></b>.",
+   "source": "Claude-written practice item (notes: Thermo II Example 10; data from standard tables (Atkins), asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t9-gibbs-na",
+   "chunk": "CM2041/T9",
+   "type": "self",
+   "marks": 4,
+   "prompt": "For $2\\,\\mathrm{Na(s)} + 2\\,\\mathrm{H_2O(l)} \\longrightarrow 2\\,\\mathrm{NaOH(aq)} + \\mathrm{H_2(g)}$ the notes find $\\Delta_\\mathrm{r}H^\\circ = -368\\un{kJ}$ and $\\Delta_\\mathrm{r}S^\\circ = -11\\un{J\\,K^{-1}}$. Find $\\Delta_\\mathrm{r}G^\\circ$ at 298 K. Taking both as constant, above what temperature would the reaction stop being spontaneous? Comment on the number.",
+   "hint": "$\\Delta G = \\Delta H - T\\Delta S$; mind kJ against J.",
+   "answer": "$$\\Delta_\\mathrm{r}G^\\circ = -368\\un{kJ} - (298\\un{K})(-0.011\\un{kJ\\,K^{-1}}) = -365\\un{kJ}$$ $\\Delta_\\mathrm{r}G^\\circ = 0$ at $T = \\Delta_\\mathrm{r}H^\\circ/\\Delta_\\mathrm{r}S^\\circ = 368\\,000/11 \\approx 3.3 \\times 10^{4}\\un{K}$. The entropy term is tiny next to the enthalpy, so the reaction is spontaneous at any temperature where water is liquid; the crossover is far outside the range where constant $\\Delta H$ and $\\Delta S$ could hold.",
+   "rubric": [
+    "$\\Delta_\\mathrm{r}G^\\circ \\approx -365$ kJ with units consistent",
+    "Crossover $T = \\Delta H/\\Delta S \\approx 3.3 \\times 10^4$ K",
+    "Comment: enthalpy-driven; the crossover is unphysical"
+   ],
+   "weights": [
+    1.5,
+    1.5,
+    1
+   ],
+   "source": "Claude-written practice item (notes: Thermo II Example 10 and Thermo III Example 5, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t10-k-from-g",
+   "chunk": "CM2041/T10",
+   "type": "numeric",
+   "gen": "kFromDeltaG",
+   "marks": 2,
+   "sf": 3,
+   "unit": "",
+   "prompt": "A reaction has $\\Delta_\\mathrm{r}G^\\circ = {=dG}\\un{kJ\\,mol^{-1}}$ at {tc} °C. Find its equilibrium constant $K$.",
+   "hint": "$\\Delta_\\mathrm{r}G^\\circ = -RT\\ln K$, with $T$ in kelvin.",
+   "worked": "$$\\ln K = -\\frac{\\Delta_\\mathrm{r}G^\\circ}{RT} = -\\frac{{=dG} \\times 10^{3}}{8.314 \\times {=T}} = {=x}$$ So $K$ = <b>{ans}</b>.",
+   "source": "Claude-written practice item (notes: Thermo IV Examples 3–4, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t10-vant-hoff",
+   "chunk": "CM2041/T10",
+   "type": "numeric",
+   "gen": "vantHoffK2",
+   "marks": 3,
+   "sf": 3,
+   "unit": "",
+   "prompt": "A reaction has $K = {=K1}$ at {T1} K and $\\Delta_\\mathrm{r}H^\\circ = {=dH}\\un{kJ\\,mol^{-1}}$, taken as constant. Find $K$ at {T2} K.",
+   "hint": "$\\ln\\dfrac{K_2}{K_1} = -\\dfrac{\\Delta_\\mathrm{r}H^\\circ}{R}\\left(\\dfrac{1}{T_2} - \\dfrac{1}{T_1}\\right)$.",
+   "worked": "$$\\ln\\frac{K_2}{K_1} = -\\frac{{=dH} \\times 10^{3}}{8.314}\\left(\\frac{1}{{=T2}} - \\frac{1}{{=T1}}\\right) = {=lnr}$$ So $K_2$ = <b>{ans}</b>.",
+   "source": "Claude-written practice item (notes: Thermo IV Example 5, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t10-gibbs-q",
+   "chunk": "CM2041/T10",
+   "type": "numeric",
+   "gen": "gibbsQ",
+   "marks": 2,
+   "sf": 3,
+   "unit": "kJ mol⁻¹",
+   "prompt": "At {T} K a reaction has $\\Delta_\\mathrm{r}G^\\circ = {=dG0}\\un{kJ\\,mol^{-1}}$. The mixture has reaction quotient $Q = {=Q}$. Find $\\Delta_\\mathrm{r}G$. Which way does the reaction run?",
+   "hint": "$\\Delta_\\mathrm{r}G = \\Delta_\\mathrm{r}G^\\circ + RT\\ln Q$; negative means forward.",
+   "worked": "$$RT\\ln Q = 8.314 \\times {=T} \\times \\ln({=Q}) = {=rt}\\un{kJ\\,mol^{-1}}$$ So $\\Delta_\\mathrm{r}G$ = <b>{ans} kJ mol<sup>−1</sup></b>: forward if negative, backward if positive.",
+   "source": "Claude-written practice item (notes: Thermo IV, ΔrG = ΔrG° + RT ln Q, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-t10-extent",
+   "chunk": "CM2041/T10",
+   "type": "self",
+   "marks": 4,
+   "prompt": "$\\mathrm{CO(g)} + \\mathrm{H_2O(g)} \\rightleftharpoons \\mathrm{CO_2(g)} + \\mathrm{H_2(g)}$ has $K = 4.0$ at the temperature of interest. A vessel starts with 1.0 mol CO and 2.0 mol H<sub>2</sub>O and nothing else. Find the extent of reaction $\\xi$ at equilibrium and the amount of each gas.",
+   "hint": "Moles of gas don't change, so $K$ can be written with amounts: $K = \\dfrac{\\xi^2}{(1 - \\xi)(2 - \\xi)}$.",
+   "answer": "$$4.0 = \\frac{\\xi^2}{(1 - \\xi)(2 - \\xi)} \\;\\Rightarrow\\; 3\\xi^2 - 12\\xi + 8 = 0 \\;\\Rightarrow\\; \\xi = \\frac{12 - \\sqrt{48}}{6} = 0.845\\un{mol}$$ (the other root, 3.15 mol, would use more CO than there is). At equilibrium: CO 0.155 mol, H<sub>2</sub>O 1.155 mol, CO<sub>2</sub> 0.845 mol, H<sub>2</sub> 0.845 mol.",
+   "rubric": [
+    "$K$ written in terms of $\\xi$",
+    "Quadratic solved, physical root chosen ($\\xi = 0.845$ mol)",
+    "Equilibrium amounts"
+   ],
+   "weights": [
+    1.5,
+    1.5,
+    1
+   ],
+   "source": "Claude-written practice item (notes: Thermo IV Examples 2 and 4, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-s5-induced",
+   "chunk": "CM2041/S5",
+   "type": "numeric",
+   "gen": "inducedDipole",
+   "marks": 3,
+   "sf": 3,
+   "unit": "mD",
+   "prompt": "A molecule has polarisability volume $\\alpha' = {=ap} \\times 10^{-30}\\un{m^3}$. What dipole moment, in millidebye, does a field of ${=E} \\times 10^{7}\\un{V\\,m^{-1}}$ induce?",
+   "hint": "$\\mu^* = \\alpha E$ with $\\alpha = 4\\pi\\varepsilon_0\\alpha'$; $1\\un{D} = 3.336 \\times 10^{-30}\\un{C\\,m}$.",
+   "worked": "$$\\alpha = 4\\pi\\varepsilon_0\\alpha' = {=alpha}\\un{C^2\\,m^2\\,J^{-1}}, \\qquad \\mu^* = \\alpha E = {=muSI}\\un{C\\,m}$$ So $\\mu^*$ = <b>{ans} mD</b>.",
+   "source": "Claude-written practice item (notes: Goto Ch 3 Example 2, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-s5-dipole-sum",
+   "chunk": "CM2041/S5",
+   "type": "numeric",
+   "gen": "dipoleSum",
+   "marks": 2,
+   "sf": 3,
+   "unit": "D",
+   "prompt": "Two bond dipoles of {mu1} D and {mu2} D in a planar molecule make an angle of {th}° with each other. Estimate the molecule's dipole moment.",
+   "hint": "$\\mu_\\mathrm{res} \\approx (\\mu_1^2 + \\mu_2^2 + 2\\mu_1\\mu_2\\cos\\theta)^{1/2}$, with $\\theta$ the angle between the two dipoles.",
+   "worked": "$$\\mu_\\mathrm{res}^2 = {=mu1}^2 + {=mu2}^2 + 2({=mu1})({=mu2})\\cos{=th}^\\circ = {=sq}\\un{D^2}$$ So $\\mu_\\mathrm{res}$ = <b>{ans} D</b>.",
+   "source": "Claude-written practice item (notes: Goto Ch 3 p 8, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-s5-charges",
+   "chunk": "CM2041/S5",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Model water with partial charges: O at the origin with $-0.66e$, and two H with $+0.33e$ at $(\\pm 75.7, 58.6)\\un{pm}$. Find the dipole moment in debye and its direction.",
+   "hint": "$\\boldsymbol{\\mu} = \\sum_i q_i\\mathbf{r}_i$, component by component; $1\\un{D} = 3.336 \\times 10^{-30}\\un{C\\,m}$.",
+   "answer": "$\\mu_x = 0.33e(75.7) + 0.33e(-75.7) = 0$. $\\mu_y = 2 \\times 0.33e \\times 58.6\\un{pm} = 38.7\\,e\\,\\mathrm{pm} = 38.7 \\times 1.602 \\times 10^{-19} \\times 10^{-12} = 6.20 \\times 10^{-30}\\un{C\\,m} = 1.86\\un{D}$. It lies along the bisector of the H–O–H angle, pointing from O towards the hydrogens (the chemists' arrow, drawn from + to −, points the other way).",
+   "rubric": [
+    "$\\mu_x$ cancels by symmetry",
+    "$\\mu_y$ and conversion to 1.86 D",
+    "Direction along the bisector"
+   ],
+   "weights": [
+    0.75,
+    1.5,
+    0.75
+   ],
+   "source": "Claude-written practice item (notes: Goto Ch 3 Example 1 (formamide); charges chosen by Claude, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-s6-classify",
+   "chunk": "CM2041/S6",
+   "type": "self",
+   "marks": 3,
+   "prompt": "Three mixtures in water have dispersed particles of about (a) 0.5 nm, (b) 40 nm and (c) 5 µm. Classify each as a solution, colloid or suspension. Which pass through filter paper, which settle on standing, and which show the Tyndall effect?",
+   "hint": "The notes' table: below 1 nm, 1–100 nm, above 100 nm.",
+   "answer": "(a) Solution, (b) colloid, (c) suspension. (a) and (b) pass through filter paper; (c) does not and settles on standing. Only (b) shows the Tyndall effect: the particles in (a) are too small to scatter light.",
+   "rubric": [
+    "Three classes by size",
+    "Filtration and settling",
+    "Tyndall effect: colloid only"
+   ],
+   "source": "Claude-written practice item (notes: Goto Ch 4 pp 2–4 and 15, asked another way)",
+   "author": "claude"
+  },
+  {
+   "id": "n-s6-tyndall",
+   "chunk": "CM2041/S6",
+   "type": "self",
+   "marks": 2,
+   "prompt": "Two clear, colourless liquids look identical. A laser pointer shone through them leaves a visible beam in one and not in the other. What does that tell you, and why?",
+   "hint": "Which particles are big enough to scatter light?",
+   "answer": "The one with the visible beam is a colloid: its 1–100 nm particles scatter light (the Tyndall effect). The other is a true solution; its particles are too small to scatter light.",
+   "rubric": [
+    "Visible beam means a colloid (Tyndall effect)",
+    "Solution particles too small to scatter"
+   ],
+   "source": "Claude-written practice item (notes: Goto Ch 4 p 15, asked another way)",
+   "author": "claude"
+  }
+ ]
+}

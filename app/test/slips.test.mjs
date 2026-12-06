@@ -6,7 +6,10 @@ import { SLIPS, GENERIC, STEPS, candidates, isClean, cleanSeed, diagnose, slipSt
 import { rank, itemGens } from '../src/model.js';
 import { sessionPick } from '../src/plan.js';
 
-const pack = JSON.parse(readFileSync(new URL('../content/cm2041.json', import.meta.url)));
+const base = JSON.parse(readFileSync(new URL('../content/cm2041.json', import.meta.url)));
+// The notes-only pack (cm2041-notes.json) adds CM2041 chunks and items; the checks below cover both.
+const notes = JSON.parse(readFileSync(new URL('../content/cm2041-notes.json', import.meta.url)));
+const pack = { ...base, modules: [{ ...base.modules[0], chunks: [...base.modules[0].chunks, ...notes.modules[0].chunks] }], items: [...base.items, ...notes.items] };
 const content = { modules: pack.modules, items: pack.items };
 const used = new Set(pack.items.map(i => i.gen).filter(Boolean));
 

@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GENS, generate, fill, unfilled } from '../src/gen.js';
 
-const pack = JSON.parse(readFileSync(new URL('../content/cm2041.json', import.meta.url)));
+const base = JSON.parse(readFileSync(new URL('../content/cm2041.json', import.meta.url)));
+// The notes-only pack (cm2041-notes.json) adds CM2041 chunks and items; the checks below cover both.
+const notes = JSON.parse(readFileSync(new URL('../content/cm2041-notes.json', import.meta.url)));
+const pack = { ...base, modules: [{ ...base.modules[0], chunks: [...base.modules[0].chunks, ...notes.modules[0].chunks] }], items: [...base.items, ...notes.items] };
 const close = (a, b, rel = 1e-9) => Math.abs(a - b) <= rel * Math.abs(b);
 
 // Reference values computed independently in Python (see the session log for the script).
@@ -17,6 +20,16 @@ test('new generators match independent reference values', () => {
   assert.ok(close(GENS.ottoEfficiency.solve({ r: 8 }).ans, 0.5647247183519379));
   assert.ok(close(GENS.chargeDipole.solve({ mu: 1.85, r: 0.5, z: 1 }).ans, -21.404919312617483));
   assert.equal(GENS.powerLaw.solve({ n: 6, r1: 0.4, f: 2, V1: 8 }).ans, 6);
+  // notes-only chunks (cm2041-notes.json)
+  assert.ok(close(GENS.rateBySpecies.solve({ a: 2, b: 3, d: 4, rB: 6 }).ans, 8));
+  assert.ok(close(GENS.heatToTemp.solve({ q: 1.2, m: 50, c: 0.45, Ti: 20 }).ans, 73.33333333333334));
+  assert.ok(close(GENS.cpPolyDeltaU.solve({ n: 2, a: 29, b: 0.1, T1: 300, dT: 200 }).ans, 24.2744));
+  assert.ok(close(GENS.alkaneFormation.solve({ n: 3 }).ans, -103.95, 1e-6)); // Atkins: -103.85 from rounder data
+  assert.ok(close(GENS.kFromDeltaG.solve({ dG: -5, tc: 25 }).ans, 7.516416600251584));
+  assert.ok(close(GENS.vantHoffK2.solve({ K1: 10, T1: 300, dT: 20, dH: 50 }).ans, 35.005032492011104));
+  assert.ok(close(GENS.gibbsQ.solve({ dG0: -10, T: 300, lq: 1 }).ans, -4.256892261054252));
+  assert.ok(close(GENS.inducedDipole.solve({ ap: 2.5, E: 5 }).ans, 4.169552377684156));
+  assert.ok(close(GENS.dipoleSum.solve({ mu1: 1.5, mu2: 1.0, th: 120 }).ans, 1.3228756555322956));
 });
 
 test('the irreversible Carnot cycle is always less efficient than the reversible one', () => {

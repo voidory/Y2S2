@@ -122,6 +122,70 @@ export const GENS = {
     valid: p => [1, 2, 3, 6].includes(p.n),
     solve: p => { const r2 = p.r1 * p.f, V2 = p.V1 * Math.pow(p.r1 / r2, p.n); return { r2, V2, lnV: Math.log(p.V1 / V2), lnr: Math.log(r2 / p.r1), ans: p.n }; },
   },
+  // --- Notes-only chunks (content/cm2041-notes.json): not on any open paper. Each asks a notes example the other way round.
+  // K8: rate of formation of one species from the rate of consumption of another (Goto Ch 1 Ex 1 runs it from the rate)
+  rateBySpecies: {
+    params: { a: [2, 4, 1], b: [2, 4, 1], d: [2, 4, 1], rB: [0.5, 9.5, 0.5] },
+    valid: p => p.b !== p.d && p.a !== p.b && p.a !== p.d,
+    solve: p => ({ v: p.rB / p.b, ans: p.rB * p.d / p.b }),
+  },
+  // T8: heat a metal sample; final temperature (Thermo II Ex 3 asks for the rise, given the heat)
+  heatToTemp: {
+    params: { q: [0.2, 3.0, 0.1], m: [10, 100, 5], c: [0.13, 0.90, 0.01], Ti: [15, 30, 1] },
+    valid: p => { const dT = p.q * 1000 / (p.m * p.c); return dT >= 5 && dT <= 80; },
+    solve: p => { const dT = p.q * 1000 / (p.m * p.c); return { dT, ans: p.Ti + dT }; },
+  },
+  // T8: ΔU at constant volume from Cp,m = a + bT (Thermo II Ex 9 asks for ΔH at constant pressure)
+  cpPolyDeltaU: {
+    params: { n: [2, 4, 0.5], a: [20, 35, 0.5], b: [0.02, 0.30, 0.01], T1: [280, 350, 5], dT: [100, 300, 10] },
+    solve: p => {
+      const T2 = p.T1 + p.dT, dT2 = T2 * T2 - p.T1 * p.T1;
+      const dH = p.n * (p.a * p.dT + p.b / 2 * dT2) / 1000;
+      return { T2, dH, ans: dH - p.n * R * p.dT / 1000 };
+    },
+  },
+  // T9: standard enthalpy of formation of an alkane from its enthalpy of combustion (Thermo II Ex 10 runs
+  // formation enthalpies forward to a reaction enthalpy). Data: standard tables (Atkins), n = carbons, liquid water.
+  alkaneFormation: {
+    params: { n: [1, 4, 1] },
+    solve: p => {
+      const dcH = { 1: -890.36, 2: -1559.8, 3: -2219.9, 4: -2877.6 }[p.n];
+      const prod = p.n * -393.51 + (p.n + 1) * -285.83;
+      return { dcH, prod, ans: prod - dcH };
+    },
+  },
+  // T10: equilibrium constant from ΔrG° (Thermo IV Ex 3-4 go from K to ΔrG°)
+  kFromDeltaG: {
+    params: { dG: [-15, 15, 0.1], tc: [10, 100, 5] },
+    valid: p => Math.abs(p.dG) >= 3,
+    solve: p => { const T = p.tc + 273.15, x = -p.dG * 1000 / (R * T); return { T, x, ans: Math.exp(x) }; },
+  },
+  // T10: van't Hoff, K at a second temperature (Thermo IV Ex 5 solves for ΔrH°)
+  vantHoffK2: {
+    params: { K1: [0.5, 50, 0.5], T1: [280, 320, 1], dT: [10, 50, 5], dH: [-80, 80, 1] },
+    valid: p => Math.abs(p.dH) >= 15,
+    solve: p => { const T2 = p.T1 + p.dT, lnr = -p.dH * 1000 / R * (1 / T2 - 1 / p.T1); return { T2, lnr, ans: p.K1 * Math.exp(lnr) }; },
+  },
+  // T10: reaction Gibbs energy away from equilibrium, ΔrG = ΔrG° + RT ln Q (Thermo IV; the notes use it at Q = K)
+  gibbsQ: {
+    params: { dG0: [-20, 20, 0.5], T: [280, 350, 5], lq: [-3, 3, 0.1] },
+    valid: p => Math.abs(p.dG0) >= 2 && Math.abs(p.lq) >= 0.5,
+    solve: p => { const Q = Math.pow(10, p.lq), rt = R * p.T * Math.log(Q) / 1000; return { Q, rt, ans: p.dG0 + rt }; },
+  },
+  // S5: induced dipole from field and polarisability volume (Goto Ch 3 Ex 2 solves for the field)
+  inducedDipole: {
+    params: { ap: [1.0, 10.0, 0.1], E: [1.0, 9.9, 0.1] },
+    solve: p => {
+      const alpha = 4 * Math.PI * 8.8541878128e-12 * p.ap * 1e-30, muSI = alpha * p.E * 1e7;
+      return { alpha, muSI, ans: muSI / 3.33564e-30 * 1000 };
+    },
+  },
+  // S5: resultant of two dipoles at an angle (Goto Ch 3 p 8 does 1,2-dichlorobenzene, two equal dipoles at 60°)
+  dipoleSum: {
+    params: { mu1: [0.5, 3.0, 0.05], mu2: [0.5, 3.0, 0.05], th: [60, 120, 60] },
+    valid: p => Math.abs(p.mu1 - p.mu2) >= 0.3,
+    solve: p => { const cos = Math.cos(p.th * Math.PI / 180), sq = p.mu1 ** 2 + p.mu2 ** 2 + 2 * p.mu1 * p.mu2 * cos; return { cos, sq, ans: Math.sqrt(sq) }; },
+  },
 };
 
 // A small seeded PRNG so a logged attempt can be regenerated from its seed.

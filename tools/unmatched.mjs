@@ -9,7 +9,7 @@ import { diagnose } from '../app/src/slips.js';
 const file = process.argv[2];
 if (!file) { console.error('Usage: node tools/unmatched.mjs <progress.json>'); process.exit(1); }
 const { attempts = [] } = JSON.parse(readFileSync(file, 'utf8'));
-const items = new Map(JSON.parse(readFileSync(new URL('../app/content/cm2041.json', import.meta.url))).items.map(i => [i.id, i]));
+const items = new Map(['cm2041', 'cm2041-notes'].flatMap(n => JSON.parse(readFileSync(new URL(`../app/content/${n}.json`, import.meta.url))).items).map(i => [i.id, i]));
 const rows = [];
 for (const a of attempts) {
   const it = items.get(a.item);

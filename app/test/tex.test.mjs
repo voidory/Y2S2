@@ -6,7 +6,7 @@ import { SLIPS, GENERIC, STEPS } from '../src/slips.js';
 
 // The vendored KaTeX is a UMD bundle; load it without a bundler.
 const katex = (() => { const module = { exports: {} }; new Function('module', 'exports', readFileSync(new URL('../vendor/katex/katex.min.js', import.meta.url), 'utf8'))(module, module.exports); return module.exports; })();
-const packs = ['cm2041', 'cm2031'].map(n => JSON.parse(readFileSync(new URL(`../content/${n}.json`, import.meta.url))));
+const packs = ['cm2041', 'cm2041-notes', 'cm2031'].map(n => JSON.parse(readFileSync(new URL(`../content/${n}.json`, import.meta.url))));
 const FIELDS = ['prompt', 'hint', 'worked', 'answer'];
 
 // Every TeX segment must parse, use no feature KaTeX would only tolerate (strict), and hold no raw < or > (they would be read as HTML).
