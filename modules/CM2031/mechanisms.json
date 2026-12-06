@@ -2600,5 +2600,382 @@
    "O=C(O)c1cccc(Cl)c1"
   ],
   "endSay": "Syn to the OH (the notes also show the trans isomer in brackets, presumably the minor one). Without the OH, either face."
+ },
+ {
+  "id": "lialh4-amide",
+  "entry": "lialh4",
+  "source": "Ito Topic 5 answer p7 (X = NR2: hydride adds, O− binds the metal, the N lone pair pushes O–M out as Li2OMH3, the iminium takes a second hydride)",
+  "basis": "notes",
+  "note": "The notes draw M–H generically and write the leaving group as Li₂OMH₃; here M = Al and Li⁺ is left out.",
+  "steps": [
+   {
+    "label": "hydride adds",
+    "say": "AlH4− delivers H− to the carbonyl carbon; the C=O π electrons move onto O.",
+    "smiles": "[CH3:3][C:1](=[O:2])[N:7]([CH3:8])[CH3:9].[AlH3-:5][H:6]",
+    "place": [
+     {
+      "atom": 6,
+      "at": 1,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "5-6>6-1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "O binds Al",
+    "say": "The alkoxide O bonds to the AlH3 left behind: O–AlH3−, a leaving group.",
+    "smiles": "[CH3:3][C:1]([H:6])([O-:2])[N:7]([CH3:8])[CH3:9].[AlH3:5]",
+    "place": [
+     {
+      "atom": 5,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>5"
+    ]
+   },
+   {
+    "label": "N pushes O out",
+    "say": "The N lone pair pushes in and the C–O bond breaks: the oxygen leaves as O–AlH₃ (Li₂OMH₃ in the notes) and an iminium ion forms. With an ester, OR leaves here instead: that gives the aldehyde, which is reduced again to the alcohol.",
+    "smiles": "[CH3:3][C:1]([H:6])([O:2][AlH3-:5])[N:7]([CH3:8])[CH3:9]",
+    "arrows": [
+     "lp:7>1",
+     "1-2>2"
+    ],
+    "leaves": [
+     "[O-:2][AlH3-:5]"
+    ]
+   },
+   {
+    "label": "second hydride",
+    "say": "A second AlH4− reduces the iminium C=N+: the amine.",
+    "smiles": "[CH3:3][C:1]([H:6])=[N+:7]([CH3:8])[CH3:9].[AlH3-:11][H:12]",
+    "joins": [
+     "[AlH3-:11][H:12]"
+    ],
+    "place": [
+     {
+      "atom": 12,
+      "at": 1,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "11-12>12-1",
+     "1-7>7"
+    ]
+   }
+  ],
+  "end": [
+   "CCN(C)C",
+   "[AlH3]"
+  ],
+  "endSay": "Amide → amine: C=O becomes CH2. The O leaves; the N stays."
+ },
+ {
+  "id": "dibal-ester",
+  "entry": "dibal",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 5 answer p18: an ester with DIBAL",
+  "source": "Ito Topic 5 answer p18 (four-centre hydride delivery; the OR oxygen then binds Al: a semistable hemiacetal)",
+  "basis": "notes",
+  "note": "The notes draw RO–C(=O)–CH3; R = ethyl here. The workup (H+ gives the hemiacetal, which loses ROH to the aldehyde) has no arrows in the notes and is not drawn.",
+  "steps": [
+   {
+    "label": "four-centre H transfer",
+    "say": "In one step, the C=O oxygen bonds to the Lewis-acidic Al and the Al–H hydrogen moves to the carbonyl carbon.",
+    "smiles": "[CH3:3][C:1](=[O:2])[O:7][CH2:8][CH3:9].[H:6][Al:5]([CH2:20]C(C)C)[CH2:21]C(C)C",
+    "place": [
+     {
+      "atom": 6,
+      "at": 1,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "5-6>6-1",
+     "1-2>2-5"
+    ]
+   },
+   {
+    "label": "OR binds Al",
+    "say": "The OR oxygen's lone pair bonds to Al as well: a four-membered chelate. At −78 °C it holds together, so the ester stops here and gives the aldehyde on workup, not the alcohol.",
+    "smiles": "[CH3:3][C:1]([H:6])([O:2][Al:5]([CH2:20]C(C)C)[CH2:21]C(C)C)[O:7][CH2:8][CH3:9]",
+    "arrows": [
+     "lp:7>5"
+    ]
+   }
+  ],
+  "end": [
+   "CC[O+]1C(C)O[Al-]1(CC(C)C)CC(C)C"
+  ],
+  "endSay": "H+ workup gives the hemiacetal, which loses EtOH: the aldehyde (CH3CHO here)."
+ },
+ {
+  "id": "dibal-weinreb",
+  "entry": "dibal",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 5 answer p19: a Weinreb amide with DIBAL",
+  "source": "Ito Topic 5 answer p19 (four-centre hydride delivery; the N–OMe oxygen binds Al: a more stable five-membered chelate)",
+  "basis": "notes",
+  "note": "The workup (H+ gives the aldehyde) has no arrows in the notes and is not drawn.",
+  "steps": [
+   {
+    "label": "four-centre H transfer",
+    "say": "As with an ester: the C=O oxygen bonds to Al and the hydride moves to the carbonyl carbon.",
+    "smiles": "[CH3:3][C:1](=[O:2])[N:7]([CH3:10])[O:8][CH3:9].[H:6][Al:5]([CH2:20]C(C)C)[CH2:21]C(C)C",
+    "arrows": [
+     "5-6>6-1",
+     "1-2>2-5"
+    ],
+    "template": "[CH3:3][C:1]1([N:7]([CH3:10])[O:8][CH3:9])[O:2][Al-:5]([CH2:20]C(C)C)([CH2:21]C(C)C)[C:6]1"
+   },
+   {
+    "label": "OMe binds Al",
+    "say": "The N–OMe oxygen bonds to Al: a five-membered chelate, more stable than the ester's four-membered one, so the stop at the aldehyde is reliable.",
+    "smiles": "[CH3:3][C:1]([H:6])([O:2][Al:5]([CH2:20]C(C)C)[CH2:21]C(C)C)[N:7]([CH3:10])[O:8][CH3:9]",
+    "arrows": [
+     "lp:8>5"
+    ]
+   }
+  ],
+  "end": [
+   "CC(C)C[Al-]1(CC(C)C)OC(C)N(C)[O+]1C"
+  ],
+  "endSay": "H+ workup releases the aldehyde (CH3CHO here)."
+ },
+ {
+  "id": "bh3-acyl-borate",
+  "entry": "bh3-acid",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 5 answer p23: an acyl borate with BH3",
+  "source": "Ito Topic 5 answer p23 (step 2: BH3 adds across the C=O of the acyl borate, which then collapses to an O-boryl oxocarbenium ion)",
+  "basis": "notes",
+  "note": "Step 1 on that page (3 RCOOH + BH3 → triacyl borate + 3 H2) has no arrows, so the drawing starts from the triacyl borate (R = CH3). The last BH3 reduction and the water quench are given without arrows and are not drawn. The B–H addition is drawn four-centre, as in hydroboration (Topic 4 p6).",
+  "steps": [
+   {
+    "label": "B–H adds to C=O",
+    "say": "The acyloxy C=O is activated by B (its O lone pair is drawn into B's empty orbital), so BH3 can add: H to carbon, B to the C=O oxygen.",
+    "smiles": "[CH3:3][C:1](=[O:2])[O:4][B:10](OC(C)=O)OC(C)=O.[BH2:5][H:6]",
+    "arrows": [
+     "5-6>6-1",
+     "1-2>2-5"
+    ],
+    "template": "[CH3:3][C:1]1([O:4][B:10](OC(C)=O)OC(C)=O)[O:2][BH2-:5][C:6]1"
+   },
+   {
+    "label": "collapse",
+    "say": "The O–BH2 lone pair pushes in and the C–O(B) bond breaks: the borate leaves and an O-boryl oxocarbenium ion forms, ready for a second hydride.",
+    "smiles": "[CH3:3][C:1]([H:6])([O:2][BH2:5])[O:4][B:10](OC(C)=O)OC(C)=O",
+    "arrows": [
+     "lp:2>1",
+     "1-4>4"
+    ]
+   }
+  ],
+  "end": [
+   "B[O+]=CC",
+   "CC(=O)OB([O-])OC(C)=O"
+  ],
+  "endSay": "BH3 then delivers a second H to the C=O+: RCH2–O–BH2, and water frees RCH2OH. Acids react with BH3 because B activates them; esters do not (p22)."
+ },
+ {
+  "id": "enol-ether-hydrolysis",
+  "entry": "birch-edg",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 5 answer p40: hydrolysis of the Birch product of anisole",
+  "source": "Ito Topic 5 answer p40 ('hydrolysis': protonate the enol ether at carbon, water adds, MeOH leaves, lose H+)",
+  "basis": "notes",
+  "note": "The notes draw the proton moving from OH2+ to OMe as one equilibrium with no arrows; it is drawn here as two proton transfers through water (steps 3 and 4, Claude's).",
+  "steps": [
+   {
+    "label": "protonate C",
+    "say": "The OMe lone pair pushes; the C=C takes H+ at the far carbon: an oxocarbenium ion (C=O+Me).",
+    "smiles": "[CH3:8][O:7][C:1]1=[CH:2][CH2:3][CH:4]=[CH:5][CH2:6]1.[H:11][O+:10]([H:12])[H:13]",
+    "place": [
+     {
+      "atom": 11,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:7>1",
+     "1-2>2-11",
+     "11-10>10"
+    ]
+   },
+   {
+    "label": "water adds",
+    "say": "Water attacks the C=O+ carbon; the π electrons move back onto O.",
+    "smiles": "[CH3:8][O+:7]=[C:1]1[CH:2]([H:11])[CH2:3][CH:4]=[CH:5][CH2:6]1.[H:12][O:10][H:13]",
+    "place": [
+     {
+      "atom": 10,
+      "at": 1,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:10>1",
+     "1-7>7"
+    ]
+   },
+   {
+    "label": "lose H+",
+    "say": "Water takes a proton from the OH2+ (not drawn in the notes).",
+    "smiles": "[CH3:8][O:7][C:1]1([O+:10]([H:12])[H:13])[CH:2]([H:11])[CH2:3][CH:4]=[CH:5][CH2:6]1.[H:21][O:20][H:22]",
+    "joins": [
+     "[H:21][O:20][H:22]"
+    ],
+    "place": [
+     {
+      "atom": 20,
+      "at": 12,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:20>12",
+     "12-10>10"
+    ]
+   },
+   {
+    "label": "protonate OMe",
+    "say": "H3O+ protonates the OMe oxygen: MeOH becomes the leaving group (not drawn in the notes).",
+    "smiles": "[CH3:8][O:7][C:1]1([O:10][H:13])[CH:2]([H:11])[CH2:3][CH:4]=[CH:5][CH2:6]1.[H:21][O+:20]([H:22])[H:12]",
+    "place": [
+     {
+      "atom": 21,
+      "at": 7,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:7>21",
+     "21-20>20"
+    ]
+   },
+   {
+    "label": "MeOH leaves",
+    "say": "The OH lone pair pushes; MeOH leaves: a protonated ketone.",
+    "smiles": "[CH3:8][O+:7]([H:21])[C:1]1([O:10][H:13])[CH:2]([H:11])[CH2:3][CH:4]=[CH:5][CH2:6]1.[H:22][O:20][H:12]",
+    "arrows": [
+     "lp:10>1",
+     "1-7>7"
+    ],
+    "leaves": [
+     "[CH3:8][O:7][H:21]"
+    ]
+   },
+   {
+    "label": "lose H+",
+    "say": "Water removes the proton from O: the β,γ-unsaturated ketone.",
+    "smiles": "[O+:10]([H:13])=[C:1]1[CH:2]([H:11])[CH2:3][CH:4]=[CH:5][CH2:6]1.[H:22][O:20][H:12]",
+    "place": [
+     {
+      "atom": 20,
+      "at": 13,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:20>13",
+     "13-10>10"
+    ]
+   }
+  ],
+  "end": [
+   "O=C1CCC=CC1",
+   "[OH3+]"
+  ],
+  "endSay": "Mild acid: cyclohex-3-enone, the C=C left where the Birch put it. Strong acid moves it into conjugation (next on the same page)."
+ },
+ {
+  "id": "enone-conjugation",
+  "entry": "birch-edg",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 5 answer p40: cyclohex-3-enone with strong acid",
+  "source": "Ito Topic 5 answer p40 ('with strong acid': protonate C=O, lose the α-H to a dienol, protonate the dienol at the far end)",
+  "basis": "notes",
+  "steps": [
+   {
+    "label": "protonate O",
+    "say": "Strong acid protonates the C=O oxygen.",
+    "smiles": "[O:7]=[C:1]1[CH:6]([H:14])[CH:5]=[CH:4][CH2:3][CH2:2]1.[H:11][O+:10]([H:12])[H:13]",
+    "place": [
+     {
+      "atom": 11,
+      "at": 7,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:7>11",
+     "11-10>10"
+    ]
+   },
+   {
+    "label": "lose α-H",
+    "say": "Water removes the α-H between C=O+ and C=C (doubly activated): a conjugated dienol.",
+    "smiles": "[H:11][O+:7]=[C:1]1[CH:6]([H:14])[CH:5]=[CH:4][CH2:3][CH2:2]1.[H:12][O:10][H:13]",
+    "place": [
+     {
+      "atom": 10,
+      "at": 14,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:10>14",
+     "14-6>6-1",
+     "1-7>7"
+    ]
+   },
+   {
+    "label": "protonate at the end",
+    "say": "The OH lone pair pushes through the diene; the far carbon takes H+: the C=C is now next to C=O+.",
+    "smiles": "[H:11][O:7][C:1]1=[CH:6][CH:5]=[CH:4][CH2:3][CH2:2]1.[H:14][O+:10]([H:12])[H:13]",
+    "place": [
+     {
+      "atom": 14,
+      "at": 4,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:7>1",
+     "1-6>6-5",
+     "5-4>4-14",
+     "14-10>10"
+    ]
+   },
+   {
+    "label": "lose H+",
+    "say": "Water removes the proton from O: the conjugated enone.",
+    "smiles": "[H:11][O+:7]=[C:1]1[CH:6]=[CH:5][CH:4]([H:14])[CH2:3][CH2:2]1.[H:12][O:10][H:13]",
+    "place": [
+     {
+      "atom": 10,
+      "at": 11,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:10>11",
+     "11-7>7"
+    ]
+   }
+  ],
+  "end": [
+   "O=C1C=CCCC1",
+   "[OH3+]"
+  ],
+  "endSay": "Cyclohex-2-enone: conjugation with C=O makes it the more stable isomer."
  }
 ]

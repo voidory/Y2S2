@@ -66,7 +66,7 @@ Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide �
   - bromonium dibromination (p3)
   - hydroboration transition state (p6)
   - directed epoxidation of an allylic alcohol (p9)
-- **T5:**
+- **T5** (6 Dec: amide → iminium → amine with LiAlH4, DIBAL on an ester and on a Weinreb amide, BH3 on the acyl borate, the Birch enol-ether hydrolysis and its conjugation in strong acid. Not added: LiAlH4 on a ketone (p11, the same arrows as the NaBH4 one already in), nitriles (p21 shows intermediates, no arrows), axial/equatorial attack (3D reasoning, not arrows), Li/NH3 and Birch (single electrons, fishhook arrows)):
   - hydride reduction of an amide via the iminium (p7)
   - LiAlH4 (p11)
   - DIBAL with a ketone or ester (p18)
