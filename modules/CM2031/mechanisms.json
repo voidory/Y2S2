@@ -1730,5 +1730,575 @@
    "CC[O-]"
   ],
   "endSay": "Soft, stabilised enolates add 1,4; ethoxide comes back, so it is catalytic."
+ },
+ {
+  "id": "pbr3",
+  "entry": "pbr3",
+  "source": "Ito Topic 1 answer p31 (step 1 substitution at P, step 2 SN2 by bromide)",
+  "basis": "notes",
+  "note": "The notes draw the two steps on a generic R, R′ carbon; the same arrows are drawn here on the lexicon's (S)-butan-2-ol.",
+  "steps": [
+   {
+    "label": "activate OH",
+    "say": "A lone pair on the alcohol O attacks P and bromide leaves: substitution at phosphorus. O becomes a good leaving group (O⁺–PBr2).",
+    "smiles": "[CH3:10][C@@H:1]([O:2][H:3])[CH2:11][CH3:12].[Br:5][P:4]([Br:6])[Br:7]",
+    "place": [
+     {
+      "atom": 4,
+      "at": 2,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:2>4",
+     "4-7>7"
+    ]
+   },
+   {
+    "label": "SN2 (inversion)",
+    "say": "Bromide attacks the carbon from the back, opposite the O; the C–O bond breaks and HOPBr2 leaves. The carbon inverts.",
+    "smiles": "[CH3:10][C@@H:1]([O+:2]([H:3])[P:4]([Br:5])[Br:6])[CH2:11][CH3:12].[Br-:7]",
+    "place": [
+     {
+      "atom": 7,
+      "at": 1,
+      "away": 2,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:7>1",
+     "1-2>2"
+    ]
+   }
+  ],
+  "end": [
+   "C[C@H](Br)CC",
+   "OP(Br)Br"
+  ],
+  "endSay": "Two steps; the second is an SN2, so the stereocentre inverts. Only one of the three Br is used here."
+ },
+ {
+  "id": "socl2-pyridine",
+  "entry": "socl2-sni",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 1 answer p29: SOCl2 in pyridine (inversion)",
+  "source": "Ito Topic 1 answer p29 (step 1 acyl-type substitution at S, pyridine takes the H and then replaces Cl on S; step 2 SN2 by chloride)",
+  "basis": "notes",
+  "note": "The notes draw the substitution at S with an arrow up onto S=O and back; it is drawn here as one step (same start and end). The substrate is (R)-butan-2-ol, as in the SNi mechanism, so the two can be compared.",
+  "steps": [
+   {
+    "label": "activate OH",
+    "say": "The alcohol O attacks S; chloride leaves.",
+    "smiles": "[CH3:10][CH2:11][C@@H:1]([CH3:12])[O:2][H:3].[O:5]=[S:4]([Cl:6])[Cl:7]",
+    "place": [
+     {
+      "atom": 4,
+      "at": 2,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:2>4",
+     "4-7>7"
+    ]
+   },
+   {
+    "label": "lose H⁺",
+    "say": "Pyridine removes the proton from O (pyridinium chloride).",
+    "smiles": "[CH3:10][CH2:11][C@@H:1]([CH3:12])[O+:2]([H:3])[S:4](=[O:5])[Cl:6].[Cl-:7].C1=CC=[N:20]C=C1",
+    "joins": [
+     "C1=CC=[N:20]C=C1"
+    ],
+    "place": [
+     {
+      "atom": 20,
+      "at": 3,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:20>3",
+     "3-2>2"
+    ],
+    "leaves": [
+     "C1=CC=[N+:20]([H:3])C=C1",
+     "[Cl-:7]"
+    ]
+   },
+   {
+    "label": "pyridine on S",
+    "say": "A second pyridine replaces Cl on S. The O–S group is now an even better leaving group, and the chloride is free in solution.",
+    "smiles": "[CH3:10][CH2:11][C@@H:1]([CH3:12])[O:2][S:4](=[O:5])[Cl:6].C1=CC=[N:21]C=C1",
+    "joins": [
+     "C1=CC=[N:21]C=C1"
+    ],
+    "place": [
+     {
+      "atom": 21,
+      "at": 4,
+      "away": 2,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:21>4",
+     "4-6>6"
+    ]
+   },
+   {
+    "label": "SN2 (inversion)",
+    "say": "Chloride attacks the carbon from the back; the C–O electrons make S=O and pyridine leaves S. SO2 and pyridine are released, and the carbon inverts.",
+    "smiles": "[CH3:10][CH2:11][C@@H:1]([CH3:12])[O:2][S:4](=[O:5])[N+:21]1=CC=CC=C1.[Cl-:6]",
+    "place": [
+     {
+      "atom": 6,
+      "at": 1,
+      "away": 2,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:6>1",
+     "1-2>2-4",
+     "4-21>21"
+    ]
+   }
+  ],
+  "end": [
+   "CC[C@H](C)Cl",
+   "O=S=O",
+   "c1ccncc1"
+  ],
+  "endSay": "In pyridine, inversion; in Et2O, retention by SNi (p30). Same reagent, the solvent decides."
+ },
+ {
+  "id": "tosylation",
+  "entry": "tosylation",
+  "source": "Ito Topic 1 answer p27 (O attacks S of TsCl, Cl leaves; pyridine)",
+  "basis": "notes",
+  "note": "The notes draw the attack with an arrow up onto S=O and back (\"acyl substitution\"); drawn here as one step. The proton loss to pyridine is implied in the notes (pyridine over the arrow) and drawn here.",
+  "steps": [
+   {
+    "label": "O attacks S",
+    "say": "The alcohol O attacks sulfur and chloride leaves. Only the O–H end reacts; the C–O bond is untouched, so the carbon keeps its configuration.",
+    "smiles": "[CH3:10][C@@H:1]([O:2][H:3])[CH2:11][CH3:12].[Cl:7][S:4](=[O:5])(=[O:6])c1ccc(C)cc1",
+    "place": [
+     {
+      "atom": 4,
+      "at": 2,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:2>4",
+     "4-7>7"
+    ]
+   },
+   {
+    "label": "lose H⁺",
+    "say": "Pyridine removes the proton from O: the tosylate.",
+    "smiles": "[CH3:10][C@@H:1]([O+:2]([H:3])[S:4](=[O:5])(=[O:6])c1ccc(C)cc1)[CH2:11][CH3:12].[Cl-:7].C1=CC=[N:20]C=C1",
+    "joins": [
+     "C1=CC=[N:20]C=C1"
+    ],
+    "place": [
+     {
+      "atom": 20,
+      "at": 3,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:20>3",
+     "3-2>2"
+    ],
+    "leaves": [
+     "C1=CC=[N+:20]([H:3])C=C1",
+     "[Cl-:7]"
+    ]
+   }
+  ],
+  "end": [
+   "C[C@@H](OS(=O)(=O)c1ccc(C)cc1)CC"
+  ],
+  "endSay": "Retention: OTs is now a leaving group as good as iodide. An SN2 on it (NaN3, NaCN…) inverts the carbon (p27, bottom)."
+ },
+ {
+  "id": "acyl-substitution",
+  "entry": "acyl-chloride-amide",
+  "source": "Ito Topic 1 answer p28 (Nu⁻ adds to C=O, tetrahedral intermediate, Cl⁻ leaves)",
+  "basis": "notes",
+  "note": "The notes draw a generic Nu⁻; here the nucleophile is the lexicon's dimethylamine, so a last proton transfer to a second amine is added (Claude's, matching the lexicon's \"the extra base takes up the HCl\").",
+  "steps": [
+   {
+    "label": "addition",
+    "say": "The N lone pair attacks the carbonyl carbon (δ+); the C=O π electrons move onto O: the tetrahedral intermediate.",
+    "smiles": "[Cl:4][C:1](=[O:2])c1ccccc1.[CH3:6][NH:5]([CH3:7])",
+    "place": [
+     {
+      "atom": 5,
+      "at": 1,
+      "away": 4,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:5>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "elimination",
+    "say": "The O⁻ pushes back down to re-form C=O and chloride leaves. Very short-lived intermediate.",
+    "smiles": "[Cl:4][C:1]([O-:2])(c1ccccc1)[NH+:5]([CH3:6])[CH3:7]",
+    "arrows": [
+     "lp:2>1",
+     "1-4>4"
+    ],
+    "leaves": [
+     "[Cl-:4]"
+    ]
+   },
+   {
+    "label": "lose H⁺",
+    "say": "A second amine removes the proton on N: the neutral amide.",
+    "smiles": "[O:2]=[C:1](c1ccccc1)[N+:5]([H:8])([CH3:6])[CH3:7].C[NH:9]C",
+    "joins": [
+     "C[NH:9]C"
+    ],
+    "place": [
+     {
+      "atom": 9,
+      "at": 8,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:9>8",
+     "8-5>5"
+    ],
+    "leaves": [
+     "C[NH2+:9]C"
+    ]
+   }
+  ],
+  "end": [
+   "CN(C)C(=O)c1ccccc1"
+  ],
+  "endSay": "Addition, then elimination: the same pattern for every acid derivative (CM1031 revision)."
+ },
+ {
+  "id": "sn1-hbr",
+  "entry": "sn1",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 1 answer p44: t-BuOH + HBr (SN1, water as the leaving group)",
+  "source": "Ito Topic 1 answer p44 (step 1 protonation, step 2 loss of water, step 3 bromide attacks)",
+  "basis": "notes",
+  "steps": [
+   {
+    "label": "protonation",
+    "say": "The OH lone pair takes H⁺ from HBr. OH is a poor leaving group; OH2+ is a good one (water).",
+    "smiles": "[CH3:2][C:1]([CH3:3])([CH3:4])[O:5][H:6].[Br:8][H:7]",
+    "place": [
+     {
+      "atom": 7,
+      "at": 5,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:5>7",
+     "7-8>8"
+    ]
+   },
+   {
+    "label": "ionisation (slow)",
+    "say": "The C–O bond breaks on its own: water leaves and the tertiary carbocation forms.",
+    "smiles": "[CH3:2][C:1]([CH3:3])([CH3:4])[O+:5]([H:6])[H:7].[Br-:8]",
+    "arrows": [
+     "1-5>5"
+    ],
+    "leaves": [
+     "[H:6][O:5][H:7]"
+    ]
+   },
+   {
+    "label": "Br⁻ adds",
+    "say": "Bromide, a good nucleophile, attacks the planar cation.",
+    "smiles": "[CH3:2][C+:1]([CH3:3])[CH3:4].[Br-:8]",
+    "place": [
+     {
+      "atom": 8,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:8>1"
+    ]
+   }
+  ],
+  "end": [
+   "CC(C)(C)Br"
+  ],
+  "endSay": "Acid turns water into the leaving group; the rest is the SN1 of p37."
+ },
+ {
+  "id": "amine-overalkylation",
+  "entry": "n-alkylation",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 1 answer p23: NH3 + 1-iodobutane over-alkylates",
+  "source": "Ito Topic 1 answer p23 (quiz: butylamine reacts on with iodobutane to the di-, tri- and tetraalkylammonium)",
+  "basis": "notes",
+  "note": "The notes write the deprotonations as −H⁺; here ammonia (in excess) takes the proton. The notes start from butylamine, already made.",
+  "steps": [
+   {
+    "label": "SN2",
+    "say": "Butylamine's N attacks the CH2–I carbon; iodide leaves.",
+    "smiles": "[CH3:20][CH2:21][CH2:22][CH2:23][N:1]([H:2])[H:3].[I:9][CH2:33][CH2:32][CH2:31][CH3:30]",
+    "place": [
+     {
+      "atom": 33,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:1>33",
+     "33-9>9"
+    ],
+    "leaves": [
+     "[I-:9]"
+    ]
+   },
+   {
+    "label": "lose H⁺",
+    "say": "Ammonia removes a proton from N⁺: dibutylamine (side product A).",
+    "smiles": "[CH3:20][CH2:21][CH2:22][CH2:23][N+:1]([H:2])([H:3])[CH2:33][CH2:32][CH2:31][CH3:30].[NH3:40]",
+    "joins": [
+     "[NH3:40]"
+    ],
+    "place": [
+     {
+      "atom": 40,
+      "at": 2,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:40>2",
+     "2-1>1"
+    ],
+    "leaves": [
+     "[NH3+:40][H:2]"
+    ]
+   },
+   {
+    "label": "SN2 again",
+    "say": "Dibutylamine is still a nucleophile, a better one than NH3 (two alkyl groups push electron density onto N): it attacks a second iodobutane.",
+    "smiles": "[CH3:20][CH2:21][CH2:22][CH2:23][N:1]([H:3])[CH2:33][CH2:32][CH2:31][CH3:30].[I:19][CH2:53][CH2:52][CH2:51][CH3:50]",
+    "joins": [
+     "[I:19][CH2:53][CH2:52][CH2:51][CH3:50]"
+    ],
+    "place": [
+     {
+      "atom": 53,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:1>53",
+     "53-19>19"
+    ],
+    "leaves": [
+     "[I-:19]"
+    ]
+   },
+   {
+    "label": "lose H⁺",
+    "say": "Ammonia removes the proton: tributylamine (B).",
+    "smiles": "[CH3:20][CH2:21][CH2:22][CH2:23][N+:1]([H:3])([CH2:53][CH2:52][CH2:51][CH3:50])[CH2:33][CH2:32][CH2:31][CH3:30].[NH3:41]",
+    "joins": [
+     "[NH3:41]"
+    ],
+    "place": [
+     {
+      "atom": 41,
+      "at": 3,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:41>3",
+     "3-1>1"
+    ],
+    "leaves": [
+     "[NH3+:41][H:3]"
+    ]
+   },
+   {
+    "label": "SN2 again",
+    "say": "A third SN2: tetrabutylammonium iodide (C). With no H left on N, it stops here.",
+    "smiles": "[CH3:20][CH2:21][CH2:22][CH2:23][N:1]([CH2:53][CH2:52][CH2:51][CH3:50])[CH2:33][CH2:32][CH2:31][CH3:30].[I:29][CH2:63][CH2:62][CH2:61][CH3:60]",
+    "joins": [
+     "[I:29][CH2:63][CH2:62][CH2:61][CH3:60]"
+    ],
+    "place": [
+     {
+      "atom": 63,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:1>63",
+     "63-29>29"
+    ]
+   }
+  ],
+  "end": [
+   "CCCC[N+](CCCC)(CCCC)CCCC",
+   "[I-]"
+  ],
+  "endSay": "Each alkylation makes a better nucleophile than the one before, so NH3 + RX gives a mixture. The cure is the Gabriel synthesis (p24)."
+ },
+ {
+  "id": "gabriel",
+  "entry": "gabriel",
+  "source": "Ito Topic 1 answer p24 (step 1 SN2 by the phthalimide anion; step 2 removal by hydrazine, acyl substitution twice)",
+  "basis": "notes",
+  "note": "The notes draw the deprotonation by KOH only as the reagent, and leave out the proton transfers in step 2; those are drawn here (Claude's).",
+  "steps": [
+   {
+    "label": "deprotonate",
+    "say": "Hydroxide removes the N–H proton. It is acidic (pKa about 8) because the negative charge spreads onto both C=O.",
+    "smiles": "[O:10]=[C:11]1[N:1]([H:2])[C:12](=[O:13])c2ccccc12.[OH-:3]",
+    "place": [
+     {
+      "atom": 3,
+      "at": 2,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:3>2",
+     "2-1>1"
+    ],
+    "leaves": [
+     "[OH:3][H:2]"
+    ],
+    "joins": []
+   },
+   {
+    "label": "SN2",
+    "say": "The N anion attacks the CH2–I carbon; iodide leaves. N has no H left, so it cannot alkylate twice.",
+    "smiles": "[O:10]=[C:11]1[N-:1][C:12](=[O:13])c2ccccc12.[I:5][CH2:4][CH2:41][CH2:42][CH3:43]",
+    "joins": [
+     "[I:5][CH2:4][CH2:41][CH2:42][CH3:43]"
+    ],
+    "place": [
+     {
+      "atom": 4,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:1>4",
+     "4-5>5"
+    ],
+    "leaves": [
+     "[I-:5]"
+    ]
+   },
+   {
+    "label": "hydrazine adds",
+    "say": "Hydrazine's N attacks one C=O; the π electrons move onto O.",
+    "smiles": "[O:10]=[C:11]1[N:1]([CH2:4][CH2:41][CH2:42][CH3:43])[C:12](=[O:13])c2ccccc12.[H:21][NH:20][N:22]([H:23])[H:24]",
+    "joins": [
+     "[H:21][NH:20][N:22]([H:23])[H:24]"
+    ],
+    "place": [
+     {
+      "atom": 20,
+      "at": 11,
+      "away": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:20>11",
+     "11-10>10"
+    ]
+   },
+   {
+    "label": "ring opens",
+    "say": "O⁻ re-forms C=O and the C–N bond to the imide N breaks: the ring opens (acyl substitution).",
+    "smiles": "[O-:10][C:11]1([NH+:20]([H:21])[N:22]([H:23])[H:24])[N:1]([CH2:4][CH2:41][CH2:42][CH3:43])[C:12](=[O:13])c2ccccc12",
+    "arrows": [
+     "lp:10>11",
+     "11-1>1"
+    ],
+    "joins": []
+   },
+   {
+    "label": "proton transfer",
+    "say": "The N⁻ on the butyl arm takes the proton from the N⁺ on the other arm (in practice through the solvent; not drawn in the notes).",
+    "smiles": "[H:24][N:22]([H:23])[NH+:20]([H:21])[C:11](=[O:10])c2ccccc2[C:12](=[O:13])[N-:1][CH2:4][CH2:41][CH2:42][CH3:43]",
+    "layout": "fresh",
+    "arrows": [
+     "lp:1>21",
+     "21-20>20"
+    ],
+    "joins": []
+   },
+   {
+    "label": "second addition",
+    "say": "The free NH2 of the hydrazide attacks the other C=O; a six-membered ring closes.",
+    "smiles": "[H:24][N:22]([H:23])[NH:20][C:11](=[O:10])c2ccccc2[C:12](=[O:13])[N:1]([H:21])[CH2:4][CH2:41][CH2:42][CH3:43]",
+    "arrows": [
+     "lp:22>12",
+     "12-13>13"
+    ],
+    "layout": "fresh",
+    "joins": []
+   },
+   {
+    "label": "amine leaves",
+    "say": "O⁻ re-forms C=O and the C–N bond to the butyl N breaks: butylamide anion leaves (acyl substitution again).",
+    "smiles": "[O:10]=[C:11]1[NH:20][N+:22]([H:23])([H:24])[C:12]([O-:13])([N:1]([H:21])[CH2:4][CH2:41][CH2:42][CH3:43])c2ccccc12",
+    "arrows": [
+     "lp:13>12",
+     "12-1>1"
+    ],
+    "layout": "fresh",
+    "joins": []
+   },
+   {
+    "label": "proton transfer",
+    "say": "The N⁻ takes the proton from the ring N⁺ (not drawn in the notes): butylamine.",
+    "smiles": "[O:10]=[C:11]1[NH:20][N+:22]([H:23])([H:24])[C:12](=[O:13])c2ccccc12.[N-:1]([H:21])[CH2:4][CH2:41][CH2:42][CH3:43]",
+    "place": [
+     {
+      "atom": 1,
+      "at": 23,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:1>23",
+     "23-22>22"
+    ],
+    "layout": "fresh",
+    "joins": []
+   }
+  ],
+  "end": [
+   "CCCCN",
+   "O=C1NNC(=O)c2ccccc12"
+  ],
+  "endSay": "Butylamine and phthalhydrazide (p24). One clean primary amine: the imide N could be alkylated only once."
  }
 ]

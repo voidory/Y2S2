@@ -386,6 +386,27 @@
   ]
  },
  {
+  "id": "gabriel",
+  "name": "Gabriel synthesis (primary amines)",
+  "topic": "Ito 1",
+  "family": "Nu → sp3 C–LG",
+  "skill": "org.sn2",
+  "reagent": "Phthalimide + KOH, then the alkyl halide; then hydrazine (H2NNH2)",
+  "change": "R–X → R–NH2, with no over-alkylation",
+  "rule": "The phthalimide anion is alkylated once (SN2; its N has no H left), then hydrazine cuts the phthaloyl group off by two acyl substitutions, freeing RNH2. It fixes the over-alkylation of NH3 + RX.",
+  "ex": "CCCCI.O=C1NC(=O)c2ccccc12>>CCCCN",
+  "exReagent": "KOH; then H2NNH2",
+  "seen": [],
+  "taught": "Ito Topic 1 answer p24",
+  "reactants": [
+   "CCCCI",
+   "O=C1NC(=O)c2ccccc21"
+  ],
+  "products": [
+   "CCCCN"
+  ]
+ },
+ {
   "id": "sn2-chemoselectivity",
   "name": "Which C–X reacts by SN2",
   "topic": "Ito 1",

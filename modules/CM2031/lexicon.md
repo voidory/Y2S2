@@ -116,6 +116,13 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 - **Seen:** CA1 AY21/22 1(2)B, CA1 AY23/24 1(1)A
 - **Key:** Double alkylation to the pyrrolidine scores; the open-chain product was also accepted.
 
+### Gabriel synthesis (primary amines) — Phthalimide + KOH, then the alkyl halide; then hydrazine (H2NNH2)
+`gabriel` · skill `org.sn2`
+- **Change:** R–X → R–NH2, with no over-alkylation
+- **Rule:** The phthalimide anion is alkylated once (SN2; its N has no H left), then hydrazine cuts the phthaloyl group off by two acyl substitutions, freeing RNH2. It fixes the over-alkylation of NH3 + RX.
+- **Taught:** Ito Topic 1 answer p24
+- **Example** (KOH; then H2NNH2): `CCCCI.O=C1NC(=O)c2ccccc12>>CCCCN`
+
 ### Which C–X reacts by SN2 — One equivalent of a nucleophile with several C–X bonds present
 `sn2-chemoselectivity` · skill `org.sn2`
 - **Change:** Only the most SN2-reactive C–X reacts
