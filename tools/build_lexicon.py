@@ -43,11 +43,13 @@ def cip(m):
 
 
 def ring_relation(m):
-    """cis/trans between two ring stereocentres (adjacent ones first) whose main substituents differ."""
+    """cis/trans between two ring stereocentres (adjacent ones first) whose main substituents differ.
+    Each substituent's side is local: the sign of (prev - c) x (next - c) . (s - c), with prev/next taken in ring order.
+    Unlike the side of a mean plane, this holds for equatorial substituents, which lie almost in that plane."""
     centres = [i for i, _ in Chem.FindMolChiralCenters(m, includeUnassigned=False, useLegacyImplementation=False)]
     if len(centres) < 2:
         return None
-    rings = sorted((set(r) for r in m.GetRingInfo().AtomRings()), key=len, reverse=True)
+    rings = sorted((tuple(r) for r in m.GetRingInfo().AtomRings()), key=len, reverse=True)
     mh = Chem.AddHs(m)
     if AllChem.EmbedMolecule(mh, randomSeed=7) != 0:
         return "embed-failed"
@@ -56,13 +58,15 @@ def ring_relation(m):
         inside = [c for c in centres if c in ring]
         if len(inside) < 2:
             continue
-        pts = pos[list(ring)]
-        centroid = pts.mean(axis=0)
-        normal = np.linalg.svd(pts - centroid)[2][2]
 
         def main_sub(c):
             nbrs = [a for a in mh.GetAtomWithIdx(c).GetNeighbors() if a.GetIdx() not in ring and a.GetAtomicNum() > 1]
             return max(nbrs, key=lambda a: a.GetAtomicNum()).GetIdx() if nbrs else None
+
+        def side(c, s):
+            k = ring.index(c)
+            prev, nxt = ring[k - 1], ring[(k + 1) % len(ring)]
+            return np.sign(np.dot(np.cross(pos[prev] - pos[c], pos[nxt] - pos[c]), pos[s] - pos[c]))
 
         pairs = [(a, b) for a in inside for b in inside if a < b]
         pairs.sort(key=lambda p: mh.GetBondBetweenAtoms(*p) is None)  # adjacent pairs first
@@ -70,9 +74,7 @@ def ring_relation(m):
             sa, sb = main_sub(a), main_sub(b)
             if sa is None or sb is None or sa == sb:
                 continue
-            side_a = np.sign(np.dot(normal, pos[sa] - pos[a]))
-            side_b = np.sign(np.dot(normal, pos[sb] - pos[b]))
-            return "cis" if side_a == side_b else "trans"
+            return "cis" if side(a, sa) == side(b, sb) else "trans"
     return None
 
 

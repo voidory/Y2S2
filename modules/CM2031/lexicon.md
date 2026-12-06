@@ -367,13 +367,20 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 
 ## Ito 4
 
+### Br2 addition (anti) — Br2
+`dibromination` · skill `org.alkene-addition`
+- **Change:** Alkene → 1,2-dibromide
+- **Rule:** Bromonium ion, then bromide opens it from the back at the more substituted carbon: anti addition, so a ring gives the trans dibromide.
+- **Taught:** Ito Topic 4 answer p3
+- **Example** (Br2): `CC1=CCCCC1>>C[C@]1(Br)CCCC[C@@H]1Br` — ring relation checked: trans
+
 ### Bromohydrin formation — NBS/H2O (or Br2/H2O)
 `bromohydrin` · skill `org.alkene-addition`
 - **Change:** Alkene → bromo-alcohol
 - **Rule:** Bromonium ion, then water opens it at the more substituted carbon (Markovnikov OH) from the back: anti addition, so a ring gives the trans product.
 - **Taught:** Ito Topic 4 answer pp3–4
 - **Beyond the notes** (textbook): NBS in water does the same as Br2/H2O. (Clayden, Greeves &amp; Warren, <i>Organic Chemistry</i> 2nd ed., and McMurry, <i>Organic Chemistry</i> 8th ed. (the texts the CM2031 Introduction recommends): halohydrin formation. Standard account; chapter and page not checked, as neither book is in Sources.)
-- **Example** (NBS, H2O): `CC1=CCCCC1>>C[C@@]1(O)CCCC[C@@H]1Br` — ring relation checked: trans
+- **Example** (NBS, H2O): `CC1=CCCCC1>>C[C@]1(O)CCCC[C@@H]1Br` — ring relation checked: trans
 - **Seen:** CA1 AY20/21 1(4)F, final AY20/21 1(e)I
 
 ### Halolactonisation — Br2 (or NBS, I2) on an unsaturated carboxylic acid, often with NaHCO3

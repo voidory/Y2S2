@@ -2301,5 +2301,304 @@
    "O=C1NNC(=O)c2ccccc12"
   ],
   "endSay": "Butylamine and phthalhydrazide (p24). One clean primary amine: the imide N could be alkylated only once."
+ },
+ {
+  "id": "hg-hydration",
+  "entry": "alkyne-hydration",
+  "source": "Ito Topic 2.5 p11 (Hg(II)-catalysed hydration: four arrow steps to the enol; the enol then tautomerises to the ketone)",
+  "basis": "notes",
+  "note": "The notes draw a bridged Hg ion with the + on the inner carbon; it is drawn here as the open cation the bridge stands for, so the arrows can be checked. The notes show enol → ketone without arrows; the two tautomerism steps (acid catalysed) are Claude's, the same arrows as Qiao L3 p27.",
+  "steps": [
+   {
+    "label": "Hg(II) adds",
+    "say": "The C≡C π electrons attack Hg; acetate leaves. The + ends up on the inner carbon (Markovnikov orientation): the notes draw it bridged.",
+    "smiles": "[CH3:43][CH2:42][CH2:41][CH2:40][C:1]#[CH:2].[CH3:12][C:11](=[O:13])[O:6][Hg:5][O:8][C:9]([CH3:10])=[O:14]",
+    "place": [
+     {
+      "atom": 5,
+      "at": 2,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "1-2>2-5",
+     "5-6>6"
+    ],
+    "leaves": [
+     "[CH3:12][C:11](=[O:13])[O-:6]"
+    ]
+   },
+   {
+    "label": "water adds",
+    "say": "Water attacks the carbon carrying the +.",
+    "smiles": "[CH3:43][CH2:42][CH2:41][CH2:40][C+:1]=[CH:2][Hg:5][O:8][C:9]([CH3:10])=[O:14].[H:21][O:20][H:22]",
+    "joins": [
+     "[H:21][O:20][H:22]"
+    ],
+    "place": [
+     {
+      "atom": 20,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:20>1"
+    ]
+   },
+   {
+    "label": "lose H+",
+    "say": "A second water takes a proton from the oxonium ion.",
+    "smiles": "[CH3:43][CH2:42][CH2:41][CH2:40][C:1](=[CH:2][Hg:5][O:8][C:9]([CH3:10])=[O:14])[O+:20]([H:21])[H:22].[H:24][O:23][H:25]",
+    "joins": [
+     "[H:24][O:23][H:25]"
+    ],
+    "place": [
+     {
+      "atom": 23,
+      "at": 21,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:23>21",
+     "21-20>20"
+    ]
+   },
+   {
+    "label": "protonate C",
+    "say": "The C=C takes a proton from H3O+ on the carbon bearing Hg; the cation is stabilised by the OH.",
+    "smiles": "[CH3:43][CH2:42][CH2:41][CH2:40][C:1](=[CH:2][Hg:5][O:8][C:9]([CH3:10])=[O:14])[O:20][H:22].[H:21][O+:23]([H:24])[H:25]",
+    "arrows": [
+     "1-2>2-21",
+     "21-23>23"
+    ]
+   },
+   {
+    "label": "Hg leaves",
+    "say": "Acetate attacks Hg; the C–Hg electrons form the C=C again. Hg(OAc)2 is regenerated (it is a catalyst) and the enol forms.",
+    "smiles": "[CH3:43][CH2:42][CH2:41][CH2:40][C+:1]([O:20][H:22])[CH:2]([H:21])[Hg:5][O:8][C:9]([CH3:10])=[O:14].[CH3:12][C:11](=[O:13])[O-:6].[H:24][O:23][H:25]",
+    "joins": [
+     "[CH3:12][C:11](=[O:13])[O-:6]"
+    ],
+    "place": [
+     {
+      "atom": 6,
+      "at": 5,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:6>5",
+     "5-2>2-1"
+    ],
+    "leaves": [
+     "[CH3:12][C:11](=[O:13])[O:6][Hg:5][O:8][C:9]([CH3:10])=[O:14]"
+    ]
+   },
+   {
+    "label": "tautomerise 1",
+    "say": "Enol to ketone in acid: the O lone pair pushes, the C=C takes a proton from H3O+ on the CH2 carbon (not drawn in the notes).",
+    "smiles": "[CH3:43][CH2:42][CH2:41][CH2:40][C:1]([O:20][H:22])=[CH:2][H:21].[H:24][O:23][H:25].[H:31][O+:30]([H:32])[H:33]",
+    "joins": [
+     "[H:31][O+:30]([H:32])[H:33]"
+    ],
+    "place": [
+     {
+      "atom": 31,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:20>1",
+     "1-2>2-31",
+     "31-30>30"
+    ],
+    "leaves": [
+     "[H:32][O:30][H:33]"
+    ],
+    "layout": "fresh"
+   },
+   {
+    "label": "tautomerise 2",
+    "say": "Water takes the proton from the protonated C=O: the ketone (not drawn in the notes).",
+    "smiles": "[CH3:43][CH2:42][CH2:41][CH2:40][C:1](=[O+:20][H:22])[CH:2]([H:21])[H:31].[H:24][O:23][H:25]",
+    "place": [
+     {
+      "atom": 23,
+      "at": 22,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:23>22",
+     "22-20>20"
+    ],
+    "layout": "fresh"
+   }
+  ],
+  "end": [
+   "CCCCC(C)=O",
+   "[OH3+]"
+  ],
+  "endSay": "Markovnikov: a terminal alkyne gives the methyl ketone. Hg(II) is a catalyst; H3O+ is given back."
+ },
+ {
+  "id": "acetylide-sn2",
+  "entry": "acetylide-alkylation",
+  "source": "Ito Topic 2.5 p19 (acetylide SN2 on a primary alkyl halide); p17 (NaNH2 makes the acetylide)",
+  "basis": "notes",
+  "note": "The notes draw the SN2 arrows (p19); the deprotonation is given as a reaction (NaNH2) without arrows, so its two arrows are Claude's. Na+ is a spectator and is left out.",
+  "steps": [
+   {
+    "label": "deprotonate",
+    "say": "Amide (NH2−) removes the terminal alkyne C–H (pKa about 25; NH3 is about 35), giving the acetylide (not drawn in the notes).",
+    "smiles": "[CH3:3][C:2]#[C:1][H:4].[NH2-:5]",
+    "place": [
+     {
+      "atom": 5,
+      "at": 4,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:5>4",
+     "4-1>1"
+    ],
+    "leaves": [
+     "[H:4][NH2:5]"
+    ]
+   },
+   {
+    "label": "SN2",
+    "say": "The acetylide carbon attacks the CH2–Br carbon from the back; bromide leaves. A new C–C bond.",
+    "smiles": "[CH3:3][C:2]#[C-:1].[Br:7][CH2:6][CH2:8][CH3:9]",
+    "joins": [
+     "[Br:7][CH2:6][CH2:8][CH3:9]"
+    ],
+    "place": [
+     {
+      "atom": 6,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:1>6",
+     "6-7>7"
+    ]
+   }
+  ],
+  "end": [
+   "CC#CCCC",
+   "[Br-]"
+  ],
+  "endSay": "Primary halides only: with secondary or tertiary ones the acetylide acts as a base (E2)."
+ },
+ {
+  "id": "bromonium",
+  "entry": "dibromination",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 4 answer p3: 1-methylcyclohexene with Br2",
+  "source": "Ito Topic 4 answer p3 (bromonium ion; Br− opens it at the more substituted carbon, 'similar to ring-opening of unsymmetrical epoxides')",
+  "basis": "notes",
+  "note": "The notes draw the bromonium ion and the opening arrow; the arrows that form the bromonium are the usual three (the alkene attacks Br, the Br lone pair closes the ring, Br–Br breaks).",
+  "steps": [
+   {
+    "label": "bromonium",
+    "say": "The C=C attacks one Br of Br2; that Br's lone pair bonds to the other carbon, and bromide leaves: a three-membered bromonium ion.",
+    "smiles": "[CH3:3][C:1]1=[CH:2][CH2:20][CH2:21][CH2:22][CH2:23]1.[Br:8][Br:9]",
+    "place": [
+     {
+      "atom": 8,
+      "at": 2,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "1-2>2-8",
+     "lp:8>1",
+     "8-9>9"
+    ]
+   },
+   {
+    "label": "Br− opens",
+    "say": "Bromide attacks from the back, at the more substituted carbon (its C–Br+ bond is longer and weaker): anti addition.",
+    "smiles": "[CH3:3][C:1]12[CH2:23][CH2:22][CH2:21][CH2:20][CH:2]1[Br+:8]2.[Br-:9]",
+    "place": [
+     {
+      "atom": 9,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:9>1",
+     "1-8>8"
+    ]
+   }
+  ],
+  "end": [
+   "C[C@]1(Br)CCCC[C@@H]1Br"
+  ],
+  "endSay": "Anti addition: the two Br end up trans on the ring (racemic)."
+ },
+ {
+  "id": "hydroboration-ts",
+  "entry": "hydroboration",
+  "case": "notes",
+  "title": "Notes example, Ito Topic 4 answer p6: 1-pentene with BH3",
+  "source": "Ito Topic 4 answer p6 (four-centre transition state: B to the less substituted carbon, H to the other)",
+  "basis": "notes",
+  "note": "Only the hydroboration step has arrows in the notes; the H2O2/NaOH oxidation that replaces B with OH (retention) is given without a mechanism, so it is not drawn.",
+  "steps": [
+   {
+    "label": "concerted (syn)",
+    "say": "In one step, the C=C π electrons bond to the empty p orbital of B at the less hindered end, and a B–H hydrogen moves to the other carbon. Both add to the same face (syn).",
+    "smiles": "[CH2:1]=[CH:2][CH2:40][CH2:41][CH3:42].[BH2:5][H:6]",
+    "arrows": [
+     "2-1>1-5",
+     "5-6>6-2"
+    ],
+    "template": "[CH2:1]1[CH:2]([CH2:40][CH2:41][CH3:42])[C:6][B:5]1"
+   }
+  ],
+  "end": [
+   "[BH2]CCCCC"
+  ],
+  "endSay": "Then H2O2/NaOH puts OH where B was: anti-Markovnikov alcohol (pentan-1-ol)."
+ },
+ {
+  "id": "henbest-ts",
+  "entry": "henbest",
+  "source": "Ito Topic 4 answer p9 (the OH hydrogen-bonds to the peracid, which delivers O to the same face)",
+  "basis": "notes",
+  "note": "The notes draw the hydrogen bond as a dashed line in the transition state; it cannot be drawn as an arrow, so it is described in the step. The arrows are the four of ordinary epoxidation (p8).",
+  "steps": [
+   {
+    "label": "directed, concerted",
+    "say": "The ring OH hydrogen-bonds to the peracid, holding it on its own face; then, as in ordinary epoxidation, C=C attacks the O–H oxygen, O–O breaks, C=O takes the H and O closes onto the second carbon. The epoxide forms cis to the OH.",
+    "smiles": "[OH:30][C@H:31]1[CH2:32][CH2:33][CH2:34][CH:1]=[CH:2]1.[H:3][O:4][O:5][C:6](=[O:7])c1cccc([Cl:35])c1",
+    "place": [
+     {
+      "atom": 4,
+      "at": 1,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "1-2>2-4",
+     "3-4>4-1",
+     "4-5>5-6",
+     "6-7>7-3"
+    ]
+   }
+  ],
+  "end": [
+   "O[C@H]1CCC[C@H]2O[C@@H]12",
+   "O=C(O)c1cccc(Cl)c1"
+  ],
+  "endSay": "Syn to the OH (the notes also show the trans isomer in brackets, presumably the minor one). Without the OH, either face."
  }
 ]

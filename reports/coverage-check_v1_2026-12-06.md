@@ -57,12 +57,12 @@ Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide �
   - SOCl2/pyridine (p29)
   - PBr3 (p31)
   - SN1 of t-BuOH + HBr (p44)
-- **T2.5:**
+- **T2.5** (6 Dec: Hg(II) hydration and acetylide SN2 added. Alkyne hydroboration has no arrows in the notes (p12 shows only enol → ketone), so nothing was added. Na/NH3 needs fishhook arrows):
   - Hg(II) hydration + tautomerism (p11)
   - alkyne hydroboration → enol → ketone (p12)
   - Na/NH3 reduction of an alkyne (p16; T5 p37)
   - acetylide SN2 (p19)
-- **T4:**
+- **T4** (all three added on 6 Dec; the hydroboration one is the B–H addition step only, as in the notes):
   - bromonium dibromination (p3)
   - hydroboration transition state (p6)
   - directed epoxidation of an allylic alcohol (p9)
@@ -150,3 +150,12 @@ I can't settle this from the files. It is worth one email to Qiao. Until then I 
 it is in scope on both readings.
 
 Recorded in `modules/CM2031/notes.md` (Scope statements for AY25/26).
+
+## Found while adding mechanisms (6 Dec)
+- The lexicon's cis/trans check (`ring_relation` in `tools/build_lexicon.py`) used the side of the ring's mean plane.
+  Equatorial substituents lie almost in that plane, so the sign was unreliable. It now uses the local side at each
+  stereocentre (ring order). Rerunning it over all 146 entries flipped one: the **bromohydrin** example was drawn
+  **cis** under a trans rule since the lexicon was built. Fixed. The past-paper checker (`ring_side`) compares each
+  substituent with its geminal partner over five embeddings and was not affected (rechecked on this case).
+- The Atlas data had not been rebuilt since the lexicon audit, so it lacked every mechanism added since. Rebuilt.
+

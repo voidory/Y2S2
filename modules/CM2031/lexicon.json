@@ -1147,6 +1147,34 @@
   ]
  },
  {
+  "id": "dibromination",
+  "name": "Br2 addition (anti)",
+  "topic": "Ito 4",
+  "family": "E⁺ → π",
+  "skill": "org.alkene-addition",
+  "reagent": "Br2",
+  "change": "Alkene → 1,2-dibromide",
+  "rule": "Bromonium ion, then bromide opens it from the back at the more substituted carbon: anti addition, so a ring gives the trans dibromide.",
+  "ex": "CC1=CCCCC1>>C[C@]1(Br)CCCC[C@@H]1Br",
+  "exReagent": "Br2",
+  "rel": "trans",
+  "seen": [],
+  "taught": "Ito Topic 4 answer p3",
+  "reactants": [
+   "CC1=CCCCC1"
+  ],
+  "products": [
+   "C[C@]1(Br)CCCC[C@@H]1Br"
+  ],
+  "cip": {
+   "C[C@]1(Br)CCCC[C@@H]1Br": [
+    "1S",
+    "7S"
+   ]
+  },
+  "relFound": "trans"
+ },
+ {
   "id": "bromohydrin",
   "name": "Bromohydrin formation",
   "topic": "Ito 4",
@@ -1155,7 +1183,7 @@
   "reagent": "NBS/H2O (or Br2/H2O)",
   "change": "Alkene → bromo-alcohol",
   "rule": "Bromonium ion, then water opens it at the more substituted carbon (Markovnikov OH) from the back: anti addition, so a ring gives the trans product.",
-  "ex": "CC1=CCCCC1>>C[C@@]1(O)CCCC[C@@H]1Br",
+  "ex": "CC1=CCCCC1>>C[C@]1(O)CCCC[C@@H]1Br",
   "exReagent": "NBS, H2O",
   "rel": "trans",
   "seen": [
@@ -1174,11 +1202,11 @@
    "CC1=CCCCC1"
   ],
   "products": [
-   "C[C@@]1(O)CCCC[C@@H]1Br"
+   "C[C@]1(O)CCCC[C@@H]1Br"
   ],
   "cip": {
-   "C[C@@]1(O)CCCC[C@@H]1Br": [
-    "1R",
+   "C[C@]1(O)CCCC[C@@H]1Br": [
+    "1S",
     "7S"
    ]
   },

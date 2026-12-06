@@ -1,6 +1,6 @@
 {
  "note": "CM2031 atlas, data stage A. Computed by tools/build_atlas.py from modules/CM2031/lexicon.json with RDKit: from/to (functional groups by SMARTS), dOx, cc (heuristic plus listed overrides), motif confirmation. Claude's provisional tags: source, sink, reagentClass, motif candidates, the oxidation levels in `fg`. Each reaction's `provisional` lists its Claude-filed fields; `flags` lists every rule applied and every doubt.",
- "built": "2026-12-05",
+ "built": "2026-12-06",
  "bands": [
   {
    "id": "CH",
@@ -965,7 +965,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.4,
+   "marks": 3.09,
    "from": [
     "alkylhalide"
    ],
@@ -988,7 +988,8 @@
    "motifsMatched": [],
    "items": [
     "lx-sn2-inversion-p",
-    "lx-sn2-inversion-r"
+    "lx-sn2-inversion-r",
+    "mx-sn2-inversion"
    ],
    "ex": "C[C@H](Br)CC>>C[C@@H](N=[N+]=[N-])CC",
    "exReagent": "NaN3, DMF",
@@ -1019,7 +1020,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.4,
+   "marks": 3.09,
    "from": [
     "alkylhalide"
    ],
@@ -1080,7 +1081,7 @@
    "catAccept": [],
    "catNote": "The O attacks S, not C: a σ electrophile at sulfur.",
    "chunk": "CM2031/I1",
-   "marks": 3.4,
+   "marks": 3.09,
    "from": [
     "alcohol"
    ],
@@ -1103,7 +1104,8 @@
    "motifsMatched": [],
    "items": [
     "lx-tosylation-p",
-    "lx-tosylation-r"
+    "lx-tosylation-r",
+    "mx-tosylation"
    ],
    "ex": "C[C@@H](O)CC>>C[C@@H](OS(=O)(=O)c1ccc(C)cc1)CC",
    "exReagent": "TsCl, pyridine",
@@ -1137,7 +1139,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.4,
+   "marks": 3.09,
    "from": [
     "alcohol"
    ],
@@ -1162,7 +1164,8 @@
    "motifsMatched": [],
    "items": [
     "lx-mitsunobu-p",
-    "lx-mitsunobu-r"
+    "lx-mitsunobu-r",
+    "mx-mitsunobu"
    ],
    "ex": "C[C@@H](O)CC.OC(=O)c1ccccc1>>C[C@H](OC(=O)c1ccccc1)CC",
    "exReagent": "PPh3, DEAD",
@@ -1199,7 +1202,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.4,
+   "marks": 3.09,
    "from": [
     "alcohol"
    ],
@@ -1222,7 +1225,8 @@
    "motifsMatched": [],
    "items": [
     "lx-pbr3-p",
-    "lx-pbr3-r"
+    "lx-pbr3-r",
+    "mx-pbr3"
    ],
    "ex": "C[C@@H](O)CC>>C[C@H](Br)CC",
    "exReagent": "PBr3",
@@ -1278,7 +1282,9 @@
    "motifsMatched": [],
    "items": [
     "lx-socl2-sni-p",
-    "lx-socl2-sni-r"
+    "lx-socl2-sni-r",
+    "mx-socl2-sni",
+    "mx-socl2-pyridine"
    ],
    "ex": "C[C@@H](O)CC>>C[C@@H](Cl)CC",
    "exReagent": "SOCl2, Et2O",
@@ -1390,7 +1396,9 @@
    "motifsMatched": [],
    "items": [
     "lx-sn1-p",
-    "lx-sn1-r"
+    "lx-sn1-r",
+    "mx-sn1",
+    "mx-sn1-hbr"
    ],
    "ex": "CC(C)(C)Br>>CC(C)(C)O",
    "exReagent": "H2O",
@@ -1446,7 +1454,8 @@
    "motifsMatched": [],
    "items": [
     "lx-e2-zaitsev-hofmann-p",
-    "lx-e2-zaitsev-hofmann-r"
+    "lx-e2-zaitsev-hofmann-r",
+    "mx-e2"
    ],
    "ex": "CCCCI>>CCC=C",
    "exReagent": "t-BuOK",
@@ -1554,7 +1563,8 @@
    "motifsMatched": [],
    "items": [
     "lx-e1-dehydration-p",
-    "lx-e1-dehydration-r"
+    "lx-e1-dehydration-r",
+    "mx-e1-dehydration"
    ],
    "ex": "CCC(C)(C)O>>CC=C(C)C",
    "exReagent": "H2SO4, heat",
@@ -1585,7 +1595,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.4,
+   "marks": 3.09,
    "from": [
     "amine"
    ],
@@ -1610,7 +1620,8 @@
    "motifsMatched": [],
    "items": [
     "lx-n-alkylation-p",
-    "lx-n-alkylation-r"
+    "lx-n-alkylation-r",
+    "mx-amine-overalkylation"
    ],
    "ex": "Nc1ccccc1.BrCCCCBr>>c1ccc(cc1)N1CCCC1",
    "exReagent": "base, heat",
@@ -1639,6 +1650,66 @@
    "filingBasis": "notes"
   },
   {
+   "id": "gabriel",
+   "name": "Gabriel synthesis (primary amines)",
+   "family": "Nu → sp3 C–LG",
+   "fam": "sn2",
+   "skill": "org.sn2",
+   "cat": "sigma",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/I1",
+   "marks": 3.09,
+   "from": [
+    "alkylhalide"
+   ],
+   "to": [
+    "amine"
+   ],
+   "fromPartner": [],
+   "dOx": 0,
+   "cc": false,
+   "ccBroken": false,
+   "source": "n",
+   "sink": "LG",
+   "sink2": null,
+   "ssNote": "Phthalimide anion (N⁻) does the SN2 at CH2–I; hydrazine then frees the amine (filed by the C–N step)",
+   "ssBasis": "notes: T1A p24",
+   "reagentClass": "base",
+   "reagentRule": "'KOH' in exReagent",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [
+    "lx-gabriel-p",
+    "lx-gabriel-r",
+    "mx-gabriel"
+   ],
+   "ex": "CCCCI.O=C1NC(=O)c2ccccc12>>CCCCN",
+   "exReagent": "KOH; then H2NNH2",
+   "reactants": [
+    "CCCCI",
+    "O=C1NC(=O)c2ccccc21"
+   ],
+   "products": [
+    "CCCCN"
+   ],
+   "substrate": "CCCCI",
+   "partners": [],
+   "mainProduct": "CCCCN",
+   "oxShift": 0,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (Nu → sp³ C–LG), not filed in round 2",
+    "source/sink: notes (T1A p24) give n→LG; was None→None (Table seed (detached))",
+    "not counted as partner (no atom in the main product): O=C1NC(=O)c2ccccc21"
+   ],
+   "provisional": [],
+   "notesRef": "T1A p24",
+   "filingBasis": "notes"
+  },
+  {
    "id": "sn2-chemoselectivity",
    "name": "Which C–X reacts by SN2",
    "family": "Nu → sp3 C–LG",
@@ -1648,7 +1719,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.4,
+   "marks": 3.09,
    "from": [
     "alkylhalide"
    ],
@@ -1710,7 +1781,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.4,
+   "marks": 3.09,
    "from": [],
    "to": [],
    "fromPartner": [],
@@ -1758,7 +1829,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.4,
+   "marks": 3.09,
    "from": [
     "sulfonate"
    ],
@@ -1896,7 +1967,8 @@
    "motifsMatched": [],
    "items": [
     "lx-acyl-chloride-amide-p",
-    "lx-acyl-chloride-amide-r"
+    "lx-acyl-chloride-amide-r",
+    "mx-acyl-substitution"
    ],
    "ex": "ClC(=O)c1ccccc1.CNC>>CN(C)C(=O)c1ccccc1",
    "exReagent": "Me2NH",
@@ -1992,7 +2064,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I1",
-   "marks": 3.4,
+   "marks": 3.09,
    "from": [
     "alkyne"
    ],
@@ -2019,7 +2091,8 @@
    ],
    "items": [
     "lx-acetylide-alkylation-p",
-    "lx-acetylide-alkylation-r"
+    "lx-acetylide-alkylation-r",
+    "mx-acetylide-sn2"
    ],
    "ex": "CC#C.CCCBr>>CC#CCCC",
    "exReagent": "NaNH2, then 1-bromopropane",
@@ -2239,7 +2312,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I10",
-   "marks": 0.75,
+   "marks": 0.67,
    "from": [
     "alkyne"
    ],
@@ -2262,7 +2335,8 @@
    "motifsMatched": [],
    "items": [
     "lx-alkyne-hydration-p",
-    "lx-alkyne-hydration-r"
+    "lx-alkyne-hydration-r",
+    "mx-hg-hydration"
    ],
    "ex": "CCCCC#C>>CCCCC(C)=O",
    "exReagent": "HgSO4, H2SO4, H2O",
@@ -2293,7 +2367,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I10",
-   "marks": 0.75,
+   "marks": 0.67,
    "from": [
     "alkyne"
    ],
@@ -2428,7 +2502,8 @@
    "motifsMatched": [],
    "items": [
     "lx-nitration-p",
-    "lx-nitration-r"
+    "lx-nitration-r",
+    "mx-nitration"
    ],
    "ex": "Cc1ccccc1>>Cc1ccc([N+](=O)[O-])cc1",
    "exReagent": "HNO3, H2SO4",
@@ -3026,7 +3101,8 @@
    "motifsMatched": [],
    "items": [
     "lx-snar-p",
-    "lx-snar-r"
+    "lx-snar-r",
+    "mx-snar"
    ],
    "ex": "Clc1ccc([N+](=O)[O-])cc1[N+](=O)[O-]>>COc1ccc([N+](=O)[O-])cc1[N+](=O)[O-]",
    "exReagent": "NaOMe, MeOH",
@@ -3260,6 +3336,64 @@
    "filingBasis": "notes"
   },
   {
+   "id": "dibromination",
+   "name": "Br2 addition (anti)",
+   "family": "E⁺ → π",
+   "fam": "epi",
+   "skill": "org.alkene-addition",
+   "cat": "pinu",
+   "catAccept": [],
+   "catNote": null,
+   "chunk": "CM2031/I10",
+   "marks": 0.67,
+   "from": [
+    "alkene"
+   ],
+   "to": [
+    "alkylhalide"
+   ],
+   "fromPartner": [],
+   "dOx": 1,
+   "cc": false,
+   "ccBroken": false,
+   "source": "pi",
+   "sink": "E",
+   "sink2": null,
+   "ssNote": "C=C attacks Br2 (bromonium), then Br⁻ opens it at the more substituted carbon",
+   "ssBasis": "notes: T4A p3",
+   "reagentClass": "electrophile",
+   "reagentRule": "'Br2' in exReagent",
+   "motif": null,
+   "motifStatus": null,
+   "motifsMatched": [],
+   "items": [
+    "lx-dibromination-p",
+    "lx-dibromination-r",
+    "mx-bromonium"
+   ],
+   "ex": "CC1=CCCCC1>>C[C@]1(Br)CCCC[C@@H]1Br",
+   "exReagent": "Br2",
+   "reactants": [
+    "CC1=CCCCC1"
+   ],
+   "products": [
+    "C[C@]1(Br)CCCC[C@@H]1Br"
+   ],
+   "substrate": "CC1=CCCCC1",
+   "partners": [],
+   "mainProduct": "C[C@]1(Br)CCCC[C@@H]1Br",
+   "oxShift": 1,
+   "ccHeuristic": false,
+   "ccMapped": false,
+   "flags": [
+    "cat: derived from family (E⁺ → π), not filed in round 2",
+    "source/sink: notes (T4A p3) give pi→E; was None→None (Table seed (detached))"
+   ],
+   "provisional": [],
+   "notesRef": "T4A p3",
+   "filingBasis": "notes"
+  },
+  {
    "id": "bromohydrin",
    "name": "Bromohydrin formation",
    "family": "E⁺ → π",
@@ -3269,7 +3403,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I10",
-   "marks": 0.75,
+   "marks": 0.67,
    "from": [
     "alkene"
    ],
@@ -3295,17 +3429,17 @@
     "lx-bromohydrin-p",
     "lx-bromohydrin-r"
    ],
-   "ex": "CC1=CCCCC1>>C[C@@]1(O)CCCC[C@@H]1Br",
+   "ex": "CC1=CCCCC1>>C[C@]1(O)CCCC[C@@H]1Br",
    "exReagent": "NBS, H2O",
    "reactants": [
     "CC1=CCCCC1"
    ],
    "products": [
-    "C[C@@]1(O)CCCC[C@@H]1Br"
+    "C[C@]1(O)CCCC[C@@H]1Br"
    ],
    "substrate": "CC1=CCCCC1",
    "partners": [],
-   "mainProduct": "C[C@@]1(O)CCCC[C@@H]1Br",
+   "mainProduct": "C[C@]1(O)CCCC[C@@H]1Br",
    "oxShift": 1,
    "ccHeuristic": false,
    "ccMapped": false,
@@ -3324,7 +3458,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I10",
-   "marks": 0.75,
+   "marks": 0.67,
    "from": [
     "alkene",
     "acid"
@@ -3383,7 +3517,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I10",
-   "marks": 0.75,
+   "marks": 0.67,
    "from": [
     "alkene"
    ],
@@ -3439,7 +3573,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I10",
-   "marks": 0.75,
+   "marks": 0.67,
    "from": [
     "alkene"
    ],
@@ -3462,7 +3596,8 @@
    "motifsMatched": [],
    "items": [
     "lx-hydroboration-p",
-    "lx-hydroboration-r"
+    "lx-hydroboration-r",
+    "mx-hydroboration-ts"
    ],
    "ex": "CC1=CCCCC1>>CC1CCCCC1O",
    "exReagent": "BH3·THF; H2O2, NaOH",
@@ -3496,7 +3631,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I10",
-   "marks": 0.75,
+   "marks": 0.67,
    "from": [
     "alkene"
    ],
@@ -3519,7 +3654,8 @@
    "motifsMatched": [],
    "items": [
     "lx-hx-addition-p",
-    "lx-hx-addition-r"
+    "lx-hx-addition-r",
+    "mx-hx-addition"
    ],
    "ex": "CC=C>>CC(C)Br",
    "exReagent": "HBr",
@@ -3577,7 +3713,8 @@
    ],
    "items": [
     "lx-epoxidation-p",
-    "lx-epoxidation-r"
+    "lx-epoxidation-r",
+    "mx-epoxidation"
    ],
    "ex": "CC1=CCC(CC1)C(C)=C>>CC12OC1CC(CC2)C(C)=C",
    "exReagent": "mCPBA (1 equiv)",
@@ -3638,7 +3775,8 @@
    ],
    "items": [
     "lx-henbest-p",
-    "lx-henbest-r"
+    "lx-henbest-r",
+    "mx-henbest-ts"
    ],
    "ex": "OC1CCCC=C1>>O[C@H]1CCC[C@H]2O[C@@H]12",
    "exReagent": "mCPBA",
@@ -3701,7 +3839,8 @@
    ],
    "items": [
     "lx-epoxide-opening-basic-p",
-    "lx-epoxide-opening-basic-r"
+    "lx-epoxide-opening-basic-r",
+    "mx-epoxide-opening-basic"
    ],
    "ex": "C1CCC2OC2C1>>N#C[C@@H]1CCCC[C@H]1O",
    "exReagent": "NaCN",
@@ -3764,7 +3903,8 @@
    ],
    "items": [
     "lx-epoxide-opening-acidic-p",
-    "lx-epoxide-opening-acidic-r"
+    "lx-epoxide-opening-acidic-r",
+    "mx-epoxide-opening-acidic"
    ],
    "ex": "CC1(C)CO1>>COC(C)(C)CO",
    "exReagent": "MeOH, H2SO4",
@@ -3869,7 +4009,7 @@
    "catAccept": [],
    "catNote": null,
    "chunk": "CM2031/I10",
-   "marks": 0.75,
+   "marks": 0.67,
    "from": [
     "alkene"
    ],
@@ -4004,7 +4144,8 @@
    "motifsMatched": [],
    "items": [
     "lx-nabh4-p",
-    "lx-nabh4-r"
+    "lx-nabh4-r",
+    "mx-nabh4"
    ],
    "ex": "CCOC(=O)CCC(C)=O>>CC1CCC(=O)O1",
    "exReagent": "NaBH4, MeOH",
@@ -5734,7 +5875,8 @@
    ],
    "items": [
     "lx-grignard-carbonyl-p",
-    "lx-grignard-carbonyl-r"
+    "lx-grignard-carbonyl-r",
+    "mx-grignard-carbonyl"
    ],
    "ex": "CCC[Mg]Br.CC=O>>CCCC(C)O",
    "exReagent": "Et2O; H3O+",
@@ -6738,7 +6880,8 @@
    "motifsMatched": [],
    "items": [
     "lx-alpha-halogenation-acid-p",
-    "lx-alpha-halogenation-acid-r"
+    "lx-alpha-halogenation-acid-r",
+    "mx-alpha-bromination"
    ],
    "ex": "CC(=O)CC>>CC(=O)C(C)Br",
    "exReagent": "Br2, AcOH",
@@ -7196,7 +7339,8 @@
    ],
    "items": [
     "lx-aldol-p",
-    "lx-aldol-r"
+    "lx-aldol-r",
+    "mx-aldol"
    ],
    "ex": "CC=O.CC=O>>CC=CC=O",
    "exReagent": "NaOH, heat",
@@ -7395,7 +7539,8 @@
    ],
    "items": [
     "lx-claisen-p",
-    "lx-claisen-r"
+    "lx-claisen-r",
+    "mx-claisen"
    ],
    "ex": "CCOC(C)=O.CCOC(C)=O>>CCOC(=O)CC(C)=O",
    "exReagent": "NaOEt; H3O+",
@@ -7734,7 +7879,8 @@
    ],
    "items": [
     "lx-michael-p",
-    "lx-michael-r"
+    "lx-michael-r",
+    "mx-michael"
    ],
    "ex": "O=C1C=CCCC1.CCOC(=O)CC(=O)OCC>>CCOC(=O)C(C1CCCC(=O)C1)C(=O)OCC",
    "exReagent": "NaOEt, EtOH",
