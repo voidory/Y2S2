@@ -4203,7 +4203,8 @@
    "motifsMatched": [],
    "items": [
     "lx-lialh4-p",
-    "lx-lialh4-r"
+    "lx-lialh4-r",
+    "mx-lialh4-amide"
    ],
    "ex": "CC(=O)N(C)C>>CCN(C)C",
    "exReagent": "LiAlH4; H3O+",
@@ -4376,7 +4377,8 @@
    "motifsMatched": [],
    "items": [
     "lx-bh3-acid-p",
-    "lx-bh3-acid-r"
+    "lx-bh3-acid-r",
+    "mx-bh3-acyl-borate"
    ],
    "ex": "OC(=O)CCCC(=O)OC>>COC(=O)CCCCO",
    "exReagent": "BH3·THF",
@@ -4434,7 +4436,9 @@
    "motifsMatched": [],
    "items": [
     "lx-dibal-p",
-    "lx-dibal-r"
+    "lx-dibal-r",
+    "mx-dibal-ester",
+    "mx-dibal-weinreb"
    ],
    "ex": "CCOC(=O)c1ccccc1>>O=Cc1ccccc1",
    "exReagent": "DIBAL-H, −78 °C; H3O+",
@@ -4779,7 +4783,9 @@
    "motifsMatched": [],
    "items": [
     "lx-birch-edg-p",
-    "lx-birch-edg-r"
+    "lx-birch-edg-r",
+    "mx-enol-ether-hydrolysis",
+    "mx-enone-conjugation"
    ],
    "ex": "COc1ccccc1>>COC1=CCC=CC1",
    "exReagent": "Li, NH3(l), EtOH",
@@ -5123,7 +5129,9 @@
    "motifsMatched": [],
    "items": [
     "lx-pcc-pdc-dry-p",
-    "lx-pcc-pdc-dry-r"
+    "lx-pcc-pdc-dry-r",
+    "mx-chromate-ester",
+    "mx-swern"
    ],
    "ex": "OCCc1ccccc1>>O=CCc1ccccc1",
    "exReagent": "PCC, CH2Cl2",
@@ -5177,7 +5185,8 @@
    "motifsMatched": [],
    "items": [
     "lx-pdc-wet-p",
-    "lx-pdc-wet-r"
+    "lx-pdc-wet-r",
+    "mx-chromate-hydrate"
    ],
    "ex": "OCCc1ccccc1>>OC(=O)Cc1ccccc1",
    "exReagent": "PDC, DMF",
@@ -5232,7 +5241,8 @@
    "motifsMatched": [],
    "items": [
     "lx-pinnick-p",
-    "lx-pinnick-r"
+    "lx-pinnick-r",
+    "mx-pinnick-mech"
    ],
    "ex": "O=C/C=C/c1ccccc1>>OC(=O)/C=C/c1ccccc1",
    "exReagent": "NaClO2, NaH2PO4",
@@ -5292,7 +5302,8 @@
    ],
    "items": [
     "lx-oso4-diol-p",
-    "lx-oso4-diol-r"
+    "lx-oso4-diol-r",
+    "mx-oso4-cyclo"
    ],
    "ex": "C1=CCCCC1>>O[C@@H]1CCCC[C@@H]1O",
    "exReagent": "OsO4 (cat.), NMO",
@@ -5353,7 +5364,8 @@
    ],
    "items": [
     "lx-naio4-cleavage-p",
-    "lx-naio4-cleavage-r"
+    "lx-naio4-cleavage-r",
+    "mx-periodate-cleavage"
    ],
    "ex": "O[C@@H]1CCCC[C@@H]1O>>O=CCCCCC=O",
    "exReagent": "NaIO4",
@@ -5478,7 +5490,8 @@
    "motifsMatched": [],
    "items": [
     "lx-ozonolysis-reductive-p",
-    "lx-ozonolysis-reductive-r"
+    "lx-ozonolysis-reductive-r",
+    "mx-ozonolysis-mech"
    ],
    "ex": "C=C(C)CC>>C=O.CCC(C)=O",
    "exReagent": "O3; Me2S",
@@ -5942,7 +5955,8 @@
    ],
    "items": [
     "lx-grignard-ester-p",
-    "lx-grignard-ester-r"
+    "lx-grignard-ester-r",
+    "mx-grignard-ester-mech"
    ],
    "ex": "CCOC(C)=O.C[Mg]Br>>CC(C)(C)O",
    "exReagent": "MeMgBr (2 equiv); H3O+",
@@ -6206,7 +6220,8 @@
    "motifsMatched": [],
    "items": [
     "lx-nitrile-hydrolysis-p",
-    "lx-nitrile-hydrolysis-r"
+    "lx-nitrile-hydrolysis-r",
+    "mx-nitrile-hydrolysis-mech"
    ],
    "ex": "N#CCc1ccccc1>>OC(=O)Cc1ccccc1",
    "exReagent": "H3O+, heat",
@@ -6267,7 +6282,8 @@
    ],
    "items": [
     "lx-acetal-p",
-    "lx-acetal-r"
+    "lx-acetal-r",
+    "mx-acetal-mech"
    ],
    "ex": "CCC(C)=O.OCCO>>CCC1(C)OCCO1",
    "exReagent": "TsOH, toluene, remove water",
@@ -6328,7 +6344,8 @@
    "motifsMatched": [],
    "items": [
     "lx-imine-p",
-    "lx-imine-r"
+    "lx-imine-r",
+    "mx-imine-mech"
    ],
    "ex": "CCC(C)=O.CN>>CCC(C)=NC",
    "exReagent": "H+ (cat.)",
@@ -6505,7 +6522,8 @@
    "motifsMatched": [],
    "items": [
     "lx-wolff-kishner-p",
-    "lx-wolff-kishner-r"
+    "lx-wolff-kishner-r",
+    "mx-wolff-kishner-mech"
    ],
    "ex": "CCC(=O)c1ccccc1>>CCCc1ccccc1",
    "exReagent": "N2H4, KOH, heat",
@@ -6564,7 +6582,8 @@
    "motifsMatched": [],
    "items": [
     "lx-beckmann-p",
-    "lx-beckmann-r"
+    "lx-beckmann-r",
+    "mx-beckmann-mech"
    ],
    "ex": "CC(=O)c1ccccc1>>CC(=O)Nc1ccccc1",
    "exReagent": "NH2OH; H2SO4, heat",
@@ -6624,7 +6643,8 @@
    "motifsMatched": [],
    "items": [
     "lx-baeyer-villiger-p",
-    "lx-baeyer-villiger-r"
+    "lx-baeyer-villiger-r",
+    "mx-baeyer-villiger-mech"
    ],
    "ex": "CCC(C)=O>>CCOC(C)=O",
    "exReagent": "mCPBA",
@@ -6686,7 +6706,8 @@
    "motifsMatched": [],
    "items": [
     "lx-haloform-p",
-    "lx-haloform-r"
+    "lx-haloform-r",
+    "mx-haloform-mech"
    ],
    "ex": "CC(C)=O>>CC(=O)[O-].BrC(Br)Br",
    "exReagent": "Br2 (excess), NaOH",

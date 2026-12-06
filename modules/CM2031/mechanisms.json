@@ -1469,9 +1469,9 @@
   "entry": "alpha-halogenation-acid",
   "case": "notes",
   "title": "Notes example, Qiao L3 p31: acetophenone with Br2 in acetic acid",
-  "source": "Qiao L3 p31 (the enol attacks Br2, then loses H⁺; acetophenone in CH3CO2H) and p29 (enol with E⁺ under acid)",
+  "source": "Qiao L3 p31 (the enol attacks Br2, then loses H⁺; acetophenone in CH3CO2H), p29 (enol with E⁺ under acid) and p27 (acid-catalysed keto → enol)",
   "basis": "notes",
-  "note": "The notes start their arrows at the enol: L3 pp24 and 29 show keto ⇌ enol with no arrows. The two steps that make the enol here (protonate C=O, then remove the α-H) are Claude's, the usual acid-catalysed route, with acetic acid as the acid.",
+  "note": "The notes start their arrows at the enol (p31). Steps 1–2 make the enol with the arrows of the notes' acid-catalysed tautomerism (L3 p27: protonate C=O, then the counter-ion removes the α-H), with acetic acid as the acid.",
   "steps": [
    {
     "label": "protonate C=O",
@@ -3421,5 +3421,804 @@
    "CCC1(C)OCOO1"
   ],
   "endSay": "Me2S (or Zn) then reduces the ozonide: butan-2-one and formaldehyde. NaBH4 instead gives the alcohols."
+ },
+ {
+  "id": "grignard-ester-mech",
+  "entry": "grignard-ester",
+  "source": "Qiao L1 p39 (MeMgBr on an ester: acyl substitution expels EtO⁻ to the more reactive ketone, which adds a second CH3; 'problematic!')",
+  "basis": "notes",
+  "note": "The notes draw the first addition and the loss of ethoxide as one acyl substitution, then the ketone going on to the 3° alkoxide. The work-up step is drawn as in the Grignard + carbonyl mechanism.",
+  "steps": [
+   {
+    "label": "first addition",
+    "say": "The C–Mg bond attacks the ester C=O; the π electrons move onto O.",
+    "smiles": "[CH3:10][Mg:11][Br:12].[CH3:5][C:1](=[O:2])[O:3][CH2:6][CH3:7]",
+    "place": [
+     {
+      "atom": 1,
+      "at": 10,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "11-10>10-1",
+     "1-2>2"
+    ],
+    "leaves": [
+     "[Mg+:11][Br:12]"
+    ]
+   },
+   {
+    "label": "EtO⁻ leaves",
+    "say": "The O⁻ re-forms C=O and pushes out ethoxide: a ketone, more reactive than the ester it came from.",
+    "smiles": "[CH3:5][C:1]([CH3:10])([O-:2])[O:3][CH2:6][CH3:7]",
+    "arrows": [
+     "lp:2>2-1",
+     "1-3>3"
+    ],
+    "leaves": [
+     "[O-:3][CH2:6][CH3:7]"
+    ]
+   },
+   {
+    "label": "second addition",
+    "say": "A second MeMgBr adds to the ketone at once, so the reaction cannot be stopped at the ketone.",
+    "smiles": "[CH3:5][C:1]([CH3:10])=[O:2].[CH3:20][Mg:21][Br:22]",
+    "joins": [
+     "[CH3:20][Mg:21][Br:22]"
+    ],
+    "place": [
+     {
+      "atom": 20,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "21-20>20-1",
+     "1-2>2"
+    ],
+    "leaves": [
+     "[Mg+:21][Br:22]"
+    ]
+   },
+   {
+    "label": "work-up",
+    "say": "Acid work-up (H3O⁺) protonates the alkoxide.",
+    "smiles": "[CH3:5][C:1]([CH3:10])([CH3:20])[O-:2].[H:30][O+:31]([H:32])[H:33]",
+    "joins": [
+     "[H:30][O+:31]([H:32])[H:33]"
+    ],
+    "place": [
+     {
+      "atom": 30,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>30",
+     "30-31>31"
+    ]
+   }
+  ],
+  "end": [
+   "CC(C)(C)O",
+   "O"
+  ],
+  "endSay": "Ester + 2 RMgBr → 3° alcohol with two identical R groups. To stop at the ketone, use a Weinreb amide (L1 p40)."
+ },
+ {
+  "id": "nitrile-hydrolysis-mech",
+  "entry": "nitrile-hydrolysis",
+  "source": "Qiao L1 p47 (protonate N, water adds to C, tautomerise to the protonated amide, water adds, H⁺ transfer, NH3 leaves, NH3 takes the proton: acid + 1 equiv NH4⁺)",
+  "basis": "notes",
+  "note": "Two steps the notes draw without arrows are given arrows here (Claude's): the tautomerisation (step 3, water removes the O–H proton; step 4, N is protonated) and the H⁺ transfer (steps 6–7, through water). The substrate is the lexicon's phenylacetonitrile.",
+  "steps": [
+   {
+    "label": "protonate N",
+    "say": "The nitrile N takes a proton from H3O⁺.",
+    "smiles": "c1ccccc1[CH2:9][C:1]#[N:2].[H:10][O+:11]([H:12])[H:13]",
+    "place": [
+     {
+      "atom": 10,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>10",
+     "10-11>11"
+    ]
+   },
+   {
+    "label": "water adds",
+    "say": "Water attacks the nitrile carbon; one π bond moves onto N.",
+    "smiles": "c1ccccc1[CH2:9][C:1]#[N+:2][H:10].[H:12][O:11][H:13]",
+    "place": [
+     {
+      "atom": 11,
+      "at": 1,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:11>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "lose H⁺",
+    "say": "Water removes a proton from the O⁺ (start of the tautomerisation; not drawn in the notes).",
+    "smiles": "c1ccccc1[CH2:9][C:1](=[N:2][H:10])[O+:11]([H:12])[H:13].[H:21][O:20][H:22]",
+    "joins": [
+     "[H:21][O:20][H:22]"
+    ],
+    "place": [
+     {
+      "atom": 20,
+      "at": 12,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:20>12",
+     "12-11>11"
+    ]
+   },
+   {
+    "label": "protonate N",
+    "say": "The OH lone pair pushes, the C=N π bond takes a proton: the protonated amide (end of the tautomerisation; not drawn in the notes).",
+    "smiles": "c1ccccc1[CH2:9][C:1](=[N:2][H:10])[O:11][H:13].[H:21][O+:20]([H:22])[H:12]",
+    "place": [
+     {
+      "atom": 12,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:11>11-1",
+     "1-2>2-12",
+     "12-20>20"
+    ]
+   },
+   {
+    "label": "water adds",
+    "say": "Water attacks the protonated amide carbon; the C=O⁺ π electrons move onto O.",
+    "smiles": "c1ccccc1[CH2:9][C:1](=[O+:11][H:13])[N:2]([H:10])[H:12].[H:21][O:20][H:22]",
+    "place": [
+     {
+      "atom": 20,
+      "at": 1,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:20>1",
+     "1-11>11"
+    ]
+   },
+   {
+    "label": "H⁺ transfer (1)",
+    "say": "Water removes a proton from the new O⁺ (the notes' 'H⁺ transfer', no arrows there).",
+    "smiles": "c1ccccc1[CH2:9][C:1]([O:11][H:13])([O+:20]([H:21])[H:22])[N:2]([H:10])[H:12].[H:31][O:30][H:32]",
+    "joins": [
+     "[H:31][O:30][H:32]"
+    ],
+    "place": [
+     {
+      "atom": 30,
+      "at": 21,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:30>21",
+     "21-20>20"
+    ]
+   },
+   {
+    "label": "H⁺ transfer (2)",
+    "say": "The NH2 takes the proton back: now NH3⁺ is a leaving group.",
+    "smiles": "c1ccccc1[CH2:9][C:1]([O:11][H:13])([O:20][H:22])[N:2]([H:10])[H:12].[H:31][O+:30]([H:32])[H:21]",
+    "place": [
+     {
+      "atom": 21,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>21",
+     "21-30>30"
+    ],
+    "leaves": [
+     "[H:31][O:30][H:32]"
+    ]
+   },
+   {
+    "label": "NH3 leaves",
+    "say": "An OH lone pair re-forms C=O⁺ and pushes out NH3.",
+    "smiles": "c1ccccc1[CH2:9][C:1]([O:11][H:13])([O:20][H:22])[N+:2]([H:10])([H:12])[H:21]",
+    "arrows": [
+     "lp:20>20-1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "NH3 takes H⁺",
+    "say": "NH3 removes the proton: the carboxylic acid and NH4⁺.",
+    "smiles": "c1ccccc1[CH2:9][C:1](=[O+:20][H:22])[O:11][H:13].[N:2]([H:10])([H:12])[H:21]",
+    "place": [
+     {
+      "atom": 2,
+      "at": 22,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>22",
+     "22-20>20"
+    ]
+   }
+  ],
+  "end": [
+   "OC(=O)Cc1ccccc1",
+   "[NH4+]"
+  ],
+  "endSay": "R–C≡N → R–COOH and 1 equiv NH4⁺. RX → RCN → RCOOH adds one carbon."
+ },
+ {
+  "id": "acetal-mech",
+  "entry": "acetal",
+  "source": "Qiao L3 p10 (acid-catalysed acetal formation: protonate C=O, alcohol attacks the oxonium ion, deprotonate to the hemiacetal, protonate OH, water leaves, alcohol attacks, deprotonate; reverse with excess water)",
+  "basis": "notes",
+  "note": "The notes use two molecules of R3OH; the lexicon example uses ethylene glycol, so the second O attack (step 6) is intramolecular and closes the five-membered ring. The arrows are the notes' own. Read backwards, the same steps are acetal hydrolysis.",
+  "steps": [
+   {
+    "label": "protonate C=O",
+    "say": "The carbonyl O takes H⁺: an oxonium ion, a better electrophile.",
+    "smiles": "[CH3:6][CH2:7][C:1]([CH3:5])=[O:2].[H+:10].[H:24][O:20][CH2:21][CH2:22][O:23][H:25]",
+    "place": [
+     {
+      "atom": 10,
+      "at": 2,
+      "dist": 1.6
+     },
+     {
+      "atom": 20,
+      "at": 1,
+      "dist": 2.4
+     }
+    ],
+    "arrows": [
+     "lp:2>10"
+    ]
+   },
+   {
+    "label": "alcohol attacks",
+    "say": "An O of the diol attacks the oxonium carbon; the C=O⁺ π electrons go to O.",
+    "smiles": "[CH3:6][CH2:7][C:1]([CH3:5])=[O+:2][H:10].[H:24][O:20][CH2:21][CH2:22][O:23][H:25]",
+    "arrows": [
+     "lp:20>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "deprotonate",
+    "say": "The O⁺–H loses its proton: the hemiacetal.",
+    "smiles": "[CH3:6][CH2:7][C:1]([CH3:5])([O:2][H:10])[O+:20]([H:24])[CH2:21][CH2:22][O:23][H:25]",
+    "arrows": [
+     "24-20>20"
+    ]
+   },
+   {
+    "label": "protonate OH",
+    "say": "The OH takes the proton back, turning it into a leaving group (H2O).",
+    "smiles": "[CH3:6][CH2:7][C:1]([CH3:5])([O:2][H:10])[O:20][CH2:21][CH2:22][O:23][H:25].[H+:24]",
+    "place": [
+     {
+      "atom": 24,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>24"
+    ]
+   },
+   {
+    "label": "water leaves",
+    "say": "The ether O lone pair pushes out water: a new oxonium ion.",
+    "smiles": "[CH3:6][CH2:7][C:1]([CH3:5])([O+:2]([H:10])[H:24])[O:20][CH2:21][CH2:22][O:23][H:25]",
+    "arrows": [
+     "lp:20>20-1",
+     "1-2>2"
+    ],
+    "leaves": [
+     "[H:10][O:2][H:24]"
+    ]
+   },
+   {
+    "label": "ring closes",
+    "say": "The second OH of the diol attacks the oxonium carbon: the five-membered ring.",
+    "smiles": "[CH3:6][CH2:7][C:1]([CH3:5])=[O+:20][CH2:21][CH2:22][O:23][H:25]",
+    "template": "[CH3:6][CH2:7][C:1]1([CH3:5])[O:20][CH2:21][CH2:22][O+:23]1[C:25]",
+    "arrows": [
+     "lp:23>1",
+     "1-20>20"
+    ]
+   },
+   {
+    "label": "deprotonate",
+    "say": "Loss of H⁺ gives the acetal and returns the catalyst.",
+    "smiles": "[CH3:6][CH2:7][C:1]1([CH3:5])[O:20][CH2:21][CH2:22][O+:23]1[H:25]",
+    "arrows": [
+     "25-23>23"
+    ],
+    "leaves": [
+     "[H+:25]"
+    ]
+   }
+  ],
+  "end": [
+   "CCC1(C)OCCO1"
+  ],
+  "endSay": "Acid only (base cannot make OH a leaving group). Excess alcohol and removing water drive it forward; excess water drives it back."
+ },
+ {
+  "id": "imine-mech",
+  "entry": "imine",
+  "case": "notes",
+  "title": "Notes home practice, Qiao L3 p13: acetone with ethylamine",
+  "source": "Qiao L3 p13 (home practice: draw the mechanism of acetone + ethylamine → imine, −H2O)",
+  "basis": "claude",
+  "note": "The notes set this as home practice and give no answer; the arrows are Claude's, on the pattern of the notes' acetal mechanism (p10): add, transfer H⁺, protonate OH, lose water, lose H⁺. The same arrows give the hydrazone (H2N–NH2) and the oxime (H2N–OH) on the same page. With a secondary amine (diethylamine) the last step removes an α-H instead: the enamine.",
+  "steps": [
+   {
+    "label": "amine adds",
+    "say": "The N lone pair attacks the C=O carbon; the π electrons move onto O.",
+    "smiles": "[CH3:6][C:1]([CH3:5])=[O:2].[CH3:9][CH2:8][N:3]([H:4])[H:11]",
+    "place": [
+     {
+      "atom": 4,
+      "at": 2,
+      "dist": 2.2
+     }
+    ],
+    "arrows": [
+     "lp:3>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "H⁺ transfer",
+    "say": "The proton moves from N⁺ to O⁻: the hemiaminal.",
+    "smiles": "[CH3:6][C:1]([CH3:5])([O-:2])[N+:3]([H:4])([H:11])[CH2:8][CH3:9]",
+    "template": "[CH3:6][C:1]1([CH3:5])[O:2][C:4][N+:3]1([C:11])[CH2:8][CH3:9]",
+    "arrows": [
+     "lp:2>4",
+     "4-3>3"
+    ]
+   },
+   {
+    "label": "protonate OH",
+    "say": "Acid protonates the OH, making water the leaving group.",
+    "smiles": "[CH3:6][C:1]([CH3:5])([O:2][H:4])[N:3]([H:11])[CH2:8][CH3:9].[H+:10]",
+    "joins": [
+     "[H+:10]"
+    ],
+    "place": [
+     {
+      "atom": 10,
+      "at": 2,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>10"
+    ]
+   },
+   {
+    "label": "water leaves",
+    "say": "The N lone pair pushes out water: an iminium ion.",
+    "smiles": "[CH3:6][C:1]([CH3:5])([O+:2]([H:4])[H:10])[N:3]([H:11])[CH2:8][CH3:9]",
+    "arrows": [
+     "lp:3>3-1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "lose H⁺",
+    "say": "Water removes the N–H proton: the imine.",
+    "smiles": "[CH3:6][C:1]([CH3:5])=[N+:3]([H:11])[CH2:8][CH3:9].[H:4][O:2][H:10]",
+    "place": [
+     {
+      "atom": 2,
+      "at": 11,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:2>11",
+     "11-3>3"
+    ]
+   }
+  ],
+  "end": [
+   "CCN=C(C)C",
+   "[OH3+]"
+  ],
+  "endSay": "Ketone + RNH2 → imine (C=N–R) + H2O, mild acid. R2NH cannot lose the N–H, so it gives the enamine."
+ },
+ {
+  "id": "wolff-kishner-mech",
+  "entry": "wolff-kishner",
+  "source": "Qiao L3 p16 (Wolff–Kishner mechanism: HO⁻ removes N–H, the anion is protonated on carbon, HO⁻ removes the second N–H, N2 leaves, the carbanion is protonated)",
+  "basis": "notes",
+  "note": "The notes start from the hydrazone (its formation is the imine mechanism with H2N–NH2) and draw the first deprotonation and the C-protonation through a resonance form; here they are one step with three arrows. K⁺ is left out.",
+  "steps": [
+   {
+    "label": "remove N–H",
+    "say": "Hydroxide removes a proton from the NH2.",
+    "smiles": "[CH3:8][CH2:7][C:1](c1ccccc1)=[N:2][N:3]([H:4])[H:5].[O-:10][H:11]",
+    "place": [
+     {
+      "atom": 10,
+      "at": 4,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:10>4",
+     "4-3>3"
+    ]
+   },
+   {
+    "label": "protonate C",
+    "say": "The N⁻ lone pair forms N=N, the C=N π electrons move onto carbon, which takes a proton from water.",
+    "smiles": "[CH3:8][CH2:7][C:1](c1ccccc1)=[N:2][N-:3][H:5].[H:4][O:10][H:11]",
+    "place": [
+     {
+      "atom": 10,
+      "at": 1,
+      "dist": 2.0
+     }
+    ],
+    "arrows": [
+     "lp:3>3-2",
+     "2-1>1-11",
+     "11-10>10"
+    ]
+   },
+   {
+    "label": "lose N2",
+    "say": "Hydroxide removes the last N–H; the electrons form N≡N and the C–N bond breaks onto carbon: N2 leaves, a carbanion.",
+    "smiles": "[CH3:8][CH2:7][C:1]([H:11])(c1ccccc1)[N:2]=[N:3][H:5].[H:4][O-:10]",
+    "place": [
+     {
+      "atom": 10,
+      "at": 5,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:10>5",
+     "5-3>3-2",
+     "2-1>1"
+    ],
+    "leaves": [
+     "[N:2]#[N:3]"
+    ]
+   },
+   {
+    "label": "protonate C",
+    "say": "The carbanion takes a proton from water.",
+    "smiles": "[CH3:8][CH2:7][C-:1](c1ccccc1)[H:11].[H:4][O:10][H:5]",
+    "place": [
+     {
+      "atom": 4,
+      "at": 1,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:1>4",
+     "4-10>10"
+    ]
+   }
+  ],
+  "end": [
+   "CCCc1ccccc1",
+   "[OH-]"
+  ],
+  "endSay": "C=O → CH2 under base (KOH, heat). Losing N2 drives it. Clemmensen does the same in acid."
+ },
+ {
+  "id": "beckmann-mech",
+  "entry": "beckmann",
+  "case": "notes",
+  "title": "Notes example, Qiao L3 p17: cyclohexanone oxime to caprolactam",
+  "source": "Qiao L3 p17 (O-protonation, 1,2-alkyl migration with loss of water, the cation ↔ nitrilium ion, nucleophilic addition of water, H⁺ transfer, deprotonation)",
+  "basis": "notes",
+  "note": "The notes' 'H⁺ transfer' has no arrows; here it is H⁺ off O (step 4) and onto N (step 5), Claude's. The group anti to the leaving OH2⁺ migrates; in the ring it is the ring carbon, so the ring grows by N.",
+  "steps": [
+   {
+    "label": "O-protonation",
+    "say": "The oxime OH takes a proton from the acid.",
+    "smiles": "[N:1](=[C:2]1CCCC[CH2:3]1)[O:4][H:5].[H+:6]",
+    "place": [
+     {
+      "atom": 6,
+      "at": 4,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:4>6"
+    ]
+   },
+   {
+    "label": "1,2-alkyl migration",
+    "say": "The ring C–C bond anti to the N–O moves to N as water leaves: the ring grows by one atom, and the C is left as a cation.",
+    "smiles": "[N:1](=[C:2]1CCCC[CH2:3]1)[O+:4]([H:5])[H:6]",
+    "arrows": [
+     "2-3>3-1",
+     "1-4>4"
+    ]
+   },
+   {
+    "label": "water adds",
+    "say": "Water attacks the cation carbon (drawn here as the C⁺=N form; its resonance partner is the nitrilium ion, C≡N⁺).",
+    "smiles": "[N:1]1=[C+:2]CCCC[CH2:3]1.[H:5][O:4][H:6]",
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 4,
+      "at": 2,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:4>2"
+    ]
+   },
+   {
+    "label": "lose H⁺",
+    "say": "The O⁺ loses a proton (first half of the H⁺ transfer; not drawn in the notes).",
+    "smiles": "[N:1]1=[C:2]([O+:4]([H:5])[H:6])CCCC[CH2:3]1",
+    "arrows": [
+     "6-4>4"
+    ]
+   },
+   {
+    "label": "protonate N",
+    "say": "The N takes a proton (second half of the H⁺ transfer).",
+    "smiles": "[N:1]1=[C:2]([O:4][H:5])CCCC[CH2:3]1.[H+:6]",
+    "place": [
+     {
+      "atom": 6,
+      "at": 1,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:1>6"
+    ]
+   },
+   {
+    "label": "deprotonation",
+    "say": "The O lone pair forms C=O, the C=N π electrons go to N, and O loses its proton: the lactam.",
+    "smiles": "[N+:1]1([H:6])=[C:2]([O:4][H:5])CCCC[CH2:3]1",
+    "arrows": [
+     "lp:4>4-2",
+     "2-1>1",
+     "5-4>4"
+    ],
+    "leaves": [
+     "[H+:5]"
+    ]
+   }
+  ],
+  "end": [
+   "O=C1CCCCCN1"
+  ],
+  "endSay": "Oxime + H2SO4 → amide; a cyclic ketone's oxime → a ring one atom larger (caprolactam, nylon-6)."
+ },
+ {
+  "id": "haloform-mech",
+  "entry": "haloform",
+  "case": "notes",
+  "title": "Notes example, Qiao L3 pp32–33: acetophenone with Br2 and NaOH",
+  "source": "Qiao L3 pp32–33 (enolate attacks Br2, three times; HO⁻ adds to C=O; ⁻CBr3 leaves; it takes the acid's proton: PhCO2Na + HCBr3)",
+  "basis": "notes",
+  "note": "Na⁺ is left out. The notes draw each of the three brominations with the same two arrows, as here.",
+  "steps": [
+   {
+    "label": "enolate 1",
+    "say": "Hydroxide removes an α-H; the electrons move onto O (enolate).",
+    "smiles": "c1ccccc1[C:1](=[O:2])[C:3]([H:4])([H:5])[H:6].[O-:10][H:11]",
+    "place": [
+     {
+      "atom": 10,
+      "at": 4,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:10>4",
+     "4-3>3-1",
+     "1-2>2"
+    ],
+    "leaves": [
+     "[H:4][O:10][H:11]"
+    ]
+   },
+   {
+    "label": "Br 1",
+    "say": "The enolate attacks Br2; bromide leaves.",
+    "smiles": "c1ccccc1[C:1]([O-:2])=[C:3]([H:5])[H:6].[Br:20][Br:21]",
+    "joins": [
+     "[Br:20][Br:21]"
+    ],
+    "place": [
+     {
+      "atom": 20,
+      "at": 3,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:2>2-1",
+     "1-3>3-20",
+     "20-21>21"
+    ],
+    "leaves": [
+     "[Br-:21]"
+    ]
+   },
+   {
+    "label": "enolate 2",
+    "say": "The Br makes the remaining α-H more acidic, so it goes faster: a second enolate.",
+    "smiles": "c1ccccc1[C:1](=[O:2])[C:3]([Br:20])([H:5])[H:6].[O-:12][H:13]",
+    "joins": [
+     "[O-:12][H:13]"
+    ],
+    "place": [
+     {
+      "atom": 12,
+      "at": 5,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:12>5",
+     "5-3>3-1",
+     "1-2>2"
+    ],
+    "leaves": [
+     "[H:5][O:12][H:13]"
+    ]
+   },
+   {
+    "label": "Br 2",
+    "say": "Second bromination.",
+    "smiles": "c1ccccc1[C:1]([O-:2])=[C:3]([Br:20])[H:6].[Br:22][Br:23]",
+    "joins": [
+     "[Br:22][Br:23]"
+    ],
+    "place": [
+     {
+      "atom": 22,
+      "at": 3,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:2>2-1",
+     "1-3>3-22",
+     "22-23>23"
+    ],
+    "leaves": [
+     "[Br-:23]"
+    ]
+   },
+   {
+    "label": "enolate 3",
+    "say": "The last α-H goes.",
+    "smiles": "c1ccccc1[C:1](=[O:2])[C:3]([Br:20])([Br:22])[H:6].[O-:14][H:15]",
+    "joins": [
+     "[O-:14][H:15]"
+    ],
+    "place": [
+     {
+      "atom": 14,
+      "at": 6,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:14>6",
+     "6-3>3-1",
+     "1-2>2"
+    ],
+    "leaves": [
+     "[H:6][O:14][H:15]"
+    ]
+   },
+   {
+    "label": "Br 3",
+    "say": "Third bromination: the CBr3 ketone.",
+    "smiles": "c1ccccc1[C:1]([O-:2])=[C:3]([Br:20])[Br:22].[Br:24][Br:25]",
+    "joins": [
+     "[Br:24][Br:25]"
+    ],
+    "place": [
+     {
+      "atom": 24,
+      "at": 3,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:2>2-1",
+     "1-3>3-24",
+     "24-25>25"
+    ],
+    "leaves": [
+     "[Br-:25]"
+    ]
+   },
+   {
+    "label": "HO⁻ adds",
+    "say": "Hydroxide attacks the C=O; the π electrons move onto O.",
+    "smiles": "c1ccccc1[C:1](=[O:2])[C:3]([Br:20])([Br:22])[Br:24].[O-:16][H:17]",
+    "joins": [
+     "[O-:16][H:17]"
+    ],
+    "place": [
+     {
+      "atom": 16,
+      "at": 1,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:16>1",
+     "1-2>2"
+    ]
+   },
+   {
+    "label": "⁻CBr3 leaves",
+    "say": "The O⁻ re-forms C=O and pushes out ⁻CBr3, a stabilised carbanion (HCBr3 pKa 13.7).",
+    "smiles": "c1ccccc1[C:1]([O-:2])([O:16][H:17])[C:3]([Br:20])([Br:22])[Br:24]",
+    "arrows": [
+     "lp:2>2-1",
+     "1-3>3"
+    ]
+   },
+   {
+    "label": "proton transfer",
+    "say": "⁻CBr3 takes the acid's proton: the carboxylate and bromoform.",
+    "smiles": "c1ccccc1[C:1](=[O:2])[O:16][H:17].[C-:3]([Br:20])([Br:22])[Br:24]",
+    "place": [
+     {
+      "atom": 3,
+      "at": 17,
+      "dist": 1.6
+     }
+    ],
+    "arrows": [
+     "lp:3>17",
+     "17-16>16"
+    ]
+   }
+  ],
+  "end": [
+   "O=C([O-])c1ccccc1",
+   "BrC(Br)Br"
+  ],
+  "endSay": "Methyl ketone + 3 Br2 + 4 NaOH → RCO2Na + HCBr3. In base it cannot stop at one Br; in acid it does (L3 p31)."
  }
 ]

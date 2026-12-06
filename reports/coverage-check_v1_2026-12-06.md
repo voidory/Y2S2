@@ -85,11 +85,11 @@ Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide �
   - OsO4 (pp15–16)
   - periodate cleavage (p17)
   - ozonolysis (p20)
-- **Qiao L1:**
+- **Qiao L1** (6 Dec: ester + 2 RMgX and the nitrile hydrolysis added; the notes' unarrowed tautomerisation and H⁺ transfer are given Claude's arrows. Gilman + acid chloride (p49, not p48) not added: p40 marks it "Not tested"):
   - ester + 2 RMgX (p39)
   - acid hydrolysis of a nitrile (p47)
-  - Gilman reagent + acid chloride (p48)
-- **L3:**
+  - Gilman reagent + acid chloride (p49)
+- **L3** (6 Dec: acetal, imine (acetone + ethylamine, Claude's arrows: the notes set it as practice without an answer), Wolff–Kishner, Beckmann (notes' cyclohexanone oxime; the cation drawn as C⁺=N, the notes show both it and the nitrilium form) and haloform (notes' acetophenone, all three brominations) added. Hydrazone and oxime are the imine's arrows and were not drawn again. Acid tautomerism (p27) is already steps 1–2 of the α-bromination mechanism, now credited to p27; base tautomerism is the enolate step in the aldol and Claisen mechanisms):
   - acetal formation and hydrolysis (p10)
   - imine, enamine, hydrazone and oxime condensations (p13, set as "draw the mechanism" home practice)
   - Wolff–Kishner (p16)

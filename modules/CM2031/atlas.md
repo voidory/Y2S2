@@ -18,7 +18,7 @@ Feeds the round-4 Atlas prototype (`app/prototypes/round4/BRIEF.md`, data stage 
 | 38 | forming a C–C bond (`cc`); 12 breaking one |
 | 47 | with a confirmed motif; 0 unconfirmed |
 | 112 | with a source and sink; 34 outside the grid |
-| 146 | with app items (314 items) |
+| 146 | with app items (335 items) |
 
 Reactions per category: acid 5, pinu 35, piel 48, sigma 23, out 35.
 
@@ -210,29 +210,29 @@ Entries with no source/sink are grouped by the Table's detached groups: redox (r
 | `anti-diol` | pinu | pi → E | oxidant | alkene → diol12 | 1 | ✗ | dioxy12 | 0.67 | 2 |
 | `hydride-ladder` | piel | Hm → CO | other | (explain) | — |  |  | 4.0 | 1 |
 | `nabh4` | piel | Hm → CO | hydride | ketone, ester → lactone | -1 | ✗ |  | 2.55 | 3 |
-| `lialh4` | piel | Hm → COLG | hydride | amide → amine | -2 | ✗ |  | 2.55 | 2 |
+| `lialh4` | piel | Hm → COLG | hydride | amide → amine | -2 | ✗ |  | 2.55 | 3 |
 | `lialh4-acid-ester` | piel | Hm → COLG | hydride | acid, ester → alcohol | -4 | ✗ |  | 2.55 | 2 |
 | `libh4` | piel | Hm → COLG | hydride | ester → alcohol | -2 | ✗ |  | 2.55 | 2 |
-| `bh3-acid` | piel | Hm → COLG | hydride | acid → alcohol | -2 | ✗ |  | 2.55 | 2 |
-| `dibal` | piel | Hm → COLG | hydride | ester → aldehyde | -1 | ✗ |  | 2.55 | 2 |
+| `bh3-acid` | piel | Hm → COLG | hydride | acid → alcohol | -2 | ✗ |  | 2.55 | 3 |
+| `dibal` | piel | Hm → COLG | hydride | ester → aldehyde | -1 | ✗ |  | 2.55 | 4 |
 | `small-hydride-axial` | piel | Hm → CO | hydride | ketone → alcohol | -1 | ✗ |  | 2.55 | 2 |
 | `bulky-hydride-equatorial` | piel | Hm → CO | hydride | ketone → alcohol | -1 | ✗ |  | 2.55 | 2 |
 | `norbornanone` | piel | Hm → CO | hydride | ketone → alcohol | -1 | ✗ |  | 2.55 | 2 |
 | `enone-reduction` | piel | Hm → BC | hydride | enone → alcohol | -2 | ✗ |  | 2.55 | 2 |
 | `catalytic-hydrogenation` | out | — → — | h2metal | enone → ketone | -1 | ✗ |  | 2.55 | 2 |
-| `birch-edg` | out | — → — | dissolving | arene → alkene | -1 | ✗ |  | 2.55 | 2 |
+| `birch-edg` | out | — → — | dissolving | arene → alkene | -1 | ✗ |  | 2.55 | 4 |
 | `birch-ewg` | out | — → — | dissolving | arene → alkene | -1 | ✗ |  | 2.55 | 2 |
 | `clemmensen` | out | — → — | dissolving | ketone → ch | -2 | ✗ |  | 2.55 | 2 |
 | `nitro-reduction` | out | — → — | dissolving | nitro → amine | 0 | ✗ |  | 2.55 | 2 |
 | `nitrile-lialh4` | piel | Hm → CO | hydride | nitrile → amine | -2 | ✗ |  | 2.55 | 2 |
 | `dibal-nitrile` | piel | Hm → CO | hydride | nitrile → aldehyde | -1 | ✗ |  | 2.55 | 2 |
-| `pcc-pdc-dry` | out | — → — | oxidant | alcohol → aldehyde | 1 | ✗ |  | 3.64 | 2 |
-| `pdc-wet` | out | — → — | oxidant | alcohol → acid | 2 | ✗ |  | 3.64 | 2 |
-| `pinnick` | piel | n → CO | oxidant | enone → alkene, acid | 1 | ✗ |  | 3.64 | 2 |
-| `oso4-diol` | out | — → — | oxidant | alkene → diol12 | 1 | ✗ | dioxy12 | 3.64 | 2 |
-| `naio4-cleavage` | out | — → — | oxidant | diol12 → aldehyde | — | ✗ | dicarbonyl16 | 3.64 | 2 |
+| `pcc-pdc-dry` | out | — → — | oxidant | alcohol → aldehyde | 1 | ✗ |  | 3.64 | 4 |
+| `pdc-wet` | out | — → — | oxidant | alcohol → acid | 2 | ✗ |  | 3.64 | 3 |
+| `pinnick` | piel | n → CO | oxidant | enone → alkene, acid | 1 | ✗ |  | 3.64 | 3 |
+| `oso4-diol` | out | — → — | oxidant | alkene → diol12 | 1 | ✗ | dioxy12 | 3.64 | 3 |
+| `naio4-cleavage` | out | — → — | oxidant | diol12 → aldehyde | — | ✗ | dicarbonyl16 | 3.64 | 3 |
 | `lemieux-johnson` | out | — → — | oxidant | alkene → aldehyde, ketone | — | ✗ | dicarbonyl16 | 3.64 | 2 |
-| `ozonolysis-reductive` | out | — → — | oxidant | alkene → ketone | — | ✗ |  | 3.64 | 2 |
+| `ozonolysis-reductive` | out | — → — | oxidant | alkene → ketone | — | ✗ |  | 3.64 | 3 |
 | `kmno4-cleavage` | out | — → — | oxidant | alkene → ketone | — | ✗ |  | 3.64 | 2 |
 | `selective-ozonolysis` | out | — → — | oxidant | alkene, ether → aldehyde, ester | — | ✗ | dicarbonyl16 | 3.64 | 2 |
 | `pka-ladder` | acid | n → H | base | (explain) | — |  |  | 14.67 | 1 |
@@ -240,19 +240,19 @@ Entries with no source/sink are grouped by the Table's detached groups: redox (r
 | `organometallic-formation` | out | — → — | organometallic | alkylhalide → organometallic | -1 | ✗ |  | 1.56 | 2 |
 | `li-halogen-exchange` | out | — → — | organometallic | arylhalide → organometallic | 0 | ✗ |  | 1.56 | 2 |
 | `grignard-carbonyl` | piel | C → CO | organometallic | organometallic + aldehyde → alcohol | — | ✓ | alcohol11 | 1.56 | 3 |
-| `grignard-ester` | piel | C → COLG | organometallic | ester + organometallic → alcohol | — | ✓ | alcohol11 | 1.56 | 2 |
+| `grignard-ester` | piel | C → COLG | organometallic | ester + organometallic → alcohol | — | ✓ | alcohol11 | 1.56 | 3 |
 | `grignard-co2` | piel | C → CO | organometallic | organometallic + co2 → acid | — | ✓ | acidCO2 | 1.56 | 2 |
 | `weinreb-ketone` | piel | C → COLG | organometallic | amide + organometallic → ketone | — | ✓ | ketoneacyl | 1.56 | 2 |
 | `cuprate-conjugate` | piel | C → BC | organometallic | enone + organometallic → ketone | — | ✓ | betasub | 1.56 | 2 |
-| `nitrile-hydrolysis` | piel | n → CO | acid | nitrile → acid | 0 | ✗ |  | 4.4 | 2 |
-| `acetal` | piel | n → CO | acid | ketone + diol12 → acetal | 0 | ✗ |  | 4.4 | 2 |
-| `imine` | piel | n → CO | acid | ketone + amine → imine | 0 | ✗ |  | 4.4 | 2 |
+| `nitrile-hydrolysis` | piel | n → CO | acid | nitrile → acid | 0 | ✗ |  | 4.4 | 3 |
+| `acetal` | piel | n → CO | acid | ketone + diol12 → acetal | 0 | ✗ |  | 4.4 | 3 |
+| `imine` | piel | n → CO | acid | ketone + amine → imine | 0 | ✗ |  | 4.4 | 3 |
 | `enamine` | piel | n → CO | acid | ketone + amine → enamine | 0 | ✗ |  | 4.4 | 2 |
 | `reductive-amination` | piel | n → CO | hydride | ketone → amine | -1 | ✗ |  | 4.4 | 2 |
-| `wolff-kishner` | piel | n → CO | base | ketone → ch | -2 | ✗ |  | 4.4 | 2 |
-| `beckmann` | piel | n → CO | acid | ketone → amide | — | ✗ |  | 4.4 | 2 |
-| `baeyer-villiger` | piel | n → CO | oxidant | ketone → ester | — | ✗ |  | 3.64 | 2 |
-| `haloform` | pinu | en → E | electrophile | ketone → acid | — | ✗ |  | 4.4 | 2 |
+| `wolff-kishner` | piel | n → CO | base | ketone → ch | -2 | ✗ |  | 4.4 | 3 |
+| `beckmann` | piel | n → CO | acid | ketone → amide | — | ✗ |  | 4.4 | 3 |
+| `baeyer-villiger` | piel | n → CO | oxidant | ketone → ester | — | ✗ |  | 3.64 | 3 |
+| `haloform` | pinu | en → E | electrophile | ketone → acid | — | ✗ |  | 4.4 | 3 |
 | `kinetic-enolate` | pinu | en → LG | base | ketone + alkylhalide → ketone | — | ✓ | alphasub | 3.12 | 2 |
 | `thermodynamic-enolate` | pinu | en → LG | base | ketone + alkylhalide → ketone | — | ✓ | alphasub | 3.12 | 2 |
 | `alpha-halogenation-acid` | pinu | en → E | electrophile | ketone → alkylhalide | 1 | ✗ |  | 4.4 | 3 |
