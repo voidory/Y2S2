@@ -615,3 +615,81 @@ details.help[open] summary { margin-bottom: var(--sp2); }
 .lrn-mark button:hover { background: var(--ink); color: var(--bone); }
 .lrn-sum { font-family: var(--display); font-stretch: 92%; font-size: var(--t3); max-width: 60ch; }
 @media (max-width: 760px) { .lrn-l a { grid-template-columns: minmax(0, 1fr); gap: 0; } .lrn-strip button, .lrn-strip .endt { width: 72px; height: 64px; } }
+
+/* ---- lectures: Claude's summary beside the slides (lecture.js) */
+body.lec-on .app { grid-template-columns: minmax(0, 1.3fr) minmax(280px, .85fr); }
+.lec .crumb { margin: var(--sp3) 0 0; font-size: 13px; }
+.lec .lede { max-width: 70ch; }
+.lsec .h2 { scroll-margin-top: var(--sp4); }
+.lp { position: relative; padding: var(--sp4) 0 var(--sp4) var(--sp4); border-left: 3px solid var(--hair); margin: var(--sp3) 0; scroll-margin-top: var(--sp3); transition: border-color var(--mid, .2s) ease; }
+.lp.heard { border-left-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+.lp.playing { border-left-color: var(--act); }
+.lp header { display: flex; align-items: baseline; gap: var(--sp3); }
+.lp h3 { flex: 1 1 auto; margin: 0; font-family: var(--display); font-size: var(--t4); font-stretch: 90%; font-weight: 600; line-height: 1.15; }
+.lp-n { font-family: var(--mono); font-size: 11px; color: var(--grey); min-width: 2em; }
+.lp-play { flex: none; font-family: var(--display); font-size: var(--t3); font-stretch: 90%; font-weight: 500; color: var(--act); border: 1.5px solid currentColor; padding: 2px var(--sp3); }
+.lp-play:hover, .lp.playing .lp-play { background: var(--act); color: var(--bone); }
+.lp-play .tri { display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.lp-t { margin: var(--sp2) 0 var(--sp3) calc(2em + var(--sp3)); max-width: 68ch; font-size: var(--t3); line-height: 1.5; }
+.lv { margin: 0 0 0 calc(2em + var(--sp3)); }
+.lv .mech { margin: 0; border-left: 0; padding-left: 0; }
+.lv .mech h3 .mech-learn { display: none; }
+.lv .mech-step, .lv .mech-end { transition: opacity .35s ease; }
+.lv .mech-step.dim { opacity: .22; }
+.lv .mech-step.now { opacity: 1; outline: 2px solid var(--act); outline-offset: 4px; }
+.lv .ar.draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: lec-draw .9s ease forwards; }
+@keyframes lec-draw { to { stroke-dashoffset: 0; } }
+.lslide { position: relative; margin: 0; max-width: 640px; aspect-ratio: 841.89 / 595.28; background: #fff; border: 1px solid var(--hair); overflow: hidden; cursor: zoom-in; }
+.lslide img, .rp img, .lbox-pg img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pgimg:not(.ok) img { visibility: hidden; }
+.pgimg:not(.ok)::before { content: 'slide'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: var(--ash); }
+.lslide figcaption { position: absolute; right: 6px; bottom: 4px; font-family: var(--mono); font-size: 11px; color: #615c53; }
+.spot { position: absolute; border: 2.5px solid var(--act); box-shadow: 0 0 0 200vmax rgba(17, 17, 17, .42); border-radius: 3px; transition: left .5s ease, top .5s ease, width .5s ease, height .5s ease; pointer-events: none; }
+.lp-cap { margin: var(--sp3) 0 0 calc(2em + var(--sp3)); max-width: 68ch; min-height: 0; font-family: var(--display); font-size: var(--t3); font-stretch: 94%; line-height: 1.45; }
+.lp:not(.playing) .lp-cap { display: none; }
+.lp-cap mark { background: color-mix(in srgb, var(--act) 22%, transparent); color: inherit; }
+.lp-f { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp2) var(--sp4); margin: var(--sp3) 0 0 calc(2em + var(--sp3)); font-size: 13px; }
+.pchip { font-family: var(--mono); font-size: 12px; border: 1px solid var(--ink); padding: 0 5px; margin-right: 4px; }
+.pchip:hover { background: var(--ink); color: var(--bone); }
+.lp-b { color: var(--grey); }
+.lp-b.claude { color: var(--act); }
+.lp-i { color: var(--act); }
+.lp-d { color: var(--grey); }
+.lp-d a { color: var(--ink); }
+.lp-c { margin: var(--sp2) 0 0 calc(2em + var(--sp3)); font-size: 13px; color: var(--grey); max-width: 68ch; }
+.lec-end { margin-top: var(--sp6); }
+.lec-l li a { color: inherit; }
+/* the rail: every slide in order, the current point's pages marked */
+.rail #lec-pdf { position: sticky; top: calc(-1 * var(--sp4)); background: var(--bone); padding: var(--sp1) 0 var(--sp2); z-index: 2; }
+.rail #lec-pdf p { margin: 0; }
+.lec-pick { display: block; margin-top: var(--sp2); font-size: 13px; }
+.lec-pick input { display: block; margin-top: 4px; }
+.rail-l { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp3); }
+.rp { position: relative; margin: 0; aspect-ratio: 841.89 / 595.28; background: #fff; border: 1px solid var(--hair); cursor: zoom-in; transition: opacity .3s ease, outline-color .3s ease; outline: 3px solid transparent; outline-offset: 2px; }
+.rail-l:has(.cited) .rp:not(.cited) { opacity: .45; }
+.rp.cited { outline-color: var(--act); }
+.rp figcaption { position: absolute; left: -1px; top: -1px; font-family: var(--mono); font-size: 11px; background: var(--ink); color: var(--bone); padding: 0 5px; }
+.rp.cited figcaption { background: var(--act); }
+/* the lightbox */
+.lbox { position: fixed; inset: 0; z-index: 60; background: rgba(17, 17, 17, .7); display: grid; place-items: center; padding: var(--sp4); }
+.lbox-in { background: var(--bone); color: var(--ink); width: min(1200px, 100%, (100dvh - 150px) * 1.414); max-height: 100%; overflow: auto; padding: var(--sp3) var(--sp4) var(--sp4); border: 2px solid var(--ink); }
+.lbox-in header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp2) var(--sp4); margin-bottom: var(--sp3); font-size: 14px; }
+.lbox-a { display: flex; flex-wrap: wrap; gap: var(--sp2) var(--sp4); margin-left: auto; align-items: baseline; }
+.lbox-a button { text-decoration: underline; text-underline-offset: .2em; }
+.lbox-a button:disabled { opacity: .35; text-decoration: none; }
+.lbox-x { font-weight: 700; }
+.lbox-pg { position: relative; background: #fff; aspect-ratio: 841.89 / 595.28; border: 1px solid var(--hair); }
+.lbox-pg p { position: absolute; inset: auto var(--sp3) var(--sp3); }
+/* the player in the dock */
+.lec-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp2) var(--sp4); font-family: var(--display); font-size: var(--t3); font-stretch: 92%; }
+.lec-ctl button:not(.start) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.lec-ctl button[aria-pressed="false"] { color: var(--grey); }
+@media (prefers-reduced-motion: reduce) { .lv .ar.draw path { animation: none; stroke-dashoffset: 0; } .spot { transition: none; } }
+@media (max-width: 760px) {
+  body.lec-on .app { grid-template-columns: minmax(0, 1fr); }
+  body.lec-on .read { grid-row: 3; }
+  .rail-l { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp2); }
+  .lp { padding-left: var(--sp3); }
+  .lp header { flex-wrap: wrap; }
+  .lp-t, .lv, .lp-cap, .lp-f, .lp-c { margin-left: 0; }
+}

@@ -7,7 +7,7 @@ import csv, json, re, pathlib, sys
 
 APP = pathlib.Path(__file__).resolve().parent.parent / "app"
 SRC = APP / "src"
-ORDER = ["gen", "slips", "model", "store", "detect", "plan", "core", "session", "home", "stats", "log", "lexicon", "chunk", "resolve", "learn", "embed", "main"]
+ORDER = ["gen", "slips", "model", "store", "detect", "plan", "core", "session", "home", "stats", "log", "lexicon", "chunk", "resolve", "learn", "lecture", "embed", "main"]
 PACKS = ["cm2041.json", "cm2041-pastpapers.json", "cm2041-notes.json", "cm2031.json", "cm2031-pastpapers.json"]
 
 EXPORTS = {}  # module -> names it exports, filled in ORDER so each import can be checked against what came before
@@ -105,9 +105,16 @@ views = {k: slim(v.read_text()) for k, v in VIEWS.items() if v.exists()}
 js = "(() => {\n'use strict';\n"
 js += "window.__Y2S2_PACKS__ = " + json.dumps(packs, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 js += "window.__Y2S2_CALENDAR__ = " + json.dumps(calendar, ensure_ascii=False).replace("</", "<\\/") + ";\n"
+lectures = json.loads((APP / "content" / "lectures.json").read_text())
+js += "window.__Y2S2_LECTURES__ = " + json.dumps(lectures, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 js += "window.__Y2S2_VIEWS__ = " + json.dumps(views, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 js += "const __m = {};\n" + "".join(wrap(n, (SRC / f"{n}.js").read_text()) for n in ORDER) + "})();\n"
-html = html.replace("/*CSS*/", katex_css + "\n" + (SRC / "app.css").read_text()).replace("/*KATEX*/", katex_js).replace("/*JS*/", js)
+# pdf.js (Apache-2.0, app/vendor/pdfjs) renders the lecture slides from the original PDFs. The worker goes in as
+# text and becomes a Blob URL at run time, so it works from file:// too.
+pdfjs = (APP / "vendor" / "pdfjs" / "pdf.min.js").read_text().replace("</script", "<\\/script")
+pdfw = (APP / "vendor" / "pdfjs" / "pdf.worker.min.js").read_text().replace("</script", "<\\/script")
+html = html.replace("<script>/*KATEX*/</script>", "<script>/*KATEX*/</script>\n<script>/*PDFJS*/</script>\n<script type=\"text/plain\" id=\"pdfjs-worker\">/*PDFJSW*/</script>")
+html = html.replace("/*CSS*/", katex_css + "\n" + (SRC / "app.css").read_text()).replace("/*KATEX*/", katex_js).replace("/*PDFJSW*/", pdfw).replace("/*PDFJS*/", pdfjs).replace("/*JS*/", js)
 (APP / "index.html").write_text(html)
 print(f"wrote {APP / 'index.html'} ({len(html) // 1024} KB)")
 for m in missed:

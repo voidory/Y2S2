@@ -97,6 +97,24 @@ function seeded(NOW = Date.now()) {
     const ok = await f.evaluate(async () => (await document.fonts.load('700 20px Anybody')).length > 0 && (await document.fonts.load('16px KaTeX_Main')).length > 0 && (await document.fonts.load('16px "Hanken Grotesk"')).length > 0);
     check(ok, `embedded view: fonts not loaded (${await f.title()})`);
   }
+  // Lectures: the summary, the slide rail rendered from the PDF (served here from origin/Sources, so no network),
+  // a point played (captions only: headless Chromium has no voice), the lightbox.
+  const lec = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../app/content/lectures.json'), 'utf8')).lectures[0];
+  const pdf = require('child_process').execFileSync('git', ['show', `origin/Sources:${lec.source}`], { cwd: path.resolve(__dirname, '..'), maxBuffer: 1 << 28 });
+  await p.context().route(lec.url, r => r.fulfill({ status: 200, contentType: 'application/pdf', body: pdf }));
+  await visit(p, `lectures/${lec.id}`); await p.waitForTimeout(3000); await noOverflow(p, 'lecture');
+  const npts = lec.sections.reduce((n, s) => n + s.points.length, 0);
+  check(await p.$$eval('.lp', x => x.length) === npts, `lecture: expected ${npts} points`);
+  check(await p.$$eval('.rp', x => x.length) === lec.pages, `lecture: expected ${lec.pages} slides in the rail`);
+  check(await p.$('.rp.ok img[src^="blob:"]'), 'lecture: no slide rendered from the PDF');
+  await p.click('.lp .lp-play'); await p.waitForTimeout(500);
+  check(await p.$('.lp.playing .lp-cap'), 'lecture: playing a point shows no caption');
+  await p.click('[data-a="lec-stop"]');
+  await p.click('#rp-2'); await p.waitForTimeout(1200);
+  check(await p.$('#lbox .pgimg.ok img[src^="blob:"]'), 'lecture: the lightbox did not show the page');
+  await shot(p, 'new-lecture');
+  await p.keyboard.press('Escape');
+  check(!(await p.$('#lbox')), 'lecture: Escape did not close the lightbox');
   await p.context().close();
 
   // A seeded history: Stats finds the patterns, dismiss works, a fix starts its session.
