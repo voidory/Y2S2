@@ -804,6 +804,10 @@ body.reel-on .app { grid-template-columns: minmax(0, 1.3fr) minmax(260px, .8fr);
   .menu button { padding: 12px var(--gutL); font-size: 18px; }
   .reel-box { width: min(100%, calc((100dvh - 300px) * .5625)); }
   .more-l { margin: 0 calc(-1 * var(--gutL)); }
+  .reel-w.sheet { position: fixed; z-index: 35; inset: 0 0 var(--tabh) 0; border: 0; border-top: 2px solid #D97757; border-radius: 0; font-size: 16px;
+    padding: calc(env(safe-area-inset-top, 0px) + 16px) var(--gutR) 24px var(--gutL); }
+  .reel-w.sheet .why-fig { padding: 2em 0 .8em; }
+  .reel-w.sheet .mol { max-height: 34vh; max-width: 260px; }
   /* the app bar's ‹ replaces each page's own way back */
   .crumb, .ptop .back { display: none; }
 }

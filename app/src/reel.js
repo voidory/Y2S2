@@ -172,10 +172,11 @@ function openWhy(id) {
   if (!w || !cur || cur.ask) return;
   cur.why = { w, k: 0, was: !cur.audio.paused };
   cur.audio.pause();
+  // On a phone the frame is too small to read a figure in: the box becomes a full-screen sheet (moved to <body>,
+  // since the frame's container query would otherwise hold a fixed element inside it).
+  const el = document.getElementById('reel-w');
+  if (el && matchMedia('(max-width: 760px)').matches) { el.classList.add('sheet'); document.body.appendChild(el); }
   paintWhy();
-  // on a phone the list sits below the reel: bring the box (drawn over the frame) into view
-  const box = document.getElementById('reel-box');
-  if (box && (box.getBoundingClientRect().top < 0 || box.getBoundingClientRect().bottom > innerHeight)) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 function closeWhy() {
   if (!cur?.why) return;
@@ -324,6 +325,8 @@ export function reelKey(e, typing) {
   return false;
 }
 export function leaveReel() {
+  const w = document.getElementById('reel-w');
+  if (w?.parentElement === document.body) w.remove();
   if (cur) { cancelAnimationFrame(cur.raf); cur.audio.pause(); cur.audio.src = ''; }
   cur = null;
   window.removeEventListener('resize', fit);
