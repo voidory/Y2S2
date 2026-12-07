@@ -10,6 +10,7 @@
 // slide); then it plays the beat as the answer. Picks are kept in prefs (`reelStops`), not logged as attempts.
 
 import { store } from './store.js';
+import { startSession } from './session.js';
 import { app, dock, esc, read, stage } from './core.js';
 import { lectures, loadPdf, pageURL } from './lecture.js';
 
@@ -35,7 +36,7 @@ async function frameHTML() {
 }
 
 const picks = () => store.prefs.reelStops || {};
-const prefs = () => ({ rate: 1, stops: true, ...(store.prefs.reel || {}) });
+const prefs = () => ({ rate: 1, stops: true, side: matchMedia('(min-width: 1100px)').matches, ...(store.prefs.reel || {}) });
 const setPrefs = patch => store.setPref('reel', { ...prefs(), ...patch });
 const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
@@ -63,13 +64,16 @@ function paint(R, L, html) {
   stage.innerHTML = `<div class="pg wide reel"><p class="crumb"><a href="#/lectures">lectures</a> · <a href="#/lectures/${esc(L.id)}">${esc(L.lecturer)}: ${esc(L.title)}</a></p>
     <div class="reel-box" id="reel-box"><iframe class="reel-fr" id="reel-fr" title="${esc(R.title)}" tabindex="-1"></iframe><div class="reel-q" id="reel-q" hidden></div><div class="reel-q reel-w" id="reel-w" hidden role="dialog" aria-label="Why"></div>
       <button type="button" class="reel-wb" id="reel-wb" data-a="reel-why" hidden>why?</button>
-      <button type="button" class="reel-hit" data-a="reel-toggle" aria-label="Play or pause"></button></div></div>`;
+      <button type="button" class="reel-hit" id="reel-hit" aria-label="Play or pause; when paused, drag to look around and tap a part"></button>
+      <div class="reel-tp" id="reel-tp" hidden></div><div class="reel-q reel-end" id="reel-end" hidden></div></div></div>`;
   const audio = new Audio(R.audioData || `../content/${R.audio}`);
   audio.preload = 'auto';
   audio.playbackRate = prefs().rate;
   cur = { R, L, audio, fr: document.getElementById('reel-fr'), raf: 0, ask: null, why: null, done: new Set(), ended: false, last: 0 };
-  audio.addEventListener('ended', () => { cur.ended = true; paintRead(); paintDock(); });
-  audio.addEventListener('play', paintDock); audio.addEventListener('pause', paintDock);
+  audio.addEventListener('ended', () => { cur.ended = true; paintRead(); paintDock(); paintEnd(); });
+  audio.addEventListener('play', () => { page()?.free(false); hideTip(); document.getElementById('reel-end').hidden = true; paintDock(); });
+  audio.addEventListener('pause', paintDock);
+  hands();
   cur.fr.addEventListener('load', () => {
     send({ mode: 'page' });
     send({ reel: { ...R, audioData: undefined, pages: Object.fromEntries(Object.entries(R.pages).map(([n, p]) => [n, { w: 1100, h: Math.round(1100 * p.aspect) }])) } });
@@ -88,6 +92,87 @@ const send = m => { try { cur?.fr.contentWindow?.postMessage(m, '*'); } catch { 
 // The page images are blob URLs of this document; the frame gets data URLs, which work in any origin (file:// too).
 function dataURL(u) {
   return fetch(u).then(r => r.blob()).then(b => new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }));
+}
+
+/* ------------------------- from the reel into practice ------------------------ */
+// The items behind some beats: the lecture points citing any slide those beats cite, their lexicon entries and
+// mechanisms, as practice items (parked ones are already out of app.content.items). No slides (the recap) = all.
+function practiceFor(beats) {
+  const { R, L } = cur;
+  const sl = new Set(beats.flatMap(b => R.beats[b].slides || []));
+  const pts = L.sections.flatMap(x => x.points).filter(pt => !sl.size || (pt.slides || []).some(n => sl.has(n)));
+  const lex = new Set([...pts.flatMap(pt => pt.drill?.lex || []), ...R.stops.filter(st => beats.includes(st.before)).flatMap(st => st.lex || [])]);
+  const mech = new Set(pts.flatMap(pt => [pt.drill?.mech, pt.mech]).filter(Boolean));
+  return (app.content?.items || []).filter(i => i.chunk?.startsWith(L.module) && (lex.has(i.entry) || (i.id.startsWith('mx-') && mech.has(i.id.slice(3)))));
+}
+function practise(beats) {
+  const its = practiceFor(beats);
+  if (!its.length) return;
+  cur.audio.pause();
+  startSession({ mode: 'solve', code: cur.L.module, chunks: [...new Set(its.map(i => i.chunk))], items: its.map(i => i.id), n: Math.min(6, its.length) });
+}
+const beatNow = () => { const B = cur.R.beats, b = B.findIndex(x => cur.audio.currentTime < x.end); return b < 0 ? B.length - 1 : b; };
+// The ideas, as the page lays them out: a beat whose kicker starts "Idea" opens one; the opening and recap are not.
+function ideas() {
+  const out = [];
+  cur.R.beats.forEach((B, b) => { if (/^Idea\b/.test(B.kicker)) out.push({ title: B.kicker.replace(/^Idea\s*\d+\s*·\s*/, ''), n: B.kicker.match(/\d+/)?.[0], beats: [b] }); else if (out.length && b < cur.R.beats.length - 1) out.at(-1).beats.push(b); });
+  return out;
+}
+function paintEnd() {
+  const el = document.getElementById('reel-end');
+  if (!el || !cur) return;
+  const row = (label, beats) => { const n = practiceFor(beats).length; return `<li><span>${label}</span>${n ? `<button type="button" data-a="reel-practise" data-b="${beats.join(',')}">practise · ${n}</button>` : '<span class="sm">nothing to practise yet</span>'}</li>`; };
+  el.innerHTML = `<p class="reel-k">Now practise it</p><p class="reel-qq">Pick an idea, or let the scheduler pick across all of it.</p>
+    <ol class="reel-pl">${ideas().map(I => row(`<b>${I.n}</b> ${esc(I.title)}`, I.beats)).join('')}</ol>
+    <p class="reel-a"><button type="button" class="start" data-a="reel-practise" data-b="${cur.R.beats.map((_, i) => i).join(',')}"><span class="tri"></span>Practise all of it</button>
+    <button type="button" class="link" data-a="reel-toggle">play again</button> <span class="sm">or tap any part of the page</span></p>`;
+  el.hidden = false;
+}
+const page = () => { try { return cur?.fr.contentWindow?.reelPage; } catch { return null; } };
+function hideTip() { const t = document.getElementById('reel-tp'); if (t) t.hidden = true; }
+// A tap while playing pauses. While paused the page is the viewer's: drag pans, wheel or pinch zooms, a tap on a
+// part opens its popover (play from here, practise it), a tap on empty page plays on.
+function hands() {
+  const hit = document.getElementById('reel-hit'), box = document.getElementById('reel-box');
+  const pts = new Map(); let moved = 0, pinch = 0;
+  const xy = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  hit.addEventListener('pointerdown', e => { pts.set(e.pointerId, xy(e)); moved = 0; hit.setPointerCapture(e.pointerId); });
+  hit.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId) || !cur?.audio.paused || cur.ask || cur.why) return;
+    const [x, y] = xy(e), [px, py] = pts.get(e.pointerId);
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()], d0 = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      pts.set(e.pointerId, [x, y]);
+      const [c, d] = [...pts.values()], d1 = Math.hypot(c[0] - d[0], c[1] - d[1]);
+      if (d0 > 0) page()?.zoom(d1 / d0, (c[0] + d[0]) / 2, (c[1] + d[1]) / 2);
+      pinch = 1; moved += 10; return;
+    }
+    moved += Math.abs(x - px) + Math.abs(y - py);
+    if (moved > 6) { hideTip(); page()?.pan(x - px, y - py); }
+    pts.set(e.pointerId, [x, y]);
+  });
+  const up = e => {
+    if (!pts.has(e.pointerId)) return;
+    const [x, y] = pts.get(e.pointerId); pts.delete(e.pointerId);
+    if (pts.size || pinch) { if (!pts.size) pinch = 0; return; }
+    if (moved > 6 || !cur || cur.ask || cur.why) return;
+    if (!cur.audio.paused) { cur.audio.pause(); return; }
+    const T = page()?.tileAt(x, y);
+    if (T) showTip(T, x, y); else if (!document.getElementById('reel-tp').hidden) hideTip(); else reelActions['reel-toggle']();
+  };
+  hit.addEventListener('pointerup', up); hit.addEventListener('pointercancel', e => { pts.delete(e.pointerId); pinch = 0; });
+  hit.addEventListener('wheel', e => { if (!cur?.audio.paused || cur.ask || cur.why) return; e.preventDefault(); hideTip(); const [x, y] = xy(e); page()?.zoom(Math.exp(-e.deltaY * 0.0015), x, y); }, { passive: false });
+}
+function showTip(T, x, y) {
+  const el = document.getElementById('reel-tp'), box = document.getElementById('reel-box'), n = practiceFor(T.beats).length;
+  el.innerHTML = `<p class="reel-k">${esc(T.kicker)}</p><p class="tp-t">${esc(T.title)}</p>
+    <p class="reel-a"><button type="button" class="start" data-a="reel-from" data-t="${T.start}"><span class="tri"></span>from here</button>
+    ${n ? `<button type="button" data-a="reel-practise" data-b="${T.beats.join(',')}">practise this · ${n}</button>` : '<span class="sm">nothing to practise here yet</span>'}</p>`;
+  el.hidden = false;
+  const w = el.offsetWidth, h = el.offsetHeight;
+  el.style.left = `${Math.max(8, Math.min(box.clientWidth - w - 8, x - w / 2))}px`;
+  el.style.top = `${Math.max(8, Math.min(box.clientHeight - h - 8, y + 14))}px`;
+  el.querySelector('button').focus();
 }
 
 /* ------------------------------ clock and stops ----------------------------- */
@@ -157,6 +242,7 @@ function seekBeat(d) {
   if (cur.ask) { cur.ask = null; document.getElementById('reel-q').hidden = true; }
   if (cur.why) { cur.why = null; document.getElementById('reel-w').hidden = true; }
   // Jumping onto a beat that has a stop asks it again (unless answered this viewing): cur.last sits just before it.
+  hideTip(); document.getElementById('reel-end').hidden = true;
   cur.audio.currentTime = B[to].start; cur.last = B[to].start - 0.1; cur.ended = false;
   paintDock();
 }
@@ -282,10 +368,13 @@ function paintDock() {
       <button type="button" data-a="reel-beat" data-d="1" aria-label="Next beat">⏭</button>
       <button type="button" data-a="reel-rate" title="Speed">${pr.rate}×</button>
       <button type="button" data-a="reel-stops" aria-pressed="${pr.stops}" title="Stop before some beats and ask what comes next">stops ${pr.stops ? 'on' : 'off'}</button>
+      ${a.paused && !cur.ask && !cur.why && !cur.ended && a.currentTime > 0.1 && practiceFor([beatNow()]).length ? `<button type="button" data-a="reel-practise" data-b="${beatNow()}" title="Practise the items behind this part">practise this · ${practiceFor([beatNow()]).length}</button>` : ''}
       <button type="button" data-a="reel-side" aria-pressed="${!!pr.side}" title="Stops, why boxes and drills beside the page">notes</button></span></div>`;
 }
 
 export const reelActions = {
+  'reel-practise': el => practise(el.dataset.b.split(',').map(Number)),
+  'reel-from': el => { if (!cur) return; hideTip(); const t = +el.dataset.t; cur.audio.currentTime = t; cur.last = t - 0.1; cur.ended = false; cur.audio.play(); },
   'reel-side': () => { setPrefs({ side: !prefs().side }); document.body.classList.toggle('reel-side', !!prefs().side); paintDock(); },
   'reel-toggle': () => {
     if (!cur || cur.ask || cur.why) return;

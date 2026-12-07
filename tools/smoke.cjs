@@ -144,8 +144,7 @@ function seeded(NOW = Date.now()) {
   await p.keyboard.press(' '); await p.waitForTimeout(500);
   check(await p.isHidden('#reel-q'), 'reel: Space did not go on after the stop');
   // Why boxes: listed under "Go deeper"; one opens over the frame with a drawn figure, steps on, and Esc closes it.
-  check(await p.isHidden('.read'), 'reel: the notes pane is open by default');
-  await p.click('[data-a="reel-side"]'); await p.waitForTimeout(300);
+  if (await p.isHidden('.read')) { await p.click('[data-a="reel-side"]'); await p.waitForTimeout(300); }
   check((await p.$$('.read [data-a="reel-why"][data-id]')).length >= 3, 'reel: fewer than 3 why boxes listed');
   await p.click('.read [data-a="reel-why"][data-id="order"]'); await p.waitForTimeout(400);
   check(await p.isVisible('#reel-w') && await p.$('#reel-w .why-fig svg .hl'), 'reel: the why box shows no marked figure');
@@ -154,6 +153,18 @@ function seeded(NOW = Date.now()) {
   await shot(p, 'new-reel-why');
   await p.keyboard.press('Escape'); await p.waitForTimeout(200);
   check(await p.isHidden('#reel-w'), 'reel: Esc did not close the why box');
+  // paused, the page is the viewer's: a tap on a part names it and offers to play from there or practise it
+  if (!(await p.evaluate(() => document.querySelector('.lec-ctl [data-a="reel-toggle"]')?.textContent.trim() !== 'pause'))) await p.keyboard.press(' ');
+  await p.waitForTimeout(300);
+  {
+    const r = await (await p.$('#reel-box')).boundingBox();
+    const at = await fr.evaluate(() => { const t = [...document.querySelectorAll('#world .tile')].map(e => e.getBoundingClientRect()).sort((a, b) => Math.hypot(a.left + a.width / 2 - innerWidth / 2, a.top + a.height / 2 - innerHeight / 2) - Math.hypot(b.left + b.width / 2 - innerWidth / 2, b.top + b.height / 2 - innerHeight / 2))[0]; return [t.left + t.width / 2, t.top + t.height / 3]; });
+    await p.mouse.click(r.x + at[0], r.y + at[1]); await p.waitForTimeout(300);
+    check(await p.isVisible('#reel-tp [data-a="reel-from"]'), 'reel: tapping a part of the paused page did not offer "from here"');
+    const pr = await p.$('#reel-tp [data-a="reel-practise"], .lec-ctl [data-a="reel-practise"]');
+    check(pr, 'reel: no way into practice from the paused page');
+    if (pr) { await pr.click(); await p.waitForTimeout(600); check(await p.evaluate(() => location.hash) === '#/session', 'reel: "practise this" did not start a session'); await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
+  }
   await p.context().close();
 
   // A seeded history: Stats finds the patterns, dismiss works, a fix starts its session.

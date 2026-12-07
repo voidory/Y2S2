@@ -119,7 +119,7 @@
   .tlab { position: absolute; font-size: 34px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); white-space: nowrap; }
   .rowh { position: absolute; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 132px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
   .rowh small { display: block; font: 600 38px Inter, sans-serif; letter-spacing: .12em; color: var(--clay); margin-bottom: 18px; text-transform: uppercase; }
-  .rowh.dim { color: var(--mute); }
+  .rowh.later { color: var(--mute); }
   .pbars { position: fixed; left: 14px; right: 14px; top: 10px; gap: 5px; }
   .pbars i { flex: 1; height: 4px; border-radius: 2px; background: #D9D5CA; overflow: hidden; }
   .pbars i b { display: block; height: 100%; background: var(--ink); width: 0; }
@@ -408,8 +408,43 @@ function camera(t) {
   const hold = 1 + 0.018 * clamp((t - K[i].t - 1.3) / 12);
   const s = Math.exp(lerp(Math.log(from.s), Math.log(to.s), k)) * bump * hold;
   const cx = lerp(from.cx, to.cx, k), cy = lerp(from.cy, to.cy, k);
-  $('world').style.transform = `translate(${innerWidth / 2 - cx * s}px,${to.oy - cy * s}px) scale(${s})`;
+  let cam = { tx: innerWidth / 2 - cx * s, ty: to.oy - cy * s, s };
+  if (FREE) cam = FREE;
+  else if (BACK) {  // handing control back to the clock: ease from where the viewer left the page
+    const kb = ease(clamp((performance.now() - BACK.at) / 700));
+    const sb = Math.exp(lerp(Math.log(BACK.cam.s), Math.log(cam.s), kb));
+    const fx = (innerWidth / 2 - BACK.cam.tx) / BACK.cam.s, fy = (innerHeight / 2 - BACK.cam.ty) / BACK.cam.s;
+    const gx = (innerWidth / 2 - cam.tx) / cam.s, gy = (innerHeight / 2 - cam.ty) / cam.s;
+    cam = { s: sb, tx: innerWidth / 2 - lerp(fx, gx, kb) * sb, ty: innerHeight / 2 - lerp(fy, gy, kb) * sb };
+    if (kb >= 1) BACK = null;
+  }
+  CAM = cam;
+  $('world').style.transform = `translate(${cam.tx}px,${cam.ty}px) scale(${cam.s})`;
 }
+// The viewer's hands on the page (app/src/reel.js calls these while paused): drag pans, wheel or pinch zooms about
+// the pointer, and a tap names the tile under it. free(false) gives the camera back to the narration.
+let CAM = null, FREE = null, BACK = null;
+window.reelPage = {
+  pan(dx, dy) { if (!CAM) return; FREE = { ...(FREE || CAM) }; FREE.tx += dx; FREE.ty += dy; camera(window.lastT || 0); },
+  zoom(f, x, y) {
+    if (!CAM || !W) return;
+    const c = FREE || CAM, all = Math.min(innerWidth / W.w, innerHeight / W.h) * 0.8;
+    const s = clamp(c.s * f, all, 2.5);
+    FREE = { s, tx: x - (x - c.tx) * s / c.s, ty: y - (y - c.ty) * s / c.s };
+    camera(window.lastT || 0);
+  },
+  free(on) { if (!on && FREE) { BACK = { cam: FREE, at: performance.now() }; FREE = null; } camera(window.lastT || 0); },
+  isFree: () => !!FREE,
+  // the tile under a viewport point: its id, title, the beats it spans and when it starts
+  tileAt(x, y) {
+    if (!W || !CAM) return null;
+    const wx = (x - CAM.tx) / CAM.s, wy = (y - CAM.ty) / CAM.s;
+    const T = W.tiles.find(T => wx >= T.x && wx <= T.x + TS && wy >= T.y - LABH && wy <= T.y + TS);
+    if (!T) return null;
+    const R = window.REEL, b0 = T.shots[0].b;
+    return { id: T.id, title: T.lab || W.rows[T.row].kicker.replace(/^.*·\s*/, ''), kicker: R.beats[b0].kicker, beats: [...new Set(T.shots.map(x => x.b))], start: T.start };
+  },
+};
 function tileHTML(R, T, t) {
   let j = T.shots.findIndex(x => t < x.sh.end); if (j < 0) j = T.shots.length - 1;
   const sh = T.shots[j].sh, prev = T.shots[j - 1]?.sh;
@@ -452,7 +487,7 @@ function renderPage(t) {
       el.dataset.st = state;
     }
   });
-  W.rows.forEach((r, i) => $(`rh${i}`).classList.toggle('dim', R.beats[r.beats[0]].start > t + 0.4));
+  W.rows.forEach((r, i) => $(`rh${i}`).classList.toggle('later', R.beats[r.beats[0]].start > t + 0.4));
   // caption and citations
   const pages = B.slides || [], mech = B.shots.find(s => s.mech);
   $('pcite').innerHTML = (pages.length ? `<span class="chip">${R.slides || 'slides'} · p${pages.join(', p')}</span>` : '') + (mech ? `<span class="chip">mechanism: ${R.mechs[mech.mech].source}</span>` : '') + (B.flag ? `<span class="flag">${B.flag}</span>` : '');
