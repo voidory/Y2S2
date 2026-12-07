@@ -2,7 +2,7 @@
 
 import { rank } from './model.js';
 import { store } from './store.js';
-import { PAGES, app, closeMenu, currentModule, go, hooks, loadContent, menuOpen, nav, read, stage, stopTimer, ui } from './core.js';
+import { PAGES, app, closeMenu, currentModule, go, hooks, loadContent, menuOpen, nav, pageModule, pagesFor, read, setCourse, stage, stopTimer, ui } from './core.js';
 import { renderSession, sessionKey, sessionActions } from './session.js';
 import { homeKey, renderHome, homeActions } from './home.js';
 import { renderStats, statsActions } from './stats.js';
@@ -16,12 +16,19 @@ import { leaveLecture, lectureActions, lectureKey, renderLecture } from './lectu
 import { leaveReel, reelActions, reelKey, renderReel } from './reel.js';
 import { renderMore } from './more.js';
 
-// The app bar's ‹ goes up one level (session and chunk → practice, a lecture or reel → its list), not back in history.
+// The app bar's ‹ goes up one level (session and chunk → practice, a lecture or reel → its list, a page under More → More), not back in history.
 function up() {
   const p = location.hash.replace(/^#\/?/, '').split('/');
-  return ui.page === 'lectures' && p[2] ? `lectures/${p[1]}` : ['lectures', 'learn'].includes(ui.page) ? ui.page : 'practise';
+  if (ui.page === 'lectures' && p[2]) return `lectures/${p[1]}`;
+  if (['lectures', 'learn'].includes(ui.page) && p[1]) return ui.page;
+  return pagesFor(currentModule()?.code).more.includes(ui.page) ? 'more' : 'practise';
 }
-const A = { back: () => go(up()), ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions, ...resolveActions, ...learnActions, ...lectureActions, ...reelActions };
+// The course switch: pages both courses have stay put (now showing the other course); a course's own page goes to practice.
+const BOTH = ['practise', 'stats', 'log', 'resolve', 'files', 'more'];
+const switchCourse = code => { setCourse(code); if (BOTH.includes(ui.page)) route(); else go('practise'); };
+hooks.switchCourse = switchCourse;
+const pageKey = k => pagesFor(currentModule()?.code).main[k - 1];
+const A = { back: () => go(up()), course: el => switchCourse(el.dataset.code), ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions, ...resolveActions, ...learnActions, ...lectureActions, ...reelActions };
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
@@ -32,14 +39,14 @@ document.addEventListener('click', e => {
 
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || menuOpen()) return;
-  if (e.altKey) { if (/^Digit[1-5]$/.test(e.code)) { e.preventDefault(); go(PAGES[+e.code.slice(5) - 1]); } return; }
+  if (e.altKey) { if (/^Digit[1-9]$/.test(e.code) && pageKey(+e.code.slice(5))) { e.preventDefault(); go(pageKey(+e.code.slice(5))); } return; }
   const typing = !!e.target.matches?.('input:not([type=checkbox]):not([type=radio]), textarea, select');
   if (ui.page === 'session') { sessionKey(e, typing); return; }
   if (inWalk() && learnKey(e, typing)) return;
   if (reelKey(e, typing)) return;
   if (lectureKey(e, typing)) return;
   if (typing) return;
-  if (/^[1-5]$/.test(e.key)) { go(PAGES[+e.key - 1]); return; }
+  if (/^[1-9]$/.test(e.key) && pageKey(+e.key)) { go(pageKey(+e.key)); return; }
   if (ui.page === 'practise') homeKey(e);
 });
 
@@ -50,6 +57,9 @@ function route() {
   const r = ALIAS[parts[0]] ?? parts[0];
   const known = [...PAGES, 'session', 'chunk', 'lexicon', 'files', 'resolve', 'learn', 'lectures', 'more'];
   ui.page = known.includes(r) ? r : 'practise';
+  // a course's own page (from a link or the address bar) switches to that course
+  const pm = pageModule(ui.page);
+  if (pm && pm !== currentModule()?.code) setCourse(pm);
   ui.hover = null;
   document.body.dataset.page = ui.page;
   document.body.dataset.read = '';

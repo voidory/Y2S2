@@ -712,7 +712,7 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
     st.textContent = '.y2-embedded .sample, .y2-embedded .top .proto { display: none !important; }';
     (document.head || document.documentElement).appendChild(st);
     document.addEventListener('keydown', (e) => {
-      if (e.altKey && !e.metaKey && !e.ctrlKey && /^Digit[1-5]$/.test(e.code)) {
+      if (e.altKey && !e.metaKey && !e.ctrlKey && /^Digit[1-9]$/.test(e.code)) {
         e.preventDefault(); e.stopPropagation();
         try { window.parent.postMessage({ y2s2: 'key', code: e.code }, '*'); } catch (err) { /* parent gone */ }
       }

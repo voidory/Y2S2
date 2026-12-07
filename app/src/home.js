@@ -25,8 +25,8 @@ export function renderHome() {
   const total = mod.chunks.filter(audited).reduce((t, c) => t + c.marks, 0);
   const at = list.filter(r => audited(r.chunk) && r.v.seen && r.v.free && r.v.m >= PARAMS.target).reduce((t, r) => t + r.chunk.marks, 0);
   stage.innerHTML = `<div class="ix">
-    <p class="mods" role="tablist" aria-label="Module">${app.content.modules.map(m => `<button type="button" role="tab" data-a="mod" data-code="${esc(m.code)}" aria-selected="${m.code === mod.code}">${esc(WORD[m.code] || m.code)}<span class="cc">${esc(m.code)}</span></button>`).join('<span class="sl">/</span>')}
-      <span class="tally">${Math.round(100 * at / total)}% of ${total} audited marks at the ${pct(PARAMS.target)} target</span></p>
+    <h1 class="mods"><span class="cur">${esc(WORD[mod.code] || mod.code)}<span class="cc">${esc(mod.code)}</span></span>
+      <span class="tally">${Math.round(100 * at / total)}% of ${total} audited marks at the ${pct(PARAMS.target)} target</span></h1>
     <div class="cols" style="--n:${areas.length}">${areas.map(a => {
       const cs = mod.chunks.filter(c => c.id[0] === a), mk = cs.filter(audited).reduce((t, c) => t + c.marks, 0);
       return `<section class="col"><h2 class="ah">${esc(areaName(mod, a))}<span>${mk} marks</span></h2><ol>${cs.map(c => {
@@ -123,7 +123,6 @@ function reviewSpec() {
 
 const flagByKey = k => findings().flags.find(f => f.key === k);
 export const homeActions = {
-  mod: el => { store.setPref('module', el.dataset.code); renderHome(); },
   ch: el => { if (el.getAttribute('aria-disabled') === 'true') return; const id = el.dataset.id; H.sel.has(id) ? H.sel.delete(id) : H.sel.add(id); renderHome(); },
   clear: () => { H.sel.clear(); renderHome(); },
   scope: el => { const mod = currentModule(); openMenu(el, scopes(mod), scopeOf(mod.code), v => { setScope(mod.code, v); renderHome(); say(`Scope: ${scopeWord(mod, v)}.`); }); },
@@ -136,10 +135,10 @@ export const homeActions = {
   fix: el => { const f = flagByKey(el.dataset.key); if (f) startFix(f); },
 };
 
-// Keys on the practice page: M module, S start, T solve or name.
+// Keys on the practice page: M the other course, S start, T solve or name.
 export function homeKey(e) {
   if (!app.content.modules.length) return;
-  if (e.key === 'm' && app.content.modules.length > 1) { const i = app.content.modules.indexOf(currentModule()); store.setPref('module', app.content.modules[(i + 1) % app.content.modules.length].code); renderHome(); }
+  if (e.key === 'm' && app.content.modules.length > 1) { const i = app.content.modules.indexOf(currentModule()); hooks.switchCourse(app.content.modules[(i + 1) % app.content.modules.length].code); }
   else if (e.key === 's') homeActions.start();
   else if (e.key === 't') { setHome({ mode: homePrefs().mode === 'triage' ? 'solve' : 'triage' }); renderHome(); }
 }

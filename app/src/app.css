@@ -67,6 +67,14 @@ sub, sup { font-size: .68em; line-height: 0; }
 .nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .16em; }
 .nav .sl { color: var(--grey); font-weight: 200; padding: 0 .18em; }
 .nav .k { font-family: var(--mono); font-size: 10px; color: var(--grey); vertical-align: .9em; margin-left: 2px; }
+/* the course switch: the first thing in the top line; each course shows only its own pages after it */
+.course { margin: 0; display: flex; align-items: baseline; font-family: var(--display); font-size: var(--t4); line-height: 1.1; font-stretch: 86%; padding-right: var(--sp4); border-right: 1.5px solid var(--ink); }
+.course button { font-weight: 300; color: var(--grey); }
+.course button:hover { color: var(--ink); }
+.course button[aria-selected="true"] { font-weight: 750; color: var(--ink); }
+.course .cc { font-family: var(--mono); font-size: 10px; font-weight: 400; color: var(--grey); vertical-align: .9em; margin-left: 2px; letter-spacing: 0; }
+.course .sl { color: var(--grey); font-weight: 200; padding: 0 .18em; }
+.mods .cur { font-weight: 800; }
 .top .right { margin-left: auto; display: flex; gap: var(--sp4); align-items: baseline; }
 .unsaved { font-size: var(--t1); color: var(--act); text-decoration: none; }
 .unsaved:hover { text-decoration: underline; }
@@ -787,11 +795,15 @@ body.reel-on .app { grid-template-columns: minmax(0, 1.3fr) minmax(260px, .8fr);
   .top > .mark, .top > .nav, .top > .right { display: none; }
   .appbar { display: flex; align-items: center; gap: var(--sp3); width: 100%; min-height: 44px; }
   .appbar .sm-mark { font-size: 19px; color: inherit; text-decoration: none; }
+  .top > .course { display: none; }
+  .appbar .sm-course { flex: 1 1 auto; border: 0; padding: 0; font-size: 24px; min-width: 0; }
+  .appbar .sm-course button { min-height: 44px; padding: 0 2px; }
+  .appbar .sm-course .cc { font-size: 9px; }
   .appbar .back { width: 44px; height: 44px; margin-left: -12px; display: grid; place-items: center; font-family: var(--display); font-size: 38px; font-weight: 300; line-height: 1; padding-bottom: 4px; }
   .appbar .ttl { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--display); font-size: 24px; font-weight: 300; font-stretch: 86%; line-height: 1; }
   .appbar .unsaved { flex: none; font-family: var(--mono); font-size: 12px; color: var(--act); text-decoration: none; padding: 14px 0 14px var(--sp3); }
   .stage, .read { padding-left: var(--gutL); padding-right: var(--gutR); }
-  .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--bone); border-top: 2px solid var(--ink);
+  .tabs { display: grid; grid-template-columns: repeat(var(--ntab, 5), minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--bone); border-top: 2px solid var(--ink);
     padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
   .tabs a { display: flex; align-items: center; justify-content: center; gap: 3px; height: 52px; color: var(--ink); text-decoration: none; font-family: var(--display); font-size: 16px; font-stretch: 86%; font-weight: 400; }
   .tabs a[aria-current="page"] { background: var(--ink); color: var(--bone); font-weight: 650; }

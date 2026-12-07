@@ -4,7 +4,7 @@
 // the PDF at that page. The spoken, illustrated version is the reel (reel.js). Content: app/content/lectures.json
 // (tools/build_lectures.py checks every citation, mechanism and link, and that every slide is cited or skipped).
 
-import { app, dock, esc, mechHTML, plural, read, stage, ui } from './core.js';
+import { app, currentModule, dock, esc, mechHTML, plural, read, stage, ui } from './core.js';
 
 /* ---------------------------------- data ---------------------------------- */
 
@@ -129,7 +129,7 @@ function paintStatus(L) {
 let cur = null;   // { L }
 export function renderLecture(id) {
   lectures().then(list => {
-    if (!id) { cur = null; renderIndex(list); return; }
+    if (!id) { cur = null; const code = currentModule()?.code; renderIndex(list.filter(L => !code || L.module === code)); return; }
     const L = list.find(x => x.id === id);
     if (!L) { stage.innerHTML = `<div class="pg"><h1>Lecture not found</h1><p class="lede">No lecture called ${esc(id)}. <a href="#/lectures">All lectures</a></p></div>`; read.innerHTML = ''; dock.innerHTML = ''; return; }
     cur = { L };

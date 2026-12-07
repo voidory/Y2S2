@@ -228,10 +228,12 @@ export const menuOpen = () => !!menuEl;
 
 export const detectPrefs = () => ({ minTotal: 40, minSide: 3, dismissed: [], ...(store.prefs.detect || {}) });
 export const setDetect = patch => store.setPref('detect', { ...detectPrefs(), ...patch });
-export function findings() {
+// With a course code, only the patterns on that course's chunks (or on none in particular) are kept.
+export function findings(code) {
   const p = detectPrefs();
   const F = detect(store.progress.attempts, Date.now(), { minTotal: p.minTotal, minSide: p.minSide, dismissed: p.dismissed.map(d => d.key) });
   for (const f of F.flags) f.fix = fixOf(f);
+  if (code) F.flags = F.flags.filter(f => !f.chunks?.length || f.chunks.some(k => String(k).startsWith(`${code}/`)));
   return F;
 }
 export const dot = a => (a.score >= 0.8 ? '●' : '○');
@@ -239,25 +241,47 @@ export const when = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric
 
 /* =========================== Top line =========================== */
 
-export const PAGES = ['practise', 'atlas', 'forms', 'stats', 'log'];
+// The course is the top switch: each course shows only its own pages (Atlas, lectures, learn and the lexicon are
+// organic; Forms is physical), in that course's order. Practice, stats and log are in both, filtered to the course.
+export const PAGES = ['practise', 'atlas', 'forms', 'lectures', 'learn', 'lexicon', 'stats', 'log'];
+const PAGE_MODULE = { atlas: 'CM2031', forms: 'CM2041', learn: 'CM2031', lexicon: 'CM2031' };
+const lectureModules = () => { const s = new Set((globalThis.__Y2S2_LECTURES__?.lectures || []).map(L => L.module)); return s.size ? s : new Set(['CM2031']); };
+export const pageModule = p => (p === 'lectures' ? (lectureModules().size === 1 ? [...lectureModules()][0] : null) : PAGE_MODULE[p] || null);
+// Which course an open problem belongs to: the held-out policy is the programme's; CM2041's carry its prefix.
+export const issueModule = i => (i.id === 'rule-heldout' ? null : /^cm2041/i.test(i.id) ? 'CM2041' : 'CM2031');
+export const issuesFor = code => (app.content.issues || []).filter(i => { const m = issueModule(i); return !m || m === code; });
+export function pagesFor(code) {
+  const own = ['atlas', 'forms', 'lectures', 'learn', 'lexicon'].filter(p => (p === 'lectures' ? lectureModules().has(code) : PAGE_MODULE[p] === code));
+  const main = ['practise', ...own, 'stats', 'log'];
+  const tabs = ['practise', ...own.slice(0, 2), 'stats', ...(own.length < 2 ? ['log'] : []), 'more'];
+  const more = [...main, 'resolve', 'files'].filter(p => !tabs.includes(p));
+  return { main, tabs, more };
+}
+export function setCourse(code) {
+  if (!app.content.modules.some(m => m.code === code)) return;
+  store.setPref('module', code);
+  ui.statsCode = null;
+}
 // Page names are nouns (British spelling: practice, noun; practise, verb). The route keeps its old id.
 const LABEL = { practise: 'practice' };
-// Phones get an app shell (CSS below 760 px): a one-line app bar (back on sub-pages, the page's name, unsaved work)
-// and a tab bar of words at the bottom; everything not in a tab lives on the More page.
-const TAB = ['practise', 'atlas', 'forms', 'stats', 'more'];
-const MORE = ['log', 'lectures', 'learn', 'lexicon', 'resolve', 'files'];
 const TITLE = { practise: 'practice', session: 'practice', chunk: 'chunk', more: 'more' };
-const subpage = () => { const p = location.hash.replace(/^#\/?/, '').split('/'); return ['session', 'chunk'].includes(ui.page) || (['lectures', 'learn'].includes(ui.page) && !!p[1]); };
+// A sub-page gets ‹ and its name in the phone app bar: a session or chunk, one lecture or mechanism, or a page reached from More.
+export const subpage = () => { const p = location.hash.replace(/^#\/?/, '').split('/'); return ['session', 'chunk'].includes(ui.page) || (['lectures', 'learn'].includes(ui.page) && !!p[1]) || pagesFor(currentModule()?.code).more.includes(ui.page); };
+const courseHTML = (code, cls) => `<p class="${cls}" role="tablist" aria-label="Course">${app.content.modules.map(m => `<button type="button" role="tab" data-a="course" data-code="${esc(m.code)}" aria-selected="${m.code === code}">${esc(WORD[m.code] || m.code)}<span class="cc">${esc(m.code)}</span></button>`).join('<span class="sl">/</span>')}</p>`;
 export function nav() {
+  const code = currentModule()?.code;
+  const P = pagesFor(code);
   const cur = { session: 'practise', chunk: 'practise' }[ui.page] || ui.page;
-  const tabOf = TAB.includes(cur) ? cur : MORE.includes(cur) ? 'more' : 'practise';
-  const n = findings().flags.length, un = store.unsaved(), ud = store.unsavedDecisions();
-  const open = app.content.issues.filter(i => issueState(i, store.progress.decisions) === 'open').length;
-  top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a><p class="nav" role="navigation" aria-label="Pages">${PAGES.map((p, i) => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>${LABEL[p] || p}${p === 'stats' && n ? `<span class="badge" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
-    <span class="appbar">${subpage() ? '<button type="button" class="back" data-a="back" aria-label="Back">‹</button>' : '<a class="mark sm-mark" href="#/practise" aria-label="Y2S2 home">Y2S2</a>'}<span class="ttl">${esc(TITLE[ui.page] || ui.page)}</span>${store.writeFailed ? '<a class="unsaved" href="#/files">save now</a>' : un + ud > 0 ? `<a class="unsaved" href="#/files" aria-label="${plural(un + ud, 'change')} not saved to a file">${un + ud} unsaved</a>` : ''}</span>
-    <span class="right">${store.writeFailed ? '<a class="unsaved" href="#/files"><b>this browser stopped storing progress: save to a file now</b></a>' : un > 0 || ud > 0 ? `<a class="unsaved" href="#/files">${[un && plural(un, 'attempt'), ud && plural(ud, 'decision')].filter(Boolean).join(' and ')} not saved to a file</a>` : ''}${app.content.issues.length ? `<a href="#/resolve"${cur === 'resolve' ? ' aria-current="page"' : ''}>resolve${open ? `<span class="badge" title="${plural(open, 'open problem')}">${open}</span>` : ''}</a>` : ''}<a href="#/lectures"${cur === 'lectures' ? ' aria-current="page"' : ''}>lectures</a><a href="#/learn"${cur === 'learn' ? ' aria-current="page"' : ''}>learn</a><a href="#/lexicon"${cur === 'lexicon' ? ' aria-current="page"' : ''}>lexicon</a><a href="#/files"${cur === 'files' ? ' aria-current="page"' : ''}>files</a></span>`;
+  const tabOf = P.tabs.includes(cur) ? cur : P.more.includes(cur) ? 'more' : 'practise';
+  const n = findings(code).flags.length, un = store.unsaved(), ud = store.unsavedDecisions();
+  const open = issuesFor(code).filter(i => issueState(i, store.progress.decisions) === 'open').length;
+  const link = p => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>`;
+  top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a>${app.content.modules.length > 1 ? courseHTML(code, 'course') : ''}<p class="nav" role="navigation" aria-label="Pages">${P.main.map((p, i) => `${link(p)}${LABEL[p] || p}${p === 'stats' && n ? `<span class="badge" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
+    <span class="appbar">${subpage() ? `<button type="button" class="back" data-a="back" aria-label="Back">‹</button><span class="ttl">${esc(TITLE[ui.page] || ui.page)}</span>` : app.content.modules.length > 1 ? courseHTML(code, 'course sm-course') : `<span class="ttl">${esc(TITLE[ui.page] || ui.page)}</span>`}${store.writeFailed ? '<a class="unsaved" href="#/files">save now</a>' : un + ud > 0 ? `<a class="unsaved" href="#/files" aria-label="${plural(un + ud, 'change')} not saved to a file">${un + ud} unsaved</a>` : ''}</span>
+    <span class="right">${store.writeFailed ? '<a class="unsaved" href="#/files"><b>this browser stopped storing progress: save to a file now</b></a>' : un > 0 || ud > 0 ? `<a class="unsaved" href="#/files">${[un && plural(un, 'attempt'), ud && plural(ud, 'decision')].filter(Boolean).join(' and ')} not saved to a file</a>` : ''}${issuesFor(code).length ? `${link('resolve')}resolve${open ? `<span class="badge" title="${plural(open, 'open problem')}">${open}</span>` : ''}</a>` : ''}${link('files')}files</a></span>`;
   const badge = t => t === 'stats' ? n : t === 'more' ? open + (un + ud > 0 ? 1 : 0) : 0;
-  tabs.innerHTML = TAB.map(t => `<a href="#/${t}"${tabOf === t ? ' aria-current="page"' : ''}>${t === 'practise' ? 'practice' : t}${badge(t) ? `<span class="badge">${t === 'more' && open === 0 ? '!' : badge(t)}</span>` : ''}</a>`).join('');
+  tabs.style.setProperty('--ntab', P.tabs.length);
+  tabs.innerHTML = P.tabs.map(t => `<a href="#/${t}"${tabOf === t ? ' aria-current="page"' : ''}>${LABEL[t] || t}${badge(t) ? `<span class="badge">${t === 'more' && open === 0 ? '!' : badge(t)}</span>` : ''}</a>`).join('');
 }
 export const noContent = () => {
   stage.innerHTML = '<div class="pg"><h1>No content loaded</h1><p class="lede">Load a content pack on the Files page.</p></div>';

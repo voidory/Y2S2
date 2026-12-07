@@ -7,8 +7,8 @@ import { app, asName, assessments, chunkSchemes, currentModule, detectPrefs, doc
 
 export function renderStats() {
   if (!app.content.modules.length) return noContent();
-  const F = findings(), p = detectPrefs();
-  const code = ui.statsCode && modOf(ui.statsCode) ? ui.statsCode : currentModule().code;
+  const code = currentModule().code;
+  const F = findings(code), p = detectPrefs();
   ui.statsCode = code;
   stage.innerHTML = `<div class="sx">${findingsHTML(F, p)}${runupHTML(F, code)}${calibrationHTML()}</div>`;
   read.innerHTML = `<h2>How it decides</h2>
@@ -46,7 +46,7 @@ function runupHTML(F, code) {
   const byId = Object.fromEntries(list.map(r => [r.chunk.id, r]));
   const fmt = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   const flagged = new Set(F.flags.flatMap(f => f.chunks));
-  const modsW = `<span class="mods">${app.content.modules.map(m => `<button type="button" data-a="st-mod" data-code="${esc(m.code)}" aria-pressed="${m.code === code}">${esc(WORD[m.code] || m.code)}</button>`).join('<span class="sl">/</span>')}</span>`;
+  const modsW = `<span class="mods">${esc(WORD[code] || code)}</span>`;
   const anyPh = as.some(a => a.placeholder);
   if (!as.length) return `<section class="ru"><h2 class="sh">Mastery against the run-up ${modsW}</h2><p class="sm">No assessment dates ahead. Set them in calendar.json.</p></section>`;
   const end = as.at(-1).t + 0.12 * (as.at(-1).t - NOW), span = end - NOW, x = t => `${(100 * (t - NOW) / span).toFixed(2)}%`;
@@ -64,7 +64,6 @@ function runupHTML(F, code) {
 }
 
 export const statsActions = {
-  'st-mod': el => { ui.statsCode = el.dataset.code; renderStats(); },
   'st-dismiss': el => { setDetect({ dismissed: [...detectPrefs().dismissed, { key: el.dataset.key, t: Date.now() }] }); nav(); renderStats(); say('Dismissed. It is kept for the mock check.'); },
   'st-undismiss': () => { setDetect({ dismissed: [] }); nav(); renderStats(); },
   'st-min': el => openMenu(el, [['20', '20', 'quick, more false alarms'], ['40', '40', 'default'], ['80', '80', 'cautious'], ['200', '200', 'very cautious']], String(detectPrefs().minTotal), v => { setDetect({ minTotal: +v }); nav(); renderStats(); }),

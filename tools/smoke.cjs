@@ -73,6 +73,7 @@ function seeded(NOW = Date.now()) {
     if (r === 'stats') check(await p.$('.warm .meter'), 'stats: no warm-up meter for a new user');
   }
   await visit(p, 'practise');
+  await p.click('.top .course button[data-code="CM2041"]'); await p.waitForTimeout(300);   // the lexicon visit switched to organic
   await p.keyboard.press('s'); await p.waitForTimeout(400);
   if (await p.$('#v')) { await p.fill('#v', '1.00'); await p.keyboard.press('Enter'); } else await p.keyboard.press(' ');
   await p.waitForTimeout(250);
@@ -90,11 +91,11 @@ function seeded(NOW = Date.now()) {
   const tri = (await stored(p)).filter(a => a.kind === 'triage');
   check(tri.length === 2 && tri.every(a => 'picked' in a), 'naming round: attempts missing or without picked');
   await p.keyboard.press('t');
-  // Embedded views: keyboard focus goes in, Alt+4 comes back out.
+  // Embedded views: keyboard focus goes in, Alt+3 (stats, in physical) comes back out.
   await visit(p, 'forms'); await p.waitForTimeout(1200);
   check(await p.evaluate(() => document.activeElement?.tagName) === 'IFRAME', 'forms: the view did not get focus');
-  await p.keyboard.press('Alt+Digit4'); await p.waitForTimeout(400);
-  check(await p.evaluate(() => location.hash) === '#/stats', 'forms: Alt+4 did not switch to stats');
+  await p.keyboard.press('Alt+Digit3'); await p.waitForTimeout(400);
+  check(await p.evaluate(() => location.hash) === '#/stats', 'forms: Alt+3 did not switch to stats');
   await visit(p, 'atlas'); await p.waitForTimeout(1500); await shot(p, 'new-atlas');
   // The views get their fonts from the app (build_app.py strips the copies): check they load inside both frames.
   for (const f of p.frames().filter(x => x !== p.mainFrame())) {
@@ -199,14 +200,24 @@ function seeded(NOW = Date.now()) {
         }
       }
       await shot(p, 'phone-forms');
-      // the phone shell: five tabs, the current one marked; More lists the rest; ‹ goes up from a sub-page
+      // the phone shell: the course switch on top, each course's own tabs; More lists the rest; ‹ goes up
+      await visit(p, 'atlas');   // a course's own page switches to that course
       await visit(p, 'more');
       check(await p.isVisible('#tabs') && (await p.$$('#tabs a')).length === 5, 'phone: no tab bar of five');
+      check((await p.$$eval('#tabs a', x => x.map(a => a.getAttribute('href')))).join() === '#/practise,#/atlas,#/lectures,#/stats,#/more', 'phone: organic tabs are not practice, atlas, lectures, stats, more');
       check((await p.textContent('#tabs a[aria-current="page"]'))?.startsWith('more'), 'phone: More is not the current tab');
-      check((await p.$$('.more-l a')).length === 6, 'phone: More does not list six pages');
+      check((await p.$$eval('.more-l a', x => x.map(a => a.getAttribute('href')))).join() === '#/learn,#/lexicon,#/log,#/resolve,#/files', 'phone: organic More does not list learn, lexicon, log, resolve, files');
       check(await p.evaluate(() => { const t = document.getElementById('tabs').getBoundingClientRect(); return Math.abs(t.bottom - innerHeight) < 1; }), 'phone: the tab bar is not at the bottom');
+      check(await p.isVisible('.appbar .sm-course'), 'phone: no course switch in the app bar');
       await p.click('.more-l a[href="#/lexicon"]'); await p.waitForTimeout(300);
       check(/lexicon/.test(await p.textContent('.appbar .ttl')), 'phone: the app bar does not name the page');
+      await p.click('.appbar .back'); await p.waitForTimeout(300);
+      check(await p.evaluate(() => location.hash) === '#/more', 'phone: ‹ on a page under More did not go back to More');
+      await visit(p, 'practise');
+      await p.click('.appbar .sm-course button[data-code="CM2041"]'); await p.waitForTimeout(400);
+      check((await p.$$eval('#tabs a', x => x.map(a => a.getAttribute('href')))).join() === '#/practise,#/forms,#/stats,#/log,#/more', 'phone: physical tabs are not practice, forms, stats, log, more');
+      check(/physical/.test(await p.textContent('.mods')), 'phone: switching course did not switch practice');
+      await visit(p, 'atlas');
       await visit(p, `lectures/${lec.id}/reel`);
       await p.click('.appbar .back'); await p.waitForTimeout(400);
       check(await p.evaluate(() => location.hash) === `#/lectures/${lec.id}`, 'phone: ‹ on the reel did not go up to its lecture');

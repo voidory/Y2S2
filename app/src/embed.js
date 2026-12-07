@@ -1,6 +1,6 @@
 import { refState } from './model.js';
 import { store, validAttempt } from './store.js';
-import { $, app, go, nav, PAGES, ui } from './core.js';
+import { $, app, currentModule, go, nav, pagesFor, ui } from './core.js';
 
 /* =========================== Embedded views: Atlas (CM2031) and Forms (CM2041) =========================== */
 // Each is a built single-file page in an iframe, kept alive between visits. The app writes window.__Y2__ into it
@@ -47,7 +47,7 @@ window.addEventListener('message', e => {
   const d = e.data;
   const from = Object.entries(frames).find(([, f]) => f.el.contentWindow === e.source);
   if (!d || !from) return;
-  if (d.y2s2 === 'key' && /^Digit[1-5]$/.test(d.code)) { go(PAGES[+d.code.slice(5) - 1]); return; }
+  if (d.y2s2 === 'key' && /^Digit[1-9]$/.test(d.code)) { const p = pagesFor(currentModule()?.code).main[+d.code.slice(5) - 1]; if (p) go(p); return; }
   if (d.y2s2 !== 'attempt' || !validAttempt(d.at)) return;
   if (store.addAttempt(d.at)) { from[1].n = store.progress.attempts.length; nav(); }
 });

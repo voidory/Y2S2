@@ -4,19 +4,20 @@
 // decisions saved in the progress file.
 
 import { issueState, store } from './store.js';
-import { app, applyParking, dock, esc, nav, plural, read, rich, stage, toast } from './core.js';
+import { WORD, app, applyParking, currentModule, dock, esc, issuesFor, nav, plural, read, rich, stage, toast } from './core.js';
 
 const STATE = { open: 'Open', waiting: 'Decided: waiting for Claude', settled: 'Settled' };
 const filt = { show: 'all' };
 
 export function renderResolve() {
-  const I = app.content.issues, D = store.progress.decisions || {};
+  const code = currentModule()?.code;
+  const I = code ? issuesFor(code) : app.content.issues, D = store.progress.decisions || {};
   if (!I.length) { stage.innerHTML = '<div class="pg"><h1>Nothing to resolve</h1><p class="lede">No content pack with open problems is loaded.</p></div>'; read.innerHTML = ''; dock.innerHTML = ''; return; }
   const st = i => issueState(i, D);
   const shown = I.filter(i => filt.show === 'all' || (filt.show === 'open' ? st(i) === 'open' : st(i) !== 'open'));
   const cats = [...new Set(shown.map(i => i.category))];
-  stage.innerHTML = `<div class="pg"><h1>To resolve</h1>
-    <p class="lede">Every open decision: rules for the whole programme (scope, held-out papers, which source wins), then problems found while writing the CM2031 items, where the key and the lecture notes disagree, where the course and the textbook disagree, where the key gives no answer, and what is not yet checked. Questions tied to an open problem are left out of practice until you decide.</p>
+  stage.innerHTML = `<div class="pg"><h1>To resolve${code ? `: ${esc(WORD[code] || code)}` : ''}</h1>
+    <p class="lede">${code === 'CM2041' ? 'The open decisions for CM2041, and the rule for held-out papers that covers both courses. The organic problems are under organic.' : 'Every open decision: rules for the whole programme (scope, held-out papers, which source wins), then problems found while writing the CM2031 items, where the key and the lecture notes disagree, where the course and the textbook disagree, where the key gives no answer, and what is not yet checked.'} Questions tied to an open problem are left out of practice until you decide.</p>
     ${cats.map(c => `<h2 class="h2" id="cat-${esc(c)}">${esc(shown.find(i => i.category === c).categoryName)}</h2>${shown.filter(i => i.category === c).map(issueHTML).join('')}`).join('') || '<p class="lede">Nothing here.</p>'}</div>`;
   const held = app.allItems.length - app.content.items.length;
   const n = k => I.filter(i => st(i) === k).length;
