@@ -127,6 +127,8 @@ Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide �
   - L8 tandem radical additions
 - **Labelled "extra reading" or beyond:** L7 Julia and Peterson; L5 p37 nucleophilic epoxidation.
 
+**C2. Dissolving metals (done 7 Dec):** electron-transfer steps (`e>n`, checked by result) added to `mechsvg`. Added: Birch on anisole (Ito T5 p39, ortho–meta), Birch on benzoic acid (p41, ipso–para), Na/NH3 on an alkyne to the E-alkene (T2.5 p17, drawn on hex-3-yne). Not added: Li/NH3 reduction of the decalone C=O (T5 p36): its point is which face the second protonation takes (conformational, not arrows), and no lexicon entry carries it.
+
 **C. Radicals (L8, about 6):**
 - the steps: homolysis, abstraction, addition and combination
 - methane chlorination chain
@@ -137,7 +139,7 @@ Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide �
 
 These need half-headed (fishhook) arrows. `mechsvg` cannot draw them yet.
 
-- **Done (6 Dec):** `mechsvg` now draws and checks fishhook arrows. Added from Qiao L8: methane chlorination (p18, new lexicon entry `radical-chlorination`), Bu3SnH/AIBN on iodocyclohexane (p19), Giese with ethyl acrylate (p26), the 5-exo cyclisation (p31), cumene autoxidation with BPO (pp21–22) and the cumene hydroperoxide rearrangement to phenol + acetone (two proton-transfer steps there are Claude's). The generic step types (p16) are not drawn separately; each mechanism shows them. Still out: Birch and Li/NH3 (T5), which need single-electron transfer from a metal, not yet supported.
+- **Done (6 Dec):** `mechsvg` now draws and checks fishhook arrows. Added from Qiao L8: methane chlorination (p18, new lexicon entry `radical-chlorination`), Bu3SnH/AIBN on iodocyclohexane (p19), Giese with ethyl acrylate (p26), the 5-exo cyclisation (p31), cumene autoxidation with BPO (pp21–22) and the cumene hydroperoxide rearrangement to phenol + acetone (two proton-transfer steps there are Claude's). The generic step types (p16) are not drawn separately; each mechanism shows them. Birch and Na/NH3 were added on 7 Dec (below).
 
 ## 3. A scope statement that changes the picture (new, needs you)
 Qiao's revision 2 (p10) lists the AY25/26 final format: "Mechanism question (exclude chapter 8 & 9)".

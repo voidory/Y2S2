@@ -14,6 +14,11 @@ Single-electron (fishhook) arrows start with "~" and move one electron:
   "~a-b>a"      one electron of the a-b bond goes to a (two such arrows, one to each end, are a homolysis)
   "~a-b>b-c"    one electron of the a-b bond goes to make half of a bond b-c
 
+Electron transfer from a dissolving metal is "e>a": one electron arrives and atom a ends up holding it (a new anion,
+or a radical anion's charge). It stands alone in its step. The notes draw only the result, so it is checked by
+result, not arrow by arrow: the same skeleton (same atoms, hydrogens and bonded pairs; bond orders may shift), the
+charge one lower, one radical more or fewer, and atom a among the atoms that changed.
+
 A bond changes order only when two half-bonds meet (two fishhooks into the same new bond, or out of the same old
 one); an odd number is an error. Fishhooks change no charges; the radicals are read off the frozen hydrogen counts
 and must move as the arrows say (each electron that lands on an atom alone is a new radical there).
@@ -214,6 +219,45 @@ def push(m, arrows):
     return out
 
 
+ET = re.compile(r"^e>(\d+)$")
+
+
+def et_target(arrows):
+    """The atom an electron-transfer step's electron lands on, or None for an ordinary step."""
+    hits = [ET.match(x.strip()) for x in arrows]
+    if not any(hits):
+        return None
+    if len(arrows) != 1:
+        raise ValueError("an electron transfer (e>n) stands alone in its step")
+    return int(hits[0].group(1))
+
+
+def et_check(m, nxt, a):
+    """m + one electron -> nxt, judged by result (see the module docstring). nxt: the next species, joins removed."""
+    def skel(x):
+        idx = maps(x)
+        q = {n: (x.GetAtomWithIdx(i).GetSymbol(), x.GetAtomWithIdx(i).GetTotalNumHs()) for n, i in idx.items()}
+        pairs = {tuple(sorted((x.GetAtomWithIdx(b.GetBeginAtomIdx()).GetAtomMapNum(), x.GetAtomWithIdx(b.GetEndAtomIdx()).GetAtomMapNum())))
+                 for b in x.GetBonds()}
+        return q, pairs
+    for x in (m, nxt):
+        for at in x.GetAtoms():
+            if not at.GetAtomMapNum():
+                raise ValueError("an electron-transfer step needs every atom mapped")
+    if skel(m) != skel(nxt):
+        raise ValueError("electron transfer changed the skeleton (atoms, hydrogens or bonded pairs)")
+    q0, q1 = Chem.GetFormalCharge(m), Chem.GetFormalCharge(nxt)
+    if q1 != q0 - 1:
+        raise ValueError(f"electron transfer should lower the charge by one, not {q0} -> {q1}")
+    r0 = sum(x.GetNumRadicalElectrons() for x in m.GetAtoms()); r1 = sum(x.GetNumRadicalElectrons() for x in nxt.GetAtoms())
+    if abs(r1 - r0) != 1:
+        raise ValueError(f"electron transfer should add or pair one unpaired electron, not {r0} -> {r1}")
+    i0, i1 = maps(m), maps(nxt)
+    A0, A1 = m.GetAtomWithIdx(i0[a]), nxt.GetAtomWithIdx(i1[a])
+    if (A0.GetFormalCharge(), A0.GetNumRadicalElectrons()) == (A1.GetFormalCharge(), A1.GetNumRadicalElectrons()):
+        raise ValueError(f"the electron lands on atom {a}, but atom {a} is unchanged")
+
+
 def frags(m):
     return sorted(canon(f) for f in Chem.GetMolFrags(m, asMols=True, sanitizeFrags=False))
 
@@ -232,6 +276,20 @@ def check(mech):
         try:
             m = load(st["smiles"])
             maps(m)
+            e = et_target(st["arrows"])
+            if e is not None:
+                if i + 1 >= len(steps):
+                    raise ValueError("an electron transfer cannot be the last step")
+                nxt = Chem.RWMol(load(steps[i + 1]["smiles"]))
+                gone = frags_smiles(steps[i + 1].get("joins", []))
+                keep = [f for f in Chem.GetMolFrags(nxt, asMols=True, sanitizeFrags=False) if not (canon(f) in gone and not gone.remove(canon(f)))]
+                if gone:
+                    raise ValueError(f"step {i + 2} joins {gone}, which it does not have")
+                whole = keep[0]
+                for f in keep[1:]:
+                    whole = Chem.CombineMols(whole, f)
+                et_check(m, whole, e)
+                continue
             got = frags(push(m, st["arrows"]))
             for x in frags_smiles(st.get("leaves", [])):
                 if x not in got:
@@ -433,6 +491,30 @@ def draw(m, arrows):
             out.append(f'<circle class=f cx="{X:.1f}" cy="{Y:.1f}" r="2.2"/>')
             dots.setdefault(i, (X, Y))
     for s in arrows:
+        if ET.match(s.strip()):                     # electron from the metal: "e⁻" outside the atom, a fishhook in
+            t = int(ET.match(s.strip()).group(1)); ox, oy = outward(t)
+            best = None
+            for k in range(12):                     # the emptiest direction near "outward"
+                ang = math.atan2(oy, ox) + (k // 2) * 0.4 * (1 if k % 2 else -1)
+                vx, vy = math.cos(ang), math.sin(ang)
+                c = crowd(P[t][0] + vx * 34, P[t][1] + vy * 34)
+                if best is None or c < best[0] - 1e-9:
+                    best = (c, vx, vy)
+            _, vx, vy = best
+            T = (P[t][0] + vx * 38, P[t][1] + vy * 38)
+            S = (P[t][0] + vx * 30, P[t][1] + vy * 30)
+            stop = 9 if t in labelled else 6
+            E = (P[t][0] + vx * stop, P[t][1] + vy * stop)
+            nx, ny = -vy, vx
+            C = ((S[0] + E[0]) / 2 + nx * 8, (S[1] + E[1]) / 2 + ny * 8)
+            hx, hy = E[0] - C[0], E[1] - C[1]; HL = math.hypot(hx, hy) or 1; hx, hy = hx / HL, hy / HL
+            a1 = (E[0] - hx * 7 - hy * 3.2, E[1] - hy * 7 + hx * 3.2); a2 = (E[0] - hx * 7 + hy * 3.2, E[1] - hy * 7 - hx * 3.2)
+            barb = a1 if (a1[0] - E[0]) * nx + (a1[1] - E[1]) * ny > 0 else a2
+            out.append(f'<g class="ar"><text x="{T[0]:.1f}" y="{T[1] + 4:.1f}" font-size="14" text-anchor="middle">e⁻</text>'
+                       f'<path class="arw hk" d="M{S[0]:.1f},{S[1]:.1f} Q{C[0]:.1f},{C[1]:.1f} {E[0]:.1f},{E[1]:.1f}"/>'
+                       f'<path class="arw" d="M{E[0]:.1f},{E[1]:.1f} L{barb[0]:.1f},{barb[1]:.1f}"/>'
+                       f'<path d="M{T[0] - 8:.1f},{T[1] - 8:.1f} L{T[0] + 8:.1f},{T[1] + 8:.1f}" visibility="hidden"/></g>')
+            continue
         src, dst, side = parse_arrow(s)
         hook = is_hook(src)
         rad_src = src[0] == "rad"

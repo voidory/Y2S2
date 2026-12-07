@@ -6012,5 +6012,227 @@
    "[H+]"
   ],
   "endSay": "Cumene + O2 → phenol + acetone: the industrial route to both. The acid is regenerated."
+ },
+ {
+  "id": "birch-edg-mech",
+  "entry": "birch-edg",
+  "source": "Ito Topic 5 answer p39 (Birch reduction of anisole: ET, H⁺, ET, H⁺; the radical anion's charge sits ortho and its radical meta to OMe; regioselectivity p43)",
+  "basis": "notes",
+  "note": "The order of steps and where the charge and radical sit are the notes'. The notes label the electron transfers ET (no arrow; drawn here as e⁻ with a fishhook to the atom that ends up holding it) and the protonations H⁺; the EtOH arrows are drawn as in Ito Topic 2.5 p17, where NH3 is the proton source.",
+  "steps": [
+   {
+    "label": "electron transfer",
+    "say": "Li gives one electron to the ring: a radical anion. The notes put the charge ortho to OMe and the radical meta (p43: the ortho anion is protonated first, and OMe stabilises the neighbouring radical).",
+    "smiles": "[CH3:8][O:7][C:1]1=[CH:6][CH:5]=[CH:4][CH:3]=[CH:2]1",
+    "arrows": [
+     "e>2"
+    ]
+   },
+   {
+    "label": "protonation",
+    "say": "The ortho carbanion takes H⁺ from EtOH.",
+    "smiles": "[CH3:8][O:7][C:1]1=[CH:6][CH:5][CH:4]=[CH:3][CH-:2]1.[CH3:30][CH2:31][O:32][H:33]",
+    "joins": [
+     "[CH3:30][CH2:31][O:32][H:33]"
+    ],
+    "place": [
+     {
+      "atom": 33,
+      "at": 2,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:2>33",
+     "33-32>32"
+    ],
+    "leaves": [
+     "[CH3:30][CH2:31][O-:32]"
+    ]
+   },
+   {
+    "label": "electron transfer",
+    "say": "A second electron goes to the radical carbon (meta): now a carbanion.",
+    "smiles": "[CH3:8][O:7][C:1]1=[CH:6][CH:5][CH:4]=[CH:3][CH:2]1[H:33]",
+    "layout": "fresh",
+    "arrows": [
+     "e>5"
+    ]
+   },
+   {
+    "label": "protonation",
+    "say": "The carbanion takes H⁺ from EtOH: the 1,4-diene, with OMe still on a C=C.",
+    "smiles": "[CH3:8][O:7][C:1]1=[CH:6][CH-:5][CH:4]=[CH:3][CH:2]1[H:33].[CH3:40][CH2:41][O:42][H:43]",
+    "joins": [
+     "[CH3:40][CH2:41][O:42][H:43]"
+    ],
+    "place": [
+     {
+      "atom": 43,
+      "at": 5,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:5>43",
+     "43-42>42"
+    ],
+    "leaves": [
+     "[CH3:40][CH2:41][O-:42]"
+    ]
+   }
+  ],
+  "end": [
+   "COC1=CCC=CC1"
+  ],
+  "endSay": "Ortho–meta reduction: the EDG stays on a double bond. The product is an enol ether (hydrolysis, p40)."
+ },
+ {
+  "id": "birch-ewg-mech",
+  "entry": "birch-ewg",
+  "source": "Ito Topic 5 answer p41 (Birch reduction of benzoic acid: ET, H⁺, ET, H⁺; the radical anion's charge sits para, the radical ipso, next to the EWG that stabilises it)",
+  "basis": "notes",
+  "note": "The order and positions are the notes'. As on p39, the notes label the electron transfers ET and the protonations H⁺; the e⁻ fishhooks and EtOH arrows are drawn as for the anisole case. The notes keep CO2H throughout and so does this drawing.",
+  "steps": [
+   {
+    "label": "electron transfer",
+    "say": "Li gives one electron: a radical anion with the radical ipso (next to CO2H) and the charge para. The notes' resonance form puts the anion next to the EWG, which stabilises it.",
+    "smiles": "[O:8]=[C:7]([OH:9])[C:1]1=[CH:2][CH:3]=[CH:4][CH:5]=[CH:6]1",
+    "arrows": [
+     "e>4"
+    ]
+   },
+   {
+    "label": "protonation",
+    "say": "The para carbanion takes H⁺.",
+    "smiles": "[O:8]=[C:7]([OH:9])[C:1]1[CH:2]=[CH:3][CH-:4][CH:5]=[CH:6]1.[CH3:30][CH2:31][O:32][H:33]",
+    "joins": [
+     "[CH3:30][CH2:31][O:32][H:33]"
+    ],
+    "place": [
+     {
+      "atom": 33,
+      "at": 4,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:4>33",
+     "33-32>32"
+    ],
+    "leaves": [
+     "[CH3:30][CH2:31][O-:32]"
+    ]
+   },
+   {
+    "label": "electron transfer",
+    "say": "A second electron goes to the ipso radical: an anion next to the CO2H.",
+    "smiles": "[O:8]=[C:7]([OH:9])[C:1]1[CH:2]=[CH:3][CH:4]([H:33])[CH:5]=[CH:6]1",
+    "layout": "fresh",
+    "arrows": [
+     "e>1"
+    ]
+   },
+   {
+    "label": "protonation",
+    "say": "The ipso carbanion takes H⁺: CO2H ends on an sp3 carbon.",
+    "smiles": "[O:8]=[C:7]([OH:9])[C-:1]1[CH:2]=[CH:3][CH:4]([H:33])[CH:5]=[CH:6]1.[CH3:40][CH2:41][O:42][H:43]",
+    "joins": [
+     "[CH3:40][CH2:41][O:42][H:43]"
+    ],
+    "place": [
+     {
+      "atom": 43,
+      "at": 1,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:1>43",
+     "43-42>42"
+    ],
+    "leaves": [
+     "[CH3:40][CH2:41][O-:42]"
+    ]
+   }
+  ],
+  "end": [
+   "OC(=O)C1C=CCC=C1"
+  ],
+  "endSay": "Ipso–para reduction: the EWG ends on a CH carbon, not on a double bond (compare an EDG, which stays on one)."
+ },
+ {
+  "id": "dissolving-metal-alkyne-mech",
+  "entry": "dissolving-metal-alkyne",
+  "source": "Ito Topic 2.5 p17 (but-2-yne with Li in NH3: + e⁻, H from NH3, + e⁻, H from NH3; the radical anion's two lobes sit trans) and Topic 5 answer p37 (Na/NH3, EtOH)",
+  "basis": "notes",
+  "note": "Drawn on hex-3-yne, the lexicon example; the notes use but-2-yne. The protonation arrows (carbanion to H–NH2) are the notes' (T2.5 p17); the electron transfers are labelled '+ e⁻ from Li' there and drawn here as e⁻ with a fishhook. The trans geometry is not checked by the arrows: it is the reason given in the notes (the trans vinyl radical/anion avoids the cis clash).",
+  "steps": [
+   {
+    "label": "electron transfer",
+    "say": "Na gives one electron to the triple bond: a radical anion, one carbon carrying the charge, the other the radical.",
+    "smiles": "[CH3:5][CH2:3][C:1]#[C:2][CH2:4][CH3:6]",
+    "arrows": [
+     "e>1"
+    ]
+   },
+   {
+    "label": "protonation",
+    "say": "The vinyl anion takes H⁺ from NH3: a vinyl radical, which takes the trans shape (less crowded).",
+    "smiles": "[CH3:5][CH2:3][C-:1]=[C:2][CH2:4][CH3:6].[H:10][NH2:11]",
+    "joins": [
+     "[H:10][NH2:11]"
+    ],
+    "place": [
+     {
+      "atom": 10,
+      "at": 1,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:1>10",
+     "10-11>11"
+    ],
+    "leaves": [
+     "[NH2-:11]"
+    ]
+   },
+   {
+    "label": "electron transfer",
+    "say": "A second electron goes to the radical carbon: a trans vinyl anion.",
+    "smiles": "[CH3:5][CH2:3][C:1]([H:10])=[C:2][CH2:4][CH3:6]",
+    "layout": "fresh",
+    "arrows": [
+     "e>2"
+    ]
+   },
+   {
+    "label": "protonation",
+    "say": "It takes H⁺ from NH3: the E (trans) alkene.",
+    "smiles": "[CH3:5][CH2:3][C:1]([H:10])=[C-:2][CH2:4][CH3:6].[H:12][NH2:13]",
+    "joins": [
+     "[H:12][NH2:13]"
+    ],
+    "place": [
+     {
+      "atom": 12,
+      "at": 2,
+      "dist": 1.8
+     }
+    ],
+    "arrows": [
+     "lp:2>12",
+     "12-13>13"
+    ],
+    "leaves": [
+     "[NH2-:13]"
+    ]
+   }
+  ],
+  "end": [
+   "CC/C=C/CC"
+  ],
+  "endSay": "Dissolving metal gives the E alkene; Lindlar (H2, poisoned Pd) gives the Z."
  }
 ]

@@ -235,7 +235,7 @@ def main():
         if bad:
             problems.extend(bad)
             continue
-        basis = f"Arrows from {chem(M['source'])} ({MECH_BASIS[M['basis']]}); every step checked by RDKit: the arrows turn each structure into the next."
+        basis = f"Arrows from {chem(M['source'])} ({MECH_BASIS[M['basis']]}); every step checked by RDKit: the arrows turn each structure into the next" + ("; an electron-transfer step (e⁻) is checked by its result only: one electron more, same skeleton." if any(x.strip().startswith("e>") for st in M["steps"] for x in st["arrows"]) else ".")
         if M.get("note"):
             basis += " " + chem(M["note"])
         title = chem(M["title"]) if M.get("title") else f"Mechanism: {chem(e['name'])}"

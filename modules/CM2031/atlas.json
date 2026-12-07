@@ -1,6 +1,6 @@
 {
  "note": "CM2031 atlas, data stage A. Computed by tools/build_atlas.py from modules/CM2031/lexicon.json with RDKit: from/to (functional groups by SMARTS), dOx, cc (heuristic plus listed overrides), motif confirmation. Claude's provisional tags: source, sink, reagentClass, motif candidates, the oxidation levels in `fg`. Each reaction's `provisional` lists its Claude-filed fields; `flags` lists every rule applied and every doubt.",
- "built": "2026-12-06",
+ "built": "2026-12-07",
  "bands": [
   {
    "id": "CH",
@@ -2279,7 +2279,8 @@
    "motifsMatched": [],
    "items": [
     "lx-dissolving-metal-alkyne-p",
-    "lx-dissolving-metal-alkyne-r"
+    "lx-dissolving-metal-alkyne-r",
+    "mx-dissolving-metal-alkyne-mech"
    ],
    "ex": "CCC#CCC>>CC/C=C/CC",
    "exReagent": "Na, NH3(l)",
@@ -4785,7 +4786,8 @@
     "lx-birch-edg-p",
     "lx-birch-edg-r",
     "mx-enol-ether-hydrolysis",
-    "mx-enone-conjugation"
+    "mx-enone-conjugation",
+    "mx-birch-edg-mech"
    ],
    "ex": "COc1ccccc1>>COC1=CCC=CC1",
    "exReagent": "Li, NH3(l), EtOH",
@@ -4842,7 +4844,8 @@
    "motifsMatched": [],
    "items": [
     "lx-birch-ewg-p",
-    "lx-birch-ewg-r"
+    "lx-birch-ewg-r",
+    "mx-birch-ewg-mech"
    ],
    "ex": "OC(=O)c1ccccc1>>OC(=O)C1C=CCC=C1",
    "exReagent": "Li, NH3(l), EtOH",
