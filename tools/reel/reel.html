@@ -37,6 +37,63 @@
   .drills li { list-style: none; font-size: 46px; display: flex; gap: 22px; align-items: baseline; }
   .drills li span { color: var(--clay); font-weight: 600; font-size: 28px; min-width: 40px; }
   .drills p { margin-top: auto; font-size: 27px; color: var(--mute); line-height: 1.4; }
+  /* custom illustrations (shots with "ill"): molecules are RDKit drawings (currentColor), the rest is drawn here */
+  .ill { background: var(--paper); }
+  .ill svg.mol path, .ill svg.chair path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .ill svg.mol path.f { fill: currentColor; stroke: none; }
+  .ill svg.mol text { fill: currentColor; font-family: Inter, sans-serif; font-weight: 500; }
+  .ill .cap2 { font-size: 30px; color: var(--mute); text-align: center; }
+  .ill .cap2 b { color: var(--ink); font-weight: 600; }
+  .ill .rg { font-size: 30px; font-weight: 600; color: var(--clay); white-space: nowrap; }
+  .ill .arw path { fill: none; stroke: var(--clay); stroke-width: 5; stroke-linecap: round; }
+  .ill .arw .hd { fill: var(--clay); stroke: none; }
+  .doors { display: grid; gap: 34px; padding: 80px 70px; align-content: center; }
+  .doors .d { display: grid; grid-template-columns: 170px 1fr; gap: 34px; align-items: center; }
+  .doors .g { width: 170px; height: 170px; border-radius: 50%; border: 4px solid var(--ink); display: grid; place-items: center; font-family: Newsreader, Georgia, serif; font-size: 78px; }
+  .doors .d:nth-child(1) .g { background: var(--ink); color: var(--paper); }
+  .doors h3 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 58px; line-height: 1.05; }
+  .doors p { font-size: 30px; color: var(--mute); margin-top: 8px; }
+  .lad { padding: 46px 40px 40px; display: grid; align-content: start; }
+  .lad .hd, .lad .row { display: grid; grid-template-columns: 56px 300px repeat(var(--n), 1fr); align-items: center; }
+  .lad .hd { height: 70px; font-size: calc(30px - (var(--n) - 3) * 3px); font-weight: 600; text-align: center; }
+  .lad .row { height: 128px; border-top: 1.5px solid var(--line); position: relative; }
+  .lad .row.fx { background: #F6E3DA; }
+  .lad.f .row { height: 112px; }
+  .lad .nm { font-size: 27px; color: var(--mute); }
+  .lad .sub { display: flex; flex-direction: row; gap: 18px; align-items: center; }
+  .lad .cell { display: grid; place-items: center; }
+  .lad .y, .lad .p, .lad .n { width: 40px; height: 40px; border-radius: 50%; }
+  .lad .y { background: var(--ink); }
+  .lad .p { border: 4px solid var(--clay); background: linear-gradient(90deg, var(--clay) 50%, transparent 50%); }
+  .lad .n { border: 3px solid var(--faint); position: relative; }
+  .lad .n::after { content: ""; position: absolute; left: 50%; top: 4px; bottom: 4px; width: 3px; background: var(--faint); transform: translateX(-50%) rotate(45deg); }
+  .lad .axis { grid-row: 1 / -1; }
+  .lad .notes { display: grid; gap: 10px; margin-top: 18px; }
+  .lad .notes div { font-size: 28px; font-weight: 600; color: var(--clay); padding: 8px 16px; border-left: 6px solid var(--clay); background: rgba(217,119,87,.12); }
+  .lad .key { display: flex; gap: 30px; font-size: 24px; color: var(--mute); margin-top: 18px; align-items: center; }
+  .lad .key i { display: inline-block; width: 24px; height: 24px; border-radius: 50%; vertical-align: -5px; margin-right: 8px; }
+  .chain { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 30px; }
+  .chain .st { display: flex; align-items: center; gap: 26px; }
+  .fork, .pairs, .chairl { position: relative; }
+  .abs { position: absolute; width: max-content; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .absi { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .pairs .pr { display: grid; grid-template-columns: 1fr 230px 1fr; align-items: center; justify-items: center; height: 300px; border-top: 1.5px solid var(--line); padding: 0 30px; }
+  .pairs .pr:first-child { border-top: 0; }
+  .pairs .mid { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .chairl svg.chair path { stroke-width: 4; }
+  .chairl svg.chair text { font-family: Inter, sans-serif; font-size: 30px; fill: var(--ink); }
+  .chairl svg.chair .arr { stroke: var(--clay); stroke-width: 6; marker-end: url(#ah); }
+  .chairl svg.chair .ahd { fill: var(--clay); stroke: none; }
+  .chairl svg.chair .ax text, .chairl svg.chair .eq text { fill: var(--clay); font-weight: 600; }
+  .chairl svg.chair .axh path { stroke: var(--mute); stroke-width: 3; }
+  .chairl svg.chair .axh text { fill: var(--mute); }
+  .chairl svg.chair .axh.hot path { stroke: var(--clay); stroke-width: 5; }
+  .chairl svg.chair .axh.hot text { fill: var(--clay); font-weight: 700; }
+  .recap { padding: 80px 70px; display: grid; gap: 44px; align-content: center; }
+  .recap .it { display: grid; grid-template-columns: 90px 1fr; gap: 20px; }
+  .recap .it span { font-size: 30px; font-weight: 600; color: var(--clay); padding-top: 12px; }
+  .recap h3 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.1; }
+  .recap p { font-size: 28px; color: var(--mute); margin-top: 8px; }
   .cite { position: absolute; left: 56px; right: 56px; top: 1412px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 26px; }
   .chip { border: 2px solid var(--ink); border-radius: 999px; padding: 5px 18px; font-weight: 500; }
   .flag { color: var(--clay); font-weight: 500; }
@@ -97,8 +154,90 @@ function mechLayer(R, sh, t) {
   return `<div class="layer mech"><div class="lab">Step ${sh.step + 1} · ${st.label}</div><div class="sv" data-t="${t - sh.start}">${st.svg}</div><div class="src">${M.title}</div></div>`;
 }
 function drillLayer(R) {
-  return `<div class="layer drills"><h2>Drill next</h2><ul>${R.drills.map((d, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${d}</li>`).join('')}</ul><p>In the Y2S2 app: lectures → ${R.lectureName}. Every point there cites its slide, and each slide opens from the original PDF.</p></div>`;
+  return `<div class="layer drills"><h2>Drill next</h2><ul>${R.drills.map((d, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${d}</li>`).join('')}</ul><p>In the Y2S2 app: lectures → ${R.lectureName}. The full summary there goes point by point, beside the slides.</p></div>`;
 }
+
+/* ---------------- custom illustrations ---------------- */
+// Step i of a shot starts at sh.stepAt[i] (a word in the narration, resolved by make_reel.py); without it the steps
+// are spread over the shot. kStep = 0 → 1 over `dur` seconds from that moment.
+function stepTime(sh, i, n) { return sh.stepAt && sh.stepAt[i] != null ? sh.stepAt[i] : sh.start + (sh.end - sh.start) * i / Math.max(1, n); }
+function kStep(sh, i, t, n = 1, dur = 0.7) { return ease(clamp((t - stepTime(sh, i, n)) / dur)); }
+function mol(R, smi, sc) {
+  const m = R.mols[smi];
+  if (!m) return `<span style="color:var(--clay)">[${smi}]</span>`;
+  return m.svg.replace(/width="[^"]*" height="[^"]*"/, `width="${(m.w * sc).toFixed(0)}" height="${(m.h * sc).toFixed(0)}"`).replace('<svg ', `<svg style="stroke-width:${(1.2 * Math.max(1, 1.9 / sc)).toFixed(2)}" `);
+}
+// an arrow that draws itself (k 0 → 1); w × h box, from (x1,y1) to (x2,y2)
+function arrow(w, h, x1, y1, x2, y2, k) {
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 22, ex = x2 - Math.cos(a) * 6, ey = y2 - Math.sin(a) * 6;
+  const p1 = [ex - L * Math.cos(a - 0.45), ey - L * Math.sin(a - 0.45)], p2 = [ex - L * Math.cos(a + 0.45), ey - L * Math.sin(a + 0.45)];
+  return `<svg class="arw" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:${1 - k}" d="M${x1},${y1} L${ex},${ey}"/><path class="hd" style="opacity:${clamp((k - 0.8) / 0.2)}" d="M${x2},${y2} L${p1} L${p2} Z"/></svg>`;
+}
+const show = (k, dx = 0, dy = 24) => `opacity:${k};transform:translate(${(1 - k) * dx}px,${(1 - k) * dy}px)`;
+const ILL = {
+  doors(R, sh, t) {
+    const n = sh.items.length;
+    return `<div class="layer ill doors">${sh.items.map((d, i) => `<div class="d" style="${show(kStep(sh, i, t, n), -40, 0)}"><div class="g">${d.g}</div><div><h3>${d.t}</h3><p>${d.s}</p></div></div>`).join('')}</div>`;
+  },
+  ladder(R, sh, t) {
+    const rows = R.ladderRows, cols = sh.cols, dim = sh.dim || 0, fresh = cols.length - dim;
+    const colK = cols.map((c, j) => (j < dim || sh.still ? 1 : kStep(sh, j - dim, t, fresh, 1.2)));
+    const foc = (sh.focus || []).map((f, i) => ({ ...f, k: kStep(sh, (sh.still ? 0 : fresh) + i, t, (sh.still ? 0 : fresh) + sh.focus.length) }));
+    const cell = (c, ch, i, j) => {
+      const k = colK[j], on = clamp(k * rows.length - i);
+      const o = (j < dim ? 0.28 : 1) * on;
+      return `<div class="cell" style="opacity:${o};transform:scale(${0.6 + 0.4 * on})">${ch === '.' ? '' : `<i class="${ch}"></i>`}</div>`;
+    };
+    return `<div class="layer ill lad${foc.length ? ' f' : ''}" style="--n:${cols.length}">
+      <div class="hd"><span></span><span></span>${cols.map((c, j) => `<span style="opacity:${(j < dim ? 0.35 : 1) * Math.max(0.15, colK[j])}">${c.n}</span>`).join('')}</div>
+      ${rows.map((r, i) => {
+        const f = foc.find(f => f.rows.includes(i) && f.k > 0);
+        return `<div class="row${f ? ' fx' : ''}" style="${f ? `background:rgba(217,119,87,${0.16 * f.k})` : ''}"><span class="nm" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:22px">${i === 0 ? 'easiest ↑' : i === rows.length - 1 ? 'hardest' : ''}</span>
+          <div class="sub">${mol(R, r.smi, 1.9)}<span class="nm">${r.name}</span></div>${cols.map((c, j) => cell(c, c.c[i], i, j)).join('')}</div>`;
+      }).join('')}
+      ${foc.length ? `<div class="notes">${foc.map(f => `<div style="${show(f.k, 0, 10)}">${R.ladderRows.filter((_, i) => f.rows.includes(i)).map(r => r.name).join(', ')}: ${f.note}</div>`).join('')}</div>` : ''}
+      <div class="key"><span><i style="background:var(--ink)"></i>reduces</span><span><i style="border:4px solid var(--clay);background:linear-gradient(90deg,var(--clay) 50%,transparent 50%)"></i>partway</span><span><i style="border:3px solid var(--faint)"></i>no</span><span>blank: not covered here</span></div></div>`;
+  },
+  chain(R, sh, t) {
+    const n = sh.mols.length - 1;
+    return `<div class="layer ill chain">${sh.mols.map((m, i) => {
+      const k = i ? kStep(sh, i - 1, t, n) : 1;
+      return (i ? `<div class="st" style="opacity:${Math.min(1, k * 3)}">${arrow(60, 110, 30, 8, 30, 102, k)}<span class="rg">${sh.reagents[i - 1]}</span></div>` : '') +
+        `<div class="st" style="${show(i ? clamp((k - 0.5) * 2) : 1)}">${mol(R, m.s, sh.scale || 2)}</div>${m.cap ? `<div class="cap2" style="opacity:${i ? clamp((k - 0.5) * 2) : 1}">${m.cap}</div>` : ''}`;
+    }).join('')}</div>`;
+  },
+  fork(R, sh, t) {
+    const kl = kStep(sh, 0, t, 2), kr = kStep(sh, 1, t, 2), a = clamp((kl - 0.5) * 2), b = clamp((kr - 0.5) * 2);
+    return `<div class="layer ill fork">
+      <div class="abs" style="left:500px;top:170px">${mol(R, sh.from, 4)}<div class="cap2">${sh.fromCap}</div></div>
+      <div class="abs" style="left:290px;top:400px">${arrow(260, 260, 220, 20, 40, 240, kl)}</div>
+      <div class="abs" style="left:710px;top:400px">${arrow(260, 260, 40, 20, 220, 240, kr)}</div>
+      <div class="abs rg" style="left:200px;top:340px;opacity:${Math.min(1, kl * 3)}">${sh.left.r}</div>
+      <div class="abs rg" style="left:800px;top:340px;opacity:${Math.min(1, kr * 3)}">${sh.right.r}</div>
+      <div class="abs" style="left:250px;top:700px"><div class="absi" style="${show(a)}">${mol(R, sh.left.s, 4)}<div class="cap2"><b>${sh.left.cap}</b></div></div></div>
+      <div class="abs" style="left:750px;top:700px"><div class="absi" style="${show(b)}">${mol(R, sh.right.s, 4)}<div class="cap2"><b>${sh.right.cap}</b></div></div></div></div>`;
+  },
+  pairs(R, sh, t) {
+    const n = sh.rows.length;
+    return `<div class="layer ill pairs">${sh.rows.map((r, i) => {
+      const k = kStep(sh, i, t, n), a = Math.min(1, k * 3), b = clamp((k - 0.5) * 2);
+      return `<div class="pr" style="opacity:${i === 0 ? 1 : a}"><div>${mol(R, r.a, 2.6)}</div><div class="mid"><span class="rg" style="font-size:26px">${r.r || ''}</span>${arrow(200, 40, 10, 20, 190, 20, k)}</div>
+        <div style="${show(b)};display:flex;flex-direction:column;align-items:center;gap:10px">${mol(R, r.b, 2.6)}<div class="cap2"><b>${r.cap}</b></div></div></div>`;
+    }).join('')}</div>`;
+  },
+  chair(R, sh, t) {
+    const n = 3, kAx = kStep(sh, 0, t, n), kEq = kStep(sh, 1, t, n), kP = kStep(sh, 2, t, n);
+    const svg = R.chair.replace('<svg ', '<svg style="width:940px;height:auto" ');
+    return `<div class="layer ill chairl" data-ax="${kAx}" data-eq="${kEq}">
+      <div class="abs" style="left:500px;top:300px">${svg}</div>
+      <div class="abs" style="left:270px;top:760px"><div class="absi" style="${show(kP)}">${mol(R, sh.small, 1.8)}<div class="cap2"><b>${sh.smallCap}</b></div></div></div>
+      <div class="abs" style="left:730px;top:760px"><div class="absi" style="${show(kStep(sh, 2, t - 0.35, n))}">${mol(R, sh.bulky, 1.8)}<div class="cap2"><b>${sh.bulkyCap}</b></div></div></div></div>`;
+  },
+  recap(R, sh, t) {
+    const n = sh.items.length;
+    return `<div class="layer ill recap">${sh.items.map((d, i) => `<div class="it" style="${show(kStep(sh, i, t, n))}"><span>${String(i + 1).padStart(2, '0')}</span><div><h3>${d.h}</h3><p>${d.s}</p></div></div>`).join('')}</div>`;
+  },
+};
 function render(t) {
   const R = window.REEL;
   if (!built) build();
@@ -118,14 +257,21 @@ function render(t) {
   const sh = B.shots[si], prev = B.shots[si - 1];
   const card = $('card');
   let html;
-  if (sh.page) html = slideLayer(R, sh, prev, t);
+  if (sh.ill) html = ILL[sh.ill](R, sh, t);
+  else if (sh.page) html = slideLayer(R, sh, prev, t);
   else if (sh.mech) html = mechLayer(R, sh, t);
   else html = drillLayer(R);
   // a hard cut between different kinds of shot gets a quick cross-fade from the card's own fade
-  const cut = prev && !(prev.page && sh.page === prev.page) ? clamp((t - sh.start) / 0.3) : 1;
+  const cut = prev && !(prev.page && sh.page === prev.page) && !(prev.ill && prev.ill === sh.ill && prev.ill === 'ladder') ? clamp((t - sh.start) / 0.3) : 1;
   card.innerHTML = html;
   card.style.opacity = Math.min(fade, cut);
   card.style.transform = `translateY(${slide * 30}px)`;
+  if (sh.ill === 'chair') {  // reveal the attack arrows; the axial H atoms light up when the bulky path comes in
+    const L = card.querySelector('.chairl'), ax = +L.dataset.ax, eq = +L.dataset.eq;
+    L.querySelector('.ax').style.opacity = ax; L.querySelector('.eq').style.opacity = eq;
+    L.querySelector('.axh').classList.toggle('hot', eq > 0.5);
+    L.querySelectorAll('.ax .arr, .eq .arr').forEach((p, i) => { const k = i ? eq : ax; p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1'; p.style.strokeDashoffset = `${1 - k}`; });
+  }
   if (sh.mech) {
     const svg = card.querySelector('svg'), vb = svg.viewBox.baseVal;
     const sc = Math.min(760 / vb.width, 620 / vb.height);
@@ -138,10 +284,10 @@ function render(t) {
     });
   }
   // citation
-  const pages = [...new Set(B.shots.filter(s => s.page).map(s => s.page))];
+  const pages = B.slides || [...new Set(B.shots.filter(s => s.page).map(s => s.page))];
   const mech = B.shots.find(s => s.mech);
   $('cite').style.opacity = fade;
-  $('cite').innerHTML = (pages.length ? `<span class="chip">${R.slides || 'slides'} · p${pages.join(', p')}</span>` : '') + (mech ? `<span class="chip">mechanism: ${R.mechs[mech.mech].source}</span>` : '') + (B.flag ? `<span class="flag">${B.flag}</span>` : '');
+  $('cite').innerHTML = (pages.length ? `<span class="chip">from ${R.slides || 'slides'} · p${pages.join(', p')}</span>` : '') + (mech ? `<span class="chip">mechanism: ${R.mechs[mech.mech].source}</span>` : '') + (B.flag ? `<span class="flag">${B.flag}</span>` : '');
   // caption: the current line, each word lit at the time the voice says it (word timings from the TTS)
   let li = B.lines.findIndex(l => t < l.end + 0.2);
   if (li < 0) li = B.lines.length - 1;

@@ -1,184 +1,190 @@
 {
   "lecture": "ito-t5",
-  "title": "Reduction in two minutes",
+  "title": "Reduction in three ideas",
   "slides": "Topic 5 slides",
-  "note": "A glimpse, not a lesson: the beats the open papers reward most, each citing its slide. Narration is Claude's, from the slides. In a line, {shown|spoken} captions one thing and says another; a shot's \"at\" starts it on that word. \"stops\" are the app player's prediction stops (Claude's questions; each answer cites its slide).",
+  "note": "A summary, not a narration: the topic as three ideas, in Claude's words and Claude's drawings (RDKit molecules, a chair projected from an RDKit 3D conformer, mechanisms from mechanisms.json). Every claim comes from the slides each beat cites; no slide image is shown. In a line, {shown|spoken} captions one thing and says another; a shot's \"steps\" are words that start each part of its animation. \"stops\" are the app player's prediction stops.",
   "beats": [
     {
       "kicker": "Topic 5 · Reduction",
+      "slides": [
+        2,
+        4
+      ],
       "lines": [
-        "{Topic 5,|Topic five,} reduction, in two minutes.",
-        "Three ways to add electrons: hydrides, hydrogen on a metal, and dissolving metals."
+        "Reduction, in three ideas.",
+        "Every reaction in this topic does one thing: it adds electrons. What changes is how they arrive.",
+        "As hydride. As hydrogen, on a metal. Or one at a time, from a dissolving metal."
       ],
       "shots": [
         {
-          "page": 4,
-          "zoom": [
-            0,
-            0,
-            1,
-            1
-          ]
-        },
-        {
-          "page": 4,
-          "zoom": [
-            0,
-            0.08,
-            1,
-            0.88
+          "ill": "doors",
+          "steps": [
+            "hydride",
+            "hydrogen",
+            "dissolving"
           ],
-          "hi": [
-            [
-              0.08,
-              0.13,
-              0.88,
-              0.25
-            ],
-            [
-              0.08,
-              0.41,
-              0.88,
-              0.21
-            ],
-            [
-              0.08,
-              0.66,
-              0.88,
-              0.25
-            ]
+          "items": [
+            {
+              "g": "H⁻",
+              "t": "Hydride",
+              "s": "NaBH₄ · LiAlH₄ · NaBH₃CN · DIBAL · BH₃"
+            },
+            {
+              "g": "H₂",
+              "t": "Hydrogen on a metal",
+              "s": "Pd/C · Pt · Lindlar catalyst"
+            },
+            {
+              "g": "e⁻",
+              "t": "Electrons from a metal",
+              "s": "Na or Li in NH₃ · Zn in acid"
+            }
           ]
         }
       ]
     },
     {
-      "kicker": "The reagent table",
+      "kicker": "Idea 1 · The hydride ladder",
+      "slides": [
+        8
+      ],
       "lines": [
-        "Learn this table as a picture.",
-        "{LiAlH₄|Lithium aluminium hydride} reduces everything.",
-        "{NaBH₄|Sodium borohydride} stops after ketones.",
-        "{NaBH₃CN|Cyanoborohydride} touches only the imine."
+        "First idea: hydrides climb down a ladder.",
+        "At the top, the easy ones: imines, aldehydes, ketones. Lower down, esters and amides. And at the bottom, carboxylic acids.",
+        "{LiAlH₄|Lithium aluminium hydride} reaches all the way down. {NaBH₄|Sodium borohydride} stops after ketones. And {NaBH₃CN|cyanoborohydride} only touches the imine."
       ],
       "shots": [
         {
-          "page": 8,
-          "zoom": [
-            0.1,
-            0.03,
-            0.88,
-            0.95
+          "ill": "ladder",
+          "steps": [
+            "LiAlH",
+            "NaBH₄",
+            "NaBH₃CN"
           ],
-          "hi": [
-            [
-              0.12,
-              0.13,
-              0.19,
-              0.85
-            ]
-          ]
-        },
-        {
-          "page": 8,
-          "zoom": [
-            0.1,
-            0.03,
-            0.88,
-            0.95
-          ],
-          "hi": [
-            [
-              0.41,
-              0.12,
-              0.08,
-              0.86
-            ]
-          ]
-        },
-        {
-          "page": 8,
-          "zoom": [
-            0.1,
-            0.03,
-            0.88,
-            0.95
-          ],
-          "hi": [
-            [
-              0.49,
-              0.12,
-              0.08,
-              0.86
-            ]
-          ]
-        },
-        {
-          "page": 8,
-          "zoom": [
-            0.1,
-            0.03,
-            0.88,
-            0.95
-          ],
-          "hi": [
-            [
-              0.57,
-              0.12,
-              0.09,
-              0.86
-            ]
+          "cols": [
+            {
+              "n": "LiAlH₄",
+              "c": "yyyyyy"
+            },
+            {
+              "n": "NaBH₄",
+              "c": "yyynnn"
+            },
+            {
+              "n": "NaBH₃CN",
+              "c": "ynnnnn"
+            }
           ]
         }
       ]
     },
     {
-      "kicker": "Two rule-breakers",
+      "kicker": "Why that order",
+      "slides": [
+        9
+      ],
       "lines": [
-        "DIBAL only partly reduces esters, so it can stop at the aldehyde.",
-        "{BH₃|Borane} reduces acids and amides, but not esters."
+        "Why that order? Look at what sits next to the carbonyl.",
+        "In an ester, the oxygen, and in an amide, the nitrogen, push electrons into it. The more it's fed, the less it wants a hydride, and nitrogen feeds it most.",
+        "An aldehyde beats a ketone for a simpler reason: it's less crowded."
       ],
       "shots": [
         {
-          "page": 8,
-          "zoom": [
-            0.1,
-            0.03,
-            0.88,
-            0.95
+          "ill": "ladder",
+          "still": true,
+          "steps": [
+            "ester",
+            "aldehyde"
           ],
-          "hi": [
-            [
-              0.66,
-              0.12,
-              0.09,
-              0.86
-            ]
-          ]
-        },
-        {
-          "page": 8,
-          "zoom": [
-            0.1,
-            0.03,
-            0.88,
-            0.95
+          "cols": [
+            {
+              "n": "LiAlH₄",
+              "c": "yyyyyy"
+            },
+            {
+              "n": "NaBH₄",
+              "c": "yyynnn"
+            },
+            {
+              "n": "NaBH₃CN",
+              "c": "ynnnnn"
+            }
           ],
-          "hi": [
-            [
-              0.75,
-              0.12,
-              0.08,
-              0.86
-            ]
+          "focus": [
+            {
+              "rows": [
+                3,
+                4
+              ],
+              "note": "lone pair feeds the C=O"
+            },
+            {
+              "rows": [
+                1,
+                2
+              ],
+              "note": "H is smaller than R"
+            }
           ]
         }
+      ]
+    },
+    {
+      "kicker": "Two exceptions",
+      "slides": [
+        8,
+        22
       ],
-      "flag": "Open question on the resolve page: borane and aldehydes"
+      "flag": "Open question on the resolve page: borane and aldehydes",
+      "lines": [
+        "Two reagents break the ladder.",
+        "DIBAL reduces an ester only partway, so you can stop at the aldehyde.",
+        "Borane runs the other way: it takes acids and amides, and leaves esters alone."
+      ],
+      "shots": [
+        {
+          "ill": "ladder",
+          "dim": 3,
+          "steps": [
+            "DIBAL",
+            "Borane"
+          ],
+          "cols": [
+            {
+              "n": "LiAlH₄",
+              "c": "yyyyyy"
+            },
+            {
+              "n": "NaBH₄",
+              "c": "yyynnn"
+            },
+            {
+              "n": "NaBH₃CN",
+              "c": "ynnnnn"
+            },
+            {
+              "n": "DIBAL",
+              "c": "...pp."
+            },
+            {
+              "n": "BH₃",
+              "c": "...nyy"
+            }
+          ]
+        }
+      ]
     },
     {
       "kicker": "Why DIBAL stops",
+      "slides": [
+        17,
+        18,
+        19
+      ],
       "lines": [
-        "DIBAL grabs the carbonyl oxygen and hands over one hydride.",
-        "The alkoxy oxygen locks onto aluminium, so nothing collapses until workup: you get the aldehyde."
+        "The trick is aluminium. It grabs the carbonyl oxygen and hands over a single hydride.",
+        "The intermediate holds together until workup, and only then falls apart to the aldehyde.",
+        "A Weinreb amide holds on even tighter, with a five-membered chelate."
       ],
       "shots": [
         {
@@ -188,24 +194,6 @@
         {
           "mech": "dibal-ester",
           "step": 1
-        }
-      ]
-    },
-    {
-      "kicker": "Weinreb amides",
-      "lines": [
-        "A Weinreb amide does it better.",
-        "Its methoxy oxygen makes a five-membered chelate, more stable than the ester's."
-      ],
-      "shots": [
-        {
-          "page": 19,
-          "zoom": [
-            0.04,
-            0.04,
-            0.92,
-            0.92
-          ]
         },
         {
           "mech": "dibal-weinreb",
@@ -214,197 +202,213 @@
       ]
     },
     {
-      "kicker": "Chemoselectivity",
+      "kicker": "Idea 2 · Where the hydride lands",
+      "slides": [
+        12
+      ],
       "lines": [
-        "{NaBH₄|Borohydride} takes the aldehyde and spares the ester.",
-        "To reduce only the ester, protect the aldehyde as an acetal first."
+        "Second idea: when there's a choice, where does the hydride land?",
+        "Give {NaBH₄|sodium borohydride} an aldehyde and an ester, and it takes the aldehyde.",
+        "Want the ester instead? Hide the aldehyde as an acetal, reduce, then unmask it."
       ],
       "shots": [
         {
-          "page": 12,
-          "zoom": [
-            0.04,
-            0.12,
-            0.92,
-            0.36
+          "ill": "chain",
+          "steps": [
+            "takes"
           ],
-          "hi": [
-            [
-              0.05,
-              0.17,
-              0.36,
-              0.28
-            ]
+          "scale": 2.4,
+          "reagents": [
+            "NaBH₄, MeOH"
+          ],
+          "mols": [
+            {
+              "s": "O=Cc1ccc(C(=O)OC)cc1",
+              "cap": "aldehyde and ester"
+            },
+            {
+              "s": "OCc1ccc(C(=O)OC)cc1",
+              "cap": "<b>only the aldehyde is reduced</b>"
+            }
           ]
         },
         {
-          "page": 12,
-          "zoom": [
-            0.04,
-            0.42,
-            0.92,
-            0.54
+          "ill": "chain",
+          "at": "Want",
+          "steps": [
+            "acetal",
+            "reduce",
+            "unmask"
+          ],
+          "scale": 1.75,
+          "reagents": [
+            "HOCH₂CH₂OH, H⁺",
+            "LiAlH₄",
+            "H₃O⁺"
+          ],
+          "mols": [
+            {
+              "s": "O=Cc1ccc(C(=O)OC)cc1"
+            },
+            {
+              "s": "COC(=O)c1ccc(C2OCCO2)cc1"
+            },
+            {
+              "s": "OCc1ccc(C2OCCO2)cc1"
+            },
+            {
+              "s": "O=Cc1ccc(CO)cc1",
+              "cap": "<b>ester reduced, aldehyde kept</b>"
+            }
           ]
         }
       ]
     },
     {
-      "kicker": "Enones: 1,2 or 1,4",
+      "kicker": "Which face",
+      "slides": [
+        24,
+        25,
+        27
+      ],
+      "flag": "Open question on the resolve page: the bulky-hydride ratio",
       "lines": [
-        "An enone has two electrophilic carbons: the hard carbonyl carbon and the soft beta carbon.",
-        "{LiAlH₄:|Lithium aluminium hydride} mostly {1,2 (85 : 15).|attacks the carbonyl.} {NaBH₄:|Sodium borohydride} {all 1,4 (0 : 100).|goes to the beta carbon.}"
+        "On a locked cyclohexanone, it's about direction.",
+        "Small hydrides come in from the top, axially, because the side route twists bonds into an eclipsed shape.",
+        "Bulky ones can't get past the axial hydrogens, so they come in from the side.",
+        "Small gives the equatorial alcohol. Bulky gives the axial one."
       ],
       "shots": [
         {
-          "page": 13,
-          "zoom": [
-            0.1,
-            0.12,
-            0.76,
-            0.38
-          ]
-        },
-        {
-          "page": 13,
-          "zoom": [
-            0.1,
-            0.5,
-            0.76,
-            0.46
-          ]
+          "ill": "chair",
+          "steps": [
+            "top",
+            "Bulky",
+            "Small"
+          ],
+          "small": "CC(C)(C)[C@H]1CC[C@H](O)CC1",
+          "smallCap": "small: OH equatorial",
+          "smallRel": "trans",
+          "bulky": "CC(C)(C)[C@H]1CC[C@@H](O)CC1",
+          "bulkyCap": "bulky: OH axial",
+          "bulkyRel": "cis"
         }
-      ],
-      "flag": "Open question on the resolve page: NaBH₄ on an enone"
+      ]
     },
     {
-      "kicker": "Axial or equatorial",
+      "kicker": "Idea 3 · Hydrogen or electrons",
+      "slides": [
+        33,
+        37
+      ],
       "lines": [
-        "On a locked cyclohexanone, small hydrides attack axially and give the equatorial alcohol.",
-        "Bulky ones attack equatorially: {86 : 14,|eighty-six to fourteen,} against {4 : 96.|four to ninety-six.}",
-        "The reason: torsional strain for small ones, steric clash for bulky ones."
+        "Third idea: hydrogen gas and dissolving metals give opposite answers.",
+        "Hydrogen on a catalyst adds both atoms to the same face. With Lindlar's catalyst, an alkyne stops at the cis alkene.",
+        "Sodium in ammonia works one electron at a time: electron, proton, electron, proton. The intermediate relaxes into the trans shape.",
+        "Same alkyne. Opposite alkene."
       ],
       "shots": [
         {
-          "page": 24,
-          "zoom": [
-            0.06,
-            0.5,
-            0.92,
-            0.48
-          ]
-        },
-        {
-          "page": 24,
-          "zoom": [
-            0.06,
-            0.5,
-            0.92,
-            0.48
+          "ill": "fork",
+          "steps": [
+            "Lindlar's",
+            "Sodium"
           ],
-          "hi": [
-            [
-              0.36,
-              0.8,
-              0.44,
-              0.1
-            ]
-          ],
-          "at": "86"
-        },
-        {
-          "page": 27,
-          "zoom": [
-            0.04,
-            0.08,
-            0.92,
-            0.88
-          ],
-          "at": "steric"
-        }
-      ],
-      "flag": "Open question on the resolve page: the 96 : 4 figure"
-    },
-    {
-      "kicker": "Alkynes",
-      "lines": [
-        "Hydrogen with Lindlar's catalyst gives the cis alkene.",
-        "Sodium in ammonia gives the trans alkene: electron, proton, electron, proton."
-      ],
-      "shots": [
-        {
-          "page": 33,
-          "zoom": [
-            0.12,
-            0.1,
-            0.76,
-            0.34
-          ]
-        },
-        {
-          "page": 37,
-          "zoom": [
-            0.04,
-            0.06,
-            0.92,
-            0.9
-          ],
-          "hi": [
-            [
-              0.33,
-              0.34,
-              0.62,
-              0.2
-            ]
-          ]
+          "from": "CC#CC",
+          "fromCap": "an alkyne (but-2-yne, for example)",
+          "left": {
+            "r": "H₂, Lindlar",
+            "s": "C/C=C\\C",
+            "cap": "cis (Z)",
+            "rel": "Z"
+          },
+          "right": {
+            "r": "Na, NH₃",
+            "s": "C/C=C/C",
+            "cap": "trans (E)",
+            "rel": "E"
+          }
         }
       ]
     },
     {
       "kicker": "Birch reduction",
+      "slides": [
+        38,
+        39,
+        41
+      ],
       "lines": [
-        "Lithium in ammonia stops a benzene ring at the {1,4-diene.|one-four diene.}",
-        "A donor like methoxy stays on a double bond: ortho-meta.",
-        "A withdrawing group ends on the {sp³|s p three} carbon: {ipso–para.|ipso-para.}"
+        "That same rhythm stops a benzene ring halfway, at the {1,4-diene|one-four diene}: the Birch reduction.",
+        "A donor, like methoxy, stays on a double bond.",
+        "A withdrawing group, like an acid, ends up on the {sp³|s p three} carbon."
       ],
       "shots": [
         {
-          "page": 38,
-          "zoom": [
-            0.04,
-            0.42,
-            0.92,
-            0.22
-          ]
-        },
-        {
-          "page": 39,
-          "zoom": [
-            0.04,
-            0.1,
-            0.92,
-            0.56
-          ]
-        },
-        {
-          "page": 41,
-          "zoom": [
-            0.04,
-            0.08,
-            0.92,
-            0.6
+          "ill": "pairs",
+          "steps": [
+            "halfway",
+            "donor",
+            "withdrawing"
+          ],
+          "rows": [
+            {
+              "a": "c1ccccc1",
+              "r": "Li, NH₃",
+              "b": "C1=CCC=CC1",
+              "cap": "1,4-diene"
+            },
+            {
+              "a": "COc1ccccc1",
+              "r": "Li, NH₃",
+              "b": "COC1=CCC=CC1",
+              "cap": "OMe on a C=C"
+            },
+            {
+              "a": "OC(=O)c1ccccc1",
+              "r": "Li, NH₃",
+              "b": "OC(=O)C1C=CCC=C1",
+              "cap": "CO₂H on the sp³ carbon"
+            }
           ]
         }
       ]
     },
     {
-      "kicker": "Now drill it",
+      "kicker": "Three ideas",
+      "slides": [],
       "lines": [
-        "That's the map.",
-        "Now drill it, starting with the reagent table. Every point here is in the lecture page, with its slides."
+        "So: hydrides climb down a ladder, with two exceptions.",
+        "Selectivity is about where a hydride can reach.",
+        "And hydrogen and electrons give opposite shapes.",
+        "Now go and drill it."
       ],
       "shots": [
         {
-          "card": "drills"
+          "ill": "recap",
+          "steps": [
+            "ladder",
+            "Selectivity",
+            "opposite"
+          ],
+          "items": [
+            {
+              "h": "Hydrides climb down a ladder",
+              "s": "LiAlH₄ all the way; NaBH₄ to ketones; NaBH₃CN imines only. Exceptions: DIBAL stops at the aldehyde; BH₃ takes acids and amides, not esters."
+            },
+            {
+              "h": "Where the hydride lands",
+              "s": "Aldehyde before ester (protect to reverse). Small hydrides axial, bulky equatorial."
+            },
+            {
+              "h": "Hydrogen or electrons",
+              "s": "H₂ / Lindlar: cis alkene. Na / NH₃: trans alkene, and Birch 1,4-dienes."
+            }
+          ]
+        },
+        {
+          "card": "drills",
+          "at": "drill"
         }
       ]
     }
@@ -412,8 +416,8 @@
   "stops": [
     {
       "id": "dibal",
-      "before": 2,
-      "q": "One reagent on the table only partly reduces an ester, so it can stop at the aldehyde. Which?",
+      "before": 3,
+      "q": "One hydride reagent can stop an ester at the aldehyde. Which?",
       "options": [
         "NaBH₄",
         "NaBH₃CN",
@@ -450,7 +454,7 @@
     },
     {
       "id": "alkyne",
-      "before": 8,
+      "before": 7,
       "q": "Sodium in liquid ammonia on an internal alkyne gives…",
       "options": [
         "the Z (cis) alkene",
@@ -469,7 +473,7 @@
     },
     {
       "id": "birch",
-      "before": 9,
+      "before": 8,
       "q": "Birch reduction of anisole (methoxybenzene). Where is the OMe in the 1,4-diene?",
       "options": [
         "on a double bond",
@@ -477,7 +481,7 @@
         "lost from the ring"
       ],
       "answer": 0,
-      "why": "The carbanion ortho to OMe is protonated first, so OMe stays on a C=C (ortho–meta). A withdrawing group does the opposite (ipso–para).",
+      "why": "The carbanion ortho to OMe is protonated first, so OMe stays on a C=C. A withdrawing group does the opposite.",
       "slides": [
         39
       ],

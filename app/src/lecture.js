@@ -147,7 +147,7 @@ function renderIndex(list) {
   document.body.dataset.read = '';
   stage.innerHTML = `<div class="pg wide"><h1>Lectures</h1>
     <p class="lede">Claude's summary of each lecture, in slide order, beside the slides themselves. Each point plays as a spoken explanation with a visual, cites its pages, and opens them so you can check.</p>
-    <ol class="tbl lec-l">${list.map(L => { const n = points(L).length, h = points(L).filter(p => heard().has(`${L.id}/${p.id}`)).length; return `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${h ? `${h} of ${plural(n, 'point')} heard` : plural(n, 'point')}</span>${hasReel(L.id) ? `<a class="sm" href="#/lectures/${esc(L.id)}/reel">2-minute reel</a>` : ''}</li>`; }).join('')}</ol></div>`;
+    <ol class="tbl lec-l">${list.map(L => { const n = points(L).length, h = points(L).filter(p => heard().has(`${L.id}/${p.id}`)).length; return `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${h ? `${h} of ${plural(n, 'point')} heard` : plural(n, 'point')}</span>${hasReel(L.id) ? `<a class="sm" href="#/lectures/${esc(L.id)}/reel">short summary reel</a>` : ''}</li>`; }).join('')}</ol></div>`;
   read.innerHTML = `<h2>How this works</h2><p class="sm">The summary is Claude's, written from the slides and labelled where it goes beyond them. The slides are rendered from the lecturer's PDF on the Sources branch, so nothing in them is retyped.</p>
     <p class="sm">The voice is your browser's built-in speech; its quality depends on the browser and system (Edge and Safari have the most natural voices). With the voice off, the captions advance on their own.</p>`;
   dock.innerHTML = list[0] ? `<div class="ticket"><p class="sent">${esc(list[0].lecturer)}: ${esc(list[0].title)}.</p><a class="start" href="#/lectures/${esc(list[0].id)}"><span class="tri"></span>Open</a></div>` : '';
@@ -184,7 +184,7 @@ function paint(L) {
   document.body.classList.add('lec-on');
   let n = 0;
   stage.innerHTML = `<div class="pg wide lec"><p class="crumb"><a href="#/lectures">lectures</a></p><h1>${esc(L.lecturer)}: ${esc(L.title)}</h1>
-    <p class="lede">${esc(L.note)}${hasReel(L.id) ? ` <a href="#/lectures/${esc(L.id)}/reel">Watch the two-minute reel first</a>, with prediction stops.` : ''}</p>
+    <p class="lede">${esc(L.note)}${hasReel(L.id) ? ` <a href="#/lectures/${esc(L.id)}/reel">Watch the short summary reel first</a>: the topic as a few ideas, with prediction stops.` : ''}</p>
     ${L.sections.map(s => `<section class="lsec"><h2 class="h2">${esc(s.title)}</h2>${s.points.map(pt => pointHTML(L, pt, ++n)).join('')}</section>`).join('')}
     <p class="sm lec-end">End of ${esc(L.source)}. ${plural(points(L).length, 'point')}, ${L.pages} slides.</p></div>`;
   read.innerHTML = `<div class="rail"><div id="lec-pdf"></div><ol class="rail-l">${Array.from({ length: L.pages }, (_, i) => i + 1).map(p => `<li><figure class="rp pgimg" id="rp-${p}" data-a="lec-open" data-p="${p}" tabindex="0" role="button" aria-label="Open page ${p}"><img data-lp="${p}" alt="Slide ${p}"><figcaption>${p}</figcaption></figure></li>`).join('')}</ol></div>`;

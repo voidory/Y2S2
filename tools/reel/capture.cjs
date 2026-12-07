@@ -19,7 +19,7 @@ const fs = require('fs'), path = require('path');
   if (mode === 'preview') {
     for (const [i, b] of R.beats.entries()) {
       for (const [j, s] of b.shots.entries()) {
-        const t = Math.min(s.end - 0.05, s.start + 2.2);
+        const t = s.steps ? s.end - 0.3 : Math.min(s.end - 0.05, s.start + 2.2);  // illustrations: once every step is in
         await draw(t);
         await page.screenshot({ path: path.join(out, `preview-${String(i).padStart(2, '0')}-${j}.png`) });
       }

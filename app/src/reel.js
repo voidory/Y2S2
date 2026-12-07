@@ -1,7 +1,8 @@
-// Reels: the two-minute glimpse of a lecture (tools/reel) played live in the app, with prediction stops.
+// Reels: a short summary of a lecture (tools/reel), its ideas in custom drawings, played live in the app with prediction stops.
 // The same frame as the MP4 (tools/reel/reel.html, in an iframe) is drawn from the reel's timeline at the audio's
 // current time, so the picture and the word-timed captions follow the narration (Kokoro voice, app/content/reels/).
-// The slides come from the lecturer's PDF through the lecture page's loader; no slide image is in the build.
+// Illustrations are Claude's (reel.html, RDKit molecules); a shot that shows a slide page gets it from the lecturer's
+// PDF through the lecture page's loader, so no slide image is in the build.
 // Before some beats the reel stops and asks you to predict what it is about to say (Claude's question, answered by a
 // slide); then it plays the beat as the answer. Picks are kept in prefs (`reelStops`), not logged as attempts.
 
@@ -60,7 +61,7 @@ function paint(R, L, html) {
     send({ reel: { ...R, audioData: undefined, pages: Object.fromEntries(Object.entries(R.pages).map(([n, p]) => [n, { w: 1100, h: Math.round(1100 * p.aspect) }])) } });
     send({ t: 0 });
     fit();
-    loadPdf(L).then(() => Object.keys(R.pages).forEach(n => pageURL(L, +n).then(u => u && dataURL(u).then(src => { send({ page: { n, src } }); cur.sent = -1; }))));
+    if (Object.keys(R.pages).length) loadPdf(L).then(() => Object.keys(R.pages).forEach(n => pageURL(L, +n).then(u => u && dataURL(u).then(src => { send({ page: { n, src } }); cur.sent = -1; }))));
   });
   cur.fr.srcdoc = html;
   window.addEventListener('resize', fit);
@@ -157,7 +158,7 @@ function paintRead() {
   }).join('');
   const n = R.stops.filter(s => P[`${R.id}/${s.id}`]?.ok).length;
   read.innerHTML = `<h2>${esc(R.title)}</h2>
-    <p class="sm">A glimpse of ${esc(L.lecturer)}: ${esc(L.title)}, in ${mmss(R.duration)}: the beats the open papers reward most, each citing its slide. Narration and questions are Claude's, from the slides; the voice is Kokoro, generated once. The full summary is on the <a href="#/lectures/${esc(L.id)}">lecture page</a>.</p>
+    <p class="sm">${esc(L.lecturer)}: ${esc(L.title)} as a few ideas, in ${mmss(R.duration)}. The words, questions and drawings are Claude's (molecules drawn by RDKit); every claim comes from the slides each beat cites. The point-by-point summary, beside the slides, is on the <a href="#/lectures/${esc(L.id)}">lecture page</a>.</p>
     <h2>Prediction stops</h2><p class="sm">${prefs().stops ? `Before ${R.stops.length} of the beats the reel stops and asks what comes next. Your last pick on each is kept (not counted as practice).` : 'Off: the reel plays straight through, like the video.'}</p>
     <ol class="reel-l">${rows}</ol>${cur.ended || Object.keys(P).some(k => k.startsWith(`${R.id}/`)) ? `<p class="sm">${n} of ${R.stops.length} right so far.</p>` : ''}
     ${cur.ended ? `<h2>Drill next</h2><ul class="reel-l">${R.drills.map(d => `<li>${esc(d)}</li>`).join('')}</ul><p class="sm"><a href="#/lexicon">lexicon</a> · <a href="#/lectures/${esc(L.id)}">lecture page</a></p>` : ''}`;
