@@ -110,7 +110,11 @@ js += "window.__Y2S2_LECTURES__ = " + json.dumps(lectures, ensure_ascii=False).r
 # Reels (tools/reel/make_reel.py --app): the timeline, with the narration inlined as a data URL so it plays offline.
 import base64  # noqa: E402
 reels = json.loads((APP / "content" / "reels.json").read_text()) if (APP / "content" / "reels.json").exists() else {"reels": []}
+# Why boxes (tools/reel/build_why.py) ride along with their reel.
+whys = json.loads((APP / "content" / "whys.json").read_text()) if (APP / "content" / "whys.json").exists() else {"chair": None, "whys": {}}
+reels["whyChair"] = whys["chair"]
 for r in reels["reels"]:
+    r["why"] = whys["whys"].get(r["id"], [])
     r["audioData"] = "data:audio/mpeg;base64," + base64.b64encode((APP / "content" / r["audio"]).read_bytes()).decode()
 js += "window.__Y2S2_REELS__ = " + json.dumps(reels, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 js += "window.__Y2S2_VIEWS__ = " + json.dumps(views, ensure_ascii=False).replace("</", "<\\/") + ";\n"

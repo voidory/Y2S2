@@ -1,0 +1,92 @@
+{
+ "lecture": "ito-t5",
+ "note": "Why boxes for the Topic 5 reel: optional, opened from the beat they explain. Each panel is one figure and a few sentences; basis 'notes' = the slides named say it, 'claude' = Claude's wording or link with no slide saying it. 'exam' lists open-paper parts only (audit.csv); no held-out paper is used.",
+ "why": [
+  {
+   "id": "order", "beat": 2, "title": "Why the ladder runs in that order",
+   "exam": "Asked as an explanation once on an open paper: final AY21/22 Q2(a)ii, 2 marks. The key gives no answer, so the wording here is Claude's, built from slide 9.",
+   "panels": [
+    {"fig": {"mol": "CC=O", "mark": "[CX3:1]=O", "cap": "the C=O carbon: δ+"},
+     "text": "Hydride is a nucleophile: it adds to the C=O carbon (slide 7). Anything that makes that carbon less δ+, or harder to reach, slows the reaction. Each rung down the ladder adds one of those.",
+     "basis": "claude", "slides": [7, 9]},
+    {"fig": {"mols": [{"mol": "CC([H])=O", "hs": "written", "mark": "[CX3](=O)[#1:1]", "cap": "aldehyde: H beside the C=O"},
+                      {"mol": "CC(C)=O", "mark": "[CX3](=O)[CH3:1]", "cap": "ketone: two R groups"}]},
+     "text": "Aldehyde over ketone: H is much smaller than R, so the hydride gets in more easily; and the extra alkyl group feeds electron density into the C=O (hyperconjugation), so the carbon is less δ+.",
+     "basis": "notes", "slides": [9]},
+    {"fig": {"res": [{"smiles": "[CH3:1][C:2](=[O:3])[O:4][CH3:5]", "arrows": ["lp:4>2", "2-3>3"]},
+                     {"smiles": "[CH3:1][C:2]([O-:3])=[O+:4][CH3:5]", "arrows": []}],
+             "end": "CC([O-])=[O+]C", "caps": ["ester", "a resonance form: the C=O carbon gets electrons back"]},
+     "text": "Ketone over ester: the OMe oxygen's lone pair feeds the C=O by resonance. The second structure contributes, so the carbonyl carbon carries less δ+ than in a ketone, where no lone pair sits next door.",
+     "basis": "notes", "slides": [9]},
+    {"fig": {"res": [{"smiles": "[CH3:1][C:2](=[O:3])[N:4]([CH3:5])[CH3:6]", "arrows": ["lp:4>2", "2-3>3"]},
+                     {"smiles": "[CH3:1][C:2]([O-:3])=[N+:4]([CH3:5])[CH3:6]", "arrows": []}],
+             "end": "CC([O-])=[N+](C)C", "caps": ["amide", "N gives its lone pair more readily than O"]},
+     "text": "Ester over amide: nitrogen is less electronegative than oxygen, so it gives up its lone pair more readily and this form counts for more. NR<sub>2</sub> is also bulkier than OR.",
+     "basis": "notes", "slides": [9]},
+    {"fig": {"mols": [{"mol": "CC(=O)O[H]", "hs": "written", "mark": "O[#1:1]", "cap": "acid: an acidic O–H"},
+                      {"mol": "CC(=O)[O-]", "mark": "[O-:1]", "cap": "carboxylate: a negative charge on the group"}]},
+     "text": "Acid at the bottom: a hydride is also a base, so it first takes the O–H proton and H<sub>2</sub> is given off. What is left is a carboxylate, whose negative charge makes its C=O carbon the least δ+ of all. Slide 23 shows the same first step for BH<sub>3</sub> (3 RCO<sub>2</sub>H + BH<sub>3</sub> → (RCO<sub>2</sub>)<sub>3</sub>B + 3 H<sub>2</sub>); slide 9 itself does not explain the acid.",
+     "basis": "claude", "slides": [23]}
+   ]
+  },
+  {
+   "id": "dibal", "beat": 4, "title": "Why DIBAL stops at the aldehyde",
+   "exam": "Asked as a product question: final AY20/21 Q3(c), 2 marks (DIBAL-H on an ester). No open paper asks for the explanation.",
+   "panels": [
+    {"fig": {"mol": "CC([O-])OC", "mark": "[CX4]([O-])[O:1]C", "cap": "after one hydride: MeO⁻ can leave"},
+     "text": "With LiAlH<sub>4</sub>, the tetrahedral alkoxide falls apart in the flask: MeO⁻ leaves and the aldehyde forms (slide 7). An aldehyde sits above an ester on the ladder, so it takes a second H⁻ at once, giving the primary alcohol.",
+     "basis": "notes", "slides": [7, 8]},
+    {"fig": {"mol": "CC(OC)O[Al](CC(C)C)CC(C)C", "mark": "[O:1][Al:1]", "cap": "DIBAL: Al stays on the oxygen"},
+     "text": "With DIBAL the aluminium stays bound to that oxygen: a semistable hemiacetal aluminium complex. It holds together until the H⁺ workup, which releases the aldehyde (slides 17–18).",
+     "basis": "notes", "slides": [17, 18]},
+    {"fig": {"mol": "CC1N(C)[O+](C)[Al-](CC(C)C)(CC(C)C)O1", "mark": "[#6:1]1~[#7:1]~[#8:1]~[Al:1]~[#8:1]~1", "cap": "Weinreb amide: a five-membered chelate (O→Al drawn as a bond with charges)"},
+     "text": "A Weinreb amide does better: after the hydride transfer, the N–OMe oxygen also binds the aluminium, closing a five-membered chelate that is more stable than the ester's complex. Workup gives the aldehyde (slides 19–20).",
+     "basis": "notes", "slides": [19, 20]}
+   ]
+  },
+  {
+   "id": "face", "beat": 6, "title": "Why small hydrides attack axially and bulky ones equatorially",
+   "exam": "Asked as a product question: final AY20/21 Q3(e), 2 marks (LiEt<sub>3</sub>BH on 4-tert-butylcyclohexanone), reused in final AY21/22. No open paper asks for the explanation.",
+   "flag": "The notes' 96 : 4 figure for LiEt<sub>3</sub>BH is an open question on the resolve page, so no ratios here.",
+   "panels": [
+    {"fig": {"chair": {"show": ["eq"], "focus": "c1 c26"}},
+     "text": "Equatorial attack: as the hydride adds, the C–O bond is pushed into an eclipsed conformation with the neighbouring C–H bonds, on C2 and C6. That torsional strain makes the equatorial path the harder one (slides 25–26).",
+     "basis": "notes", "slides": [25, 26]},
+    {"fig": {"chair": {"show": ["ax"], "focus": "c1"}},
+     "text": "Axial attack has no eclipsed conformation, so with nothing else in the way it wins. A small hydride (NaBH<sub>4</sub>) comes in axially, at about 107° to the C=O, and the OH ends equatorial (slides 24–26).",
+     "basis": "notes", "slides": [24, 26]},
+    {"fig": {"chair": {"show": ["ax", "axh"], "focus": "axh"}},
+     "text": "A bulky hydride (LiEt<sub>3</sub>BH) coming in axially runs into the axial H atoms on C3 and C5, on the same face. The equatorial path is now the more comfortable one, so the OH ends axial (slide 27).",
+     "basis": "notes", "slides": [27]}
+   ]
+  },
+  {
+   "id": "alkyne", "beat": 7, "title": "Why Lindlar gives Z and sodium gives E",
+   "exam": "Asked as product questions: final AY23/24 Q1(l), 3 marks (Na/NH<sub>3</sub>); CA2 AY22/23 (d), 1 mark (Lindlar); a Lindlar step in final AY20/21 Q4. No open paper asks for the explanation.",
+   "panels": [
+    {"fig": {"mol": "C/C([H])=C(/[H])C", "hs": "written", "mark": "C=C[#1:1]", "rel": "Z", "cap": "Lindlar: both H on one side (Z)"},
+     "text": "Lindlar: both H atoms are added to the same face of the alkyne, and the reaction stops at the alkene, so the two H end on the same side: the Z alkene (slide 33).",
+     "basis": "notes", "slides": [33]},
+    {"fig": {"mols": [{"mol": "C/C([H])=[C]/C", "hs": "written", "mark": "[CH3:1]", "rel": "E", "cap": "trans: the Me groups apart"},
+                      {"mol": "C/C([H])=[C]\\C", "hs": "written", "mark": "[CH3:1]", "rel": "Z", "cap": "cis: the Me groups crowd"}]},
+     "text": "Sodium: electron, proton, electron, proton. After the first electron and proton the intermediate is a vinyl radical. It takes the trans shape, the less crowded one, and the second electron and proton keep it: the E alkene (slide 37).",
+     "basis": "notes", "slides": [37]}
+   ]
+  },
+  {
+   "id": "birch", "beat": 8, "title": "Why OMe stays on a double bond and CO₂H does not",
+   "exam": "Asked as product questions: final AY21/22 Q1(e), AY22/23 Q1(e) (with NMe<sub>2</sub>) and AY23/24 Q1(b), 3 marks each. No open paper asks for the explanation.",
+   "panels": [
+    {"fig": {"mol": "COc1ccccc1", "mark": "c1(OC)[c:1]ccc[c:1]1", "cap": "anisole: the extra electron's charge goes ortho"},
+     "text": "Anisole: the added electron puts its negative charge ortho to the OMe, and the radical meta; the ortho carbanion is protonated first (slide 39). The slide's computed densities agree: highest at the two ortho carbons (1.300, 1.302), and protonating ortho is 3.3 kcal/mol easier than meta (slide 43, from Zimmerman and Wang, J. Am. Chem. Soc. 1993).",
+     "basis": "notes", "slides": [39, 43]},
+    {"fig": {"mol": "COC1=CCC=CC1", "mark": "[C:1](OC)=[C:1]", "cap": "1-methoxycyclohexa-1,4-diene"},
+     "text": "The two new CH<sub>2</sub> groups end ortho and meta to the OMe (para to each other). The carbon carrying the OMe is never protonated, so the OMe stays on a double bond (slide 39).",
+     "basis": "notes", "slides": [39]},
+    {"fig": {"mol": "OC(=O)C1C=CCC=C1", "mark": "[CX4:1]C(=O)O", "cap": "the CO<sub>2</sub>H carbon is now sp³"},
+     "text": "Benzoic acid goes the other way: the negative charge sits next to the CO<sub>2</sub>H, which stabilises it, so that carbon is protonated and the CO<sub>2</sub>H ends on an sp³ carbon (slide 41).",
+     "basis": "notes", "slides": [41]}
+   ]
+  }
+ ]
+}

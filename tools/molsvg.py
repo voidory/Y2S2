@@ -17,11 +17,18 @@ def _num(m):
     return f"{float(m.group(0)):.1f}".rstrip("0").rstrip(".")
 
 
-def mol_svg(smiles, _explicit_h=False):
-    m = Chem.MolFromSmiles(smiles)
+def mol_svg(smiles, _explicit_h=False, mark=(), hs=False):
+    """mark: atom indices to ring with <circle class="hl"> (drawn first, behind the bonds), e.g. for a zoom.
+    hs: draw every hydrogen (atom indices then follow Chem.AddHs order); "written": only the [H] the SMILES writes."""
+    if hs == "written":                      # keep the [H] atoms the SMILES writes, add no others
+        ps = Chem.SmilesParserParams(); ps.removeHs = False
+        m = Chem.MolFromSmiles(smiles, ps)
+        hs = False
+    else:
+        m = Chem.MolFromSmiles(smiles)
     if m is None:
         raise ValueError(f"RDKit cannot parse {smiles}")
-    if _explicit_h:
+    if _explicit_h or hs:
         m = Chem.AddHs(m)
     rdDepictor.Compute2DCoords(m)
     d = rdMolDraw2D.MolDraw2DSVG(-1, -1, -1, -1, True)   # canvas sized to the molecule; text as <text>, not glyph paths
@@ -40,10 +47,13 @@ def mol_svg(smiles, _explicit_h=False):
     if "nan" in raw:
         # RDKit cannot place the radical dot on a two-atom radical such as C[CH2]; drawing the Hs avoids it.
         if not _explicit_h and m.GetNumAtoms() <= 2:
-            return mol_svg(smiles, True)
+            return mol_svg(smiles, True, mark)
         raise ValueError(f"RDKit could not lay out {smiles} (NaN coordinates)")
     w, h = re.search(r"width='([\d.]+)px' height='([\d.]+)px'", raw).groups()
     out = []
+    for i in mark:
+        p = d.GetDrawCoords(i)
+        out.append(f'<circle class="hl" cx="{p.x:.1f}" cy="{p.y:.1f}" r="{BOND * 0.4:.1f}"/>')
     for el in re.finditer(r"<(path|text|ellipse)\b([^>]*?)(?:/>|>(.*?)</\1>)", raw, re.S):
         tag, attrs, inner = el.group(1), el.group(2), el.group(3)
         style = dict(kv.split(":", 1) for kv in re.findall(r"[\w-]+:[^;']+", re.search(r"style='([^']*)'", attrs).group(1))) if "style=" in attrs else {}

@@ -1,0 +1,326 @@
+{
+ "chair": "<svg class=\"chair\" viewBox=\"0 0 900 560\" width=\"900\" height=\"560\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" class=\"ahd\"/></marker></defs><circle class=\"hl hl-c1\" cx=\"505.2\" cy=\"353.1\" r=\"26\"/><circle class=\"hl hl-c26\" cx=\"339.6\" cy=\"381.8\" r=\"26\"/><circle class=\"hl hl-c26\" cx=\"540.5\" cy=\"443.8\" r=\"26\"/><circle class=\"hl hl-axh\" cx=\"199.4\" cy=\"230.0\" r=\"22\"/><circle class=\"hl hl-axh\" cx=\"402.0\" cy=\"292.5\" r=\"22\"/><path class=\"ring\" d=\"M505.2,353.1 L339.6,381.8 L205.2,359.4 L233.8,464.7 L402.3,420.2 L540.5,443.8 Z\"/><g class=\"sub\"><path class=\"\" d=\"M508.3,357.0 L613.1,274.6\"/><path class=\"\" d=\"M502.1,349.2 L606.9,266.7\"/><text x=\"624\" y=\"281\">O</text><path class=\"\" d=\"M233.8,464.7 L90.0,455.4\"/><text x=\"20\" y=\"467\">t-Bu</text></g><g class=\"axh\"><path class=\"\" d=\"M205.2,359.4 L199.4,230.0\"/><path class=\"\" d=\"M402.3,420.2 L402.0,292.5\"/><text x=\"189\" y=\"218\">H</text><text x=\"392\" y=\"280\">H</text></g><g class=\"ax\"><path class=\"arr\" d=\"M505.2,153.1 L505.2,335.1\"/><text class=\"lab\" x=\"521\" y=\"183\">small H⁻: axial</text></g><g class=\"eq\"><path class=\"arr\" d=\"M695.2,423.1 L523.2,359.1\"/><text class=\"lab\" x=\"545\" y=\"465\">bulky H⁻: equatorial</text></g></svg>",
+ "whys": {
+  "ito-t5": [
+   {
+    "id": "order",
+    "beat": 2,
+    "title": "Why the ladder runs in that order",
+    "exam": "Asked as an explanation once on an open paper: final AY21/22 Q2(a)ii, 2 marks. The key gives no answer, so the wording here is Claude's, built from slide 9.",
+    "panels": [
+     {
+      "fig": {
+       "kind": "mols",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 61 28\" width=\"61\" height=\"28\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"28.2\" cy=\"1.4\" r=\"11.2\"/><path d=\"M 3.1,15.9 L 28.2,1.4\"/><path d=\"M 28.2,1.4 L 47.5,12.5\"/><path d=\"M 28.2,7.4 L 44.9,17\"/><path d=\"M 27,2.1 L 28.2,1.4 L 29.2,2\"/><text x=\"47.1\" y=\"26.4\" font-size=\"16\">O</text></svg>",
+         "cap": "the C=O carbon: δ+"
+        }
+       ]
+      },
+      "text": "Hydride is a nucleophile: it adds to the C=O carbon (slide 7). Anything that makes that carbon less δ+, or harder to reach, slows the reaction. Each rung down the ladder adds one of those.",
+      "basis": "claude",
+      "slides": [
+       7,
+       9
+      ]
+     },
+     {
+      "fig": {
+       "kind": "mols",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 62 64\" width=\"62\" height=\"64\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"53.2\" cy=\"51.7\" r=\"11.2\"/><path d=\"M 3.1,51.7 L 28.1,37.3\"/><path d=\"M 28.1,37.3 L 47.3,48.4\"/><path d=\"M 30.7,38.8 L 30.7,17.5\"/><path d=\"M 25.5,38.8 L 25.5,17.5\"/><path d=\"M 26.9,38 L 28.1,37.3 L 29.1,37.8\"/><text x=\"48.3\" y=\"59.9\" font-size=\"16\">H</text><text x=\"23.2\" y=\"16.6\" font-size=\"16\">O</text></svg>",
+         "cap": "aldehyde: H beside the C=O"
+        },
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 57 55\" width=\"57\" height=\"55\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"2.9\" cy=\"51.7\" r=\"11.2\"/><circle class=\"hl\" cx=\"53.8\" cy=\"51.8\" r=\"11.2\"/><path d=\"M 2.9,51.7 L 28.4,37.1\"/><path d=\"M 28.4,37.1 L 53.8,51.8\"/><path d=\"M 31,38.6 L 31,17\"/><path d=\"M 25.7,38.6 L 25.7,17\"/><path d=\"M 27.1,37.8 L 28.4,37.1 L 29.6,37.8\"/><text x=\"23.4\" y=\"16.1\" font-size=\"16\">O</text></svg>",
+         "cap": "ketone: two R groups"
+        }
+       ]
+      },
+      "text": "Aldehyde over ketone: H is much smaller than R, so the hydride gets in more easily; and the extra alkyl group feeds electron density into the C=O (hyperconjugation), so the carbon is less δ+.",
+      "basis": "notes",
+      "slides": [
+       9
+      ]
+     },
+     {
+      "fig": {
+       "kind": "res",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 99 75\" width=\"99\" height=\"75\" aria-hidden=\"true\"><path d=\"M 13.9,15.5 L 37.5,29.1\"/><path d=\"M 35.1,27.7 L 35.1,50.9\"/><path d=\"M 40,27.7 L 40,50.9\"/><path d=\"M 37.5,29.1 L 55.6,18.7\"/><path d=\"M 66.7,18.7 L 84.9,29.1\"/><path d=\"M 36.3,28.4 L 37.5,29.1 L 38.4,28.6\"/><text x=\"32.9\" y=\"64.2\" font-size=\"15\">O</text><text x=\"56.5\" y=\"23.2\" font-size=\"15\">O</text><g class=\"ar\"><path class=\"arw\" d=\"M61.2,7.5 Q41.1,5.5 41.2,25.7\"/><path class=\"f\" d=\"M41.2,25.7 L38.0,18.8 L44.4,18.7Z\"/></g><g class=\"ar\"><path class=\"arw\" d=\"M34.5,42.8 Q16.0,49.6 27.5,56.4\"/><path class=\"f\" d=\"M27.5,56.4 L19.9,55.6 L23.1,50.1Z\"/></g></svg>",
+         "cap": "ester"
+        },
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 99 75\" width=\"99\" height=\"75\" aria-hidden=\"true\"><path d=\"M 13.9,15.5 L 37.5,29.1\"/><path d=\"M 37.5,29.1 L 37.5,50.9\"/><path d=\"M 37.5,29.1 L 55.6,18.7\"/><path d=\"M 40,33.4 L 58.1,22.9\"/><path d=\"M 66.7,18.7 L 84.9,29.1\"/><text x=\"32.9\" y=\"64.2\" font-size=\"15\">O</text><text x=\"43.6\" y=\"58.0\" font-size=\"10\">-</text><text x=\"56.5\" y=\"23.2\" font-size=\"15\">O</text><text x=\"67.2\" y=\"17.0\" font-size=\"10\">+</text></svg>",
+         "cap": "a resonance form: the C=O carbon gets electrons back"
+        }
+       ]
+      },
+      "text": "Ketone over ester: the OMe oxygen's lone pair feeds the C=O by resonance. The second structure contributes, so the carbonyl carbon carries less δ+ than in a ketone, where no lone pair sits next door.",
+      "basis": "notes",
+      "slides": [
+       9
+      ]
+     },
+     {
+      "fig": {
+       "kind": "res",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 85 77\" width=\"85\" height=\"77\" aria-hidden=\"true\"><path d=\"M 66,10.9 L 52.4,34.4\"/><path d=\"M 49.6,34.4 L 60.7,53.7\"/><path d=\"M 53.8,32 L 64.9,51.2\"/><path d=\"M 52.4,34.4 L 30.7,34.4\"/><path d=\"M 20.2,43 L 11.6,58\"/><path d=\"M 22,28.9 L 11.6,10.9\"/><path d=\"M 53.1,33.3 L 52.4,34.4 L 51.3,34.4\"/><text x=\"61.4\" y=\"65.7\" font-size=\"15\">O</text><text x=\"20.6\" y=\"42.1\" font-size=\"15\">N</text><g class=\"ar\"><path class=\"arw\" d=\"M25.2,42.4 Q40.6,53.5 47.6,35.8\"/><path class=\"f\" d=\"M47.6,35.8 L48.0,43.5 L42.1,41.2Z\"/></g><g class=\"ar\"><path class=\"arw\" d=\"M61.8,44.7 Q81.2,41.3 74.7,53.0\"/><path class=\"f\" d=\"M74.7,53.0 L75.3,45.3 L80.9,48.4Z\"/></g></svg>",
+         "cap": "amide"
+        },
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 88 77\" width=\"88\" height=\"77\" aria-hidden=\"true\"><path d=\"M 66.7,10.9 L 53.1,34.4\"/><path d=\"M 53.1,34.4 L 63.5,52.5\"/><path d=\"M 53.1,34.4 L 37.8,34.4\"/><path d=\"M 50.3,29.5 L 37.8,29.5\"/><path d=\"M 20.9,43 L 12.3,58\"/><path d=\"M 22.7,28.9 L 12.3,10.9\"/><text x=\"62.1\" y=\"65.7\" font-size=\"15\">O</text><text x=\"72.7\" y=\"59.5\" font-size=\"10\">-</text><text x=\"21.3\" y=\"42.1\" font-size=\"15\">N</text><text x=\"31.9\" y=\"36.0\" font-size=\"10\">+</text></svg>",
+         "cap": "N gives its lone pair more readily than O"
+        }
+       ]
+      },
+      "text": "Ester over amide: nitrogen is less electronegative than oxygen, so it gives up its lone pair more readily and this form counts for more. NR<sub>2</sub> is also bulkier than OR.",
+      "basis": "notes",
+      "slides": [
+       9
+      ]
+     },
+     {
+      "fig": {
+       "kind": "mols",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 91 64\" width=\"91\" height=\"64\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"80.5\" cy=\"37.3\" r=\"11.2\"/><path d=\"M 4.7,51.9 L 29.9,37.3\"/><path d=\"M 32.6,38.9 L 32.6,17.4\"/><path d=\"M 27.3,38.9 L 27.3,17.4\"/><path d=\"M 29.9,37.3 L 49.3,48.5\"/><path d=\"M 61.1,48.5 L 74.6,40.8\"/><path d=\"M 28.7,38.1 L 29.9,37.3 L 30.9,37.9\"/><text x=\"25\" y=\"16.4\" font-size=\"16\">O</text><text x=\"50.2\" y=\"60.2\" font-size=\"16\">O</text><text x=\"75.5\" y=\"45.6\" font-size=\"16\">H</text></svg>",
+         "cap": "acid: an acidic O–H"
+        },
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 67 64\" width=\"67\" height=\"64\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"54.0\" cy=\"51.9\" r=\"11.2\"/><path d=\"M 3.5,51.9 L 28.7,37.3\"/><path d=\"M 31.4,38.9 L 31.4,17.4\"/><path d=\"M 26.1,38.9 L 26.1,17.4\"/><path d=\"M 28.7,37.3 L 48.1,48.5\"/><path d=\"M 27.5,38.1 L 28.7,37.3 L 29.7,37.9\"/><text x=\"23.8\" y=\"16.4\" font-size=\"16\">O</text><text x=\"49\" y=\"60.2\" font-size=\"16\">O</text><text x=\"60.4\" y=\"53.6\" font-size=\"10\">-</text></svg>",
+         "cap": "carboxylate: a negative charge on the group"
+        }
+       ]
+      },
+      "text": "Acid at the bottom: a hydride is also a base, so it first takes the O–H proton and H<sub>2</sub> is given off. What is left is a carboxylate, whose negative charge makes its C=O carbon the least δ+ of all. Slide 23 shows the same first step for BH<sub>3</sub> (3 RCO<sub>2</sub>H + BH<sub>3</sub> → (RCO<sub>2</sub>)<sub>3</sub>B + 3 H<sub>2</sub>); slide 9 itself does not explain the acid.",
+      "basis": "claude",
+      "slides": [
+       23
+      ]
+     }
+    ]
+   },
+   {
+    "id": "dibal",
+    "beat": 4,
+    "title": "Why DIBAL stops at the aldehyde",
+    "exam": "Asked as a product question: final AY20/21 Q3(c), 2 marks (DIBAL-H on an ester). No open paper asks for the explanation.",
+    "panels": [
+     {
+      "fig": {
+       "kind": "mols",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 85 64\" width=\"85\" height=\"64\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"54.9\" cy=\"8.2\" r=\"11.2\"/><path d=\"M 4.3,8.2 L 29.6,22.8\"/><path d=\"M 29.6,22.8 L 29.6,46\"/><path d=\"M 29.6,22.8 L 49,11.6\"/><path d=\"M 60.8,11.6 L 80.2,22.8\"/><text x=\"24.7\" y=\"60.2\" font-size=\"16\">O</text><text x=\"36.1\" y=\"53.6\" font-size=\"10\">-</text><text x=\"49.9\" y=\"16.4\" font-size=\"16\">O</text></svg>",
+         "cap": "after one hydride: MeO⁻ can leave"
+        }
+       ]
+      },
+      "text": "With LiAlH<sub>4</sub>, the tetrahedral alkoxide falls apart in the flask: MeO⁻ leaves and the aldehyde forms (slide 7). An aldehyde sits above an ester on the ladder, so it takes a second H⁻ at once, giving the primary alcohol.",
+      "basis": "notes",
+      "slides": [
+       7,
+       8
+      ]
+     },
+     {
+      "fig": {
+       "kind": "mols",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 148 148\" width=\"148\" height=\"148\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"63.6\" cy=\"51.7\" r=\"11.2\"/><circle class=\"hl\" cx=\"63.6\" cy=\"81.3\" r=\"11.2\"/><path d=\"M 38,7.4 L 38,37\"/><path d=\"M 38,37 L 18.4,48.3\"/><path d=\"M 12.4,61.1 L 12.4,81.3\"/><path d=\"M 38,37 L 57.6,48.3\"/><path d=\"M 63.6,61.1 L 63.6,75.3\"/><path d=\"M 67,83.3 L 89.2,96.1\"/><path d=\"M 89.2,96.1 L 114.8,81.3\"/><path d=\"M 114.8,81.3 L 140.4,96.1\"/><path d=\"M 114.8,81.3 L 114.8,51.7\"/><path d=\"M 50.2,89.1 L 38,96.1\"/><path d=\"M 38,96.1 L 38,125.6\"/><path d=\"M 38,125.6 L 63.6,140.4\"/><path d=\"M 38,125.6 L 12.4,140.4\"/><path d=\"M 88.1,95.4 L 89.2,96.1 L 90.5,95.3\"/><path d=\"M 38.6,95.7 L 38,96.1 L 38,97.5\"/><text x=\"7.4\" y=\"60.1\" font-size=\"16\">O</text><text x=\"58.6\" y=\"60.1\" font-size=\"16\">O</text><text x=\"51.1\" y=\"89.7\" font-size=\"16\">A</text><text x=\"62.7\" y=\"89.7\" font-size=\"16\">l</text></svg>",
+         "cap": "DIBAL: Al stays on the oxygen"
+        }
+       ]
+      },
+      "text": "With DIBAL the aluminium stays bound to that oxygen: a semistable hemiacetal aluminium complex. It holds together until the H⁺ workup, which releases the aldehyde (slides 17–18).",
+      "basis": "notes",
+      "slides": [
+       17,
+       18
+      ]
+     },
+     {
+      "fig": {
+       "kind": "mols",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 157 112\" width=\"157\" height=\"112\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"123.3\" cy=\"81.6\" r=\"11.2\"/><circle class=\"hl\" cx=\"121.1\" cy=\"52.4\" r=\"11.2\"/><circle class=\"hl\" cx=\"92.7\" cy=\"45.5\" r=\"11.2\"/><circle class=\"hl\" cx=\"77.4\" cy=\"70.3\" r=\"11.2\"/><circle class=\"hl\" cx=\"96.2\" cy=\"92.6\" r=\"11.2\"/><path d=\"M 148.1,96.9 L 123.3,81.6\"/><path d=\"M 123.3,81.6 L 121.8,61.6\"/><path d=\"M 127,47.4 L 143.4,33.5\"/><path d=\"M 115.2,51 L 103.3,48.1\"/><path d=\"M 91.1,39.6 L 87.1,24.9\"/><path d=\"M 87,54.7 L 81,64.4\"/><path d=\"M 71.5,76.5 L 57.2,91.4\"/><path d=\"M 57.2,91.4 L 28.8,84.5\"/><path d=\"M 28.8,84.5 L 8.6,105.6\"/><path d=\"M 28.8,84.5 L 20.6,56.4\"/><path d=\"M 71.5,65.8 L 54.3,52.4\"/><path d=\"M 54.3,52.4 L 58.2,23.5\"/><path d=\"M 58.2,23.5 L 35.1,5.6\"/><path d=\"M 58.2,23.5 L 76.8,13.1\"/><path d=\"M 85.2,79.5 L 91.2,86.7\"/><path d=\"M 102.1,90.2 L 123.3,81.6\"/><path d=\"M 57.9,90.7 L 57.2,91.4 L 55.7,91.1\"/><path d=\"M 55.1,53.1 L 54.3,52.4 L 54.5,51\"/><text x=\"116.1\" y=\"60.7\" font-size=\"16\">N</text><text x=\"87.8\" y=\"53.8\" font-size=\"16\">O</text><text x=\"99.2\" y=\"47.1\" font-size=\"10\">+</text><text x=\"72.4\" y=\"78.6\" font-size=\"16\">A</text><text x=\"83.8\" y=\"78.6\" font-size=\"16\">l</text><text x=\"87.6\" y=\"72\" font-size=\"10\">-</text><text x=\"91.3\" y=\"100.9\" font-size=\"16\">O</text></svg>",
+         "cap": "Weinreb amide: a five-membered chelate (O→Al drawn as a bond with charges)"
+        }
+       ]
+      },
+      "text": "A Weinreb amide does better: after the hydride transfer, the N–OMe oxygen also binds the aluminium, closing a five-membered chelate that is more stable than the ester's complex. Workup gives the aldehyde (slides 19–20).",
+      "basis": "notes",
+      "slides": [
+       19,
+       20
+      ]
+     }
+    ]
+   },
+   {
+    "id": "face",
+    "beat": 6,
+    "title": "Why small hydrides attack axially and bulky ones equatorially",
+    "exam": "Asked as a product question: final AY20/21 Q3(e), 2 marks (LiEt<sub>3</sub>BH on 4-tert-butylcyclohexanone), reused in final AY21/22. No open paper asks for the explanation.",
+    "flag": "The notes' 96 : 4 figure for LiEt<sub>3</sub>BH is an open question on the resolve page, so no ratios here.",
+    "panels": [
+     {
+      "fig": {
+       "kind": "chair",
+       "show": [
+        "eq"
+       ],
+       "focus": "c1 c26"
+      },
+      "text": "Equatorial attack: as the hydride adds, the C–O bond is pushed into an eclipsed conformation with the neighbouring C–H bonds, on C2 and C6. That torsional strain makes the equatorial path the harder one (slides 25–26).",
+      "basis": "notes",
+      "slides": [
+       25,
+       26
+      ]
+     },
+     {
+      "fig": {
+       "kind": "chair",
+       "show": [
+        "ax"
+       ],
+       "focus": "c1"
+      },
+      "text": "Axial attack has no eclipsed conformation, so with nothing else in the way it wins. A small hydride (NaBH<sub>4</sub>) comes in axially, at about 107° to the C=O, and the OH ends equatorial (slides 24–26).",
+      "basis": "notes",
+      "slides": [
+       24,
+       26
+      ]
+     },
+     {
+      "fig": {
+       "kind": "chair",
+       "show": [
+        "ax",
+        "axh"
+       ],
+       "focus": "axh"
+      },
+      "text": "A bulky hydride (LiEt<sub>3</sub>BH) coming in axially runs into the axial H atoms on C3 and C5, on the same face. The equatorial path is now the more comfortable one, so the OH ends axial (slide 27).",
+      "basis": "notes",
+      "slides": [
+       27
+      ]
+     }
+    ]
+   },
+   {
+    "id": "alkyne",
+    "beat": 7,
+    "title": "Why Lindlar gives Z and sodium gives E",
+    "exam": "Asked as product questions: final AY23/24 Q1(l), 3 marks (Na/NH<sub>3</sub>); CA2 AY22/23 (d), 1 mark (Lindlar); a Lindlar step in final AY20/21 Q4. No open paper asks for the explanation.",
+    "panels": [
+     {
+      "fig": {
+       "kind": "mols",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 77 62\" width=\"77\" height=\"62\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"9.4\" cy=\"8.0\" r=\"11.2\"/><circle class=\"hl\" cx=\"67.3\" cy=\"8.0\" r=\"11.2\"/><path d=\"M 9.4,58.1 L 23.9,33.1\"/><path d=\"M 23.9,33.1 L 14.7,17.2\"/><path d=\"M 23.9,33.1 L 52.8,33.1\"/><path d=\"M 26.9,38.3 L 49.8,38.3\"/><path d=\"M 52.8,33.1 L 62,17.2\"/><path d=\"M 52.8,33.1 L 67.3,58.1\"/><text x=\"4.5\" y=\"16.2\" font-size=\"16\">H</text><text x=\"62.4\" y=\"16.2\" font-size=\"16\">H</text></svg>",
+         "cap": "Lindlar: both H on one side (Z)"
+        }
+       ]
+      },
+      "text": "Lindlar: both H atoms are added to the same face of the alkyne, and the reaction stops at the alkene, so the two H end on the same side: the Z alkene (slide 33).",
+      "basis": "notes",
+      "slides": [
+       33
+      ]
+     },
+     {
+      "fig": {
+       "kind": "mols",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 85 59\" width=\"85\" height=\"59\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"4.3\" cy=\"51.7\" r=\"11.2\"/><circle class=\"hl\" cx=\"80.2\" cy=\"37.1\" r=\"11.2\"/><path d=\"M 4.3,51.7 L 29.6,37.1\"/><path d=\"M 29.6,37.1 L 29.6,17.2\"/><path d=\"M 29.6,37.1 L 54.9,51.7\"/><path d=\"M 34.9,34.1 L 54.9,45.7\"/><path d=\"M 54.9,51.7 L 80.2,37.1\"/><path d=\"M 53.6,51 L 54.9,51.7 L 56.2,51\"/><text x=\"24.6\" y=\"16.2\" font-size=\"16\">H</text><path class=f d=\"M 55.6,54.9 L 55.6,55 L 55.6,55 L 55.6,55.1 L 55.6,55.1 L 55.5,55.2 L 55.5,55.2 L 55.5,55.3 L 55.4,55.3 L 55.4,55.4 L 55.4,55.4 L 55.3,55.5 L 55.3,55.5 L 55.2,55.5 L 55.2,55.6 L 55.1,55.6 L 55,55.6 L 55,55.6 L 54.9,55.6 L 54.9,55.6 L 54.8,55.6 L 54.7,55.6 L 54.7,55.6 L 54.6,55.5 L 54.6,55.5 L 54.5,55.5 L 54.5,55.4 L 54.4,55.4 L 54.4,55.4 L 54.3,55.3 L 54.3,55.3 L 54.3,55.2 L 54.3,55.2 L 54.2,55.1 L 54.2,55 L 54.2,55 L 54.2,54.9 L 54.2,54.9 L 54.2,54.8 L 54.2,54.7 L 54.2,54.7 L 54.3,54.6 L 54.3,54.6 L 54.3,54.5 L 54.3,54.5 L 54.4,54.4 L 54.4,54.4 L 54.5,54.3 L 54.5,54.3 L 54.6,54.3 L 54.6,54.3 L 54.7,54.2 L 54.7,54.2 L 54.8,54.2 L 54.9,54.2 L 54.9,54.2 L 55,54.2 L 55,54.2 L 55.1,54.2 L 55.2,54.2 L 55.2,54.3 L 55.3,54.3 L 55.3,54.3 L 55.4,54.4 L 55.4,54.4 L 55.4,54.5 L 55.5,54.5 L 55.5,54.6 L 55.5,54.6 L 55.6,54.7 L 55.6,54.7 L 55.6,54.8 L 55.6,54.8 L 55.6,54.9 L 54.9,54.9 Z\"/></svg>",
+         "cap": "trans: the Me groups apart"
+        },
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 91 58\" width=\"91\" height=\"58\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"55.2\" cy=\"2.9\" r=\"11.2\"/><circle class=\"hl\" cx=\"4.7\" cy=\"32.1\" r=\"11.2\"/><path d=\"M 55.2,2.9 L 55.2,32.1\"/><path d=\"M 55.2,32.1 L 74.5,43.2\"/><path d=\"M 55.2,32.1 L 29.9,46.6\"/><path d=\"M 49.9,29 L 29.9,40.6\"/><path d=\"M 29.9,46.6 L 4.7,32.1\"/><path d=\"M 31.2,45.9 L 29.9,46.6 L 28.7,45.9\"/><text x=\"75.5\" y=\"54.9\" font-size=\"16\">H</text><path class=f d=\"M 30.6,49.8 L 30.6,49.8 L 30.6,49.9 L 30.6,50 L 30.6,50 L 30.6,50.1 L 30.6,50.1 L 30.5,50.2 L 30.5,50.2 L 30.4,50.3 L 30.4,50.3 L 30.4,50.4 L 30.3,50.4 L 30.3,50.4 L 30.2,50.4 L 30.1,50.5 L 30.1,50.5 L 30,50.5 L 30,50.5 L 29.9,50.5 L 29.8,50.5 L 29.8,50.5 L 29.7,50.5 L 29.7,50.4 L 29.6,50.4 L 29.6,50.4 L 29.5,50.3 L 29.5,50.3 L 29.4,50.3 L 29.4,50.2 L 29.4,50.2 L 29.3,50.1 L 29.3,50.1 L 29.3,50 L 29.3,49.9 L 29.3,49.9 L 29.2,49.8 L 29.2,49.8 L 29.3,49.7 L 29.3,49.6 L 29.3,49.6 L 29.3,49.5 L 29.3,49.5 L 29.4,49.4 L 29.4,49.4 L 29.4,49.3 L 29.5,49.3 L 29.5,49.2 L 29.6,49.2 L 29.6,49.2 L 29.7,49.1 L 29.7,49.1 L 29.8,49.1 L 29.8,49.1 L 29.9,49.1 L 30,49.1 L 30,49.1 L 30.1,49.1 L 30.1,49.1 L 30.2,49.1 L 30.3,49.2 L 30.3,49.2 L 30.4,49.2 L 30.4,49.3 L 30.4,49.3 L 30.5,49.3 L 30.5,49.4 L 30.6,49.4 L 30.6,49.5 L 30.6,49.6 L 30.6,49.6 L 30.6,49.7 L 30.6,49.7 L 30.6,49.8 L 29.9,49.8 Z\"/></svg>",
+         "cap": "cis: the Me groups crowd"
+        }
+       ]
+      },
+      "text": "Sodium: electron, proton, electron, proton. After the first electron and proton the intermediate is a vinyl radical. It takes the trans shape, the less crowded one, and the second electron and proton keep it: the E alkene (slide 37).",
+      "basis": "notes",
+      "slides": [
+       37
+      ]
+     }
+    ]
+   },
+   {
+    "id": "birch",
+    "beat": 8,
+    "title": "Why OMe stays on a double bond and CO₂H does not",
+    "exam": "Asked as product questions: final AY21/22 Q1(e), AY22/23 Q1(e) (with NMe<sub>2</sub>) and AY23/24 Q1(b), 3 marks each. No open paper asks for the explanation.",
+    "panels": [
+     {
+      "fig": {
+       "kind": "mols",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 118 63\" width=\"118\" height=\"63\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"74.4\" cy=\"59.1\" r=\"11.2\"/><circle class=\"hl\" cx=\"63.3\" cy=\"9.6\" r=\"11.2\"/><path d=\"M 6,22.5 L 20.4,38.1\"/><path d=\"M 31.9,42.7 L 54.5,37.6\"/><path d=\"M 54.5,37.6 L 74.4,59.1\"/><path d=\"M 60.5,36.3 L 76.2,53.3\"/><path d=\"M 74.4,59.1 L 103,52.7\"/><path d=\"M 103,52.7 L 111.8,24.7\"/><path d=\"M 98.9,48.2 L 105.8,26\"/><path d=\"M 111.8,24.7 L 91.9,3.2\"/><path d=\"M 91.9,3.2 L 63.3,9.6\"/><path d=\"M 90.1,9 L 67.4,14.1\"/><path d=\"M 63.3,9.6 L 54.5,37.6\"/><path d=\"M 73.4,58.1 L 74.4,59.1 L 75.9,58.8\"/><path d=\"M 101.6,53 L 103,52.7 L 103.5,51.3\"/><path d=\"M 111.3,26.1 L 111.8,24.7 L 110.8,23.6\"/><path d=\"M 92.9,4.2 L 91.9,3.2 L 90.4,3.5\"/><path d=\"M 64.7,9.3 L 63.3,9.6 L 62.8,11\"/><text x=\"20.9\" y=\"52.4\" font-size=\"16\">O</text></svg>",
+         "cap": "anisole: the extra electron's charge goes ortho"
+        }
+       ]
+      },
+      "text": "Anisole: the added electron puts its negative charge ortho to the OMe, and the radical meta; the ortho carbanion is protonated first (slide 39). The slide's computed densities agree: highest at the two ortho carbons (1.300, 1.302), and protonating ortho is 3.3 kcal/mol easier than meta (slide 43, from Zimmerman and Wang, J. Am. Chem. Soc. 1993).",
+      "basis": "notes",
+      "slides": [
+       39,
+       43
+      ]
+     },
+     {
+      "fig": {
+       "kind": "mols",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 118 63\" width=\"118\" height=\"63\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"54.5\" cy=\"37.6\" r=\"11.2\"/><circle class=\"hl\" cx=\"74.4\" cy=\"59.1\" r=\"11.2\"/><path d=\"M 6,22.5 L 20.4,38.1\"/><path d=\"M 31.9,42.7 L 54.5,37.6\"/><path d=\"M 54.5,37.6 L 74.4,59.1\"/><path d=\"M 60.5,36.3 L 76.2,53.3\"/><path d=\"M 74.4,59.1 L 103,52.7\"/><path d=\"M 103,52.7 L 111.8,24.7\"/><path d=\"M 111.8,24.7 L 91.9,3.2\"/><path d=\"M 105.8,26 L 90.1,9\"/><path d=\"M 91.9,3.2 L 63.3,9.6\"/><path d=\"M 63.3,9.6 L 54.5,37.6\"/><path d=\"M 73.4,58.1 L 74.4,59.1 L 75.9,58.8\"/><path d=\"M 101.6,53 L 103,52.7 L 103.5,51.3\"/><path d=\"M 111.3,26.1 L 111.8,24.7 L 110.8,23.6\"/><path d=\"M 92.9,4.2 L 91.9,3.2 L 90.4,3.5\"/><path d=\"M 64.7,9.3 L 63.3,9.6 L 62.8,11\"/><text x=\"20.9\" y=\"52.4\" font-size=\"16\">O</text></svg>",
+         "cap": "1-methoxycyclohexa-1,4-diene"
+        }
+       ]
+      },
+      "text": "The two new CH<sub>2</sub> groups end ortho and meta to the OMe (para to each other). The carbon carrying the OMe is never protonated, so the OMe stays on a double bond (slide 39).",
+      "basis": "notes",
+      "slides": [
+       39
+      ]
+     },
+     {
+      "fig": {
+       "kind": "mols",
+       "items": [
+        {
+         "svg": "<svg class=\"mol\" viewBox=\"0 0 133 72\" width=\"133\" height=\"72\" aria-hidden=\"true\"><circle class=\"hl\" cx=\"65.6\" cy=\"33.9\" r=\"11.2\"/><path d=\"M 106.1,53.4 L 94.9,33.9\"/><path d=\"M 96.4,36.6 L 106.5,19.2\"/><path d=\"M 91.9,33.9 L 101.9,16.5\"/><path d=\"M 94.9,33.9 L 65.6,33.9\"/><path d=\"M 65.6,33.9 L 51,8.6\"/><path d=\"M 51,8.6 L 21.7,8.6\"/><path d=\"M 47.9,13.8 L 24.7,13.8\"/><path d=\"M 21.7,8.6 L 7,33.9\"/><path d=\"M 7,33.9 L 21.7,59.3\"/><path d=\"M 21.7,59.3 L 51,59.3\"/><path d=\"M 24.7,54 L 47.9,54\"/><path d=\"M 51,59.3 L 65.6,33.9\"/><path d=\"M 95.5,34.9 L 94.9,33.9 L 93.4,33.9\"/><path d=\"M 51.7,9.8 L 51,8.6 L 49.5,8.6\"/><path d=\"M 23.2,8.6 L 21.7,8.6 L 21,9.8\"/><path d=\"M 7.8,32.7 L 7,33.9 L 7.8,35.2\"/><path d=\"M 21,58 L 21.7,59.3 L 23.2,59.3\"/><path d=\"M 49.5,59.3 L 51,59.3 L 51.7,58\"/><text x=\"104.6\" y=\"67.6\" font-size=\"16\">O</text><text x=\"116\" y=\"67.6\" font-size=\"16\">H</text><text x=\"104.6\" y=\"16.9\" font-size=\"16\">O</text></svg>",
+         "cap": "the CO<sub>2</sub>H carbon is now sp³"
+        }
+       ]
+      },
+      "text": "Benzoic acid goes the other way: the negative charge sits next to the CO<sub>2</sub>H, which stabilises it, so that carbon is protonated and the CO<sub>2</sub>H ends on an sp³ carbon (slide 41).",
+      "basis": "notes",
+      "slides": [
+       41
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

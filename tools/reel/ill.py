@@ -36,7 +36,8 @@ def chair_svg(turn_deg=-40, tilt_deg=15):
     """4-tert-butylcyclohexanone as a chair, seen from the side and a little above, with the two attack paths.
 
     Classes: .ring (ring bonds), .sub (C=O and t-Bu), .axh (the axial H on C3 and C5, same face as axial attack),
-    .ax / .eq (attack arrows with labels). Coordinates are in a 900 x 560 box.
+    .ax / .eq (attack arrows; their labels are text.lab), and highlight rings circle.hl.hl-c1 (C1), .hl-c26 (C2, C6),
+    .hl-axh (the C3/C5 axial H) for the why boxes' zoom. Coordinates are in a 900 x 560 box.
     """
     m = Chem.AddHs(Chem.MolFromSmiles("O=C1CCC(C(C)(C)C)CC1"))
     cids = list(AllChem.EmbedMultipleConfs(m, 20, randomSeed=11))
@@ -87,12 +88,15 @@ def chair_svg(turn_deg=-40, tilt_deg=15):
              f'{line(q[c4], q[tbu])}<text x="{q[tbu][0] - 70:.0f}" y="{q[tbu][1] + 12:.0f}">t-Bu</text></g>',
              f'<g class="axh">{line(q[order[2]], q[h3])}{line(q[order[4]], q[h5])}'
              f'<text x="{q[h3][0] - 10:.0f}" y="{q[h3][1] - 12:.0f}">H</text><text x="{q[h5][0] - 10:.0f}" y="{q[h5][1] - 12:.0f}">H</text></g>']
+    ring_hl = lambda p, cls, r=26: f'<circle class="hl {cls}" cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{r}"/>'
+    parts.insert(0, ring_hl(q[c1], "hl-c1") + ring_hl(q[order[1]], "hl-c26") + ring_hl(q[order[5]], "hl-c26")
+                 + ring_hl(q[h3], "hl-axh", 22) + ring_hl(q[h5], "hl-axh", 22))
     # attack paths onto C1: axial = straight down the up-axis; equatorial = in from the side, outward along C4 -> C1
     c = q[c1]
     ax0 = c + np.array([0, -200]); parts.append(f'<g class="ax"><path class="arr" d="M{f(ax0)} L{f(c + np.array([0, -18]))}"/>'
-                                                f'<text x="{ax0[0] + 16:.0f}" y="{ax0[1] + 30:.0f}">small H⁻: axial</text></g>')
+                                                f'<text class="lab" x="{ax0[0] + 16:.0f}" y="{ax0[1] + 30:.0f}">small H⁻: axial</text></g>')
     eq0 = c + np.array([190, 70]); parts.append(f'<g class="eq"><path class="arr" d="M{f(eq0)} L{f(c + np.array([18, 6]))}"/>'
-                                                f'<text x="{eq0[0] - 150:.0f}" y="{eq0[1] + 42:.0f}">bulky H⁻: equatorial</text></g>')
+                                                f'<text class="lab" x="{eq0[0] - 150:.0f}" y="{eq0[1] + 42:.0f}">bulky H⁻: equatorial</text></g>')
     return ('<svg class="chair" viewBox="0 0 900 560" width="900" height="560"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" '
             'markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs>'
             + "".join(parts) + "</svg>")

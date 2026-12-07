@@ -128,6 +128,15 @@ function seeded(NOW = Date.now()) {
   await shot(p, 'new-reel');
   await p.keyboard.press(' '); await p.waitForTimeout(500);
   check(await p.isHidden('#reel-q'), 'reel: Space did not go on after the stop');
+  // Why boxes: listed under "Go deeper"; one opens over the frame with a drawn figure, steps on, and Esc closes it.
+  check((await p.$$('.read [data-a="reel-why"][data-id]')).length >= 3, 'reel: fewer than 3 why boxes listed');
+  await p.click('.read [data-a="reel-why"][data-id="order"]'); await p.waitForTimeout(400);
+  check(await p.isVisible('#reel-w') && await p.$('#reel-w .why-fig svg .hl'), 'reel: the why box shows no marked figure');
+  await p.keyboard.press('ArrowRight'); await p.waitForTimeout(300);
+  check(/2 of/.test(await p.textContent('#reel-w .reel-k')), 'reel: → did not step the why box');
+  await shot(p, 'new-reel-why');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+  check(await p.isHidden('#reel-w'), 'reel: Esc did not close the why box');
   await p.context().close();
 
   // A seeded history: Stats finds the patterns, dismiss works, a fix starts its session.

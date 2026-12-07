@@ -720,3 +720,31 @@ body.reel-on .app { grid-template-columns: minmax(0, 1.3fr) minmax(260px, .8fr);
 .reel-st.ok { color: var(--ink); font-weight: 700; }
 .reel-st.no { color: var(--act); }
 @media (max-width: 760px) { body.reel-on .app { grid-template-columns: minmax(0, 1fr); } .reel-box { width: min(100%, calc((100dvh - 230px) * .5625)); } }
+/* why boxes over the reel (reel.js): same card as the stops, a zooming figure per panel */
+.reel-wb[hidden] { display: none; }
+.reel-wb { position: absolute; z-index: 2; right: 4%; top: 8.5%; padding: .3em .9em; border: 1.5px solid #D97757; border-radius: 999px; background: #FAF9F5; color: #D97757; font: 600 clamp(12px, 1.2cqw + 8px, 16px) var(--body, sans-serif); cursor: pointer; }
+.reel-wb:hover { background: #D97757; color: #FAF9F5; }
+.reel-w { top: 7%; gap: .6em; }
+.reel-w .reel-k { display: flex; justify-content: space-between; align-items: baseline; }
+.reel-w .why-x { font-size: 1.2em; letter-spacing: 0; text-transform: none; color: #87867F; }
+.reel-w .reel-qq { font-size: 1.2em; }
+.why-fig { display: flex; justify-content: center; align-items: center; gap: 1.2em; flex-wrap: wrap; padding: .4em 0; color: #141413; }
+.why-fig figure { margin: 0; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .3em; }
+.why-fig .mol { width: 100%; max-width: 260px; height: auto; max-height: 30cqh; overflow: visible; padding: 10px; box-sizing: border-box; }
+.why-fig .mol.zoomed { overflow: hidden; padding: 0; }
+.why-fig.mols figure:only-child .mol { max-width: 340px; }
+.why-fig figcaption { font-size: .78em; color: #5E5D59; text-align: center; line-height: 1.25; }
+.why-fig .hl { fill: #D97757; fill-opacity: .22; stroke: #D97757; stroke-width: 1; }
+.why-fig .mol .arw { stroke: #D97757; stroke-width: 1.4; }
+.why-fig .mol .ar .f { fill: #D97757; }
+.why-res { color: #D97757; font-size: 1.3em; }
+.chair-fig svg { width: 100%; height: auto; max-height: 34cqh; overflow: hidden; }
+.chair-fig svg path { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.chair-fig svg text { fill: currentColor; font-size: 30px; font-family: var(--display); }
+.chair-fig svg text.lab { display: none; }
+.chair-fig svg .arr { stroke: #D97757; stroke-width: 6; marker-end: url(#ah); }
+.chair-fig svg .ahd { fill: #D97757; stroke: none; }
+.chair-fig svg .axh path { stroke: #D97757; }
+.chair-fig svg .axh text { fill: #D97757; font-weight: 700; }
+.chair-fig svg .hl { stroke-width: 2; fill-opacity: .35; }
+.why-ex { border-top: 1px solid #DEDAD0; padding-top: .5em; }
