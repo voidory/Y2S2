@@ -85,7 +85,7 @@ def align(us, toks, dur, engine="kokoro"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("reel"); ap.add_argument("out"); ap.add_argument("--py", required=True, help="python of the engine's venv")
-    ap.add_argument("--tts", default="kokoro", choices=["kokoro", "chatterbox"])
+    ap.add_argument("--tts", default="chatterbox", choices=["kokoro", "chatterbox"])
     ap.add_argument("--voice", default=None); ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--fps", type=int, default=30); ap.add_argument("--preview", action="store_true")
     ap.add_argument("--app", action="store_true")
