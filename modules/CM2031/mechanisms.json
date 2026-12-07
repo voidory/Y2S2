@@ -3032,13 +3032,19 @@
      "6-1>1-2",
      "2-10>10",
      "10-11>11"
-    ]
+    ],
+    "template": "c1ccccc1C[C:1]2([OH:7])[C:6][O:11][Cr:10](=[O:12])([OH:13])[O:2]2"
    },
    {
     "label": "proton returns",
     "say": "The Cr–O− takes the proton (not drawn in the notes).",
     "smiles": "c1ccccc1C[C:1]([OH:7])=[O:2].[H+:6].[O-:11][Cr:10](=[O:12])[OH:13]",
     "place": [
+     {
+      "atom": 11,
+      "at": 2,
+      "dist": 2.6
+     },
      {
       "atom": 6,
       "at": 11,
@@ -3047,7 +3053,8 @@
     ],
     "arrows": [
      "lp:11>6"
-    ]
+    ],
+    "layout": "fresh"
    }
   ],
   "end": [
@@ -3254,7 +3261,8 @@
      {
       "atom": 4,
       "at": 1,
-      "dist": 1.8
+      "dist": 2.0,
+      "away": 7
      }
     ],
     "arrows": [
@@ -5100,6 +5108,15 @@
     "arrows": [
      "lp:3>1",
      "1-2>2"
+    ],
+    "layout": "fresh",
+    "place": [
+     {
+      "atom": 3,
+      "at": 1,
+      "dist": 2.4,
+      "away": 2
+     }
     ]
    },
    {
@@ -5304,11 +5321,11 @@
    {
     "label": "oxaphosphetane",
     "say": "The O⁻ bonds to P⁺: a four-membered ring.",
-    "smiles": "[O-:2][C:1]1([CH2:3][P+:4](c9ccccc9)(c9ccccc9)c9ccccc9)CCCCC1",
-    "layout": "fresh",
+    "smiles": "[O-:2][C:1]1([CH2:3][P+:4]([c:21]9ccccc9)([c:22]9ccccc9)[c:23]9ccccc9)CCCCC1",
     "arrows": [
      "lp:2>4"
-    ]
+    ],
+    "template": "[O:2]1[C:1]2(CCCCC2)[CH2:3][P:4]1([c:21]9ccccc9)([c:22]9ccccc9)[c:23]9ccccc9"
    },
    {
     "label": "fragmentation",
