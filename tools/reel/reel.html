@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reel frame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=block">
+<style>
+  /* A 1080 × 1920 frame, drawn by render(t). Claude-like palette: warm cream, near-black ink, clay accent. */
+  :root { --cream: #F0EEE6; --paper: #FAF9F5; --ink: #141413; --clay: #D97757; --mute: #87867F; --faint: #BDBAAF; --line: #DEDAD0; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cream); color: var(--ink); }
+  body { font-family: Inter, system-ui, sans-serif; position: relative; }
+  .bars { position: absolute; left: 48px; right: 48px; top: 44px; display: flex; gap: 8px; }
+  .bars i { flex: 1; height: 6px; border-radius: 3px; background: #D9D5CA; overflow: hidden; }
+  .bars i b { display: block; height: 100%; background: var(--ink); width: 0; }
+  .hdr { position: absolute; left: 56px; right: 56px; top: 82px; display: flex; justify-content: space-between; font-size: 27px; color: var(--mute); letter-spacing: .01em; }
+  .hdr .by { display: flex; align-items: center; gap: 12px; }
+  .hdr .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--clay); }
+  .kick { position: absolute; left: 56px; right: 56px; top: 168px; }
+  .kick .n { font-size: 26px; font-weight: 600; color: var(--clay); letter-spacing: .08em; }
+  .kick h1 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 84px; line-height: 1.02; letter-spacing: -.01em; margin-top: 8px; }
+  .card { position: absolute; left: 40px; top: 380px; width: 1000px; height: 1000px; border-radius: 34px; background: #fff; border: 1.5px solid var(--line); box-shadow: 0 18px 50px rgba(20, 20, 19, .08); overflow: hidden; }
+  .layer { position: absolute; inset: 0; }
+  .pg { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  .dim { position: absolute; border-radius: 14px; border: 5px solid var(--clay); box-shadow: 0 0 0 3000px rgba(240, 238, 230, .74); }
+  .mech { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: var(--paper); }
+  .mech .lab { font-size: 26px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); }
+  .mech svg { color: var(--ink); overflow: visible; }
+  .mech svg path { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+  .mech svg .f { fill: currentColor; stroke: none; }
+  .mech svg text { fill: currentColor; font-family: Inter, sans-serif; font-weight: 500; }
+  .mech svg .ar path { stroke: var(--clay); stroke-width: 1.6; }
+  .mech svg .ar .f { fill: var(--clay); }
+  .mech .src { font-size: 22px; color: var(--mute); }
+  .drills { background: var(--paper); padding: 90px 80px; display: flex; flex-direction: column; gap: 26px; }
+  .drills h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 58px; margin-bottom: 18px; }
+  .drills ul { padding: 0; display: grid; gap: 30px; }
+  .drills li { list-style: none; font-size: 46px; display: flex; gap: 22px; align-items: baseline; }
+  .drills li span { color: var(--clay); font-weight: 600; font-size: 28px; min-width: 40px; }
+  .drills p { margin-top: auto; font-size: 27px; color: var(--mute); line-height: 1.4; }
+  .cite { position: absolute; left: 56px; right: 56px; top: 1412px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 26px; }
+  .chip { border: 2px solid var(--ink); border-radius: 999px; padding: 5px 18px; font-weight: 500; }
+  .flag { color: var(--clay); font-weight: 500; }
+  .cap { position: absolute; left: 56px; right: 56px; top: 1520px; font-family: Newsreader, Georgia, serif; font-size: 56px; line-height: 1.24; }
+  .cap .w { color: var(--faint); }
+  .cap .w.s { color: var(--ink); }
+  .cap .w.c { color: var(--ink); text-decoration: underline 4px var(--clay); text-underline-offset: 10px; }
+  .foot { position: absolute; left: 56px; right: 56px; bottom: 44px; font-size: 22px; color: var(--mute); }
+</style></head>
+<body>
+<div class="bars" id="bars"></div>
+<div class="hdr"><span id="hdr"></span><span class="by"><span class="dot"></span>Claude's summary</span></div>
+<div class="kick"><div class="n" id="kn"></div><h1 id="kh"></h1></div>
+<div class="card" id="card"></div>
+<div class="cite" id="cite"></div>
+<div class="cap" id="cap"></div>
+<div class="foot" id="foot"></div>
+<script>
+// window.REEL = { header, footer, beats: [{ kicker, start, end, lines: [{ show, start, end }], shots: [{ start, end, page|mech|card, ... }], flag }], pages: { n: { src, w, h } }, mechs: { id: { steps: [{svg, label}] } } }
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const lerp = (a, b, k) => a + (b - a) * k;
+let built = false, lastBeat = -1, lastShotKey = '';
+function build() {
+  const R = window.REEL;
+  $('bars').innerHTML = R.beats.map(() => '<i><b></b></i>').join('');
+  $('hdr').textContent = R.header; $('foot').textContent = R.footer;
+  built = true;
+}
+// Where a slide shot puts the page: scale and offset so the zoom region fills the card (920 px of 1000).
+function place(pg, z) {
+  const s = Math.min(920 / (z[2] * pg.w), 920 / (z[3] * pg.h));
+  return { s, x: 500 - (z[0] + z[2] / 2) * pg.w * s, y: 500 - (z[1] + z[3] / 2) * pg.h * s };
+}
+function slideLayer(R, sh, prev, t) {
+  const pg = R.pages[sh.page];
+  const to = place(pg, sh.zoom || [0, 0, 1, 1]);
+  // Glide from the previous shot's framing when it shows the same page; drift in slightly while it holds.
+  const k = ease(clamp((t - sh.start) / 0.9));
+  let f = to;
+  if (prev && prev.page === sh.page) { const a = place(pg, prev.zoom || [0, 0, 1, 1]); f = { s: Math.exp(lerp(Math.log(a.s), Math.log(to.s), k)), x: lerp(a.x, to.x, k), y: lerp(a.y, to.y, k) }; }
+  const drift = 1 + 0.025 * clamp((t - sh.start) / Math.max(1, sh.end - sh.start));
+  const s = f.s * drift, x = 500 - (500 - f.x) * drift, y = 500 - (500 - f.y) * drift;
+  let html = `<img class="pg" src="${pg.src}" style="width:${pg.w}px;height:${pg.h}px;transform:translate(${x}px,${y}px) scale(${s})">`;
+  const his = sh.hi || [];
+  if (his.length) {
+    const n = his.length, i = Math.min(n - 1, Math.floor(clamp((t - sh.start) / Math.max(0.1, sh.end - sh.start)) * n));
+    const b = his[i];
+    const ka = clamp((t - sh.start - i * (sh.end - sh.start) / n - 0.35) / 0.4);
+    if (ka > 0) html += `<div class="dim" style="opacity:${ka};left:${x + b[0] * pg.w * s - 8}px;top:${y + b[1] * pg.h * s - 8}px;width:${b[2] * pg.w * s + 16}px;height:${b[3] * pg.h * s + 16}px"></div>`;
+  }
+  return html;
+}
+function mechLayer(R, sh, t) {
+  const M = R.mechs[sh.mech], st = M.steps[sh.step];
+  return `<div class="layer mech"><div class="lab">Step ${sh.step + 1} · ${st.label}</div><div class="sv" data-t="${t - sh.start}">${st.svg}</div><div class="src">${M.title}</div></div>`;
+}
+function drillLayer(R) {
+  return `<div class="layer drills"><h2>Drill next</h2><ul>${R.drills.map((d, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${d}</li>`).join('')}</ul><p>In the Y2S2 app: lectures → ${R.lectureName}. Every point there cites its slide, and each slide opens from the original PDF.</p></div>`;
+}
+function render(t) {
+  const R = window.REEL;
+  if (!built) build();
+  let b = R.beats.findIndex(x => t < x.end);
+  if (b < 0) b = R.beats.length - 1;
+  const B = R.beats[b];
+  // progress bars
+  [...$('bars').children].forEach((el, i) => { const x = R.beats[i]; el.firstChild.style.width = `${100 * clamp((t - x.start) / (x.end - x.start))}%`; });
+  // beat fade: in over 0.35 s, out over the last 0.3 s
+  const fade = Math.min(clamp((t - B.start + 0.05) / 0.35), clamp((B.end - t) / 0.3));
+  if (b !== lastBeat) { $('kn').textContent = `${String(b + 1).padStart(2, '0')} / ${String(R.beats.length).padStart(2, '0')}`; $('kh').textContent = B.kicker; lastBeat = b; }
+  const slide = 1 - fade;
+  for (const id of ['kh', 'kn']) $(id).style.cssText = `opacity:${fade};transform:translateY(${slide * 24}px)`;
+  // shot
+  let si = B.shots.findIndex(s => t < s.end);
+  if (si < 0) si = B.shots.length - 1;
+  const sh = B.shots[si], prev = B.shots[si - 1];
+  const card = $('card');
+  let html;
+  if (sh.page) html = slideLayer(R, sh, prev, t);
+  else if (sh.mech) html = mechLayer(R, sh, t);
+  else html = drillLayer(R);
+  // a hard cut between different kinds of shot gets a quick cross-fade from the card's own fade
+  const cut = prev && !(prev.page && sh.page === prev.page) ? clamp((t - sh.start) / 0.3) : 1;
+  card.innerHTML = html;
+  card.style.opacity = Math.min(fade, cut);
+  card.style.transform = `translateY(${slide * 30}px)`;
+  if (sh.mech) {
+    const svg = card.querySelector('svg'), vb = svg.viewBox.baseVal;
+    const sc = Math.min(760 / vb.width, 620 / vb.height);
+    svg.setAttribute('width', vb.width * sc); svg.setAttribute('height', vb.height * sc);
+    // arrows draw on after the structure settles
+    const k = ease(clamp((t - sh.start - 0.5) / 1.2));
+    svg.querySelectorAll('.ar').forEach(g => {
+      g.querySelectorAll('path:not(.f)').forEach(p => { p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1'; p.style.strokeDashoffset = `${1 - k}`; });
+      g.querySelectorAll('.f').forEach(p => { p.style.opacity = clamp((k - 0.85) / 0.15); });
+    });
+  }
+  // citation
+  const pages = [...new Set(B.shots.filter(s => s.page).map(s => s.page))];
+  const mech = B.shots.find(s => s.mech);
+  $('cite').style.opacity = fade;
+  $('cite').innerHTML = (pages.length ? `<span class="chip">Topic 5 slides · p${pages.join(', p')}</span>` : '') + (mech ? `<span class="chip">mechanism: ${R.mechs[mech.mech].source}</span>` : '') + (B.flag ? `<span class="flag">${B.flag}</span>` : '');
+  // caption: the current line, words lit as they are (roughly) spoken
+  let li = B.lines.findIndex(l => t < l.end + 0.2);
+  if (li < 0) li = B.lines.length - 1;
+  const L = B.lines[li];
+  const words = L.show.split(' ');
+  // reading position by characters, so long words take longer
+  const total = L.show.length, pos = clamp((t - L.start) / (L.end - L.start)) * total;
+  let acc = 0;
+  $('cap').style.opacity = fade;
+  $('cap').innerHTML = words.map(w => { const a = acc; acc += w.length + 1; const cls = pos >= acc ? 's' : pos >= a ? 'c' : ''; return `<span class="w ${cls}">${w}</span>`; }).join(' ');
+}
+window.render = render;
+</script>
+</body></html>
