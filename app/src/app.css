@@ -753,3 +753,59 @@ body.reel-on .app { grid-template-columns: minmax(0, 1.3fr) minmax(260px, .8fr);
 .save-nudge { margin: var(--sp4) 0 0; padding: var(--sp3); border: 1.5px solid var(--act); border-radius: 8px; font-size: var(--t2); display: flex; flex-wrap: wrap; gap: var(--sp2); align-items: center; }
 /* on a phone a wide drawing (a resolve card, a past-paper scheme) shrinks to its column */
 @media (max-width: 760px) { .stage .mol, .read .mol { max-width: 100%; height: auto; } }
+
+/* ---- More: the pages outside the tab bar, as rows (more.js) */
+.more-l { list-style: none; margin: 0 calc(-1 * var(--gut)); padding: 0; }
+.more-l li { border-bottom: 1px solid var(--hair); }
+.more-l a { display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; grid-template-areas: "w n c" "d d c"; gap: 2px var(--sp3); align-items: baseline; padding: 14px var(--gut); color: inherit; text-decoration: none; }
+.more-l a:hover .mw { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; }
+.more-l a:active { background: var(--ink); color: var(--bone); }
+.more-l a:active .md, .more-l a:active .mn, .more-l a:active .chev { color: var(--bone); }
+.mw { grid-area: w; font-family: var(--display); font-size: var(--t5); font-weight: 500; font-stretch: 88%; line-height: 1.05; }
+.md { grid-area: d; font-size: 13px; color: var(--grey); }
+.mn { grid-area: n; font-family: var(--mono); font-size: 12px; color: var(--grey); }
+.mn.hot { color: var(--act); }
+.chev { grid-area: c; align-self: center; font-family: var(--display); font-size: 26px; font-weight: 300; color: var(--ash); }
+.more-f { margin: var(--sp5) 0 0; max-width: 60ch; }
+
+/* ---- Phones: an app shell. A one-line app bar (‹ back on sub-pages, the page's name, unsaved work) at the top,
+   a tab bar of words at the bottom (current tab inverted: inversion = selected), the dock just above it.
+   Safe areas for the notch and the home indicator. Same language as the desktop: words, rules, one action colour. */
+.appbar, .tabs { display: none; }
+@media (max-width: 760px) {
+  :root { --tabh: calc(52px + env(safe-area-inset-bottom, 0px)); --gutL: max(var(--gut), env(safe-area-inset-left, 0px)); --gutR: max(var(--gut), env(safe-area-inset-right, 0px)); }
+  html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+  a, button, [data-a] { touch-action: manipulation; }
+  .app { padding-bottom: var(--tabh); }
+  .top { position: sticky; top: 0; z-index: 20; background: var(--bone); flex-wrap: nowrap; align-items: center; gap: 0; min-height: 0;
+    padding: calc(env(safe-area-inset-top, 0px) + 4px) var(--gutR) 4px var(--gutL); }
+  .top > .mark, .top > .nav, .top > .right { display: none; }
+  .appbar { display: flex; align-items: center; gap: var(--sp3); width: 100%; min-height: 44px; }
+  .appbar .sm-mark { font-size: 19px; color: inherit; text-decoration: none; }
+  .appbar .back { width: 44px; height: 44px; margin-left: -12px; display: grid; place-items: center; font-family: var(--display); font-size: 38px; font-weight: 300; line-height: 1; padding-bottom: 4px; }
+  .appbar .ttl { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--display); font-size: 24px; font-weight: 300; font-stretch: 86%; line-height: 1; }
+  .appbar .unsaved { flex: none; font-family: var(--mono); font-size: 12px; color: var(--act); text-decoration: none; padding: 14px 0 14px var(--sp3); }
+  .stage, .read { padding-left: var(--gutL); padding-right: var(--gutR); }
+  .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--bone); border-top: 2px solid var(--ink);
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+  .tabs a { display: flex; align-items: center; justify-content: center; gap: 3px; height: 52px; color: var(--ink); text-decoration: none; font-family: var(--display); font-size: 16px; font-stretch: 86%; font-weight: 400; }
+  .tabs a[aria-current="page"] { background: var(--ink); color: var(--bone); font-weight: 650; }
+  .tabs .badge { font-family: var(--mono); font-size: 10px; line-height: 15px; padding: 0 4px; background: var(--act); color: var(--bone); font-weight: 500; }
+  .tabs a[aria-current="page"] .badge { background: var(--bone); color: var(--ink); }
+  .dock { bottom: var(--tabh); }
+  body.dock-away .dock { transform: translateY(calc(100% + var(--tabh))); }
+  body[data-embed] .app { height: 100dvh; padding-bottom: var(--tabh); }
+  .toast { bottom: calc(var(--tabh) + 84px); max-width: calc(100vw - 32px); }
+  /* controls a thumb can hit; iOS zooms into inputs under 16 px */
+  .start, .quiet { min-height: 44px; }
+  input, select, textarea { font-size: max(16px, 1em); }
+  /* a dock menu opens as a sheet above the tab bar */
+  .menu { position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: var(--tabh) !important; min-width: 0; max-height: 60dvh; overflow-y: auto; border-width: 2px 0 0; z-index: 40; }
+  .menu button { padding: 12px var(--gutL); font-size: 18px; }
+  .reel-box { width: min(100%, calc((100dvh - 300px) * .5625)); }
+  .more-l { margin: 0 calc(-1 * var(--gutL)); }
+  /* the app bar's ‹ replaces each page's own way back */
+  .crumb, .ptop .back { display: none; }
+}
+/* touch screens: no keyboard hints */
+@media (hover: none) and (pointer: coarse) { .nav .k, .kc { display: none; } }

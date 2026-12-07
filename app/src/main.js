@@ -14,8 +14,14 @@ import { EMBEDS, showEmbed } from './embed.js';
 import { inWalk, learnActions, learnKey, renderLearn } from './learn.js';
 import { leaveLecture, lectureActions, lectureKey, renderLecture } from './lecture.js';
 import { leaveReel, reelActions, reelKey, renderReel } from './reel.js';
+import { renderMore } from './more.js';
 
-const A = { ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions, ...resolveActions, ...learnActions, ...lectureActions, ...reelActions };
+// The app bar's ‹ goes up one level (session and chunk → practice, a lecture or reel → its list), not back in history.
+function up() {
+  const p = location.hash.replace(/^#\/?/, '').split('/');
+  return ui.page === 'lectures' && p[2] ? `lectures/${p[1]}` : ['lectures', 'learn'].includes(ui.page) ? ui.page : 'practise';
+}
+const A = { back: () => go(up()), ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions, ...resolveActions, ...learnActions, ...lectureActions, ...reelActions };
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
@@ -42,7 +48,7 @@ function route() {
   closeMenu(); stopTimer(); leaveLecture(); leaveReel();
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   const r = ALIAS[parts[0]] ?? parts[0];
-  const known = [...PAGES, 'session', 'chunk', 'lexicon', 'files', 'resolve', 'learn', 'lectures'];
+  const known = [...PAGES, 'session', 'chunk', 'lexicon', 'files', 'resolve', 'learn', 'lectures', 'more'];
   ui.page = known.includes(r) ? r : 'practise';
   ui.hover = null;
   document.body.dataset.page = ui.page;
@@ -57,7 +63,7 @@ function route() {
     if (ui.page === 'lectures') { renderLecture(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'learn') { renderLearn(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
-    ({ practise: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve }[ui.page])();
+    ({ practise: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve, more: renderMore }[ui.page])();
   };
   // Swap the page. Behind the View Transitions API this cross-fades + slides; a missing API or reduced-motion
   // falls straight through to the plain render so navigation is never blocked or queued behind an animation.

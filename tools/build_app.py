@@ -7,7 +7,7 @@ import csv, json, re, pathlib, sys
 
 APP = pathlib.Path(__file__).resolve().parent.parent / "app"
 SRC = APP / "src"
-ORDER = ["gen", "slips", "model", "store", "detect", "plan", "core", "session", "home", "stats", "log", "lexicon", "chunk", "resolve", "learn", "lecture", "reel", "embed", "main"]
+ORDER = ["gen", "slips", "model", "store", "detect", "plan", "core", "session", "home", "stats", "log", "lexicon", "chunk", "resolve", "learn", "lecture", "reel", "embed", "more", "main"]
 PACKS = ["cm2041.json", "cm2041-pastpapers.json", "cm2041-notes.json", "cm2031.json", "cm2031-pastpapers.json"]
 
 EXPORTS = {}  # module -> names it exports, filled in ORDER so each import can be checked against what came before
@@ -127,6 +127,8 @@ pdfw = (APP / "vendor" / "pdfjs" / "pdf.worker.min.js").read_text().replace("</s
 reel_frame = re.sub(r'<link[^>]+rel="stylesheet"[^>]*>', embed_link, (ROOT / "tools" / "reel" / "reel.html").read_text())
 reel_frame = re.sub(r'<link[^>]+rel="preconnect"[^>]*>\s*', "", reel_frame) if not missed else reel_frame
 html = html.replace("<script>/*KATEX*/</script>", "<script>/*KATEX*/</script>\n<script>/*PDFJS*/</script>\n<script type=\"text/plain\" id=\"pdfjs-worker\">/*PDFJSW*/</script>\n<script type=\"text/plain\" id=\"reel-frame\">/*REELFRAME*/</script>")
+icon = "data:image/png;base64," + base64.b64encode((APP / "icon-180.png").read_bytes()).decode()  # tools/make_icon.py
+html = html.replace("/*ICON*/", icon)
 html = html.replace("/*CSS*/", katex_css + "\n" + (SRC / "app.css").read_text()).replace("/*KATEX*/", katex_js).replace("/*PDFJSW*/", pdfw).replace("/*PDFJS*/", pdfjs).replace("/*REELFRAME*/", reel_frame.replace("</script", "<\\/script")).replace("/*JS*/", js)
 (APP / "index.html").write_text(html)
 print(f"wrote {APP / 'index.html'} ({len(html) // 1024} KB)")

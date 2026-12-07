@@ -9,6 +9,12 @@ The app follows the round 7 shell (`app/prototypes/round7/`, `reports/design-rou
 - The nav is a sentence of words with their key numbers. Each page's dock is a sentence whose underlined words open menus; the single vermilion button is the next action.
 - One frame on every page: top line, stage, readout column (right), dock (bottom). On phones they stack and the dock sticks to the bottom.
 
+## Phones (≤ 760 px)
+- An app shell in the same language, not a second design: a one-line app bar (‹ on sub-pages, which goes up a level, not back in history; the page's name in the display face; unsaved work in vermilion mono) and a tab bar of five words at the bottom: practice · atlas · forms · stats · more. The current tab is inverted (inversion = selected); badges are mono on vermilion. More (`#/more`, `more.js`) lists log, lectures, learn, lexicon, resolve and files as large rows, with saving in its dock.
+- The page's dock sits just above the tab bar and slides behind it while you scroll down. A dock menu opens as a sheet above the tab bar. The readout column stacks under the stage.
+- Safe areas (notch, home indicator) pad the bars; controls are at least 44 px; inputs are 16 px or more (iOS zooms smaller ones); keyboard hints are hidden on touch screens. Each page's own way back (crumbs, "← practice") is hidden: the app bar's ‹ replaces it.
+- Home screen: `apple-mobile-web-app-*` tags and `app/icon-180.png` (`tools/make_icon.py`), inlined by the build.
+
 ## Rules
 - Vermilion means "act here": the primary button, the scheduler's ▸, the top fix. Never decoration.
 - On a task page, the task is the largest thing. Help sits in the readout column.

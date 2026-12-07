@@ -15,6 +15,7 @@ export const top = $('top');
 export const stage = $('stage');
 export const read = $('read');
 export const dock = $('dock');
+export const tabs = $('tabs');
 // Loaded content, replaced by loadContent (pages read app.content, never a copy).
 export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {}, schemes: {}, issues: [] }, lexById: new Map(), mechById: new Map(), allItems: [] };
 export const ui = { page: 'practise', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null, lexOpen: null };
@@ -241,12 +242,22 @@ export const when = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric
 export const PAGES = ['practise', 'atlas', 'forms', 'stats', 'log'];
 // Page names are nouns (British spelling: practice, noun; practise, verb). The route keeps its old id.
 const LABEL = { practise: 'practice' };
+// Phones get an app shell (CSS below 760 px): a one-line app bar (back on sub-pages, the page's name, unsaved work)
+// and a tab bar of words at the bottom; everything not in a tab lives on the More page.
+const TAB = ['practise', 'atlas', 'forms', 'stats', 'more'];
+const MORE = ['log', 'lectures', 'learn', 'lexicon', 'resolve', 'files'];
+const TITLE = { practise: 'practice', session: 'practice', chunk: 'chunk', more: 'more' };
+const subpage = () => { const p = location.hash.replace(/^#\/?/, '').split('/'); return ['session', 'chunk'].includes(ui.page) || (['lectures', 'learn'].includes(ui.page) && !!p[1]); };
 export function nav() {
   const cur = { session: 'practise', chunk: 'practise' }[ui.page] || ui.page;
+  const tabOf = TAB.includes(cur) ? cur : MORE.includes(cur) ? 'more' : 'practise';
   const n = findings().flags.length, un = store.unsaved(), ud = store.unsavedDecisions();
   const open = app.content.issues.filter(i => issueState(i, store.progress.decisions) === 'open').length;
   top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a><p class="nav" role="navigation" aria-label="Pages">${PAGES.map((p, i) => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>${LABEL[p] || p}${p === 'stats' && n ? `<span class="badge" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
+    <span class="appbar">${subpage() ? '<button type="button" class="back" data-a="back" aria-label="Back">‹</button>' : '<a class="mark sm-mark" href="#/practise" aria-label="Y2S2 home">Y2S2</a>'}<span class="ttl">${esc(TITLE[ui.page] || ui.page)}</span>${store.writeFailed ? '<a class="unsaved" href="#/files">save now</a>' : un + ud > 0 ? `<a class="unsaved" href="#/files" aria-label="${plural(un + ud, 'change')} not saved to a file">${un + ud} unsaved</a>` : ''}</span>
     <span class="right">${store.writeFailed ? '<a class="unsaved" href="#/files"><b>this browser stopped storing progress: save to a file now</b></a>' : un > 0 || ud > 0 ? `<a class="unsaved" href="#/files">${[un && plural(un, 'attempt'), ud && plural(ud, 'decision')].filter(Boolean).join(' and ')} not saved to a file</a>` : ''}${app.content.issues.length ? `<a href="#/resolve"${cur === 'resolve' ? ' aria-current="page"' : ''}>resolve${open ? `<span class="badge" title="${plural(open, 'open problem')}">${open}</span>` : ''}</a>` : ''}<a href="#/lectures"${cur === 'lectures' ? ' aria-current="page"' : ''}>lectures</a><a href="#/learn"${cur === 'learn' ? ' aria-current="page"' : ''}>learn</a><a href="#/lexicon"${cur === 'lexicon' ? ' aria-current="page"' : ''}>lexicon</a><a href="#/files"${cur === 'files' ? ' aria-current="page"' : ''}>files</a></span>`;
+  const badge = t => t === 'stats' ? n : t === 'more' ? open + (un + ud > 0 ? 1 : 0) : 0;
+  tabs.innerHTML = TAB.map(t => `<a href="#/${t}"${tabOf === t ? ' aria-current="page"' : ''}>${t === 'practise' ? 'practice' : t}${badge(t) ? `<span class="badge">${t === 'more' && open === 0 ? '!' : badge(t)}</span>` : ''}</a>`).join('');
 }
 export const noContent = () => {
   stage.innerHTML = '<div class="pg"><h1>No content loaded</h1><p class="lede">Load a content pack on the Files page.</p></div>';

@@ -61,8 +61,12 @@ function seeded(NOW = Date.now()) {
   };
   const stored = p => p.evaluate(() => JSON.parse(localStorage.getItem('y2s2.progress.v1') || '{"attempts":[]}').attempts);
 
-  // A new user: every page renders; one practice attempt and one naming round get logged.
+  // Wide screens keep the sentence nav; the phone tab bar stays hidden.
   let p = await open(1440, 900);
+  check(!(await p.isVisible('#tabs')) && !(await p.isVisible('.appbar')), 'desktop: the phone tab bar or app bar shows');
+  await p.context().close();
+  // A new user: every page renders; one practice attempt and one naming round get logged.
+  p = await open(1440, 900);
   check(await p.evaluate(async () => (await document.fonts.load('700 20px Anybody')).length > 0 && (await document.fonts.load('16px KaTeX_Main')).length > 0), 'fonts not embedded');
   for (const r of ['practise', 'stats', 'log', 'files', 'lexicon', 'chunk/CM2031/I1']) {
     await visit(p, r); await shot(p, `new-${r.replace(/\//g, '-')}`); await noOverflow(p, r);
@@ -187,6 +191,20 @@ function seeded(NOW = Date.now()) {
         }
       }
       await shot(p, 'phone-forms');
+      // the phone shell: five tabs, the current one marked; More lists the rest; ‹ goes up from a sub-page
+      await visit(p, 'more');
+      check(await p.isVisible('#tabs') && (await p.$$('#tabs a')).length === 5, 'phone: no tab bar of five');
+      check((await p.textContent('#tabs a[aria-current="page"]'))?.startsWith('more'), 'phone: More is not the current tab');
+      check((await p.$$('.more-l a')).length === 6, 'phone: More does not list six pages');
+      check(await p.evaluate(() => { const t = document.getElementById('tabs').getBoundingClientRect(); return Math.abs(t.bottom - innerHeight) < 1; }), 'phone: the tab bar is not at the bottom');
+      await p.click('.more-l a[href="#/lexicon"]'); await p.waitForTimeout(300);
+      check(/lexicon/.test(await p.textContent('.appbar .ttl')), 'phone: the app bar does not name the page');
+      await visit(p, `lectures/${lec.id}/reel`);
+      await p.click('.appbar .back'); await p.waitForTimeout(400);
+      check(await p.evaluate(() => location.hash) === `#/lectures/${lec.id}`, 'phone: ‹ on the reel did not go up to its lecture');
+      await p.click('#tabs a[href="#/practise"]'); await p.waitForTimeout(300);
+      check(await p.evaluate(() => location.hash) === '#/practise', 'phone: the practice tab did not navigate');
+      await shot(p, 'phone-shell');
     }
     await p.context().close();
   }
