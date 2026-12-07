@@ -7,7 +7,7 @@ import csv, json, re, pathlib, sys
 
 APP = pathlib.Path(__file__).resolve().parent.parent / "app"
 SRC = APP / "src"
-ORDER = ["gen", "slips", "model", "store", "detect", "plan", "core", "session", "home", "stats", "log", "lexicon", "chunk", "resolve", "learn", "lecture", "embed", "main"]
+ORDER = ["gen", "slips", "model", "store", "detect", "plan", "core", "session", "home", "stats", "log", "lexicon", "chunk", "resolve", "learn", "lecture", "reel", "embed", "main"]
 PACKS = ["cm2041.json", "cm2041-pastpapers.json", "cm2041-notes.json", "cm2031.json", "cm2031-pastpapers.json"]
 
 EXPORTS = {}  # module -> names it exports, filled in ORDER so each import can be checked against what came before
@@ -107,14 +107,23 @@ js += "window.__Y2S2_PACKS__ = " + json.dumps(packs, ensure_ascii=False).replace
 js += "window.__Y2S2_CALENDAR__ = " + json.dumps(calendar, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 lectures = json.loads((APP / "content" / "lectures.json").read_text())
 js += "window.__Y2S2_LECTURES__ = " + json.dumps(lectures, ensure_ascii=False).replace("</", "<\\/") + ";\n"
+# Reels (tools/reel/make_reel.py --app): the timeline, with the narration inlined as a data URL so it plays offline.
+import base64  # noqa: E402
+reels = json.loads((APP / "content" / "reels.json").read_text()) if (APP / "content" / "reels.json").exists() else {"reels": []}
+for r in reels["reels"]:
+    r["audioData"] = "data:audio/mpeg;base64," + base64.b64encode((APP / "content" / r["audio"]).read_bytes()).decode()
+js += "window.__Y2S2_REELS__ = " + json.dumps(reels, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 js += "window.__Y2S2_VIEWS__ = " + json.dumps(views, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 js += "const __m = {};\n" + "".join(wrap(n, (SRC / f"{n}.js").read_text()) for n in ORDER) + "})();\n"
 # pdf.js (Apache-2.0, app/vendor/pdfjs) renders the lecture slides from the original PDFs. The worker goes in as
 # text and becomes a Blob URL at run time, so it works from file:// too.
 pdfjs = (APP / "vendor" / "pdfjs" / "pdf.min.js").read_text().replace("</script", "<\\/script")
 pdfw = (APP / "vendor" / "pdfjs" / "pdf.worker.min.js").read_text().replace("</script", "<\\/script")
-html = html.replace("<script>/*KATEX*/</script>", "<script>/*KATEX*/</script>\n<script>/*PDFJS*/</script>\n<script type=\"text/plain\" id=\"pdfjs-worker\">/*PDFJSW*/</script>")
-html = html.replace("/*CSS*/", katex_css + "\n" + (SRC / "app.css").read_text()).replace("/*KATEX*/", katex_js).replace("/*PDFJSW*/", pdfw).replace("/*PDFJS*/", pdfjs).replace("/*JS*/", js)
+# The reel frame (tools/reel/reel.html) with its fonts inlined the same way, so the player works offline.
+reel_frame = re.sub(r'<link[^>]+rel="stylesheet"[^>]*>', embed_link, (ROOT / "tools" / "reel" / "reel.html").read_text())
+reel_frame = re.sub(r'<link[^>]+rel="preconnect"[^>]*>\s*', "", reel_frame) if not missed else reel_frame
+html = html.replace("<script>/*KATEX*/</script>", "<script>/*KATEX*/</script>\n<script>/*PDFJS*/</script>\n<script type=\"text/plain\" id=\"pdfjs-worker\">/*PDFJSW*/</script>\n<script type=\"text/plain\" id=\"reel-frame\">/*REELFRAME*/</script>")
+html = html.replace("/*CSS*/", katex_css + "\n" + (SRC / "app.css").read_text()).replace("/*KATEX*/", katex_js).replace("/*PDFJSW*/", pdfw).replace("/*PDFJS*/", pdfjs).replace("/*REELFRAME*/", reel_frame.replace("</script", "<\\/script")).replace("/*JS*/", js)
 (APP / "index.html").write_text(html)
 print(f"wrote {APP / 'index.html'} ({len(html) // 1024} KB)")
 for m in missed:

@@ -11,7 +11,7 @@ import { app, dock, esc, mechHTML, plural, read, stage, ui } from './core.js';
 /* ---------------------------------- data ---------------------------------- */
 
 let LECS = null;
-async function lectures() {
+export async function lectures() {
   if (LECS) return LECS;
   LECS = globalThis.__Y2S2_LECTURES__?.lectures;
   if (!LECS) {
@@ -20,6 +20,7 @@ async function lectures() {
   return LECS;
 }
 const points = L => L.sections.flatMap(s => s.points);
+const hasReel = id => (globalThis.__Y2S2_REELS__?.reels || []).some(r => r.lecture === id);
 const heard = () => new Set(store.prefs.lecHeard || []);
 const markHeard = (L, pt) => { const h = heard(); h.add(`${L.id}/${pt.id}`); store.setPref('lecHeard', [...h]); };
 const prefs = () => ({ rate: 1, voice: true, on: true, ...(store.prefs.lecture || {}) });
@@ -56,7 +57,7 @@ async function openPdf(L, bytes) {
   if (doc.numPages !== L.pages) throw new Error(`that file has ${doc.numPages} pages; ${L.source} has ${L.pages}`);
   return doc;
 }
-async function loadPdf(L) {
+export async function loadPdf(L) {
   const P = PDF[L.source] ||= { state: 'loading', pages: new Map(), waits: new Map() };
   if (P.state === 'ready' || P.busy) return P;
   P.busy = true; P.state = 'loading'; paintStatus(L);
@@ -87,7 +88,7 @@ async function usePickedFile(L, file) {
   paintStatus(L); paintPages(L);
 }
 // The page as an image URL, rendered once at about 1100 px wide (sharp in the lightbox too).
-function pageURL(L, n) {
+export function pageURL(L, n) {
   const P = PDF[L.source];
   if (!P || P.state !== 'ready') return Promise.resolve(null);
   if (P.pages.has(n)) return Promise.resolve(P.pages.get(n));
@@ -146,7 +147,7 @@ function renderIndex(list) {
   document.body.dataset.read = '';
   stage.innerHTML = `<div class="pg wide"><h1>Lectures</h1>
     <p class="lede">Claude's summary of each lecture, in slide order, beside the slides themselves. Each point plays as a spoken explanation with a visual, cites its pages, and opens them so you can check.</p>
-    <ol class="tbl lec-l">${list.map(L => { const n = points(L).length, h = points(L).filter(p => heard().has(`${L.id}/${p.id}`)).length; return `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${h ? `${h} of ${plural(n, 'point')} heard` : plural(n, 'point')}</span></li>`; }).join('')}</ol></div>`;
+    <ol class="tbl lec-l">${list.map(L => { const n = points(L).length, h = points(L).filter(p => heard().has(`${L.id}/${p.id}`)).length; return `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${h ? `${h} of ${plural(n, 'point')} heard` : plural(n, 'point')}</span>${hasReel(L.id) ? `<a class="sm" href="#/lectures/${esc(L.id)}/reel">2-minute reel</a>` : ''}</li>`; }).join('')}</ol></div>`;
   read.innerHTML = `<h2>How this works</h2><p class="sm">The summary is Claude's, written from the slides and labelled where it goes beyond them. The slides are rendered from the lecturer's PDF on the Sources branch, so nothing in them is retyped.</p>
     <p class="sm">The voice is your browser's built-in speech; its quality depends on the browser and system (Edge and Safari have the most natural voices). With the voice off, the captions advance on their own.</p>`;
   dock.innerHTML = list[0] ? `<div class="ticket"><p class="sent">${esc(list[0].lecturer)}: ${esc(list[0].title)}.</p><a class="start" href="#/lectures/${esc(list[0].id)}"><span class="tri"></span>Open</a></div>` : '';
@@ -183,7 +184,7 @@ function paint(L) {
   document.body.classList.add('lec-on');
   let n = 0;
   stage.innerHTML = `<div class="pg wide lec"><p class="crumb"><a href="#/lectures">lectures</a></p><h1>${esc(L.lecturer)}: ${esc(L.title)}</h1>
-    <p class="lede">${esc(L.note)}</p>
+    <p class="lede">${esc(L.note)}${hasReel(L.id) ? ` <a href="#/lectures/${esc(L.id)}/reel">Watch the two-minute reel first</a>, with prediction stops.` : ''}</p>
     ${L.sections.map(s => `<section class="lsec"><h2 class="h2">${esc(s.title)}</h2>${s.points.map(pt => pointHTML(L, pt, ++n)).join('')}</section>`).join('')}
     <p class="sm lec-end">End of ${esc(L.source)}. ${plural(points(L).length, 'point')}, ${L.pages} slides.</p></div>`;
   read.innerHTML = `<div class="rail"><div id="lec-pdf"></div><ol class="rail-l">${Array.from({ length: L.pages }, (_, i) => i + 1).map(p => `<li><figure class="rp pgimg" id="rp-${p}" data-a="lec-open" data-p="${p}" tabindex="0" role="button" aria-label="Open page ${p}"><img data-lp="${p}" alt="Slide ${p}"><figcaption>${p}</figcaption></figure></li>`).join('')}</ol></div>`;

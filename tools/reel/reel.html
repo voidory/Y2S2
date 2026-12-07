@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Reel frame</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Inter:wght@400;500;600&display=block">
 <style>
   /* A 1080 × 1920 frame, drawn by render(t). Claude-like palette: warm cream, near-black ink, clay accent. */
   :root { --cream: #F0EEE6; --paper: #FAF9F5; --ink: #141413; --clay: #D97757; --mute: #87867F; --faint: #BDBAAF; --line: #DEDAD0; }
@@ -81,6 +81,7 @@ function slideLayer(R, sh, prev, t) {
   if (prev && prev.page === sh.page) { const a = place(pg, prev.zoom || [0, 0, 1, 1]); f = { s: Math.exp(lerp(Math.log(a.s), Math.log(to.s), k)), x: lerp(a.x, to.x, k), y: lerp(a.y, to.y, k) }; }
   const drift = 1 + 0.025 * clamp((t - sh.start) / Math.max(1, sh.end - sh.start));
   const s = f.s * drift, x = 500 - (500 - f.x) * drift, y = 500 - (500 - f.y) * drift;
+  if (!pg.src) return `<div class="layer mech"><div class="src">Slide ${sh.page}: the PDF is not loaded yet.</div></div>`;
   let html = `<img class="pg" src="${pg.src}" style="width:${pg.w}px;height:${pg.h}px;transform:translate(${x}px,${y}px) scale(${s})">`;
   const his = sh.hi || [];
   if (his.length) {
@@ -140,7 +141,7 @@ function render(t) {
   const pages = [...new Set(B.shots.filter(s => s.page).map(s => s.page))];
   const mech = B.shots.find(s => s.mech);
   $('cite').style.opacity = fade;
-  $('cite').innerHTML = (pages.length ? `<span class="chip">Topic 5 slides · p${pages.join(', p')}</span>` : '') + (mech ? `<span class="chip">mechanism: ${R.mechs[mech.mech].source}</span>` : '') + (B.flag ? `<span class="flag">${B.flag}</span>` : '');
+  $('cite').innerHTML = (pages.length ? `<span class="chip">${R.slides || 'slides'} · p${pages.join(', p')}</span>` : '') + (mech ? `<span class="chip">mechanism: ${R.mechs[mech.mech].source}</span>` : '') + (B.flag ? `<span class="flag">${B.flag}</span>` : '');
   // caption: the current line, each word lit at the time the voice says it (word timings from the TTS)
   let li = B.lines.findIndex(l => t < l.end + 0.2);
   if (li < 0) li = B.lines.length - 1;
@@ -149,5 +150,12 @@ function render(t) {
   $('cap').innerHTML = L.words.map(w => `<span class="w ${t >= w.e ? 's' : t >= w.s ? 'c' : ''}">${w.t}</span>`).join(' ');
 }
 window.render = render;
+// In the app (app/src/reel.js) the frame sits in an iframe: the reel arrives once, then a time per animation frame.
+window.addEventListener('message', e => {
+  const d = e.data || {};
+  if (d.reel) { window.REEL = d.reel; built = false; lastBeat = -1; }
+  if (d.page) { window.REEL.pages[d.page.n] = { ...window.REEL.pages[d.page.n], ...d.page }; }
+  if (typeof d.t === 'number' && window.REEL) render(d.t);
+});
 </script>
 </body></html>

@@ -1,0 +1,211 @@
+// Reels: the two-minute glimpse of a lecture (tools/reel) played live in the app, with prediction stops.
+// The same frame as the MP4 (tools/reel/reel.html, in an iframe) is drawn from the reel's timeline at the audio's
+// current time, so the picture and the word-timed captions follow the narration (Kokoro voice, app/content/reels/).
+// The slides come from the lecturer's PDF through the lecture page's loader; no slide image is in the build.
+// Before some beats the reel stops and asks you to predict what it is about to say (Claude's question, answered by a
+// slide); then it plays the beat as the answer. Picks are kept in prefs (`reelStops`), not logged as attempts.
+
+import { store } from './store.js';
+import { app, dock, esc, read, stage } from './core.js';
+import { lectures, loadPdf, pageURL } from './lecture.js';
+
+let REELS = null;
+async function reels() {
+  if (REELS) return REELS;
+  REELS = globalThis.__Y2S2_REELS__?.reels;
+  if (!REELS) {
+    try { const r = await fetch('../content/reels.json'); REELS = r.ok ? (await r.json()).reels : []; } catch { REELS = []; }
+  }
+  return REELS;
+}
+export const reelFor = id => (globalThis.__Y2S2_REELS__?.reels || REELS || []).find(r => r.lecture === id);
+async function frameHTML() {
+  const el = document.getElementById('reel-frame');
+  if (el) return el.textContent.replace(/<\\\/script/g, '</script');  // the build escapes it inside its <script>
+  try { const r = await fetch('../../tools/reel/reel.html'); return r.ok ? r.text() : ''; } catch { return ''; }
+}
+
+const picks = () => store.prefs.reelStops || {};
+const prefs = () => ({ rate: 1, stops: true, ...(store.prefs.reel || {}) });
+const setPrefs = patch => store.setPref('reel', { ...prefs(), ...patch });
+const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
+let cur = null;  // { R, L, audio, fr, raf, ask, done:Set, ended }
+
+export function renderReel(id) {
+  leaveReel();
+  Promise.all([reels(), lectures(), frameHTML()]).then(([list, lecs, html]) => {
+    const R = list.find(r => r.lecture === id), L = lecs.find(x => x.id === id);
+    if (!R || !L || !html) {
+      stage.innerHTML = `<div class="pg"><h1>No reel</h1><p class="lede">${!html ? 'This build has no reel frame.' : `No reel for ${esc(id)}.`} <a href="#/lectures">All lectures</a></p></div>`;
+      read.innerHTML = ''; dock.innerHTML = ''; return;
+    }
+    paint(R, L, html);
+  });
+}
+
+function paint(R, L, html) {
+  document.body.dataset.read = '';
+  document.body.classList.add('reel-on');
+  stage.innerHTML = `<div class="pg wide reel"><p class="crumb"><a href="#/lectures">lectures</a> · <a href="#/lectures/${esc(L.id)}">${esc(L.lecturer)}: ${esc(L.title)}</a></p>
+    <div class="reel-box" id="reel-box"><iframe class="reel-fr" id="reel-fr" title="${esc(R.title)}" tabindex="-1"></iframe><div class="reel-q" id="reel-q" hidden></div>
+      <button type="button" class="reel-hit" data-a="reel-toggle" aria-label="Play or pause"></button></div></div>`;
+  const audio = new Audio(R.audioData || `../content/${R.audio}`);
+  audio.preload = 'auto';
+  audio.playbackRate = prefs().rate;
+  cur = { R, L, audio, fr: document.getElementById('reel-fr'), raf: 0, ask: null, done: new Set(), ended: false, last: 0 };
+  audio.addEventListener('ended', () => { cur.ended = true; paintRead(); paintDock(); });
+  audio.addEventListener('play', paintDock); audio.addEventListener('pause', paintDock);
+  cur.fr.addEventListener('load', () => {
+    send({ reel: { ...R, audioData: undefined, pages: Object.fromEntries(Object.entries(R.pages).map(([n, p]) => [n, { w: 1100, h: Math.round(1100 * p.aspect) }])) } });
+    send({ t: 0 });
+    fit();
+    loadPdf(L).then(() => Object.keys(R.pages).forEach(n => pageURL(L, +n).then(u => u && dataURL(u).then(src => { send({ page: { n, src } }); cur.sent = -1; }))));
+  });
+  cur.fr.srcdoc = html;
+  window.addEventListener('resize', fit);
+  paintRead(); paintDock();
+  loop();
+}
+// The frame is 1080 × 1920; scale it to the box.
+function fit() {
+  const box = document.getElementById('reel-box');
+  if (!box || !cur) return;
+  cur.fr.style.transform = `scale(${box.clientWidth / 1080})`;
+}
+const send = m => { try { cur?.fr.contentWindow?.postMessage(m, '*'); } catch { /* frame gone */ } };
+// The page images are blob URLs of this document; the frame gets data URLs, which work in any origin (file:// too).
+function dataURL(u) {
+  return fetch(u).then(r => r.blob()).then(b => new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }));
+}
+
+/* ------------------------------ clock and stops ----------------------------- */
+function loop() {
+  cancelAnimationFrame(cur?.raf);
+  const tick = () => {
+    if (!cur) return;
+    const t = cur.audio.currentTime;
+    const st = !cur.ask && !cur.audio.paused && prefs().stops ? dueStop(cur.last, t) : null;
+    if (st) {
+      cur.audio.pause();
+      cur.audio.currentTime = Math.max(0, cur.R.beats[st.before].start - 0.02);
+      ask(st);
+    }
+    if (cur.audio.currentTime !== cur.sent) { cur.sent = cur.audio.currentTime; send({ t: cur.sent }); }
+    cur.last = cur.audio.currentTime;
+    const el = document.getElementById('reel-time');
+    if (el) el.textContent = `${mmss(cur.audio.currentTime)} / ${mmss(cur.R.duration)}`;
+    cur.raf = requestAnimationFrame(tick);
+  };
+  cur.raf = requestAnimationFrame(tick);
+}
+// A stop is due when playback crosses the start of its beat, unless it was answered in this viewing.
+function dueStop(from, to) {
+  return cur.R.stops.find(s => !cur.done.has(s.id) && from < cur.R.beats[s.before].start && to >= cur.R.beats[s.before].start - 0.05);
+}
+function ask(st) {
+  cur.ask = { st, picked: null };
+  const q = document.getElementById('reel-q');
+  q.hidden = false;
+  q.innerHTML = `<p class="reel-k">Predict, then hear it</p><p class="reel-qq">${esc(st.q)}</p>
+    <div class="reel-o">${st.options.map((o, i) => `<button type="button" data-a="reel-pick" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+    <p class="sm">Claude's question; the answer is on slide p${st.slides.join(', p')}. <button type="button" class="link" data-a="reel-pick" data-i="-1">I don't know</button></p>`;
+  q.querySelector('button')?.focus();
+  paintDock();
+}
+function answer(i) {
+  const a = cur?.ask;
+  if (!a || a.picked != null) return;
+  const st = a.st, ok = i === st.answer;
+  a.picked = i;
+  const all = picks(), prev = all[`${cur.R.id}/${st.id}`];
+  store.setPref('reelStops', { ...all, [`${cur.R.id}/${st.id}`]: { picked: i, ok, at: new Date().toISOString(), tries: (prev?.tries || 0) + 1 } });
+  const q = document.getElementById('reel-q');
+  q.querySelectorAll('[data-a="reel-pick"]').forEach(b => { const k = +b.dataset.i; b.disabled = true; b.classList.toggle('right', k === st.answer); b.classList.toggle('wrong', k === i && !ok); });
+  q.querySelector('.sm').outerHTML = `<p class="reel-why"><b>${ok ? 'Right.' : i < 0 ? 'The answer:' : 'Not quite.'}</b> ${esc(st.why)}</p>
+    <p class="reel-a"><button type="button" class="start" data-a="reel-go"><span class="tri"></span>Hear the beat</button>
+    <button type="button" class="link" data-a="reel-slide" data-p="${st.slides[0]}">see slide p${st.slides[0]}</button></p><div class="reel-sl" id="reel-sl"></div>`;
+  q.querySelector('[data-a="reel-go"]').focus();
+  paintRead();
+}
+function resume() {
+  if (!cur?.ask) return;
+  cur.done.add(cur.ask.st.id);
+  cur.ask = null;
+  document.getElementById('reel-q').hidden = true;
+  cur.audio.play();
+}
+function seekBeat(d) {
+  if (!cur) return;
+  const t = cur.audio.currentTime, B = cur.R.beats;
+  let b = B.findIndex(x => t < x.end); if (b < 0) b = B.length - 1;
+  const to = d < 0 && t - B[b].start > 1.5 ? b : Math.max(0, Math.min(B.length - 1, b + d));
+  if (cur.ask) { cur.ask = null; document.getElementById('reel-q').hidden = true; }
+  // Jumping onto a beat that has a stop asks it again (unless answered this viewing): cur.last sits just before it.
+  cur.audio.currentTime = B[to].start; cur.last = B[to].start - 0.1; cur.ended = false;
+  paintDock();
+}
+
+/* ---------------------------------- panels --------------------------------- */
+function paintRead() {
+  if (!cur) return;
+  const { R, L } = cur, P = picks();
+  const rows = R.stops.map(s => {
+    const p = P[`${R.id}/${s.id}`];
+    const lex = (s.lex || []).map(e => { const x = app.lexById?.get(e); return x ? `<a href="#/lexicon" data-a="lex-show" data-entry="${esc(e)}">${x.nameHTML || esc(x.name)}</a>` : ''; }).filter(Boolean).join(', ');
+    return `<li><span class="reel-st ${p ? (p.ok ? 'ok' : 'no') : ''}">${p ? (p.ok ? 'right' : p.picked < 0 ? 'skipped' : 'missed') : 'not yet'}</span> ${esc(s.q)}${lex ? `<br><span class="sm">drill: ${lex}</span>` : ''}</li>`;
+  }).join('');
+  const n = R.stops.filter(s => P[`${R.id}/${s.id}`]?.ok).length;
+  read.innerHTML = `<h2>${esc(R.title)}</h2>
+    <p class="sm">A glimpse of ${esc(L.lecturer)}: ${esc(L.title)}, in ${mmss(R.duration)}: the beats the open papers reward most, each citing its slide. Narration and questions are Claude's, from the slides; the voice is Kokoro, generated once. The full summary is on the <a href="#/lectures/${esc(L.id)}">lecture page</a>.</p>
+    <h2>Prediction stops</h2><p class="sm">${prefs().stops ? `Before ${R.stops.length} of the beats the reel stops and asks what comes next. Your last pick on each is kept (not counted as practice).` : 'Off: the reel plays straight through, like the video.'}</p>
+    <ol class="reel-l">${rows}</ol>${cur.ended || Object.keys(P).some(k => k.startsWith(`${R.id}/`)) ? `<p class="sm">${n} of ${R.stops.length} right so far.</p>` : ''}
+    ${cur.ended ? `<h2>Drill next</h2><ul class="reel-l">${R.drills.map(d => `<li>${esc(d)}</li>`).join('')}</ul><p class="sm"><a href="#/lexicon">lexicon</a> · <a href="#/lectures/${esc(L.id)}">lecture page</a></p>` : ''}`;
+}
+const RATES = [0.9, 1, 1.15, 1.3];
+function paintDock() {
+  if (!cur) return;
+  const a = cur.audio, pr = prefs();
+  dock.innerHTML = `<div class="ticket lec-dock"><p class="sent">${cur.ask ? 'Stopped: <b>predict first</b>.' : a.paused ? (a.currentTime > 0.1 && !cur.ended ? 'Paused.' : cur.ended ? 'The end.' : `<b>${esc(cur.R.title)}</b>.`) : 'Playing.'} <span class="sm" id="reel-time">${mmss(a.currentTime)} / ${mmss(cur.R.duration)}</span></p>
+    <span class="lec-ctl"><button type="button" data-a="reel-beat" data-d="-1" aria-label="Previous beat">⏮</button>
+      ${cur.ask ? '' : `<button type="button" class="start" data-a="reel-toggle">${a.paused ? `<span class="tri"></span>${cur.ended ? 'Again' : a.currentTime > 0.1 ? 'Resume' : 'Play'}` : 'pause'}</button>`}
+      <button type="button" data-a="reel-beat" data-d="1" aria-label="Next beat">⏭</button>
+      <button type="button" data-a="reel-rate" title="Speed">${pr.rate}×</button>
+      <button type="button" data-a="reel-stops" aria-pressed="${pr.stops}" title="Stop before some beats and ask what comes next">stops ${pr.stops ? 'on' : 'off'}</button></span></div>`;
+}
+
+export const reelActions = {
+  'reel-toggle': () => {
+    if (!cur || cur.ask) return;
+    if (cur.audio.paused) { if (cur.ended) { cur.audio.currentTime = 0; cur.last = 0; cur.done.clear(); cur.ended = false; } cur.audio.play(); } else cur.audio.pause();
+  },
+  'reel-pick': el => answer(+el.dataset.i),
+  'reel-go': () => resume(),
+  'reel-beat': el => seekBeat(+el.dataset.d),
+  'reel-rate': () => { const r = RATES[(RATES.indexOf(prefs().rate) + 1) % RATES.length]; setPrefs({ rate: r }); if (cur) cur.audio.playbackRate = r; paintDock(); },
+  'reel-stops': () => { setPrefs({ stops: !prefs().stops }); paintDock(); paintRead(); },
+  'reel-slide': el => {
+    const box = document.getElementById('reel-sl'), p = +el.dataset.p;
+    if (!box || !cur) return;
+    box.innerHTML = '<p class="sm">Loading the slide…</p>';
+    loadPdf(cur.L).then(() => pageURL(cur.L, p)).then(u => { box.innerHTML = u ? `<img src="${u}" alt="Slide ${p}">` : '<p class="sm">The PDF is not loaded; open the lecture page to pick your copy.</p>'; });
+  },
+};
+// Space plays or pauses (or, at a stop, goes on once answered); ←/→ jump a beat; 1–4 pick at a stop.
+export function reelKey(e, typing) {
+  if (!cur || typing || !document.body.classList.contains('reel-on')) return false;
+  if (cur.ask) {
+    if (cur.ask.picked == null && /^[1-9]$/.test(e.key) && +e.key <= cur.ask.st.options.length) { answer(+e.key - 1); return true; }
+    if ((e.key === ' ' || e.key === 'Enter') && cur.ask.picked != null) { e.preventDefault(); resume(); return true; }
+    return false;
+  }
+  if (e.key === ' ') { e.preventDefault(); reelActions['reel-toggle'](); return true; }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { seekBeat(e.key === 'ArrowLeft' ? -1 : 1); return true; }
+  return false;
+}
+export function leaveReel() {
+  if (cur) { cancelAnimationFrame(cur.raf); cur.audio.pause(); cur.audio.src = ''; }
+  cur = null;
+  window.removeEventListener('resize', fit);
+  document.body.classList.remove('reel-on');
+}

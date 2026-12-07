@@ -115,6 +115,18 @@ function seeded(NOW = Date.now()) {
   await shot(p, 'new-lecture');
   await p.keyboard.press('Escape');
   check(!(await p.$('#lbox')), 'lecture: Escape did not close the lightbox');
+  // The reel: the frame gets the slides from the PDF, plays, stops before a beat with a question, goes on once answered.
+  await visit(p, `lectures/${lec.id}/reel`); await p.waitForTimeout(4000); await noOverflow(p, 'reel');
+  const fr = await (await p.$('#reel-fr'))?.contentFrame();
+  check(fr && await fr.evaluate(() => Object.values(window.REEL?.pages || {}).some(x => x.src?.startsWith('data:image'))), 'reel: the frame got no slide image');
+  await p.click('[data-a="reel-toggle"].start'); await p.waitForTimeout(800);
+  await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(800);
+  check(await p.isVisible('#reel-q'), 'reel: no prediction stop before beat 3');
+  await p.keyboard.press('1'); await p.waitForTimeout(200);
+  check(await p.$('#reel-q .reel-o .right'), 'reel: answering did not show the right option');
+  await shot(p, 'new-reel');
+  await p.keyboard.press(' '); await p.waitForTimeout(500);
+  check(await p.isHidden('#reel-q'), 'reel: Space did not go on after the stop');
   await p.context().close();
 
   // A seeded history: Stats finds the patterns, dismiss works, a fix starts its session.

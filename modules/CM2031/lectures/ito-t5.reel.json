@@ -1,7 +1,8 @@
 {
   "lecture": "ito-t5",
   "title": "Reduction in two minutes",
-  "note": "A glimpse, not a lesson: the beats the open papers reward most, each citing its slide. Narration is Claude's, from the slides. In a line, {shown|spoken} captions one thing and says another; a shot's \"at\" starts it on that word.",
+  "slides": "Topic 5 slides",
+  "note": "A glimpse, not a lesson: the beats the open papers reward most, each citing its slide. Narration is Claude's, from the slides. In a line, {shown|spoken} captions one thing and says another; a shot's \"at\" starts it on that word. \"stops\" are the app player's prediction stops (Claude's questions; each answer cites its slide).",
   "beats": [
     {
       "kicker": "Topic 5 · Reduction",
@@ -405,6 +406,83 @@
         {
           "card": "drills"
         }
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "dibal",
+      "before": 2,
+      "q": "One reagent on the table only partly reduces an ester, so it can stop at the aldehyde. Which?",
+      "options": [
+        "NaBH₄",
+        "NaBH₃CN",
+        "DIBAL (i-Bu₂AlH)",
+        "LiAlH₄"
+      ],
+      "answer": 2,
+      "why": "The table marks i-Bu₂AlH “partial reduction” for esters. LiAlH₄ goes on to the alcohol; NaBH₄ and NaBH₃CN leave esters alone.",
+      "slides": [
+        8
+      ],
+      "lex": [
+        "dibal"
+      ]
+    },
+    {
+      "id": "chemo",
+      "before": 5,
+      "q": "Methyl 4-formylbenzoate has an aldehyde and an ester. NaBH₄ reduces…",
+      "options": [
+        "only the aldehyde",
+        "only the ester",
+        "both",
+        "neither"
+      ],
+      "answer": 0,
+      "why": "NaBH₄ stops after ketones on the ladder, so the ester survives. LiAlH₄ would reduce both.",
+      "slides": [
+        12
+      ],
+      "lex": [
+        "nabh4"
+      ]
+    },
+    {
+      "id": "alkyne",
+      "before": 8,
+      "q": "Sodium in liquid ammonia on an internal alkyne gives…",
+      "options": [
+        "the Z (cis) alkene",
+        "the E (trans) alkene",
+        "the alkane",
+        "no reaction"
+      ],
+      "answer": 1,
+      "why": "Electron, proton, electron, proton: the vinyl radical takes the less crowded trans shape, so the E alkene, the opposite of Lindlar.",
+      "slides": [
+        37
+      ],
+      "lex": [
+        "dissolving-metal-alkyne"
+      ]
+    },
+    {
+      "id": "birch",
+      "before": 9,
+      "q": "Birch reduction of anisole (methoxybenzene). Where is the OMe in the 1,4-diene?",
+      "options": [
+        "on a double bond",
+        "on an sp³ (CH₂) carbon",
+        "lost from the ring"
+      ],
+      "answer": 0,
+      "why": "The carbanion ortho to OMe is protonated first, so OMe stays on a C=C (ortho–meta). A withdrawing group does the opposite (ipso–para).",
+      "slides": [
+        39
+      ],
+      "lex": [
+        "birch-edg"
       ]
     }
   ]

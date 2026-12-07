@@ -9,7 +9,12 @@ optional highlights, a mechanism step from mechanisms.json, or the closing drill
 The MP4 holds slide images, so it is written outside the repo (default: the scratch dir given) and never committed.
 
 Usage: python3 tools/reel/make_reel.py <reel.json> <out_dir> --py <kokoro venv python> [--voice bf_emma] [--fps 30] [--preview]
---preview renders one PNG per shot instead of the video.
+--preview renders one PNG per shot instead of the video. --app writes the reel for the app's player instead
+(app/content/reels/<lecture>.mp3, the narration only (MP3 plays in every browser, Chromium builds too), and its timeline in app/content/reels.json; no frames, so no
+slide image is committed: the app draws the slides from the PDF itself).
+
+"stops" in the reel script are the app's prediction stops: before beat `before`, the player pauses and asks `q`
+(Claude's question; `answer` indexes `options`; `why` and `slides` cite the slide that settles it; `lex` = drills).
 
 Lines: plain text is both shown and spoken; {shown|spoken} shows one thing and says another, e.g.
 "{LiAlH₄|Lithium aluminium hydride} reduces everything." A shot may carry "at": a word in its beat; it then starts
@@ -70,6 +75,7 @@ def main():
     ap.add_argument("reel"); ap.add_argument("out"); ap.add_argument("--py", required=True, help="python of the Kokoro venv")
     ap.add_argument("--voice", default="bf_emma")
     ap.add_argument("--fps", type=int, default=30); ap.add_argument("--preview", action="store_true")
+    ap.add_argument("--app", action="store_true")
     a = ap.parse_args()
     out = pathlib.Path(a.out); (out / "wav").mkdir(parents=True, exist_ok=True); (out / "pages").mkdir(exist_ok=True)
     reel = json.loads(pathlib.Path(a.reel).read_text())
@@ -154,16 +160,49 @@ def main():
         "header": f"{lec['module']} · {lec['lecturer']} · {reel['title']}",
         "footer": f"Narration by Claude from {lec['lecturer']}'s slides ({lec['source']}). Check each page in the app.",
         "lectureName": f"{lec['lecturer']}: {lec['title']}",
-        "drills": DRILLS.get(reel["lecture"], []),
+        "drills": DRILLS.get(reel["lecture"], []), "slides": reel.get("slides", "slides"),
         "beats": beats, "pages": pages, "duration": total,
         "mechs": {i: {"title": mechs[i]["title"], "source": src.get(i, "").split(" (")[0], "steps": [{"svg": s["svg"], "label": strip(s.get("label", ""))} for s in mechs[i]["steps"]]} for i in used},
     }
     (out / "reel.data.json").write_text(json.dumps(R, ensure_ascii=False))
 
+    if a.app:
+        write_app(reel, R, out)
+        return
+
     # 3. frames → MP4
     mode = "preview" if a.preview else "video"
     subprocess.run(["node", str(ROOT / "tools/reel/capture.cjs"), str(out), str(a.fps), mode], check=True)
     print(f"{mode}: {total:.1f} s, {len(beats)} beats → {out}")
+
+
+def write_app(reel, R, out):
+    """The player's copy: narration as MP3, the timeline, page aspect ratios (the app renders the pages itself)."""
+    lex = {e["id"] for e in json.loads((ROOT / "app/content/cm2031.json").read_text())["lexicon"]}
+    parked = {x for i in json.loads((ROOT / "modules/CM2031/issues.json").read_text()) if i.get("park", True)
+              for x in (i.get("lex") or []) + (i.get("items") or []) if isinstance(x, str)}
+    for st in reel.get("stops", []):
+        where = f"stop {st.get('id')}"
+        if not 0 < st["before"] < len(R["beats"]): sys.exit(f"{where}: no beat {st['before']}")
+        if not 0 <= st["answer"] < len(st["options"]): sys.exit(f"{where}: answer out of range")
+        for e in st.get("lex", []):
+            if e not in lex: sys.exit(f"{where}: no lexicon entry {e}")
+            if e in parked: sys.exit(f"{where}: {e} is parked by an open issue (resolve page); ask nothing about it")
+    rid = reel["lecture"]
+    dst = ROOT / "app/content/reels"; dst.mkdir(exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / "voice.wav"), "-ac", "1", "-c:a", "libmp3lame", "-b:a", "48k",
+                    str(dst / f"{rid}.mp3")], check=True)
+    A = {k: R[k] for k in ("header", "footer", "lectureName", "drills", "slides", "beats", "duration", "mechs")}
+    A.update(id=rid, lecture=rid, title=reel["title"], audio=f"reels/{rid}.mp3", stops=reel.get("stops", []),
+             pages={p: {"aspect": round(v["h"] / v["w"], 5)} for p, v in R["pages"].items()})
+    for b in A["beats"]:
+        for sh in b["shots"]:
+            sh["start"], sh["end"] = round(sh["start"], 3), round(sh["end"], 3)
+    f = ROOT / "app/content/reels.json"
+    allr = json.loads(f.read_text())["reels"] if f.exists() else []
+    allr = [x for x in allr if x["id"] != rid] + [A]
+    f.write_text(json.dumps({"reels": allr}, ensure_ascii=False, indent=1) + "\n")
+    print(f"app: {f.relative_to(ROOT)} and app/content/reels/{rid}.mp3 ({(dst / f'{rid}.mp3').stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

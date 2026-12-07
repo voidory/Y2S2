@@ -13,8 +13,9 @@ import { renderResolve, resolveActions } from './resolve.js';
 import { EMBEDS, showEmbed } from './embed.js';
 import { inWalk, learnActions, learnKey, renderLearn } from './learn.js';
 import { leaveLecture, lectureActions, lectureKey, renderLecture } from './lecture.js';
+import { leaveReel, reelActions, reelKey, renderReel } from './reel.js';
 
-const A = { ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions, ...resolveActions, ...learnActions, ...lectureActions };
+const A = { ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions, ...resolveActions, ...learnActions, ...lectureActions, ...reelActions };
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
@@ -29,6 +30,7 @@ document.addEventListener('keydown', e => {
   const typing = !!e.target.matches?.('input:not([type=checkbox]):not([type=radio]), textarea, select');
   if (ui.page === 'session') { sessionKey(e, typing); return; }
   if (inWalk() && learnKey(e, typing)) return;
+  if (reelKey(e, typing)) return;
   if (lectureKey(e, typing)) return;
   if (typing) return;
   if (/^[1-5]$/.test(e.key)) { go(PAGES[+e.key - 1]); return; }
@@ -37,7 +39,7 @@ document.addEventListener('keydown', e => {
 
 const ALIAS = { '': 'practise', lattice: 'practise', chunks: 'practise', practice: 'session' };
 function route() {
-  closeMenu(); stopTimer(); leaveLecture();
+  closeMenu(); stopTimer(); leaveLecture(); leaveReel();
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   const r = ALIAS[parts[0]] ?? parts[0];
   const known = [...PAGES, 'session', 'chunk', 'lexicon', 'files', 'resolve', 'learn', 'lectures'];
@@ -51,6 +53,7 @@ function route() {
   const render = () => {
     stage.scrollTop = 0; read.scrollTop = 0;
     if (ui.page === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
+    if (ui.page === 'lectures' && parts[2] === 'reel') { leaveLecture(); renderReel(decodeURIComponent(parts[1])); return; }
     if (ui.page === 'lectures') { renderLecture(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'learn') { renderLearn(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
