@@ -41,7 +41,8 @@ const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2
 
 let cur = null;  // { R, L, audio, fr, raf, ask, done:Set, ended }
 
-export function renderReel(id) {
+// `why` (from #/lectures/<id>/reel/<why id>, the lecture page's "why, in depth") starts at that box's beat with it open.
+export function renderReel(id, why = '') {
   leaveReel();
   Promise.all([reels(), lectures(), frameHTML()]).then(([list, lecs, html]) => {
     const R = list.find(r => r.lecture === id), L = lecs.find(x => x.id === id);
@@ -50,6 +51,8 @@ export function renderReel(id) {
       read.innerHTML = ''; dock.innerHTML = ''; return;
     }
     paint(R, L, html);
+    const w = why && whys().find(x => x.id === why);
+    if (w) { cur.audio.currentTime = R.beats[w.beat].start; cur.last = R.beats[w.beat].start; openWhy(w.id); }
   });
 }
 
@@ -68,7 +71,7 @@ function paint(R, L, html) {
   audio.addEventListener('play', paintDock); audio.addEventListener('pause', paintDock);
   cur.fr.addEventListener('load', () => {
     send({ reel: { ...R, audioData: undefined, pages: Object.fromEntries(Object.entries(R.pages).map(([n, p]) => [n, { w: 1100, h: Math.round(1100 * p.aspect) }])) } });
-    send({ t: 0 });
+    send({ t: audio.currentTime });
     fit();
     if (Object.keys(R.pages).length) loadPdf(L).then(() => Object.keys(R.pages).forEach(n => pageURL(L, +n).then(u => u && dataURL(u).then(src => { send({ page: { n, src } }); cur.sent = -1; }))));
   });

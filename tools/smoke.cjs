@@ -111,14 +111,22 @@ function seeded(NOW = Date.now()) {
   check(await p.$$eval('.lp', x => x.length) === npts, `lecture: expected ${npts} points`);
   check(await p.$$eval('.rp', x => x.length) === lec.pages, `lecture: expected ${lec.pages} slides in the rail`);
   check(await p.$('.rp.ok img[src^="blob:"]'), 'lecture: no slide rendered from the PDF');
-  await p.click('.lp .lp-play'); await p.waitForTimeout(500);
-  check(await p.$('.lp.playing .lp-cap'), 'lecture: playing a point shows no caption');
-  await p.click('[data-a="lec-stop"]');
+  const ncite = lec.sections.flatMap(s => s.points).reduce((n, pt) => n + (pt.text.match(/\[\[[0-9,\s]+\]\]/g) || []).join(',').split(/\D+/).filter(Boolean).length, 0);
+  check(await p.$$eval('.lp .pchip', x => x.length) === ncite, `lecture: expected ${ncite} slide citations`);
+  check(!(await p.$eval('.lec', e => /\[\[/.test(e.textContent))), 'lecture: a raw [[n]] citation is showing');
+  await p.click('.lp .pchip[data-p="9"]'); await p.waitForTimeout(1200);
+  check(await p.$('#lbox .pgimg.ok img[src^="blob:"]'), 'lecture: a citation did not open its slide');
+  check(/Slide 9 of/.test(await p.$eval('#lbox header', e => e.textContent)), 'lecture: the citation opened the wrong slide');
+  await p.keyboard.press('Escape');
+  check(!(await p.$('#lbox')), 'lecture: Escape did not close the slide viewer');
   await p.click('#rp-2'); await p.waitForTimeout(1200);
-  check(await p.$('#lbox .pgimg.ok img[src^="blob:"]'), 'lecture: the lightbox did not show the page');
+  check(await p.$('#lbox .pgimg.ok img[src^="blob:"]'), 'lecture: the rail did not open the page');
   await shot(p, 'new-lecture');
   await p.keyboard.press('Escape');
-  check(!(await p.$('#lbox')), 'lecture: Escape did not close the lightbox');
+  // "why, in depth" opens the reel at that beat with the box open
+  const wl = await p.$('.lp-w');
+  check(wl, 'lecture: no "why, in depth" link');
+  if (wl) { await wl.click(); await p.waitForTimeout(2500); check(await p.$('#reel-w:not([hidden])'), 'lecture: "why, in depth" did not open the why box'); await p.click('[data-a="reel-why-close"]').catch(() => {}); }
   // The reel: the frame draws Claude's illustrations (no slide images), plays, stops before a beat with a question, goes on once answered.
   await visit(p, `lectures/${lec.id}/reel`); await p.waitForTimeout(4000); await noOverflow(p, 'reel');
   const fr = await (await p.$('#reel-fr'))?.contentFrame();

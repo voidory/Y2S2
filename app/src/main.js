@@ -59,7 +59,7 @@ function route() {
   const render = () => {
     stage.scrollTop = 0; read.scrollTop = 0;
     if (ui.page === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
-    if (ui.page === 'lectures' && parts[2] === 'reel') { leaveLecture(); renderReel(decodeURIComponent(parts[1])); return; }
+    if (ui.page === 'lectures' && parts[2] === 'reel') { leaveLecture(); renderReel(decodeURIComponent(parts[1]), parts[3] ? decodeURIComponent(parts[3]) : ''); return; }
     if (ui.page === 'lectures') { renderLecture(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'learn') { renderLearn(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });

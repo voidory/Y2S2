@@ -1,11 +1,9 @@
-// Lectures: Claude's summary of a lecture, point by point in slide order, beside the original slides.
-// The slides are the lecturer's PDF itself (the Sources branch), rendered here by pdf.js, so every point can be
-// checked against the page it cites: the rail on the right follows the summary, any page opens large, and
-// "original" opens the PDF at that page. Each point plays as narration (the browser's own speech voice) synced to
-// a visual: a mechanism drawn arrow by arrow, or a spotlight moving over the slide. Content: app/content/lectures.json
-// (tools/build_lectures.py checks every page, box, mechanism and link in it).
+// Lectures: Claude's summary of a lecture, organised by idea (not slide order), every claim citing its slides.
+// The slides are the lecturer's PDF itself (the Sources branch), rendered here by pdf.js: a citation opens its slide,
+// the rail beside the summary shows every slide (those the paragraph in view cites are marked), and "original" opens
+// the PDF at that page. The spoken, illustrated version is the reel (reel.js). Content: app/content/lectures.json
+// (tools/build_lectures.py checks every citation, mechanism and link, and that every slide is cited or skipped).
 
-import { store } from './store.js';
 import { app, dock, esc, mechHTML, plural, read, stage, ui } from './core.js';
 
 /* ---------------------------------- data ---------------------------------- */
@@ -21,10 +19,6 @@ export async function lectures() {
 }
 const points = L => L.sections.flatMap(s => s.points);
 const hasReel = id => (globalThis.__Y2S2_REELS__?.reels || []).some(r => r.lecture === id);
-const heard = () => new Set(store.prefs.lecHeard || []);
-const markHeard = (L, pt) => { const h = heard(); h.add(`${L.id}/${pt.id}`); store.setPref('lecHeard', [...h]); };
-const prefs = () => ({ rate: 1, voice: true, on: true, ...(store.prefs.lecture || {}) });
-const setPrefs = patch => store.setPref('lecture', { ...prefs(), ...patch });
 
 /* ----------------------------------- PDF ---------------------------------- */
 // One PDF per lecture, loaded once: from its raw URL on GitHub, else a copy the user picks (kept in IndexedDB).
@@ -132,80 +126,76 @@ function paintStatus(L) {
 
 /* --------------------------------- render --------------------------------- */
 
-let cur = null;   // { L, play }
+let cur = null;   // { L }
 export function renderLecture(id) {
-  stopSpeech();
   lectures().then(list => {
     if (!id) { cur = null; renderIndex(list); return; }
     const L = list.find(x => x.id === id);
     if (!L) { stage.innerHTML = `<div class="pg"><h1>Lecture not found</h1><p class="lede">No lecture called ${esc(id)}. <a href="#/lectures">All lectures</a></p></div>`; read.innerHTML = ''; dock.innerHTML = ''; return; }
-    cur = { L, play: null };
+    cur = { L };
     paint(L);
   });
 }
 function renderIndex(list) {
   document.body.dataset.read = '';
   stage.innerHTML = `<div class="pg wide"><h1>Lectures</h1>
-    <p class="lede">Claude's summary of each lecture, in slide order, beside the slides themselves. Each point plays as a spoken explanation with a visual, cites its pages, and opens them so you can check.</p>
-    <ol class="tbl lec-l">${list.map(L => { const n = points(L).length, h = points(L).filter(p => heard().has(`${L.id}/${p.id}`)).length; return `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${h ? `${h} of ${plural(n, 'point')} heard` : plural(n, 'point')}</span>${hasReel(L.id) ? `<a class="sm" href="#/lectures/${esc(L.id)}/reel">short summary reel</a>` : ''}</li>`; }).join('')}</ol></div>`;
-  read.innerHTML = `<h2>How this works</h2><p class="sm">The summary is Claude's, written from the slides and labelled where it goes beyond them. The slides are rendered from the lecturer's PDF on the Sources branch, so nothing in them is retyped.</p>
-    <p class="sm">The voice is your browser's built-in speech; its quality depends on the browser and system (Edge and Safari have the most natural voices). With the voice off, the captions advance on their own.</p>`;
+    <p class="lede">Claude's summary of each lecture, organised by idea. Every claim cites the slides it rests on, and a citation opens the slide itself, so you can check.</p>
+    <ol class="tbl lec-l">${list.map(L => `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${plural(L.sections.length, 'idea')}, ${plural(points(L).length, 'paragraph')}</span>${hasReel(L.id) ? `<a class="sm" href="#/lectures/${esc(L.id)}/reel">short summary reel</a>` : ''}</li>`).join('')}</ol></div>`;
+  read.innerHTML = `<h2>How this works</h2><p class="sm">The summary is Claude's, written from the slides. Each section opens with Claude's framing; lines that go beyond the slides are labelled. The slides are rendered from the lecturer's PDF on the Sources branch, so nothing in them is retyped.</p>
+    <p class="sm">The reel is the same topic, spoken and drawn, with questions to answer on the way.</p>`;
   dock.innerHTML = list[0] ? `<div class="ticket"><p class="sent">${esc(list[0].lecturer)}: ${esc(list[0].title)}.</p><a class="start" href="#/lectures/${esc(list[0].id)}"><span class="tri"></span>Open</a></div>` : '';
 }
 
+// [[8]] or [[15, 16]] in the text: one button per slide.
+const cites = t => t.replace(/\[\[([0-9,\s]+)\]\]/g, (_, c) => `<span class="cites">${c.split(/[,\s]+/).filter(Boolean).map(n => `<button type="button" class="pchip" data-a="lec-open" data-p="${+n}" aria-label="Slide ${+n}">${+n}</button>`).join('')}</span>`);
 const BASIS_WORD = { notes: 'from the slides', claude: "Claude's reading" };
-function pointHTML(L, pt, n) {
-  const h = heard().has(`${L.id}/${pt.id}`);
+function pointHTML(L, pt) {
   const d = pt.drill || {};
   const drills = [
     ...(d.lex || []).map(e => { const x = app.lexById?.get(e); return x ? `<a href="#/lexicon" data-a="lex-show" data-entry="${esc(e)}">${x.nameHTML || esc(x.name)}</a>` : ''; }),
     d.mech && app.mechById?.get(d.mech) ? `<a href="#/learn/${esc(d.mech)}">learn the mechanism</a>` : '',
   ].filter(Boolean);
-  return `<article class="lp${h ? ' heard' : ''}" id="lp-${esc(pt.id)}" data-pt="${esc(pt.id)}" data-pages="${pt.slides.join(',')}">
-    <header><span class="lp-n">${n}</span><h3>${esc(pt.title)}</h3>
-      <button type="button" class="lp-play" data-a="lec-play" data-pt="${esc(pt.id)}" aria-label="Explain: ${esc(pt.title)}"><span class="tri"></span>explain</button></header>
-    <p class="lp-t">${pt.text}</p>
-    <div class="lv" data-kind="${pt.visual.kind}">${visualHTML(L, pt)}</div>
-    <p class="lp-cap" aria-live="off"></p>
-    <footer class="lp-f"><span class="lp-pp">${pt.slides.map(p => `<button type="button" class="pchip" data-a="lec-open" data-p="${p}">p${p}</button>`).join('')}</span>
-      <span class="lp-b ${pt.basis}">${BASIS_WORD[pt.basis] || esc(pt.basis)}</span>
-      ${pt.issue ? `<a class="lp-i" href="#/resolve" title="Open on the resolve page">open question: ${esc((app.content.issues || []).find(i => i.id === pt.issue)?.title || pt.issue)}</a>` : ''}
+  const mechs = [pt.mech, ...(pt.also || [])].map(m => app.mechById?.get(m)).filter(Boolean);
+  const issue = pt.issue && (app.content.issues || []).find(i => i.id === pt.issue);
+  return `<article class="lp" id="lp-${esc(pt.id)}" data-pt="${esc(pt.id)}" data-pages="${pt.slides.join(',')}">
+    <h3>${esc(pt.title)}</h3>
+    <p class="lp-t">${cites(pt.text)}</p>
+    ${mechs.length ? `<details class="lv"><summary>the mechanism${mechs.length > 1 ? 's' : ''}, drawn</summary>${mechHTML(mechs)}</details>` : ''}
+    <footer class="lp-f"><span class="lp-b ${pt.basis}">${BASIS_WORD[pt.basis] || esc(pt.basis)}</span>
+      ${pt.why && hasReel(L.id) ? `<a class="lp-w" href="#/lectures/${esc(L.id)}/reel/${esc(pt.why)}">why, in depth</a>` : ''}
+      ${issue ? `<a class="lp-i" href="#/resolve" title="Open on the resolve page">open question: ${esc(issue.title || pt.issue)}</a>` : ''}
       ${drills.length ? `<span class="lp-d">practise: ${drills.join(', ')}</span>` : ''}</footer>
     ${pt.claude ? `<p class="lp-c"><b>Claude:</b> ${esc(pt.claude)}</p>` : ''}
   </article>`;
 }
-function visualHTML(L, pt) {
-  const v = pt.visual;
-  if (v.kind === 'mech') { const M = app.mechById?.get(v.mech); return M ? mechHTML([M]) : ''; }
-  return `<figure class="lslide pgimg" data-a="lec-open" data-p="${v.page}"><img data-lp="${v.page}" alt="Slide ${v.page} of ${esc(L.source)}"><span class="spot" hidden></span><figcaption>p${v.page}</figcaption></figure>`;
-}
 function paint(L) {
   document.body.dataset.read = 'wide';
   document.body.classList.add('lec-on');
-  let n = 0;
+  const skipped = Object.entries(L.uncited || {});
   stage.innerHTML = `<div class="pg wide lec"><p class="crumb"><a href="#/lectures">lectures</a></p><h1>${esc(L.lecturer)}: ${esc(L.title)}</h1>
-    <p class="lede">${esc(L.note)}${hasReel(L.id) ? ` <a href="#/lectures/${esc(L.id)}/reel">Watch the short summary reel first</a>: the topic as a few ideas, with prediction stops.` : ''}</p>
-    ${L.sections.map(s => `<section class="lsec"><h2 class="h2">${esc(s.title)}</h2>${s.points.map(pt => pointHTML(L, pt, ++n)).join('')}</section>`).join('')}
-    <p class="sm lec-end">End of ${esc(L.source)}. ${plural(points(L).length, 'point')}, ${L.pages} slides.</p></div>`;
-  read.innerHTML = `<div class="rail"><div id="lec-pdf"></div><ol class="rail-l">${Array.from({ length: L.pages }, (_, i) => i + 1).map(p => `<li><figure class="rp pgimg" id="rp-${p}" data-a="lec-open" data-p="${p}" tabindex="0" role="button" aria-label="Open page ${p}"><img data-lp="${p}" alt="Slide ${p}"><figcaption>${p}</figcaption></figure></li>`).join('')}</ol></div>`;
-  paintDock();
+    <p class="lede">${esc(L.note)}</p>
+    <p class="lec-go">${hasReel(L.id) ? `<a href="#/lectures/${esc(L.id)}/reel">watch the reel</a> · ` : ''}<button type="button" class="link" data-a="lec-open" data-p="1">all ${L.pages} slides</button></p>
+    <ol class="lec-toc">${L.sections.map(s => `<li><a href="#lsec-${esc(s.id)}" data-a="lec-sec" data-s="${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol>
+    ${L.sections.map(s => `<section class="lsec" id="lsec-${esc(s.id)}"><h2 class="h2">${esc(s.title)}</h2><p class="lsec-g">${esc(s.gist)} <span class="lp-b claude">Claude's framing</span></p>${s.points.map(pt => pointHTML(L, pt)).join('')}</section>`).join('')}
+    <p class="sm lec-end">${plural(L.sections.length, 'idea')}, ${plural(points(L).length, 'paragraph')}, from ${L.pages} slides of ${esc(L.source)}.${skipped.length ? ` Not cited: ${skipped.map(([n, why]) => `slide ${n} (${esc(why)})`).join('; ')}.` : ''}</p></div>`;
+  read.innerHTML = `<div class="rail"><div id="lec-pdf"></div><ol class="rail-l">${Array.from({ length: L.pages }, (_, i) => i + 1).map(p => `<li><figure class="rp pgimg" id="rp-${p}" data-a="lec-open" data-p="${p}" tabindex="0" role="button" aria-label="Open slide ${p}"><img data-lp="${p}" alt="Slide ${p}"><figcaption>${p}</figcaption></figure></li>`).join('')}</ol></div>`;
+  dock.innerHTML = `<div class="ticket"><p class="sent">Every number opens its slide.</p><span class="lec-ctl">${hasReel(L.id) ? `<a class="start" href="#/lectures/${esc(L.id)}/reel"><span class="tri"></span>Watch the reel</a>` : ''}<button type="button" data-a="lec-open" data-p="1">all slides</button></span></div>`;
   paintStatus(L);
   loadPdf(L).then(() => paintPages(L));
   paintPages(L);
   stage.onscroll = () => follow(L);
   // Only a scroll you make yourself (wheel, touch, keys) pauses the rail's following.
-  const mine = () => { railTouched = Date.now(); railAuto = false; };
+  const mine = () => { railTouched = Date.now(); };
   read.onwheel = mine; read.ontouchmove = mine; read.onkeydown = mine;
   read.onchange = e => { if (e.target.matches('[data-lec-pick]') && e.target.files[0]) usePickedFile(L, e.target.files[0]); };
   follow(L);
 }
 
 /* ------------------------- rail follows the summary ------------------------ */
-// The point nearest the top third of the summary is "current": its pages are marked in the rail, and the rail
-// scrolls to the first of them unless you scrolled the rail yourself in the last few seconds.
-let railTouched = 0, railAuto = false, lastPt = '';
-function follow(L) {
-  if (cur?.play) return;  // while playing, the player drives the rail
+// The paragraph nearest the top third of the summary is "current": the slides it cites are marked in the rail, and
+// the rail scrolls to the first of them unless you scrolled the rail yourself in the last few seconds.
+let railTouched = 0, lastPt = '';
+function follow() {
   const line = stage.getBoundingClientRect().top + stage.clientHeight * 0.33;
   let best = null;
   for (const el of stage.querySelectorAll('.lp')) { if (el.getBoundingClientRect().top <= line) best = el; else break; }
@@ -217,124 +207,11 @@ function follow(L) {
 function markRail(pages, focus = pages[0]) {
   read.querySelectorAll('.rp.cited').forEach(f => f.classList.remove('cited'));
   pages.forEach(p => document.getElementById(`rp-${p}`)?.classList.add('cited'));
-  if (Date.now() - railTouched < 4000) return;
+  if (Date.now() - railTouched < 4000 || innerWidth <= 760) return;
   const f = document.getElementById(`rp-${focus}`);
   if (!f) return;
-  railAuto = true;
   const head = document.getElementById('lec-pdf')?.offsetHeight || 0;
   read.scrollTo({ top: read.scrollTop + f.getBoundingClientRect().top - read.getBoundingClientRect().top - head - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  clearTimeout(markRail.h);
-  const done = () => { railAuto = false; read.removeEventListener('scrollend', done); };
-  read.addEventListener('scrollend', done);
-  markRail.h = setTimeout(done, 2500);
-}
-
-/* --------------------------------- player ---------------------------------- */
-// A point's narration is a list of segments; segment i puts its visual in state i. Speech is the browser's
-// speechSynthesis; with no voice (or the voice off) each segment is shown for its reading time instead.
-
-const synth = () => globalThis.speechSynthesis;
-let tick = null;
-function stopSpeech() {
-  clearTimeout(tick);
-  try { synth()?.cancel(); } catch { /* no speech */ }
-  if (cur?.play) { setVisual(cur.play.pt, null); cur.play.el?.classList.remove('playing'); cur.play = null; }
-}
-function voice() {
-  const vs = synth()?.getVoices?.() || [];
-  const en = vs.filter(v => /^en(-|_|$)/i.test(v.lang));
-  const score = v => (/natural|neural|premium|enhanced/i.test(v.name) ? 4 : 0) + (/en-GB/i.test(v.lang) ? 2 : 0) + (/google|microsoft|samantha|daniel|serena/i.test(v.name) ? 1 : 0);
-  return en.sort((a, b) => score(b) - score(a))[0] || null;
-}
-function play(ptId, seg = 0) {
-  const L = cur?.L;
-  if (!L) return;
-  const pt = points(L).find(p => p.id === ptId);
-  if (!pt) return;
-  stopSpeech();
-  const el = document.getElementById(`lp-${pt.id}`);
-  el?.classList.add('playing');
-  cur.play = { pt, seg, el, paused: false };
-  el?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  lastPt = pt.id;
-  railTouched = 0;
-  markRail(pt.slides, pt.visual.page || pt.slides[0]);
-  runSeg();
-}
-function runSeg() {
-  const p = cur?.play;
-  if (!p) return;
-  const { pt, seg } = p;
-  if (seg >= pt.say.length) { finish(); return; }
-  setVisual(pt, seg);
-  const text = pt.say[seg];
-  caption(p, text, -1);
-  paintDock();
-  const { rate, voice: on } = prefs();
-  const S = synth(), v = on && S ? voice() : null;
-  const next = () => { if (cur?.play === p && !p.paused) { p.seg++; runSeg(); } };
-  if (v) {
-    const u = new SpeechSynthesisUtterance(text);
-    u.voice = v; u.lang = v.lang; u.rate = rate;
-    u.onboundary = e => { if (e.name === 'word' || e.charIndex != null) caption(p, text, e.charIndex); };
-    u.onend = () => { if (p.utt === u) next(); };
-    u.onerror = e => { if (p.utt === u && e.error !== 'interrupted' && e.error !== 'canceled') timed(p, text, next); };
-    p.utt = u;
-    S.cancel(); S.speak(u);
-  } else timed(p, text, next);
-}
-function timed(p, text, next) {
-  p.utt = null;
-  const ms = Math.max(2200, (text.split(/\s+/).length / 2.7) * 1000 / prefs().rate);
-  clearTimeout(tick); tick = setTimeout(next, ms);
-}
-function finish() {
-  const p = cur.play, L = cur.L;
-  markHeard(L, p.pt);
-  p.el?.classList.add('heard');
-  const list = points(L), i = list.indexOf(p.pt);
-  stopSpeech();
-  if (prefs().on && list[i + 1]) play(list[i + 1].id);
-  else paintDock();
-}
-function caption(p, text, at) {
-  const c = p.el?.querySelector('.lp-cap');
-  if (!c) return;
-  if (at < 0) { c.textContent = text; return; }
-  const end = text.slice(at).search(/\s|$/) + at;
-  c.innerHTML = `${esc(text.slice(0, at))}<mark>${esc(text.slice(at, end))}</mark>${esc(text.slice(end))}`;
-}
-
-/* -------------------------------- visuals ---------------------------------- */
-// state null = at rest (everything shown). Mechanism: state 0 = structures only; state k = step k's arrows drawn
-// (earlier steps kept, later ones dimmed); one past the last step = the end. Slide: state k = spotlight box k.
-function setVisual(pt, k) {
-  const box = document.querySelector(`#lp-${CSS.escape(pt.id)} .lv`);
-  if (!box) return;
-  if (pt.visual.kind === 'mech') {
-    const steps = [...box.querySelectorAll('.mech-step:not(.mech-end)')], end = box.querySelector('.mech-end');
-    steps.forEach((f, i) => {
-      const on = k == null || i < k, now = k != null && i === k - 1;
-      f.classList.toggle('dim', k != null && i >= k);
-      f.classList.toggle('now', now);
-      f.querySelectorAll('.ar').forEach(a => {
-        a.classList.toggle('off', !on);
-        if (now) { a.querySelectorAll('path').forEach(pa => pa.setAttribute('pathLength', '1')); a.classList.remove('draw'); void a.getBoundingClientRect(); a.classList.add('draw'); }
-        else if (k == null) a.classList.remove('draw');
-      });
-    });
-    if (end) { end.classList.toggle('dim', k != null && k <= steps.length); end.classList.toggle('now', k != null && k > steps.length); }
-    box.querySelector('.mech-row')?.classList.toggle('stepping', k != null);
-    const f = k != null && (k > steps.length ? end : steps[k - 1]);
-    if (f) { const row = box.querySelector('.mech-row'); row?.scrollTo({ left: f.offsetLeft - row.offsetLeft - 24, behavior: 'smooth' }); }
-    return;
-  }
-  const spot = box.querySelector('.spot');
-  const b = k == null ? null : pt.visual.boxes[k];
-  if (!spot) return;
-  if (!b) { spot.hidden = true; return; }
-  spot.hidden = false;
-  Object.assign(spot.style, { left: `${b[0] * 100}%`, top: `${b[1] * 100}%`, width: `${b[2] * 100}%`, height: `${b[3] * 100}%` });
 }
 
 /* --------------------------------- lightbox -------------------------------- */
@@ -346,12 +223,12 @@ function openPage(p) {
   const el = document.createElement('div');
   el.className = 'lbox'; el.id = 'lbox';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Slide ${p}`);
-  el.innerHTML = `<div class="lbox-in"><header><span><b>${esc(L.source)}</b>, page ${p} of ${L.pages}</span>
-      <span class="lbox-a"><button type="button" data-lb="-1" ${p <= 1 ? 'disabled' : ''}>← previous</button><button type="button" data-lb="1" ${p >= L.pages ? 'disabled' : ''}>next →</button>
-      ${P?.bytes ? `<button type="button" data-lb="orig">open the original PDF at p${p}</button>` : ''}<a href="${esc(L.view)}" target="_blank" rel="noopener">the file on GitHub</a>
-      <button type="button" data-lb="x" class="lbox-x">close</button></span></header>
-    <div class="lbox-pg pgimg"><img data-lbp="${p}" alt="Slide ${p}">${P?.state === 'ready' ? '' : `<p class="sm">${esc(P?.why || 'The PDF is still loading.')}</p>`}</div>
-    <p class="sm">Cited by: ${points(L).filter(pt => pt.slides.includes(p)).map(pt => `<button type="button" class="link" data-lb="pt" data-pt="${esc(pt.id)}">${esc(pt.title)}</button>`).join('; ') || 'no point (read it for context)'}.</p></div>`;
+  const by = points(L).filter(pt => pt.slides.includes(p)), skip = L.uncited?.[p];
+  el.innerHTML = `<div class="lbox-in"><header><span>Slide <b>${p}</b> of ${L.pages}</span><button type="button" data-lb="x" class="lbox-x">close ✕</button></header>
+    <div class="lbox-pg pgimg"><img data-lbp="${p}" alt="Slide ${p} of ${esc(L.source)}">${P?.state === 'ready' ? '' : `<p class="sm">${esc(P?.why || 'The PDF is still loading.')}</p>`}</div>
+    <nav class="lbox-nav"><button type="button" data-lb="-1" ${p <= 1 ? 'disabled' : ''}>← previous</button><button type="button" data-lb="1" ${p >= L.pages ? 'disabled' : ''}>next →</button></nav>
+    <p class="sm lbox-by">${by.length ? `Cited by: ${by.map(pt => `<button type="button" class="link" data-lb="pt" data-pt="${esc(pt.id)}">${esc(pt.title)}</button>`).join('; ')}.` : skip ? `Not cited: ${esc(skip)}.` : 'Not cited in the summary.'}</p>
+    <p class="sm lbox-o">${esc(L.source)} · ${P?.bytes ? `<button type="button" class="link" data-lb="orig">open the original at this page</button> · ` : ''}<a href="${esc(L.view)}" target="_blank" rel="noopener">the file on GitHub</a></p></div>`;
   document.body.appendChild(el);
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-lb]');
@@ -362,6 +239,11 @@ function openPage(p) {
     else if (a === 'pt') { closeBox(); document.getElementById(`lp-${b.dataset.pt}`)?.scrollIntoView({ block: 'start' }); }
     else openPage(p + +a);
   });
+  // swipe left or right on the slide to step (phones)
+  let x0 = null;
+  const pg = el.querySelector('.lbox-pg');
+  pg.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  pg.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) el.querySelector(`[data-lb="${dx < 0 ? 1 : -1}"]:not([disabled])`)?.click(); });
   pageURL(L, p).then(u => { const img = el.querySelector('img'); if (u && img) { img.src = u; img.parentElement.classList.add('ok'); } });
   el.querySelector('.lbox-x')?.focus();
 }
@@ -374,41 +256,11 @@ function openOriginal(L, p) {
   window.open(`${P.blob}#page=${p}`, '_blank', 'noopener');
 }
 
-/* ---------------------------------- dock ----------------------------------- */
-const RATES = [0.8, 1, 1.15, 1.3, 1.5];
-function paintDock() {
-  if (!cur?.L) return;
-  const p = cur.play, pr = prefs();
-  const list = points(cur.L), next = list.find(x => !heard().has(`${cur.L.id}/${x.id}`)) || list[0];
-  const noVoice = !synth() || !(synth().getVoices?.() || []).length;
-  dock.innerHTML = `<div class="ticket lec-dock"><p class="sent">${p ? `${p.paused ? 'Paused' : 'Playing'}: <b>${esc(p.pt.title)}</b>, ${p.seg + 1 > p.pt.say.length ? p.pt.say.length : p.seg + 1} of ${p.pt.say.length}.` : `Next: <b>${esc(next.title)}</b>.`}</p>
-    <span class="lec-ctl">
-      ${p ? `<button type="button" data-a="lec-seg" data-d="-1" aria-label="Previous sentence">⏮</button><button type="button" data-a="lec-pause">${p.paused ? 'resume' : 'pause'}</button><button type="button" data-a="lec-seg" data-d="1" aria-label="Next sentence">⏭</button><button type="button" data-a="lec-stop">stop</button>`
-    : `<button type="button" class="start" data-a="lec-play" data-pt="${esc(next.id)}"><span class="tri"></span>Play</button>`}
-      <button type="button" data-a="lec-rate" title="Speech rate">${pr.rate}×</button>
-      <button type="button" data-a="lec-voice" aria-pressed="${pr.voice}" title="${noVoice ? 'This browser has no speech voice: captions only' : 'Speak the narration'}">voice ${pr.voice && !noVoice ? 'on' : 'off'}</button>
-      <button type="button" data-a="lec-on" aria-pressed="${pr.on}" title="Go on to the next point when one ends">${pr.on ? 'keeps going' : 'one point at a time'}</button>
-    </span></div>`;
-}
-
 export const lectureActions = {
-  'lec-play': el => play(el.dataset.pt),
-  'lec-stop': () => { stopSpeech(); paintDock(); },
-  'lec-pause': () => {
-    const p = cur?.play; if (!p) return;
-    p.paused = !p.paused;
-    if (p.paused) { clearTimeout(tick); if (p.utt) { try { synth().pause(); } catch { /* */ } } }
-    else if (p.utt && synth()?.paused) synth().resume();
-    else runSeg();
-    paintDock();
-  },
-  'lec-seg': el => { const p = cur?.play; if (!p) return; p.paused = false; p.seg = Math.max(0, p.seg + +el.dataset.d); p.utt = null; try { synth()?.cancel(); } catch { /* */ } clearTimeout(tick); runSeg(); },
-  'lec-rate': () => { const r = prefs().rate; setPrefs({ rate: RATES[(RATES.indexOf(r) + 1) % RATES.length] }); paintDock(); },
-  'lec-voice': () => { setPrefs({ voice: !prefs().voice }); const p = cur?.play; if (p) { p.utt = null; try { synth()?.cancel(); } catch { /* */ } runSeg(); } else paintDock(); },
-  'lec-on': () => { setPrefs({ on: !prefs().on }); paintDock(); },
   'lec-open': el => openPage(+el.dataset.p),
+  'lec-sec': el => document.getElementById(`lsec-${el.dataset.s}`)?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }),
 };
-// Keys on the lecture page: space plays or pauses, Escape closes the lightbox, ←/→ step pages in it.
+// Keys on the lecture page: Escape closes the slide viewer, ←/→ step slides in it.
 export function lectureKey(e, typing) {
   if (ui.page !== 'lectures' || typing) return false;
   const box = document.getElementById('lbox');
@@ -417,10 +269,7 @@ export function lectureKey(e, typing) {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { box.querySelector(`[data-lb="${e.key === 'ArrowLeft' ? -1 : 1}"]:not([disabled])`)?.click(); return true; }
     return false;
   }
-  if (e.key === ' ' && cur?.L) { e.preventDefault(); if (cur.play) lectureActions['lec-pause'](); else dock.querySelector('[data-a="lec-play"]')?.click(); return true; }
   if (e.key === 'Enter' && e.target.matches?.('.rp')) { openPage(+e.target.dataset.p); return true; }
   return false;
 }
-export function leaveLecture() { stopSpeech(); closeBox(); document.body.classList.remove('lec-on'); stage.onscroll = null; read.onwheel = null; read.ontouchmove = null; read.onkeydown = null; read.onchange = null; }
-// Voices load asynchronously in Chrome: repaint the dock when they arrive.
-try { globalThis.speechSynthesis?.addEventListener?.('voiceschanged', () => { if (ui.page === 'lectures') paintDock(); }); } catch { /* no speech */ }
+export function leaveLecture() { closeBox(); document.body.classList.remove('lec-on'); stage.onscroll = null; read.onwheel = null; read.ontouchmove = null; read.onkeydown = null; read.onchange = null; }
