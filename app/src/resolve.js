@@ -16,7 +16,7 @@ export function renderResolve() {
   const shown = I.filter(i => filt.show === 'all' || (filt.show === 'open' ? st(i) === 'open' : st(i) !== 'open'));
   const cats = [...new Set(shown.map(i => i.category))];
   stage.innerHTML = `<div class="pg"><h1>To resolve</h1>
-    <p class="lede">Problems found while writing the CM2031 items: where the key and the lecture notes disagree, where the course and the textbook disagree, where the key gives no answer, and what is not yet checked. Questions tied to an open problem are left out of practice until you decide.</p>
+    <p class="lede">Every open decision: rules for the whole programme (scope, held-out papers, which source wins), then problems found while writing the CM2031 items, where the key and the lecture notes disagree, where the course and the textbook disagree, where the key gives no answer, and what is not yet checked. Questions tied to an open problem are left out of practice until you decide.</p>
     ${cats.map(c => `<h2 class="h2" id="cat-${esc(c)}">${esc(shown.find(i => i.category === c).categoryName)}</h2>${shown.filter(i => i.category === c).map(issueHTML).join('')}`).join('') || '<p class="lede">Nothing here.</p>'}</div>`;
   const held = app.allItems.length - app.content.items.length;
   const n = k => I.filter(i => st(i) === k).length;

@@ -324,15 +324,16 @@ def main():
         print("PROBLEMS:\n" + "\n".join(problems))
         sys.exit(1)
 
-    # Drills of lexicon entries with an open problem (modules/CM2031/issues.json) stay out of practice until decided.
+    # Drills of lexicon entries with an open problem (except mechanism drills) (modules/CM2031/issues.json) stay out of practice until decided.
     parked_lex = {}
     for i in json.loads((ROOT / "modules" / "CM2031" / "issues.json").read_text()):
         for lx in i.get("lex", []) if i.get("park", True) else []:
             if lx not in {e["id"] for e in lexicon}:
                 problems.append(f"issues.json {i['id']}: unknown lexicon entry {lx}")
             parked_lex.setdefault(lx, []).append(i["id"])
+    # Mechanism drills (mx-) are exempt (user, 7 Dec): the issues dispute products and reagents, not the arrows.
     for it in items:
-        if it["entry"] in parked_lex:
+        if it["entry"] in parked_lex and not it["id"].startswith("mx-"):
             it["parked"] = parked_lex[it["entry"]]
     if problems:
         print("PROBLEMS:\n" + "\n".join(problems))

@@ -153,7 +153,7 @@ Qiao's revision 2 (p10) lists the AY25/26 final format: "Mechanism question (exc
 I can't settle this from the files. It is worth one email to Qiao. Until then I would build group A, Ito's half first:
 it is in scope on both readings.
 
-Recorded in `modules/CM2031/notes.md` (Scope statements for AY25/26).
+Recorded in `modules/CM2031/notes.md` (Scope statements for AY25/26). On the resolve page since 7 Dec (`scope-qiao-ch8-9`); nothing is parked meanwhile.
 
 ## Found while adding mechanisms (6 Dec)
 - The lexicon's cis/trans check (`ring_relation` in `tools/build_lexicon.py`) used the side of the ring's mean plane.

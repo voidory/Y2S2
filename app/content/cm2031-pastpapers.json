@@ -5914,6 +5914,116 @@
    "categoryName": "Rules to set first"
   },
   {
+   "id": "scope-qiao-ch8-9",
+   "category": "rule",
+   "title": "Qiao's \"Mechanism question (exclude chapter 8 & 9)\": which chapters?",
+   "lex": [
+    "radical-chlorination",
+    "tin-hydride",
+    "giese",
+    "cumene-process"
+   ],
+   "problem": "Qiao's revision 2 (p10) gives the AY25/26 final format, including \"Mechanism question (exclude chapter 8 & 9)\". In Qiao's own topic numbering 8 = carbonyl and 9 = radicals; by file name, Lecture 8 = radicals and Lecture 9 = protecting groups.",
+   "course": "Every open final set a 10-mark Qiao carbonyl mechanism (AY20/21 Q6, AY21/22 Q5, AY22/23 3(b), AY23/24 Q5). The L9 goal \"propose mechanism for protecting and deprotecting reactions\" is struck through (p5).",
+   "take": "The file-name reading (radicals and protecting groups out of the mechanism question) fits both the struck L9 goal and the past papers. Only the lecturer can settle it. Nothing is parked meanwhile: the radical mechanisms stay in practice at full weight, which costs some time if they are out.",
+   "options": [
+    {
+     "id": "all",
+     "label": "Keep everything at full weight until the lecturer answers",
+     "asIs": true
+    },
+    {
+     "id": "files",
+     "label": "Lectures 8 and 9 by file name: radical and protecting-group mechanisms get low weight"
+    },
+    {
+     "id": "topics",
+     "label": "Topics 8 and 9: carbonyl and radical mechanisms get low weight"
+    }
+   ],
+   "park": false,
+   "items": [],
+   "refs": [],
+   "categoryName": "Rules to set first"
+  },
+  {
+   "id": "rule-example-substrates",
+   "category": "rule",
+   "title": "Drills on the notes' own substrates, or on different ones?",
+   "lex": [],
+   "problem": "Some drills use a different substrate from the notes' worked example: the intramolecular aldol (octane-2,7-dione against the notes' hexane-2,5-dione), the Dieckmann mechanism (a 1,6-diester against the notes' 1,7 case), Na/NH3 (hex-3-yne against but-2-yne). Most other mechanism drills use the notes' own substrate.",
+   "take": "The notes' substrate trains recall of what was taught; a different one tests transfer, which exam questions often need (form \"twisted\"). Doing both costs one more item per case. Until you decide, each drill stays as it is.",
+   "options": [
+    {
+     "id": "mixed",
+     "label": "As now: mixed, case by case",
+     "asIs": true
+    },
+    {
+     "id": "notes",
+     "label": "Notes' own substrate for every drill"
+    },
+    {
+     "id": "both",
+     "label": "Both: the notes' substrate first, then a different one"
+    }
+   ],
+   "park": false,
+   "items": [],
+   "refs": [],
+   "categoryName": "Rules to set first"
+  },
+  {
+   "id": "rule-heldout",
+   "category": "rule",
+   "title": "Held-out papers: keep them as mocks, or train on everything?",
+   "lex": [],
+   "problem": "The newest finals and CAs are held out as mock exams, so the app never practises them. You asked (6 Dec) whether held-out is a good approach at all, since the trainer should train every possibility, and whether mechanisms need it as strictly as physical chemistry. Nothing merges to main until this is settled.",
+   "take": "Held-out papers are the only honest measure of whether the training transfers to unseen questions; once used for practice, no fresh mock exists. For CM2031 mechanisms the loss from holding them out is smaller, because the notes' own mechanisms are now all drilled. A middle path: keep one final per module held out, release the rest.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "As now: all held-out papers stay mocks",
+     "asIs": true
+    },
+    {
+     "id": "one",
+     "label": "Keep one final per module as the mock; release the rest for practice"
+    },
+    {
+     "id": "none",
+     "label": "Release everything for practice; no mocks"
+    }
+   ],
+   "park": false,
+   "items": [],
+   "refs": [],
+   "categoryName": "Rules to set first"
+  },
+  {
+   "id": "cm2041-t7-t8",
+   "category": "rule",
+   "title": "CM2041 T7 and T8: keep the notes-only chunks the blind audit may have influenced?",
+   "lex": [],
+   "problem": "When Claude wrote the rule that picked the CM2041 notes-only chunks, it had already read the held-out blind audit's skill list. Of the seven chunks chosen, T7 (partial derivatives) matches one of those skills and T8 (heat capacities) is close to another, so practice on them can raise the CM2041 mock score on held-out parts worth up to 30 of 300 marks (reports/cm2041-syllabus-pass_v1_2026-12-06.md).",
+   "take": "The rule picks both up on its own terms and a real student would study them, so keeping them is the better bet for marks; dropping them until after the mock keeps the mock clean.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep T7 and T8 in practice",
+     "asIs": true
+    },
+    {
+     "id": "drop",
+     "label": "Drop T7 and T8 until after the CM2041 mock"
+    }
+   ],
+   "park": false,
+   "items": [],
+   "refs": [],
+   "categoryName": "Rules to set first"
+  },
+  {
    "id": "hydrogenolysis",
    "category": "key-vs-notes",
    "title": "H₂/Pd-C on benzyl ethers: the keys contradict Qiao's notes",
@@ -6627,6 +6737,32 @@
    "refs": [
     "final AY21/22 Q4"
    ],
+   "categoryName": "No usable key answer (Claude-written)"
+  },
+  {
+   "id": "aldol-substrate",
+   "category": "key-gap",
+   "title": "Intramolecular aldol drill: octane-2,7-dione or the notes' hexane-2,5-dione?",
+   "lex": [
+    "intramolecular-aldol"
+   ],
+   "problem": "The lexicon drill's example is octane-2,7-dione (to 1-acetyl-2-methylcyclopentene), which Claude chose; the notes (Qiao L5 p13) and Tutorial 5 Q1 use hexane-2,5-dione (to 3-methylcyclopent-2-enone). The mechanism drill already uses hexane-2,5-dione. A case of the general question above.",
+   "course": "Qiao L5 p13: hexane-2,5-dione, set as \"Mechanism??\" with no answer drawn.",
+   "take": "Follow whatever you choose for the general rule; with \"both\", the lexicon drill keeps octane-2,7-dione as the transfer case.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep octane-2,7-dione",
+     "asIs": true
+    },
+    {
+     "id": "switch",
+     "label": "Switch to hexane-2,5-dione"
+    }
+   ],
+   "park": false,
+   "items": [],
+   "refs": [],
    "categoryName": "No usable key answer (Claude-written)"
   },
   {
