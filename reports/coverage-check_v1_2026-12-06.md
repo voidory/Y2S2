@@ -57,7 +57,7 @@ Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide �
   - SOCl2/pyridine (p29)
   - PBr3 (p31)
   - SN1 of t-BuOH + HBr (p44)
-- **T2.5** (6 Dec: Hg(II) hydration and acetylide SN2 added. Alkyne hydroboration has no arrows in the notes (p12 shows only enol → ketone), so nothing was added. Na/NH3 needs fishhook arrows):
+- **T2.5** (6 Dec: Hg(II) hydration and acetylide SN2 added. Alkyne hydroboration has no arrows in the notes (p12 shows only enol → ketone), so nothing was added. Na/NH3 added 7 Dec, see C2):
   - Hg(II) hydration + tautomerism (p11)
   - alkyne hydroboration → enol → ketone (p12)
   - Na/NH3 reduction of an alkyne (p16; T5 p37)
@@ -66,7 +66,7 @@ Robinson, Wittig, kinetic enolate alkylation, Smiles rearrangement, polyketide �
   - bromonium dibromination (p3)
   - hydroboration transition state (p6)
   - directed epoxidation of an allylic alcohol (p9)
-- **T5** (6 Dec: amide → iminium → amine with LiAlH4, DIBAL on an ester and on a Weinreb amide, BH3 on the acyl borate, the Birch enol-ether hydrolysis and its conjugation in strong acid. Not added: LiAlH4 on a ketone (p11, the same arrows as the NaBH4 one already in), nitriles (p21 shows intermediates, no arrows), axial/equatorial attack (3D reasoning, not arrows), Li/NH3 and Birch (single electrons, fishhook arrows)):
+- **T5** (6 Dec: amide → iminium → amine with LiAlH4, DIBAL on an ester and on a Weinreb amide, BH3 on the acyl borate, the Birch enol-ether hydrolysis and its conjugation in strong acid. Not added: LiAlH4 on a ketone (p11, the same arrows as the NaBH4 one already in), nitriles (p21 shows intermediates, no arrows), axial/equatorial attack (3D reasoning, not arrows), Li/NH3 on the decalone (p36, see C2). Birch added 7 Dec, see C2):
   - hydride reduction of an amide via the iminium (p7)
   - LiAlH4 (p11)
   - DIBAL with a ketone or ester (p18)
