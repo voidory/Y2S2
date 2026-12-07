@@ -172,6 +172,22 @@ function seeded(NOW = Date.now()) {
   for (const [w, h, tag] of [[1366, 660, 'laptop'], [390, 844, 'phone']]) {
     p = await open(w, h, seeded());
     for (const r of ['practise', 'stats', 'session', 'log']) { await visit(p, r); await shot(p, `${tag}-${r}`); await noOverflow(p, `${tag} ${r}`); }
+    if (tag === 'phone') {
+      await p.context().route(lec.url, r => r.fulfill({ status: 200, contentType: 'application/pdf', body: pdf }));
+      // the other pages: nothing wider than the screen (clipped drawings included), and the bottom bar on screen
+      for (const r of ['lectures', `lectures/${lec.id}`, `lectures/${lec.id}/reel`, 'learn', 'atlas', 'forms', 'resolve', 'lexicon', 'files']) {
+        await visit(p, r); await p.waitForTimeout(/atlas|forms/.test(r) ? 1500 : 300); await noOverflow(p, `phone ${r}`);
+        const wide = await p.evaluate(() => [...document.querySelectorAll('.stage .mol, .read .mol, button, .start')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.right > innerWidth + 1; }).length);
+        check(!wide, `phone ${r}: ${wide} drawings or buttons run off the right edge`);
+        if (/atlas|forms/.test(r)) {
+          const fr = await (await p.$('.embed iframe:not([hidden])'))?.contentFrame();
+          const ok = fr && await fr.evaluate(() => { const d = document.querySelector('.dock, footer, .bar'); return !d || d.getBoundingClientRect().bottom <= innerHeight + 1; });
+          const outer = await p.evaluate(() => { const e = document.querySelector('.embed'); return e && e.getBoundingClientRect().bottom <= innerHeight + 1; });
+          check(ok && outer, `phone ${r}: the embedded view runs below the screen`);
+        }
+      }
+      await shot(p, 'phone-forms');
+    }
     await p.context().close();
   }
   await baselines(browser);

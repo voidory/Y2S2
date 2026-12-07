@@ -173,6 +173,9 @@ function openWhy(id) {
   cur.why = { w, k: 0, was: !cur.audio.paused };
   cur.audio.pause();
   paintWhy();
+  // on a phone the list sits below the reel: bring the box (drawn over the frame) into view
+  const box = document.getElementById('reel-box');
+  if (box && (box.getBoundingClientRect().top < 0 || box.getBoundingClientRect().bottom > innerHeight)) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 function closeWhy() {
   if (!cur?.why) return;
