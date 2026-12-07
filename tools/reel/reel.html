@@ -55,7 +55,7 @@
 <div class="cap" id="cap"></div>
 <div class="foot" id="foot"></div>
 <script>
-// window.REEL = { header, footer, beats: [{ kicker, start, end, lines: [{ show, start, end }], shots: [{ start, end, page|mech|card, ... }], flag }], pages: { n: { src, w, h } }, mechs: { id: { steps: [{svg, label}] } } }
+// window.REEL = { header, footer, beats: [{ kicker, start, end, lines: [{ start, end, words: [{ t, s, e }] }], shots: [{ start, end, page|mech|card, ... }], flag }], pages: { n: { src, w, h } }, mechs: { id: { steps: [{svg, label}] } } }
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = x => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -141,16 +141,12 @@ function render(t) {
   const mech = B.shots.find(s => s.mech);
   $('cite').style.opacity = fade;
   $('cite').innerHTML = (pages.length ? `<span class="chip">Topic 5 slides · p${pages.join(', p')}</span>` : '') + (mech ? `<span class="chip">mechanism: ${R.mechs[mech.mech].source}</span>` : '') + (B.flag ? `<span class="flag">${B.flag}</span>` : '');
-  // caption: the current line, words lit as they are (roughly) spoken
+  // caption: the current line, each word lit at the time the voice says it (word timings from the TTS)
   let li = B.lines.findIndex(l => t < l.end + 0.2);
   if (li < 0) li = B.lines.length - 1;
   const L = B.lines[li];
-  const words = L.show.split(' ');
-  // reading position by characters, so long words take longer
-  const total = L.show.length, pos = clamp((t - L.start) / (L.end - L.start)) * total;
-  let acc = 0;
   $('cap').style.opacity = fade;
-  $('cap').innerHTML = words.map(w => { const a = acc; acc += w.length + 1; const cls = pos >= acc ? 's' : pos >= a ? 'c' : ''; return `<span class="w ${cls}">${w}</span>`; }).join(' ');
+  $('cap').innerHTML = L.words.map(w => `<span class="w ${t >= w.e ? 's' : t >= w.s ? 'c' : ''}">${w.t}</span>`).join(' ');
 }
 window.render = render;
 </script>

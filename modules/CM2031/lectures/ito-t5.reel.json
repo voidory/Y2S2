@@ -1,12 +1,12 @@
 {
   "lecture": "ito-t5",
   "title": "Reduction in two minutes",
-  "note": "A glimpse, not a lesson: the beats the open papers reward most, each citing its slide. Narration is Claude's, from the slides. Each line is [spoken, shown] when the caption is written differently from how it is said.",
+  "note": "A glimpse, not a lesson: the beats the open papers reward most, each citing its slide. Narration is Claude's, from the slides. In a line, {shown|spoken} captions one thing and says another; a shot's \"at\" starts it on that word.",
   "beats": [
     {
       "kicker": "Topic 5 · Reduction",
       "lines": [
-        "Topic five, reduction, in two minutes.",
+        "{Topic 5,|Topic five,} reduction, in two minutes.",
         "Three ways to add electrons: hydrides, hydrogen on a metal, and dissolving metals."
       ],
       "shots": [
@@ -53,22 +53,10 @@
     {
       "kicker": "The reagent table",
       "lines": [
-        [
-          "Learn this table as a picture.",
-          "Learn this table as a picture."
-        ],
-        [
-          "Lithium aluminium hydride reduces everything.",
-          "LiAlH₄ reduces everything."
-        ],
-        [
-          "Sodium borohydride stops after ketones.",
-          "NaBH₄ stops after ketones."
-        ],
-        [
-          "Cyanoborohydride touches only the imine.",
-          "NaBH₃CN touches only the imine."
-        ]
+        "Learn this table as a picture.",
+        "{LiAlH₄|Lithium aluminium hydride} reduces everything.",
+        "{NaBH₄|Sodium borohydride} stops after ketones.",
+        "{NaBH₃CN|Cyanoborohydride} touches only the imine."
       ],
       "shots": [
         {
@@ -144,14 +132,8 @@
     {
       "kicker": "Two rule-breakers",
       "lines": [
-        [
-          "Die-bal only partly reduces esters, so it can stop at the aldehyde.",
-          "DIBAL only partly reduces esters, so it can stop at the aldehyde."
-        ],
-        [
-          "Borane reduces acids and amides, but not esters.",
-          "BH₃ reduces acids and amides, but not esters."
-        ]
+        "DIBAL only partly reduces esters, so it can stop at the aldehyde.",
+        "{BH₃|Borane} reduces acids and amides, but not esters."
       ],
       "shots": [
         {
@@ -194,10 +176,7 @@
     {
       "kicker": "Why DIBAL stops",
       "lines": [
-        [
-          "Die-bal grabs the carbonyl oxygen and hands over one hydride.",
-          "DIBAL grabs the carbonyl oxygen and hands over one hydride."
-        ],
+        "DIBAL grabs the carbonyl oxygen and hands over one hydride.",
         "The alkoxy oxygen locks onto aluminium, so nothing collapses until workup: you get the aldehyde."
       ],
       "shots": [
@@ -214,10 +193,7 @@
     {
       "kicker": "Weinreb amides",
       "lines": [
-        [
-          "A Wine-reb amide does it better.",
-          "A Weinreb amide does it better."
-        ],
+        "A Weinreb amide does it better.",
         "Its methoxy oxygen makes a five-membered chelate, more stable than the ester's."
       ],
       "shots": [
@@ -239,10 +215,7 @@
     {
       "kicker": "Chemoselectivity",
       "lines": [
-        [
-          "Borohydride takes the aldehyde and spares the ester.",
-          "NaBH₄ takes the aldehyde and spares the ester."
-        ],
+        "{NaBH₄|Borohydride} takes the aldehyde and spares the ester.",
         "To reduce only the ester, protect the aldehyde as an acetal first."
       ],
       "shots": [
@@ -278,10 +251,7 @@
       "kicker": "Enones: 1,2 or 1,4",
       "lines": [
         "An enone has two electrophilic carbons: the hard carbonyl carbon and the soft beta carbon.",
-        [
-          "Lithium aluminium hydride mostly attacks the carbonyl. Sodium borohydride goes to the beta carbon.",
-          "LiAlH₄: mostly 1,2 (85 : 15). NaBH₄: all 1,4 (0 : 100)."
-        ]
+        "{LiAlH₄:|Lithium aluminium hydride} mostly {1,2 (85 : 15).|attacks the carbonyl.} {NaBH₄:|Sodium borohydride} {all 1,4 (0 : 100).|goes to the beta carbon.}"
       ],
       "shots": [
         {
@@ -309,7 +279,7 @@
       "kicker": "Axial or equatorial",
       "lines": [
         "On a locked cyclohexanone, small hydrides attack axially and give the equatorial alcohol.",
-        "Bulky ones attack equatorially: eighty-six to fourteen, against four to ninety-six.",
+        "Bulky ones attack equatorially: {86 : 14,|eighty-six to fourteen,} against {4 : 96.|four to ninety-six.}",
         "The reason: torsional strain for small ones, steric clash for bulky ones."
       ],
       "shots": [
@@ -337,7 +307,8 @@
               0.44,
               0.1
             ]
-          ]
+          ],
+          "at": "86"
         },
         {
           "page": 27,
@@ -346,7 +317,8 @@
             0.08,
             0.92,
             0.88
-          ]
+          ],
+          "at": "steric"
         }
       ],
       "flag": "Open question on the resolve page: the 96 : 4 figure"
@@ -389,12 +361,9 @@
     {
       "kicker": "Birch reduction",
       "lines": [
-        "Lithium in ammonia stops a benzene ring at the one-four diene.",
+        "Lithium in ammonia stops a benzene ring at the {1,4-diene.|one-four diene.}",
         "A donor like methoxy stays on a double bond: ortho-meta.",
-        [
-          "A withdrawing group ends on the s p three carbon: ipso-para.",
-          "A withdrawing group ends on the sp³ carbon: ipso–para."
-        ]
+        "A withdrawing group ends on the {sp³|s p three} carbon: {ipso–para.|ipso-para.}"
       ],
       "shots": [
         {
