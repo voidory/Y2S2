@@ -71,6 +71,8 @@ window.addEventListener('hashchange', route);
 // Phones: the dock slides away while you scroll down and comes back when you scroll up (CSS: body.dock-away).
 let lastY = 0;
 window.addEventListener('scroll', () => { const y = window.scrollY; document.body.classList.toggle('dock-away', y > lastY && y > 60); lastY = y; }, { passive: true });
+// Ask the browser to keep this site's storage (it may evict it under pressure, or after a week unused in Safari).
+try { navigator.storage?.persist?.(); } catch { /* not offered */ }
 window.addEventListener('beforeunload', e => { if (!store.persistent && store.unsaved() > 0) { e.preventDefault(); e.returnValue = ''; } });
 
 (async () => { await loadContent(); route(); })();

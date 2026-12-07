@@ -148,6 +148,24 @@ function seeded(NOW = Date.now()) {
   check(await p.$$eval('.f', x => x.length) === n - 1, 'stats: dismiss did not hide the finding');
   await p.click('.dock .start'); await p.waitForTimeout(400);
   check(await p.$('.plan'), 'stats: the fix session has no plan banner');
+  // Progress round trip in a real browser: save the file, open a fresh profile, load it, get everything back
+  // (attempts, and the dismissed finding, which lives in prefs).
+  const seededN = (await stored(p)).length;
+  await visit(p, 'files');
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('.acts [data-a="save"]')]);
+  const saved = path.join(require('os').tmpdir(), `y2s2-smoke-${process.pid}.json`);
+  await dl.saveAs(saved);
+  check(!(await p.$('.top .unsaved')), 'files: the unsaved warning stayed after saving');
+  await p.context().close();
+  p = await open(1440, 900);
+  check((await stored(p)).length === 0, 'round trip: the fresh profile is not empty');
+  await visit(p, 'files');
+  const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click('.acts [data-a="load-progress"]')]);
+  await fc.setFiles(saved); await p.waitForTimeout(500);
+  check((await stored(p)).length === seededN, `round trip: loaded ${(await stored(p)).length} of ${seededN} attempts`);
+  await visit(p, 'stats');
+  check(await p.$$eval('.f', x => x.length) === n - 1, 'round trip: the dismissed finding came back');
+  require('fs').unlinkSync(saved);
   await p.context().close();
 
   // Smaller screens.

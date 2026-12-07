@@ -848,6 +848,7 @@ body.reel-on .app { grid-template-columns: minmax(0, 1.3fr) minmax(260px, .8fr);
 .chair-fig svg .axh text { fill: #D97757; font-weight: 700; }
 .chair-fig svg .hl { stroke-width: 2; fill-opacity: .35; }
 .why-ex { border-top: 1px solid #DEDAD0; padding-top: .5em; }
+.save-nudge { margin: var(--sp4) 0 0; padding: var(--sp3); border: 1.5px solid var(--act); border-radius: 8px; font-size: var(--t2); display: flex; flex-wrap: wrap; gap: var(--sp2); align-items: center; }
 </style>
 </head>
 <body>
@@ -2331,18 +2332,28 @@ function read(key, fallback) {
 function write(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }
+// A refused write after storage worked at start (quota, private mode turned on) is remembered, so the page can say so.
+function keep(key, value) {
+  const ok = write(key, value);
+  if (!ok && store.persistent) store.writeFailed = true;
+  return ok;
+}
+// Prefs that record what you did (stop picks, why boxes opened, detector dismissals...) travel in the progress file;
+// on load, local values win and the file fills what is missing. Pure view settings stay on the device.
+const DEVICE_PREFS = new Set(['scope', 'v']);
 
 const store = {
   progress: read(KEY_PROGRESS, { format: 'y2s2-progress/1', attempts: [], savedAt: null, savedCount: 0 }),
   packs: read(KEY_PACKS, []),       // extra content packs the user loaded (e.g. a private past-paper pack)
   prefs: read(KEY_PREFS, { module: null }),
   persistent: write('y2s2.probe', 1),
+  writeFailed: false,
 
   // Decisions on the Resolve page: {issueId: {choice, note, t}}. Saved in the progress file, so Claude can read them.
   setDecision(id, d) {
     this.progress.decisions = { ...(this.progress.decisions || {}) };
     if (d) this.progress.decisions[id] = { ...d, t: Date.now() }; else delete this.progress.decisions[id];
-    write(KEY_PROGRESS, this.progress);
+    keep(KEY_PROGRESS, this.progress);
   },
   unsavedDecisions() { return Object.values(this.progress.decisions || {}).filter(d => d.t > (this.progress.savedAt || 0)).length; },
 
@@ -2350,18 +2361,34 @@ const store = {
     if (!validAttempt(at)) return false;
     if (this.progress.attempts.some(a => a.id === at.id)) return false;
     this.progress.attempts.push(at);
-    write(KEY_PROGRESS, this.progress);
+    keep(KEY_PROGRESS, this.progress);
     return true;
   },
   unsaved() { return this.progress.attempts.length - (this.progress.savedCount || 0); },
-  setPref(k, v) { this.prefs[k] = v; write(KEY_PREFS, this.prefs); },
+  setPref(k, v) { this.prefs[k] = v; keep(KEY_PREFS, this.prefs); },
+  // Days since the last save to a file (Infinity if never), for the reminder.
+  daysSinceSave(now = Date.now()) { return this.progress.savedAt ? (now - this.progress.savedAt) / 864e5 : Infinity; },
+  // Remind after a session when there is real work outside any file: 20 attempts, or any held only here for 3 days
+  // (counted from the oldest unsaved attempt, so a first session is not nagged).
+  needsSave(now = Date.now()) {
+    const n = this.unsaved() + this.unsavedDecisions(), first = this.progress.attempts[this.progress.savedCount || 0];
+    return n >= 20 || (n > 0 && (first ? (now - first.t) / 864e5 : this.daysSinceSave(now)) >= 3);
+  },
 
-  exportProgress() {
+  // Everything a fresh browser needs to carry on: attempts, resolve-page decisions, and the prefs that record history.
+  progressFile() {
+    const prefs = Object.fromEntries(Object.entries(this.prefs).filter(([k]) => !DEVICE_PREFS.has(k)));
+    return { format: 'y2s2-progress/1', savedAt: new Date().toISOString(), attempts: this.progress.attempts, decisions: this.progress.decisions || {}, prefs };
+  },
+  markSaved() {
     this.progress.savedAt = Date.now();
     this.progress.savedCount = this.progress.attempts.length;
-    write(KEY_PROGRESS, this.progress);
-    const d = new Date().toISOString().slice(0, 10);
-    download(`y2s2-progress-${d}.json`, JSON.stringify({ format: 'y2s2-progress/1', attempts: this.progress.attempts, decisions: this.progress.decisions || {} }, null, 1));
+    keep(KEY_PROGRESS, this.progress);
+  },
+  exportProgress() {
+    const text = JSON.stringify(this.progressFile(), null, 1);
+    this.markSaved();
+    download(`y2s2-progress-${new Date().toISOString().slice(0, 10)}.json`, text);
   },
 
   // Merge a progress file into what is stored, deduplicating by attempt id (so two devices can be combined).
@@ -2369,13 +2396,24 @@ const store = {
     if (!obj || !Array.isArray(obj.attempts)) throw new Error('This file has no attempts list, so it is not a Y2S2 progress file.');
     const have = new Set(this.progress.attempts.map(a => a.id));
     const added = obj.attempts.filter(a => validAttempt(a) && !have.has(a.id));
-    this.progress.attempts.push(...added);
+    // The file's attempts are in a file; local ones not yet saved stay unsaved (they go after, so the count still works).
+    const n = this.progress.savedCount || 0, A = this.progress.attempts;
+    this.progress.attempts = [...A.slice(0, n), ...added, ...A.slice(n)];
+    this.progress.savedCount = n + added.length;
     // Decisions: the newer one wins.
     const dec = { ...(this.progress.decisions || {}) };
     for (const [k, v] of Object.entries(obj.decisions || {})) if (v && (typeof v.choice === 'string' || v.choice === null) && (!dec[k] || (v.t || 0) > (dec[k].t || 0))) dec[k] = v;
     this.progress.decisions = dec;
-    this.progress.savedCount = this.progress.attempts.length;
-    write(KEY_PROGRESS, this.progress);
+    keep(KEY_PROGRESS, this.progress);
+    // Prefs: local values win; the file fills keys this browser lacks, and merges per-item maps (stop picks...).
+    const P = obj.prefs && typeof obj.prefs === 'object' ? obj.prefs : {};
+    for (const [k, v] of Object.entries(P)) {
+      if (DEVICE_PREFS.has(k)) continue;
+      const mine = this.prefs[k];
+      if (mine === undefined || mine === null) this.prefs[k] = v;
+      else if (v && typeof v === 'object' && !Array.isArray(v) && typeof mine === 'object' && !Array.isArray(mine)) this.prefs[k] = { ...v, ...mine };
+    }
+    keep(KEY_PREFS, this.prefs);
     return added.length;
   },
 
@@ -2389,7 +2427,7 @@ const store = {
 
   clearProgress() {
     this.progress = { format: 'y2s2-progress/1', attempts: [], savedAt: null, savedCount: 0 };
-    write(KEY_PROGRESS, this.progress);
+    keep(KEY_PROGRESS, this.progress);
   },
 };
 
@@ -3018,7 +3056,7 @@ function nav() {
   const n = findings().flags.length, un = store.unsaved(), ud = store.unsavedDecisions();
   const open = app.content.issues.filter(i => issueState(i, store.progress.decisions) === 'open').length;
   top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a><p class="nav" role="navigation" aria-label="Pages">${PAGES.map((p, i) => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>${LABEL[p] || p}${p === 'stats' && n ? `<span class="badge" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
-    <span class="right">${un > 0 || ud > 0 ? `<a class="unsaved" href="#/files">${[un && plural(un, 'attempt'), ud && plural(ud, 'decision')].filter(Boolean).join(' and ')} not saved to a file</a>` : ''}${app.content.issues.length ? `<a href="#/resolve"${cur === 'resolve' ? ' aria-current="page"' : ''}>resolve${open ? `<span class="badge" title="${plural(open, 'open problem')}">${open}</span>` : ''}</a>` : ''}<a href="#/lectures"${cur === 'lectures' ? ' aria-current="page"' : ''}>lectures</a><a href="#/learn"${cur === 'learn' ? ' aria-current="page"' : ''}>learn</a><a href="#/lexicon"${cur === 'lexicon' ? ' aria-current="page"' : ''}>lexicon</a><a href="#/files"${cur === 'files' ? ' aria-current="page"' : ''}>files</a></span>`;
+    <span class="right">${store.writeFailed ? '<a class="unsaved" href="#/files"><b>this browser stopped storing progress: save to a file now</b></a>' : un > 0 || ud > 0 ? `<a class="unsaved" href="#/files">${[un && plural(un, 'attempt'), ud && plural(ud, 'decision')].filter(Boolean).join(' and ')} not saved to a file</a>` : ''}${app.content.issues.length ? `<a href="#/resolve"${cur === 'resolve' ? ' aria-current="page"' : ''}>resolve${open ? `<span class="badge" title="${plural(open, 'open problem')}">${open}</span>` : ''}</a>` : ''}<a href="#/lectures"${cur === 'lectures' ? ' aria-current="page"' : ''}>lectures</a><a href="#/learn"${cur === 'learn' ? ' aria-current="page"' : ''}>learn</a><a href="#/lexicon"${cur === 'lexicon' ? ' aria-current="page"' : ''}>lexicon</a><a href="#/files"${cur === 'files' ? ' aria-current="page"' : ''}>files</a></span>`;
 }
 const noContent = () => {
   stage.innerHTML = '<div class="pg"><h1>No content loaded</h1><p class="lede">Load a content pack on the Files page.</p></div>';
@@ -3263,7 +3301,7 @@ function renderSummary() {
   stage.innerHTML = `<div class="pv">${ptop(R.length, R.map(r => r.score >= 1))}
     <div class="pbody">${planBanner()}${R.length ? `<p class="verdict">${full} of ${R.length} at full marks.</p>
       <ol class="summary">${R.map(r => `<li><span class="cd">${esc(idOf(r.key))}</span><span>${esc(nameOf(r.key))}</span><span class="sc">${Math.round(r.score * r.marks * 10) / 10} of ${r.marks} · ${STAGES[r.stage]}</span><span class="er">${r.err ? `<b>${esc(r.err)}</b>` : ''}</span></li>`).join('')}</ol>
-      <p class="say">Every attempt is in the log with its error class. The scheduler has re-ranked the chunks: a repeated error class or an open slip pulls its chunk forward.</p>`
+      <p class="say">Every attempt is in the log with its error class. The scheduler has re-ranked the chunks: a repeated error class or an open slip pulls its chunk forward.</p>${saveNudge()}`
       : '<p class="verdict no">No questions here.</p><p class="say">No chunk in this set has items. Choose other chunks or a wider scope on the practice page.</p>'}</div></div>`;
   read.innerHTML = `<h2>Session</h2><p class="sm">${F.active ? `Stats reads ${F.total} attempts and shows ${plural(F.flags.length, 'pattern')}.` : `Stats starts looking for patterns at ${F.need} attempts; ${F.total} so far.`}</p><p><a class="link" href="#/stats">Stats →</a></p>`;
   dock.innerHTML = `<div class="ticket"><p class="sent">${R.length ? 'Again, the same way?' : 'Back to the index.'}</p><button type="button" class="quiet" data-a="s-back">practice</button>${R.length ? `<button type="button" class="start" data-a="s-again"><span class="tri"></span>Again</button>` : ''}</div>`;
@@ -3320,12 +3358,19 @@ function renderTriageDone() {
   const T = S.tri, done = T.stems.filter(x => x.right != null), right = done.filter(x => x.right).length;
   const missed = done.filter(x => !x.right);
   stage.innerHTML = `<div class="pv">${ptop(done.length, done.map(x => x.right))}<div class="pbody">${planBanner()}<p class="verdict">${right} of ${done.length} named.</p>
-    ${missed.length ? `<ol class="summary">${missed.map(x => `<li><span class="cd">${esc(idOf(x.item.chunk))}</span><span>${esc(nameOf(x.item.chunk))}</span><span class="sc">${x.picked ? `you chose ${esc(idOf(x.picked))}` : 'time ran out'}</span><span class="er">${x.picked ? esc(nameOf(x.picked)) : ''}</span></li>`).join('')}</ol>` : done.length ? '<p class="say">Every question named correctly.</p>' : ''}</div></div>`;
+    ${saveNudge()}${missed.length ? `<ol class="summary">${missed.map(x => `<li><span class="cd">${esc(idOf(x.item.chunk))}</span><span>${esc(nameOf(x.item.chunk))}</span><span class="sc">${x.picked ? `you chose ${esc(idOf(x.picked))}` : 'time ran out'}</span><span class="er">${x.picked ? esc(nameOf(x.picked)) : ''}</span></li>`).join('')}</ol>` : done.length ? '<p class="say">Every question named correctly.</p>' : ''}</div></div>`;
   read.innerHTML = '<h2>Round complete</h2><p class="sm">Each answer is in the log as a triage attempt, with what you picked.</p>';
   dock.innerHTML = `<div class="ticket"><p class="sent">Another round?</p><button type="button" class="quiet" data-a="s-back">practice</button><button type="button" class="start" data-a="s-again"><span class="tri"></span>Again</button></div>`;
 }
 
+// After a session: if real work lives only in this browser, say so and offer the save right there.
+function saveNudge() {
+  if (!store.needsSave()) return '';
+  const n = store.unsaved(), d = store.daysSinceSave();
+  return `<p class="save-nudge" id="save-nudge">${plural(n, 'attempt')} ${n === 1 ? 'is' : 'are'} only in this browser (${d === Infinity ? 'never saved to a file' : `last file ${Math.floor(d)} day${Math.floor(d) === 1 ? '' : 's'} ago`}). Clearing site data or a new browser would lose ${n === 1 ? 'it' : 'them'}. <button type="button" class="start ink" data-a="save-nudge">Save progress</button></p>`;
+}
 const sessionActions = {
+  'save-nudge': () => { store.exportProgress(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); document.getElementById('save-nudge')?.remove(); nav(); },
   's-back': () => { stopTimer(); go('practise'); },
   's-again': () => startSession(S.spec),
   's-stage': el => { const c = S.cur; c.stage = +el.dataset.stage; c.showModel = c.stage === 0 && c.it.type === 'self'; c.start = Date.now(); stopTimer(); renderQuestion(); },
@@ -5025,6 +5070,8 @@ window.addEventListener('hashchange', route);
 // Phones: the dock slides away while you scroll down and comes back when you scroll up (CSS: body.dock-away).
 let lastY = 0;
 window.addEventListener('scroll', () => { const y = window.scrollY; document.body.classList.toggle('dock-away', y > lastY && y > 60); lastY = y; }, { passive: true });
+// Ask the browser to keep this site's storage (it may evict it under pressure, or after a week unused in Safari).
+try { navigator.storage?.persist?.(); } catch { /* not offered */ }
 window.addEventListener('beforeunload', e => { if (!store.persistent && store.unsaved() > 0) { e.preventDefault(); e.returnValue = ''; } });
 
 (async () => { await loadContent(); route(); })();

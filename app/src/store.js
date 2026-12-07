@@ -13,18 +13,28 @@ function read(key, fallback) {
 function write(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }
+// A refused write after storage worked at start (quota, private mode turned on) is remembered, so the page can say so.
+function keep(key, value) {
+  const ok = write(key, value);
+  if (!ok && store.persistent) store.writeFailed = true;
+  return ok;
+}
+// Prefs that record what you did (stop picks, why boxes opened, detector dismissals...) travel in the progress file;
+// on load, local values win and the file fills what is missing. Pure view settings stay on the device.
+const DEVICE_PREFS = new Set(['scope', 'v']);
 
 export const store = {
   progress: read(KEY_PROGRESS, { format: 'y2s2-progress/1', attempts: [], savedAt: null, savedCount: 0 }),
   packs: read(KEY_PACKS, []),       // extra content packs the user loaded (e.g. a private past-paper pack)
   prefs: read(KEY_PREFS, { module: null }),
   persistent: write('y2s2.probe', 1),
+  writeFailed: false,
 
   // Decisions on the Resolve page: {issueId: {choice, note, t}}. Saved in the progress file, so Claude can read them.
   setDecision(id, d) {
     this.progress.decisions = { ...(this.progress.decisions || {}) };
     if (d) this.progress.decisions[id] = { ...d, t: Date.now() }; else delete this.progress.decisions[id];
-    write(KEY_PROGRESS, this.progress);
+    keep(KEY_PROGRESS, this.progress);
   },
   unsavedDecisions() { return Object.values(this.progress.decisions || {}).filter(d => d.t > (this.progress.savedAt || 0)).length; },
 
@@ -32,18 +42,34 @@ export const store = {
     if (!validAttempt(at)) return false;
     if (this.progress.attempts.some(a => a.id === at.id)) return false;
     this.progress.attempts.push(at);
-    write(KEY_PROGRESS, this.progress);
+    keep(KEY_PROGRESS, this.progress);
     return true;
   },
   unsaved() { return this.progress.attempts.length - (this.progress.savedCount || 0); },
-  setPref(k, v) { this.prefs[k] = v; write(KEY_PREFS, this.prefs); },
+  setPref(k, v) { this.prefs[k] = v; keep(KEY_PREFS, this.prefs); },
+  // Days since the last save to a file (Infinity if never), for the reminder.
+  daysSinceSave(now = Date.now()) { return this.progress.savedAt ? (now - this.progress.savedAt) / 864e5 : Infinity; },
+  // Remind after a session when there is real work outside any file: 20 attempts, or any held only here for 3 days
+  // (counted from the oldest unsaved attempt, so a first session is not nagged).
+  needsSave(now = Date.now()) {
+    const n = this.unsaved() + this.unsavedDecisions(), first = this.progress.attempts[this.progress.savedCount || 0];
+    return n >= 20 || (n > 0 && (first ? (now - first.t) / 864e5 : this.daysSinceSave(now)) >= 3);
+  },
 
-  exportProgress() {
+  // Everything a fresh browser needs to carry on: attempts, resolve-page decisions, and the prefs that record history.
+  progressFile() {
+    const prefs = Object.fromEntries(Object.entries(this.prefs).filter(([k]) => !DEVICE_PREFS.has(k)));
+    return { format: 'y2s2-progress/1', savedAt: new Date().toISOString(), attempts: this.progress.attempts, decisions: this.progress.decisions || {}, prefs };
+  },
+  markSaved() {
     this.progress.savedAt = Date.now();
     this.progress.savedCount = this.progress.attempts.length;
-    write(KEY_PROGRESS, this.progress);
-    const d = new Date().toISOString().slice(0, 10);
-    download(`y2s2-progress-${d}.json`, JSON.stringify({ format: 'y2s2-progress/1', attempts: this.progress.attempts, decisions: this.progress.decisions || {} }, null, 1));
+    keep(KEY_PROGRESS, this.progress);
+  },
+  exportProgress() {
+    const text = JSON.stringify(this.progressFile(), null, 1);
+    this.markSaved();
+    download(`y2s2-progress-${new Date().toISOString().slice(0, 10)}.json`, text);
   },
 
   // Merge a progress file into what is stored, deduplicating by attempt id (so two devices can be combined).
@@ -51,13 +77,24 @@ export const store = {
     if (!obj || !Array.isArray(obj.attempts)) throw new Error('This file has no attempts list, so it is not a Y2S2 progress file.');
     const have = new Set(this.progress.attempts.map(a => a.id));
     const added = obj.attempts.filter(a => validAttempt(a) && !have.has(a.id));
-    this.progress.attempts.push(...added);
+    // The file's attempts are in a file; local ones not yet saved stay unsaved (they go after, so the count still works).
+    const n = this.progress.savedCount || 0, A = this.progress.attempts;
+    this.progress.attempts = [...A.slice(0, n), ...added, ...A.slice(n)];
+    this.progress.savedCount = n + added.length;
     // Decisions: the newer one wins.
     const dec = { ...(this.progress.decisions || {}) };
     for (const [k, v] of Object.entries(obj.decisions || {})) if (v && (typeof v.choice === 'string' || v.choice === null) && (!dec[k] || (v.t || 0) > (dec[k].t || 0))) dec[k] = v;
     this.progress.decisions = dec;
-    this.progress.savedCount = this.progress.attempts.length;
-    write(KEY_PROGRESS, this.progress);
+    keep(KEY_PROGRESS, this.progress);
+    // Prefs: local values win; the file fills keys this browser lacks, and merges per-item maps (stop picks...).
+    const P = obj.prefs && typeof obj.prefs === 'object' ? obj.prefs : {};
+    for (const [k, v] of Object.entries(P)) {
+      if (DEVICE_PREFS.has(k)) continue;
+      const mine = this.prefs[k];
+      if (mine === undefined || mine === null) this.prefs[k] = v;
+      else if (v && typeof v === 'object' && !Array.isArray(v) && typeof mine === 'object' && !Array.isArray(mine)) this.prefs[k] = { ...v, ...mine };
+    }
+    keep(KEY_PREFS, this.prefs);
     return added.length;
   },
 
@@ -71,7 +108,7 @@ export const store = {
 
   clearProgress() {
     this.progress = { format: 'y2s2-progress/1', attempts: [], savedAt: null, savedCount: 0 };
-    write(KEY_PROGRESS, this.progress);
+    keep(KEY_PROGRESS, this.progress);
   },
 };
 

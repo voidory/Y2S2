@@ -748,3 +748,4 @@ body.reel-on .app { grid-template-columns: minmax(0, 1.3fr) minmax(260px, .8fr);
 .chair-fig svg .axh text { fill: #D97757; font-weight: 700; }
 .chair-fig svg .hl { stroke-width: 2; fill-opacity: .35; }
 .why-ex { border-top: 1px solid #DEDAD0; padding-top: .5em; }
+.save-nudge { margin: var(--sp4) 0 0; padding: var(--sp3); border: 1.5px solid var(--act); border-radius: 8px; font-size: var(--t2); display: flex; flex-wrap: wrap; gap: var(--sp2); align-items: center; }
