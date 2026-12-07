@@ -710,10 +710,18 @@ body.lec-on .app { grid-template-columns: minmax(0, 1.3fr) minmax(280px, .85fr);
 }
 
 /* ---- reel: the lecture glimpse played live, with prediction stops (reel.js). The frame keeps the video's palette. */
-body.reel-on .app { grid-template-columns: minmax(0, 1.3fr) minmax(260px, .8fr); }
+/* The reel is a window onto one large page (tools/reel/reel.html, page mode): it takes the whole stage; the notes
+   (stops, why boxes, drills) open beside it from the dock. */
+body.reel-on .app { grid-template-columns: minmax(0, 1fr); }
+body.reel-on .read { display: none; }
+body.reel-on.reel-side .app { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); }
+body.reel-on.reel-side .read { display: block; }
+body.reel-on .stage:has(.reel) { overflow: hidden; }
+.reel-box .reel-q { max-width: 640px; margin: 0 auto; }
+.reel { display: flex; flex-direction: column; height: 100%; max-width: none; padding-bottom: 0; }
 .reel .crumb { margin: var(--sp3) 0 var(--sp2); font-size: 13px; }
-.reel-box { position: relative; width: min(100%, calc((100dvh - 200px) * .5625)); aspect-ratio: 9 / 16; margin: 0 auto; overflow: hidden; border-radius: 10px; background: #F0EEE6; box-shadow: 0 0 0 1px var(--hair); container-type: inline-size; }
-.reel-fr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.reel-box { position: relative; flex: 1; min-height: 360px; width: 100%; margin: 0 0 var(--sp2); overflow: hidden; border-radius: 10px; background: #F0EEE6; box-shadow: 0 0 0 1px var(--hair); container-type: inline-size; }
+.reel-fr { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
 .reel-hit { position: absolute; inset: 0; z-index: 1; background: none; border: 0; cursor: pointer; }
 .reel-q[hidden] { display: none; }
 .reel-q { position: absolute; z-index: 2; left: 3.7%; right: 3.7%; top: 15%; bottom: 3%; overflow-y: auto; border-radius: 12px; background: #FAF9F5; border: 2px solid #D97757; color: #141413; padding: 6% 7%; display: flex; flex-direction: column; gap: .7em; font-size: clamp(13px, 1.6cqw + 8px, 18px); }
@@ -734,7 +742,7 @@ body.reel-on .app { grid-template-columns: minmax(0, 1.3fr) minmax(260px, .8fr);
 .reel-st { font-family: var(--mono); font-size: 11px; color: var(--grey); text-transform: uppercase; }
 .reel-st.ok { color: var(--ink); font-weight: 700; }
 .reel-st.no { color: var(--act); }
-@media (max-width: 760px) { body.reel-on .app { grid-template-columns: minmax(0, 1fr); } .reel-box { width: min(100%, calc((100dvh - 230px) * .5625)); } }
+@media (max-width: 760px) { body.reel-on .app, body.reel-on.reel-side .app { grid-template-columns: minmax(0, 1fr); } body.reel-on.reel-side .read { display: none; } .reel-box { height: calc(100dvh - 230px); flex: none; } }
 /* why boxes over the reel (reel.js): same card as the stops, a zooming figure per panel */
 .reel-wb[hidden] { display: none; }
 .reel-wb { position: absolute; z-index: 2; right: 4%; top: 8.5%; padding: .3em .9em; border: 1.5px solid #D97757; border-radius: 999px; background: #FAF9F5; color: #D97757; font: 600 clamp(12px, 1.2cqw + 8px, 16px) var(--body, sans-serif); cursor: pointer; }
@@ -819,7 +827,7 @@ body.reel-on .app { grid-template-columns: minmax(0, 1.3fr) minmax(260px, .8fr);
   /* a dock menu opens as a sheet above the tab bar */
   .menu { position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: var(--tabh) !important; min-width: 0; max-height: 60dvh; overflow-y: auto; border-width: 2px 0 0; z-index: 40; }
   .menu button { padding: 12px var(--gutL); font-size: 18px; }
-  .reel-box { width: min(100%, calc((100dvh - 300px) * .5625)); }
+  .reel-box { height: calc(100dvh - 265px); flex: none; }
   .more-l { margin: 0 calc(-1 * var(--gutL)); }
   .reel-w.sheet { position: fixed; z-index: 35; inset: 0 0 var(--tabh) 0; border: 0; border-top: 2px solid #D97757; border-radius: 0; font-size: 16px;
     padding: calc(env(safe-area-inset-top, 0px) + 16px) var(--gutR) 24px var(--gutL); }

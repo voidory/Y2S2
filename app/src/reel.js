@@ -59,6 +59,7 @@ export function renderReel(id, why = '') {
 function paint(R, L, html) {
   document.body.dataset.read = '';
   document.body.classList.add('reel-on');
+  document.body.classList.toggle('reel-side', !!prefs().side);
   stage.innerHTML = `<div class="pg wide reel"><p class="crumb"><a href="#/lectures">lectures</a> · <a href="#/lectures/${esc(L.id)}">${esc(L.lecturer)}: ${esc(L.title)}</a></p>
     <div class="reel-box" id="reel-box"><iframe class="reel-fr" id="reel-fr" title="${esc(R.title)}" tabindex="-1"></iframe><div class="reel-q" id="reel-q" hidden></div><div class="reel-q reel-w" id="reel-w" hidden role="dialog" aria-label="Why"></div>
       <button type="button" class="reel-wb" id="reel-wb" data-a="reel-why" hidden>why?</button>
@@ -70,6 +71,7 @@ function paint(R, L, html) {
   audio.addEventListener('ended', () => { cur.ended = true; paintRead(); paintDock(); });
   audio.addEventListener('play', paintDock); audio.addEventListener('pause', paintDock);
   cur.fr.addEventListener('load', () => {
+    send({ mode: 'page' });
     send({ reel: { ...R, audioData: undefined, pages: Object.fromEntries(Object.entries(R.pages).map(([n, p]) => [n, { w: 1100, h: Math.round(1100 * p.aspect) }])) } });
     send({ t: audio.currentTime });
     fit();
@@ -80,12 +82,8 @@ function paint(R, L, html) {
   paintRead(); paintDock();
   loop();
 }
-// The frame is 1080 × 1920; scale it to the box.
-function fit() {
-  const box = document.getElementById('reel-box');
-  if (!box || !cur) return;
-  cur.fr.style.transform = `scale(${box.clientWidth / 1080})`;
-}
+// The frame fills the box (page mode): it lays the page out to its own size, so nothing is scaled here.
+function fit() {}
 const send = m => { try { cur?.fr.contentWindow?.postMessage(m, '*'); } catch { /* frame gone */ } };
 // The page images are blob URLs of this document; the frame gets data URLs, which work in any origin (file:// too).
 function dataURL(u) {
@@ -283,10 +281,12 @@ function paintDock() {
       ${cur.ask || cur.why ? '' : `<button type="button" class="start" data-a="reel-toggle">${a.paused ? `<span class="tri"></span>${cur.ended ? 'Again' : a.currentTime > 0.1 ? 'Resume' : 'Play'}` : 'pause'}</button>`}
       <button type="button" data-a="reel-beat" data-d="1" aria-label="Next beat">⏭</button>
       <button type="button" data-a="reel-rate" title="Speed">${pr.rate}×</button>
-      <button type="button" data-a="reel-stops" aria-pressed="${pr.stops}" title="Stop before some beats and ask what comes next">stops ${pr.stops ? 'on' : 'off'}</button></span></div>`;
+      <button type="button" data-a="reel-stops" aria-pressed="${pr.stops}" title="Stop before some beats and ask what comes next">stops ${pr.stops ? 'on' : 'off'}</button>
+      <button type="button" data-a="reel-side" aria-pressed="${!!pr.side}" title="Stops, why boxes and drills beside the page">notes</button></span></div>`;
 }
 
 export const reelActions = {
+  'reel-side': () => { setPrefs({ side: !prefs().side }); document.body.classList.toggle('reel-side', !!prefs().side); paintDock(); },
   'reel-toggle': () => {
     if (!cur || cur.ask || cur.why) return;
     if (cur.audio.paused) { if (cur.ended) { cur.audio.currentTime = 0; cur.last = 0; cur.done.clear(); cur.ended = false; } cur.audio.play(); } else cur.audio.pause();
@@ -333,5 +333,5 @@ export function leaveReel() {
   if (cur) { cancelAnimationFrame(cur.raf); cur.audio.pause(); cur.audio.src = ''; }
   cur = null;
   window.removeEventListener('resize', fit);
-  document.body.classList.remove('reel-on');
+  document.body.classList.remove('reel-on', 'reel-side');
 }

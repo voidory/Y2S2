@@ -132,6 +132,8 @@ function seeded(NOW = Date.now()) {
   await visit(p, `lectures/${lec.id}/reel`); await p.waitForTimeout(4000); await noOverflow(p, 'reel');
   const fr = await (await p.$('#reel-fr'))?.contentFrame();
   check(fr && await fr.evaluate(() => Object.keys(window.REEL?.mols || {}).length > 0 && !Object.keys(window.REEL?.pages || {}).length), 'reel: the frame got no drawings, or got slide images');
+  // page mode: one large page holding every shot as a tile, the camera framing the live one
+  check(fr && await fr.evaluate(() => document.documentElement.classList.contains('pm') && document.querySelectorAll('#world .tile').length >= 8), 'reel: the frame is not in page mode with its tiles laid out');
   await p.click('[data-a="reel-toggle"].start'); await p.waitForTimeout(800);
   for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight');
   await p.waitForTimeout(800);
@@ -142,6 +144,8 @@ function seeded(NOW = Date.now()) {
   await p.keyboard.press(' '); await p.waitForTimeout(500);
   check(await p.isHidden('#reel-q'), 'reel: Space did not go on after the stop');
   // Why boxes: listed under "Go deeper"; one opens over the frame with a drawn figure, steps on, and Esc closes it.
+  check(await p.isHidden('.read'), 'reel: the notes pane is open by default');
+  await p.click('[data-a="reel-side"]'); await p.waitForTimeout(300);
   check((await p.$$('.read [data-a="reel-why"][data-id]')).length >= 3, 'reel: fewer than 3 why boxes listed');
   await p.click('.read [data-a="reel-why"][data-id="order"]'); await p.waitForTimeout(400);
   check(await p.isVisible('#reel-w') && await p.$('#reel-w .why-fig svg .hl'), 'reel: the why box shows no marked figure');

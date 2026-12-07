@@ -103,6 +103,36 @@
   .cap .w.s { color: var(--ink); }
   .cap .w.c { color: var(--ink); text-decoration: underline 4px var(--clay); text-underline-offset: 10px; }
   .foot { position: absolute; left: 56px; right: 56px; bottom: 44px; font-size: 22px; color: var(--mute); }
+
+  /* ---- page mode (the app): the whole viewport is a window onto one large page holding every illustration;
+     a camera, driven by the narration's clock, moves between them. Portrait mode above stays for the MP4s. */
+  html.pm, html.pm body { width: 100%; height: 100%; }
+  html.pm body > .bars, html.pm body > .hdr, html.pm body > .kick, html.pm body > .card, html.pm body > .cite, html.pm body > .cap, html.pm body > .foot { display: none; }
+  #world { display: none; }
+  html.pm #world { display: block; position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  html.pm .hud, html.pm .pcap, html.pm .pbars { display: flex; }
+  .hud, .pcap, .pbars { display: none; }
+  .tile { position: absolute; width: 1000px; height: 1000px; border-radius: 34px; background: #fff; border: 1.5px solid var(--line); box-shadow: 0 18px 50px rgba(20, 20, 19, .07); overflow: hidden; transition: box-shadow .6s, opacity .6s; }
+  .tile.live { box-shadow: 0 0 0 4px var(--clay), 0 24px 70px rgba(20, 20, 19, .14); }
+  .tile.ghost { background: rgba(255, 255, 255, .35); border: 8px dashed #CFCBC0; box-shadow: none; }
+  .tile.ghost::after { content: attr(data-lab); position: absolute; inset: 0; display: grid; place-items: center; font: 400 64px Newsreader, Georgia, serif; color: var(--faint); }
+  .tlab { position: absolute; font-size: 34px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); white-space: nowrap; }
+  .rowh { position: absolute; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 132px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+  .rowh small { display: block; font: 600 38px Inter, sans-serif; letter-spacing: .12em; color: var(--clay); margin-bottom: 18px; text-transform: uppercase; }
+  .rowh.dim { color: var(--mute); }
+  .pbars { position: fixed; left: 14px; right: 14px; top: 10px; gap: 5px; }
+  .pbars i { flex: 1; height: 4px; border-radius: 2px; background: #D9D5CA; overflow: hidden; }
+  .pbars i b { display: block; height: 100%; background: var(--ink); width: 0; }
+  .hud { position: fixed; left: 12px; top: 22px; max-width: calc(100% - 120px); flex-direction: column; gap: 2px; pointer-events: none; padding: 6px 12px 8px; border-radius: 12px; background: rgba(240, 238, 230, .9); backdrop-filter: blur(6px); }
+  .hud .n { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--clay); }
+  .hud h1 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(20px, 2.6vw, 34px); line-height: 1.05; }
+  .pcap { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(880px, calc(100% - 24px)); flex-direction: column; gap: 6px; padding: 10px 16px 12px; border-radius: 14px; background: rgba(250, 249, 245, .93); box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(20, 20, 19, .08); backdrop-filter: blur(6px); }
+  .pcap .cites { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; align-items: center; }
+  .pcap .chip { border-width: 1.5px; padding: 1px 9px; }
+  .pcap .flag { font-size: 12px; }
+  .pcap .txt { font-family: Newsreader, Georgia, serif; font-size: clamp(17px, 1.3vw + 11px, 27px); line-height: 1.28; }
+  .pcap .w { color: var(--faint); } .pcap .w.s { color: var(--ink); }
+  .pcap .w.c { color: var(--ink); text-decoration: underline 2px var(--clay); text-underline-offset: 5px; }
 </style></head>
 <body>
 <div class="bars" id="bars"></div>
@@ -112,6 +142,10 @@
 <div class="cite" id="cite"></div>
 <div class="cap" id="cap"></div>
 <div class="foot" id="foot"></div>
+<div id="world"></div>
+<div class="pbars" id="pbars"></div>
+<div class="hud"><div class="n" id="pn"></div><h1 id="ph"></h1></div>
+<div class="pcap" id="pcap"><div class="cites" id="pcite"></div><div class="txt" id="ptxt"></div></div>
 <script>
 // window.REEL = { header, footer, beats: [{ kicker, start, end, lines: [{ start, end, words: [{ t, s, e }] }], shots: [{ start, end, page|mech|card, ... }], flag }], pages: { n: { src, w, h } }, mechs: { id: { steps: [{svg, label}] } } }
 const $ = id => document.getElementById(id);
@@ -296,13 +330,149 @@ function render(t) {
   $('cap').style.opacity = fade;
   $('cap').innerHTML = L.words.map(w => `<span class="w ${t >= w.e ? 's' : t >= w.s ? 'c' : ''}">${w.t}</span>`).join(' ');
 }
+
+/* ---------------- page mode ---------------- */
+// The page: one row per idea (a beat whose kicker starts "Idea", plus the opening and the recap), each shot a
+// 1000 × 1000 tile on it. Consecutive ladder shots share one tile, which keeps growing. The camera frames the live
+// tile, eases between tiles with a small pull-back, opens on the whole page and pulls back to it for the recap.
+const TS = 1000, GAP = 150, ROWH = 300, ROWGAP = 260, LABH = 70;
+let W = null;  // { tiles, rows, w, h, keys, els }
+function layout(R) {
+  const rows = [], tiles = [];
+  R.beats.forEach((B, b) => {
+    const last = b === R.beats.length - 1;
+    if (!rows.length || /^Idea\b/.test(B.kicker) || last) rows.push({ kicker: B.kicker, beats: [] });
+    rows[rows.length - 1].beats.push(b);
+    B.shots.forEach((sh, i) => {
+      const prev = tiles[tiles.length - 1];
+      if (sh.ill === 'ladder' && prev && prev.shots[0].sh.ill === 'ladder') { prev.shots.push({ sh, b }); return; }
+      const lab = i === 0 && rows[rows.length - 1].beats[0] !== b ? B.kicker : '';
+      tiles.push({ id: tiles.length, row: rows.length - 1, shots: [{ sh, b }], lab });
+    });
+  });
+  // Portrait: one idea per row, top to bottom. Landscape: the opening and the recap become columns either side of
+  // the idea rows, so the whole page is about as wide as the screen.
+  const side = innerWidth > innerHeight && rows.length >= 4 && tiles.filter(T => T.row === 0).length === 1 && tiles.filter(T => T.row === rows.length - 1).length <= rows.length - 2;
+  const RH = ROWH + LABH + TS + ROWGAP, CW = TS + GAP;
+  let y = 0, w = 0, h = 0;
+  rows.forEach((r, ri) => {
+    const ts = tiles.filter(T => T.row === ri);
+    if (side && (ri === 0 || ri === rows.length - 1)) {
+      const x0 = ri === 0 ? 0 : CW + Math.max(...rows.slice(1, -1).map((_, j) => tiles.filter(T => T.row === j + 1).length)) * CW + GAP;
+      r.x = x0; r.y = 0; r.side = true;
+      ts[0].lab = r.kicker;  // a side column is named by its first tile's label, not a row heading
+      ts.forEach((T, i) => { T.x = x0; T.y = ROWH + LABH + i * RH; });
+      w = Math.max(w, x0 + TS); h = Math.max(h, ROWH + LABH + ts.length * RH - ROWGAP);
+      return;
+    }
+    r.x = side ? CW + GAP : 0; r.y = y;
+    ts.forEach((T, i) => { T.x = r.x + i * CW; T.y = y + ROWH + LABH; });
+    w = Math.max(w, r.x + ts.length * CW - GAP);
+    y += RH; h = Math.max(h, y - ROWGAP);
+  });
+  tiles.forEach(T => { T.start = T.shots[0].sh.start; T.end = T.shots[T.shots.length - 1].sh.end; });
+  // camera keys: the whole page first, then each shot's tile when it starts (a step cue a little earlier); the recap
+  // beat opens on the whole page again, then goes to the recap tile at its first item.
+  const all = { x: -GAP, y: -GAP, w: w + 2 * GAP, h: h + 2 * GAP };
+  const box = T => ({ x: T.x - 60, y: T.y - LABH - 40, w: TS + 120, h: TS + LABH + 100 });
+  const keys = [{ t: -1, r: all }];
+  tiles.forEach(T => T.shots.forEach(({ sh, b }, i) => {
+    if (i && T.shots[i - 1]) return;  // a shared tile is framed once
+    let t = Math.max(0, sh.start - 0.35);
+    if (b === R.beats.length - 1 && sh.ill === 'recap') { keys.push({ t: sh.start, r: all }); t = Math.max(sh.start + 1.6, stepTime(sh, 0, 3) - 0.6); }
+    else if (T.id === 0) t = Math.max(1.4, stepTime(sh, 0, 3) - 0.9);
+    keys.push({ t, r: box(T) });
+  }));
+  keys.sort((a, b) => a.t - b.t);
+  W = { tiles, rows, w, h, keys, els: [], side };
+  const world = $('world');
+  world.style.width = `${w}px`; world.style.height = `${h}px`;
+  world.innerHTML = rows.map((r, i) => r.side ? `<i id="rh${i}" hidden></i>` : `<div class="rowh" id="rh${i}" style="left:${r.x}px;top:${r.y + 60}px">${r.kicker.includes('·') ? `<small>${r.kicker.split('·')[0].trim()}</small>${r.kicker.split('·').slice(1).join('·').trim()}` : r.kicker}</div>`).join('') +
+    tiles.map(T => `${T.lab ? `<div class="tlab" style="left:${T.x + 8}px;top:${T.y - LABH}px">${T.lab}</div>` : ''}<div class="tile ghost" id="tl${T.id}" data-lab="${T.lab || ''}" style="left:${T.x}px;top:${T.y}px"></div>`).join('');
+  W.els = tiles.map(T => $(`tl${T.id}`));
+  $('pbars').innerHTML = R.beats.map(() => '<i><b></b></i>').join('');
+}
+// the camera: centre and scale that fit rect r into the viewport above the caption
+function fitRect(r) {
+  const vw = innerWidth, vh = innerHeight, top = 70, bot = Math.min(vh * 0.3, $('pcap').offsetHeight + 28);
+  const s = Math.min(vw / r.w, (vh - top - bot) / r.h);
+  return { cx: r.x + r.w / 2, cy: r.y + r.h / 2, s, oy: top + (vh - top - bot) / 2 };
+}
+function camera(t) {
+  const K = W.keys; let i = 0;
+  while (i + 1 < K.length && K[i + 1].t <= t) i++;
+  const to = fitRect(K[i].r), from = fitRect((K[i - 1] || K[i]).r);
+  const k = ease(clamp((t - K[i].t) / 1.3));
+  const d = Math.hypot(to.cx - from.cx, to.cy - from.cy) * Math.min(from.s, to.s) / innerWidth;
+  const bump = 1 - Math.min(0.45, 0.18 * d) * Math.sin(Math.PI * k);
+  const hold = 1 + 0.018 * clamp((t - K[i].t - 1.3) / 12);
+  const s = Math.exp(lerp(Math.log(from.s), Math.log(to.s), k)) * bump * hold;
+  const cx = lerp(from.cx, to.cx, k), cy = lerp(from.cy, to.cy, k);
+  $('world').style.transform = `translate(${innerWidth / 2 - cx * s}px,${to.oy - cy * s}px) scale(${s})`;
+}
+function tileHTML(R, T, t) {
+  let j = T.shots.findIndex(x => t < x.sh.end); if (j < 0) j = T.shots.length - 1;
+  const sh = T.shots[j].sh, prev = T.shots[j - 1]?.sh;
+  const tt = Math.min(t, sh.end - 0.001);
+  const html = sh.ill ? ILL[sh.ill](R, sh, tt) : sh.page ? slideLayer(R, sh, prev, tt) : sh.mech ? mechLayer(R, sh, tt) : drillLayer(R);
+  return { html, sh, tt };
+}
+function post(el, R, sh, t) {
+  if (sh.ill === 'chair') {
+    const L = el.querySelector('.chairl'), ax = +L.dataset.ax, eq = +L.dataset.eq;
+    L.querySelector('.ax').style.opacity = ax; L.querySelector('.eq').style.opacity = eq;
+    L.querySelector('.axh').classList.toggle('hot', eq > 0.5);
+    L.querySelectorAll('.ax .arr, .eq .arr').forEach((p, i) => { const k = i ? eq : ax; p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1'; p.style.strokeDashoffset = `${1 - k}`; });
+  }
+  if (sh.mech) {
+    const svg = el.querySelector('svg'), vb = svg.viewBox.baseVal;
+    const sc = Math.min(760 / vb.width, 620 / vb.height);
+    svg.setAttribute('width', vb.width * sc); svg.setAttribute('height', vb.height * sc);
+    const k = ease(clamp((t - sh.start - 0.5) / 1.2));
+    svg.querySelectorAll('.ar').forEach(g => {
+      g.querySelectorAll('path:not(.f)').forEach(p => { p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1'; p.style.strokeDashoffset = `${1 - k}`; });
+      g.querySelectorAll('.f').forEach(p => { p.style.opacity = clamp((k - 0.85) / 0.15); });
+    });
+  }
+}
+function renderPage(t) {
+  const R = window.REEL;
+  if (!W) layout(R);
+  let b = R.beats.findIndex(x => t < x.end); if (b < 0) b = R.beats.length - 1;
+  const B = R.beats[b];
+  [...$('pbars').children].forEach((el, i) => { const x = R.beats[i]; el.firstChild.style.width = `${100 * clamp((t - x.start) / (x.end - x.start))}%`; });
+  if (b !== lastBeat) { $('pn').textContent = `${String(b + 1).padStart(2, '0')} / ${String(R.beats.length).padStart(2, '0')}`; $('ph').textContent = B.kicker; lastBeat = b; }
+  // tiles: past ones hold their last frame (drawn once), the live one redraws, later ones are dashed outlines
+  W.tiles.forEach((T, i) => {
+    const el = W.els[i], state = t >= T.end && t > 0 ? 'done' : t >= T.start - 0.35 ? 'live' : 'ghost';
+    if (state === 'live' || el.dataset.st !== state) {
+      el.className = `tile ${state}`;
+      if (state === 'ghost') el.innerHTML = '';
+      else { const { html, sh, tt } = tileHTML(R, T, state === 'done' ? T.end : Math.max(t, T.start)); el.innerHTML = html; post(el, R, sh, tt); }
+      el.dataset.st = state;
+    }
+  });
+  W.rows.forEach((r, i) => $(`rh${i}`).classList.toggle('dim', R.beats[r.beats[0]].start > t + 0.4));
+  // caption and citations
+  const pages = B.slides || [], mech = B.shots.find(s => s.mech);
+  $('pcite').innerHTML = (pages.length ? `<span class="chip">${R.slides || 'slides'} · p${pages.join(', p')}</span>` : '') + (mech ? `<span class="chip">mechanism: ${R.mechs[mech.mech].source}</span>` : '') + (B.flag ? `<span class="flag">${B.flag}</span>` : '');
+  let li = B.lines.findIndex(l => t < l.end + 0.2); if (li < 0) li = B.lines.length - 1;
+  $('ptxt').innerHTML = B.lines[li].words.map(w => `<span class="w ${t >= w.e ? 's' : t >= w.s ? 'c' : ''}">${w.t}</span>`).join(' ');
+  camera(t);
+}
 window.render = render;
+window.renderPage = renderPage;
+addEventListener('resize', () => {
+  if (!W || !document.documentElement.classList.contains('pm')) return;
+  if (W.side !== (innerWidth > innerHeight)) { W = null; renderPage(window.lastT || 0); } else camera(window.lastT || 0);
+});
 // In the app (app/src/reel.js) the frame sits in an iframe: the reel arrives once, then a time per animation frame.
 window.addEventListener('message', e => {
   const d = e.data || {};
-  if (d.reel) { window.REEL = d.reel; built = false; lastBeat = -1; }
+  if (d.reel) { window.REEL = d.reel; built = false; lastBeat = -1; W = null; }
+  if (d.mode === 'page') document.documentElement.classList.add('pm');
   if (d.page) { window.REEL.pages[d.page.n] = { ...window.REEL.pages[d.page.n], ...d.page }; }
-  if (typeof d.t === 'number' && window.REEL) render(d.t);
+  if (typeof d.t === 'number' && window.REEL) { window.lastT = d.t; (document.documentElement.classList.contains('pm') ? renderPage : render)(d.t); }
 });
 </script>
 </body></html>
