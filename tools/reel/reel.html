@@ -133,6 +133,53 @@
   .pcap .txt { font-family: Newsreader, Georgia, serif; font-size: clamp(17px, 1.3vw + 11px, 27px); line-height: 1.28; }
   .pcap .w { color: var(--faint); } .pcap .w.s { color: var(--ink); }
   .pcap .w.c { color: var(--ink); text-decoration: underline 2px var(--clay); text-underline-offset: 5px; }
+
+  /* ---- map mode: the lecture as a tree laid out by CSS (ideas as rows, each claim a column with its notes and whys
+     under it). The tour's camera visits nodes; the viewer's marks (pokes, shaky/solid, new) come from the app. */
+  .mapw { padding: 120px; display: flex; flex-direction: column; gap: 260px; width: max-content; }
+  .idea { display: flex; flex-direction: column; gap: 70px; }
+  .ih small { display: block; font: 600 40px Inter, sans-serif; letter-spacing: .12em; color: var(--clay); text-transform: uppercase; margin-bottom: 14px; }
+  .ih h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 150px; line-height: 1; letter-spacing: -.01em; }
+  .ih p { font-family: Newsreader, Georgia, serif; font-size: 54px; color: var(--mute); margin-top: 22px; max-width: 2400px; }
+  .cols { display: flex; gap: 120px; align-items: flex-start; }
+  .col { width: 1000px; display: flex; flex-direction: column; gap: 40px; }
+  .col.also { padding-top: 0; }
+  .col.also > .clab { font: 600 34px Inter, sans-serif; letter-spacing: .1em; color: var(--mute); text-transform: uppercase; }
+  .node { position: relative; background: #fff; border: 1.5px solid var(--line); border-radius: 30px; padding: 44px 50px 40px; box-shadow: 0 14px 40px rgba(20, 20, 19, .06); transition: box-shadow .5s, border-color .5s, opacity .5s; }
+  .node h3 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 62px; line-height: 1.08; }
+  .node .k { font: 600 26px Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); margin-bottom: 12px; display: flex; gap: 18px; }
+  .node .k .b { color: var(--mute); }
+  .node p { font-size: 34px; line-height: 1.45; margin-top: 20px; color: #2b2b29; }
+  .node p sub, .node p sup { font-size: .7em; }
+  .node .cite { display: inline-block; border: 2px solid var(--ink); border-radius: 999px; padding: 0 14px; font-size: 24px; font-weight: 500; vertical-align: 3px; margin: 0 2px; }
+  .node .foot { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; font-size: 24px; color: var(--mute); }
+  .node .foot span { border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 16px; }
+  .node .foot .iss { color: var(--clay); border-color: var(--clay); }
+  .node.claim { border-width: 2px; }
+  .node.note, .node.example, .node.question { margin-left: 70px; padding: 32px 40px 30px; box-shadow: none; background: var(--paper); }
+  .node.note h3, .node.example h3, .node.question h3 { font-size: 44px; }
+  .node.note p { font-size: 30px; }
+  .node.why { margin-left: 70px; padding: 30px 40px; background: var(--paper); border: 3px solid var(--clay); box-shadow: none; }
+  .node.why h3 { font-size: 44px; }
+  .node .nfig { position: relative; width: 900px; height: 900px; margin: 26px auto 0; }
+  .node .nfig > .layer { width: 1000px; height: 1000px; transform: scale(.9); transform-origin: 0 0; border-radius: 24px; overflow: hidden; }
+  .node .nmols { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; margin-top: 26px; color: var(--ink); }
+  .node .nmols div { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 26px; color: var(--mute); }
+  .node .nmols svg path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .node .nmols svg path.f { fill: currentColor; stroke: none; }
+  .node .nmols svg text { fill: currentColor; font-family: Inter, sans-serif; }
+  .node.live { border-color: var(--clay); box-shadow: 0 0 0 5px var(--clay), 0 24px 70px rgba(20, 20, 19, .14); }
+  .node.sel { box-shadow: 0 0 0 6px var(--ink); }
+  .node .marks { position: absolute; right: 26px; top: -26px; display: flex; gap: 10px; }
+  .node .marks i { font: 600 24px Inter, sans-serif; font-style: normal; padding: 6px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); }
+  .node .marks i.new { background: var(--clay); }
+  .node .marks i.poke { background: #fff; color: var(--ink); border: 3px solid var(--ink); }
+  .node.shaky { border-left: 14px solid #E0A458; }
+  .node.solid { border-left: 14px solid #4F7A5A; }
+  .mapw.far .node p, .mapw.far .node .foot, .mapw.far .ih p { opacity: .12; }
+  .mapw.far .node.note, .mapw.far .node.why, .mapw.far .node.example, .mapw.far .node.question { opacity: .35; }
+  .mapw.far .node h3 { font-size: 92px; }
+  .mapw.far .node.note h3, .mapw.far .node.why h3 { font-size: 60px; }
 </style></head>
 <body>
 <div class="bars" id="bars"></div>
@@ -408,32 +455,30 @@ function camera(t) {
   const hold = 1 + 0.018 * clamp((t - K[i].t - 1.3) / 12);
   const s = Math.exp(lerp(Math.log(from.s), Math.log(to.s), k)) * bump * hold;
   const cx = lerp(from.cx, to.cx, k), cy = lerp(from.cy, to.cy, k);
-  let cam = { tx: innerWidth / 2 - cx * s, ty: to.oy - cy * s, s };
-  if (FREE) cam = FREE;
-  else if (BACK) {  // handing control back to the clock: ease from where the viewer left the page
-    const kb = ease(clamp((performance.now() - BACK.at) / 700));
-    const sb = Math.exp(lerp(Math.log(BACK.cam.s), Math.log(cam.s), kb));
-    const fx = (innerWidth / 2 - BACK.cam.tx) / BACK.cam.s, fy = (innerHeight / 2 - BACK.cam.ty) / BACK.cam.s;
-    const gx = (innerWidth / 2 - cam.tx) / cam.s, gy = (innerHeight / 2 - cam.ty) / cam.s;
-    cam = { s: sb, tx: innerWidth / 2 - lerp(fx, gx, kb) * sb, ty: innerHeight / 2 - lerp(fy, gy, kb) * sb };
-    if (kb >= 1) BACK = null;
-  }
-  CAM = cam;
-  $('world').style.transform = `translate(${cam.tx}px,${cam.ty}px) scale(${cam.s})`;
+  applyCam({ tx: innerWidth / 2 - cx * s, ty: to.oy - cy * s, s });  // handing back from the viewer eases (applyCam)
 }
 // The viewer's hands on the page (app/src/reel.js calls these while paused): drag pans, wheel or pinch zooms about
 // the pointer, and a tap names the tile under it. free(false) gives the camera back to the narration.
 let CAM = null, FREE = null, BACK = null;
+const recam = () => (MP ? cameraMap(window.lastT || 0) : camera(window.lastT || 0));
 window.reelPage = {
-  pan(dx, dy) { if (!CAM) return; FREE = { ...(FREE || CAM) }; FREE.tx += dx; FREE.ty += dy; camera(window.lastT || 0); },
+  pan(dx, dy) { if (!CAM) return; FREE = { ...(FREE || CAM) }; FREE.tx += dx; FREE.ty += dy; recam(); },
   zoom(f, x, y) {
-    if (!CAM || !W) return;
-    const c = FREE || CAM, all = Math.min(innerWidth / W.w, innerHeight / W.h) * 0.8;
+    if (!CAM || !(W || MP)) return;
+    const c = FREE || CAM, all = MP ? Math.min(innerWidth / MP.w, innerHeight / MP.h) * 0.8 : Math.min(innerWidth / W.w, innerHeight / W.h) * 0.8;
     const s = clamp(c.s * f, all, 2.5);
     FREE = { s, tx: x - (x - c.tx) * s / c.s, ty: y - (y - c.ty) * s / c.s };
-    camera(window.lastT || 0);
+    recam();
   },
-  free(on) { if (!on && FREE) { BACK = { cam: FREE, at: performance.now() }; FREE = null; } camera(window.lastT || 0); },
+  free(on) { if (!on && FREE) { BACK = { cam: FREE, at: performance.now() }; FREE = null; } recam(); },
+  // map mode: the node under a point, a node to frame, and the viewer's marks
+  nodeAt(x, y) {
+    if (!MP || !CAM) return null;
+    const el = document.elementFromPoint(x, y)?.closest('[data-id]');
+    return el ? el.dataset.id : null;
+  },
+  frame(id) { if (!MP || !MP.rect[id]) return; const f = fitRect(mapRect(id)); FREE = { s: f.s, tx: innerWidth / 2 - f.cx * f.s, ty: f.oy - f.cy * f.s }; recam(); },
+  mark(marks, sel) { markMap(marks || {}, sel); },
   isFree: () => !!FREE,
   // the tile under a viewport point: its id, title, the beats it spans and when it starts
   tileAt(x, y) {
@@ -472,6 +517,7 @@ function post(el, R, sh, t) {
 }
 function renderPage(t) {
   const R = window.REEL;
+  if (R.map) return renderMap(t);
   if (!W) layout(R);
   let b = R.beats.findIndex(x => t < x.end); if (b < 0) b = R.beats.length - 1;
   const B = R.beats[b];
@@ -495,16 +541,144 @@ function renderPage(t) {
   $('ptxt').innerHTML = B.lines[li].words.map(w => `<span class="w ${t >= w.e ? 's' : t >= w.s ? 'c' : ''}">${w.t}</span>`).join(' ');
   camera(t);
 }
+
+/* ---------------- map mode ---------------- */
+// R.map (tools/reel/build_map.py): nodes in file order, ideas first in their own order; the tour (the reel's beats)
+// moves the camera to the node whose figure holds the shot it is playing, and to the whole map when no node does.
+let MP = null;  // { nodes, byId, kids, rect: {id: {x,y,w,h}}, keys, shotNode, live }
+const cites = t => (t || '').replace(/\[\[([0-9,\s]+)\]\]/g, (_, g) => `<span class="cite">p${g.split(',').map(x => x.trim()).join(', p')}</span>`);
+const KIND = { claim: 'claim', note: 'from the notes', why: 'why, in depth', example: 'example', question: 'open question', idea: 'idea' };
+const BASIS = { notes: 'lecture notes', claude: "Claude's words", key: 'key', textbook: 'textbook', user: 'your words' };
+function figStatic(R, n) {
+  const f = n.fig || {};
+  if (f.shots) { const [b, i] = f.shots[f.shots.length - 1], sh = R.beats[b].shots[i]; return { sh, t: sh.end - 0.001 }; }
+  return null;
+}
+function shotHTML(R, sh, t) { return sh.ill ? ILL[sh.ill](R, sh, t) : sh.mech ? mechLayer(R, sh, t) : sh.page ? slideLayer(R, sh, null, t) : drillLayer(R); }
+function nodeHTML(R, n) {
+  const M = R.map, f = n.fig || {};
+  const kids = MP.kids[n.id] || [];
+  let fig = '';
+  if (f.shots) fig = `<div class="nfig" id="nf-${n.id}"></div>`;
+  if (f.mols) fig = `<div class="nmols">${f.mols.map(m => `<div>${(M.mols[m.s]?.svg || '').replace(/width="[^"]*" height="[^"]*"/, `width="${((M.mols[m.s]?.w || 100) * 2.2).toFixed(0)}" height="${((M.mols[m.s]?.h || 100) * 2.2).toFixed(0)}"`)}${m.cap ? `<span>${m.cap}</span>` : ''}</div>`).join('')}</div>`;
+  const foot = [n.learn ? `<span>mechanism · learn</span>` : '', n.drill ? `<span>drills</span>` : '', n.issue ? `<span class="iss">open question on the resolve page</span>` : ''].filter(Boolean).join('');
+  return `<article class="node ${n.kind}" data-id="${n.id}" id="n-${n.id}"><div class="marks"></div>
+    <div class="k"><span>${KIND[n.kind] || n.kind}</span><span class="b">${BASIS[n.basis] || n.basis}</span></div><h3>${n.title}</h3>${fig}${n.text ? `<p>${cites(n.text)}</p>` : ''}${foot ? `<div class="foot">${foot}</div>` : ''}</article>` +
+    kids.map(k => nodeHTML(R, k)).join('');
+}
+function layoutMap(R) {
+  const M = R.map, nodes = M.nodes, byId = Object.fromEntries(nodes.map(n => [n.id, n])), kids = {};
+  nodes.forEach(n => { if (n.parent) (kids[n.parent] = kids[n.parent] || []).push(n); });
+  MP = { nodes, byId, kids, rect: {}, live: null, static: new Set() };
+  const ideas = nodes.filter(n => n.kind === 'idea');
+  const world = $('world');
+  world.className = 'mapw';
+  world.innerHTML = ideas.map((I, k) => {
+    const cl = (kids[I.id] || []).filter(n => n.kind === 'claim'), also = (kids[I.id] || []).filter(n => n.kind !== 'claim');
+    return `<section class="idea" data-id="${I.id}" id="n-${I.id}"><header class="ih"><small>${k ? `Idea ${k}` : 'The topic'}</small><h2>${I.title}</h2>${I.text ? `<p>${cites(I.text)}</p>` : ''}<div class="marks"></div></header>
+      <div class="cols">${cl.map(c => `<div class="col">${nodeHTML(R, c)}</div>`).join('')}${also.length ? `<div class="col also"><div class="clab">Also in this idea</div>${also.map(n => nodeHTML(R, n)).join('')}</div>` : ''}</div></section>`;
+  }).join('');
+  // static figures, drawn once at their end state
+  nodes.forEach(n => { const st = figStatic(R, n); if (st) { const el = $(`nf-${n.id}`); el.innerHTML = shotHTML(R, st.sh, st.t); post(el, R, st.sh, st.t); } });
+  measureMap();
+  // which node shows each shot, and the camera keys of the tour
+  MP.shotNode = {};
+  nodes.forEach(n => (n.fig?.shots || []).forEach(([b, i]) => { MP.shotNode[`${b},${i}`] = n.id; }));
+  const keys = [{ t: -1, id: null }];
+  R.beats.forEach((B, b) => B.shots.forEach((sh, i) => {
+    const id = MP.shotNode[`${b},${i}`] || null;
+    const t = b === 0 && i === 0 ? Math.max(1.4, stepTime(sh, 0, 3) - 0.9) : Math.max(0, sh.start - 0.35);
+    if (keys[keys.length - 1].id !== id) keys.push({ t, id });
+  }));
+  MP.keys = keys;
+  $('pbars').innerHTML = R.beats.map(() => '<i><b></b></i>').join('');
+}
+function measureMap() {
+  const world = $('world'), keep = world.style.transform;
+  world.style.transform = 'none';
+  const o = world.getBoundingClientRect();
+  MP.rect = {};
+  world.querySelectorAll('[data-id]').forEach(el => { const r = el.getBoundingClientRect(); MP.rect[el.dataset.id] = { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; });
+  MP.w = world.scrollWidth; MP.h = world.scrollHeight;
+  world.style.transform = keep;
+}
+const mapAll = () => ({ x: 0, y: 0, w: MP.w, h: MP.h });
+function mapRect(id) {
+  const r = id && MP.rect[id];
+  if (!r) return mapAll();
+  // a tall card is framed from its top, at a width that keeps the text readable
+  const h = Math.min(r.h, r.w * 1.25);
+  return { x: r.x - 70, y: r.y - 70, w: r.w + 140, h: h + 140 };
+}
+function cameraMap(t) {
+  const K = MP.keys; let i = 0;
+  while (i + 1 < K.length && K[i + 1].t <= t) i++;
+  const to = fitRect(mapRect(K[i].id)), from = fitRect(mapRect((K[i - 1] || K[i]).id));
+  const k = ease(clamp((t - K[i].t) / 1.3));
+  const d = Math.hypot(to.cx - from.cx, to.cy - from.cy) * Math.min(from.s, to.s) / innerWidth;
+  const bump = 1 - Math.min(0.45, 0.18 * d) * Math.sin(Math.PI * k);
+  const s = Math.exp(lerp(Math.log(from.s), Math.log(to.s), k)) * bump;
+  const cx = lerp(from.cx, to.cx, k), cy = lerp(from.cy, to.cy, k);
+  applyCam({ tx: innerWidth / 2 - cx * s, ty: to.oy - cy * s, s });
+}
+function applyCam(cam) {
+  if (FREE) cam = FREE;
+  else if (BACK) {
+    const kb = ease(clamp((performance.now() - BACK.at) / 700));
+    const sb = Math.exp(lerp(Math.log(BACK.cam.s), Math.log(cam.s), kb));
+    const fx = (innerWidth / 2 - BACK.cam.tx) / BACK.cam.s, fy = (innerHeight / 2 - BACK.cam.ty) / BACK.cam.s;
+    const gx = (innerWidth / 2 - cam.tx) / cam.s, gy = (innerHeight / 2 - cam.ty) / cam.s;
+    cam = { s: sb, tx: innerWidth / 2 - lerp(fx, gx, kb) * sb, ty: innerHeight / 2 - lerp(fy, gy, kb) * sb };
+    if (kb >= 1) BACK = null;
+  }
+  CAM = cam;
+  $('world').style.transform = `translate(${cam.tx}px,${cam.ty}px) scale(${cam.s})`;
+  $('world').classList.toggle('far', cam.s < 0.2);
+}
+function renderMap(t) {
+  const R = window.REEL;
+  if (!MP) layoutMap(R);
+  let b = R.beats.findIndex(x => t < x.end); if (b < 0) b = R.beats.length - 1;
+  const B = R.beats[b];
+  [...$('pbars').children].forEach((el, i) => { const x = R.beats[i]; el.firstChild.style.width = `${100 * clamp((t - x.start) / (x.end - x.start))}%`; });
+  if (b !== lastBeat) { $('pn').textContent = `${String(b + 1).padStart(2, '0')} / ${String(R.beats.length).padStart(2, '0')}`; $('ph').textContent = B.kicker; lastBeat = b; }
+  // the live node: its figure plays the current shot; the one before goes back to its end state
+  let si = B.shots.findIndex(x => t < x.end); if (si < 0) si = B.shots.length - 1;
+  const id = t > 0.05 ? MP.shotNode[`${b},${si}`] || null : null;
+  if (id !== MP.live) {
+    if (MP.live) { const n = MP.byId[MP.live], st = figStatic(R, n), el = $(`nf-${MP.live}`); if (st && el) { el.innerHTML = shotHTML(R, st.sh, st.t); post(el, R, st.sh, st.t); } $(`n-${MP.live}`)?.classList.remove('live'); }
+    MP.live = id;
+    if (id) $(`n-${id}`)?.classList.add('live');
+  }
+  if (id) { const sh = B.shots[si], el = $(`nf-${id}`); if (el) { el.innerHTML = shotHTML(R, sh, t); post(el, R, sh, t); } }
+  const pages = B.slides || [], mech = B.shots.find(s => s.mech);
+  $('pcite').innerHTML = (pages.length ? `<span class="chip">${R.slides || 'slides'} · p${pages.join(', p')}</span>` : '') + (mech ? `<span class="chip">mechanism: ${R.mechs[mech.mech].source}</span>` : '') + (B.flag ? `<span class="flag">${B.flag}</span>` : '');
+  let li = B.lines.findIndex(l => t < l.end + 0.2); if (li < 0) li = B.lines.length - 1;
+  $('ptxt').innerHTML = B.lines[li].words.map(w => `<span class="w ${t >= w.e ? 's' : t >= w.s ? 'c' : ''}">${w.t}</span>`).join(' ');
+  cameraMap(t);
+}
+// The viewer's marks, sent by the app: { id: { pokes, conf: 'shaky' | 'solid', fresh } }; sel = the node in hand.
+function markMap(marks, sel) {
+  if (!MP) return;
+  document.querySelectorAll('#world [data-id]').forEach(el => {
+    const m = marks[el.dataset.id] || {};
+    el.classList.toggle('shaky', m.conf === 'shaky'); el.classList.toggle('solid', m.conf === 'solid'); el.classList.toggle('sel', el.dataset.id === sel);
+    const box = el.querySelector(':scope > .marks');
+    if (box) box.innerHTML = (m.fresh ? '<i class="new">new</i>' : '') + (m.pokes ? `<i class="poke">${m.pokes} poke${m.pokes > 1 ? 's' : ''}</i>` : '');
+  });
+}
 window.render = render;
 window.renderPage = renderPage;
 addEventListener('resize', () => {
+  if (MP) { measureMap(); recam(); return; }
   if (!W || !document.documentElement.classList.contains('pm')) return;
   if (W.side !== (innerWidth > innerHeight)) { W = null; renderPage(window.lastT || 0); } else camera(window.lastT || 0);
 });
 // In the app (app/src/reel.js) the frame sits in an iframe: the reel arrives once, then a time per animation frame.
 window.addEventListener('message', e => {
   const d = e.data || {};
-  if (d.reel) { window.REEL = d.reel; built = false; lastBeat = -1; W = null; }
+  if (d.reel) { window.REEL = d.reel; built = false; lastBeat = -1; W = null; MP = null; }
+  if (d.marks) markMap(d.marks, d.sel);
   if (d.mode === 'page') document.documentElement.classList.add('pm');
   if (d.page) { window.REEL.pages[d.page.n] = { ...window.REEL.pages[d.page.n], ...d.page }; }
   if (typeof d.t === 'number' && window.REEL) { window.lastT = d.t; (document.documentElement.classList.contains('pm') ? renderPage : render)(d.t); }

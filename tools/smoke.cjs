@@ -133,7 +133,7 @@ function seeded(NOW = Date.now()) {
   const fr = await (await p.$('#reel-fr'))?.contentFrame();
   check(fr && await fr.evaluate(() => Object.keys(window.REEL?.mols || {}).length > 0 && !Object.keys(window.REEL?.pages || {}).length), 'reel: the frame got no drawings, or got slide images');
   // page mode: one large page holding every shot as a tile, the camera framing the live one
-  check(fr && await fr.evaluate(() => document.documentElement.classList.contains('pm') && document.querySelectorAll('#world .tile').length >= 8), 'reel: the frame is not in page mode with its tiles laid out');
+  check(fr && await fr.evaluate(() => document.documentElement.classList.contains('pm') && document.querySelectorAll('#world .node.claim').length >= 8), 'reel: the frame is not showing the lecture map with its claims');
   await p.click('[data-a="reel-toggle"].start'); await p.waitForTimeout(800);
   for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight');
   await p.waitForTimeout(800);
@@ -158,10 +158,17 @@ function seeded(NOW = Date.now()) {
   await p.waitForTimeout(300);
   {
     const r = await (await p.$('#reel-box')).boundingBox();
-    const at = await fr.evaluate(() => { const t = [...document.querySelectorAll('#world .tile')].map(e => e.getBoundingClientRect()).sort((a, b) => Math.hypot(a.left + a.width / 2 - innerWidth / 2, a.top + a.height / 2 - innerHeight / 2) - Math.hypot(b.left + b.width / 2 - innerWidth / 2, b.top + b.height / 2 - innerHeight / 2))[0]; return [t.left + t.width / 2, t.top + t.height / 3]; });
+    const at = await fr.evaluate(() => { const t = [...document.querySelectorAll('#world .node.claim h3')].map(e => e.getBoundingClientRect()).sort((a, b) => Math.hypot(a.left + a.width / 2 - innerWidth / 2, a.top + a.height / 2 - innerHeight / 2) - Math.hypot(b.left + b.width / 2 - innerWidth / 2, b.top + b.height / 2 - innerHeight / 2))[0]; return [t.left + t.width / 2, t.top + t.height / 3]; });
     await p.mouse.click(r.x + at[0], r.y + at[1]); await p.waitForTimeout(300);
-    check(await p.isVisible('#reel-tp [data-a="reel-from"]'), 'reel: tapping a part of the paused page did not offer "from here"');
-    const pr = await p.$('#reel-tp [data-a="reel-practise"], .lec-ctl [data-a="reel-practise"]');
+    check(await p.isVisible('#reel-tp [data-a="reel-from"]'), 'reel: tapping a claim on the paused map did not offer "hear it"');
+    // poke it: the poke is kept (prefs, so the progress file), marked on the map, and listed for Claude
+    await p.click('#reel-tp [data-a="map-kind"][data-k="why"]'); await p.fill('#map-txt', 'smoke poke');
+    await p.click('#reel-tp [data-a="map-poke"]'); await p.waitForTimeout(300);
+    check(await p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('y2s2.prefs.v1')).mapPokes || {}).some(x => x.text === 'smoke poke' && x.kind === 'why')), 'reel: a poke was not kept');
+    check(await fr.evaluate(() => !!document.querySelector('#world .marks .poke')), 'reel: a poke is not marked on the map');
+    check(await p.$('.read [data-a="map-copy"]'), 'reel: no "copy pokes for Claude" in the notes');
+    await p.click('#reel-tp [data-a="map-unpoke"]'); await p.waitForTimeout(200);
+    const pr = await p.$('#reel-tp [data-a="reel-practise-n"], #reel-tp [data-a="reel-practise"], .lec-ctl [data-a="reel-practise"]');
     check(pr, 'reel: no way into practice from the paused page');
     if (pr) { await pr.click(); await p.waitForTimeout(600); check(await p.evaluate(() => location.hash) === '#/session', 'reel: "practise this" did not start a session'); await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
   }

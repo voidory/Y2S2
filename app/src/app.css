@@ -721,12 +721,24 @@ body.reel-on .stage:has(.reel) { overflow: hidden; }
 .reel-hit { touch-action: none; }
 body.reel-on .reel-box:has(.reel-hit) { cursor: pointer; }
 .reel-tp[hidden] { display: none; }
-.reel-tp { position: absolute; z-index: 3; width: min(320px, calc(100% - 16px)); padding: .7em .9em .8em; border-radius: 12px; background: #FAF9F5; border: 2px solid #D97757; color: #141413; box-shadow: 0 12px 30px rgba(20, 20, 19, .14); font-size: 14px; display: grid; gap: .35em; }
+.reel-tp { position: absolute; z-index: 3; width: min(360px, calc(100% - 16px)); padding: .7em .9em .8em; border-radius: 12px; background: #FAF9F5; border: 2px solid #D97757; color: #141413; box-shadow: 0 12px 30px rgba(20, 20, 19, .14); font-size: 14px; display: grid; gap: .35em; }
 .reel-tp .tp-t { margin: 0; font-family: Newsreader, Georgia, var(--display), serif; font-size: 1.35em; line-height: 1.15; }
 .reel-tp .reel-a button:not(.start), .reel-pl button { border: 1.5px solid #141413; border-radius: 999px; background: #fff; color: #141413; padding: .25em .9em; font: inherit; cursor: pointer; }
 .reel-tp .reel-a button:not(.start):hover, .reel-pl button:hover { background: #141413; color: #FAF9F5; }
 .reel-box .reel-end { top: 10%; bottom: auto; }
 .reel-tp .start, .reel-end .start { font-size: 14px; padding: .3em 1em; min-height: 0; }
+.reel-tp { max-height: calc(100% - 16px); overflow-y: auto; }
+.reel-tp .reel-a a { color: inherit; }
+.tp-me { margin: 0; color: #87867F; }
+.tp-me button, .tp-kinds button { border: 1.5px solid #DEDAD0; border-radius: 999px; background: #fff; color: #141413; padding: .15em .7em; font: inherit; font-size: 13px; cursor: pointer; margin: 0 .15em .25em 0; }
+.tp-me button[aria-pressed="true"] { background: #141413; color: #FAF9F5; border-color: #141413; }
+.tp-kinds button[aria-pressed="true"] { background: #D97757; color: #fff; border-color: #D97757; }
+.tp-poke { border-top: 1px solid #DEDAD0; padding-top: .5em; display: grid; gap: .3em; }
+.tp-poke p { margin: 0; }
+.tp-poke textarea, #map-copytext { width: 100%; font: inherit; font-size: 13px; border: 1.5px solid #DEDAD0; border-radius: 8px; padding: .4em .6em; background: #fff; color: #141413; resize: vertical; }
+.tp-mine { margin: 0; padding-left: 1.1em; font-size: 13px; display: grid; gap: .2em; }
+.reel-tp.sheet { position: fixed; z-index: 35; left: 0; right: 0; bottom: var(--tabh, 0px); width: auto; max-height: 70dvh; border-radius: 14px 14px 0 0; border-width: 2px 0 0; }
+.map-hist summary { cursor: pointer; font-size: var(--t1, 13px); color: var(--grey); margin: var(--sp2) 0; }
 .reel-pl { margin: 0; padding: 0; display: grid; gap: .5em; }
 .reel-pl li { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1em; border-top: 1px solid #DEDAD0; padding-top: .5em; }
 .reel-pl li b { color: #D97757; margin-right: .4em; }

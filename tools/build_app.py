@@ -113,8 +113,11 @@ reels = json.loads((APP / "content" / "reels.json").read_text()) if (APP / "cont
 # Why boxes (tools/reel/build_why.py) ride along with their reel.
 whys = json.loads((APP / "content" / "whys.json").read_text()) if (APP / "content" / "whys.json").exists() else {"chair": None, "whys": {}}
 reels["whyChair"] = whys["chair"]
+# Lecture maps (tools/reel/build_map.py): the reel's lecture as a tree the user pokes and Claude reshapes.
+maps = json.loads((APP / "content" / "maps.json").read_text())["maps"] if (APP / "content" / "maps.json").exists() else {}
 for r in reels["reels"]:
     r["why"] = whys["whys"].get(r["id"], [])
+    if r["lecture"] in maps: r["map"] = maps[r["lecture"]]
     r["audioData"] = "data:audio/mpeg;base64," + base64.b64encode((APP / "content" / r["audio"]).read_bytes()).decode()
 js += "window.__Y2S2_REELS__ = " + json.dumps(reels, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 js += "window.__Y2S2_VIEWS__ = " + json.dumps(views, ensure_ascii=False).replace("</", "<\\/") + ";\n"

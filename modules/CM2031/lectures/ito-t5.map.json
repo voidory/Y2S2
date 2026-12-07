@@ -1,0 +1,650 @@
+{
+ "lecture": "ito-t5",
+ "reel": "ito-t5",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-07",
+   "change": "First map: the reel's parts as claims, the lecture summary's paragraphs as notes under them, the why boxes where they belong."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "open",
+   "parent": "",
+   "kind": "idea",
+   "title": "Reduction adds electrons: three ways in",
+   "text": "Every reaction in the topic adds electrons; what changes is how they arrive.",
+   "basis": "claude",
+   "v": 1
+  },
+  {
+   "id": "ladder",
+   "parent": "",
+   "kind": "idea",
+   "title": "The hydride ladder",
+   "text": "Hydride reagents line up by how far down the carbonyl ladder they reach; two break the pattern.",
+   "basis": "claude",
+   "v": 1
+  },
+  {
+   "id": "where",
+   "parent": "",
+   "kind": "idea",
+   "title": "Where the hydride lands",
+   "text": "With a choice of groups or faces, the hydride goes where it can reach most easily.",
+   "basis": "claude",
+   "v": 1
+  },
+  {
+   "id": "shapes",
+   "parent": "",
+   "kind": "idea",
+   "title": "Hydrogen or electrons",
+   "text": "H₂ on a metal and electrons from a metal give opposite shapes.",
+   "basis": "claude",
+   "v": 1
+  },
+  {
+   "id": "open.modes",
+   "parent": "open",
+   "kind": "claim",
+   "title": "Three ways electrons arrive",
+   "text": "Every reaction in this topic does one thing: it adds electrons. What changes is how they arrive. As hydride. As hydrogen, on a metal. Or one at a time, from a dissolving metal. [[2, 4]]",
+   "basis": "claude",
+   "fig": {
+    "shots": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "ladder.rungs",
+   "parent": "ladder",
+   "kind": "claim",
+   "title": "Who reaches how far down",
+   "text": "Hydrides climb down a ladder. At the top, the easy ones: imines, aldehydes, ketones. Lower down, esters and amides. And at the bottom, carboxylic acids. LiAlH₄ reaches all the way down. NaBH₄ stops after ketones. And NaBH₃CN only touches the imine. [[8]]",
+   "basis": "claude",
+   "fig": {
+    "shots": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "ladder.order",
+   "parent": "ladder",
+   "kind": "claim",
+   "title": "Why the ladder runs in that order",
+   "text": "Why that order? Look at what sits next to the carbonyl. In an ester, the oxygen, and in an amide, the nitrogen, push electrons into it. The more it's fed, the less it wants a hydride, and nitrogen feeds it most. An aldehyde beats a ketone for a simpler reason: it's less crowded. [[9]]",
+   "basis": "claude",
+   "fig": {
+    "shots": [
+     [
+      2,
+      0
+     ]
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "ladder.exceptions",
+   "parent": "ladder",
+   "kind": "claim",
+   "title": "Two reagents break the ladder",
+   "text": "Two reagents break the ladder. DIBAL reduces an ester only partway, so you can stop at the aldehyde. Borane runs the other way: it takes acids and amides, and leaves esters alone. [[8, 22]]",
+   "basis": "claude",
+   "fig": {
+    "shots": [
+     [
+      3,
+      0
+     ]
+    ]
+   },
+   "v": 1,
+   "drill": {
+    "lex": [
+     "dibal"
+    ]
+   }
+  },
+  {
+   "id": "ladder.dibal-1",
+   "parent": "ladder",
+   "kind": "claim",
+   "title": "DIBAL: aluminium grabs the oxygen",
+   "text": "The trick is aluminium. It grabs the carbonyl oxygen and hands over a single hydride. [[17, 18, 19]]",
+   "basis": "claude",
+   "fig": {
+    "shots": [
+     [
+      4,
+      0
+     ]
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "ladder.dibal-2",
+   "parent": "ladder",
+   "kind": "claim",
+   "title": "DIBAL: the intermediate waits for workup",
+   "text": "The intermediate holds together until workup, and only then falls apart to the aldehyde. [[17, 18, 19]]",
+   "basis": "claude",
+   "fig": {
+    "shots": [
+     [
+      4,
+      1
+     ]
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "ladder.weinreb",
+   "parent": "ladder",
+   "kind": "claim",
+   "title": "Weinreb amide: a five-membered chelate",
+   "text": "A Weinreb amide holds on even tighter, with a five-membered chelate. [[17, 18, 19]]",
+   "basis": "claude",
+   "fig": {
+    "shots": [
+     [
+      4,
+      2
+     ]
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "where.chemo",
+   "parent": "where",
+   "kind": "claim",
+   "title": "An aldehyde beats an ester",
+   "text": "When there's a choice, where does the hydride land? Give NaBH₄ an aldehyde and an ester, and it takes the aldehyde. [[12]]",
+   "basis": "claude",
+   "fig": {
+    "shots": [
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   "v": 1,
+   "drill": {
+    "lex": [
+     "nabh4"
+    ]
+   }
+  },
+  {
+   "id": "where.protect",
+   "parent": "where",
+   "kind": "claim",
+   "title": "To reduce the ester, hide the aldehyde",
+   "text": "Want the ester instead? Hide the aldehyde as an acetal, reduce, then unmask it. [[12]]",
+   "basis": "claude",
+   "fig": {
+    "shots": [
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "where.face",
+   "parent": "where",
+   "kind": "claim",
+   "title": "Small hydrides axial, bulky ones equatorial",
+   "text": "On a locked cyclohexanone, it's about direction. Small hydrides come in from the top, axially, because the side route twists bonds into an eclipsed shape. Bulky ones can't get past the axial hydrogens, so they come in from the side. Small gives the equatorial alcohol. Bulky gives the axial one. [[24, 25, 27]]",
+   "basis": "claude",
+   "fig": {
+    "shots": [
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "shapes.fork",
+   "parent": "shapes",
+   "kind": "claim",
+   "title": "Lindlar gives cis, Na/NH₃ gives trans",
+   "text": "Hydrogen gas and dissolving metals give opposite answers. Hydrogen on a catalyst adds both atoms to the same face. With Lindlar's catalyst, an alkyne stops at the cis alkene. Sodium in ammonia works one electron at a time: electron, proton, electron, proton. The intermediate relaxes into the trans shape. Same alkyne. Opposite alkene. [[33, 37]]",
+   "basis": "claude",
+   "fig": {
+    "shots": [
+     [
+      7,
+      0
+     ]
+    ]
+   },
+   "v": 1,
+   "drill": {
+    "lex": [
+     "dissolving-metal-alkyne"
+    ]
+   }
+  },
+  {
+   "id": "shapes.birch",
+   "parent": "shapes",
+   "kind": "claim",
+   "title": "Birch: stop the ring halfway",
+   "text": "That same rhythm stops a benzene ring halfway, at the 1,4-diene: the Birch reduction. A donor, like methoxy, stays on a double bond. A withdrawing group, like an acid, ends up on the sp³ carbon. [[38, 39, 41]]",
+   "basis": "claude",
+   "fig": {
+    "shots": [
+     [
+      8,
+      0
+     ]
+    ]
+   },
+   "v": 1,
+   "drill": {
+    "lex": [
+     "birch-edg"
+    ]
+   }
+  },
+  {
+   "id": "note.redox",
+   "parent": "open.modes",
+   "kind": "note",
+   "title": "Reduction adds electrons",
+   "text": "Reduction is a gain of electrons (Fe³⁺ → Fe²⁺); oxidation a loss (Zn → Zn²⁺) [[2]]. In organic terms it usually adds H or removes O: one cyclohexenylmethanol is reduced by H<sub>2</sub>, Pd/C, or by 1) TsCl 2) LiAlH<sub>4</sub>, and oxidised by PCC, Swern or mCPBA [[2]]. To count, oxidation number removes every ligand heterolytically (electrons to the more electronegative atom: O in water is −2), formal charge homolytically (O in water is 0) [[3]].",
+   "basis": "notes",
+   "v": 1
+  },
+  {
+   "id": "note.modes",
+   "parent": "open.modes",
+   "kind": "note",
+   "title": "The three routes",
+   "text": "Hydride from group 13 hydrides: NaBH<sub>4</sub>, NaBH<sub>3</sub>CN, LiAlH<sub>4</sub>, DIBAL-H, BH<sub>3</sub> [[4, 5]]. Catalytic hydrogenation: H<sub>2</sub> with Pd/C, Lindlar catalyst, Pt or Rh [[4, 30]]. Electron transfer from dissolving metals: Na or Li in NH<sub>3</sub>, Zn in acid [[4, 34]]. The sections below follow the same three.",
+   "basis": "notes",
+   "v": 1
+  },
+  {
+   "id": "note.hydride-structure",
+   "parent": "ladder",
+   "kind": "note",
+   "title": "Why B–H and Al–H give hydride",
+   "text": "B and Al are less electronegative than H, so the metal is δ+ and each H δ− [[6]]. BH<sub>3</sub> and DIBAL have an empty p orbital (Lewis acids); add H⁻ and you get the tetrahedral anions of NaBH<sub>4</sub> and LiAlH<sub>4</sub>, which hand over H⁻ [[6]].",
+   "basis": "notes",
+   "v": 1
+  },
+  {
+   "id": "note.table",
+   "parent": "ladder.rungs",
+   "kind": "note",
+   "title": "The ladder, and how far each reagent reaches",
+   "text": "From most to least reactive: imine, aldehyde, ketone, ester, amide, carboxylic acid [[8]]. LiAlH<sub>4</sub> reduces all six; NaBH<sub>4</sub> stops after ketones; NaBH<sub>3</sub>CN reduces only the imine [[8, 10]]. DIBAL and BH<sub>3</sub> break the pattern (next section) [[8]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "hydride-ladder",
+     "lialh4-acid-ester"
+    ]
+   },
+   "issue": "borane"
+  },
+  {
+   "id": "note.reactivity-order",
+   "parent": "ladder.order",
+   "kind": "note",
+   "title": "Why the ladder runs in that order",
+   "text": "Aldehyde over ketone: H is much smaller than R, and the extra alkyl feeds the C=O by hyperconjugation [[9]]. Ketone over ester: the OR lone pair feeds the C=O by resonance [[9]]. Ester over amide: N gives its lone pair more readily than O, and NR<sub>2</sub> is bulkier than OR [[9]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "hydride-ladder"
+    ]
+   }
+  },
+  {
+   "id": "note.carbonyl-general",
+   "parent": "ladder",
+   "kind": "note",
+   "title": "What happens after the hydride adds depends on X",
+   "text": "H⁻ adds to the carbonyl carbon, giving R–CH(O⁻)–X [[7]]. If X is H, alkyl or aryl, that alkoxide is the end: an alcohol. If X is OR or a halide, X leaves, the aldehyde forms and takes a second H⁻: a primary alcohol. If X is NR<sub>2</sub>, the oxygen leaves instead, as an aluminate: an iminium, then the amine [[7]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "hydride-ladder",
+     "lialh4"
+    ],
+    "mech": "lialh4-amide"
+   },
+   "learn": "lialh4-amide"
+  },
+  {
+   "id": "note.solvents",
+   "parent": "ladder",
+   "kind": "note",
+   "title": "LiAlH₄ needs a dry solvent; NaBH₄ runs in methanol",
+   "text": "Both deliver H⁻ with the metal cation on the oxygen, in a four-centre arrangement [[11]]. LiAlH<sub>4</sub> cannot meet a protic solvent, so the proton comes in a separate workup; NaBH<sub>4</sub> runs in MeOH, which supplies the proton: acetone gives propan-2-ol [[11]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "lialh4",
+     "nabh4"
+    ],
+    "mech": "nabh4"
+   },
+   "learn": "nabh4"
+  },
+  {
+   "id": "note.reductive-amination",
+   "parent": "ladder.rungs",
+   "kind": "note",
+   "title": "NaBH₃CN: reduce the iminium, leave the ketone",
+   "text": "Pentan-2-one, PhNH<sub>2</sub>, catalytic H⁺ and NaBH<sub>3</sub>CN in one pot: the ketone and amine form an iminium, and only the iminium is reduced, giving the secondary amine [[15, 16]]. The reagent can be there from the start because it leaves ketones alone [[8]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "reductive-amination"
+    ]
+   }
+  },
+  {
+   "id": "note.substitution",
+   "parent": "ladder",
+   "kind": "note",
+   "title": "Beyond the carbonyl",
+   "text": "Hydride also opens epoxides to alcohols (LiAlH<sub>4</sub> yes, NaBH<sub>4</sub> yes/no, NaBH<sub>3</sub>CN no, DIBAL yes), and only LiAlH<sub>4</sub> turns an alkyl halide into the alkane [[28]]. Of the hydrides, only DIBAL reduces an alkyne: H and Al add to the same side, and workup puts H where Al was [[29]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "hydride-ladder"
+    ]
+   }
+  },
+  {
+   "id": "note.dibal-ketone-ester",
+   "parent": "ladder.dibal-1",
+   "kind": "note",
+   "title": "DIBAL stops an ester at the aldehyde",
+   "text": "Lewis-acidic Al binds the carbonyl oxygen and delivers one H in a four-centre step [[17]]. A ketone gives the alcohol after workup; an ester gives a semistable hemiacetal aluminium complex, which holds until H⁺ workup releases the aldehyde [[17, 18]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "dibal"
+    ],
+    "mech": "dibal-ester"
+   },
+   "learn": "dibal-ester"
+  },
+  {
+   "id": "note.weinreb",
+   "parent": "ladder.weinreb",
+   "kind": "note",
+   "title": "Weinreb amides make the stop reliable",
+   "text": "In R–CO–N(OMe)Me, the N–OMe oxygen also binds Al after the hydride transfer, closing a five-membered chelate more stable than the ester's complex [[19]]. The route on the slide: PhCO<sub>2</sub>H → SOCl<sub>2</sub> → MeNH(OMe), Et<sub>3</sub>N → DIBAL → PhCHO, where LiAlH<sub>4</sub> or BH<sub>3</sub> on the acid would give PhCH<sub>2</sub>OH [[20]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "dibal",
+     "weinreb-ketone"
+    ],
+    "mech": "dibal-weinreb"
+   },
+   "learn": "dibal-weinreb"
+  },
+  {
+   "id": "note.nitriles",
+   "parent": "ladder",
+   "kind": "note",
+   "title": "Nitriles: DIBAL to the aldehyde, LiAlH₄ to the amine",
+   "text": "DIBAL at −78 °C adds once (Al on N); H⁺ gives the imine and hydrolysis the aldehyde [[21]]. LiAlH<sub>4</sub> adds twice, giving R–CH<sub>2</sub>–NH<sub>2</sub>; NaBH<sub>4</sub> and NaBH<sub>3</sub>CN do nothing; BH<sub>3</sub> reduces it [[21]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "dibal-nitrile",
+     "nitrile-lialh4"
+    ]
+   }
+  },
+  {
+   "id": "note.bh3",
+   "parent": "ladder.exceptions",
+   "kind": "note",
+   "title": "Borane takes acids and amides, and leaves esters",
+   "text": "MeO<sub>2</sub>C–CH=CH–CO<sub>2</sub>H with BH<sub>3</sub>: only the acid becomes CH<sub>2</sub>OH; in an N-methyl lactam carrying a CO<sub>2</sub>Me, the lactam C=O becomes CH<sub>2</sub> and the ester stays [[22]]. Why acids: three of them first react with BH<sub>3</sub> to give the triacyl borate and H<sub>2</sub>; the oxygen lone pair now feeds boron's empty orbital, which activates the C=O, and BH<sub>3</sub> reduces it; water frees RCH<sub>2</sub>OH [[23]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "bh3-acid"
+    ],
+    "mech": "bh3-acyl-borate"
+   },
+   "issue": "borane",
+   "learn": "bh3-acyl-borate"
+  },
+  {
+   "id": "note.chemoselectivity",
+   "parent": "where.chemo",
+   "kind": "note",
+   "title": "Which group: protect what the ladder would take first",
+   "text": "Methyl 4-formylbenzoate: NaBH<sub>4</sub> reduces only the aldehyde; LiAlH<sub>4</sub> reduces both [[12]]. To reduce the ester and keep the aldehyde, hide it as the acetal (ethylene glycol, catalytic H⁺), reduce with LiAlH<sub>4</sub>, then deprotect with H⁺ [[12]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "nabh4",
+     "lialh4",
+     "acetal-protection"
+    ]
+   }
+  },
+  {
+   "id": "note.enone",
+   "parent": "where",
+   "kind": "note",
+   "title": "Which end of an enone: hard or soft",
+   "text": "Resonance puts δ+ on the carbonyl carbon (hard) and on the β carbon (soft) [[13]]. With cyclopentenone, LiAlH<sub>4</sub> gives 85 : 15 allylic alcohol to saturated alcohol; NaBH<sub>4</sub> gives only the saturated alcohol, H at the β carbon first [[13]]. Hard goes with hard and soft with soft; soft means low electronegativity, high polarisability, large size, low charge [[14]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "enone-reduction",
+     "hard-soft-addition"
+    ]
+   },
+   "issue": "enone-nabh4"
+  },
+  {
+   "id": "note.face",
+   "parent": "where.face",
+   "kind": "note",
+   "title": "Which face of a cyclohexanone: small axial, bulky equatorial",
+   "text": "A tert-butyl group locks the ring of 4-tert-butylcyclohexanone [[24]]. Equatorial attack pushes the forming C–O into an eclipsed conformation with the neighbouring C–H bonds (torsional strain), so a small hydride such as NaBH<sub>4</sub> attacks axially, at about 107°, and the OH ends equatorial [[24, 25, 26]]. A bulky hydride such as LiBEt<sub>3</sub>H coming axially hits the axial H atoms on the same face, so it attacks equatorially and the OH ends axial [[24, 27]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "small-hydride-axial",
+     "bulky-hydride-equatorial"
+    ]
+   },
+   "issue": "bulky-hydride"
+  },
+  {
+   "id": "note.catalysts",
+   "parent": "shapes",
+   "kind": "note",
+   "title": "H₂ on a metal: the least hindered alkene first",
+   "text": "Catalysts: heterogeneous Pd/C, Pd(OH)<sub>2</sub>, Pt/C, PtO<sub>2</sub>, Ru/C, Ni/C, Raney Ni; homogeneous RhCl(PPh<sub>3</sub>)<sub>3</sub> and others [[30, 31]]. The rate falls with substitution: mono > 1,1-di > di > tri > tetrasubstituted, so at atmospheric pressure Pd/C reduces only the slide's terminal alkene, and at 90 psi the second goes too [[32]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "catalytic-hydrogenation"
+    ]
+   }
+  },
+  {
+   "id": "note.alkynes",
+   "parent": "shapes.fork",
+   "kind": "note",
+   "title": "Alkynes: Lindlar gives Z, sodium gives E",
+   "text": "H<sub>2</sub> with Lindlar catalyst adds both H to the same face and stops at the alkene: the Z alkene (HO<sub>2</sub>C–C≡C–CO<sub>2</sub>H gives maleic acid) [[33]]. Na in NH<sub>3</sub> goes electron, proton, electron, proton; the vinyl radical takes the less crowded trans shape, so the product is the E alkene [[37]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "lindlar",
+     "dissolving-metal-alkyne"
+    ],
+    "mech": "dissolving-metal-alkyne-mech"
+   },
+   "learn": "dissolving-metal-alkyne-mech"
+  },
+  {
+   "id": "note.et",
+   "parent": "shapes",
+   "kind": "note",
+   "title": "What dissolving metals reduce",
+   "text": "Ketones, alkynes, benzene rings and nitro groups, always by electron, proton, electron, proton [[34, 35]]. A ketone with Li/NH<sub>3</sub> gives the more stable, equatorial alcohol: the carbanion settles where the OH ends equatorial, since the axial one would suffer a 1,3-diaxial interaction [[36]]. Nitroarenes go to anilines with Zn/HCl (or Sn, Fe) or with H<sub>2</sub> on Pd/C; the mechanism is not tested [[42]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "nitro-reduction"
+    ]
+   }
+  },
+  {
+   "id": "note.birch",
+   "parent": "shapes.birch",
+   "kind": "note",
+   "title": "Benzene: hydrogenation goes all the way, Birch stops at the 1,4-diene",
+   "text": "H<sub>2</sub>/Pd-C takes benzene to cyclohexane, since the intermediates are hard to stop at; Li/NH<sub>3</sub> stops at cyclohexa-1,4-diene [[38]]. With a donor (anisole), the extra electron's charge sits ortho to OMe and that carbanion is protonated first, so the OMe stays on a double bond [[39]]; the computed densities agree, highest at the ortho carbons [[43]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "birch-edg"
+    ],
+    "mech": "birch-edg-mech"
+   },
+   "issue": "benzene-hydrogenation",
+   "learn": "birch-edg-mech"
+  },
+  {
+   "id": "note.birch-ewg",
+   "parent": "shapes.birch",
+   "kind": "note",
+   "title": "A withdrawing group goes the other way",
+   "text": "Benzoic acid: the anion sits next to the CO<sub>2</sub>H, which stabilises it, so the CO<sub>2</sub>H ends on an sp³ carbon, not on a double bond [[41]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "birch-ewg"
+    ],
+    "mech": "birch-ewg-mech"
+   },
+   "learn": "birch-ewg-mech"
+  },
+  {
+   "id": "note.birch-fate",
+   "parent": "shapes",
+   "kind": "note",
+   "title": "What acid does to the anisole product",
+   "text": "The product is an enol ether. Mild acid hydrolyses it to cyclohex-3-enone, the C=C still where Birch put it; strong acid then moves the C=C into conjugation, giving cyclohex-2-enone, the more stable isomer [[40]].",
+   "basis": "notes",
+   "v": 1,
+   "drill": {
+    "lex": [
+     "birch-edg"
+    ],
+    "mech": "enol-ether-hydrolysis"
+   },
+   "learn": "enol-ether-hydrolysis"
+  },
+  {
+   "id": "why.order",
+   "parent": "ladder.order",
+   "kind": "why",
+   "title": "Why the ladder runs in that order",
+   "why": "order",
+   "text": "",
+   "basis": "claude",
+   "v": 1
+  },
+  {
+   "id": "why.dibal",
+   "parent": "ladder.dibal-1",
+   "kind": "why",
+   "title": "Why DIBAL stops at the aldehyde",
+   "why": "dibal",
+   "text": "",
+   "basis": "claude",
+   "v": 1
+  },
+  {
+   "id": "why.face",
+   "parent": "where.face",
+   "kind": "why",
+   "title": "Why small hydrides attack axially and bulky ones equatorially",
+   "why": "face",
+   "text": "",
+   "basis": "claude",
+   "v": 1
+  },
+  {
+   "id": "why.alkyne",
+   "parent": "shapes.fork",
+   "kind": "why",
+   "title": "Why Lindlar gives Z and sodium gives E",
+   "why": "alkyne",
+   "text": "",
+   "basis": "claude",
+   "v": 1
+  },
+  {
+   "id": "why.birch",
+   "parent": "shapes.birch",
+   "kind": "why",
+   "title": "Why OMe stays on a double bond and CO₂H does not",
+   "why": "birch",
+   "text": "",
+   "basis": "claude",
+   "v": 1
+  }
+ ]
+}

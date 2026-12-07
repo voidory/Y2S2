@@ -71,6 +71,8 @@ function paint(R, L, html) {
   audio.playbackRate = prefs().rate;
   cur = { R, L, audio, fr: document.getElementById('reel-fr'), raf: 0, ask: null, why: null, done: new Set(), ended: false, last: 0 };
   audio.addEventListener('ended', () => { cur.ended = true; paintRead(); paintDock(); paintEnd(); });
+  // the version this viewer saw last: nodes newer than it are marked new this visit; then it moves up
+  if (R.map) { const S = store.prefs.mapSeen || {}; cur.seen = S[L.id] || 0; store.setPref('mapSeen', { ...S, [L.id]: R.map.version }); }
   audio.addEventListener('play', () => { page()?.free(false); hideTip(); document.getElementById('reel-end').hidden = true; paintDock(); });
   audio.addEventListener('pause', paintDock);
   hands();
@@ -78,6 +80,7 @@ function paint(R, L, html) {
     send({ mode: 'page' });
     send({ reel: { ...R, audioData: undefined, pages: Object.fromEntries(Object.entries(R.pages).map(([n, p]) => [n, { w: 1100, h: Math.round(1100 * p.aspect) }])) } });
     send({ t: audio.currentTime });
+    sendMarks();
     fit();
     if (Object.keys(R.pages).length) loadPdf(L).then(() => Object.keys(R.pages).forEach(n => pageURL(L, +n).then(u => u && dataURL(u).then(src => { send({ page: { n, src } }); cur.sent = -1; }))));
   });
@@ -123,13 +126,83 @@ function paintEnd() {
   if (!el || !cur) return;
   const row = (label, beats) => { const n = practiceFor(beats).length; return `<li><span>${label}</span>${n ? `<button type="button" data-a="reel-practise" data-b="${beats.join(',')}">practise · ${n}</button>` : '<span class="sm">nothing to practise yet</span>'}</li>`; };
   el.innerHTML = `<p class="reel-k">Now practise it</p><p class="reel-qq">Pick an idea, or let the scheduler pick across all of it.</p>
-    <ol class="reel-pl">${ideas().map(I => row(`<b>${I.n}</b> ${esc(I.title)}`, I.beats)).join('')}</ol>
+    <ol class="reel-pl">${mapOf() ? mapOf().nodes.filter(n => n.kind === 'idea' && nodePractice(under(n.id)).length).map((I, k) => `<li><span>${I.title}</span><button type="button" data-a="reel-practise-n" data-id="${esc(I.id)}">practise · ${nodePractice(under(I.id)).length}</button></li>`).join('') : ideas().map(I => row(`<b>${I.n}</b> ${esc(I.title)}`, I.beats)).join('')}</ol>
     <p class="reel-a"><button type="button" class="start" data-a="reel-practise" data-b="${cur.R.beats.map((_, i) => i).join(',')}"><span class="tri"></span>Practise all of it</button>
     <button type="button" class="link" data-a="reel-toggle">play again</button> <span class="sm">or tap any part of the page</span></p>`;
   el.hidden = false;
 }
 const page = () => { try { return cur?.fr.contentWindow?.reelPage; } catch { return null; } };
-function hideTip() { const t = document.getElementById('reel-tp'); if (t) t.hidden = true; }
+function hideTip() {
+  const t = document.getElementById('reel-tp');
+  if (t) { t.hidden = true; if (t.parentElement === document.body) document.getElementById('reel-box')?.appendChild(t); t.classList.remove('sheet'); }
+  if (cur?.sel) { cur.sel = null; sendMarks(); }
+}
+
+/* ------------------------------ the lecture map ------------------------------ */
+// The map (content/maps.json via the reel) is the lecture as a tree the viewer pokes and Claude reshapes. Pokes,
+// shaky/solid marks and the last version seen are prefs, so they travel in the progress file.
+const mapOf = () => cur?.R.map || null;
+const pokes = () => store.prefs.mapPokes || {};
+const confs = () => store.prefs.mapConf || {};
+const nodeKey = id => `${cur.L.id}/${id}`;
+const kidsOf = id => mapOf().nodes.filter(n => n.parent === id);
+const under = id => [id, ...kidsOf(id).flatMap(n => under(n.id))];
+const answeredIn = pid => mapOf().nodes.find(n => (n.answers || []).includes(pid));
+const POKES = [['why', 'why?'], ['example', 'an example'], ['split', 'split this'], ['merge', 'merge or move'], ['unclear', 'unclear'], ['wrong', 'looks wrong']];
+function nodePractice(ids) {
+  const ns = ids.map(i => mapOf().nodes.find(n => n.id === i)).filter(Boolean);
+  const lex = new Set(ns.flatMap(n => n.drill?.lex || [])), mech = new Set(ns.flatMap(n => [n.drill?.mech, n.learn]).filter(Boolean));
+  return (app.content?.items || []).filter(i => i.chunk?.startsWith(cur.L.module) && (lex.has(i.entry) || (i.id.startsWith('mx-') && mech.has(i.id.slice(3)))));
+}
+// Marks for the frame: pokes still open, the viewer's grasp, and nodes changed since the version last seen.
+function sendMarks() {
+  const M = mapOf(); if (!M || !cur) return;
+  const P = Object.entries(pokes()).filter(([pid, p]) => p.lecture === cur.L.id && !answeredIn(pid)), C = confs(), m = {};
+  for (const n of M.nodes) {
+    const k = nodeKey(n.id), o = {};
+    const np = P.filter(([, p]) => p.node === n.id).length; if (np) o.pokes = np;
+    if (C[k]) o.conf = C[k];
+    if (cur.seen && n.v > cur.seen) o.fresh = true;
+    if (Object.keys(o).length) m[n.id] = o;
+  }
+  send({ marks: m, sel: cur.sel || null });
+}
+function showNode(id, x, y) {
+  const M = mapOf(), n = M.nodes.find(z => z.id === id);
+  if (!n) return;
+  cur.sel = id; sendMarks();
+  const el = document.getElementById('reel-tp'), box = document.getElementById('reel-box');
+  const shots = n.fig?.shots || [], from = shots.length ? Math.min(...shots.map(([b, i]) => cur.R.beats[b].shots[i].start)) : null;
+  const its = nodePractice(under(id)), conf = confs()[nodeKey(id)];
+  const slides = [...new Set([...(n.text || '').matchAll(/\[\[([0-9,\s]+)\]\]/g)].flatMap(g => g[1].split(',').map(Number)))];
+  const mine = Object.entries(pokes()).filter(([, p]) => p.lecture === cur.L.id && p.node === id);
+  el.innerHTML = `<p class="reel-k">${esc(n.kind)} · ${esc({ notes: 'lecture notes', claude: "Claude's words", user: 'your words', key: 'key', textbook: 'textbook' }[n.basis] || n.basis)}${n.v > 1 ? ` · v${n.v}` : ''}</p>
+    <p class="tp-t">${n.title}</p>
+    <p class="reel-a">${from != null ? `<button type="button" class="start" data-a="reel-from" data-t="${from}"><span class="tri"></span>hear it</button>` : ''}
+      ${its.length ? `<button type="button" data-a="reel-practise-n" data-id="${esc(id)}">practise · ${its.length}</button>` : ''}
+      ${n.why ? `<button type="button" data-a="reel-why" data-id="${esc(n.why)}">why, in depth</button>` : ''}
+      ${n.learn ? `<a href="#/learn/${esc(n.learn)}">step through the mechanism</a>` : ''}
+      ${slides.map(p => `<button type="button" class="link" data-a="reel-slide" data-p="${p}">p${p}</button>`).join(' ')}</p>
+    <div class="reel-sl" id="reel-sl"></div>
+    <p class="tp-me" role="group" aria-label="Your grasp of this">Your grasp: <button type="button" data-a="map-conf" data-id="${esc(id)}" data-v="shaky" aria-pressed="${conf === 'shaky'}">shaky</button> <button type="button" data-a="map-conf" data-id="${esc(id)}" data-v="solid" aria-pressed="${conf === 'solid'}">solid</button></p>
+    <div class="tp-poke"><p class="reel-k">Poke it</p>
+      <p class="tp-kinds">${POKES.map(([k, l]) => `<button type="button" data-a="map-kind" data-k="${k}">${l}</button>`).join('')}</p>
+      <textarea id="map-txt" rows="2" placeholder="What's missing, or what doesn't sit right (optional)"></textarea>
+      <p class="reel-a"><button type="button" class="start" data-a="map-poke" data-id="${esc(id)}">Leave the poke</button> <span class="sm">Claude reshapes the map from these.</span></p></div>
+    ${mine.length ? `<ul class="tp-mine">${mine.map(([pid, p]) => { const a = answeredIn(pid); return `<li><b>${esc(POKES.find(k => k[0] === p.kind)?.[1] || p.kind)}</b>${p.text ? ` ${esc(p.text)}` : ''} <span class="sm">${a ? `answered in v${a.v}` : 'open'}</span>${a ? '' : ` <button type="button" class="link" data-a="map-unpoke" data-pid="${esc(pid)}">withdraw</button>`}</li>`; }).join('')}</ul>` : ''}`;
+  el.hidden = false;
+  if (matchMedia('(max-width: 760px)').matches) { el.classList.add('sheet'); document.body.appendChild(el); el.style.left = ''; el.style.top = ''; }
+  else {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    el.style.left = `${Math.max(8, Math.min(box.clientWidth - w - 8, x + 18))}px`;
+    el.style.top = `${Math.max(8, Math.min(box.clientHeight - h - 8, y - 40))}px`;
+  }
+}
+// The text a viewer pastes to Claude (the progress file carries the same pokes).
+function pokeText() {
+  const M = mapOf(), P = Object.entries(pokes()).filter(([pid, p]) => p.lecture === cur.L.id && !answeredIn(pid));
+  return `Pokes on the ${cur.L.id} map (v${M.version}), ${P.length} open:\n` + P.map(([pid, p]) => { const n = M.nodes.find(z => z.id === p.node); return `- [${pid}] ${p.node} "${n ? n.title.replace(/<[^>]+>/g, '') : '?'}": ${POKES.find(k => k[0] === p.kind)?.[1] || p.kind}${p.text ? `: ${p.text}` : ''}`; }).join('\n');
+}
 // A tap while playing pauses. While paused the page is the viewer's: drag pans, wheel or pinch zooms, a tap on a
 // part opens its popover (play from here, practise it), a tap on empty page plays on.
 function hands() {
@@ -157,6 +230,7 @@ function hands() {
     if (pts.size || pinch) { if (!pts.size) pinch = 0; return; }
     if (moved > 6 || !cur || cur.ask || cur.why) return;
     if (!cur.audio.paused) { cur.audio.pause(); return; }
+    if (cur.R.map) { const id = page()?.nodeAt(x, y); if (id) showNode(id, x, y); else if (cur.sel) hideTip(); else reelActions['reel-toggle'](); return; }
     const T = page()?.tileAt(x, y);
     if (T) showTip(T, x, y); else if (!document.getElementById('reel-tp').hidden) hideTip(); else reelActions['reel-toggle']();
   };
@@ -350,8 +424,16 @@ function paintRead() {
     return `<li><span class="reel-st ${p ? (p.ok ? 'ok' : 'no') : ''}">${p ? (p.ok ? 'right' : p.picked < 0 ? 'skipped' : 'missed') : 'not yet'}</span> ${esc(s.q)}${lex ? `<br><span class="sm">drill: ${lex}</span>` : ''}</li>`;
   }).join('');
   const n = R.stops.filter(s => P[`${R.id}/${s.id}`]?.ok).length;
+  const M = R.map, open = M ? Object.entries(pokes()).filter(([pid, p]) => p.lecture === L.id && !answeredIn(pid)) : [];
+  const shaky = M ? M.nodes.filter(n => confs()[nodeKey(n.id)] === 'shaky') : [];
+  const mapHTML = M ? `<h2>The map</h2><p class="sm">The lecture as a tree you reshape with Claude. Pause and tap any part: hear it, practise it, mark your grasp, or poke it (why?, an example, split, unclear…). Pokes travel in your progress file; copy them here to hand to Claude, who answers by changing the map. Version ${M.version}.</p>
+    ${open.length ? `<ol class="reel-l">${open.map(([pid, p]) => { const n = M.nodes.find(z => z.id === p.node); return `<li><button type="button" class="link" data-a="map-frame" data-id="${esc(p.node)}">${n ? n.title : esc(p.node)}</button>: ${esc(POKES.find(k => k[0] === p.kind)?.[1] || p.kind)}${p.text ? ` · ${esc(p.text)}` : ''}</li>`; }).join('')}</ol>
+      <p><button type="button" data-a="map-copy">Copy ${open.length} poke${open.length > 1 ? 's' : ''} for Claude</button></p><textarea id="map-copytext" hidden rows="5" readonly></textarea>` : '<p class="sm">No open pokes.</p>'}
+    ${shaky.length ? `<p class="sm">Shaky: ${shaky.map(n => `<button type="button" class="link" data-a="map-frame" data-id="${esc(n.id)}">${n.title}</button>`).join(', ')}</p>` : ''}
+    <details class="map-hist"><summary>How the map has changed</summary><ol class="reel-l">${[...M.history].reverse().map(h => `<li><span class="reel-st">v${h.v} · ${esc(h.date)}</span> ${esc(h.change)}</li>`).join('')}</ol></details>` : '';
   read.innerHTML = `<h2>${esc(R.title)}</h2>
     <p class="sm">${esc(L.lecturer)}: ${esc(L.title)} as a few ideas, in ${mmss(R.duration)}. The words, questions and drawings are Claude's (molecules drawn by RDKit); every claim comes from the slides each beat cites. The point-by-point summary, beside the slides, is on the <a href="#/lectures/${esc(L.id)}">lecture page</a>.</p>
+    ${mapHTML}
     <h2>Prediction stops</h2><p class="sm">${prefs().stops ? `Before ${R.stops.length} of the beats the reel stops and asks what comes next. Your last pick on each is kept (not counted as practice).` : 'Off: the reel plays straight through, like the video.'}</p>
     <ol class="reel-l">${rows}</ol>${cur.ended || Object.keys(P).some(k => k.startsWith(`${R.id}/`)) ? `<p class="sm">${n} of ${R.stops.length} right so far.</p>` : ''}
     ${whys().length ? `<h2>Go deeper</h2><p class="sm">Why the trends run as they do: zoomed structures, step by step. Optional; "why?" appears over the reel on these beats (or press W).</p>
@@ -373,6 +455,19 @@ function paintDock() {
 }
 
 export const reelActions = {
+  'reel-practise-n': el => { const its = nodePractice(under(el.dataset.id)); if (!its.length) return; cur.audio.pause(); hideTip(); startSession({ mode: 'solve', code: cur.L.module, chunks: [...new Set(its.map(i => i.chunk))], items: its.map(i => i.id), n: Math.min(6, its.length) }); },
+  'map-conf': el => { const k = nodeKey(el.dataset.id), C = { ...confs() }; C[k] = C[k] === el.dataset.v ? undefined : el.dataset.v; if (!C[k]) delete C[k]; store.setPref('mapConf', C); el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(C[k] === b.dataset.v))); sendMarks(); paintRead(); },
+  'map-kind': el => { el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === el && b.getAttribute('aria-pressed') !== 'true'))); },
+  'map-poke': el => {
+    const tp = document.getElementById('reel-tp'), kind = tp.querySelector('.tp-kinds [aria-pressed="true"]')?.dataset.k || 'note', text = tp.querySelector('#map-txt').value.trim();
+    if (kind === 'note' && !text) { tp.querySelector('#map-txt').focus(); return; }
+    const pid = `p${Date.now().toString(36)}`;
+    store.setPref('mapPokes', { ...pokes(), [pid]: { lecture: cur.L.id, node: el.dataset.id, kind, text, at: new Date().toISOString(), v: mapOf().version } });
+    showNode(el.dataset.id, 0, 0); sendMarks(); paintRead();
+  },
+  'map-unpoke': el => { const P = { ...pokes() }; const node = P[el.dataset.pid]?.node; delete P[el.dataset.pid]; store.setPref('mapPokes', P); sendMarks(); paintRead(); if (node && cur.sel === node) showNode(node, 0, 0); },
+  'map-copy': el => { const t = pokeText(); (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => { el.textContent = 'copied'; }, () => { const a = document.getElementById('map-copytext'); if (a) { a.hidden = false; a.value = t; a.select(); } }); },
+  'map-frame': el => { cur.audio.pause(); page()?.frame(el.dataset.id); showNode(el.dataset.id, 40, 80); },
   'reel-practise': el => practise(el.dataset.b.split(',').map(Number)),
   'reel-from': el => { if (!cur) return; hideTip(); const t = +el.dataset.t; cur.audio.currentTime = t; cur.last = t - 0.1; cur.ended = false; cur.audio.play(); },
   'reel-side': () => { setPrefs({ side: !prefs().side }); document.body.classList.toggle('reel-side', !!prefs().side); paintDock(); },
