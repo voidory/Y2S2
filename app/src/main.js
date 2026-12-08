@@ -14,6 +14,7 @@ import { EMBEDS, showEmbed } from './embed.js';
 import { inWalk, learnActions, learnKey, renderLearn } from './learn.js';
 import { leaveLecture, lectureActions, lectureKey, renderLecture } from './lecture.js';
 import { leaveReel, reelActions, reelKey, renderReel } from './reel.js';
+import { outlineActions } from './outline.js';
 import { renderMore } from './more.js';
 
 // The app bar's ‹ goes up one level (session and chunk → practice, a lecture or reel → its list, a page under More → More), not back in history.
@@ -28,7 +29,7 @@ const BOTH = ['practise', 'stats', 'log', 'resolve', 'files', 'more'];
 const switchCourse = code => { setCourse(code); if (BOTH.includes(ui.page)) route(); else go('practise'); };
 hooks.switchCourse = switchCourse;
 const pageKey = k => pagesFor(currentModule()?.code).main[k - 1];
-const A = { back: () => go(up()), course: el => switchCourse(el.dataset.code), ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions, ...resolveActions, ...learnActions, ...lectureActions, ...reelActions };
+const A = { back: () => go(up()), course: el => switchCourse(el.dataset.code), ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions, ...resolveActions, ...learnActions, ...lectureActions, ...reelActions, ...outlineActions };
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
@@ -69,7 +70,12 @@ function route() {
   const render = () => {
     stage.scrollTop = 0; read.scrollTop = 0;
     if (ui.page === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
-    if (ui.page === 'lectures' && parts[2] === 'reel') { leaveLecture(); renderReel(decodeURIComponent(parts[1]), parts[3] ? decodeURIComponent(parts[3]) : ''); return; }
+    // The reel became the outline (8 Dec): its links open the lecture page, a why id opened in place.
+    if (ui.page === 'lectures' && parts[2] === 'reel') {
+      const id = decodeURIComponent(parts[1]), w = parts[3] ? decodeURIComponent(parts[3]) : '';
+      if (hooks.outline?.outlineFor({ id })) { history.replaceState(null, '', `#/lectures/${parts[1]}`); route(); if (w) hooks.outline.pending = `why.${w}`; return; }
+      leaveLecture(); renderReel(id, w); return;
+    }
     if (ui.page === 'lectures') { renderLecture(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'learn') { renderLearn(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
@@ -78,7 +84,7 @@ function route() {
   // Swap the page. Behind the View Transitions API this cross-fades + slides; a missing API or reduced-motion
   // falls straight through to the plain render so navigation is never blocked or queued behind an animation.
   if (reduceMotion() || typeof document.startViewTransition !== 'function') render();
-  else document.startViewTransition(render);
+  else { const vt = document.startViewTransition(render); [vt.ready, vt.finished].forEach(x => x.catch(() => {})); }  // a newer route skips this one: fine
 }
 const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 hooks.route = route;

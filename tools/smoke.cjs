@@ -108,70 +108,65 @@ function seeded(NOW = Date.now()) {
   const pdf = require('child_process').execFileSync('git', ['show', `origin/Sources:${lec.source}`], { cwd: path.resolve(__dirname, '..'), maxBuffer: 1 << 28 });
   await p.context().route(lec.url, r => r.fulfill({ status: 200, contentType: 'application/pdf', body: pdf }));
   await visit(p, `lectures/${lec.id}`); await p.waitForTimeout(3000); await noOverflow(p, 'lecture');
-  const npts = lec.sections.reduce((n, s) => n + s.points.length, 0);
-  check(await p.$$eval('.lp', x => x.length) === npts, `lecture: expected ${npts} points`);
+  // With a lecture map the page is the outline (outline.js): ideas closed, each opening into claims and details.
+  const map = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../app/content/maps.json'), 'utf8'))[lec.id] || JSON.parse(fs.readFileSync(path.resolve(__dirname, '../app/content/maps.json'), 'utf8')).maps?.[lec.id];
+  check(map, 'lecture: no map for the first lecture in maps.json');
+  const nk = k => map.nodes.filter(n => n.kind === k).length;
   check(await p.$$eval('.rp', x => x.length) === lec.pages, `lecture: expected ${lec.pages} slides in the rail`);
   check(await p.$('.rp.ok img[src^="blob:"]'), 'lecture: no slide rendered from the PDF');
-  const ncite = lec.sections.flatMap(s => s.points).reduce((n, pt) => n + (pt.text.match(/\[\[[0-9,\s]+\]\]/g) || []).join(',').split(/\D+/).filter(Boolean).length, 0);
-  check(await p.$$eval('.lp .pchip', x => x.length) === ncite, `lecture: expected ${ncite} slide citations`);
+  check(await p.$$eval('.ol-i', x => x.length) === nk('idea'), `lecture: expected ${nk('idea')} ideas in the outline`);
+  check(!(await p.$('.ol-c')), 'lecture: the outline did not open with its ideas closed');
+  await shot(p, 'new-lecture');
+  await p.click('[data-a="ol-all"][data-v="1"]'); await p.waitForTimeout(800);
+  check(await p.$$eval('.ol-c', x => x.length) === nk('claim'), `lecture: "open all" did not show ${nk('claim')} claims`);
   check(!(await p.$eval('.lec', e => /\[\[/.test(e.textContent))), 'lecture: a raw [[n]] citation is showing');
-  await p.click('.lp .pchip[data-p="9"]'); await p.waitForTimeout(1200);
-  check(await p.$('#lbox .pgimg.ok img[src^="blob:"]'), 'lecture: a citation did not open its slide');
-  check(/Slide 9 of/.test(await p.$eval('#lbox header', e => e.textContent)), 'lecture: the citation opened the wrong slide');
-  await p.keyboard.press('Escape');
-  check(!(await p.$('#lbox')), 'lecture: Escape did not close the slide viewer');
+  const chip = await p.$('.ol-tx .pchip');
+  check(chip, 'lecture: no slide citation in the outline');
+  if (chip) {
+    const n = await chip.getAttribute('data-p');
+    await chip.click(); await p.waitForTimeout(1200);
+    check(await p.$('#lbox .pgimg.ok img[src^="blob:"]'), 'lecture: a citation did not open its slide');
+    check(new RegExp(`Slide ${n} of`).test(await p.$eval('#lbox header', e => e.textContent)), 'lecture: the citation opened the wrong slide');
+    await p.keyboard.press('Escape');
+    check(!(await p.$('#lbox')), 'lecture: Escape did not close the slide viewer');
+  }
   await p.click('#rp-2'); await p.waitForTimeout(1200);
   check(await p.$('#lbox .pgimg.ok img[src^="blob:"]'), 'lecture: the rail did not open the page');
-  await shot(p, 'new-lecture');
   await p.keyboard.press('Escape');
-  // "why, in depth" opens the reel at that beat with the box open
-  const wl = await p.$('.lp-w');
-  check(wl, 'lecture: no "why, in depth" link');
-  if (wl) { await wl.click(); await p.waitForTimeout(2500); check(await p.$('#reel-w:not([hidden])'), 'lecture: "why, in depth" did not open the why box'); await p.click('[data-a="reel-why-close"]').catch(() => {}); }
-  // The reel: the frame draws Claude's illustrations (no slide images), plays, stops before a beat with a question, goes on once answered.
-  await visit(p, `lectures/${lec.id}/reel`); await p.waitForTimeout(4000); await noOverflow(p, 'reel');
-  const fr = await (await p.$('#reel-fr'))?.contentFrame();
-  check(fr && await fr.evaluate(() => Object.keys(window.REEL?.mols || {}).length > 0 && !Object.keys(window.REEL?.pages || {}).length), 'reel: the frame got no drawings, or got slide images');
-  // page mode: one large page holding every shot as a tile, the camera framing the live one
-  check(fr && await fr.evaluate(() => document.documentElement.classList.contains('pm') && document.querySelectorAll('#world .node.claim').length >= 8), 'reel: the frame is not showing the lecture map with its claims');
-  await p.click('[data-a="reel-toggle"].start'); await p.waitForTimeout(800);
-  for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight');
-  await p.waitForTimeout(800);
-  check(await p.isVisible('#reel-q'), 'reel: no prediction stop before beat 3');
-  await p.keyboard.press('1'); await p.waitForTimeout(200);
-  check(await p.$('#reel-q .reel-o .right'), 'reel: answering did not show the right option');
-  await shot(p, 'new-reel');
-  await p.keyboard.press(' '); await p.waitForTimeout(500);
-  check(await p.isHidden('#reel-q'), 'reel: Space did not go on after the stop');
-  // Why boxes: listed under "Go deeper"; one opens over the frame with a drawn figure, steps on, and Esc closes it.
-  if (await p.isHidden('.read')) { await p.click('[data-a="reel-side"]'); await p.waitForTimeout(300); }
-  check((await p.$$('.read [data-a="reel-why"][data-id]')).length >= 3, 'reel: fewer than 3 why boxes listed');
-  await p.click('.read [data-a="reel-why"][data-id="order"]'); await p.waitForTimeout(400);
-  check(await p.isVisible('#reel-w') && await p.$('#reel-w .why-fig svg .hl'), 'reel: the why box shows no marked figure');
-  await p.keyboard.press('ArrowRight'); await p.waitForTimeout(300);
-  check(/2 of/.test(await p.textContent('#reel-w .reel-k')), 'reel: → did not step the why box');
-  await shot(p, 'new-reel-why');
-  await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-  check(await p.isHidden('#reel-w'), 'reel: Esc did not close the why box');
-  // paused, the page is the viewer's: a tap on a part names it and offers to play from there or practise it
-  if (!(await p.evaluate(() => document.querySelector('.lec-ctl [data-a="reel-toggle"]')?.textContent.trim() !== 'pause'))) await p.keyboard.press(' ');
-  await p.waitForTimeout(300);
-  {
-    const r = await (await p.$('#reel-box')).boundingBox();
-    const at = await fr.evaluate(() => { const t = [...document.querySelectorAll('#world .node.claim h3')].map(e => e.getBoundingClientRect()).sort((a, b) => Math.hypot(a.left + a.width / 2 - innerWidth / 2, a.top + a.height / 2 - innerHeight / 2) - Math.hypot(b.left + b.width / 2 - innerWidth / 2, b.top + b.height / 2 - innerHeight / 2))[0]; return [t.left + t.width / 2, t.top + t.height / 3]; });
-    await p.mouse.click(r.x + at[0], r.y + at[1]); await p.waitForTimeout(300);
-    check(await p.isVisible('#reel-tp [data-a="reel-from"]'), 'reel: tapping a claim on the paused map did not offer "hear it"');
-    // poke it: the poke is kept (prefs, so the progress file), marked on the map, and listed for Claude
-    await p.click('#reel-tp [data-a="map-kind"][data-k="why"]'); await p.fill('#map-txt', 'smoke poke');
-    await p.click('#reel-tp [data-a="map-poke"]'); await p.waitForTimeout(300);
-    check(await p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('y2s2.prefs.v1')).mapPokes || {}).some(x => x.text === 'smoke poke' && x.kind === 'why')), 'reel: a poke was not kept');
-    check(await fr.evaluate(() => !!document.querySelector('#world .marks .poke')), 'reel: a poke is not marked on the map');
-    check(await p.$('.read [data-a="map-copy"]'), 'reel: no "copy pokes for Claude" in the notes');
-    await p.click('#reel-tp [data-a="map-unpoke"]'); await p.waitForTimeout(200);
-    const pr = await p.$('#reel-tp [data-a="reel-practise-n"], #reel-tp [data-a="reel-practise"], .lec-ctl [data-a="reel-practise"]');
-    check(pr, 'reel: no way into practice from the paused page');
-    if (pr) { await pr.click(); await p.waitForTimeout(600); check(await p.evaluate(() => location.hash) === '#/session', 'reel: "practise this" did not start a session'); await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
+  // a claim's figure is Claude's drawing (from the reel frame, in a shadow root), with its own stretch of narration
+  check(await p.waitForFunction(() => [...document.querySelectorAll('.ol-fig .ol-fh')].some(e => e.shadowRoot?.querySelector('.in svg')), null, { timeout: 10000 }).then(() => true, () => false), 'lecture: a claim figure was not drawn');
+  check(await p.$('.ol-fig [data-a="ol-play"]'), 'lecture: no "listen" on a claim figure');
+  // a claim with a prediction stop asks first; answering shows the claim and keeps the pick
+  const gate = await p.$('.ol-q [data-a="ol-pick"]');
+  check(gate, 'lecture: no "predict first" gate');
+  if (gate) {
+    const gid = await gate.getAttribute('data-id');
+    await gate.click(); await p.waitForTimeout(300);
+    check(await p.$(`#ol-${gid.replace(/\./g, '\\.')} .ol-was`), 'lecture: answering the gate did not show the claim');
+    check(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('y2s2.prefs.v1')).reelStops || {}).length > 0), 'lecture: the prediction was not kept');
   }
+  // a poke is kept (prefs, so the progress file), marked on its row, listed for Claude, and can be withdrawn
+  const cid = await p.$eval('.ol-c', e => e.id.slice(3)), sel = `#ol-${cid.replace(/\./g, '\\.')}`;
+  await p.click(`${sel} > .ol-b > .ol-tools [data-a="ol-poke"]`); await p.waitForTimeout(200);
+  await p.click(`${sel} > .ol-b > .ol-pf [data-a="ol-kind"][data-k="why"]`); await p.fill(`${sel} > .ol-b > .ol-pf textarea`, 'smoke poke');
+  await p.click(`${sel} > .ol-b > .ol-pf [data-a="ol-send"]`); await p.waitForTimeout(300);
+  check(await p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('y2s2.prefs.v1')).mapPokes || {}).some(x => x.text === 'smoke poke' && x.kind === 'why')), 'lecture: a poke was not kept');
+  check(await p.$(`${sel} > .ol-h .ol-pn`), 'lecture: a poke is not marked on its row');
+  check(await p.$('[data-a="ol-copy"]'), 'lecture: no "copy pokes for Claude"');
+  if (await p.isHidden(`${sel} > .ol-b > .ol-pf`)) await p.click(`${sel} > .ol-b > .ol-tools [data-a="ol-poke"]`);
+  await p.click(`${sel} > .ol-b > .ol-pf [data-a="ol-unpoke"]`); await p.waitForTimeout(200);
+  check(await p.evaluate(() => !Object.values(JSON.parse(localStorage.getItem('y2s2.prefs.v1')).mapPokes || {}).some(x => x.text === 'smoke poke')), 'lecture: withdrawing the poke did not remove it');
+  await p.click(`${sel} > .ol-b > .ol-tools [data-a="ol-conf"][data-v="shaky"]`); await p.waitForTimeout(200);
+  check(await p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('y2s2.prefs.v1')).mapConf || {}).includes('shaky')), 'lecture: the grasp mark was not kept');
+  // the old reel links open the outline; a why id opens that why in place, its figure marked
+  await visit(p, `lectures/${lec.id}/reel/order`); await p.waitForTimeout(1500);
+  check(await p.evaluate(() => location.hash) === `#/lectures/${lec.id}`, 'lecture: the reel link did not open the outline');
+  check(await p.isVisible('#ol-why\\.order .ol-why') && await p.$('#ol-why\\.order .why-fig svg .hl'), 'lecture: the why link did not open its marked why box');
+  await shot(p, 'new-reel-why');
+  await noOverflow(p, 'lecture outline');
+  const pr = await p.$('[data-a="ol-practise"]');
+  check(pr, 'lecture: no way into practice from the outline');
+  if (pr) { await pr.click(); await p.waitForTimeout(600); check(await p.evaluate(() => location.hash) === '#/session', 'lecture: "practise" did not start a session'); await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
   await p.context().close();
 
   // A seeded history: Stats finds the patterns, dismiss works, a fix starts its session.
@@ -240,9 +235,9 @@ function seeded(NOW = Date.now()) {
       check((await p.$$eval('#tabs a', x => x.map(a => a.getAttribute('href')))).join() === '#/practise,#/forms,#/stats,#/log,#/more', 'phone: physical tabs are not practice, forms, stats, log, more');
       check(/physical/.test(await p.textContent('.mods')), 'phone: switching course did not switch practice');
       await visit(p, 'atlas');
-      await visit(p, `lectures/${lec.id}/reel`);
+      await visit(p, `lectures/${lec.id}`);
       await p.click('.appbar .back'); await p.waitForTimeout(400);
-      check(await p.evaluate(() => location.hash) === `#/lectures/${lec.id}`, 'phone: ‹ on the reel did not go up to its lecture');
+      check(await p.evaluate(() => location.hash) === '#/lectures', 'phone: ‹ on a lecture did not go up to the lectures');
       await p.click('#tabs a[href="#/practise"]'); await p.waitForTimeout(300);
       check(await p.evaluate(() => location.hash) === '#/practise', 'phone: the practice tab did not navigate');
       await shot(p, 'phone-shell');

@@ -968,6 +968,82 @@ body.reel-on .reel-box:has(.reel-hit) { cursor: pointer; }
 }
 /* touch screens: no keyboard hints */
 @media (hover: none) and (pointer: coarse) { .nav .k, .kc { display: none; } }
+/* ---- lecture outline (outline.js): idea → claim → detail, each a row that opens in place. Rows are hairline-ruled
+   like the practise index; a number and a display title for ideas, a grey gist under each; claims indent once,
+   details twice and read small. Figures sit in a shadow root (the reel frame's own styles). */
+.ol-top { margin: var(--sp4) 0 var(--sp5); display: grid; gap: var(--sp2); }
+.ol-top p { margin: 0; }
+.ol-tools { display: flex; flex-wrap: wrap; gap: var(--sp3); align-items: center; margin: var(--sp3) 0; font-size: var(--t1); }
+.ol-tools button:not(.link) { border: 1px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); padding: 2px 12px; font: inherit; cursor: pointer; }
+.ol-tools button:not(.link):hover { background: var(--ink); color: var(--bone); }
+.ol-grasp { color: var(--grey); display: inline-flex; gap: 4px; align-items: center; }
+.ol-grasp button[aria-pressed="true"] { background: var(--ink) !important; color: var(--bone) !important; }
+.ol-pk { border: 1px solid var(--hair); padding: var(--sp2) var(--sp3); font-size: var(--t2); }
+.ol-pk summary { cursor: pointer; font-weight: 600; }
+.ol-pk ul { margin: var(--sp2) 0; padding-left: 1.2em; display: grid; gap: 2px; }
+.ol, .ol-cl, .ol-dl { list-style: none; margin: 0; padding: 0; }
+.ol-i { border-top: 2px solid var(--ink); }
+.ol-i:last-child { border-bottom: 2px solid var(--ink); }
+.ol-h { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto auto; gap: var(--sp3); align-items: baseline; padding: var(--sp3) 0; cursor: pointer; }
+.ol-h:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
+.ol-n { font-family: var(--mono); font-size: var(--t1); color: var(--grey); min-width: 1.2em; }
+.ol-t { display: grid; gap: 2px; }
+.ol-i > .ol-h .ol-t b { font-family: var(--display); font-weight: 600; font-stretch: 92%; font-size: var(--t4); line-height: 1.1; }
+.ol-gist { color: var(--grey); font-size: var(--t2); }
+.ol-i > .ol-h::after, .ol-c > .ol-h::after, .ol-d > .ol-h::after { content: '+'; font-family: var(--mono); color: var(--grey); justify-self: end; }
+.ol-i.on > .ol-h::after, .ol-c.on > .ol-h::after, .ol-d.on > .ol-h::after { content: '−'; }
+.ol-meta { display: inline-flex; gap: 6px; align-items: center; font-family: var(--mono); font-size: 11px; }
+.ol-dots { display: inline-flex; gap: 3px; }
+.ol-dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--ash); }
+.ol-dots i.shaky { background: #E0A458; border-color: #E0A458; }
+.ol-dots i.solid { background: #4F7A5A; border-color: #4F7A5A; }
+.ol-new { background: var(--act); color: #fff; padding: 0 6px; }
+.ol-pn { border: 1px solid var(--ink); padding: 0 6px; }
+.ol-g { padding: 0 6px; color: #fff; }
+.ol-g.shaky { background: #B8792C; } .ol-g.solid { background: #4F7A5A; }
+.ol-b { padding: 0 0 var(--sp4) calc(1.2em + var(--sp3)); }
+.ol-cl { border-top: 1px solid var(--hair); }
+.ol-c { border-bottom: 1px solid var(--hair); }
+.ol-c > .ol-h { grid-template-columns: minmax(0, 1fr) auto auto; }
+.ol-c > .ol-h .ol-t b { font-weight: 600; font-size: var(--t3); }
+.ol-c > .ol-b { padding-left: 0; }
+.ol-c > .ol-h .ol-gist { color: var(--act); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.ol-tx { margin: var(--sp3) 0; max-width: 68ch; line-height: 1.55; }
+.ol-fig { margin: var(--sp3) 0; max-width: 520px; }
+.ol-fh { width: 100%; aspect-ratio: 1; border: 1px solid var(--hair); background: #FAF9F5; }
+.ol-fig figcaption { margin-top: var(--sp2); display: flex; gap: var(--sp3); align-items: center; flex-wrap: wrap; }
+.ol-play { border: 0; background: var(--ink); color: var(--bone); padding: 4px 14px; font: 600 var(--t1) var(--body); border-radius: 999px; cursor: pointer; }
+.ol-play.on { background: var(--act); }
+.ol-play.on .tri { border-left-color: transparent; border: 0; width: 8px; height: 8px; background: currentColor; display: inline-block; margin-right: 6px; }
+.ol-mols { display: flex; flex-wrap: wrap; gap: var(--sp5); margin: var(--sp3) 0; }
+.ol-mols figure { margin: 0; display: grid; justify-items: center; gap: 4px; font-size: var(--t1); color: var(--grey); }
+.ol-dl { margin: var(--sp2) 0 0; border-left: 2px solid var(--hair); }
+.ol-d { padding-left: var(--sp3); }
+.ol-d > .ol-h { grid-template-columns: auto minmax(0, 1fr) auto auto; padding: 6px 0; }
+.ol-d > .ol-h .ol-t b { font-weight: 500; font-size: var(--t2); }
+.ol-k { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--grey); min-width: 9.5em; }
+.ol-d.why .ol-k { color: var(--act); }
+.ol-d > .ol-b { padding: 0 0 var(--sp3); font-size: var(--t2); }
+.ol-why { display: grid; gap: var(--sp4); margin: var(--sp2) 0; }
+.ol-wp { border-top: 1px solid var(--hair); padding-top: var(--sp2); }
+.ol-wp p { margin: var(--sp2) 0 0; max-width: 64ch; }
+.ol-wp .why-fig { max-width: 340px; }
+.ol-wp .why-fig svg { max-width: 100%; height: auto; }
+.ol-q { border-left: 3px solid var(--act); padding: var(--sp2) var(--sp4) var(--sp3); margin-bottom: var(--sp3); }
+.ol-qq { font-family: var(--display); font-size: var(--t4); margin: var(--sp1) 0 var(--sp3); }
+.ol-q .reel-o { max-width: 420px; }
+.ol-was { margin: var(--sp2) 0 0; }
+.ol-pf[hidden] { display: none; }
+.ol-pf { border: 1px solid var(--hair); padding: var(--sp2) var(--sp3); display: grid; gap: var(--sp2); max-width: 520px; margin-bottom: var(--sp3); }
+.ol-pf p { margin: 0; }
+.ol-pf textarea { width: 100%; font: inherit; font-size: var(--t2); border: 1px solid var(--hair); padding: var(--sp1) var(--sp2); background: #fff; resize: vertical; }
+.ol-frame { position: fixed; left: -2000px; top: 0; width: 1080px; height: 1920px; border: 0; visibility: hidden; pointer-events: none; }
+@media (max-width: 760px) {
+  .ol-k { min-width: 0; }
+  .ol-d > .ol-h { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .ol-d > .ol-h .ol-k { grid-column: 1 / -1; }
+  .ol-b { padding-left: 0; }
+}
 </style>
 </head>
 <body>
@@ -1815,6 +1891,14 @@ function markMap(marks, sel) {
 }
 window.render = render;
 window.renderPage = renderPage;
+// The lecture outline (app/src/outline.js) draws a shot's illustration in its own page: it loads this frame hidden,
+// sends the reel, and asks for a shot's markup at a time (default: its end state) plus this frame's styles.
+window.reelFig = {
+  css: () => [...document.querySelectorAll('style')].map(x => x.textContent).join('\n'),
+  span: (b, i) => { const sh = window.REEL.beats[b].shots[i]; return [sh.start, sh.end]; },
+  html: (b, i, t) => { const R = window.REEL, sh = R.beats[b].shots[i]; return shotHTML(R, sh, t ?? sh.end - 0.001); },
+  post: (el, b, i, t) => { const R = window.REEL, sh = R.beats[b].shots[i]; post(el, R, sh, t ?? sh.end - 0.001); },
+};
 addEventListener('resize', () => {
   if (MP) { measureMap(); recam(); return; }
   if (!W || !document.documentElement.classList.contains('pm')) return;
@@ -2839,7 +2923,7 @@ function keep(key, value) {
 }
 // Prefs that record what you did (stop picks, why boxes opened, detector dismissals...) travel in the progress file;
 // on load, local values win and the file fills what is missing. Pure view settings stay on the device.
-const DEVICE_PREFS = new Set(['scope', 'v']);
+const DEVICE_PREFS = new Set(['scope', 'v', 'outlineOpen']);
 
 const store = {
   progress: read(KEY_PROGRESS, { format: 'y2s2-progress/1', attempts: [], savedAt: null, savedCount: 0 }),
@@ -4719,7 +4803,7 @@ __m.lecture = (() => {
 // the PDF at that page. The spoken, illustrated version is the reel (reel.js). Content: app/content/lectures.json
 // (tools/build_lectures.py checks every citation, mechanism and link, and that every slide is cited or skipped).
 
-const { app, currentModule, dock, esc, mechHTML, plural, read, stage, ui } = __m.core;
+const { app, currentModule, dock, esc, hooks, mechHTML, plural, read, stage, ui } = __m.core;
 
 /* ---------------------------------- data ---------------------------------- */
 
@@ -4855,7 +4939,7 @@ function renderIndex(list) {
   document.body.dataset.read = '';
   stage.innerHTML = `<div class="pg wide"><h1>Lectures</h1>
     <p class="lede">Claude's summary of each lecture, organised by idea. Every claim cites the slides it rests on, and a citation opens the slide itself, so you can check.</p>
-    <ol class="tbl lec-l">${list.map(L => `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${plural(L.sections.length, 'idea')}, ${plural(points(L).length, 'paragraph')}</span>${hasReel(L.id) ? `<a class="sm" href="#/lectures/${esc(L.id)}/reel">short summary reel</a>` : ''}</li>`).join('')}</ol></div>`;
+    <ol class="tbl lec-l">${list.map(L => `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${plural(L.sections.length, 'idea')}, ${plural(points(L).length, 'paragraph')}</span>${hasReel(L.id) ? '<span class="sm">outline with figures and narration</span>' : ''}</li>`).join('')}</ol></div>`;
   read.innerHTML = `<h2>How this works</h2><p class="sm">The summary is Claude's, written from the slides. Each section opens with Claude's framing; lines that go beyond the slides are labelled. The slides are rendered from the lecturer's PDF on the Sources branch, so nothing in them is retyped.</p>
     <p class="sm">The reel is the same topic, spoken and drawn, with questions to answer on the way.</p>`;
   dock.innerHTML = list[0] ? `<div class="ticket"><p class="sent">${esc(list[0].lecturer)}: ${esc(list[0].title)}.</p><a class="start" href="#/lectures/${esc(list[0].id)}"><span class="tri"></span>Open</a></div>` : '';
@@ -4887,14 +4971,17 @@ function paint(L) {
   document.body.dataset.read = 'wide';
   document.body.classList.add('lec-on');
   const skipped = Object.entries(L.uncited || {});
+  // With a lecture map the page is the outline (outline.js): ideas → claims → details, each opened on demand.
+  const OL = hooks.outline?.outlineFor(L) ? hooks.outline : null;
   stage.innerHTML = `<div class="pg wide lec"><p class="crumb"><a href="#/lectures">lectures</a></p><h1>${esc(L.lecturer)}: ${esc(L.title)}</h1>
     <p class="lede">${esc(L.note)}</p>
-    <p class="lec-go">${hasReel(L.id) ? `<a href="#/lectures/${esc(L.id)}/reel">watch the reel</a> · ` : ''}<button type="button" class="link" data-a="lec-open" data-p="1">all ${L.pages} slides</button></p>
+    ${OL ? OL.outlineHTML(L) : `<p class="lec-go"><button type="button" class="link" data-a="lec-open" data-p="1">all ${L.pages} slides</button></p>
     <ol class="lec-toc">${L.sections.map(s => `<li><a href="#lsec-${esc(s.id)}" data-a="lec-sec" data-s="${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol>
-    ${L.sections.map(s => `<section class="lsec" id="lsec-${esc(s.id)}"><h2 class="h2">${esc(s.title)}</h2><p class="lsec-g">${esc(s.gist)} <span class="lp-b claude">Claude's framing</span></p>${s.points.map(pt => pointHTML(L, pt)).join('')}</section>`).join('')}
+    ${L.sections.map(s => `<section class="lsec" id="lsec-${esc(s.id)}"><h2 class="h2">${esc(s.title)}</h2><p class="lsec-g">${esc(s.gist)} <span class="lp-b claude">Claude's framing</span></p>${s.points.map(pt => pointHTML(L, pt)).join('')}</section>`).join('')}`}
     <p class="sm lec-end">${plural(L.sections.length, 'idea')}, ${plural(points(L).length, 'paragraph')}, from ${L.pages} slides of ${esc(L.source)}.${skipped.length ? ` Not cited: ${skipped.map(([n, why]) => `slide ${n} (${esc(why)})`).join('; ')}.` : ''}</p></div>`;
   read.innerHTML = `<div class="rail"><div id="lec-pdf"></div><ol class="rail-l">${Array.from({ length: L.pages }, (_, i) => i + 1).map(p => `<li><figure class="rp pgimg" id="rp-${p}" data-a="lec-open" data-p="${p}" tabindex="0" role="button" aria-label="Open slide ${p}"><img data-lp="${p}" alt="Slide ${p}"><figcaption>${p}</figcaption></figure></li>`).join('')}</ol></div>`;
-  dock.innerHTML = `<div class="ticket"><p class="sent">Every number opens its slide.</p><span class="lec-ctl">${hasReel(L.id) ? `<a class="start" href="#/lectures/${esc(L.id)}/reel"><span class="tri"></span>Watch the reel</a>` : ''}<button type="button" data-a="lec-open" data-p="1">all slides</button></span></div>`;
+  dock.innerHTML = `<div class="ticket"><p class="sent">Every number opens its slide.</p><span class="lec-ctl"><button type="button" data-a="lec-open" data-p="1">all slides</button></span></div>`;
+  OL?.outlineAfter();
   paintStatus(L);
   loadPdf(L).then(() => paintPages(L));
   paintPages(L);
@@ -4987,9 +5074,9 @@ function lectureKey(e, typing) {
   if (e.key === 'Enter' && e.target.matches?.('.rp')) { openPage(+e.target.dataset.p); return true; }
   return false;
 }
-function leaveLecture() { closeBox(); document.body.classList.remove('lec-on'); stage.onscroll = null; read.onwheel = null; read.ontouchmove = null; read.onkeydown = null; read.onchange = null; }
+function leaveLecture() { hooks.outline?.leaveOutline(); closeBox(); document.body.classList.remove('lec-on'); stage.onscroll = null; read.onwheel = null; read.ontouchmove = null; read.onkeydown = null; read.onchange = null; }
 
-return { lectures, loadPdf, pageURL, renderLecture, lectureActions, lectureKey, leaveLecture };
+return { lectures, loadPdf, pageURL, renderLecture, cites, lectureActions, lectureKey, leaveLecture };
 })();
 __m.reel = (() => {
 // Reels: a short summary of a lecture (tools/reel), its ideas in custom drawings, played live in the app with prediction stops.
@@ -5514,7 +5601,290 @@ function leaveReel() {
   document.body.classList.remove('reel-on', 'reel-side');
 }
 
-return { reelFor, renderReel, reelActions, reelKey, leaveReel };
+return { reelFor, frameHTML, renderReel, figHTML, zoom, reelActions, reelKey, leaveReel };
+})();
+__m.outline = (() => {
+// The lecture outline (user, 8 Dec: "not a literal reel… a scrolling content thing… an efficient chunk structure that
+// expands into subchunks"). The lecture map (content/maps.json) shown as three levels on the lecture page:
+//   idea (a chunk: title + one-line gist, closed by default) → claim (a subchunk: figure, text, slides) → detail
+//   (notes from the summary, why boxes, examples, open questions: one line until opened).
+// Grounds for the shape (reports/lecture-outline_v1_2026-12-08.md): learner-paced segments beat continuous
+// presentation (segmenting effect), a question before the content helps that content (prequestion effect, specific
+// to what was asked, so only on the claims that had a prediction stop), decorative motion costs (coherence), so
+// figures move only when asked, in step with that claim's part of the narration.
+// Each node also carries the viewer's grasp (shaky/solid) and pokes for Claude, both prefs (so in the progress file).
+const { store } = __m.store;
+const { app, esc, hooks, plural } = __m.core;
+const { cites } = __m.lecture;
+const { frameHTML, figHTML, reelFor, zoom } = __m.reel;
+const { startSession } = __m.session;
+
+let O = null;  // { L, R, M, byId, kids, seen, fig: Promise<frame window>, audio, playing }
+
+const pokes = () => store.prefs.mapPokes || {};
+const confs = () => store.prefs.mapConf || {};
+const opened = () => store.prefs.outlineOpen || {};
+const picks = () => store.prefs.reelStops || {};
+const POKES = [['why', 'why?'], ['example', 'an example'], ['split', 'split this'], ['merge', 'merge or move'], ['unclear', 'unclear'], ['wrong', 'looks wrong']];
+const BASIS = { notes: 'lecture notes', claude: "Claude's words", user: 'your words', key: 'key', textbook: 'textbook' };
+const KIND = { note: 'from the notes', why: 'why', example: 'example', question: 'open question' };
+const key = id => `${O.L.id}/${id}`;
+const kidsOf = id => O.kids[id] || [];
+const under = id => [id, ...kidsOf(id).flatMap(n => under(n.id))];
+const answeredIn = pid => O.M.nodes.find(n => (n.answers || []).includes(pid));
+const openPokes = id => Object.entries(pokes()).filter(([pid, p]) => p.lecture === O.L.id && (!id || p.node === id) && !answeredIn(pid));
+const isOpen = id => !!opened()[key(id)];
+const setOpen = (id, on) => { const o = { ...opened() }; if (on) o[key(id)] = 1; else delete o[key(id)]; store.setPref('outlineOpen', o); };
+const plain = t => (t || '').replace(/<[^>]+>/g, '');
+
+function outlineFor(L) {
+  const R = reelFor(L.id);
+  return R?.map ? R : null;
+}
+function practiceOf(ids) {
+  const ns = ids.map(i => O.byId[i]).filter(Boolean);
+  const lex = new Set(ns.flatMap(n => n.drill?.lex || [])), mech = new Set(ns.flatMap(n => [n.drill?.mech, n.learn]).filter(Boolean));
+  return (app.content?.items || []).filter(i => i.chunk?.startsWith(O.L.module) && (lex.has(i.entry) || (i.id.startsWith('mx-') && mech.has(i.id.slice(3)))));
+}
+// A claim's prequestion: the reel's prediction stop before the beat its figure starts in.
+const stopOf = n => { const b = n.fig?.shots?.[0]?.[0]; return b == null ? null : O.R.stops.find(s => s.before === b) || null; };
+const span = n => { const sh = n.fig?.shots || []; if (!sh.length) return null; const xs = sh.map(([b, i]) => O.R.beats[b].shots[i]); return [Math.min(...xs.map(x => x.start)), Math.max(...xs.map(x => x.end))]; };
+
+/* ------------------------------------ page ------------------------------------ */
+// The stage's markup for the lecture page; the rail and dock stay lecture.js's.
+function outlineHTML(L) {
+  const R = outlineFor(L), M = R.map;
+  const byId = Object.fromEntries(M.nodes.map(n => [n.id, n])), kids = {};
+  M.nodes.forEach(n => { if (n.parent) (kids[n.parent] = kids[n.parent] || []).push(n); });
+  const S = store.prefs.mapSeen || {};
+  O = { L, R, M, byId, kids, seen: S[L.id] || 0, fig: null, audio: null, playing: null };
+  store.setPref('mapSeen', { ...S, [L.id]: M.version });
+  const ideas = M.nodes.filter(n => n.kind === 'idea');
+  const claims = M.nodes.filter(n => n.kind === 'claim').length;
+  return `<div class="ol-top"><p class="sm">${plural(ideas.length, 'idea')}, ${plural(claims, 'claim')}. Open what you need; each claim plays its own part of the narration. Mark your grasp and poke anything: Claude reshapes the outline from your pokes (version ${M.version}).</p>
+      <p class="ol-tools"><button type="button" class="link" data-a="ol-all" data-v="1">open all</button> · <button type="button" class="link" data-a="ol-all" data-v="0">close all</button></p>
+      <div id="ol-pokes">${pokesHTML()}</div></div>
+    <ol class="ol">${ideas.map((I, k) => ideaHTML(I, k)).join('')}</ol>`;
+}
+function outlineAfter() {
+  if (!O) return;
+  O.M.nodes.filter(n => isOpen(n.id) || n.kind === 'claim' && isOpen(n.parent)).forEach(n => drawFigs(n.id));
+  document.querySelectorAll('.ol-why').forEach(el => zoom(el));
+  // a link to one node (the old reel's why links): open the way down to it and scroll there
+  const go = hooks.outline.pending;
+  if (go && O.byId[go]) { hooks.outline.pending = null; outlineActions['ol-go']({ dataset: { id: go } }); }
+}
+function pokesHTML() {
+  const P = openPokes(), shaky = O.M.nodes.filter(n => confs()[key(n.id)] === 'shaky');
+  if (!P.length && !shaky.length) return '';
+  return `<details class="ol-pk"${P.length ? ' open' : ''}><summary>${P.length ? `${plural(P.length, 'open poke')} for Claude` : 'Your marks'}${shaky.length ? ` · ${shaky.length} shaky` : ''}</summary>
+    ${P.length ? `<ul>${P.map(([, p]) => `<li><button type="button" class="link" data-a="ol-go" data-id="${esc(p.node)}">${O.byId[p.node]?.title || esc(p.node)}</button>: ${esc(POKES.find(k => k[0] === p.kind)?.[1] || p.kind)}${p.text ? ` · ${esc(p.text)}` : ''}</li>`).join('')}</ul>
+      <p><button type="button" data-a="ol-copy">Copy for Claude</button> <span class="sm">or save your progress file and hand it over.</span></p><textarea id="ol-copytext" hidden rows="5" readonly></textarea>` : ''}
+    ${shaky.length ? `<p class="sm">Shaky: ${shaky.map(n => `<button type="button" class="link" data-a="ol-go" data-id="${esc(n.id)}">${n.title}</button>`).join(', ')}</p>` : ''}</details>`;
+}
+// the markers on a row: new since the last visit, open pokes, the viewer's grasp
+function marks(n) {
+  const c = confs()[key(n.id)], p = openPokes(n.id).length;
+  return `${n.v > O.seen && O.seen ? '<span class="ol-new">new</span>' : ''}${p ? `<span class="ol-pn">${plural(p, 'poke')}</span>` : ''}${c ? `<span class="ol-g ${c}">${c}</span>` : ''}`;
+}
+function ideaHTML(I, k) {
+  const cl = kidsOf(I.id), n = practiceOf(under(I.id)).length, on = isOpen(I.id);
+  const g = cl.filter(c => c.kind === 'claim').map(c => confs()[key(c.id)] || '');
+  return `<li class="ol-i${on ? ' on' : ''}" id="ol-${esc(I.id)}">
+    <button type="button" class="ol-h" data-a="ol-tog" data-id="${esc(I.id)}" aria-expanded="${on}"><span class="ol-n">${k ? `${k}` : '·'}</span>
+      <span class="ol-t"><b>${I.title}</b><span class="ol-gist">${I.text ? plain(I.text) : ''}</span></span>
+      <span class="ol-meta"><span class="ol-dots" aria-label="your grasp of its claims">${g.map(x => `<i class="${x}"></i>`).join('')}</span>${marks(I)}</span></button>
+    ${on ? `<div class="ol-b">${rowTools(I, n)}<ol class="ol-cl">${cl.map(c => (c.kind === 'claim' ? claimHTML(c) : detailHTML(c))).join('')}</ol></div>` : ''}</li>`;
+}
+function rowTools(n, np = practiceOf(under(n.id)).length) {
+  const c = confs()[key(n.id)];
+  return `<p class="ol-tools">${np ? `<button type="button" data-a="ol-practise" data-id="${esc(n.id)}">practise · ${np}</button>` : ''}
+    <span class="ol-grasp" role="group" aria-label="Your grasp">grasp <button type="button" data-a="ol-conf" data-id="${esc(n.id)}" data-v="shaky" aria-pressed="${c === 'shaky'}">shaky</button><button type="button" data-a="ol-conf" data-id="${esc(n.id)}" data-v="solid" aria-pressed="${c === 'solid'}">solid</button></span>
+    <button type="button" class="link" data-a="ol-poke" data-id="${esc(n.id)}">poke</button></p><div class="ol-pf" id="pf-${esc(n.id)}" hidden></div>`;
+}
+function claimHTML(c) {
+  const on = isOpen(c.id), st = stopOf(c), pk = st && picks()[`${O.R.id}/${st.id}`];
+  const gate = st && !pk;
+  const sp = span(c);
+  return `<li class="ol-c${on ? ' on' : ''}" id="ol-${esc(c.id)}">
+    <button type="button" class="ol-h" data-a="ol-tog" data-id="${esc(c.id)}" aria-expanded="${on}"><span class="ol-t"><b>${c.title}</b>${gate ? '<span class="ol-gist">predict first</span>' : ''}</span><span class="ol-meta">${marks(c)}</span></button>
+    ${!on ? '' : gate ? stopHTML(c, st) : `<div class="ol-b">
+      ${st ? `<p class="ol-was sm">You predicted: ${pk.picked < 0 ? 'skipped' : esc(st.options[pk.picked])} (${pk.ok ? 'right' : `answer: ${esc(st.options[st.answer])}`}).</p>` : ''}
+      ${c.fig?.shots ? `<figure class="ol-fig" data-id="${esc(c.id)}"><div class="ol-fh"></div>${sp ? `<figcaption><button type="button" class="ol-play" data-a="ol-play" data-id="${esc(c.id)}"><span class="tri"></span>listen · ${Math.round(sp[1] - sp[0])} s</button> <span class="sm">Claude's drawing; molecules by RDKit</span></figcaption>` : ''}</figure>` : ''}
+      ${c.fig?.mols ? molsHTML(c) : ''}
+      <p class="ol-tx">${cites(c.text || '')} <span class="lp-b ${c.basis === 'claude' ? 'claude' : ''}">${esc(BASIS[c.basis] || c.basis)}</span></p>
+      ${rowTools(c)}
+      ${kidsOf(c.id).length ? `<ol class="ol-dl">${kidsOf(c.id).map(detailHTML).join('')}</ol>` : ''}</div>`}</li>`;
+}
+function molsHTML(n) {
+  return `<div class="ol-mols">${n.fig.mols.map(m => `<figure>${O.M.mols[m.s]?.svg || ''}${m.cap ? `<figcaption>${m.cap}</figcaption>` : ''}</figure>`).join('')}</div>`;
+}
+function stopHTML(c, st) {
+  return `<div class="ol-b ol-q"><p class="reel-k">Predict first</p><p class="ol-qq">${esc(st.q)}</p>
+    <div class="reel-o">${st.options.map((o, i) => `<button type="button" data-a="ol-pick" data-id="${esc(c.id)}" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+    <p class="sm">Claude's question; a guess helps even when wrong. <button type="button" class="link" data-a="ol-pick" data-id="${esc(c.id)}" data-i="-1">skip</button></p></div>`;
+}
+function detailHTML(d) {
+  const on = isOpen(d.id), w = d.why && (O.R.why || []).find(x => x.id === d.why);
+  return `<li class="ol-d ${esc(d.kind)}${on ? ' on' : ''}" id="ol-${esc(d.id)}">
+    <button type="button" class="ol-h" data-a="ol-tog" data-id="${esc(d.id)}" aria-expanded="${on}"><span class="ol-k">${KIND[d.kind] || d.kind}</span><span class="ol-t"><b>${d.title}</b></span><span class="ol-meta">${marks(d)}</span></button>
+    ${on ? `<div class="ol-b">
+      ${w ? whyHTML(w) : ''}
+      ${d.text ? `<p class="ol-tx">${cites(d.text)} <span class="lp-b ${d.basis === 'claude' ? 'claude' : ''}">${esc(BASIS[d.basis] || d.basis)}</span></p>` : ''}
+      ${d.fig?.mols ? molsHTML(d) : ''}
+      ${d.learn ? `<p class="sm"><a href="#/learn/${esc(d.learn)}">step through the mechanism</a></p>` : ''}
+      ${d.issue ? `<p class="sm ol-iss">Parked: <a href="#/resolve">open question on the resolve page</a>.</p>` : ''}
+      ${rowTools(d)}
+      ${kidsOf(d.id).length ? `<ol class="ol-dl">${kidsOf(d.id).map(detailHTML).join('')}</ol>` : ''}</div>` : ''}</li>`;
+}
+// A why box laid out as a short scroll: every panel's figure and sentences in order.
+function whyHTML(w) {
+  const k = `${O.R.id}/${w.id}`, s = store.prefs.reelWhy || {};
+  store.setPref('reelWhy', { ...s, [k]: { at: new Date().toISOString(), panels: w.panels.length, of: w.panels.length } });
+  return `<div class="ol-why">${w.panels.map((p, i) => `<section class="ol-wp"><p class="reel-k">${i + 1} of ${w.panels.length}</p>${figHTML(p.fig)}<p>${p.text}</p>
+    <p class="sm">${p.basis === 'notes' ? 'Notes' : "Claude's wording"} · ${p.slides.map(n => `<button type="button" class="pchip" data-a="lec-open" data-p="${n}">${n}</button>`).join('')}</p></section>`).join('')}
+    <p class="sm">${w.exam}</p></div>`;
+}
+
+/* ---------------------------------- figures ---------------------------------- */
+// The illustrations come from the reel frame (tools/reel/reel.html), loaded once, hidden; each figure lives in a
+// shadow root with the frame's styles, so neither page's CSS reaches the other.
+function figFrame() {
+  if (O.fig) return O.fig;
+  O.fig = frameHTML().then(html => new Promise(ok => {
+    if (!html) return ok(null);
+    const fr = document.createElement('iframe');
+    fr.className = 'ol-frame'; fr.setAttribute('aria-hidden', 'true'); fr.tabIndex = -1;
+    fr.addEventListener('load', () => {
+      fr.contentWindow.postMessage({ reel: { ...O.R, audioData: undefined, map: undefined } }, '*');
+      setTimeout(() => ok(fr.contentWindow.reelFig ? fr.contentWindow : null), 30);
+    });
+    fr.srcdoc = html;
+    document.body.appendChild(fr);
+  }));
+  return O.fig;
+}
+function drawFigs(id) {
+  const n = O.byId[id];
+  const ns = n.kind === 'claim' ? [n] : kidsOf(id).filter(c => c.kind === 'claim' && isOpen(c.id));
+  ns.forEach(c => {
+    const box = document.querySelector(`.ol-fig[data-id="${CSS.escape(c.id)}"] .ol-fh`);
+    if (!box || !c.fig?.shots) return;
+    figFrame().then(w => { if (w) paintFig(w, box, c, null); });
+  });
+}
+// One stylesheet for every figure, from the frame's CSS: fonts go to the document (a shadow root cannot load them),
+// the rest is adopted by each shadow root, with the frame's :root variables moved to :host.
+let SHEET = null;
+function figSheet(w) {
+  if (SHEET) return SHEET;
+  const css = w.reelFig.css(), FF = /@font-face\s*\{[^}]*\}/g;
+  if (!document.getElementById('ol-fonts')) { const f = document.createElement('style'); f.id = 'ol-fonts'; f.textContent = (css.match(FF) || []).join('\n'); document.head.appendChild(f); }
+  SHEET = new CSSStyleSheet();
+  SHEET.replaceSync(`${css.replace(FF, '').replace(/:root/g, ':host')}\n:host{display:block}.in{position:relative;width:1000px;height:1000px;transform-origin:0 0;background:#FAF9F5}`);
+  return SHEET;
+}
+function paintFig(w, box, c, t) {
+  // the claim's figure: its last shot at rest; while listening, the shot playing at time t
+  const shots = c.fig.shots;
+  let [b, i] = shots[shots.length - 1];
+  if (t != null) { const hit = shots.find(([bb, ii]) => { const [s, e] = w.reelFig.span(bb, ii); return t >= s && t < e; }); if (hit) [b, i] = hit; }
+  const root = box.shadowRoot || box.attachShadow({ mode: 'open' });
+  if (!root.firstChild) { root.adoptedStyleSheets = [figSheet(w)]; root.innerHTML = '<div class="in"></div>'; }
+  const inner = root.querySelector('.in');
+  const k = box.clientWidth / 1000;
+  inner.style.transform = `scale(${k})`; box.style.height = `${1000 * k}px`;
+  inner.innerHTML = w.reelFig.html(b, i, t ?? undefined);
+  w.reelFig.post(inner, b, i, t ?? undefined);
+}
+// Listening: that claim's stretch of the narration, the figure redrawn in step; the text is on the page already.
+function play(id) {
+  const c = O.byId[id], sp = span(c);
+  if (!sp) return;
+  if (O.playing === id) { stop(); return; }
+  stop();
+  if (!O.audio) { O.audio = new Audio(O.R.audioData || `../content/${O.R.audio}`); O.audio.preload = 'auto'; }
+  const a = O.audio, box = document.querySelector(`.ol-fig[data-id="${CSS.escape(id)}"] .ol-fh`), btn = document.querySelector(`[data-a="ol-play"][data-id="${CSS.escape(id)}"]`);
+  O.playing = id; btn?.classList.add('on');
+  a.currentTime = sp[0];
+  a.play().catch(() => {});
+  figFrame().then(w => {
+    const tick = () => {
+      if (O?.playing !== id) return;
+      if (a.currentTime >= sp[1] || a.ended) { stop(); return; }
+      if (w && box) paintFig(w, box, c, a.currentTime);
+      O.raf = requestAnimationFrame(tick);
+    };
+    tick();
+  });
+}
+function stop(leaving) {
+  if (!O) return;
+  O.audio?.pause();
+  cancelAnimationFrame(O.raf);
+  const id = O.playing; O.playing = null;
+  if (id && !leaving) {
+    const c = O.byId[id];
+    document.querySelector(`[data-a="ol-play"][data-id="${CSS.escape(id)}"]`)?.classList.remove('on');
+    const box = document.querySelector(`.ol-fig[data-id="${CSS.escape(id)}"] .ol-fh`);
+    figFrame().then(w => { if (w && box) paintFig(w, box, c, null); });
+  }
+}
+function leaveOutline() { stop(true); document.querySelector('.ol-frame')?.remove(); O = null; }
+
+/* ---------------------------------- actions ---------------------------------- */
+function repaint(id) {
+  // redraw the idea that holds `id` (its row, open state and markers), keeping the scroll where it was
+  let top = O.byId[id]; while (top.parent) top = O.byId[top.parent];
+  const el = document.getElementById(`ol-${top.id}`);
+  if (!el) return;
+  const k = O.M.nodes.filter(n => n.kind === 'idea').indexOf(top);
+  el.outerHTML = ideaHTML(top, k);
+  O.M.nodes.filter(n => n.kind === 'claim' && isOpen(n.id) && isOpen(n.parent)).forEach(n => drawFigs(n.id));
+  document.getElementById(`ol-${top.id}`)?.querySelectorAll('.ol-why').forEach(w => zoom(w));
+  const pk = document.getElementById('ol-pokes'); if (pk) pk.innerHTML = pokesHTML();
+}
+function pokeText() {
+  const P = openPokes();
+  return `Pokes on the ${O.L.id} outline (map v${O.M.version}), ${P.length} open:\n` + P.map(([pid, p]) => `- [${pid}] ${p.node} "${plain(O.byId[p.node]?.title || '?')}": ${POKES.find(k => k[0] === p.kind)?.[1] || p.kind}${p.text ? `: ${p.text}` : ''}`).join('\n');
+}
+const outlineActions = {
+  'ol-tog': el => { const id = el.dataset.id; if (O.playing && under(id).includes(O.playing)) stop(); setOpen(id, !isOpen(id)); repaint(id); },
+  'ol-all': el => { const o = { ...opened() }; O.M.nodes.filter(n => n.kind === 'idea' || n.kind === 'claim').forEach(n => { if (+el.dataset.v) o[key(n.id)] = 1; else delete o[key(n.id)]; }); store.setPref('outlineOpen', o); O.M.nodes.filter(n => n.kind === 'idea').forEach(n => repaint(n.id)); },
+  'ol-go': el => { const id = el.dataset.id; let n = O.byId[id]; while (n) { setOpen(n.id, true); n = O.byId[n.parent]; } repaint(id); document.getElementById(`ol-${id}`)?.scrollIntoView({ block: 'start' }); },
+  'ol-play': el => play(el.dataset.id),
+  'ol-practise': el => { const its = practiceOf(under(el.dataset.id)); if (!its.length) return; stop(); startSession({ mode: 'solve', code: O.L.module, chunks: [...new Set(its.map(i => i.chunk))], items: its.map(i => i.id), n: Math.min(6, its.length) }); },
+  'ol-conf': el => { const k = key(el.dataset.id), C = { ...confs() }; if (C[k] === el.dataset.v) delete C[k]; else C[k] = el.dataset.v; store.setPref('mapConf', C); repaint(el.dataset.id); },
+  'ol-pick': el => {
+    const c = O.byId[el.dataset.id], st = stopOf(c), i = +el.dataset.i, all = picks(), k = `${O.R.id}/${st.id}`;
+    store.setPref('reelStops', { ...all, [k]: { picked: i, ok: i === st.answer, at: new Date().toISOString(), tries: (all[k]?.tries || 0) + 1 } });
+    repaint(c.id);
+  },
+  'ol-poke': el => {
+    const id = el.dataset.id, f = document.getElementById(`pf-${id}`);
+    if (!f) return;
+    if (!f.hidden) { f.hidden = true; return; }
+    const mine = Object.entries(pokes()).filter(([, p]) => p.lecture === O.L.id && p.node === id);
+    f.innerHTML = `<p class="tp-kinds">${POKES.map(([k, l]) => `<button type="button" data-a="ol-kind" data-k="${k}">${l}</button>`).join('')}</p>
+      <textarea rows="2" placeholder="What's missing, or what doesn't sit right (optional)"></textarea>
+      <p><button type="button" class="start" data-a="ol-send" data-id="${esc(id)}">Leave the poke</button> <span class="sm">Claude reshapes the outline from these.</span></p>
+      ${mine.length ? `<ul class="tp-mine">${mine.map(([pid, p]) => { const a = answeredIn(pid); return `<li><b>${esc(POKES.find(k => k[0] === p.kind)?.[1] || p.kind)}</b>${p.text ? ` ${esc(p.text)}` : ''} <span class="sm">${a ? `answered in v${a.v}` : 'open'}</span>${a ? '' : ` <button type="button" class="link" data-a="ol-unpoke" data-pid="${esc(pid)}">withdraw</button>`}</li>`; }).join('')}</ul>` : ''}`;
+    f.hidden = false;
+    f.querySelector('button').focus();
+  },
+  'ol-kind': el => el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === el && b.getAttribute('aria-pressed') !== 'true'))),
+  'ol-send': el => {
+    const f = el.closest('.ol-pf'), kind = f.querySelector('[aria-pressed="true"]')?.dataset.k || 'note', text = f.querySelector('textarea').value.trim();
+    if (kind === 'note' && !text) { f.querySelector('textarea').focus(); return; }
+    store.setPref('mapPokes', { ...pokes(), [`p${Date.now().toString(36)}`]: { lecture: O.L.id, node: el.dataset.id, kind, text, at: new Date().toISOString(), v: O.M.version } });
+    repaint(el.dataset.id);
+  },
+  'ol-unpoke': el => { const P = { ...pokes() }, node = P[el.dataset.pid]?.node; delete P[el.dataset.pid]; store.setPref('mapPokes', P); if (node) repaint(node); },
+  'ol-copy': el => { const t = pokeText(); (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => { el.textContent = 'copied'; }, () => { const a = document.getElementById('ol-copytext'); if (a) { a.hidden = false; a.value = t; a.select(); } }); },
+};
+hooks.outline = { outlineFor, outlineHTML, outlineAfter, leaveOutline };
+
+return { outlineFor, outlineHTML, outlineAfter, leaveOutline, outlineActions };
 })();
 __m.embed = (() => {
 const { refState } = __m.model;
@@ -5629,6 +5999,7 @@ const { EMBEDS, showEmbed } = __m.embed;
 const { inWalk, learnActions, learnKey, renderLearn } = __m.learn;
 const { leaveLecture, lectureActions, lectureKey, renderLecture } = __m.lecture;
 const { leaveReel, reelActions, reelKey, renderReel } = __m.reel;
+const { outlineActions } = __m.outline;
 const { renderMore } = __m.more;
 
 // The app bar's ‹ goes up one level (session and chunk → practice, a lecture or reel → its list, a page under More → More), not back in history.
@@ -5643,7 +6014,7 @@ const BOTH = ['practise', 'stats', 'log', 'resolve', 'files', 'more'];
 const switchCourse = code => { setCourse(code); if (BOTH.includes(ui.page)) route(); else go('practise'); };
 hooks.switchCourse = switchCourse;
 const pageKey = k => pagesFor(currentModule()?.code).main[k - 1];
-const A = { back: () => go(up()), course: el => switchCourse(el.dataset.code), ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions, ...resolveActions, ...learnActions, ...lectureActions, ...reelActions };
+const A = { back: () => go(up()), course: el => switchCourse(el.dataset.code), ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions, ...resolveActions, ...learnActions, ...lectureActions, ...reelActions, ...outlineActions };
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
@@ -5684,7 +6055,12 @@ function route() {
   const render = () => {
     stage.scrollTop = 0; read.scrollTop = 0;
     if (ui.page === 'chunk') { renderChunk(parts.slice(1).map(decodeURIComponent).join('/')); return; }
-    if (ui.page === 'lectures' && parts[2] === 'reel') { leaveLecture(); renderReel(decodeURIComponent(parts[1]), parts[3] ? decodeURIComponent(parts[3]) : ''); return; }
+    // The reel became the outline (8 Dec): its links open the lecture page, a why id opened in place.
+    if (ui.page === 'lectures' && parts[2] === 'reel') {
+      const id = decodeURIComponent(parts[1]), w = parts[3] ? decodeURIComponent(parts[3]) : '';
+      if (hooks.outline?.outlineFor({ id })) { history.replaceState(null, '', `#/lectures/${parts[1]}`); route(); if (w) hooks.outline.pending = `why.${w}`; return; }
+      leaveLecture(); renderReel(id, w); return;
+    }
     if (ui.page === 'lectures') { renderLecture(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'learn') { renderLearn(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
@@ -5693,7 +6069,7 @@ function route() {
   // Swap the page. Behind the View Transitions API this cross-fades + slides; a missing API or reduced-motion
   // falls straight through to the plain render so navigation is never blocked or queued behind an animation.
   if (reduceMotion() || typeof document.startViewTransition !== 'function') render();
-  else document.startViewTransition(render);
+  else { const vt = document.startViewTransition(render); [vt.ready, vt.finished].forEach(x => x.catch(() => {})); }  // a newer route skips this one: fine
 }
 const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 hooks.route = route;

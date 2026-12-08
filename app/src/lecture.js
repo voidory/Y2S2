@@ -4,7 +4,7 @@
 // the PDF at that page. The spoken, illustrated version is the reel (reel.js). Content: app/content/lectures.json
 // (tools/build_lectures.py checks every citation, mechanism and link, and that every slide is cited or skipped).
 
-import { app, currentModule, dock, esc, mechHTML, plural, read, stage, ui } from './core.js';
+import { app, currentModule, dock, esc, hooks, mechHTML, plural, read, stage, ui } from './core.js';
 
 /* ---------------------------------- data ---------------------------------- */
 
@@ -140,14 +140,14 @@ function renderIndex(list) {
   document.body.dataset.read = '';
   stage.innerHTML = `<div class="pg wide"><h1>Lectures</h1>
     <p class="lede">Claude's summary of each lecture, organised by idea. Every claim cites the slides it rests on, and a citation opens the slide itself, so you can check.</p>
-    <ol class="tbl lec-l">${list.map(L => `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${plural(L.sections.length, 'idea')}, ${plural(points(L).length, 'paragraph')}</span>${hasReel(L.id) ? `<a class="sm" href="#/lectures/${esc(L.id)}/reel">short summary reel</a>` : ''}</li>`).join('')}</ol></div>`;
+    <ol class="tbl lec-l">${list.map(L => `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${plural(L.sections.length, 'idea')}, ${plural(points(L).length, 'paragraph')}</span>${hasReel(L.id) ? '<span class="sm">outline with figures and narration</span>' : ''}</li>`).join('')}</ol></div>`;
   read.innerHTML = `<h2>How this works</h2><p class="sm">The summary is Claude's, written from the slides. Each section opens with Claude's framing; lines that go beyond the slides are labelled. The slides are rendered from the lecturer's PDF on the Sources branch, so nothing in them is retyped.</p>
     <p class="sm">The reel is the same topic, spoken and drawn, with questions to answer on the way.</p>`;
   dock.innerHTML = list[0] ? `<div class="ticket"><p class="sent">${esc(list[0].lecturer)}: ${esc(list[0].title)}.</p><a class="start" href="#/lectures/${esc(list[0].id)}"><span class="tri"></span>Open</a></div>` : '';
 }
 
 // [[8]] or [[15, 16]] in the text: one button per slide.
-const cites = t => t.replace(/\[\[([0-9,\s]+)\]\]/g, (_, c) => `<span class="cites">${c.split(/[,\s]+/).filter(Boolean).map(n => `<button type="button" class="pchip" data-a="lec-open" data-p="${+n}" aria-label="Slide ${+n}">${+n}</button>`).join('')}</span>`);
+export const cites = t => t.replace(/\[\[([0-9,\s]+)\]\]/g, (_, c) => `<span class="cites">${c.split(/[,\s]+/).filter(Boolean).map(n => `<button type="button" class="pchip" data-a="lec-open" data-p="${+n}" aria-label="Slide ${+n}">${+n}</button>`).join('')}</span>`);
 const BASIS_WORD = { notes: 'from the slides', claude: "Claude's reading" };
 function pointHTML(L, pt) {
   const d = pt.drill || {};
@@ -172,14 +172,17 @@ function paint(L) {
   document.body.dataset.read = 'wide';
   document.body.classList.add('lec-on');
   const skipped = Object.entries(L.uncited || {});
+  // With a lecture map the page is the outline (outline.js): ideas → claims → details, each opened on demand.
+  const OL = hooks.outline?.outlineFor(L) ? hooks.outline : null;
   stage.innerHTML = `<div class="pg wide lec"><p class="crumb"><a href="#/lectures">lectures</a></p><h1>${esc(L.lecturer)}: ${esc(L.title)}</h1>
     <p class="lede">${esc(L.note)}</p>
-    <p class="lec-go">${hasReel(L.id) ? `<a href="#/lectures/${esc(L.id)}/reel">watch the reel</a> · ` : ''}<button type="button" class="link" data-a="lec-open" data-p="1">all ${L.pages} slides</button></p>
+    ${OL ? OL.outlineHTML(L) : `<p class="lec-go"><button type="button" class="link" data-a="lec-open" data-p="1">all ${L.pages} slides</button></p>
     <ol class="lec-toc">${L.sections.map(s => `<li><a href="#lsec-${esc(s.id)}" data-a="lec-sec" data-s="${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol>
-    ${L.sections.map(s => `<section class="lsec" id="lsec-${esc(s.id)}"><h2 class="h2">${esc(s.title)}</h2><p class="lsec-g">${esc(s.gist)} <span class="lp-b claude">Claude's framing</span></p>${s.points.map(pt => pointHTML(L, pt)).join('')}</section>`).join('')}
+    ${L.sections.map(s => `<section class="lsec" id="lsec-${esc(s.id)}"><h2 class="h2">${esc(s.title)}</h2><p class="lsec-g">${esc(s.gist)} <span class="lp-b claude">Claude's framing</span></p>${s.points.map(pt => pointHTML(L, pt)).join('')}</section>`).join('')}`}
     <p class="sm lec-end">${plural(L.sections.length, 'idea')}, ${plural(points(L).length, 'paragraph')}, from ${L.pages} slides of ${esc(L.source)}.${skipped.length ? ` Not cited: ${skipped.map(([n, why]) => `slide ${n} (${esc(why)})`).join('; ')}.` : ''}</p></div>`;
   read.innerHTML = `<div class="rail"><div id="lec-pdf"></div><ol class="rail-l">${Array.from({ length: L.pages }, (_, i) => i + 1).map(p => `<li><figure class="rp pgimg" id="rp-${p}" data-a="lec-open" data-p="${p}" tabindex="0" role="button" aria-label="Open slide ${p}"><img data-lp="${p}" alt="Slide ${p}"><figcaption>${p}</figcaption></figure></li>`).join('')}</ol></div>`;
-  dock.innerHTML = `<div class="ticket"><p class="sent">Every number opens its slide.</p><span class="lec-ctl">${hasReel(L.id) ? `<a class="start" href="#/lectures/${esc(L.id)}/reel"><span class="tri"></span>Watch the reel</a>` : ''}<button type="button" data-a="lec-open" data-p="1">all slides</button></span></div>`;
+  dock.innerHTML = `<div class="ticket"><p class="sent">Every number opens its slide.</p><span class="lec-ctl"><button type="button" data-a="lec-open" data-p="1">all slides</button></span></div>`;
+  OL?.outlineAfter();
   paintStatus(L);
   loadPdf(L).then(() => paintPages(L));
   paintPages(L);
@@ -272,4 +275,4 @@ export function lectureKey(e, typing) {
   if (e.key === 'Enter' && e.target.matches?.('.rp')) { openPage(+e.target.dataset.p); return true; }
   return false;
 }
-export function leaveLecture() { closeBox(); document.body.classList.remove('lec-on'); stage.onscroll = null; read.onwheel = null; read.ontouchmove = null; read.onkeydown = null; read.onchange = null; }
+export function leaveLecture() { hooks.outline?.leaveOutline(); closeBox(); document.body.classList.remove('lec-on'); stage.onscroll = null; read.onwheel = null; read.ontouchmove = null; read.onkeydown = null; read.onchange = null; }

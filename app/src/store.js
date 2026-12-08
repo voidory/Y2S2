@@ -21,7 +21,7 @@ function keep(key, value) {
 }
 // Prefs that record what you did (stop picks, why boxes opened, detector dismissals...) travel in the progress file;
 // on load, local values win and the file fills what is missing. Pure view settings stay on the device.
-const DEVICE_PREFS = new Set(['scope', 'v']);
+const DEVICE_PREFS = new Set(['scope', 'v', 'outlineOpen']);
 
 export const store = {
   progress: read(KEY_PROGRESS, { format: 'y2s2-progress/1', attempts: [], savedAt: null, savedCount: 0 }),

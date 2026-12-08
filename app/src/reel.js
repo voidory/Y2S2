@@ -29,7 +29,7 @@ async function reels() {
   return REELS;
 }
 export const reelFor = id => (globalThis.__Y2S2_REELS__?.reels || REELS || []).find(r => r.lecture === id);
-async function frameHTML() {
+export async function frameHTML() {
   const el = document.getElementById('reel-frame');
   if (el) return el.textContent.replace(/<\\\/script/g, '</script');  // the build escapes it inside its <script>
   try { const r = await fetch('../../tools/reel/reel.html'); return r.ok ? r.text() : ''; } catch { return ''; }
@@ -355,7 +355,7 @@ function stepWhy(d) {
   W.k = k; paintWhy();
 }
 const basisLine = p => `${p.basis === 'notes' ? 'Notes' : "Claude's wording"} · <button type="button" class="link" data-a="reel-why-slide" data-p="${p.slides[0]}">slide${p.slides.length > 1 ? 's' : ''} ${p.slides.join(', ')}</button>`;
-function figHTML(f) {
+export function figHTML(f) {
   if (f.kind === 'chair') return `<div class="why-fig chair-fig" data-show="${f.show.join(' ')}" data-focus="${esc(f.focus)}">${CHAIR || ''}</div>`;
   const items = f.items.map(x => `<figure>${x.svg}${x.cap ? `<figcaption>${x.cap}</figcaption>` : ''}</figure>`);
   return `<div class="why-fig ${f.kind}">${f.kind === 'res' ? items.join('<span class="why-res" aria-hidden="true">↔</span>') : items.join('')}</div>`;
@@ -380,7 +380,7 @@ function paintWhy() {
   paintDock();
 }
 // Each figure starts whole, then its viewBox eases onto the ringed atoms (circle.hl; for the chair, the panel's focus).
-function zoom(el) {
+export function zoom(el) {
   const chair = el.querySelector('.chair-fig');
   if (chair) {
     const show = chair.dataset.show.split(' '), focus = chair.dataset.focus.split(' ');

@@ -669,6 +669,14 @@ function markMap(marks, sel) {
 }
 window.render = render;
 window.renderPage = renderPage;
+// The lecture outline (app/src/outline.js) draws a shot's illustration in its own page: it loads this frame hidden,
+// sends the reel, and asks for a shot's markup at a time (default: its end state) plus this frame's styles.
+window.reelFig = {
+  css: () => [...document.querySelectorAll('style')].map(x => x.textContent).join('\n'),
+  span: (b, i) => { const sh = window.REEL.beats[b].shots[i]; return [sh.start, sh.end]; },
+  html: (b, i, t) => { const R = window.REEL, sh = R.beats[b].shots[i]; return shotHTML(R, sh, t ?? sh.end - 0.001); },
+  post: (el, b, i, t) => { const R = window.REEL, sh = R.beats[b].shots[i]; post(el, R, sh, t ?? sh.end - 0.001); },
+};
 addEventListener('resize', () => {
   if (MP) { measureMap(); recam(); return; }
   if (!W || !document.documentElement.classList.contains('pm')) return;
