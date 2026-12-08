@@ -7,7 +7,7 @@ button that opens that slide, rendered in the browser by pdf.js from the PDF its
 
 Checks, each fatal:
 - the source PDF exists on origin/Sources and has the stated page count (pdfinfo);
-- every point cites at least one slide, every citation is in range, and every slide is cited somewhere or listed in
+- every point cites at least one slide (a lecture with a map may have no sections; the map's citations count), every citation is in range, and every slide is cited somewhere or listed in
   `skip` with a reason (so nothing in the lecture is silently left out);
 - `mech` and `also` name mechanisms in modules/CM2031/mechanisms.json; `why` names a why box of the same lecture
   (<id>.why.json); drill links name real lexicon entries and mechanisms; an issue names one in issues.json;
@@ -43,7 +43,7 @@ def main():
     issue_ids = {i["id"] for i in (issues if isinstance(issues, list) else issues["issues"])}
     errs, lectures = [], []
     for path in sorted(ROOT.glob("modules/*/lectures/*.json")):
-        if path.name.endswith((".reel.json", ".why.json")):
+        if path.name.endswith((".reel.json", ".why.json", ".map.json")):
             continue
         L = json.loads(path.read_text())
         where = path.relative_to(ROOT)
@@ -59,6 +59,14 @@ def main():
             whys = {w["id"] for w in json.loads(wf.read_text())["why"]}
         cited, seen = set(), set()
         skip = {int(k) for k in L.get("skip", {})}
+        # A lecture with a map (<id>.map.json) may be outline-only (sections: []): the map's citations count as cited.
+        mf = path.with_name(f"{L['id']}.map.json")
+        if mf.exists():
+            for n in json.loads(mf.read_text())["nodes"]:
+                for c in CITE.findall(" ".join(str(n.get(k, "")) for k in ("text", "after"))):
+                    cited |= {int(x) for x in re.split(r"[,\s]+", c.strip()) if x}
+        elif not L["sections"]:
+            errs.append(f"{where}: no sections and no map")
         for s in L["sections"]:
             if not s.get("gist"):
                 errs.append(f"{where} {s['id']}: no gist")

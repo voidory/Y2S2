@@ -59,7 +59,9 @@ function route() {
   const known = [...PAGES, 'session', 'chunk', 'lexicon', 'files', 'resolve', 'learn', 'lectures', 'more'];
   ui.page = known.includes(r) ? r : 'practise';
   // a course's own page (from a link or the address bar) switches to that course
-  const pm = pageModule(ui.page);
+  // (a lecture's own link: that lecture's course, now that both courses have lectures)
+  const lm = ui.page === 'lectures' && parts[1] ? (globalThis.__Y2S2_LECTURES__?.lectures || []).find(L => L.id === parts[1])?.module : null;
+  const pm = lm || pageModule(ui.page);
   if (pm && pm !== currentModule()?.code) setCourse(pm);
   ui.hover = null;
   document.body.dataset.page = ui.page;

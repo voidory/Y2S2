@@ -1,0 +1,129 @@
+// Covariation plots for the CM2041 lecture outline: an equation drawn as a curve with a slider for the one ratio that
+// changes its shape, so "what happens if k₂ grows?" can be tried rather than only read. One of the sensemaking
+// strategies (covariational analysis; reports/physical-outline_v1_2026-12-08.md). Claude's illustrations: each curve
+// is the notes' own equation evaluated here, in reduced units (times in 1/k₁, rates over their ceiling), so no number
+// on the axes is a course value.
+import { esc } from './core.js';
+
+const W = 520, H = 300, PAD = { l: 46, r: 14, t: 14, b: 38 };
+const COL = { A: 'var(--grey)', B: 'var(--act)', C: 'var(--ink)', ref: 'var(--ash)' };
+const fmt = (x, d = 2) => (Math.abs(x) >= 100 || (Math.abs(x) < 0.01 && x !== 0) ? x.toExponential(1) : x.toFixed(d)).replace('-', '−');
+const logSlider = v => 10 ** v;
+
+// Each plot: sliders (name, label, min, max, step, value, log?), draw(values) → {series, x, y, marks, say}.
+const PLOTS = {
+  consec: {
+    title: 'A → B → C against time',
+    sliders: [{ n: 'r', label: 'k₂ / k₁', min: -1, max: 1, step: 0.05, v: Math.log10(0.5), log: true }],
+    draw({ r }) {
+      const k1 = 1, k2 = r, T = 10, xs = Array.from({ length: 161 }, (_, i) => (i / 160) * T);
+      const A = t => Math.exp(-k1 * t);
+      const B = t => (Math.abs(k2 - k1) < 1e-9 ? k1 * t * Math.exp(-k1 * t) : (k1 / (k2 - k1)) * (Math.exp(-k1 * t) - Math.exp(-k2 * t)));
+      const tm = Math.abs(k2 - k1) < 1e-9 ? 1 / k1 : Math.log(k1 / k2) / (k1 - k2);
+      return {
+        x: { label: 'k₁t', min: 0, max: T }, y: { label: 'fraction of [A]₀', min: 0, max: 1 },
+        series: [['[A]', COL.A, xs.map(t => [t, A(t)])], ['[B]', COL.B, xs.map(t => [t, B(t)])], ['[C]', COL.C, xs.map(t => [t, 1 - A(t) - B(t)])]],
+        marks: [{ x: tm, y: B(tm), label: 't_max' }],
+        say: `k₂/k₁ = ${fmt(r)}: [B] peaks at k₁t = ${fmt(tm)}, at ${fmt(B(tm) * 100, 0)}% of [A]₀. ${r < 0.2 ? 'Step 2 is slow: B piles up, and step 2 sets the rate.' : r > 5 ? 'Step 2 is fast: B stays small, and step 1 sets the rate.' : 'Neither step dominates.'}`,
+      };
+    },
+  },
+  lindemann: {
+    title: 'Lindemann: effective first-order k against [M]',
+    sliders: [{ n: 'q', label: 'k₂ / k₋₁ (where the bend falls)', min: -1.5, max: 1.5, step: 0.05, v: 0, log: true }],
+    draw({ q }) {
+      // k_eff = rate/[A] = k1 k2 [M]/(k-1 [M] + k2); units: k1 = k-1 = 1, so the plateau is k2.
+      const xs = Array.from({ length: 121 }, (_, i) => -3 + (i / 120) * 6);
+      const k = lm => { const M = 10 ** lm; return (q * M) / (M + q); };
+      const lg = v => Math.log10(v);
+      return {
+        x: { label: 'log [M]  (reduced: [M] in units of k₂/k₋₁)', min: -3, max: 3 }, y: { label: 'log k_eff', min: -3.5, max: 2 },
+        series: [['k_eff', COL.B, xs.map(x => [x, lg(k(x))])], ['high [M]: k₁k₂/k₋₁', COL.ref, xs.map(x => [x, lg(q)])], ['low [M]: k₁[M]', COL.ref, xs.map(x => [x, x])]],
+        marks: [{ x: lg(q), y: lg(q / 2), label: 'k₋₁[M] = k₂' }],
+        say: `The order switches where k₋₁[M] = k₂, at log[M] = ${fmt(lg(q))}. Left of it the rate follows k₁[A][M] (second order); right of it, k₁k₂[A]/k₋₁ (first order).`,
+      };
+    },
+  },
+  hbr: {
+    title: 'H₂ + Br₂: rate as HBr builds up',
+    sliders: [{ n: 'm', label: 'm = k₄/k₃', min: -1.5, max: 1, step: 0.05, v: Math.log10(0.5), log: true }],
+    draw({ m }) {
+      const xs = Array.from({ length: 101 }, (_, i) => (i / 100) * 10);
+      return {
+        x: { label: '[HBr]/[Br₂]', min: 0, max: 10 }, y: { label: 'rate ÷ k[H₂][Br₂]^½', min: 0, max: 1 },
+        series: [['rate', COL.B, xs.map(x => [x, 1 / (1 + m * x)])]],
+        marks: [{ x: 1 / m <= 10 ? 1 / m : null, y: 0.5, label: 'half' }],
+        say: `m = ${fmt(m)}: the rate halves when [HBr]/[Br₂] = 1/m = ${fmt(1 / m)}. A larger m means H• is lost to HBr more readily.`,
+      };
+    },
+  },
+  mm: {
+    title: 'Michaelis–Menten: V₀ against [S]₀',
+    sliders: [{ n: 'km', label: 'k_M', min: -0.7, max: 0.7, step: 0.05, v: 0, log: true }],
+    inhib: { n: 'i', label: '[I]/K_I (competitive inhibitor)', min: 0, max: 5, step: 0.25, v: 0 },
+    draw({ km, i = 0 }) {
+      const xs = Array.from({ length: 121 }, (_, j) => (j / 120) * 10), app = km * (1 + i);
+      const V = (s, k) => 1 / (1 + k / s);
+      const series = [['V₀', COL.B, xs.map(s => [s, s ? V(s, app) : 0])], ['V_max', COL.ref, [[0, 1], [10, 1]]]];
+      if (i > 0) series.splice(1, 0, ['no inhibitor', COL.A, xs.map(s => [s, s ? V(s, km) : 0])]);
+      return {
+        x: { label: '[S]₀ (units of k_M at the middle setting)', min: 0, max: 10 }, y: { label: 'V₀ / V_max', min: 0, max: 1.05 },
+        series, marks: [{ x: app <= 10 ? app : null, y: 0.5, label: i > 0 ? 'k_M,app' : 'k_M' }],
+        say: i > 0 ? `[I]/K_I = ${fmt(i)}: k_M,app = ${fmt(1 + i)} × k_M. V_max is unchanged: push [S]₀ high enough and the curve still reaches it.` : `k_M = ${fmt(km)}: V₀ is half of V_max at [S]₀ = k_M; at [S]₀ = 10 it is ${fmt(V(10, km) * 100, 0)}% of V_max (saturation).`,
+      };
+    },
+  },
+  lb: {
+    title: 'Lineweaver–Burk: 1/V₀ against 1/[S]₀',
+    sliders: [{ n: 'i', label: '[I]/K_I (competitive inhibitor)', min: 0, max: 5, step: 0.25, v: 1 }],
+    draw({ i }) {
+      const km = 1, line = f => [[0, 1], [4, 1 + f * km * 4]];
+      return {
+        x: { label: '1/[S]₀', min: 0, max: 4 }, y: { label: 'V_max/V₀', min: 0, max: 26 },
+        series: [['no inhibitor', COL.A, line(1)], ['with inhibitor', COL.B, line(1 + i)]],
+        marks: [{ x: 0, y: 1, label: '1/V_max' }],
+        say: `Same intercept (1/V_max); slope × ${fmt(1 + i)} = 1 + [I]/K_I. Reading k_M from this line gives k_M,app.`,
+      };
+    },
+  },
+};
+
+function svg(P, vals) {
+  const D = P.draw(vals), iw = W - PAD.l - PAD.r, ih = H - PAD.t - PAD.b;
+  const X = x => PAD.l + ((x - D.x.min) / (D.x.max - D.x.min)) * iw, Y = y => PAD.t + ih - ((Math.min(Math.max(y, D.y.min), D.y.max) - D.y.min) / (D.y.max - D.y.min)) * ih;
+  const path = pts => pts.filter(([, y]) => Number.isFinite(y)).map(([x, y], j) => `${j ? 'L' : 'M'}${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join('');
+  const lines = D.series.map(([name, c], j) => `<path d="${path(D.series[j][2])}" fill="none" stroke="${c}" stroke-width="${c === COL.ref ? 1.2 : 2.4}"${c === COL.ref || name === 'no inhibitor' ? ' stroke-dasharray="5 4"' : ''}/>`).join('');
+  const marks = (D.marks || []).filter(m => m.x != null && m.x >= D.x.min && m.x <= D.x.max).map(m => `<circle cx="${X(m.x)}" cy="${Y(m.y)}" r="4.5" fill="var(--act)"/><text x="${X(m.x) + 7}" y="${Y(m.y) - 7}" class="pl-m">${esc(m.label)}</text>`).join('');
+  const axes = `<line x1="${PAD.l}" y1="${PAD.t + ih}" x2="${PAD.l + iw}" y2="${PAD.t + ih}" stroke="var(--ink)"/><line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t + ih}" stroke="var(--ink)"/>
+    <text x="${PAD.l + iw / 2}" y="${H - 8}" class="pl-ax" text-anchor="middle">${esc(D.x.label)}</text><text x="12" y="${PAD.t + ih / 2}" class="pl-ax" text-anchor="middle" transform="rotate(-90 12 ${PAD.t + ih / 2})">${esc(D.y.label)}</text>
+    <text x="${PAD.l - 6}" y="${PAD.t + ih}" class="pl-t" text-anchor="end">${fmt(D.y.min, 1)}</text><text x="${PAD.l - 6}" y="${PAD.t + 10}" class="pl-t" text-anchor="end">${fmt(D.y.max, 1)}</text>
+    <text x="${PAD.l}" y="${PAD.t + ih + 14}" class="pl-t" text-anchor="middle">${fmt(D.x.min, 0)}</text><text x="${PAD.l + iw}" y="${PAD.t + ih + 14}" class="pl-t" text-anchor="end">${fmt(D.x.max, 0)}</text>`;
+  const key = D.series.filter(([, c]) => c !== COL.ref).map(([n, c]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('');
+  return { svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P.title)}">${axes}${lines}${marks}</svg>`, say: D.say, key };
+}
+
+const vals = el => Object.fromEntries([...el.querySelectorAll('input[data-pl]')].map(i => [i.dataset.pl, i.dataset.log ? logSlider(+i.value) : +i.value]));
+const label = (s, v) => `${esc(s.label)} = <b>${(s.log ? logSlider(v) : v).toFixed(2)}</b>`;
+
+// A plot as markup: the figure, its sliders and a sentence that says what the current setting shows.
+export function plotHTML(spec, id) {
+  const P = PLOTS[spec.plot];
+  if (!P) return '';
+  const S = [...P.sliders.filter(s => !(spec.inhib && P.inhib && s.n === 'i')), ...(spec.inhib && P.inhib ? [{ ...P.inhib, v: 1 }] : [])];
+  const v0 = Object.fromEntries(S.map(s => [s.n, s.log ? logSlider(s.v) : s.v]));
+  const D = svg(P, v0);
+  return `<figure class="pl" data-plot="${esc(spec.plot)}" data-id="${esc(id)}"><figcaption class="pl-h">${esc(P.title)} <span class="sm">Claude's plot of the notes' equation; reduced units</span></figcaption>
+    <div class="pl-svg">${D.svg}</div><p class="pl-key">${D.key}</p>
+    ${S.map(s => `<label class="pl-s"><span>${label(s, s.v)}</span><input type="range" data-pl="${s.n}"${s.log ? ' data-log="1"' : ''} min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}"></label>`).join('')}
+    <p class="pl-say" aria-live="polite">${esc(D.say)}</p></figure>`;
+}
+export function plotInput(input) {
+  const fig = input.closest('.pl'), P = PLOTS[fig?.dataset.plot];
+  if (!P) return;
+  const D = svg(P, vals(fig));
+  fig.querySelector('.pl-svg').innerHTML = D.svg;
+  fig.querySelector('.pl-say').textContent = D.say;
+  const s = [...P.sliders, P.inhib].find(x => x && x.n === input.dataset.pl);
+  if (s) input.previousElementSibling.innerHTML = label(s, +input.value);
+}
+export const PLOT_IDS = Object.keys(PLOTS);

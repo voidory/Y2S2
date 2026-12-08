@@ -7,7 +7,7 @@ import csv, json, re, pathlib, sys
 
 APP = pathlib.Path(__file__).resolve().parent.parent / "app"
 SRC = APP / "src"
-ORDER = ["gen", "slips", "model", "store", "detect", "plan", "core", "session", "home", "stats", "log", "lexicon", "chunk", "resolve", "learn", "lecture", "reel", "outline", "embed", "more", "main"]
+ORDER = ["gen", "slips", "model", "store", "detect", "plan", "core", "session", "home", "stats", "log", "lexicon", "chunk", "resolve", "learn", "lecture", "reel", "plots", "derive", "outline", "embed", "more", "main"]
 PACKS = ["cm2041.json", "cm2041-pastpapers.json", "cm2041-notes.json", "cm2031.json", "cm2031-pastpapers.json"]
 
 EXPORTS = {}  # module -> names it exports, filled in ORDER so each import can be checked against what came before
@@ -106,6 +106,10 @@ js = "(() => {\n'use strict';\n"
 js += "window.__Y2S2_PACKS__ = " + json.dumps(packs, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 js += "window.__Y2S2_CALENDAR__ = " + json.dumps(calendar, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 lectures = json.loads((APP / "content" / "lectures.json").read_text())
+# Lecture maps (tools/reel/build_map.py) ride on their lecture: the lecture page is then the outline (outline.js).
+_maps = json.loads((APP / "content" / "maps.json").read_text())["maps"] if (APP / "content" / "maps.json").exists() else {}
+for _L in lectures["lectures"]:
+    if _L["id"] in _maps: _L["map"] = _maps[_L["id"]]
 js += "window.__Y2S2_LECTURES__ = " + json.dumps(lectures, ensure_ascii=False).replace("</", "<\\/") + ";\n"
 # Reels (tools/reel/make_reel.py --app): the timeline, with the narration inlined as a data URL so it plays offline.
 import base64  # noqa: E402

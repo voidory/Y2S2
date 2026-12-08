@@ -414,6 +414,25 @@
    "uncited": {
     "1": "title page"
    }
+  },
+  {
+   "id": "goto-ch2",
+   "module": "CM2041",
+   "title": "Kinetics of complex reactions",
+   "lecturer": "Goto",
+   "source": "25S2 CM2041 Chapter 2 Kinetics of Complex Reactions.pdf",
+   "pages": 71,
+   "note": "Claude's outline of Goto's Chapter 2 slides, organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Derivations are laid out as labelled steps you can fade and write yourself; the algebra of each is checked with sympy (tools/derive/check_kinetics.py). Lines marked Claude's are Claude's framing, not on the slides.",
+   "skip": {
+    "1": "title slide"
+   },
+   "sections": [],
+   "url": "https://raw.githubusercontent.com/voidory/Y2S2/Sources/25S2 CM2041 Chapter 2 Kinetics of Complex Reactions.pdf",
+   "view": "https://github.com/voidory/Y2S2/blob/Sources/25S2 CM2041 Chapter 2 Kinetics of Complex Reactions.pdf",
+   "bytes": 1756370,
+   "uncited": {
+    "1": "title slide"
+   }
   }
  ]
 }

@@ -18,6 +18,8 @@ export async function lectures() {
   return LECS;
 }
 const points = L => L.sections.flatMap(s => s.points);
+// What a lecture holds, for the index and the page's last line: the map's ideas and claims when it has one.
+const counts = L => { const N = L.map?.nodes; if (!N) return `${plural(L.sections.length, 'idea')}, ${plural(points(L).length, 'paragraph')}`; const c = k => N.filter(n => n.kind === k).length; return [plural(c('idea'), 'idea'), plural(c('claim'), 'claim'), c('derive') && plural(c('derive'), 'derivation')].filter(Boolean).join(', '); };
 const hasReel = id => (globalThis.__Y2S2_REELS__?.reels || []).some(r => r.lecture === id);
 
 /* ----------------------------------- PDF ---------------------------------- */
@@ -140,7 +142,7 @@ function renderIndex(list) {
   document.body.dataset.read = '';
   stage.innerHTML = `<div class="pg wide"><h1>Lectures</h1>
     <p class="lede">Claude's summary of each lecture, organised by idea. Every claim cites the slides it rests on, and a citation opens the slide itself, so you can check.</p>
-    <ol class="tbl lec-l">${list.map(L => `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${plural(L.sections.length, 'idea')}, ${plural(points(L).length, 'paragraph')}</span>${hasReel(L.id) ? '<span class="sm">outline with figures and narration</span>' : ''}</li>`).join('')}</ol></div>`;
+    <ol class="tbl lec-l">${list.map(L => `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${counts(L)}</span>${hasReel(L.id) ? '<span class="sm">outline with figures and narration</span>' : L.map ? '<span class="sm">outline with derivations to write</span>' : ''}</li>`).join('')}</ol></div>`;
   read.innerHTML = `<h2>How this works</h2><p class="sm">The summary is Claude's, written from the slides. Each section opens with Claude's framing; lines that go beyond the slides are labelled. The slides are rendered from the lecturer's PDF on the Sources branch, so nothing in them is retyped.</p>
     <p class="sm">The reel is the same topic, spoken and drawn, with questions to answer on the way.</p>`;
   dock.innerHTML = list[0] ? `<div class="ticket"><p class="sent">${esc(list[0].lecturer)}: ${esc(list[0].title)}.</p><a class="start" href="#/lectures/${esc(list[0].id)}"><span class="tri"></span>Open</a></div>` : '';
@@ -179,7 +181,7 @@ function paint(L) {
     ${OL ? OL.outlineHTML(L) : `<p class="lec-go"><button type="button" class="link" data-a="lec-open" data-p="1">all ${L.pages} slides</button></p>
     <ol class="lec-toc">${L.sections.map(s => `<li><a href="#lsec-${esc(s.id)}" data-a="lec-sec" data-s="${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol>
     ${L.sections.map(s => `<section class="lsec" id="lsec-${esc(s.id)}"><h2 class="h2">${esc(s.title)}</h2><p class="lsec-g">${esc(s.gist)} <span class="lp-b claude">Claude's framing</span></p>${s.points.map(pt => pointHTML(L, pt)).join('')}</section>`).join('')}`}
-    <p class="sm lec-end">${plural(L.sections.length, 'idea')}, ${plural(points(L).length, 'paragraph')}, from ${L.pages} slides of ${esc(L.source)}.${skipped.length ? ` Not cited: ${skipped.map(([n, why]) => `slide ${n} (${esc(why)})`).join('; ')}.` : ''}</p></div>`;
+    <p class="sm lec-end">${counts(L)}, from ${L.pages} slides of ${esc(L.source)}.${skipped.length ? ` Not cited: ${skipped.map(([n, why]) => `slide ${n} (${esc(why)})`).join('; ')}.` : ''}</p></div>`;
   read.innerHTML = `<div class="rail"><div id="lec-pdf"></div><ol class="rail-l">${Array.from({ length: L.pages }, (_, i) => i + 1).map(p => `<li><figure class="rp pgimg" id="rp-${p}" data-a="lec-open" data-p="${p}" tabindex="0" role="button" aria-label="Open slide ${p}"><img data-lp="${p}" alt="Slide ${p}"><figcaption>${p}</figcaption></figure></li>`).join('')}</ol></div>`;
   dock.innerHTML = `<div class="ticket"><p class="sent">Every number opens its slide.</p><span class="lec-ctl"><button type="button" data-a="lec-open" data-p="1">all slides</button></span></div>`;
   OL?.outlineAfter();

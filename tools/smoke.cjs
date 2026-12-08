@@ -94,8 +94,8 @@ function seeded(NOW = Date.now()) {
   // Embedded views: keyboard focus goes in, Alt+3 (stats, in physical) comes back out.
   await visit(p, 'forms'); await p.waitForTimeout(1200);
   check(await p.evaluate(() => document.activeElement?.tagName) === 'IFRAME', 'forms: the view did not get focus');
-  await p.keyboard.press('Alt+Digit3'); await p.waitForTimeout(400);
-  check(await p.evaluate(() => location.hash) === '#/stats', 'forms: Alt+3 did not switch to stats');
+  await p.keyboard.press('Alt+Digit4'); await p.waitForTimeout(400);
+  check(await p.evaluate(() => location.hash) === '#/stats', 'forms: Alt+4 did not switch to stats');
   await visit(p, 'atlas'); await p.waitForTimeout(1500); await shot(p, 'new-atlas');
   // The views get their fonts from the app (build_app.py strips the copies): check they load inside both frames.
   for (const f of p.frames().filter(x => x !== p.mainFrame())) {
@@ -167,6 +167,37 @@ function seeded(NOW = Date.now()) {
   const pr = await p.$('[data-a="ol-practise"]');
   check(pr, 'lecture: no way into practice from the outline');
   if (pr) { await pr.click(); await p.waitForTimeout(600); check(await p.evaluate(() => location.hash) === '#/session', 'lecture: "practise" did not start a session'); await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
+  // CM2041 Goto Ch. 2: an outline with no reel. Key equations, a plot its slider redraws, a sensemaking check kept in
+  // prefs, and a derivation run (last steps hidden: name the principle, show the step, mark it) logged as an attempt.
+  const L2 = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../app/content/lectures.json'), 'utf8')).lectures.find(x => x.id === 'goto-ch2');
+  check(L2, 'lecture: no goto-ch2 in lectures.json');
+  if (L2) {
+    const pdf2 = require('child_process').execFileSync('git', ['show', `origin/Sources:${L2.source}`], { cwd: path.resolve(__dirname, '..'), maxBuffer: 1 << 28 });
+    await p.context().route(L2.url, r => r.fulfill({ status: 200, contentType: 'application/pdf', body: pdf2 }));
+    await visit(p, `lectures/${L2.id}`); await p.waitForTimeout(1500);
+    check(/physical/.test(await p.textContent('#top .course [aria-selected="true"]')), 'physical outline: the lecture link did not switch to its course');
+    await p.click('[data-a="ol-all"][data-v="1"]'); await p.waitForTimeout(800);
+    check(await p.$$eval('.ol-eq .katex', x => x.length) > 5, 'physical outline: key equations not rendered');
+    const say0 = await p.$eval('.pl .pl-say', e => e.textContent);
+    await p.$eval('.pl input[data-pl]', e => { e.value = e.max; e.dispatchEvent(new Event('input', { bubbles: true })); });
+    check(await p.$eval('.pl .pl-say', e => e.textContent) !== say0, 'physical outline: moving a slider did not redraw the plot');
+    await p.click('#ol-chk\\.mm\\.units > .ol-h'); await p.waitForTimeout(200);
+    await p.click('#ol-chk\\.mm\\.units [data-a="ol-check"]'); await p.waitForTimeout(300);
+    check(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('y2s2.prefs.v1')).eqChecks || {}).length > 0), 'physical outline: a check answer was not kept');
+    await p.click('#ol-derive\\.mm > .ol-h'); await p.waitForTimeout(300);
+    const dk = await p.$eval('#ol-derive\\.mm .dv', e => e.dataset.k);
+    await p.click(`.dv[data-k="${dk}"] [data-a="dv-start"]`); await p.waitForTimeout(200);
+    for (let i = 0; i < 12 && await p.$(`.dv[data-k="${dk}"] .dv-s.cur`); i++) {
+      if (await p.$(`.dv[data-k="${dk}"] [data-a="dv-pick"]`)) await p.click(`.dv[data-k="${dk}"] [data-a="dv-pick"]`);
+      if (await p.$(`.dv[data-k="${dk}"] [data-a="dv-show"]`)) await p.click(`.dv[data-k="${dk}"] [data-a="dv-show"]`);
+      if (await p.$(`.dv[data-k="${dk}"] [data-a="dv-mark"][data-m="had"]`)) await p.click(`.dv[data-k="${dk}"] [data-a="dv-mark"][data-m="had"]`);
+      await p.waitForTimeout(150);
+    }
+    check(await p.evaluate(k => (JSON.parse(localStorage.getItem('y2s2.progress.v1')).attempts || []).some(a => a.src === 'derive' && a.ref === k && a.stage === 1), dk), 'physical outline: a derivation run was not logged');
+    check(await p.evaluate(k => (JSON.parse(localStorage.getItem('y2s2.prefs.v1')).deriveFade || {})[k] === 2, dk), 'physical outline: a full-marks run did not hide one more step');
+    await noOverflow(p, 'physical outline');
+    await shot(p, 'new-physical-outline');
+  }
   await p.context().close();
 
   // A seeded history: Stats finds the patterns, dismiss works, a fix starts its session.
@@ -232,7 +263,7 @@ function seeded(NOW = Date.now()) {
       check(await p.evaluate(() => location.hash) === '#/more', 'phone: ‹ on a page under More did not go back to More');
       await visit(p, 'practise');
       await p.click('.appbar .sm-course button[data-code="CM2041"]'); await p.waitForTimeout(400);
-      check((await p.$$eval('#tabs a', x => x.map(a => a.getAttribute('href')))).join() === '#/practise,#/forms,#/stats,#/log,#/more', 'phone: physical tabs are not practice, forms, stats, log, more');
+      check((await p.$$eval('#tabs a', x => x.map(a => a.getAttribute('href')))).join() === '#/practise,#/forms,#/lectures,#/stats,#/more', 'phone: physical tabs are not practice, forms, lectures, stats, more');
       check(/physical/.test(await p.textContent('.mods')), 'phone: switching course did not switch practice');
       await visit(p, 'atlas');
       await visit(p, `lectures/${lec.id}`);
