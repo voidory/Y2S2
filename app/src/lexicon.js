@@ -47,7 +47,7 @@ function lexEntryHTML(e) {
     <dl class="lx-body"><div><dt>Reagent</dt><dd>${e.reagent}</dd></div><div><dt>Change</dt><dd>${e.change}</dd></div><div><dt>Rule</dt><dd>${e.rule}</dd></div>
       ${e.key ? `<div><dt>Keys</dt><dd>${e.key}</dd></div>` : ''}${e.seen?.length ? `<div><dt>Seen in</dt><dd>${e.seen.map(esc).join(', ')}</dd></div>` : ''}</dl>
     ${taughtHTML(e)}${beyondHTML(e)}${differsHTML(e)}${checkHTML(e)}
-    ${first ? `<div class="acts"><button type="button" class="act-w" data-a="practise-item" data-key="${esc(e.chunk)}" data-item="${esc(first.id)}">Drill it</button><span class="sm">${plural(its.length, 'drill')}</span></div>` : ''}
+    ${first ? `<div class="acts"><button type="button" class="act-w" data-a="practice-item" data-key="${esc(e.chunk)}" data-item="${esc(first.id)}">Drill it</button><span class="sm">${plural(its.length, 'drill')}</span></div>` : ''}
   </li>`;
 }
 

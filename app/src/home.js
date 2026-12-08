@@ -144,9 +144,9 @@ export function homeKey(e) {
 }
 
 document.addEventListener('mouseover', e => {
-  if (ui.page !== 'practise') return;
+  if (ui.page !== 'practice') return;
   const b = e.target.closest('.ch');
   const id = b ? b.dataset.id : null;
   if (id !== ui.hover) { ui.hover = id; homeRead(); }
 });
-document.addEventListener('focusin', e => { if (ui.page !== 'practise') return; const b = e.target.closest?.('.ch'); if (b) { ui.hover = b.dataset.id; homeRead(); } });
+document.addEventListener('focusin', e => { if (ui.page !== 'practice') return; const b = e.target.closest?.('.ch'); if (b) { ui.hover = b.dataset.id; homeRead(); } });

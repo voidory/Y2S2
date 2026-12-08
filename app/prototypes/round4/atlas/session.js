@@ -105,7 +105,7 @@
     if (S.mode === 'results' || S.mode === 'routes') return;
     const t = $('#ticket'), pl = plan();
     if (!pl.ids.length) {
-      t.innerHTML = `<p class="sent"><span class="quiet">${phone() ? 'Tap a group or a glyph to practise it.' : 'Pick a group (a head, a cell, a class, a motif, a family) or single glyphs.'}</span></p><button type="button" class="start" disabled>${SVG.tri}Start</button>`;
+      t.innerHTML = `<p class="sent"><span class="quiet">${phone() ? 'Tap a group or a glyph to practice it.' : 'Pick a group (a head, a cell, a class, a motif, a family) or single glyphs.'}</span></p><button type="button" class="start" disabled>${SVG.tri}Start</button>`;
       return;
     }
     let len = $('.len', t);

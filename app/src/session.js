@@ -66,7 +66,7 @@ const ptop = (done, res, clock = '') => `<div class="ptop"><button type="button"
 
 export function renderSession() {
   if (!S && currentModule()) S = makeSession(hooks.homeSpec());
-  if (!S) { go('practise'); return; }
+  if (!S) { go('practice'); return; }
   if (S.tri) { renderTriage(); return; }
   if (!S.cur && !S.done) {
     const pick = sessionPick(app.content, store.progress.attempts, S.spec, S.ss);
@@ -303,7 +303,7 @@ function saveNudge() {
 }
 export const sessionActions = {
   'save-nudge': () => { store.exportProgress(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); document.getElementById('save-nudge')?.remove(); nav(); },
-  's-back': () => { stopTimer(); go('practise'); },
+  's-back': () => { stopTimer(); go('practice'); },
   's-again': () => startSession(S.spec),
   's-stage': el => { const c = S.cur; c.stage = +el.dataset.stage; c.showModel = c.stage === 0 && c.it.type === 'self'; c.start = Date.now(); stopTimer(); renderQuestion(); },
   's-reveal': () => { stopTimer(); S.cur.end = Date.now(); S.cur.phase = 'mark'; renderQuestion(); },

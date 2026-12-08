@@ -5978,7 +5978,7 @@
    "category": "rule",
    "title": "Held-out papers: keep them as mocks, or train on everything?",
    "lex": [],
-   "problem": "The newest finals and CAs are held out as mock exams, so the app never practises them. You asked (6 Dec) whether held-out is a good approach at all, since the trainer should train every possibility, and whether mechanisms need it as strictly as physical chemistry. Nothing merges to main until this is settled.",
+   "problem": "The newest finals and CAs are held out as mock exams, so the app never practices them. You asked (6 Dec) whether held-out is a good approach at all, since the trainer should train every possibility, and whether mechanisms need it as strictly as physical chemistry. Nothing merges to main until this is settled.",
    "take": "Held-out papers are the only honest measure of whether the training transfers to unseen questions; once used for practice, no fresh mock exists. For CM2031 mechanisms the loss from holding them out is smaller, because the notes' own mechanisms are now all drilled. A middle path: keep one final per module held out, release the rest.",
    "options": [
     {

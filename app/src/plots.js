@@ -114,7 +114,7 @@ export function plotHTML(spec, id) {
   const D = svg(P, v0);
   return `<figure class="pl" data-plot="${esc(spec.plot)}" data-id="${esc(id)}"><figcaption class="pl-h">${esc(P.title)} <span class="sm">Claude's plot of the notes' equation; reduced units</span></figcaption>
     <div class="pl-svg">${D.svg}</div><p class="pl-key">${D.key}</p>
-    ${S.map(s => `<label class="pl-s"><span>${label(s, s.v)}</span><input type="range" data-pl="${s.n}"${s.log ? ' data-log="1"' : ''} min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}"></label>`).join('')}
+    ${S.map(s => `<label class="pl-s"><span>${label(s, s.v)}</span><input type="range" data-pl="${s.n}"${s.log ? ' data-log="1"' : ''} min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}" style="--p: ${((s.v - s.min) / (s.max - s.min) * 100).toFixed(1)}%"></label>`).join('')}
     <p class="pl-say" aria-live="polite">${esc(D.say)}</p></figure>`;
 }
 export function plotInput(input) {

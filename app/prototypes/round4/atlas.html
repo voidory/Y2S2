@@ -862,7 +862,7 @@ window.LAYOUT = {"note":"Frozen layouts from data/atlas.js (147 reactions), made
   function glyphLabel(r) {
     const p = P[r.id];
     const d = tilt(r);
-    return `${r.name}. ${hasEx(r) ? (d > 0 ? 'an oxidation, ' + d + ' level' + (d > 1 ? 's' : '') : d < 0 ? 'a reduction, ' + -d + ' level' + (d < -1 ? 's' : '') : d === 0 ? 'no change in oxidation level' : 'no level for one of its classes') + (r.cc ? ', C–C bond made' : '') : 'no example reaction'}. ${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '%' : 'Not practised yet'}.`;
+    return `${r.name}. ${hasEx(r) ? (d > 0 ? 'an oxidation, ' + d + ' level' + (d > 1 ? 's' : '') : d < 0 ? 'a reduction, ' + -d + ' level' + (d < -1 ? 's' : '') : d === 0 ? 'no change in oxidation level' : 'no level for one of its classes') + (r.cc ? ', C–C bond made' : '') : 'no example reaction'}. ${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '%' : 'Not practiced yet'}.`;
   }
   const GL = {};
   function makeGlyphs() {
@@ -1210,12 +1210,12 @@ window.LAYOUT = {"note":"Frozen layouts from data/atlas.js (147 reactions), made
     S.focus = id;
     const rxs = lx && lx.r && lx.r.length ? `<div class="rxs" aria-hidden="true">${molsSmall(lx.r, 100, 58)}<span class="ar2"><span>${lx.above || ''}</span><svg viewBox="0 0 60 8" preserveAspectRatio="none"><path d="M0 4H54"/><path class="hd" d="M60 4 53 0.5V7.5Z"/></svg></span>${molsSmall(lx.p, 100, 58)}</div>` : `<p class="none">No example reaction: an explain-type entry.</p>`;
     el.innerHTML = `<h2 style="--m:${p.m}">${nameHTML(r)}<span class="c">${esc(code(r))}</span></h2>
-      <p class="sm">${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '% · ' + p.n + ' attempts' : 'Not practised yet'} · ${(r.items || []).length} drill item${(r.items || []).length === 1 ? '' : 's'}${S.sel.has(id) ? ' · <b>selected</b>' : ''}</p>
+      <p class="sm">${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '% · ' + p.n + ' attempts' : 'Not practiced yet'} · ${(r.items || []).length} drill item${(r.items || []).length === 1 ? '' : 's'}${S.sel.has(id) ? ' · <b>selected</b>' : ''}</p>
       ${rxs}
       <div class="mults">${VORDER.map((vid) => `<div class="mult${vid === S.view ? ' cur' : ''}">${miniMap(vid, { me: [id] })}<span class="cap"><b>${esc(V[vid].word)}</b>${whereText(r, vid)}</span></div>`).join('')}</div>
       ${provLine(r)}${dataNotes((r.flags || []).filter((x) => x !== 'stub' && !/^(dOx|axis:)/.test(x)).map((x) => x.replace(/^stub: /, '').replace(/\.?$/, '.')).join(' '))}`;
     $$('.gl.hov').forEach((g) => g.classList.remove('hov'));
-    peek(`<b>${nameHTML(r)}</b><span>${whereText(r, S.view)}</span><span class="q">${p.seen ? Math.round(p.m * 100) + '%' : 'not practised'}</span>`);
+    peek(`<b>${nameHTML(r)}</b><span>${whereText(r, S.view)}</span><span class="q">${p.seen ? Math.round(p.m * 100) + '%' : 'not practiced'}</span>`);
   }
   function readGroup(gid) {
     const v = V[S.view], gr = v.groups[gid], el = $('#read'); if (!gr) return; el.classList.remove('idle');
@@ -1505,7 +1505,7 @@ window.LAYOUT = {"note":"Frozen layouts from data/atlas.js (147 reactions), made
     if (S.mode === 'results' || S.mode === 'routes') return;
     const t = $('#ticket'), pl = plan();
     if (!pl.ids.length) {
-      t.innerHTML = `<p class="sent"><span class="quiet">${phone() ? 'Tap a group or a glyph to practise it.' : 'Pick a group (a head, a cell, a class, a motif, a family) or single glyphs.'}</span></p><button type="button" class="start" disabled>${SVG.tri}Start</button>`;
+      t.innerHTML = `<p class="sent"><span class="quiet">${phone() ? 'Tap a group or a glyph to practice it.' : 'Pick a group (a head, a cell, a class, a motif, a family) or single glyphs.'}</span></p><button type="button" class="start" disabled>${SVG.tri}Start</button>`;
       return;
     }
     let len = $('.len', t);
@@ -2239,7 +2239,7 @@ window.LAYOUT = {"note":"Frozen layouts from data/atlas.js (147 reactions), made
     const dir = E.mode === 'route' ? '' : `<span class="dot" aria-hidden="true">·</span><button type="button" class="ctl ord" data-act="rdir">${E.dir === 'out' ? 'what it becomes' : 'what makes it'}</button>`;
     const n = E.focus && E.mode === 'explore' ? practiceIds(E.focus).length : 0;
     t.innerHTML = `<p class="sent">${mode('explore', 'Explore')} / ${mode('route', 'route')} / ${mode('recall', 'recall')}${dir}</p>
-      ${n ? `<button type="button" class="start" data-act="rpractise">Practise its ${n}</button>` : '<span></span>'}`;
+      ${n ? `<button type="button" class="start" data-act="rpractice">Practice its ${n}</button>` : '<span></span>'}`;
   }
   // the reactions behind the focus: those that start from it (or make it), plus those that keep it
   const practiceIds = (c) => (E.dir === 'out' ? [...Object.values(OUT[c] || {}).flat(), ...(SAME[c] || [])] : Object.values(IN[c] || {}).flat());
@@ -2295,7 +2295,7 @@ window.LAYOUT = {"note":"Frozen layouts from data/atlas.js (147 reactions), made
     cs.sort((a, b) => { const x = score(a), y = score(b); return x[0] - y[0] || x[1] - y[1] || a.localeCompare(b); });
     if (cs.length) startRecall(cs[0]);
   }
-  function practise() {
+  function practice() {
     const ids = practiceIds(E.focus); if (!ids.length) return;
     S.sel.clear(); ids.forEach((id) => S.sel.add(id));
     const v = 'fg'; exit();
@@ -2321,7 +2321,7 @@ window.LAYOUT = {"note":"Frozen layouts from data/atlas.js (147 reactions), made
         render();
       },
       rdir: () => { E.dir = E.dir === 'out' ? 'in' : 'out'; E.picks = new Set(); E.checked = false; render(); say(E.dir === 'out' ? 'What it becomes.' : 'What makes it.'); },
-      rcheck: check, rnext: nextDue, rretry: () => startRecall(E.focus), rpractise: practise };
+      rcheck: check, rnext: nextDue, rretry: () => startRecall(E.focus), rpractice: practice };
     if (acts[a]) { e.stopPropagation(); acts[a](); }
   }, true);
   document.addEventListener('keydown', (e) => {

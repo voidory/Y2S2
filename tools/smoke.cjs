@@ -68,11 +68,11 @@ function seeded(NOW = Date.now()) {
   // A new user: every page renders; one practice attempt and one naming round get logged.
   p = await open(1440, 900);
   check(await p.evaluate(async () => (await document.fonts.load('700 20px Anybody')).length > 0 && (await document.fonts.load('16px KaTeX_Main')).length > 0), 'fonts not embedded');
-  for (const r of ['practise', 'stats', 'log', 'files', 'lexicon', 'chunk/CM2031/I1']) {
+  for (const r of ['practice', 'stats', 'log', 'files', 'lexicon', 'chunk/CM2031/I1']) {
     await visit(p, r); await shot(p, `new-${r.replace(/\//g, '-')}`); await noOverflow(p, r);
     if (r === 'stats') check(await p.$('.warm .meter'), 'stats: no warm-up meter for a new user');
   }
-  await visit(p, 'practise');
+  await visit(p, 'practice');
   await p.click('.top .course button[data-code="CM2041"]'); await p.waitForTimeout(300);   // the lexicon visit switched to organic
   await p.keyboard.press('s'); await p.waitForTimeout(400);
   if (await p.$('#v')) { await p.fill('#v', '1.00'); await p.keyboard.press('Enter'); } else await p.keyboard.press(' ');
@@ -82,9 +82,9 @@ function seeded(NOW = Date.now()) {
   await p.keyboard.press('Enter'); await p.waitForTimeout(250);
   check((await stored(p)).length === 1, 'practice: Enter did not log the attempt');
   await visit(p, 'chunk/CM2031/I1');
-  await p.click('[data-a="practise-chunk"]'); await p.waitForTimeout(300);
+  await p.click('[data-a="practice-chunk"]'); await p.waitForTimeout(300);
   check(await p.$('[data-a="s-hide"], [data-a="s-reveal"]'), 'self-marked item: no reveal or hide action');
-  await visit(p, 'practise');
+  await visit(p, 'practice');
   await p.keyboard.press('t'); await p.keyboard.press('s'); await p.waitForTimeout(400);
   for (let i = 0; i < 2; i++) { const bs = await p.$$('[data-a="t-pick"]'); await bs[i].click(); await p.waitForTimeout(1900); }
   await p.click('[data-a="t-end"]'); await p.waitForTimeout(200);
@@ -130,6 +130,18 @@ function seeded(NOW = Date.now()) {
     await p.keyboard.press('Escape');
     check(!(await p.$('#lbox')), 'lecture: Escape did not close the slide viewer');
   }
+  // the slide strip (wide screens): folded on the left, a resting mouse pulls it out, leaving folds it, S keeps it out
+  const cls = c => p.evaluate(x => document.body.classList.contains(x), c);
+  check(await p.evaluate(() => document.querySelector('.read').getBoundingClientRect().right < 80), 'lecture: the slide strip is not folded on the left');
+  { const r = await (await p.$('.read')).boundingBox(); await p.mouse.move(r.x + 20, r.y + 200); }
+  await p.waitForTimeout(600);
+  check(await cls('rail-out'), 'lecture: resting on the strip did not pull it out');
+  await p.mouse.move(900, 400); await p.waitForTimeout(700);
+  check(!(await cls('rail-out')), 'lecture: leaving the strip did not fold it');
+  await p.keyboard.press('s'); await p.waitForTimeout(300);
+  check(await cls('rail-pin') && await p.evaluate(() => document.querySelector('.stage').getBoundingClientRect().left > 300), 'lecture: S did not keep the slides open beside the text');
+  await p.keyboard.press('s'); await p.waitForTimeout(300);
+  check(!(await cls('rail-pin')), 'lecture: S again did not fold the slides');
   await p.click('#rp-2'); await p.waitForTimeout(1200);
   check(await p.$('#lbox .pgimg.ok img[src^="blob:"]'), 'lecture: the rail did not open the page');
   await p.keyboard.press('Escape');
@@ -164,9 +176,9 @@ function seeded(NOW = Date.now()) {
   check(await p.isVisible('#ol-why\\.order .ol-why') && await p.$('#ol-why\\.order .why-fig svg .hl'), 'lecture: the why link did not open its marked why box');
   await shot(p, 'new-reel-why');
   await noOverflow(p, 'lecture outline');
-  const pr = await p.$('[data-a="ol-practise"]');
+  const pr = await p.$('[data-a="ol-practice"]');
   check(pr, 'lecture: no way into practice from the outline');
-  if (pr) { await pr.click(); await p.waitForTimeout(600); check(await p.evaluate(() => location.hash) === '#/session', 'lecture: "practise" did not start a session'); await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
+  if (pr) { await pr.click(); await p.waitForTimeout(600); check(await p.evaluate(() => location.hash) === '#/session', 'lecture: "practice" did not start a session'); await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
   // CM2041 Goto Ch. 2: an outline with no reel. Key equations, a plot its slider redraws, a sensemaking check kept in
   // prefs, and a derivation run (last steps hidden: name the principle, show the step, mark it) logged as an attempt.
   const L2 = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../app/content/lectures.json'), 'utf8')).lectures.find(x => x.id === 'goto-ch2');
@@ -178,6 +190,7 @@ function seeded(NOW = Date.now()) {
     check(/physical/.test(await p.textContent('#top .course [aria-selected="true"]')), 'physical outline: the lecture link did not switch to its course');
     await p.click('[data-a="ol-all"][data-v="1"]'); await p.waitForTimeout(800);
     check(await p.$$eval('.ol-eq .katex', x => x.length) > 5, 'physical outline: key equations not rendered');
+    check(await p.$eval('.pl input[type=range]', e => getComputedStyle(e).appearance === 'none'), 'physical outline: the slider is not the custom one');
     const say0 = await p.$eval('.pl .pl-say', e => e.textContent);
     await p.$eval('.pl input[data-pl]', e => { e.value = e.max; e.dispatchEvent(new Event('input', { bubbles: true })); });
     check(await p.$eval('.pl .pl-say', e => e.textContent) !== say0, 'physical outline: moving a slider did not redraw the plot');
@@ -232,7 +245,7 @@ function seeded(NOW = Date.now()) {
   // Smaller screens.
   for (const [w, h, tag] of [[1366, 660, 'laptop'], [390, 844, 'phone']]) {
     p = await open(w, h, seeded());
-    for (const r of ['practise', 'stats', 'session', 'log']) { await visit(p, r); await shot(p, `${tag}-${r}`); await noOverflow(p, `${tag} ${r}`); }
+    for (const r of ['practice', 'stats', 'session', 'log']) { await visit(p, r); await shot(p, `${tag}-${r}`); await noOverflow(p, `${tag} ${r}`); }
     if (tag === 'phone') {
       await p.context().route(lec.url, r => r.fulfill({ status: 200, contentType: 'application/pdf', body: pdf }));
       // the other pages: nothing wider than the screen (clipped drawings included), and the bottom bar on screen
@@ -252,7 +265,7 @@ function seeded(NOW = Date.now()) {
       await visit(p, 'atlas');   // a course's own page switches to that course
       await visit(p, 'more');
       check(await p.isVisible('#tabs') && (await p.$$('#tabs a')).length === 5, 'phone: no tab bar of five');
-      check((await p.$$eval('#tabs a', x => x.map(a => a.getAttribute('href')))).join() === '#/practise,#/atlas,#/lectures,#/stats,#/more', 'phone: organic tabs are not practice, atlas, lectures, stats, more');
+      check((await p.$$eval('#tabs a', x => x.map(a => a.getAttribute('href')))).join() === '#/practice,#/atlas,#/lectures,#/stats,#/more', 'phone: organic tabs are not practice, atlas, lectures, stats, more');
       check((await p.textContent('#tabs a[aria-current="page"]'))?.startsWith('more'), 'phone: More is not the current tab');
       check((await p.$$eval('.more-l a', x => x.map(a => a.getAttribute('href')))).join() === '#/learn,#/lexicon,#/log,#/resolve,#/files', 'phone: organic More does not list learn, lexicon, log, resolve, files');
       check(await p.evaluate(() => { const t = document.getElementById('tabs').getBoundingClientRect(); return Math.abs(t.bottom - innerHeight) < 1; }), 'phone: the tab bar is not at the bottom');
@@ -261,16 +274,16 @@ function seeded(NOW = Date.now()) {
       check(/lexicon/.test(await p.textContent('.appbar .ttl')), 'phone: the app bar does not name the page');
       await p.click('.appbar .back'); await p.waitForTimeout(300);
       check(await p.evaluate(() => location.hash) === '#/more', 'phone: ‹ on a page under More did not go back to More');
-      await visit(p, 'practise');
+      await visit(p, 'practice');
       await p.click('.appbar .sm-course button[data-code="CM2041"]'); await p.waitForTimeout(400);
-      check((await p.$$eval('#tabs a', x => x.map(a => a.getAttribute('href')))).join() === '#/practise,#/forms,#/lectures,#/stats,#/more', 'phone: physical tabs are not practice, forms, lectures, stats, more');
+      check((await p.$$eval('#tabs a', x => x.map(a => a.getAttribute('href')))).join() === '#/practice,#/forms,#/lectures,#/stats,#/more', 'phone: physical tabs are not practice, forms, lectures, stats, more');
       check(/physical/.test(await p.textContent('.mods')), 'phone: switching course did not switch practice');
       await visit(p, 'atlas');
       await visit(p, `lectures/${lec.id}`);
       await p.click('.appbar .back'); await p.waitForTimeout(400);
       check(await p.evaluate(() => location.hash) === '#/lectures', 'phone: ‹ on a lecture did not go up to the lectures');
-      await p.click('#tabs a[href="#/practise"]'); await p.waitForTimeout(300);
-      check(await p.evaluate(() => location.hash) === '#/practise', 'phone: the practice tab did not navigate');
+      await p.click('#tabs a[href="#/practice"]'); await p.waitForTimeout(300);
+      check(await p.evaluate(() => location.hash) === '#/practice', 'phone: the practice tab did not navigate');
       await shot(p, 'phone-shell');
     }
     await p.context().close();
@@ -297,15 +310,15 @@ async function baselines(browser) {
   await p.addStyleTag({ content: '*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }' });
   const go = async r => { await p.goto(`${URL}#/${r}`); await p.waitForTimeout(400); };
   const views = {
-    practise: () => go('practise'),
+    practice: () => go('practice'),
     stats: () => go('stats'),
     log: () => go('log'),
     lexicon: () => go('lexicon'),
     resolve: () => go('resolve'),
     'chunk-T5': () => go('chunk/CM2041/T5'),
     // A past-paper item with a redrawn figure, at the worked stage, then marked: rubric marks and the source note.
-    'item-ask': async () => { await go('chunk/CM2041/S3'); await p.click('[data-a="practise-item"][data-item="pp-cm2041-f2324-q4ac"]'); await p.waitForTimeout(400); },
-    'item-mark': async () => { await go('chunk/CM2041/T5'); await p.click('[data-a="practise-item"][data-item="pp-cm2041-f2223-q1c"]'); await p.waitForTimeout(300); await p.click('[data-a="s-stage"][data-stage="0"]'); await p.waitForTimeout(200); await p.click('[data-a="s-hide"]'); await p.waitForTimeout(200); await p.click('[data-a="s-reveal"]'); await p.waitForTimeout(300); await p.evaluate(() => { document.querySelector('#stage, .stage').scrollTop = 0; }); },
+    'item-ask': async () => { await go('chunk/CM2041/S3'); await p.click('[data-a="practice-item"][data-item="pp-cm2041-f2324-q4ac"]'); await p.waitForTimeout(400); },
+    'item-mark': async () => { await go('chunk/CM2041/T5'); await p.click('[data-a="practice-item"][data-item="pp-cm2041-f2223-q1c"]'); await p.waitForTimeout(300); await p.click('[data-a="s-stage"][data-stage="0"]'); await p.waitForTimeout(200); await p.click('[data-a="s-hide"]'); await p.waitForTimeout(200); await p.click('[data-a="s-reveal"]'); await p.waitForTimeout(300); await p.evaluate(() => { document.querySelector('#stage, .stage').scrollTop = 0; }); },
   };
   const out = path.join(os.tmpdir(), 'y2s2-baselines');
   fs.mkdirSync(BASE, { recursive: true });

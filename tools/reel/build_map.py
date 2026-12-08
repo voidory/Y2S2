@@ -15,13 +15,13 @@ textbook | user, v, and optionally
           {mols: [{s: SMILES, cap}]}     molecules drawn by RDKit (stereo SMILES must carry `rel` to be checked)
   why     a why box id of the same reel (opens the box)
   learn   a mechanisms.json id (the learn page steps through it)
-  drill   {lex: [lexicon ids], mech: mechanism id}  what "practise this" draws on
+  drill   {lex: [lexicon ids], mech: mechanism id}  what "practice this" draws on
   issue   an issues.json id (the node shows it is parked)
   answers [poke ids]
   eq      a claim's key equation (TeX, display), shown under its title
   read    [{tex, says}]  "read it": what each part of the equation says (Sherin's symbolic forms, in words)
   fig     {plot: consec | lindemann | hbr | mm | lb, inhib?}  an interactive plot (app/src/plots.js)
-  drill   {items: [item ids]}  practice items (CM2041 packs) behind "practise"
+  drill   {items: [item ids]}  practice items (CM2041 packs) behind "practice"
 A derive node is a derivation ladder: given, target (TeX), steps [{goal, tex, why}] where goal is the subgoal label
 (always shown, even when the step is faded) and why a key of the map's `principles`; `verify` names a check in
 tools/derive/check_kinetics.py, run here, so the displayed algebra is never only hand-checked.

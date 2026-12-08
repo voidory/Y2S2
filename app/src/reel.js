@@ -108,7 +108,7 @@ function practiceFor(beats) {
   const mech = new Set(pts.flatMap(pt => [pt.drill?.mech, pt.mech]).filter(Boolean));
   return (app.content?.items || []).filter(i => i.chunk?.startsWith(L.module) && (lex.has(i.entry) || (i.id.startsWith('mx-') && mech.has(i.id.slice(3)))));
 }
-function practise(beats) {
+function practice(beats) {
   const its = practiceFor(beats);
   if (!its.length) return;
   cur.audio.pause();
@@ -124,10 +124,10 @@ function ideas() {
 function paintEnd() {
   const el = document.getElementById('reel-end');
   if (!el || !cur) return;
-  const row = (label, beats) => { const n = practiceFor(beats).length; return `<li><span>${label}</span>${n ? `<button type="button" data-a="reel-practise" data-b="${beats.join(',')}">practise · ${n}</button>` : '<span class="sm">nothing to practise yet</span>'}</li>`; };
-  el.innerHTML = `<p class="reel-k">Now practise it</p><p class="reel-qq">Pick an idea, or let the scheduler pick across all of it.</p>
-    <ol class="reel-pl">${mapOf() ? mapOf().nodes.filter(n => n.kind === 'idea' && nodePractice(under(n.id)).length).map((I, k) => `<li><span>${I.title}</span><button type="button" data-a="reel-practise-n" data-id="${esc(I.id)}">practise · ${nodePractice(under(I.id)).length}</button></li>`).join('') : ideas().map(I => row(`<b>${I.n}</b> ${esc(I.title)}`, I.beats)).join('')}</ol>
-    <p class="reel-a"><button type="button" class="start" data-a="reel-practise" data-b="${cur.R.beats.map((_, i) => i).join(',')}"><span class="tri"></span>Practise all of it</button>
+  const row = (label, beats) => { const n = practiceFor(beats).length; return `<li><span>${label}</span>${n ? `<button type="button" data-a="reel-practice" data-b="${beats.join(',')}">practice · ${n}</button>` : '<span class="sm">nothing to practice yet</span>'}</li>`; };
+  el.innerHTML = `<p class="reel-k">Now practice it</p><p class="reel-qq">Pick an idea, or let the scheduler pick across all of it.</p>
+    <ol class="reel-pl">${mapOf() ? mapOf().nodes.filter(n => n.kind === 'idea' && nodePractice(under(n.id)).length).map((I, k) => `<li><span>${I.title}</span><button type="button" data-a="reel-practice-n" data-id="${esc(I.id)}">practice · ${nodePractice(under(I.id)).length}</button></li>`).join('') : ideas().map(I => row(`<b>${I.n}</b> ${esc(I.title)}`, I.beats)).join('')}</ol>
+    <p class="reel-a"><button type="button" class="start" data-a="reel-practice" data-b="${cur.R.beats.map((_, i) => i).join(',')}"><span class="tri"></span>Practice all of it</button>
     <button type="button" class="link" data-a="reel-toggle">play again</button> <span class="sm">or tap any part of the page</span></p>`;
   el.hidden = false;
 }
@@ -179,7 +179,7 @@ function showNode(id, x, y) {
   el.innerHTML = `<p class="reel-k">${esc(n.kind)} · ${esc({ notes: 'lecture notes', claude: "Claude's words", user: 'your words', key: 'key', textbook: 'textbook' }[n.basis] || n.basis)}${n.v > 1 ? ` · v${n.v}` : ''}</p>
     <p class="tp-t">${n.title}</p>
     <p class="reel-a">${from != null ? `<button type="button" class="start" data-a="reel-from" data-t="${from}"><span class="tri"></span>hear it</button>` : ''}
-      ${its.length ? `<button type="button" data-a="reel-practise-n" data-id="${esc(id)}">practise · ${its.length}</button>` : ''}
+      ${its.length ? `<button type="button" data-a="reel-practice-n" data-id="${esc(id)}">practice · ${its.length}</button>` : ''}
       ${n.why ? `<button type="button" data-a="reel-why" data-id="${esc(n.why)}">why, in depth</button>` : ''}
       ${n.learn ? `<a href="#/learn/${esc(n.learn)}">step through the mechanism</a>` : ''}
       ${slides.map(p => `<button type="button" class="link" data-a="reel-slide" data-p="${p}">p${p}</button>`).join(' ')}</p>
@@ -204,7 +204,7 @@ function pokeText() {
   return `Pokes on the ${cur.L.id} map (v${M.version}), ${P.length} open:\n` + P.map(([pid, p]) => { const n = M.nodes.find(z => z.id === p.node); return `- [${pid}] ${p.node} "${n ? n.title.replace(/<[^>]+>/g, '') : '?'}": ${POKES.find(k => k[0] === p.kind)?.[1] || p.kind}${p.text ? `: ${p.text}` : ''}`; }).join('\n');
 }
 // A tap while playing pauses. While paused the page is the viewer's: drag pans, wheel or pinch zooms, a tap on a
-// part opens its popover (play from here, practise it), a tap on empty page plays on.
+// part opens its popover (play from here, practice it), a tap on empty page plays on.
 function hands() {
   const hit = document.getElementById('reel-hit'), box = document.getElementById('reel-box');
   const pts = new Map(); let moved = 0, pinch = 0;
@@ -241,7 +241,7 @@ function showTip(T, x, y) {
   const el = document.getElementById('reel-tp'), box = document.getElementById('reel-box'), n = practiceFor(T.beats).length;
   el.innerHTML = `<p class="reel-k">${esc(T.kicker)}</p><p class="tp-t">${esc(T.title)}</p>
     <p class="reel-a"><button type="button" class="start" data-a="reel-from" data-t="${T.start}"><span class="tri"></span>from here</button>
-    ${n ? `<button type="button" data-a="reel-practise" data-b="${T.beats.join(',')}">practise this · ${n}</button>` : '<span class="sm">nothing to practise here yet</span>'}</p>`;
+    ${n ? `<button type="button" data-a="reel-practice" data-b="${T.beats.join(',')}">practice this · ${n}</button>` : '<span class="sm">nothing to practice here yet</span>'}</p>`;
   el.hidden = false;
   const w = el.offsetWidth, h = el.offsetHeight;
   el.style.left = `${Math.max(8, Math.min(box.clientWidth - w - 8, x - w / 2))}px`;
@@ -426,7 +426,7 @@ function paintRead() {
   const n = R.stops.filter(s => P[`${R.id}/${s.id}`]?.ok).length;
   const M = R.map, open = M ? Object.entries(pokes()).filter(([pid, p]) => p.lecture === L.id && !answeredIn(pid)) : [];
   const shaky = M ? M.nodes.filter(n => confs()[nodeKey(n.id)] === 'shaky') : [];
-  const mapHTML = M ? `<h2>The map</h2><p class="sm">The lecture as a tree you reshape with Claude. Pause and tap any part: hear it, practise it, mark your grasp, or poke it (why?, an example, split, unclear…). Pokes travel in your progress file; copy them here to hand to Claude, who answers by changing the map. Version ${M.version}.</p>
+  const mapHTML = M ? `<h2>The map</h2><p class="sm">The lecture as a tree you reshape with Claude. Pause and tap any part: hear it, practice it, mark your grasp, or poke it (why?, an example, split, unclear…). Pokes travel in your progress file; copy them here to hand to Claude, who answers by changing the map. Version ${M.version}.</p>
     ${open.length ? `<ol class="reel-l">${open.map(([pid, p]) => { const n = M.nodes.find(z => z.id === p.node); return `<li><button type="button" class="link" data-a="map-frame" data-id="${esc(p.node)}">${n ? n.title : esc(p.node)}</button>: ${esc(POKES.find(k => k[0] === p.kind)?.[1] || p.kind)}${p.text ? ` · ${esc(p.text)}` : ''}</li>`; }).join('')}</ol>
       <p><button type="button" data-a="map-copy">Copy ${open.length} poke${open.length > 1 ? 's' : ''} for Claude</button></p><textarea id="map-copytext" hidden rows="5" readonly></textarea>` : '<p class="sm">No open pokes.</p>'}
     ${shaky.length ? `<p class="sm">Shaky: ${shaky.map(n => `<button type="button" class="link" data-a="map-frame" data-id="${esc(n.id)}">${n.title}</button>`).join(', ')}</p>` : ''}
@@ -450,12 +450,12 @@ function paintDock() {
       <button type="button" data-a="reel-beat" data-d="1" aria-label="Next beat">⏭</button>
       <button type="button" data-a="reel-rate" title="Speed">${pr.rate}×</button>
       <button type="button" data-a="reel-stops" aria-pressed="${pr.stops}" title="Stop before some beats and ask what comes next">stops ${pr.stops ? 'on' : 'off'}</button>
-      ${a.paused && !cur.ask && !cur.why && !cur.ended && a.currentTime > 0.1 && practiceFor([beatNow()]).length ? `<button type="button" data-a="reel-practise" data-b="${beatNow()}" title="Practise the items behind this part">practise this · ${practiceFor([beatNow()]).length}</button>` : ''}
+      ${a.paused && !cur.ask && !cur.why && !cur.ended && a.currentTime > 0.1 && practiceFor([beatNow()]).length ? `<button type="button" data-a="reel-practice" data-b="${beatNow()}" title="Practice the items behind this part">practice this · ${practiceFor([beatNow()]).length}</button>` : ''}
       <button type="button" data-a="reel-side" aria-pressed="${!!pr.side}" title="Stops, why boxes and drills beside the page">notes</button></span></div>`;
 }
 
 export const reelActions = {
-  'reel-practise-n': el => { const its = nodePractice(under(el.dataset.id)); if (!its.length) return; cur.audio.pause(); hideTip(); startSession({ mode: 'solve', code: cur.L.module, chunks: [...new Set(its.map(i => i.chunk))], items: its.map(i => i.id), n: Math.min(6, its.length) }); },
+  'reel-practice-n': el => { const its = nodePractice(under(el.dataset.id)); if (!its.length) return; cur.audio.pause(); hideTip(); startSession({ mode: 'solve', code: cur.L.module, chunks: [...new Set(its.map(i => i.chunk))], items: its.map(i => i.id), n: Math.min(6, its.length) }); },
   'map-conf': el => { const k = nodeKey(el.dataset.id), C = { ...confs() }; C[k] = C[k] === el.dataset.v ? undefined : el.dataset.v; if (!C[k]) delete C[k]; store.setPref('mapConf', C); el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(C[k] === b.dataset.v))); sendMarks(); paintRead(); },
   'map-kind': el => { el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === el && b.getAttribute('aria-pressed') !== 'true'))); },
   'map-poke': el => {
@@ -468,7 +468,7 @@ export const reelActions = {
   'map-unpoke': el => { const P = { ...pokes() }; const node = P[el.dataset.pid]?.node; delete P[el.dataset.pid]; store.setPref('mapPokes', P); sendMarks(); paintRead(); if (node && cur.sel === node) showNode(node, 0, 0); },
   'map-copy': el => { const t = pokeText(); (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => { el.textContent = 'copied'; }, () => { const a = document.getElementById('map-copytext'); if (a) { a.hidden = false; a.value = t; a.select(); } }); },
   'map-frame': el => { cur.audio.pause(); page()?.frame(el.dataset.id); showNode(el.dataset.id, 40, 80); },
-  'reel-practise': el => practise(el.dataset.b.split(',').map(Number)),
+  'reel-practice': el => practice(el.dataset.b.split(',').map(Number)),
   'reel-from': el => { if (!cur) return; hideTip(); const t = +el.dataset.t; cur.audio.currentTime = t; cur.last = t - 0.1; cur.ended = false; cur.audio.play(); },
   'reel-side': () => { setPrefs({ side: !prefs().side }); document.body.classList.toggle('reel-side', !!prefs().side); paintDock(); },
   'reel-toggle': () => {

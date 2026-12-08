@@ -460,7 +460,7 @@
    "kind": "example",
    "basis": "notes",
    "title": "Examples 1–3: N₂O₅, ozone, N₂O₅ formation",
-   "text": "Worked in the lecture on blank slides: Example 1, 2N₂O₅ → 4NO₂ + O₂ by SSA on NO₃ and NO [[19, 20, 21, 22]]; Example 2, ozone decomposition with $k_2\\conc{O_3} \\ll k_{-1}\\conc{O_2}$ [[23, 24, 25]]; Example 3, NO₂ + O₃ via NO₃ [[26, 27]]. The notes carry the questions, not the answers: write them out with the steady-state ladder, then use \"practise\".",
+   "text": "Worked in the lecture on blank slides: Example 1, 2N₂O₅ → 4NO₂ + O₂ by SSA on NO₃ and NO [[19, 20, 21, 22]]; Example 2, ozone decomposition with $k_2\\conc{O_3} \\ll k_{-1}\\conc{O_2}$ [[23, 24, 25]]; Example 3, NO₂ + O₃ via NO₃ [[26, 27]]. The notes carry the questions, not the answers: write them out with the steady-state ladder, then use \"practice\".",
    "drill": {
     "items": [
      "k4-ssa-preequilibrium",

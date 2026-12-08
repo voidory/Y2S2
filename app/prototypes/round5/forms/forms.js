@@ -104,7 +104,7 @@
     const F = fam(), T = S.tri;
     if (T.done) {
       $('#stage').innerHTML = `<div class="tri"><p class="vd">${T.right} of ${T.order.length} situations read right.</p><p class="how">Each one was a selection decision only. A wrong word here is a selection error in the error log, not an execution one.</p></div>`;
-      $('#read').innerHTML = `<h2>Triage</h2><p>Practise the family again, or go back to the map.</p>`;
+      $('#read').innerHTML = `<h2>Triage</h2><p>Practice the family again, or go back to the map.</p>`;
       return;
     }
     const st = stem();

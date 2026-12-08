@@ -2,7 +2,7 @@
 // tested in app/test/plan.test.mjs.
 //
 // A spec describes a session:
-//   mode   'solve' (practise items) | 'triage' (name each question's chunk, solve nothing)
+//   mode   'solve' (practice items) | 'triage' (name each question's chunk, solve nothing)
 //   code   module code; scope as in model.js inScope
 //   chunks chunk keys to draw from (null = every chunk in scope); seq = an explicit chunk per question
 //   order  'sched' (the scheduler's priority) | 'weak' | 'due' | 'inter' (chunks take turns)

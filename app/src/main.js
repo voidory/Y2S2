@@ -22,11 +22,11 @@ function up() {
   const p = location.hash.replace(/^#\/?/, '').split('/');
   if (ui.page === 'lectures' && p[2]) return `lectures/${p[1]}`;
   if (['lectures', 'learn'].includes(ui.page) && p[1]) return ui.page;
-  return pagesFor(currentModule()?.code).more.includes(ui.page) ? 'more' : 'practise';
+  return pagesFor(currentModule()?.code).more.includes(ui.page) ? 'more' : 'practice';
 }
 // The course switch: pages both courses have stay put (now showing the other course); a course's own page goes to practice.
-const BOTH = ['practise', 'stats', 'log', 'resolve', 'files', 'more'];
-const switchCourse = code => { setCourse(code); if (BOTH.includes(ui.page)) route(); else go('practise'); };
+const BOTH = ['practice', 'stats', 'log', 'resolve', 'files', 'more'];
+const switchCourse = code => { setCourse(code); if (BOTH.includes(ui.page)) route(); else go('practice'); };
 hooks.switchCourse = switchCourse;
 const pageKey = k => pagesFor(currentModule()?.code).main[k - 1];
 const A = { back: () => go(up()), course: el => switchCourse(el.dataset.code), ...homeActions, ...sessionActions, ...statsActions, ...logActions, ...lexiconActions, ...chunkActions, ...resolveActions, ...learnActions, ...lectureActions, ...reelActions, ...outlineActions };
@@ -48,16 +48,16 @@ document.addEventListener('keydown', e => {
   if (lectureKey(e, typing)) return;
   if (typing) return;
   if (/^[1-9]$/.test(e.key) && pageKey(+e.key)) { go(pageKey(+e.key)); return; }
-  if (ui.page === 'practise') homeKey(e);
+  if (ui.page === 'practice') homeKey(e);
 });
 
-const ALIAS = { '': 'practise', lattice: 'practise', chunks: 'practise', practice: 'session' };
+const ALIAS = { '': 'practice', lattice: 'practice', chunks: 'practice', practise: 'practice' };  // #/practise: the page's name until 8 Dec
 function route() {
   closeMenu(); stopTimer(); leaveLecture(); leaveReel();
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   const r = ALIAS[parts[0]] ?? parts[0];
   const known = [...PAGES, 'session', 'chunk', 'lexicon', 'files', 'resolve', 'learn', 'lectures', 'more'];
-  ui.page = known.includes(r) ? r : 'practise';
+  ui.page = known.includes(r) ? r : 'practice';
   // a course's own page (from a link or the address bar) switches to that course
   // (a lecture's own link: that lecture's course, now that both courses have lectures)
   const lm = ui.page === 'lectures' && parts[1] ? (globalThis.__Y2S2_LECTURES__?.lectures || []).find(L => L.id === parts[1])?.module : null;
@@ -81,7 +81,7 @@ function route() {
     if (ui.page === 'lectures') { renderLecture(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'learn') { renderLearn(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
-    ({ practise: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve, more: renderMore }[ui.page])();
+    ({ practice: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve, more: renderMore }[ui.page])();
   };
   // Swap the page. Behind the View Transitions API this cross-fades + slides; a missing API or reduced-motion
   // falls straight through to the plain render so navigation is never blocked or queued behind an animation.

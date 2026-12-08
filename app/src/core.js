@@ -1,7 +1,7 @@
 // Shared by every page: helpers, the loaded content, prefs, the frame's regions, menus, Stats findings and the top line.
 // The app in the round 7 layout (app/prototypes/round7, reports/design-round7_v1_2026-12-05.md): one frame of a top
 // line (nav as words), a stage, a readout column and a dock whose sentence words are the controls.
-// Pages: practise (home.js), atlas and forms (embed.js), stats (stats.js), log (log.js). Also: session (session.js),
+// Pages: practice (home.js), atlas and forms (embed.js), stats (stats.js), log (log.js). Also: session (session.js),
 // chunk (chunk.js), lexicon (lexicon.js), files (log.js). main.js wires the events and the router.
 
 import { TEX_MACROS } from './gen.js';
@@ -18,7 +18,7 @@ export const dock = $('dock');
 export const tabs = $('tabs');
 // Loaded content, replaced by loadContent (pages read app.content, never a copy).
 export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {}, schemes: {}, issues: [] }, lexById: new Map(), mechById: new Map(), allItems: [] };
-export const ui = { page: 'practise', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null, lexOpen: null };
+export const ui = { page: 'practice', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null, lexOpen: null };
 // Set by main.js and home.js, so that modules loaded earlier can call them without an import cycle.
 export const hooks = { route: () => {}, homeSpec: () => null };
 // One interval at a time (the session clock); the router stops it.
@@ -155,7 +155,7 @@ export async function loadContent() {
   app.allItems = app.content.items;
   applyParking();
 }
-// Items tied to an unsettled issue (Resolve page) are left out of everything that practises.
+// Items tied to an unsettled issue (Resolve page) are left out of everything that practices.
 export function applyParking() {
   app.content.items = unparked(app.allItems, app.content.issues, store.progress.decisions);
 }
@@ -243,7 +243,7 @@ export const when = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric
 
 // The course is the top switch: each course shows only its own pages (Atlas, lectures, learn and the lexicon are
 // organic; Forms is physical), in that course's order. Practice, stats and log are in both, filtered to the course.
-export const PAGES = ['practise', 'atlas', 'forms', 'lectures', 'learn', 'lexicon', 'stats', 'log'];
+export const PAGES = ['practice', 'atlas', 'forms', 'lectures', 'learn', 'lexicon', 'stats', 'log'];
 const PAGE_MODULE = { atlas: 'CM2031', forms: 'CM2041', learn: 'CM2031', lexicon: 'CM2031' };
 const lectureModules = () => { const s = new Set((globalThis.__Y2S2_LECTURES__?.lectures || []).map(L => L.module)); return s.size ? s : new Set(['CM2031']); };
 export const pageModule = p => (p === 'lectures' ? (lectureModules().size === 1 ? [...lectureModules()][0] : null) : PAGE_MODULE[p] || null);
@@ -252,8 +252,8 @@ export const issueModule = i => (i.id === 'rule-heldout' ? null : /^cm2041/i.tes
 export const issuesFor = code => (app.content.issues || []).filter(i => { const m = issueModule(i); return !m || m === code; });
 export function pagesFor(code) {
   const own = ['atlas', 'forms', 'lectures', 'learn', 'lexicon'].filter(p => (p === 'lectures' ? lectureModules().has(code) : PAGE_MODULE[p] === code));
-  const main = ['practise', ...own, 'stats', 'log'];
-  const tabs = ['practise', ...own.slice(0, 2), 'stats', ...(own.length < 2 ? ['log'] : []), 'more'];
+  const main = ['practice', ...own, 'stats', 'log'];
+  const tabs = ['practice', ...own.slice(0, 2), 'stats', ...(own.length < 2 ? ['log'] : []), 'more'];
   const more = [...main, 'resolve', 'files'].filter(p => !tabs.includes(p));
   return { main, tabs, more };
 }
@@ -262,21 +262,21 @@ export function setCourse(code) {
   store.setPref('module', code);
   ui.statsCode = null;
 }
-// Page names are nouns (British spelling: practice, noun; practise, verb). The route keeps its old id.
-const LABEL = { practise: 'practice' };
-const TITLE = { practise: 'practice', session: 'practice', chunk: 'chunk', more: 'more' };
+// "practice" everywhere, noun and verb (user, 8 Dec); the old route #/practise still opens the page (main.js ALIAS).
+const LABEL = { practice: 'practice' };
+const TITLE = { practice: 'practice', session: 'practice', chunk: 'chunk', more: 'more' };
 // A sub-page gets ‹ and its name in the phone app bar: a session or chunk, one lecture or mechanism, or a page reached from More.
 export const subpage = () => { const p = location.hash.replace(/^#\/?/, '').split('/'); return ['session', 'chunk'].includes(ui.page) || (['lectures', 'learn'].includes(ui.page) && !!p[1]) || pagesFor(currentModule()?.code).more.includes(ui.page); };
 const courseHTML = (code, cls) => `<p class="${cls}" role="tablist" aria-label="Course">${app.content.modules.map(m => `<button type="button" role="tab" data-a="course" data-code="${esc(m.code)}" aria-selected="${m.code === code}">${esc(WORD[m.code] || m.code)}<span class="cc">${esc(m.code)}</span></button>`).join('<span class="sl">/</span>')}</p>`;
 export function nav() {
   const code = currentModule()?.code;
   const P = pagesFor(code);
-  const cur = { session: 'practise', chunk: 'practise' }[ui.page] || ui.page;
-  const tabOf = P.tabs.includes(cur) ? cur : P.more.includes(cur) ? 'more' : 'practise';
+  const cur = { session: 'practice', chunk: 'practice' }[ui.page] || ui.page;
+  const tabOf = P.tabs.includes(cur) ? cur : P.more.includes(cur) ? 'more' : 'practice';
   const n = findings(code).flags.length, un = store.unsaved(), ud = store.unsavedDecisions();
   const open = issuesFor(code).filter(i => issueState(i, store.progress.decisions) === 'open').length;
   const link = p => `<a href="#/${p}"${cur === p ? ' aria-current="page"' : ''}>`;
-  top.innerHTML = `<a class="mark" href="#/practise">Y2S2</a>${app.content.modules.length > 1 ? courseHTML(code, 'course') : ''}<p class="nav" role="navigation" aria-label="Pages">${P.main.map((p, i) => `${link(p)}${LABEL[p] || p}${p === 'stats' && n ? `<span class="badge" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
+  top.innerHTML = `<a class="mark" href="#/practice">Y2S2</a>${app.content.modules.length > 1 ? courseHTML(code, 'course') : ''}<p class="nav" role="navigation" aria-label="Pages">${P.main.map((p, i) => `${link(p)}${LABEL[p] || p}${p === 'stats' && n ? `<span class="badge" title="${plural(n, 'pattern')} found">${n}</span>` : ''}<span class="k">${i + 1}</span></a>`).join('<span class="sl">/</span>')}</p>
     <span class="appbar">${subpage() ? `<button type="button" class="back" data-a="back" aria-label="Back">‹</button><span class="ttl">${esc(TITLE[ui.page] || ui.page)}</span>` : app.content.modules.length > 1 ? courseHTML(code, 'course sm-course') : `<span class="ttl">${esc(TITLE[ui.page] || ui.page)}</span>`}${store.writeFailed ? '<a class="unsaved" href="#/files">save now</a>' : un + ud > 0 ? `<a class="unsaved" href="#/files" aria-label="${plural(un + ud, 'change')} not saved to a file">${un + ud} unsaved</a>` : ''}</span>
     <span class="right">${store.writeFailed ? '<a class="unsaved" href="#/files"><b>this browser stopped storing progress: save to a file now</b></a>' : un > 0 || ud > 0 ? `<a class="unsaved" href="#/files">${[un && plural(un, 'attempt'), ud && plural(ud, 'decision')].filter(Boolean).join(' and ')} not saved to a file</a>` : ''}${issuesFor(code).length ? `${link('resolve')}resolve${open ? `<span class="badge" title="${plural(open, 'open problem')}">${open}</span>` : ''}</a>` : ''}${link('files')}files</a></span>`;
   const badge = t => t === 'stats' ? n : t === 'more' ? open + (un + ud > 0 ? 1 : 0) : 0;
@@ -287,3 +287,7 @@ export const noContent = () => {
   stage.innerHTML = '<div class="pg"><h1>No content loaded</h1><p class="lede">Load a content pack on the Files page.</p></div>';
   read.innerHTML = ''; dock.innerHTML = '<div class="ticket"><p class="sent">Nothing to work on yet.</p><a class="start" href="#/files">Files</a></div>';
 };
+
+// Sliders (8 Dec): every range input is styled in app.css § sliders; its filled part follows --p, kept here for all.
+export const rangeFill = el => el.style.setProperty('--p', `${((el.value - el.min) / ((el.max - el.min) || 1)) * 100}%`);
+document.addEventListener('input', e => { if (e.target.type === 'range') rangeFill(e.target); });

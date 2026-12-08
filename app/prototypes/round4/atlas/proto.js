@@ -123,7 +123,7 @@
   function glyphLabel(r) {
     const p = P[r.id];
     const d = tilt(r);
-    return `${r.name}. ${hasEx(r) ? (d > 0 ? 'an oxidation, ' + d + ' level' + (d > 1 ? 's' : '') : d < 0 ? 'a reduction, ' + -d + ' level' + (d < -1 ? 's' : '') : d === 0 ? 'no change in oxidation level' : 'no level for one of its classes') + (r.cc ? ', C–C bond made' : '') : 'no example reaction'}. ${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '%' : 'Not practised yet'}.`;
+    return `${r.name}. ${hasEx(r) ? (d > 0 ? 'an oxidation, ' + d + ' level' + (d > 1 ? 's' : '') : d < 0 ? 'a reduction, ' + -d + ' level' + (d < -1 ? 's' : '') : d === 0 ? 'no change in oxidation level' : 'no level for one of its classes') + (r.cc ? ', C–C bond made' : '') : 'no example reaction'}. ${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '%' : 'Not practiced yet'}.`;
   }
   const GL = {};
   function makeGlyphs() {
@@ -471,12 +471,12 @@
     S.focus = id;
     const rxs = lx && lx.r && lx.r.length ? `<div class="rxs" aria-hidden="true">${molsSmall(lx.r, 100, 58)}<span class="ar2"><span>${lx.above || ''}</span><svg viewBox="0 0 60 8" preserveAspectRatio="none"><path d="M0 4H54"/><path class="hd" d="M60 4 53 0.5V7.5Z"/></svg></span>${molsSmall(lx.p, 100, 58)}</div>` : `<p class="none">No example reaction: an explain-type entry.</p>`;
     el.innerHTML = `<h2 style="--m:${p.m}">${nameHTML(r)}<span class="c">${esc(code(r))}</span></h2>
-      <p class="sm">${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '% · ' + p.n + ' attempts' : 'Not practised yet'} · ${(r.items || []).length} drill item${(r.items || []).length === 1 ? '' : 's'}${S.sel.has(id) ? ' · <b>selected</b>' : ''}</p>
+      <p class="sm">${p.seen ? 'Mastery ' + Math.round(p.m * 100) + '% · ' + p.n + ' attempts' : 'Not practiced yet'} · ${(r.items || []).length} drill item${(r.items || []).length === 1 ? '' : 's'}${S.sel.has(id) ? ' · <b>selected</b>' : ''}</p>
       ${rxs}
       <div class="mults">${VORDER.map((vid) => `<div class="mult${vid === S.view ? ' cur' : ''}">${miniMap(vid, { me: [id] })}<span class="cap"><b>${esc(V[vid].word)}</b>${whereText(r, vid)}</span></div>`).join('')}</div>
       ${provLine(r)}${dataNotes((r.flags || []).filter((x) => x !== 'stub' && !/^(dOx|axis:)/.test(x)).map((x) => x.replace(/^stub: /, '').replace(/\.?$/, '.')).join(' '))}`;
     $$('.gl.hov').forEach((g) => g.classList.remove('hov'));
-    peek(`<b>${nameHTML(r)}</b><span>${whereText(r, S.view)}</span><span class="q">${p.seen ? Math.round(p.m * 100) + '%' : 'not practised'}</span>`);
+    peek(`<b>${nameHTML(r)}</b><span>${whereText(r, S.view)}</span><span class="q">${p.seen ? Math.round(p.m * 100) + '%' : 'not practiced'}</span>`);
   }
   function readGroup(gid) {
     const v = V[S.view], gr = v.groups[gid], el = $('#read'); if (!gr) return; el.classList.remove('idle');

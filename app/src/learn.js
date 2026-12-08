@@ -77,7 +77,7 @@ function renderIndex() {
   document.body.dataset.read = '';
   const next = rows.find(r => runsOf(r.M.id).length && !done(r.M.id, r.M.steps.length)) || rows.find(r => !done(r.M.id, r.M.steps.length));
   dock.innerHTML = next ? `<div class="ticket"><p class="sent">Next: ${next.M.title}.</p><a class="start" href="#/learn/${esc(next.M.id)}"><span class="tri"></span>Start</a></div>`
-    : '<div class="ticket"><p class="sent">Every mechanism predicted in full. The drills are the test now.</p><a class="start" href="#/practise">Practice</a></div>';
+    : '<div class="ticket"><p class="sent">Every mechanism predicted in full. The drills are the test now.</p><a class="start" href="#/practice">Practice</a></div>';
 }
 
 // A step drawn large: the SVG scaled up, with its arrow groups shown or hidden.
@@ -135,7 +135,7 @@ function paintEnd(head) {
       ${sc != null && k >= L.n && sc >= 1 ? ' You drew every arrow: try the drill, with only the start and end drawn.' : ''}</p></div>`;
   read.innerHTML = `<h2>Source</h2><p class="sm">${M.basis}</p>`;
   dock.innerHTML = `<div class="ticket"><p class="sent">${sc == null ? 'That was the worked version.' : 'Logged as a guided attempt.'}</p><a class="quiet" href="#/learn">all mechanisms</a>
-    ${L.drill ? `<button type="button" class="quiet" data-a="practise-item" data-key="${esc(L.key)}" data-item="${esc(L.drill.id)}">drill it</button>` : ''}<button type="button" class="start" data-a="lw-again">Again ${KC('Space')}</button></div>`;
+    ${L.drill ? `<button type="button" class="quiet" data-a="practice-item" data-key="${esc(L.key)}" data-item="${esc(L.drill.id)}">drill it</button>` : ''}<button type="button" class="start" data-a="lw-again">Again ${KC('Space')}</button></div>`;
 }
 
 function finish() {

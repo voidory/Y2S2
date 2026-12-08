@@ -103,7 +103,7 @@ function ideaHTML(I, k) {
 }
 function rowTools(n, np = practiceOf(under(n.id)).length) {
   const c = confs()[key(n.id)];
-  return `<p class="ol-tools">${np ? `<button type="button" data-a="ol-practise" data-id="${esc(n.id)}">practise · ${np}</button>` : ''}
+  return `<p class="ol-tools">${np ? `<button type="button" data-a="ol-practice" data-id="${esc(n.id)}">practice · ${np}</button>` : ''}
     <span class="ol-grasp" role="group" aria-label="Your grasp">grasp <button type="button" data-a="ol-conf" data-id="${esc(n.id)}" data-v="shaky" aria-pressed="${c === 'shaky'}">shaky</button><button type="button" data-a="ol-conf" data-id="${esc(n.id)}" data-v="solid" aria-pressed="${c === 'solid'}">solid</button></span>
     <button type="button" class="link" data-a="ol-poke" data-id="${esc(n.id)}">poke</button></p><div class="ol-pf" id="pf-${esc(n.id)}" hidden></div>`;
 }
@@ -269,7 +269,7 @@ export const outlineActions = {
   'ol-all': el => { const o = { ...opened() }; O.M.nodes.filter(n => n.kind === 'idea' || n.kind === 'claim').forEach(n => { if (+el.dataset.v) o[key(n.id)] = 1; else delete o[key(n.id)]; }); store.setPref('outlineOpen', o); O.M.nodes.filter(n => n.kind === 'idea').forEach(n => repaint(n.id)); },
   'ol-go': el => { const id = el.dataset.id; let n = O.byId[id]; while (n) { setOpen(n.id, true); n = O.byId[n.parent]; } repaint(id); document.getElementById(`ol-${id}`)?.scrollIntoView({ block: 'start' }); },
   'ol-play': el => play(el.dataset.id),
-  'ol-practise': el => { const its = practiceOf(under(el.dataset.id)); if (!its.length) return; stop(); startSession({ mode: 'solve', code: O.L.module, chunks: [...new Set(its.map(i => i.chunk))], items: its.map(i => i.id), n: Math.min(6, its.length) }); },
+  'ol-practice': el => { const its = practiceOf(under(el.dataset.id)); if (!its.length) return; stop(); startSession({ mode: 'solve', code: O.L.module, chunks: [...new Set(its.map(i => i.chunk))], items: its.map(i => i.id), n: Math.min(6, its.length) }); },
   'ol-conf': el => { const k = key(el.dataset.id), C = { ...confs() }; if (C[k] === el.dataset.v) delete C[k]; else C[k] = el.dataset.v; store.setPref('mapConf', C); repaint(el.dataset.id); },
   'ol-check': el => {
     const d = O.byId[el.dataset.id], i = +el.dataset.i, C = { ...checks() }, k = key(d.id);

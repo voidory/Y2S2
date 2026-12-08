@@ -111,11 +111,13 @@ function paintPages(L) {
   io?.disconnect();
   io = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
-    const img = en.target;
-    io.unobserve(img);
+    // the folded strip hides the images, so the rail's figures are watched (a number in view renders its slide, and
+    // pulling the strip out then shows thumbnails at once)
+    const img = en.target.matches('img') ? en.target : en.target.querySelector('img[data-lp]');
+    io.unobserve(en.target);
     pageURL(L, +img.dataset.lp).then(u => { if (u) { img.src = u; img.closest('.pgimg')?.classList.add('ok'); } });
   }), { rootMargin: '400px' });
-  document.querySelectorAll('img[data-lp]').forEach(img => { if (!img.getAttribute('src')) io.observe(img); });
+  document.querySelectorAll('img[data-lp]').forEach(img => { if (!img.getAttribute('src')) io.observe(img.closest('.rp') || img); });
 }
 function paintStatus(L) {
   const el = document.getElementById('lec-pdf');
@@ -124,6 +126,7 @@ function paintStatus(L) {
   el.innerHTML = !P || P.state === 'loading' ? `<p class="sm">Loading ${esc(L.source)} from GitHub…</p>`
     : P.state === 'ready' ? `<p class="sm">Slides: ${esc(L.source)}, ${L.pages} pages, rendered from the PDF itself. <a href="${esc(L.view)}" target="_blank" rel="noopener">on GitHub</a></p>`
     : `<p class="sm">${esc(P.why)}</p><label class="lec-pick">Pick your copy of <b>${esc(L.source)}</b><input type="file" accept="application/pdf" data-lec-pick></label>`;
+  read.classList.toggle('need', P?.state === 'failed');
 }
 
 /* --------------------------------- render --------------------------------- */
@@ -166,7 +169,7 @@ function pointHTML(L, pt) {
     <footer class="lp-f"><span class="lp-b ${pt.basis}">${BASIS_WORD[pt.basis] || esc(pt.basis)}</span>
       ${pt.why && hasReel(L.id) ? `<a class="lp-w" href="#/lectures/${esc(L.id)}/reel/${esc(pt.why)}">why, in depth</a>` : ''}
       ${issue ? `<a class="lp-i" href="#/resolve" title="Open on the resolve page">open question: ${esc(issue.title || pt.issue)}</a>` : ''}
-      ${drills.length ? `<span class="lp-d">practise: ${drills.join(', ')}</span>` : ''}</footer>
+      ${drills.length ? `<span class="lp-d">practice: ${drills.join(', ')}</span>` : ''}</footer>
     ${pt.claude ? `<p class="lp-c"><b>Claude:</b> ${esc(pt.claude)}</p>` : ''}
   </article>`;
 }
@@ -182,7 +185,7 @@ function paint(L) {
     <ol class="lec-toc">${L.sections.map(s => `<li><a href="#lsec-${esc(s.id)}" data-a="lec-sec" data-s="${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ol>
     ${L.sections.map(s => `<section class="lsec" id="lsec-${esc(s.id)}"><h2 class="h2">${esc(s.title)}</h2><p class="lsec-g">${esc(s.gist)} <span class="lp-b claude">Claude's framing</span></p>${s.points.map(pt => pointHTML(L, pt)).join('')}</section>`).join('')}`}
     <p class="sm lec-end">${counts(L)}, from ${L.pages} slides of ${esc(L.source)}.${skipped.length ? ` Not cited: ${skipped.map(([n, why]) => `slide ${n} (${esc(why)})`).join('; ')}.` : ''}</p></div>`;
-  read.innerHTML = `<div class="rail"><div id="lec-pdf"></div><ol class="rail-l">${Array.from({ length: L.pages }, (_, i) => i + 1).map(p => `<li><figure class="rp pgimg" id="rp-${p}" data-a="lec-open" data-p="${p}" tabindex="0" role="button" aria-label="Open slide ${p}"><img data-lp="${p}" alt="Slide ${p}"><figcaption>${p}</figcaption></figure></li>`).join('')}</ol></div>`;
+  read.innerHTML = `<div class="rail"><div class="rail-top"><button type="button" class="rail-tog" data-a="lec-pin" aria-pressed="${pinned()}" title="Keep the slides open (S)">${pinned() ? '‹ fold' : '›'}</button><div id="lec-pdf"></div></div><ol class="rail-l">${Array.from({ length: L.pages }, (_, i) => i + 1).map(p => `<li><figure class="rp pgimg" id="rp-${p}" data-a="lec-open" data-p="${p}" tabindex="0" role="button" aria-label="Open slide ${p}"><img data-lp="${p}" alt="Slide ${p}"><figcaption>${p}</figcaption></figure></li>`).join('')}</ol></div>`;
   dock.innerHTML = `<div class="ticket"><p class="sent">Every number opens its slide.</p><span class="lec-ctl"><button type="button" data-a="lec-open" data-p="1">all slides</button></span></div>`;
   OL?.outlineAfter();
   paintStatus(L);
@@ -193,7 +196,50 @@ function paint(L) {
   const mine = () => { railTouched = Date.now(); };
   read.onwheel = mine; read.ontouchmove = mine; read.onkeydown = mine;
   read.onchange = e => { if (e.target.matches('[data-lec-pick]') && e.target.files[0]) usePickedFile(L, e.target.files[0]); };
+  strip();
   follow(L);
+}
+
+/* ------------------------------ the slide strip ----------------------------- */
+// User, 8 Dec: the slides on the left, small unless wanted. On a wide screen the rail is a strip of slide numbers
+// (the slides the claim or paragraph in view cites are marked, so the strip still says where you are). A mouse resting
+// on it for a moment pulls it out over the text as thumbnails (a hover delay, so crossing it on the way to the text
+// does nothing); leaving folds it back after a grace period. "›" or S keeps it out (a column, not an overlay); a
+// number opens its slide either way. Touch never pulls it out by hover: tap a number, or the pin.
+// Pulling out and folding keep the slide under the pointer (or the first one in view) where it was.
+const PIN = 'y2s2.railPin';
+const pinned = () => { try { return localStorage.getItem(PIN) === '1'; } catch { return false; } };
+let tIn = 0, tOut = 0, px = 0, py = 0;
+function anchored(fn) {
+  const el = document.elementFromPoint(px, py)?.closest?.('.rp') || [...read.querySelectorAll('.rp')].find(f => f.getBoundingClientRect().bottom > read.getBoundingClientRect().top + 40);
+  const y = el?.getBoundingClientRect().top;
+  fn();
+  if (el) read.scrollTop += el.getBoundingClientRect().top - y;
+}
+const setOut = on => { if (document.body.classList.contains('rail-out') !== on) anchored(() => document.body.classList.toggle('rail-out', on)); };
+function setPin(on) {
+  try { localStorage.setItem(PIN, on ? '1' : '0'); } catch { /* this visit only */ }
+  document.body.classList.toggle('rail-pin', on);
+  setOut(on);
+  const b = read.querySelector('.rail-tog');
+  if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '‹ fold' : '›'; }
+}
+function strip() {
+  document.body.classList.toggle('rail-pin', pinned());
+  document.body.classList.toggle('rail-out', pinned());
+  read.onpointermove = e => { px = e.clientX; py = e.clientY; };
+  read.onpointerenter = e => {
+    if (e.pointerType !== 'mouse' || innerWidth <= 760) return;
+    px = e.clientX; py = e.clientY; clearTimeout(tOut);
+    tIn = setTimeout(() => setOut(true), 220);
+  };
+  read.onpointerleave = e => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(tIn);
+    if (!pinned()) tOut = setTimeout(() => setOut(false), 350);
+  };
+  // a slide chip in the text lights its number in the strip
+  stage.onpointerover = e => { const c = e.target.closest?.('.pchip'); read.querySelectorAll('.rp.hot').forEach(f => f.classList.remove('hot')); if (c) document.getElementById(`rp-${c.dataset.p}`)?.classList.add('hot'); };
 }
 
 /* ------------------------- rail follows the summary ------------------------ */
@@ -203,11 +249,14 @@ let railTouched = 0, lastPt = '';
 function follow() {
   const line = stage.getBoundingClientRect().top + stage.clientHeight * 0.33;
   let best = null;
-  for (const el of stage.querySelectorAll('.lp')) { if (el.getBoundingClientRect().top <= line) best = el; else break; }
-  best ||= stage.querySelector('.lp');
-  if (!best || best.dataset.pt === lastPt) return;
-  lastPt = best.dataset.pt;
-  markRail(best.dataset.pages.split(',').map(Number));
+  // a summary paragraph (.lp) or an open outline claim (.ol-c.on: the slides its own text cites)
+  for (const el of stage.querySelectorAll('.lp, .ol-c.on')) { if (el.getBoundingClientRect().top <= line) best = el; else break; }
+  best ||= stage.querySelector('.lp, .ol-c.on');
+  const pages = !best ? [] : best.dataset.pages ? best.dataset.pages.split(',').map(Number) : [...best.querySelectorAll(':scope > .ol-b > .ol-tx .pchip')].map(c => +c.dataset.p);
+  const k = best ? best.dataset.pt || best.id : '';
+  if (!best || !pages.length || k === lastPt) return;
+  lastPt = k;
+  markRail(pages);
 }
 function markRail(pages, focus = pages[0]) {
   read.querySelectorAll('.rp.cited').forEach(f => f.classList.remove('cited'));
@@ -263,6 +312,7 @@ function openOriginal(L, p) {
 
 export const lectureActions = {
   'lec-open': el => openPage(+el.dataset.p),
+  'lec-pin': () => setPin(!pinned()),
   'lec-sec': el => document.getElementById(`lsec-${el.dataset.s}`)?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }),
 };
 // Keys on the lecture page: Escape closes the slide viewer, ←/→ step slides in it.
@@ -275,6 +325,7 @@ export function lectureKey(e, typing) {
     return false;
   }
   if (e.key === 'Enter' && e.target.matches?.('.rp')) { openPage(+e.target.dataset.p); return true; }
+  if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey && !e.altKey && innerWidth > 760) { setPin(!pinned()); return true; }
   return false;
 }
-export function leaveLecture() { hooks.outline?.leaveOutline(); closeBox(); document.body.classList.remove('lec-on'); stage.onscroll = null; read.onwheel = null; read.ontouchmove = null; read.onkeydown = null; read.onchange = null; }
+export function leaveLecture() { hooks.outline?.leaveOutline(); closeBox(); document.body.classList.remove('lec-on', 'rail-out', 'rail-pin'); clearTimeout(tIn); clearTimeout(tOut); read.classList.remove('need'); read.onpointerenter = read.onpointerleave = read.onpointermove = null; stage.onpointerover = null; stage.onscroll = null; read.onwheel = null; read.ontouchmove = null; read.onkeydown = null; read.onchange = null; }

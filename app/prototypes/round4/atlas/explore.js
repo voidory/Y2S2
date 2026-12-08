@@ -197,7 +197,7 @@
     const dir = E.mode === 'route' ? '' : `<span class="dot" aria-hidden="true">·</span><button type="button" class="ctl ord" data-act="rdir">${E.dir === 'out' ? 'what it becomes' : 'what makes it'}</button>`;
     const n = E.focus && E.mode === 'explore' ? practiceIds(E.focus).length : 0;
     t.innerHTML = `<p class="sent">${mode('explore', 'Explore')} / ${mode('route', 'route')} / ${mode('recall', 'recall')}${dir}</p>
-      ${n ? `<button type="button" class="start" data-act="rpractise">Practise its ${n}</button>` : '<span></span>'}`;
+      ${n ? `<button type="button" class="start" data-act="rpractice">Practice its ${n}</button>` : '<span></span>'}`;
   }
   // the reactions behind the focus: those that start from it (or make it), plus those that keep it
   const practiceIds = (c) => (E.dir === 'out' ? [...Object.values(OUT[c] || {}).flat(), ...(SAME[c] || [])] : Object.values(IN[c] || {}).flat());
@@ -253,7 +253,7 @@
     cs.sort((a, b) => { const x = score(a), y = score(b); return x[0] - y[0] || x[1] - y[1] || a.localeCompare(b); });
     if (cs.length) startRecall(cs[0]);
   }
-  function practise() {
+  function practice() {
     const ids = practiceIds(E.focus); if (!ids.length) return;
     S.sel.clear(); ids.forEach((id) => S.sel.add(id));
     const v = 'fg'; exit();
@@ -279,7 +279,7 @@
         render();
       },
       rdir: () => { E.dir = E.dir === 'out' ? 'in' : 'out'; E.picks = new Set(); E.checked = false; render(); say(E.dir === 'out' ? 'What it becomes.' : 'What makes it.'); },
-      rcheck: check, rnext: nextDue, rretry: () => startRecall(E.focus), rpractise: practise };
+      rcheck: check, rnext: nextDue, rretry: () => startRecall(E.focus), rpractice: practice };
     if (acts[a]) { e.stopPropagation(); acts[a](); }
   }, true);
   document.addEventListener('keydown', (e) => {

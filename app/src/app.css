@@ -163,7 +163,7 @@ a.start { text-decoration: none; }
 .plan span { color: var(--grey); font-size: 13px; }
 .pv { display: flex; flex-direction: column; height: 100%; }
 .pv .pbody { flex: 1 1 auto; }
-/* Round 7 Practise (home) */
+/* Round 7 Practice (home) */
 .ix { padding-top: var(--sp4); }
 .mods { margin: 0 0 var(--sp4); font-family: var(--display); font-size: var(--t6); line-height: 1; font-stretch: 84%; font-weight: 250; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .1em; }
 .mods button { font-weight: 250; }
@@ -667,7 +667,8 @@ body.lec-on .app { grid-template-columns: minmax(0, 1.3fr) minmax(280px, .85fr);
 .lec-end { margin-top: var(--sp6); }
 .lec-l li a { color: inherit; }
 /* the rail: every slide in order, the slides the paragraph in view cites marked */
-.rail #lec-pdf { position: sticky; top: calc(-1 * var(--sp4)); background: var(--bone); padding: var(--sp1) 0 var(--sp2); z-index: 2; }
+.rail-top { position: sticky; top: calc(-1 * var(--sp4)); background: var(--bone); padding: var(--sp1) 0 var(--sp2); z-index: 2; display: flex; align-items: flex-start; gap: var(--sp3); }
+.rail-tog { display: none; }
 .rail #lec-pdf p { margin: 0; }
 .lec-pick { display: block; margin-top: var(--sp2); font-size: 13px; }
 .lec-pick input { display: block; margin-top: 4px; }
@@ -863,7 +864,7 @@ body.reel-on .reel-box:has(.reel-hit) { cursor: pointer; }
 /* touch screens: no keyboard hints */
 @media (hover: none) and (pointer: coarse) { .nav .k, .kc { display: none; } }
 /* ---- lecture outline (outline.js): idea → claim → detail, each a row that opens in place. Rows are hairline-ruled
-   like the practise index; a number and a display title for ideas, a grey gist under each; claims indent once,
+   like the practice index; a number and a display title for ideas, a grey gist under each; claims indent once,
    details twice and read small. Figures sit in a shadow root (the reel frame's own styles). */
 .ol-top { margin: var(--sp4) 0 var(--sp5); display: grid; gap: var(--sp2); }
 .ol-top p { margin: 0; }
@@ -962,7 +963,7 @@ body.reel-on .reel-box:has(.reel-hit) { cursor: pointer; }
 .pl-key { display: flex; flex-wrap: wrap; gap: var(--sp3); margin: var(--sp1) 0; font-size: var(--t1); color: var(--grey); }
 .pl-key i { display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; }
 .pl-s { display: grid; gap: 2px; font-size: var(--t1); margin-top: var(--sp2); }
-.pl-s input { width: 100%; accent-color: var(--act); }
+.pl-s input { width: 100%; }
 .pl-say { margin: var(--sp2) 0 0; font-size: var(--t2); }
 .dv { margin: var(--sp2) 0 var(--sp3); max-width: 720px; }
 .dv-given { display: grid; gap: var(--sp1); font-size: var(--t2); }
@@ -994,3 +995,54 @@ body.reel-on .reel-box:has(.reel-hit) { cursor: pointer; }
 }
 
 .dv .start { font-size: var(--t3); padding: 4px 16px; }
+
+/* ---- the slide strip (8 Dec; user: slides on the left, small unless the mouse pulls them out). lecture.js § strip */
+@media (min-width: 761px) {
+  :root { --stripw: 54px; --railw: min(380px, 34vw); }
+  body.lec-on .app { grid-template-columns: var(--stripw) minmax(0, 1fr); }
+  body.lec-on.rail-pin .app { grid-template-columns: var(--railw) minmax(0, 1fr); }
+  body.lec-on .stage { grid-area: 2 / 2; }
+  body.lec-on .read { grid-area: 2 / 1; position: relative; z-index: 20; background: var(--bone); border-left: 0; border-right: 1px solid var(--hair); padding: 0 6px var(--sp6); scrollbar-width: none; view-transition-name: none; }
+  body.lec-on .read::-webkit-scrollbar { display: none; }
+  body.lec-on .rail-tog { display: block; width: 100%; font-family: var(--mono); font-size: 13px; padding: 6px 0; color: var(--ink); border-bottom: 1px solid var(--hair); }
+  body.lec-on .rail-tog:hover { background: var(--ink); color: var(--bone); }
+  /* folded: a column of numbers */
+  body.lec-on:not(.rail-out) .read:not(.need) #lec-pdf { display: none; }
+  body.lec-on .rail-top { top: 0; }
+  body.lec-on:not(.rail-out) .read:not(.need) .rail-top { padding: 0 0 var(--sp1); }
+  body.lec-on:not(.rail-out) .read:not(.need) .rail-l { gap: 1px; }
+  body.lec-on:not(.rail-out) .read:not(.need) .rp { aspect-ratio: auto; border: 0; background: transparent; outline: 0; cursor: pointer; }
+  body.lec-on:not(.rail-out) .read:not(.need) .rp img, body.lec-on:not(.rail-out) .read:not(.need) .rp::before { display: none; }
+  body.lec-on:not(.rail-out) .read:not(.need) .rp figcaption { position: static; display: block; text-align: center; background: transparent; color: var(--grey); padding: 2px 0; font-size: 11px; line-height: 1.4; }
+  body.lec-on:not(.rail-out) .read:not(.need) .rp.cited figcaption { background: var(--act); color: var(--bone); }
+  body.lec-on:not(.rail-out) .read:not(.need) .rp:hover figcaption, body.lec-on .read .rp.hot figcaption, body.lec-on:not(.rail-out) .read:not(.need) .rp:focus-visible figcaption { background: var(--ink); color: var(--bone); }
+  body.lec-on:not(.rail-out) .read:not(.need) .rail-l:has(.cited) .rp:not(.cited) { opacity: 1; }
+  /* pulled out: thumbnails over the text (pinned: a column beside it) */
+  body.lec-on.rail-out .read, body.lec-on .read.need { width: var(--railw); padding: 0 var(--sp4) var(--sp6); border-right: 2px solid var(--ink); }
+  body.lec-on.rail-out:not(.rail-pin) .read, body.lec-on:not(.rail-pin) .read.need { box-shadow: 10px 0 28px rgba(17, 17, 17, .14); }
+  body.lec-on.rail-out .rail-tog { width: auto; border: 0; padding: 6px 0; white-space: nowrap; }
+  body.lec-on.rail-out .rp img { animation: railin .16s ease-out; }
+  body.lec-on .rp.hot { outline-color: var(--ink); }
+}
+@keyframes railin { from { opacity: 0; } }
+
+/* ---- sliders (8 Dec, user: fit the theme; every range input on the site). A hairline track inked up to the value
+   (--p, set by core.js), a square thumb like the app's other controls; the thumb fills in ink under the hand. */
+input[type=range] { -webkit-appearance: none; appearance: none; --p: 50%; height: 28px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--ink) var(--p), var(--hair) var(--p)); }
+input[type=range]::-moz-range-track { height: 2px; background: var(--hair); }
+input[type=range]::-moz-range-progress { height: 2px; background: var(--ink); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 14px; height: 22px; margin-top: -10px; background: var(--bone); border: 2px solid var(--ink); border-radius: 0; transition: background .12s, transform .12s; }
+input[type=range]::-moz-range-thumb { box-sizing: border-box; width: 14px; height: 22px; background: var(--bone); border: 2px solid var(--ink); border-radius: 0; transition: background .12s, transform .12s; }
+input[type=range]:hover::-webkit-slider-thumb, input[type=range]:active::-webkit-slider-thumb { background: var(--ink); }
+input[type=range]:hover::-moz-range-thumb, input[type=range]:active::-moz-range-thumb { background: var(--ink); }
+input[type=range]:active::-webkit-slider-thumb { transform: scaleY(1.15); }
+input[type=range]:focus { outline: none; }
+input[type=range]:focus-visible::-webkit-slider-thumb { background: var(--act); border-color: var(--act); }
+input[type=range]:focus-visible::-moz-range-thumb { background: var(--act); border-color: var(--act); }
+input[type=range]:disabled { opacity: .4; cursor: default; }
+@media (pointer: coarse) {
+  input[type=range] { height: 40px; }
+  input[type=range]::-webkit-slider-thumb { width: 20px; height: 30px; margin-top: -14px; }
+  input[type=range]::-moz-range-thumb { width: 20px; height: 30px; }
+}
