@@ -146,8 +146,8 @@ function renderIndex(list) {
   stage.innerHTML = `<div class="pg wide"><h1>Lectures</h1>
     <p class="lede">Claude's summary of each lecture, organised by idea. Every claim cites the slides it rests on, and a citation opens the slide itself, so you can check.</p>
     <ol class="tbl lec-l">${list.map(L => `<li><a href="#/lectures/${esc(L.id)}"><b>${esc(L.lecturer)}: ${esc(L.title)}</b></a><span class="sm">${esc(L.module)}, ${L.pages} slides</span><span class="sm">${counts(L)}</span>${hasReel(L.id) ? '<span class="sm">outline with figures and narration</span>' : L.map ? '<span class="sm">outline with derivations to write</span>' : ''}</li>`).join('')}</ol></div>`;
-  read.innerHTML = `<h2>How this works</h2><p class="sm">The summary is Claude's, written from the slides. Each section opens with Claude's framing; lines that go beyond the slides are labelled. The slides are rendered from the lecturer's PDF on the Sources branch, so nothing in them is retyped.</p>
-    <p class="sm">The reel is the same topic, spoken and drawn, with questions to answer on the way.</p>`;
+  read.innerHTML = `<h2>How this works</h2><p class="sm">Each lecture is an outline in Claude's words: ideas, then the claims under each, then details you open when you need them. Every claim cites the slides it rests on, and a number opens the slide itself (rendered from the lecturer's PDF, so nothing is retyped). Lines that go beyond the slides are labelled.</p>
+    <p class="sm">Organic lectures have drawn figures with narration; physical ones have derivations to write yourself and quick checks on what the equations say. Mark your grasp and poke anything unclear: Claude reshapes the outline from your pokes.</p>`;
   dock.innerHTML = list[0] ? `<div class="ticket"><p class="sent">${esc(list[0].lecturer)}: ${esc(list[0].title)}.</p><a class="start" href="#/lectures/${esc(list[0].id)}"><span class="tri"></span>Open</a></div>` : '';
 }
 

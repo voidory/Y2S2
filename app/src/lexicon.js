@@ -13,7 +13,7 @@ export function renderLexicon() {
     <p class="hd2">Topic</p><p class="picks"><button type="button" data-a="lex-topic" data-topic="" aria-pressed="${!f.topic}">all</button>${topics.map(t => `<button type="button" data-a="lex-topic" data-topic="${esc(t)}" aria-pressed="${f.topic === t}">${esc(t.replace('-', '–'))}</button>`).join('')}</p>
     <p class="picks"><button type="button" data-a="lex-differs" aria-pressed="${f.differs}">≠ only where course and textbook differ (${L.filter(e => e.differs).length})</button></p>
     ${f.chunk ? `<p class="sm">Chunk: ${esc(nameOf(f.chunk))}. <button type="button" class="link" data-a="lex-chunk" data-key="">Show every chunk</button></p>` : ''}`;
-  dock.innerHTML = '<div class="ticket"><p class="sent">Lookup, not study: each entry links to its drills.</p><button type="button" class="start ink" data-a="start-default"><span class="tri"></span>Next question</button></div>';
+  dock.innerHTML = '<div class="ticket"><p class="sent">Lookup, not study: each entry links to its drills.</p><button type="button" class="start ink" data-a="start-default"><span class="tri"></span>Start practice</button></div>';
   paintLexList();
   if (ui.lexFocus) {
     ui.lexOpen = ui.lexFocus; ui.lexFocus = null;

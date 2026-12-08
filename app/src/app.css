@@ -1046,3 +1046,9 @@ input[type=range]:disabled { opacity: .4; cursor: default; }
   input[type=range]::-webkit-slider-thumb { width: 20px; height: 30px; margin-top: -14px; }
   input[type=range]::-moz-range-thumb { width: 20px; height: 30px; }
 }
+
+/* the lecture list: on a phone the title takes the line, the facts follow it */
+@media (max-width: 760px) {
+  .lec-l li { display: flex; flex-wrap: wrap; gap: 2px var(--sp3); }
+  .lec-l li > a { flex: 1 0 100%; }
+}
