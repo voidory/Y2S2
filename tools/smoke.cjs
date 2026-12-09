@@ -210,6 +210,24 @@ function seeded(NOW = Date.now()) {
     check(await p.evaluate(k => (JSON.parse(localStorage.getItem('y2s2.prefs.v1')).deriveFade || {})[k] === 2, dk), 'physical outline: a full-marks run did not hide one more step');
     await noOverflow(p, 'physical outline');
     await shot(p, 'new-physical-outline');
+    // lectures as lookup: a chunk page links the claims that teach it; a link opens the outline at that claim
+    await visit(p, 'chunk/CM2031/I13'); await p.waitForTimeout(300);
+    check(/organic/.test(await p.textContent('#top .course [aria-selected="true"]')), 'chunk: a chunk link did not switch to its course');
+    check(await p.$$eval('.lk a', x => x.length) > 0, 'chunk: no "in the lectures" links on I13');
+    await visit(p, 'chunk/CM2041/K6'); await p.waitForTimeout(300);
+    const lkh = await p.$eval('.lk a', a => a.getAttribute('href'));
+    await p.click('.lk a'); await p.waitForTimeout(1500);
+    const node = decodeURIComponent(lkh.split('/at/')[1]);
+    check(await p.evaluate(() => location.hash) === '#/lectures/goto-ch2' && await p.evaluate(id => !!document.getElementById(`ol-${id}`)?.classList.contains('on'), node), 'chunk: a lecture link did not open the outline at its claim');
+    // in a session: a pointer at worked stage, hidden while answering at independent, back with the answer
+    await visit(p, 'chunk/CM2041/K6'); await p.waitForTimeout(300);
+    await p.click('tr:nth-child(2) [data-a="practice-item"]'); await p.waitForTimeout(600);
+    check(await p.$('#read .lk a[target="_blank"]'), 'session: no lecture link with the worked answer');
+    await p.click('[data-a="s-stage"][data-stage="2"]'); await p.waitForTimeout(300);
+    check(!(await p.$('#read .lk')), 'session: a lecture link shows while answering at independent');
+    await p.click('[data-a="s-reveal"]'); await p.waitForTimeout(300);
+    check(await p.$('#read .lk'), 'session: no lecture link after the answer');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   }
   await p.context().close();
 

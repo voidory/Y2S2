@@ -60,7 +60,8 @@ function route() {
   ui.page = known.includes(r) ? r : 'practice';
   // a course's own page (from a link or the address bar) switches to that course
   // (a lecture's own link: that lecture's course, now that both courses have lectures)
-  const lm = ui.page === 'lectures' && parts[1] ? (globalThis.__Y2S2_LECTURES__?.lectures || []).find(L => L.id === parts[1])?.module : null;
+  const lm = ui.page === 'lectures' && parts[1] ? (globalThis.__Y2S2_LECTURES__?.lectures || []).find(L => L.id === parts[1])?.module
+    : ui.page === 'chunk' && parts[1] ? decodeURIComponent(parts[1]) : null;  // a chunk link: that chunk's course
   const pm = lm || pageModule(ui.page);
   if (pm && pm !== currentModule()?.code) setCourse(pm);
   ui.hover = null;
@@ -78,6 +79,8 @@ function route() {
       if (hooks.outline?.outlineFor({ id })) { history.replaceState(null, '', `#/lectures/${parts[1]}`); route(); if (w) hooks.outline.pending = `why.${w}`; return; }
       leaveLecture(); renderReel(id, w); return;
     }
+    // a link to one claim (chunk pages, answers): open the outline down to it
+    if (ui.page === 'lectures' && parts[2] === 'at' && parts[3] && hooks.outline) { hooks.outline.pending = decodeURIComponent(parts[3]); history.replaceState(null, '', `#/lectures/${parts[1]}`); route(); return; }
     if (ui.page === 'lectures') { renderLecture(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'learn') { renderLearn(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });

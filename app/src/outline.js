@@ -8,7 +8,7 @@
 // figures move only when asked, in step with that claim's part of the narration.
 // Each node also carries the viewer's grasp (shaky/solid) and pokes for Claude, both prefs (so in the progress file).
 import { store } from './store.js';
-import { app, esc, hooks, plural, rich } from './core.js';
+import { esc, hooks, mapItems, plural, rich } from './core.js';
 import { cites } from './lecture.js';
 import { frameHTML, figHTML, reelFor, zoom } from './reel.js';
 import { startSession } from './session.js';
@@ -44,12 +44,7 @@ export function outlineFor(L) {
   const R = reelFor(L.id) || null, M = (globalThis.__Y2S2_LECTURES__?.lectures || []).find(x => x.id === L.id)?.map || R?.map;
   return M ? { R, M } : null;
 }
-function practiceOf(ids) {
-  const ns = ids.map(i => O.byId[i]).filter(Boolean);
-  const lex = new Set(ns.flatMap(n => n.drill?.lex || [])), mech = new Set(ns.flatMap(n => [n.drill?.mech, n.learn]).filter(Boolean));
-  const its = new Set(ns.flatMap(n => n.drill?.items || []));
-  return (app.content?.items || []).filter(i => i.chunk?.startsWith(O.L.module) && (its.has(i.id) || lex.has(i.entry) || (i.id.startsWith('mx-') && mech.has(i.id.slice(3)))));
-}
+const practiceOf = ids => mapItems(O.L.module, ids.map(i => O.byId[i]).filter(Boolean));
 // A claim's prequestion: the reel's prediction stop before the beat its figure starts in.
 const stopOf = n => { const b = n.fig?.shots?.[0]?.[0]; return b == null || !O.R ? null : (O.R.stops || []).find(s => s.before === b) || null; };
 const span = n => { const sh = n.fig?.shots || []; if (!sh.length || !O.R) return null; const xs = sh.map(([b, i]) => O.R.beats[b].shots[i]); return [Math.min(...xs.map(x => x.start)), Math.max(...xs.map(x => x.end))]; };
@@ -267,7 +262,7 @@ function pokeText() {
 export const outlineActions = {
   'ol-tog': el => { const id = el.dataset.id; if (O.playing && under(id).includes(O.playing)) stop(); setOpen(id, !isOpen(id)); repaint(id); },
   'ol-all': el => { const o = { ...opened() }; O.M.nodes.filter(n => n.kind === 'idea' || n.kind === 'claim').forEach(n => { if (+el.dataset.v) o[key(n.id)] = 1; else delete o[key(n.id)]; }); store.setPref('outlineOpen', o); O.M.nodes.filter(n => n.kind === 'idea').forEach(n => repaint(n.id)); },
-  'ol-go': el => { const id = el.dataset.id; let n = O.byId[id]; while (n) { setOpen(n.id, true); n = O.byId[n.parent]; } repaint(id); document.getElementById(`ol-${id}`)?.scrollIntoView({ block: 'start' }); },
+  'ol-go': el => { const id = el.dataset.id; let n = O.byId[id]; while (n) { setOpen(n.id, true); n = O.byId[n.parent]; } repaint(id); const el2 = document.getElementById(`ol-${id}`); el2?.scrollIntoView({ block: 'start' }); el2?.classList.add('ol-hit'); setTimeout(() => el2?.classList.remove('ol-hit'), 1600); },
   'ol-play': el => play(el.dataset.id),
   'ol-practice': el => { const its = practiceOf(under(el.dataset.id)); if (!its.length) return; stop(); startSession({ mode: 'solve', code: O.L.module, chunks: [...new Set(its.map(i => i.chunk))], items: its.map(i => i.id), n: Math.min(6, its.length) }); },
   'ol-conf': el => { const k = key(el.dataset.id), C = { ...confs() }; if (C[k] === el.dataset.v) delete C[k]; else C[k] = el.dataset.v; store.setPref('mapConf', C); repaint(el.dataset.id); },

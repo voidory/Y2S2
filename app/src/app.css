@@ -1052,3 +1052,14 @@ input[type=range]:disabled { opacity: .4; cursor: default; }
   .lec-l li { display: flex; flex-wrap: wrap; gap: 2px var(--sp3); }
   .lec-l li > a { flex: 1 0 100%; }
 }
+
+/* links to lecture claims (chunk pages, answers) */
+.lk { list-style: none; margin: var(--sp2) 0 var(--sp4); padding: 0; }
+.lk li { padding: 4px 0; border-bottom: 1px solid var(--hair); }
+.lk a { color: var(--ink); font-weight: 600; }
+.lk .sm { display: block; }
+.ol-hit > .ol-h { animation: olhit 1.6s ease-out; }
+@keyframes olhit { 0%, 30% { background: color-mix(in srgb, var(--act) 18%, transparent); } }
+.lk-g .sm { margin-bottom: 2px; }
+.lk-g a { font-weight: 500; }
+.lk-g .sep { color: var(--ash); }

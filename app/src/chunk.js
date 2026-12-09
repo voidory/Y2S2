@@ -3,7 +3,7 @@
 import { blankFill } from './gen.js';
 import { PARAMS, STAGES, rank } from './model.js';
 import { store } from './store.js';
-import { ASK, KIND, app, areaName, asName, chunkOf, dock, esc, findings, fmtTime, isTriage, mechHTML, modOf, neqBadge, pct, peek, shownM, plural, read, rich, schemeHTML, stage, when } from './core.js';
+import { ASK, KIND, app, areaName, lectureLinks, lectureLinesHTML, asName, chunkOf, dock, esc, findings, fmtTime, isTriage, mechHTML, modOf, neqBadge, pct, peek, shownM, plural, read, rich, schemeHTML, stage, when } from './core.js';
 import { startSession } from './session.js';
 import { entries } from './lexicon.js';
 
@@ -26,6 +26,7 @@ export function renderChunk(key) {
   stage.innerHTML = `<div class="pg wide"><div class="chead" style="--m:${shownM(v).toFixed(3)}"><span class="code">${esc(code)} ${esc(id)}</span><h1>${esc(chunk.name)}</h1></div>
     <p class="lede">${peekWords(esc(chunk.blurb || ''), lexIn)}</p>
     <dl class="facts">${facts.map(([k, x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl>
+    ${(lk => lk.length ? `<h2 class="h2">In the lectures <span class="sm">${plural(lk.length, 'claim')}</span></h2>${lectureLinesHTML(lk)}` : '')(lectureLinks(key))}
     ${mechHTML(mechs)}
     ${drawn.length ? `<h2 class="h2">Reactions <span class="sm">${entries(lexIn.length)}${lexDiff ? `, ${lexDiff} where the course and the textbook differ` : ''} · <button type="button" class="link" data-a="lex-chunk" data-key="${esc(key)}">open them in the lexicon</button></span></h2>
       <div class="strip" role="list">${drawn.map(e => `<a class="strip-i" role="listitem" href="#/lexicon" data-a="lex-show" data-entry="${esc(e.id)}"><b>${e.nameHTML || esc(e.name)}${e.differs ? ' <span class="neq" title="Course and textbook differ">≠</span>' : ''}</b><span class="thumb">${schemeHTML(e)}</span></a>`).join('')}</div>`

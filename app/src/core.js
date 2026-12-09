@@ -291,3 +291,50 @@ export const noContent = () => {
 // Sliders (8 Dec): every range input is styled in app.css § sliders; its filled part follows --p, kept here for all.
 export const rangeFill = el => el.style.setProperty('--p', `${((el.value - el.min) / ((el.max - el.min) || 1)) * 100}%`);
 document.addEventListener('input', e => { if (e.target.type === 'range') rangeFill(e.target); });
+
+/* ---------------------- lectures as lookup (9 Dec) ---------------------- */
+// "Questions lead; notes are only for lookup": a chunk page and a question's answer link to the lecture claims that
+// teach them. A claim teaches an item when the item is among the claim's practice items (its own and its details'
+// drill.items, drill.lex, drill.mech and learn), the same rule as the outline's "practice" button (outline.js).
+export function mapItems(module, nodes) {
+  const lex = new Set(nodes.flatMap(n => n.drill?.lex || [])), mech = new Set(nodes.flatMap(n => [n.drill?.mech, n.learn]).filter(Boolean));
+  const its = new Set(nodes.flatMap(n => n.drill?.items || []));
+  return (app.content?.items || []).filter(i => i.chunk?.startsWith(module) && (its.has(i.id) || lex.has(i.entry) || (i.id.startsWith('mx-') && mech.has(i.id.slice(3)))));
+}
+let LX = null, LXn = -1;
+function linkIndex() {
+  const n = (app.content?.items || []).length;
+  if (LX && LXn === n) return LX;
+  LXn = n; LX = [];
+  for (const L of globalThis.__Y2S2_LECTURES__?.lectures || []) {
+    const M = L.map;
+    if (!M) continue;
+    const kids = {}, by = {};
+    M.nodes.forEach(x => { by[x.id] = x; (kids[x.parent] ||= []).push(x); });
+    const under = id => [by[id], ...(kids[id] || []).flatMap(x => under(x.id))];
+    M.nodes.filter(x => x.kind === 'claim').forEach(c => {
+      const xs = mapItems(L.module, under(c.id));
+      if (xs.length) LX.push({ L, c, idea: by[c.parent], items: new Set(xs.map(i => i.id)), chunks: new Set(xs.map(i => i.chunk)) });
+    });
+  }
+  return LX;
+}
+// The claims behind a chunk; given an item, only those that practise that very item when there are any.
+export function lectureLinks(chunk, itemId) {
+  const all = linkIndex().filter(x => x.chunks.has(chunk));
+  const exact = itemId ? all.filter(x => x.items.has(itemId)) : [];
+  return exact.length ? exact : all;
+}
+export const lectureHref = x => `#/lectures/${encodeURIComponent(x.L.id)}/at/${encodeURIComponent(x.c.id)}`;
+// A short list of links; `tab` opens them in a new tab (from a session, so the attempt in hand is not lost).
+export function lectureLinksHTML(xs, { max = 4, tab = false } = {}) {
+  if (!xs.length) return '';
+  const t = tab ? ' target="_blank" rel="noopener"' : '';
+  return `<ul class="lk">${xs.slice(0, max).map(x => `<li><a href="${lectureHref(x)}"${t}>${x.c.title}</a> <span class="sm">${esc(x.L.lecturer)}: ${esc(x.L.title)}${x.idea ? ` · ${x.idea.title}` : ''}</span></li>`).join('')}</ul>${xs.length > max ? `<p class="sm">and ${xs.length - max} more on the chunk page</p>` : ''}`;
+}
+// Compact form for a chunk page: one line per lecture idea, its claims as links.
+export function lectureLinesHTML(xs) {
+  const g = new Map();
+  xs.forEach(x => { const k = `${x.L.id}/${x.idea?.id}`; if (!g.has(k)) g.set(k, []); g.get(k).push(x); });
+  return `<ul class="lk lk-g">${[...g.values()].map(ys => `<li><span class="sm">${esc(ys[0].L.lecturer)}: ${esc(ys[0].L.title)}${ys[0].idea ? ` · ${ys[0].idea.title}` : ''}</span>${ys.map(x => `<a href="${lectureHref(x)}">${x.c.title}</a>`).join('<span class="sep"> · </span>')}</li>`).join('')}</ul>`;
+}

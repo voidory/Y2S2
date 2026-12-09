@@ -5,7 +5,7 @@ import { STEPS, cleanSeed, diagnose, slipInfo, slipState } from './slips.js';
 import { ERRORS, ERROR_HINT, STAGES, itemGens, targetSecs } from './model.js';
 import { store } from './store.js';
 import { fixSpec, sessionPick, triageStems } from './plan.js';
-import { $, app, areaName, beyondHTML, checkHTML, currentModule, differsHTML, dock, esc, findings, fmtTime, go, hooks, idOf, KC, modOf, nameOf, nav, plural, rand32, read, rich, say, setTimer, shownM, stage, stopTimer, taughtHTML, toast, ui, uid } from './core.js';
+import { $, app, areaName, lectureLinks, lectureLinksHTML, beyondHTML, checkHTML, currentModule, differsHTML, dock, esc, findings, fmtTime, go, hooks, idOf, KC, modOf, nameOf, nav, plural, rand32, read, rich, say, setTimer, shownM, stage, stopTimer, taughtHTML, toast, ui, uid } from './core.js';
 
 let S = null;            // the running session: { spec, ss, results, cur, tri, done }
 const TRIAGE_SECS = 20;
@@ -92,6 +92,8 @@ function renderQuestion() {
   const model = `<h2>Model answer</h2><div class="ans">${rich(it.answer)}</div>${srcNote}`;
   const after = e ? `${notes}${e.key ? `<p class="open-h">How the keys mark it</p><p>${e.key}</p>` : ''}
     <p class="sm">${esc(e.name)}${e.seen?.length ? `. Seen in ${esc(e.seen.join(', '))}` : ''}. <a class="link" href="#/lexicon" data-a="lex-show" data-entry="${esc(e.id)}">Open in the lexicon</a></p>` : '';
+  // the lecture claims that teach this item (a pointer, like "where it is taught"; opens in a new tab)
+  const lk = lectureLinks(pick.key, it.id), lec = lk.length ? `<p class="hd2">In the lecture</p>${lectureLinksHTML(lk, { max: 3, tab: true })}` : '';
   const noHelp = '<h2>No help at this stage</h2><p class="sm">Switch to worked or guided above if you need it; the attempt is then logged at that stage.</p>';
   let main = '', aside = '', dk = '';
   if (c.phase === 'ask') {
@@ -100,16 +102,17 @@ function renderQuestion() {
       main = confHTML(c) + (steps.length ? `<div class="steps"><p class="lab">Intermediate first: it shows where a slip happened.</p>${steps.map(s => `<label class="step"><span>${rich(s.label)}</span><input data-step="${s.key}" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit">${s.unit || ''}</span></label>`).join('')}</div>` : '');
       aside = st === 0 ? `<h2>Worked example, other numbers</h2><div class="ans"><p>${rich(Wk(it.prompt))}</p><p>${rich(Wk(it.worked))}</p></div>`
         : st === 1 && it.hint ? `<h2>Hint</h2><p>${rich(T(it.hint))}</p>` : st >= 2 ? noHelp : '';
+      if (st < 2) aside += lec;
       aside += `<p class="hd2">How it is marked</p><p class="sm">${it.sf ? `${it.sf} significant figures; a wrong number of figures costs a mark.` : 'A whole number.'} E-notation works, as in 1.23e-4.</p>`;
       dk = `<form class="ticket" data-form="numeric"><label class="answer"><span>Answer</span><input id="v" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Your answer"><span class="unit">${rich(T(it.unit || ''))}</span></label>
         <button type="button" class="quiet" data-a="s-skip">skip</button><button class="start" type="submit">Check ${KC('Enter')}</button></form>`;
     } else if (c.showModel) {
       main = '<p class="say">Study the model answer <span class="where-side">beside the question</span><span class="where-below">below</span>, then hide it and write your own from memory.</p>';
-      aside = model + notes;
+      aside = model + notes + lec;
       dk = `<div class="ticket"><p class="sent">Read it, then hide it and write it.</p><button type="button" class="quiet" data-a="s-skip">skip</button><button type="button" class="start" data-a="s-hide">Hide and answer ${KC('Enter')}</button></div>`;
     } else {
       main = `<p class="say">${it.ask === 'product' || it.ask === 'reagent' ? 'Draw it on paper.' : 'Write or draw your answer on paper.'} Then show the model answer and mark yourself point by point.</p>${confHTML(c)}`;
-      aside = st >= 2 ? noHelp : `${st === 1 && it.hint ? `<h2>Hint</h2><p>${rich(T(it.hint))}</p>` : ''}${pointer}`;
+      aside = st >= 2 ? noHelp : `${st === 1 && it.hint ? `<h2>Hint</h2><p>${rich(T(it.hint))}</p>` : ''}${pointer}${lec}`;
       dk = `<div class="ticket"><p class="sent">Done it on paper?</p><button type="button" class="quiet" data-a="s-skip">skip</button><button type="button" class="start" data-a="s-reveal">Show answer ${KC('Space')}</button></div>`;
     }
   } else {
@@ -119,10 +122,10 @@ function renderQuestion() {
       const got = Math.round(c.result.score * marks * 10) / 10;
       main = `<p class="verdict${c.result.ok ? '' : ' no'}">${c.result.score === 1 ? 'Right' : c.result.ok ? 'Value right' : 'Not right'}: ${got} <span class="of">of ${marks}</span>.</p>
         <p class="say">You wrote ${esc(c.answer)}. ${esc(c.result.note)}</p>${diagHTML(c)}`;
-      aside = `<h2>Worked solution</h2><div class="ans"><p>${rich(T(it.worked))}</p></div>`;
+      aside = `<h2>Worked solution</h2><div class="ans"><p>${rich(T(it.worked))}</p></div>${lec}`;
     } else {
       main = `<ol class="rubric"><li><span class="cap">Tick each point your answer made</span></li>${(it.rubric || ['Matches the model answer']).map((r, i) => `<li><label><input type="checkbox" data-tick="${i}"${c.ticks.has(i) ? ' checked' : ''}><span>${rich(r)}</span>${it.weights ? `<span class="pts">${plural(it.weights[i], 'mark')}</span>` : ''}</label></li>`).join('')}</ol>`;
-      aside = model + after;
+      aside = model + after + lec;
     }
     main += `<p class="pace">${fmtTime(secs)} taken, against a CA pace of ${fmtTime(target)}.</p>${errHTML(c, full, slow)}<p class="lognote" id="lognote" role="alert"></p>`;
     dk = `<div class="ticket"><p class="sent" id="logsent">${logSentence(c)}</p><button type="button" class="quiet" data-a="s-log-stop">log and stop</button><button type="button" class="start" data-a="s-log">Log and next ${KC('Enter')}</button></div>`;
