@@ -1,0 +1,478 @@
+{
+ "lecture": "ito-t3",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Ito Topic 3 (aromatic compounds): six ideas, RDKit drawings of the slides' rings, lexicon reactions with their mechanisms, prediction checks. Noted: slide 8's two headings are swapped; the slide 9 quiz has no answers in the notes."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "aro",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Aromatic: cyclic, conjugated, planar, and (4n+2) π electrons",
+   "text": "Four tests, all needed. Pass the first three with 4n π electrons instead and the ring is anti-aromatic. The hard part is counting: which lone pairs and charges belong to the π system [[4, 7]].",
+   "v": 1
+  },
+  {
+   "id": "aro.rule",
+   "parent": "aro",
+   "kind": "claim",
+   "title": "The four criteria, on benzene and naphthalene",
+   "text": "A compound is aromatic if it is 1) cyclic, 2) conjugated all the way round (“with one stroke”), 3) planar, and 4) has (4n+2) π electrons: benzene has 6 (n = 1), naphthalene 10 (n = 2) [[4]]. Benzene's structure took from Faraday's isolation (1825) and Kekulé's proposals (1865–1872) to Lonsdale's X-ray structure of hexamethylbenzene (1929) [[3]]; it runs through petroleum, drugs, plastics, explosives, dyes and detergents [[2]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "c1ccccc1",
+      "cap": "benzene, 6π"
+     },
+     {
+      "s": "c1ccc2ccccc2c1",
+      "cap": "naphthalene, 10π"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "aro.anti",
+   "parent": "aro",
+   "kind": "claim",
+   "title": "Anti-aromatic: the same three, with 4n π electrons",
+   "text": "Cyclic, conjugated, planar and 4n π electrons makes a compound anti-aromatic: cyclobutadiene (4π) and pentalene (8π) [[7]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "C1=CC=C1",
+      "cap": "cyclobutadiene, 4π"
+     },
+     {
+      "s": "C1=CC2=CC=CC2=C1",
+      "cap": "pentalene, 8π"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "aro.ions",
+   "parent": "aro",
+   "kind": "claim",
+   "title": "Ions can be aromatic: cyclopentadienyl anion, cycloheptatrienyl cation",
+   "text": "Cyclopentadiene is not aromatic (one sp³ CH₂); a base removes H⁺ and the anion is a 6π aromatic ring. Cycloheptatriene loses H⁻ to Ph₃C⁺BF₄⁻ and the cation is 6π aromatic too [[8]]. The slide's two headings are swapped: the top reaction makes the cyclopentadienyl anion and the bottom the cycloheptatrienyl cation, as the orbital pictures say.",
+   "fig": {
+    "mols": [
+     {
+      "s": "[CH-]1C=CC=C1",
+      "cap": "cyclopentadienyl anion, 6π"
+     },
+     {
+      "s": "[CH+]1C=CC=CC=C1",
+      "cap": "cycloheptatrienyl cation, 6π"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "aro.quiz",
+   "parent": "aro",
+   "kind": "claim",
+   "title": "Quiz: aromatic or anti-aromatic?",
+   "text": "The slide asks it of nine rings: the cyclopropenyl cation, furan, borole, imidazole, 1H-azepine, borepin, tropone, azulene and [18]annulene [[9]]. The answer version gives no answers; count each with the rules above, deciding for every heteroatom whether its lone pair (or empty orbital) is part of the ring.",
+   "fig": {
+    "mols": [
+     {
+      "s": "[CH+]1C=C1",
+      "cap": "cyclopropenyl cation"
+     },
+     {
+      "s": "c1ccoc1",
+      "cap": "furan"
+     },
+     {
+      "s": "B1C=CC=C1",
+      "cap": "borole"
+     },
+     {
+      "s": "c1c[nH]cn1",
+      "cap": "imidazole"
+     },
+     {
+      "s": "N1C=CC=CC=C1",
+      "cap": "1H-azepine"
+     },
+     {
+      "s": "B1C=CC=CC=C1",
+      "cap": "borepin"
+     },
+     {
+      "s": "O=C1C=CC=CC=C1",
+      "cap": "tropone"
+     },
+     {
+      "s": "c1ccc2cccc-2cc1",
+      "cap": "azulene"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.borole",
+   "parent": "aro.quiz",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Borole",
+   "q": "Borole is C₄H₄BH, a five-membered ring with two C=C and a boron. Count its π electrons.",
+   "options": [
+    "4π: boron's p orbital is empty, so anti-aromatic",
+    "6π: aromatic, like pyrrole",
+    "5π: radical",
+    "it is not conjugated"
+   ],
+   "answer": 0,
+   "after": "Boron has three bonds and no lone pair; its empty p orbital completes the conjugation but adds no electrons. Two C=C give 4π: anti-aromatic by the course's criteria [[7]]. Borepin, the seven-membered version, has 6π [[9]]. Claude's answers; the notes leave the quiz open.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "het",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Heteroaromatics: whether the lone pair is in the ring decides basicity",
+   "text": "Key: count the heteroatom's lone pairs. If the lone pair is outside the π system, the N is basic and nucleophilic; if it is part of the 6π, it is neither [[5, 6]].",
+   "v": 1
+  },
+  {
+   "id": "het.py",
+   "parent": "het",
+   "kind": "claim",
+   "title": "Pyridine: the lone pair is spare, so it is a base and a nucleophile",
+   "text": "Pyridine is 6π aromatic; N's lone pair sits in an sp² orbital in the ring plane, not used for aromaticity. So pyridine is a base (with HCl, pyridinium chloride) and a nucleophile (with MeI, N-methylpyridinium iodide) [[5]]. Drawn below: an aniline N-alkylated twice by 1,4-dibromobutane, the lexicon's example of N as a nucleophile.<x-scheme e=\"n-alkylation\"></x-scheme>",
+   "fig": {
+    "mols": [
+     {
+      "s": "c1ccncc1",
+      "cap": "pyridine: lone pair in the plane"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "n-alkylation",
+     "heteroaromatic-basicity"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "het.pyr",
+   "parent": "het",
+   "kind": "claim",
+   "title": "Pyrrole: the lone pair is in the 6π, so it is neither",
+   "text": "In pyrrole N's two electrons sit in a p orbital and are part of the 6π system, delocalised round the ring. So the nitrogen is neither basic nor nucleophilic: it does not react with H⁺ or MeI at N [[6]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "c1cc[nH]c1",
+      "cap": "pyrrole: lone pair in the ring"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "heteroaromatic-basicity"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.het",
+   "parent": "het.pyr",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Imidazole has both",
+   "q": "Imidazole has an NH nitrogen and a pyridine-like N. Which one does HCl protonate?",
+   "options": [
+    "the pyridine-like N: its lone pair is not in the 6π",
+    "the NH nitrogen",
+    "both equally",
+    "neither: imidazole is aromatic"
+   ],
+   "answer": 0,
+   "after": "Same rule twice in one ring: the NH nitrogen gives its pair to the 6π, as in pyrrole; the other N keeps an sp² pair in the plane, as in pyridine [[5, 6]]. Imidazole is in the quiz [[9]]; the protonation question is Claude's.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "sear",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "SEAr: an electrophile adds, then H⁺ leaves; the substituent picks the position",
+   "text": "Six reactions from CM1002 put a group on the ring by the same two steps. A substituent already there sends the next one ortho/para (EDG, and halogens) or meta (EWG) [[10, 11]].",
+   "v": 1
+  },
+  {
+   "id": "sear.six",
+   "parent": "sear",
+   "kind": "claim",
+   "title": "Six substitutions, one mechanism",
+   "text": "Halogenation, nitration, sulfonation, Friedel–Crafts acylation and alkylation, and hydroxylation all replace a ring H. In nitration, NO₂⁺ adds to the ring to give a cation, and water removes the H⁺ to restore the aromatic ring [[10]]. Drawn below: toluene to 4-nitrotoluene, the lexicon's example.<x-scheme e=\"nitration\"></x-scheme>",
+   "learn": "nitration",
+   "drill": {
+    "lex": [
+     "nitration",
+     "fc-alkylation",
+     "fc-acylation",
+     "halogenation-arene"
+    ],
+    "mech": "nitration"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "sear.dir",
+   "parent": "sear",
+   "kind": "claim",
+   "title": "Directing effects (Table 16.2, given as an appendix)",
+   "text": "–CH₃: activating, ortho/para. –OH, –NH₂: activating, ortho/para (weak inductive withdrawal, strong resonance donation). –F, –Cl, –Br, –I: deactivating but ortho/para (strong inductive withdrawal, weak resonance donation). –NO₂, –CN, –CHO, –CO₂R, –COR, –CO₂H: deactivating, meta [[11]]. So an EWG directs meta and an EDG ortho/para [[22]]. Drawn below: 4-nitrotoluene brominated next to CH₃, where both groups agree.<x-scheme e=\"sear-directing\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "sear-directing"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "dz",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "A nucleophile on an arene: no SN2, so go through a diazonium salt",
+   "text": "SN2 needs an sp³ carbon; an aryl halide's carbon is sp², so iodide does not displace bromide from bromobenzene. Three ways round it: a diazonium salt, benzyne, or addition–elimination [[12]].",
+   "v": 1
+  },
+  {
+   "id": "dz.no",
+   "parent": "dz",
+   "kind": "claim",
+   "title": "No SN2 at an sp² carbon",
+   "text": "Bromocyclohexane with I⁻ gives iodocyclohexane by SN2; bromobenzene does not react. Under special conditions nucleophilic substitution can still occur on aromatic rings [[12]].",
+   "drill": {
+    "lex": [
+     "sn2-chemoselectivity"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "dz.make",
+   "parent": "dz",
+   "kind": "claim",
+   "title": "Diazotisation: ArNH₂ + NaNO₂/HCl below 0 °C",
+   "text": "Aniline with NaNO₂ and HCl below 0 °C gives benzenediazonium chloride (with HBF₄, the BF₄⁻ salt). HCl turns nitrite into nitrous acid and then the nitrosonium ion ⁺N=O; the amine attacks it, and proton shifts and loss of water give ArN₂⁺ [[13]]. Drawn below: 1-naphthylamine, the lexicon's example.<x-scheme e=\"diazotisation\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "diazotisation"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "dz.use",
+   "parent": "dz",
+   "kind": "claim",
+   "title": "Replacing N₂: OH, halogen, CN, F, I, H",
+   "text": "From ArN₂⁺: H₂O and heat give the phenol; CuX gives ArCl, ArBr or ArCN (Sandmeyer); the BF₄⁻ salt on heating gives ArF (fluorination); KI gives ArI; H₃PO₂ gives ArH. The slide marks these mechanisms as not tested [[14]]. Drawn below: CuCN, the cyanide Sandmeyer.<x-scheme e=\"sandmeyer\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "sandmeyer",
+     "balz-schiemann",
+     "diazonium-other"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "bz",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Benzyne: eliminate HX, then add the nucleophile at either end",
+   "text": "With NaNH₂, an aryl halide loses HX to a strained, very reactive benzyne. The amide adds to either end of the triple bond, so the NH₂ can land on the carbon that held X or the one next to it [[15]].",
+   "v": 1
+  },
+  {
+   "id": "bz.mech",
+   "parent": "bz",
+   "kind": "claim",
+   "title": "Chlorobenzene + NaNH₂ in liquid NH₃",
+   "text": "Amide removes the H next to Cl and chloride leaves: benzyne, extremely strained and highly reactive with nucleophiles. ⁻NH₂ adds to one end, and the aryl anion takes H⁺ from NH₃. Roberts' labelling (1953) put NH₂ both on the carbon that held Cl and on its neighbour [[15]]. Drawn below: chlorobenzene to aniline.<x-scheme e=\"benzyne\"></x-scheme>",
+   "learn": "benzyne",
+   "drill": {
+    "lex": [
+     "benzyne"
+    ],
+    "mech": "benzyne"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "bz.quiz",
+   "parent": "bz",
+   "kind": "claim",
+   "title": "Substituted cases: 4-chlorotoluene and 2-chlorocumene",
+   "text": "4-Chlorotoluene gives 4- and 3-methylaniline: the benzyne's two ends each take NH₂ [[16]]. 2-Chlorocumene can only form one benzyne (one H next to Cl), and NH₂ adds to either end, giving 2- and 3-isopropylaniline [[17]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "Cc1ccc(Cl)cc1",
+      "cap": "4-chlorotoluene"
+     },
+     {
+      "s": "Cc1ccc(N)cc1",
+      "cap": "4-methylaniline"
+     },
+     {
+      "s": "Cc1cccc(N)c1",
+      "cap": "3-methylaniline"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "benzyne"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.bz",
+   "parent": "bz.quiz",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Where can NH₂ go?",
+   "q": "3-Chlorotoluene reacts with NaNH₂ in liquid NH₃. Its Cl has two neighbouring H. How many benzynes can form?",
+   "options": [
+    "two: H can go from either side of the Cl",
+    "one",
+    "none: the methyl blocks it",
+    "three"
+   ],
+   "answer": 0,
+   "after": "Each H next to the halogen gives its own benzyne, and each benzyne has two ends for NH₂, so count both before writing the products [[15, 16, 17]]. Claude's extension of the slides' two cases.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "snar",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "SNAr: an EWG ortho or para stabilises the added anion",
+   "text": "With a heteroatom nucleophile, an aryl halide with an EWG ortho or para to the leaving group is substituted by addition then elimination; the negative charge of the intermediate must be able to reach the EWG [[18, 19]].",
+   "v": 1
+  },
+  {
+   "id": "snar.req",
+   "parent": "snar",
+   "kind": "claim",
+   "title": "Two requirements: EWG ortho/para, heteroatom nucleophile",
+   "text": "Chlorobenzene with Et₂NH and heat: no reaction. 4-Chloronitrobenzene gives N,N-diethyl-4-nitroaniline. SNAr needs an electrophile with an EWG at ortho or para, and a heteroatom nucleophile (different from NaNH₂, which goes through benzyne) [[18]]. Drawn below: 2,4-dinitrochlorobenzene with NaOMe, the lexicon's example.<x-scheme e=\"snar\"></x-scheme>",
+   "learn": "snar",
+   "drill": {
+    "lex": [
+     "snar"
+    ],
+    "mech": "snar"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "snar.why",
+   "parent": "snar",
+   "kind": "claim",
+   "title": "Why ortho/para: the charge reaches NO₂",
+   "text": "Et₂NH adds to the carbon holding Cl; the negative charge of the intermediate spreads round the ring, and for ortho or para substrates one resonance structure puts it on the nitro oxygens [[19]]. For a meta substrate no resonance structure involves the NO₂ group [[20]].",
+   "drill": {
+    "lex": [
+     "snar"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "snar.quiz",
+   "parent": "snar",
+   "kind": "claim",
+   "title": "Quiz: does it proceed?",
+   "text": "4-Fluoronitrobenzene with NaOMe: yes. 3-Chlorobenzonitrile with PhNH₂: no reaction (meta EWG). 2-Bromoacetophenone with EtSH: yes. 4-Chloro-3-nitroacetophenone with BuLi: side reactions (carbonyl addition, benzyne formation) [[21]].",
+   "drill": {
+    "lex": [
+     "snar"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "snar.vs",
+   "parent": "snar",
+   "kind": "claim",
+   "title": "Never confuse SNAr with SEAr",
+   "text": "SEAr: an EWG directs the electrophile meta, an EDG ortho/para. SNAr: an EWG meta to Cl gives no reaction; an EWG para to Cl lets the nucleophile replace it. The slide's FAQ: if an EWG is meta-selective, why does it not promote reaction of meta-substituted substrates? [[22]] Because the two reactions put opposite charges on the ring: SEAr's cation avoids the EWG's position, SNAr's anion needs it [[20]] (Claude's answer).",
+   "basis": "claude",
+   "drill": {
+    "lex": [
+     "snar",
+     "sear-directing"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "chk.snar",
+   "parent": "snar.vs",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Which one reacts?",
+   "q": "Two isomers, 2- and 3-chloronitrobenzene, are heated with Et₂NH. Which gives the substitution product?",
+   "options": [
+    "2-chloronitrobenzene: NO₂ is ortho, so the anion's charge reaches it",
+    "3-chloronitrobenzene: NO₂ directs meta",
+    "both",
+    "neither: Et₂NH is too weak"
+   ],
+   "answer": 0,
+   "after": "Only ortho and para nitro groups take the negative charge of the intermediate [[19, 20]]; 3-chlorobenzonitrile fails with PhNH₂ for the same reason [[21]].",
+   "v": 1,
+   "text": ""
+  }
+ ]
+}

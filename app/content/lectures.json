@@ -18,6 +18,26 @@
    "uncited": {}
   },
   {
+   "id": "ito-t3",
+   "module": "CM2031",
+   "title": "Aromatic compounds",
+   "lecturer": "Ito",
+   "order": 3,
+   "source": "CM2031_Topic3_Note_Answer.pdf",
+   "pages": 22,
+   "note": "Claude's outline of Dr Ito's Topic 3 slides (the answer version), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Reactions are drawn from the lexicon and molecules by RDKit, with curved-arrow mechanisms to step through. Lines marked Claude's are Claude's framing, not on the slides.",
+   "skip": {
+    "1": "title and contents"
+   },
+   "sections": [],
+   "url": "https://raw.githubusercontent.com/voidory/Y2S2/Sources/CM2031_Topic3_Note_Answer.pdf",
+   "view": "https://github.com/voidory/Y2S2/blob/Sources/CM2031_Topic3_Note_Answer.pdf",
+   "bytes": 7772101,
+   "uncited": {
+    "1": "title and contents"
+   }
+  },
+  {
    "id": "ito-t4",
    "module": "CM2031",
    "title": "Alkenes and epoxides",
