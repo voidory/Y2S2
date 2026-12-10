@@ -1,0 +1,14 @@
+{
+ "id": "ito-t25",
+ "module": "CM2031",
+ "title": "Alkyne chemistry",
+ "lecturer": "Ito",
+ "order": 2.5,
+ "source": "CM2031_Topic2.5_Note.pdf",
+ "pages": 20,
+ "note": "Claude's outline of Dr Ito's Topic 2.5 slides (no answer version exists), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Reactions are drawn from the lexicon and molecules by RDKit, with curved-arrow mechanisms to step through. Lines marked Claude's are Claude's framing, not on the slides.",
+ "skip": {
+  "1": "title and key focus"
+ },
+ "sections": []
+}

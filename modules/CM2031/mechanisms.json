@@ -6181,7 +6181,7 @@
  {
   "id": "dissolving-metal-alkyne-mech",
   "entry": "dissolving-metal-alkyne",
-  "source": "Ito Topic 2.5 p17 (but-2-yne with Li in NH3: + e⁻, H from NH3, + e⁻, H from NH3; the radical anion's two lobes sit trans) and Topic 5 answer p37 (Na/NH3, EtOH)",
+  "source": "Ito Topic 2.5 p16 (but-2-yne with Li in NH3: + e⁻, H from NH3, + e⁻, H from NH3; the radical anion's two lobes sit trans) and Topic 5 answer p37 (Na/NH3, EtOH)",
   "basis": "notes",
   "note": "Drawn on hex-3-yne, the lexicon example; the notes use but-2-yne. The protonation arrows (carbanion to H–NH2) are the notes' (T2.5 p17); the electron transfers are labelled '+ e⁻ from Li' there and drawn here as e⁻ with a fishhook. The trans geometry is not checked by the arrows: it is the reason given in the notes (the trans vinyl radical/anion avoids the cis clash).",
   "steps": [

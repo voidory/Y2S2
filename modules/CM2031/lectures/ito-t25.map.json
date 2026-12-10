@@ -1,0 +1,395 @@
+{
+ "lecture": "ito-t25",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Ito Topic 2.5 (alkynes): five ideas, RDKit-checked E/Z drawings, lexicon reactions with their mechanisms, prediction checks. Source is the notes without an answer version."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sp",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "The sp carbon: short strong bonds, and a C–H acidic enough to remove",
+   "text": "An alkyne carbon is sp: linear, with two π bonds. Its 50% s character holds electrons close, so the terminal C–H has pKa about 25, and NaNH₂ removes it [[2, 17, 18]].",
+   "v": 1
+  },
+  {
+   "id": "sp.str",
+   "parent": "sp",
+   "kind": "claim",
+   "title": "Structure and naming",
+   "text": "H–C≡C–H is linear (180°), C≡C 120 pm, C–H 106 pm; one σ and two π bonds. The C≡C bond is 965 kJ/mol against 728 for C=C and 376 for C–C; the sp C–H is 556 kJ/mol against 436 in methane [[2]]. Names take the suffix -yne, numbered so the triple bond's first carbon gets the smallest number: 6-methyloct-3-yne, (E)-4-methylnon-7-en-1-yne [[3]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "CCC#CCC(C)CC",
+      "cap": "6-methyloct-3-yne"
+     },
+     {
+      "s": "C#CCC(C)CC/C=C/C",
+      "cap": "(E)-4-methylnon-7-en-1-yne"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "sp.acid",
+   "parent": "sp",
+   "kind": "claim",
+   "title": "pKa 25: NaNH₂ deprotonates, water would not",
+   "text": "R–C≡C–H has pKa about 25; a strong base removes the terminal proton under anhydrous conditions, as Na⁺NH₂⁻ does (NH₃, pKa about 36) [[17]]. Why: acidity depends on how electronegative the carbon is, and sp > sp² > sp³ (50%, 33%, 25% s character; s electrons are closer to the nucleus). The ladder: CH₃CH₃ 50, CH₂=CH₂ 44, NH₃ 36, HC≡CH 25, H₂O 15.7, HF 3.2 [[18]]. Drawn below: pent-1-yne to its sodium acetylide.<x-scheme e=\"acetylide-formation\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "acetylide-formation",
+     "pka-ladder"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.base",
+   "parent": "sp.acid",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Which base?",
+   "q": "Which base can turn hex-1-yne essentially completely into its acetylide?",
+   "options": [
+    "NaNH₂: its conjugate acid NH₃ (pKa 36) is weaker than the alkyne (25)",
+    "NaOH: H₂O (15.7)",
+    "both",
+    "neither"
+   ],
+   "answer": 0,
+   "after": "An acid–base reaction lies toward the weaker acid. Hydroxide's conjugate acid, water, is stronger than the alkyne, so NaOH leaves the alkyne mostly untouched [[17, 18]]. Claude's question on the slide's ladder.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "add",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "HX and X₂ add across the triple bond, Markovnikov and anti",
+   "text": "A vinyl cation is poor, so the slides draw a bridged, protonium-like intermediate that the halide opens from the far side: H goes to the end that gives the better cation, and the two new groups end up trans [[5, 6, 7]].",
+   "v": 1
+  },
+  {
+   "id": "add.hcl",
+   "parent": "add",
+   "kind": "claim",
+   "title": "3-Hexyne + HCl: (Z)-3-chloro-3-hexene",
+   "text": "HCl on 3-hexyne gives (Z)-3-chloro-3-hexene, with the ethyl groups mostly trans [[5]]. Not through a free vinyl cation: a 2° vinylic cation is less stable than 3° and 2° alkyl cations, its empty p orbital sitting perpendicular to the alkyl group and the π orbital [[6]]. The slides offer a cyclic protonium ion, opened by Cl⁻ anti, and Markovnikov orientation for a terminal alkyne [[7]]. Drawn below: the alkene recall, propene with HBr, through the more stable cation.<x-scheme e=\"hx-addition\"></x-scheme>",
+   "fig": {
+    "mols": [
+     {
+      "s": "CCC#CCC",
+      "cap": "3-hexyne"
+     },
+     {
+      "s": "CC/C(Cl)=C/CC",
+      "cap": "(Z)-3-chloro-3-hexene (RDKit)"
+     }
+    ]
+   },
+   "learn": "hx-addition",
+   "drill": {
+    "lex": [
+     "hx-addition"
+    ],
+    "mech": "hx-addition"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "add.two",
+   "parent": "add",
+   "kind": "claim",
+   "title": "The second HCl goes to the same carbon",
+   "text": "Propyne with HCl gives 2-chloropropene (56%) and 2,2-dichloropropane (44%); 1,2-dichloropropane is not observed. In the second addition H⁺ goes where the cation lands next to Cl, whose lone pair stabilises it by resonance (3p–2p overlap). So HX addition is commonly not a practical way to make vinyl halides [[8]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "C=C(C)Cl",
+      "cap": "2-chloropropene, 56%"
+     },
+     {
+      "s": "CC(C)(Cl)Cl",
+      "cap": "2,2-dichloropropane, 44%"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "add.x2",
+   "parent": "add",
+   "kind": "claim",
+   "title": "X₂: anti for the first addition, then on to the tetrahalide",
+   "text": "X₂ addition shows anti stereochemistry for the first addition, and a second X₂ gives the tetrahalide. Propyne with Cl₂ gives (E)-1,2-dichloropropene (15–20%) and 1,1,2,2-tetrachloropropane (60–65%) [[9]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "C/C(Cl)=C\\Cl",
+      "cap": "(E)-1,2-dichloropropene (RDKit)"
+     },
+     {
+      "s": "CC(Cl)(Cl)C(Cl)Cl",
+      "cap": "1,1,2,2-tetrachloropropane"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "hyd",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Hydration makes an enol, and the enol becomes a ketone",
+   "text": "Both routes add H and OH across one π bond, giving an enol that tautomerises to the C=O: Hg(II) puts the OH on the more substituted carbon (a methyl ketone from a terminal alkyne); hydroboration–oxidation is the other route [[10, 11, 12]].",
+   "v": 1
+  },
+  {
+   "id": "hyd.hg",
+   "parent": "hyd",
+   "kind": "claim",
+   "title": "Cat. Hg(OAc)₂, H₃O⁺: terminal alkyne to methyl ketone",
+   "text": "Terminal alkynes with catalytic Hg(OAc)₂ (or HgSO₄) and H₃O⁺ give the enol, which tautomerises to the methyl ketone [[10]]. Hg(II) bridges the triple bond; water attacks the more substituted carbon (Markovnikov), loses H⁺, the C–Hg bond is protonated and Hg(OAc)₂ is regenerated, so a catalytic amount does [[11]]. Compare oxymercuration–NaBH₄ of alkenes, which needs a full equivalent and a reduction step [[10]]. Drawn below: hex-1-yne to hexan-2-one, the slide's own case.<x-scheme e=\"alkyne-hydration\"></x-scheme>",
+   "learn": "hg-hydration",
+   "drill": {
+    "lex": [
+     "alkyne-hydration",
+     "oxymercuration"
+    ],
+    "mech": "hg-hydration"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "hyd.bh3",
+   "parent": "hyd",
+   "kind": "claim",
+   "title": "BH₃ then H₂O₂/NaOH: an internal alkyne to the ketone",
+   "text": "3-Hexyne with BH₃ gives a vinylborane (B and H added to the same side); H₂O₂ in aqueous NaOH replaces B by OH, and the enol tautomerises to the ketone [[12]]. The recall: the same reagents on an alkene give the anti-Markovnikov alcohol [[12]]. Drawn below: 3-hexyne to hexan-3-one.<x-scheme e=\"alkyne-hydroboration\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "alkyne-hydroboration",
+     "hydroboration"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.hyd",
+   "parent": "hyd.bh3",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Hex-1-yne, Hg(II)",
+   "q": "Hex-1-yne with cat. Hg(OAc)₂ in H₃O⁺. What is isolated?",
+   "options": [
+    "hexan-2-one",
+    "hexanal",
+    "hex-1-en-2-ol",
+    "hexan-2-ol"
+   ],
+   "answer": 0,
+   "after": "OH goes to the more substituted carbon, and the enol does not survive: it tautomerises to the methyl ketone [[10, 11]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "red",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Reduction: the catalyst decides alkane, cis-alkene or trans-alkene",
+   "text": "H₂ on Pd/C goes all the way to the alkane; Lindlar's poisoned catalyst stops at the cis-alkene; Li or Na in liquid NH₃ gives the trans-alkene [[13, 14, 15]].",
+   "v": 1
+  },
+  {
+   "id": "red.full",
+   "parent": "red",
+   "kind": "claim",
+   "title": "H₂, Pd/C: all the way",
+   "text": "H₂ over Pd/C converts alkynes to alkanes. The first equivalent gives an alkene, exothermically, and the reaction proceeds on: ΔH°hydrog is −176 kJ/mol for HC≡CH to H₂C=CH₂ and −137 kJ/mol for H₂C=CH₂ to ethane [[13]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "red.cis",
+   "parent": "red",
+   "kind": "claim",
+   "title": "Lindlar: syn, so cis",
+   "text": "H₂ on palladium on CaCO₃ deactivated with Pb(OAc)₂ and quinoline (Lindlar catalyst) adds the two H syn, from the same side, giving the cis-alkene: 4-octyne to cis-4-octene, which H₂ on Pd/C would take on to octane [[14]]. Drawn below: 3-hexyne to (Z)-hex-3-ene.<x-scheme e=\"lindlar\"></x-scheme>",
+   "fig": {
+    "mols": [
+     {
+      "s": "CCCC#CCCC",
+      "cap": "4-octyne"
+     },
+     {
+      "s": "CCC/C=C\\CCC",
+      "cap": "cis-4-octene (RDKit: Z)"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "lindlar"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "red.trans",
+   "parent": "red",
+   "kind": "claim",
+   "title": "Li or Na in liquid NH₃: one electron at a time, so trans",
+   "text": "Ammonia is a liquid below −33 °C; Li and Na dissolve in it and act as reducing agents. Alkynes are reduced to trans-alkenes through a radical anion intermediate, by single electron transfer: 5-decyne to trans-5-decene (78%) [[15]]. Li gives an electron; the radical anion takes H from NH₃; the vinyl radical, with its lobe trans to the other group, takes a second electron, and the anion takes H from NH₃ [[16]]. Drawn below: 3-hexyne to (E)-hex-3-ene.<x-scheme e=\"dissolving-metal-alkyne\"></x-scheme>",
+   "fig": {
+    "mols": [
+     {
+      "s": "CCCCC#CCCCC",
+      "cap": "5-decyne"
+     },
+     {
+      "s": "CCCC/C=C/CCCC",
+      "cap": "trans-5-decene (RDKit: E)"
+     }
+    ]
+   },
+   "learn": "dissolving-metal-alkyne-mech",
+   "drill": {
+    "lex": [
+     "dissolving-metal-alkyne"
+    ],
+    "mech": "dissolving-metal-alkyne-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.red",
+   "parent": "red.trans",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Same alkyne, two reagents",
+   "q": "Pent-2-yne is reduced once with H₂/Lindlar and once with Na in liquid NH₃. What do you get?",
+   "options": [
+    "(Z)-pent-2-ene, then (E)-pent-2-ene",
+    "(E), then (Z)",
+    "pentane both times",
+    "the same alkene twice"
+   ],
+   "answer": 0,
+   "after": "Lindlar adds both H from one side [[14]]; the dissolving metal adds them one at a time, through intermediates that sit trans [[15, 16]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "make",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Making alkynes: eliminate twice, or alkylate an acetylide",
+   "text": "Double elimination of a dihalide gives the triple bond; an acetylide anion, being a nucleophile, makes a new C–C bond with a primary alkyl halide, but with 2° and 3° halides it acts as a base and eliminates [[4, 19, 20]].",
+   "v": 1
+  },
+  {
+   "id": "make.elim",
+   "parent": "make",
+   "kind": "claim",
+   "title": "Double elimination of a 1,2-dihalide",
+   "text": "A 1,2-dihaloalkane (vicinal dihalide), made by adding Br₂ or Cl₂ to an alkene, loses HX twice with KOH or NaOH, through a vinyl halide. Stilbene with Br₂ in CH₂Cl₂ gives 1,2-dibromo-1,2-diphenylethane, and 2 KOH in ethanol gives diphenylacetylene (85%). From a vinyl halide, 2 NaNH₂ then H₃O⁺: (Z)-3-chloro-2-buten-1-ol to 2-butyn-1-ol [[4]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "c1ccc(cc1)/C=C/c1ccccc1",
+      "cap": "stilbene"
+     },
+     {
+      "s": "c1ccc(cc1)C#Cc1ccccc1",
+      "cap": "diphenylacetylene, 85%"
+     },
+     {
+      "s": "C/C(Cl)=C/CO",
+      "cap": "(Z)-3-chloro-2-buten-1-ol (RDKit)"
+     },
+     {
+      "s": "CC#CCO",
+      "cap": "2-butyn-1-ol"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "make.alk",
+   "parent": "make",
+   "kind": "claim",
+   "title": "Acetylide + primary RCH₂Br or RCH₂I: a new C–C bond",
+   "text": "Acetylide ions react as nucleophiles as well as bases; with a primary alkyl halide they give a new C–C bond by SN2 (X = Br or I). Acetylene, NaNH₂ then RCH₂Br gives a terminal alkyne; a terminal alkyne gives an internal one; 1-hexyne with NaNH₂ in NH₃, then 1-bromobutane, gives 5-decyne (76%) [[19]]. Drawn below: propyne and 1-bromopropane to hex-2-yne.<x-scheme e=\"acetylide-alkylation\"></x-scheme>",
+   "learn": "acetylide-sn2",
+   "drill": {
+    "lex": [
+     "acetylide-alkylation",
+     "acetylide-formation"
+    ],
+    "mech": "acetylide-sn2"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "make.lim",
+   "parent": "make",
+   "kind": "claim",
+   "title": "Only primary halides: otherwise elimination",
+   "text": "The reaction is efficient with 1° alkyl bromides and iodides. With 2° and 3° alkyl halides the acetylide acts as a base and eliminates HX: bromocyclohexane with CH₃C≡C⁻Na⁺ gives cyclohexene, propyne and NaBr, not the cyclohexyl alkyne [[20]].",
+   "drill": {
+    "lex": [
+     "acetylide-alkylation"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.plan",
+   "parent": "make.lim",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Plan trans-5-decene from 1-hexyne",
+   "q": "Starting from 1-hexyne, which sequence gives trans-5-decene?",
+   "options": [
+    "NaNH₂; 1-bromobutane; then Li in liquid NH₃",
+    "NaNH₂; 2-bromobutane; then Li in liquid NH₃",
+    "NaNH₂; 1-bromobutane; then H₂/Lindlar",
+    "H₂/Lindlar; then NaNH₂; 1-bromobutane"
+   ],
+   "answer": 0,
+   "after": "Build the carbon skeleton on the acetylide with a primary halide [[19, 20]], then set the geometry last: dissolving metal for trans [[15]]. The slides make 5-decyne and trans-5-decene separately; the sequence is Claude's.",
+   "v": 1,
+   "text": ""
+  }
+ ]
+}
