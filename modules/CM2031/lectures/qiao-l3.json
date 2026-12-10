@@ -1,0 +1,24 @@
+{
+ "id": "qiao-l3",
+ "module": "CM2031",
+ "title": "Carbonyls as electrophiles; introduction to enols and enolates",
+ "lecturer": "Qiao",
+ "order": 9,
+ "source": "Qiao Yuan Materials/Lecture 3-Complete notes.pdf",
+ "pages": 39,
+ "note": "Claude's outline of Dr Qiao's Lecture 3 slides (the complete notes), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Reactions are drawn from the lexicon and molecules by RDKit, with curved-arrow mechanisms to step through. Lines marked Claude's are Claude's framing, not on the slides. CA2 covers Lectures 1–6.",
+ "skip": {
+  "1": "reminder of Lecture 2",
+  "2": "reminder of Lecture 2",
+  "3": "title",
+  "4": "course outline",
+  "5": "lecture overview",
+  "6": "lecture goals",
+  "22": "break",
+  "36": "the end",
+  "37": "extra reading (textbook excerpt)",
+  "38": "extra reading (textbook excerpt)",
+  "39": "extra reading (textbook excerpt)"
+ },
+ "sections": []
+}

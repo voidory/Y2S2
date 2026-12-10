@@ -1,0 +1,399 @@
+{
+ "lecture": "qiao-l3",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Qiao Lecture 3: the carbonyl's two roles, H/C/O nucleophiles and Baeyer–Villiger, the four N-nucleophile products and their uses (reductive amination, Wolff–Kishner, Beckmann), keto–enol tautomerism, halogenation in acid against base."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "two",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "The carbonyl has two personalities: electrophile at C, nucleophile at the α-carbon",
+   "text": "The keto form is a C-electrophile: H, O, N and C nucleophiles add to the C=O. Its enol and enolate are C-nucleophiles: through the α-carbon they react with halogens, alkyl halides and, in later lectures, carbonyls (aldol, Claisen, Dieckmann, Henry, Michael, Robinson) [[7, 23]]. Part I of this lecture is the first personality, Part II the second [[35]].",
+   "v": 1
+  },
+  {
+   "id": "hco",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "H, C and O nucleophiles: a review, plus Baeyer–Villiger",
+   "text": "Hydride and carbanion additions were covered in Topics 5 and 7 [[8]]. Oxygen nucleophiles add water (the hydrate) or alcohols (the acetal); a peracid adds and then a group migrates (Baeyer–Villiger) [[9, 11]].",
+   "v": 1
+  },
+  {
+   "id": "hco.hc",
+   "parent": "hco",
+   "kind": "claim",
+   "title": "Hydride and Grignard: addition, then H₃O⁺",
+   "text": "LiAlH₄ delivers H⁻ to acetone; the aluminate collects four alkoxides, and H₃O⁺ gives propan-2-ol. RMgBr adds R⁻ in the same way, giving the tertiary alcohol after H₃O⁺ [[8]].",
+   "drill": {
+    "lex": [
+     "grignard-carbonyl"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "hco.o",
+   "parent": "hco",
+   "kind": "claim",
+   "title": "Water and alcohols: hydrate by acid or base, acetal by acid only",
+   "text": "Water adds to give the geminal diol, catalysed by acid or base. Two alcohols with catalytic H⁺ give the acetal and water, catalysed by acid only [[9]]: hemiacetal formation works with either, but the second step needs an OH made into a good leaving group, which only acid does. Excess alcohol and removal of water drive it forward; excess water reverses it [[10]]. Drawn below: butanone and ethylene glycol.<x-scheme e=\"acetal\"></x-scheme>",
+   "learn": "acetal-mech",
+   "drill": {
+    "lex": [
+     "acetal",
+     "acetal-hydrolysis"
+    ],
+    "mech": "acetal-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "hco.bv",
+   "parent": "hco",
+   "kind": "claim",
+   "title": "Baeyer–Villiger: the peracid adds, an alkyl group migrates",
+   "text": "Ketone + R″CO₃H gives the ester and R″CO₂H. Protonation and deprotonation, nucleophilic addition of the peracid, then 1,2-alkyl migration as the carboxylate leaves. Cyclopentanone with mCPBA gives the six-membered lactone: ring expanded [[11]]. Which group migrates is in Ito Topic 6. Drawn below: butanone to ethyl acetate.<x-scheme e=\"baeyer-villiger\"></x-scheme>",
+   "learn": "baeyer-villiger-mech",
+   "drill": {
+    "lex": [
+     "baeyer-villiger"
+    ],
+    "mech": "baeyer-villiger-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "n",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "N nucleophiles: four products, each with a use",
+   "text": "A primary amine gives an imine, a secondary amine an enamine, hydrazine a hydrazone, hydroxylamine an oxime [[12]]. Each leads somewhere: imine to amine (reductive amination), enamine to α-substitution, hydrazone to the alkane (Wolff–Kishner), oxime to the amide (Beckmann) [[14, 15, 17]].",
+   "v": 1
+  },
+  {
+   "id": "n.four",
+   "parent": "n",
+   "kind": "claim",
+   "title": "Imine, enamine, hydrazone, oxime",
+   "text": "H₂NR″ gives the imine R₂C=NR″; HNR″₂ gives the enamine, whose C=C sits where the α-H was because the iminium has no N–H to lose; H₂NNH₂ gives the hydrazone; H₂NOH the oxime [[12]]. Home practice: draw the mechanism of acetone condensing (−H₂O) with ethylamine, diethylamine, hydrazine and hydroxylamine [[13]]. Drawn below: butanone and methylamine.<x-scheme e=\"imine\"></x-scheme>",
+   "fig": {
+    "mols": [
+     {
+      "s": "CCN=C(C)C",
+      "cap": "with ethylamine: imine"
+     },
+     {
+      "s": "C=C(C)N(CC)CC",
+      "cap": "with diethylamine: enamine"
+     },
+     {
+      "s": "CC(C)=NN",
+      "cap": "with hydrazine: hydrazone"
+     },
+     {
+      "s": "CC(C)=NO",
+      "cap": "with hydroxylamine: oxime"
+     }
+    ]
+   },
+   "learn": "imine-mech",
+   "drill": {
+    "lex": [
+     "imine",
+     "enamine"
+    ],
+    "mech": "imine-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "n.ra",
+   "parent": "n",
+   "kind": "claim",
+   "title": "Reductive amination and the enamine as an enolate equivalent",
+   "text": "t-Butyl glycinate with PhCHO (−H₂O) gives the imine; NaBH₄ reduces it to the unsymmetrical secondary amine [[14]]. The pyrrolidine enamine of cyclohexanone attacks methyl bromoacetate at its α-carbon; H₂O then hydrolyses the iminium back to the ketone, now alkylated, and returns pyrrolidine (Stork) [[14]]. The enamine is taken further in Lecture 7. Drawn below: an amino ketone closing to a ring amine.<x-scheme e=\"reductive-amination\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "reductive-amination",
+     "enamine",
+     "stork-enamine"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "n.dnp",
+   "parent": "n",
+   "kind": "note",
+   "title": "2,4-DNPH: a test for carbonyls",
+   "text": "Cyclohexanone with 2,4-dinitrophenylhydrazine gives the hydrazone as a yellow-orange-red precipitate, which detects carbonyl compounds [[15]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "n.wk",
+   "parent": "n",
+   "kind": "claim",
+   "title": "Wolff–Kishner: C=O to CH₂ through the hydrazone",
+   "text": "Propiophenone with H₂NNH₂ gives the hydrazone; KOH and heat remove the carbonyl group entirely, giving propylbenzene [[15]]. Mechanism: HO⁻ removes an N–H; the anion is protonated at carbon (resonance puts the charge there); HO⁻ removes the second N–H; N₂ leaves, and the carbanion takes H from water [[16]]. Drawn below: propiophenone to propylbenzene.<x-scheme e=\"wolff-kishner\"></x-scheme>",
+   "learn": "wolff-kishner-mech",
+   "drill": {
+    "lex": [
+     "wolff-kishner"
+    ],
+    "mech": "wolff-kishner-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.wk",
+   "parent": "n.wk",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Quiz: cyclopentanone, N₂H₄, then KOH/Δ",
+   "q": "Cyclopentanone is treated with 1) NH₂NH₂, 2) KOH, heat. What forms?",
+   "options": [
+    "cyclopentane",
+    "cyclopentylamine",
+    "cyclopentanol",
+    "a lactone"
+   ],
+   "answer": 0,
+   "after": "The slide marks cyclopentane [[19]]: Wolff–Kishner replaces C=O with CH₂ [[15]]. The lactones are what a peracid would give [[11]].",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "n.bk",
+   "parent": "n",
+   "kind": "claim",
+   "title": "Beckmann: oxime to amide by 1,2-alkyl migration",
+   "text": "Cyclohexanone, H₂NOH, then H₂SO₄ gives caprolactam: ring expanded. Mechanism: O-protonation; 1,2-alkyl migration from C to N as water leaves; resonance to the nitrilium ion; water adds; H⁺ transfer; deprotonation to the amide [[17]]. Benzophenone oxime with aqueous H₂SO₄ gives benzanilide, PhCONHPh [[21]]. Drawn below: acetophenone to acetanilide.<x-scheme e=\"beckmann\"></x-scheme>",
+   "fig": {
+    "mols": [
+     {
+      "s": "O=C1CCCCC1",
+      "cap": "cyclohexanone"
+     },
+     {
+      "s": "ON=C1CCCCC1",
+      "cap": "its oxime"
+     },
+     {
+      "s": "O=C1CCCCCN1",
+      "cap": "caprolactam"
+     }
+    ]
+   },
+   "learn": "beckmann-mech",
+   "drill": {
+    "lex": [
+     "beckmann"
+    ],
+    "mech": "beckmann-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "n.12",
+   "parent": "n.bk",
+   "kind": "note",
+   "basis": "notes",
+   "title": "Baeyer–Villiger and Beckmann share one step",
+   "text": "Both include a 1,2-alkyl migration: an atom A next to an atom B that carries a leaving group; the group R on A moves to B keeping its two electrons, as R⁻, while L leaves. A is sterically hindered and electron rich, B less hindered and electron poor [[18]]. In Baeyer–Villiger B is O and the carboxylate leaves; in Beckmann B is N and water leaves [[18]].",
+   "v": 1
+  },
+  {
+   "id": "chk.bk",
+   "parent": "n.bk",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Quiz: which lactam?",
+   "q": "2-(p-Tolyl)cyclohexanone is treated with 1) NH₂OH, 2) H₂SO₄. Which product does the slide mark?",
+   "options": [
+    "the seven-membered lactam with N next to the aryl-bearing carbon",
+    "the seven-membered lactam with N next to the ring CH₂",
+    "a six-membered lactam with N-aryl",
+    "the oxime only"
+   ],
+   "answer": 0,
+   "after": "The slide marks III, 7-(p-tolyl)azepan-2-one [[20]]: the ring is expanded [[17]] and the carbon that migrates to N is the more substituted one, the CH bearing the aryl. Claude's reading of why: the oxime OH sits anti to the bulkier side, and the group anti to the leaving water is the one that migrates (not stated on the slides).",
+   "fig": {
+    "mols": [
+     {
+      "s": "Cc1ccc(C2CCCCC2=O)cc1",
+      "cap": "the ketone"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "en",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Keto–enol tautomerism: the α-H moves to O",
+   "text": "Tautomers are constitutional isomers that readily interconvert, commonly by moving a proton. The polar C=O is a powerful electron-withdrawing group and makes the α-H acidic [[24]]. The keto form usually wins by far, and acid or base speeds up the exchange [[26, 27]].",
+   "v": 1
+  },
+  {
+   "id": "en.taut",
+   "parent": "en",
+   "kind": "claim",
+   "title": "Other tautomer pairs",
+   "text": "Keto/enol, nitroso/oxime, and amide (lactam)/imidic acid (lactim) [[25]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC(C)N=O",
+      "cap": "nitroso"
+     },
+     {
+      "s": "CC(C)=NO",
+      "cap": "oxime"
+     },
+     {
+      "s": "O=C1CCCCCN1",
+      "cap": "lactam"
+     },
+     {
+      "s": "OC1=NCCCCC1",
+      "cap": "lactim"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "en.k",
+   "parent": "en",
+   "kind": "claim",
+   "title": "How much enol: usually almost none",
+   "text": "Acetaldehyde keto : enol about 10⁷ : 1; acetone 10⁹ : 1. Acetylacetone is the exception, 1 : 6, because its enol is conjugated and held by an internal O–H···O hydrogen bond. Cyclohexa-2,4-dienone and phenol: 1 : 10ˣ, all phenol, which is aromatic [[26]]. (The reasons for the two exceptions are Claude's reading of the drawn structures.)",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC(=O)CC(C)=O",
+      "cap": "acetylacetone, keto"
+     },
+     {
+      "s": "CC(=O)/C=C(/C)O",
+      "cap": "its (Z) enol, OH and C=O cis (RDKit): favoured 6 : 1"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "en.cat",
+   "parent": "en",
+   "kind": "claim",
+   "title": "Acid- and base-catalysed enolisation",
+   "text": "Acid (HX): protonate the C=O oxygen, then X⁻ removes the α-H. Base (MB): B⁻ removes the α-H to the enolate, which is protonated on O. Enolisation in neutral media is relatively slow; it is catalysed by acids or bases [[27]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.en",
+   "parent": "en.cat",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Quiz: which is not an enol or enolate?",
+   "q": "Which contains no enol or enolate: (I) the enolate of methyl acetoacetate, (II) ascorbic acid, (III) 3-hydroxycyclohex-2-enone, (IV) cinnamyl alcohol?",
+   "options": [
+    "IV, cinnamyl alcohol",
+    "I",
+    "II",
+    "III"
+   ],
+   "answer": 0,
+   "after": "The slide marks IV [[28]]: its OH is on an sp³ CH₂ next to the C=C (an allylic alcohol), not on the alkene carbon. In II and III the OH sits on a C=C carbon.",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "hal",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Halogenation: acid stops at one, base goes all the way",
+   "text": "An enol reacts with E⁺ under acid, an enolate under base [[29]]. Acetophenone with Br₂ in CH₃CO₂H gives PhCOCH₂Br and HBr; with Br₂ in 4 NaOH it gives sodium benzoate and bromoform: not the same product [[30, 34]]. Acid conditions are best for halogenation [[34]].",
+   "v": 1
+  },
+  {
+   "id": "hal.acid",
+   "parent": "hal",
+   "kind": "claim",
+   "title": "In acid: through the enol, one bromine",
+   "text": "The enol attacks Br₂; the oxocarbenium loses H⁺ to the α-bromoketone and HBr. The rate is the same for Cl, Br and I, so enol formation is the rate-determining step [[31]]. Drawn below: butanone, Br₂, AcOH.<x-scheme e=\"alpha-halogenation-acid\"></x-scheme>",
+   "learn": "alpha-bromination",
+   "drill": {
+    "lex": [
+     "alpha-halogenation-acid"
+    ],
+    "mech": "alpha-bromination"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "hal.base",
+   "parent": "hal",
+   "kind": "claim",
+   "title": "In base: three bromines, then C–C cleavage (haloform)",
+   "text": "PhCOCH₃ + 3 Br₂ + 4 NaOH gives PhCO₂Na, HCBr₃, 3 NaBr and H₂O. HO⁻ removes the α-H; the enolate attacks Br₂; it does not stop at monobromination [[32]] because each Br makes the remaining H more acidic (Claude's reason, the slides' extra reading agrees [[34]]). After three, HO⁻ adds to the C=O and ⁻CBr₃ leaves (HCBr₃ pKa 13.7), taking a proton to give bromoform [[33]]. Drawn below: acetone to acetate and bromoform.<x-scheme e=\"haloform\"></x-scheme>",
+   "learn": "haloform-mech",
+   "drill": {
+    "lex": [
+     "haloform"
+    ],
+    "mech": "haloform-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.hal",
+   "parent": "hal.base",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Acid or base?",
+   "q": "You want 1-bromo-3,3-dimethylbutan-2-one from pinacolone, (CH₃)₃CCOCH₃. Which conditions?",
+   "options": [
+    "Br₂ in acetic acid",
+    "Br₂ with excess NaOH",
+    "either: they give the same product",
+    "NaOH then H₂O"
+   ],
+   "answer": 0,
+   "after": "Acid stops at one bromine [[31, 34]]; base runs on to the haloform cleavage, giving pivalate and bromoform [[32, 33]]. Claude's substrate.",
+   "v": 1,
+   "text": ""
+  }
+ ]
+}

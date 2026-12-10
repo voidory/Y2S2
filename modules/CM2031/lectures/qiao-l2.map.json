@@ -340,14 +340,6 @@
    ],
    "answer": 0,
    "after": "The slide circles the alkynol (c) [[24]]: EtMgBr only deprotonates propyne (pKa 24 against ethane's 50) [[23]], and the alkynyl Grignard opens the epoxide at the less hindered CH₂ [[26]].",
-   "fig": {
-    "mols": [
-     {
-      "s": "CC#CCC(C)O",
-      "cap": "hex-4-yn-2-ol"
-     }
-    ]
-   },
    "v": 1,
    "basis": "notes",
    "text": ""
