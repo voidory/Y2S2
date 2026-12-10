@@ -1,0 +1,19 @@
+{
+ "id": "qiao-l6",
+ "module": "CM2031",
+ "title": "Michael reactions and the Robinson annulation",
+ "lecturer": "Qiao",
+ "order": 12,
+ "source": "Qiao Yuan Materials/Lecture 6-with completed notes.pdf",
+ "pages": 16,
+ "note": "Claude's outline of Dr Qiao's Lecture 6 slides (with completed notes), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Reactions are drawn from the lexicon and molecules by RDKit, with curved-arrow mechanisms to step through. Lines marked Claude's are Claude's framing, not on the slides. CA2 covers Lectures 1–6.",
+ "skip": {
+  "1": "title",
+  "2": "course outline",
+  "3": "lecture overview",
+  "4": "lecture goals",
+  "15": "recap",
+  "16": "the end"
+ },
+ "sections": []
+}

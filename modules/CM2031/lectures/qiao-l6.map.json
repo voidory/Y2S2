@@ -1,0 +1,176 @@
+{
+ "lecture": "qiao-l6",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Qiao Lecture 6: Michael addition recap, nitro compounds as donors with a guanidine base, the Robinson annulation and its regiochemistry on 2-methylcyclohexanone."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "mr",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Michael addition again: deprotonate, add 1,4, protonate",
+   "text": "Recap from Lecture 5: B⁻ at C2 gives 1,2-addition, B⁻ at C4 gives the enolate that tautomerises to the saturated carbonyl [[5]]; a stabilised carbanion doing the 1,4-addition is the Michael reaction, in three steps: deprotonation, 1,4-addition, protonation [[6]].",
+   "v": 1
+  },
+  {
+   "id": "mr.mech",
+   "parent": "mr",
+   "kind": "claim",
+   "title": "The three steps on ethyl acetoacetate and MVK",
+   "text": "EtO⁻ removes the H between the two C=O; the carbanion adds to the CH₂ end of methyl vinyl ketone, pushing the electrons to O; EtOH protonates the enolate and EtO⁻ is regenerated [[6]]. Donors and acceptors as in Lecture 5 [[8]]. Drawn below: malonate and cyclohexenone.<x-scheme e=\"michael\"></x-scheme>",
+   "learn": "michael",
+   "drill": {
+    "lex": [
+     "michael"
+    ],
+    "mech": "michael"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mr.no2",
+   "parent": "mr",
+   "kind": "claim",
+   "title": "Nitro compounds as donors: a weak base is enough",
+   "text": "Nitrocyclohexane with MVK and tetramethylguanidine (Me₂N)₂C=NH as the base gives 4-(1-nitrocyclohexyl)butan-2-one. The C–H next to NO₂ has pKa 10 and the guanidinium 13, so the neutral amidine base removes it; the nitronate adds 1,4; the guanidinium protonates the enolate [[7]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "[O-][N+](=O)C1CCCCC1",
+      "cap": "nitrocyclohexane, pKa 10"
+     },
+     {
+      "s": "CN(C)C(=N)N(C)C",
+      "cap": "tetramethylguanidine (conj. acid 13)"
+     },
+     {
+      "s": "CC(=O)CCC1([N+](=O)[O-])CCCCC1",
+      "cap": "the Michael adduct"
+     }
+    ]
+   },
+   "learn": "nitro-michael",
+   "drill": {
+    "lex": [
+     "michael",
+     "hetero-michael"
+    ],
+    "mech": "nitro-michael"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.q1",
+   "parent": "mr",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Lecture 6 Q1: cyclohexenone and malonate",
+   "q": "Cyclohexenone and diethyl malonate with NaOEt in EtOH. What forms?",
+   "options": [
+    "diethyl 2-(3-oxocyclohexyl)malonate (1,4-addition)",
+    "the 1,2-adduct, a tertiary allylic alcohol",
+    "the Knoevenagel alkylidene malonate",
+    "an allylic alcohol after 1,4-addition"
+   ],
+   "answer": 0,
+   "after": "The slide circles III [[9]]: the stabilised malonate anion adds 1,4, and the enol tautomerises back to the ketone [[5, 6]].",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "rb",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Robinson annulation: Michael addition, then an intramolecular aldol condensation",
+   "text": "A ketone enolate adds 1,4 to methyl vinyl ketone; the new 1,5-diketone then closes a six-membered ring by aldol condensation, giving a fused cyclohexenone. Annulation (Latin) means ring formation [[10, 11]].",
+   "v": 1
+  },
+  {
+   "id": "rb.mech",
+   "parent": "rb",
+   "kind": "claim",
+   "title": "Cyclohexanone + MVK, NaOEt in EtOH: the octalone",
+   "text": "1) Michael part: EtO⁻ removes an α-H of cyclohexanone; the enolate adds 1,4 to MVK [[10]]. 2) The enolates equilibrate: the one at MVK's own methyl is the one that can attack the ring C=O and close a six-membered ring; the alternative closure gives a four-membered ring, too strained [[10]]. 3) Aldol condensation: addition to the ring C=O, protonation, then β-elimination (E1cB) of HO⁻ to the conjugated enone [[11]]. Robinson disconnection: cut the enone C=C and the ring C–C bond β to it, back to the ketone and MVK [[11]]. Drawn below: cyclohexanone and MVK.<x-scheme e=\"robinson\"></x-scheme>",
+   "learn": "robinson",
+   "drill": {
+    "lex": [
+     "robinson",
+     "michael",
+     "intramolecular-aldol"
+    ],
+    "mech": "robinson"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "rb.thermo",
+   "parent": "rb",
+   "kind": "claim",
+   "title": "2-Methylcyclohexanone: through the thermodynamic enolate",
+   "text": "With NaOEt in EtOH, 2-methylcyclohexanone reacts through the more substituted (thermodynamic) enolate, so MVK adds at the carbon bearing the methyl, and the product has an angular methyl at the ring junction: 4a-methyl-4,4a,5,6,7,8-hexahydronaphthalen-2(3H)-one [[12, 13]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC1CCCCC1=O",
+      "cap": "2-methylcyclohexanone"
+     },
+     {
+      "s": "C=CC(C)=O",
+      "cap": "MVK"
+     },
+     {
+      "s": "CC12CCCCC1=CC(=O)CC2",
+      "cap": "the angular-methyl enone"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "robinson",
+     "thermodynamic-enolate"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.q2",
+   "parent": "rb.thermo",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Lecture 6 Q2: where does the methyl end up?",
+   "q": "2-Methylcyclohexanone and methyl vinyl ketone with NaOEt in EtOH. Which product?",
+   "options": [
+    "the bicyclic enone with the methyl at the ring junction",
+    "the β-hydroxy ketone, not dehydrated",
+    "the bicyclic enone with the methyl next to the CH on the far side",
+    "a cyclobutane"
+   ],
+   "answer": 0,
+   "after": "The slide circles I [[12]]: the thermodynamic enolate forms under NaOEt/EtOH, so the new bond and the methyl share a carbon [[13]]; the four-membered ring is too strained [[10]].",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "rb.steroid",
+   "parent": "rb",
+   "kind": "note",
+   "title": "Why it matters: fused rings",
+   "text": "The Robinson annulation makes fused polycyclic structures in high yield, such as the steroid ring system of cholesterol [[14]].",
+   "v": 1,
+   "basis": "notes"
+  }
+ ]
+}
