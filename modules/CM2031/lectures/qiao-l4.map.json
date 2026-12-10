@@ -330,7 +330,7 @@
    "kind": "idea",
    "basis": "claude",
    "title": "O- or C-alkylation: hard and soft ends of the enolate",
-   "text": "The enolate oxygen is the harder base, the carbon the softer one. Hard loves hard, soft loves soft; the Cδ⁺ of an alkyl halide is soft, which is why C-alkylation is major. Three things move the balance: the leaving group, the solvent and the metal cation [[27, 28, 29]].",
+   "text": "The enolate oxygen is the harder base, the carbon the softer one. Hard loves hard, soft loves soft; the Cδ⁺ of an alkyl halide is soft, which is why C-alkylation is major. Three things move the balance: the leaving group, the solvent and the metal cation [[27, 28, 29]]. These three slides sit after the lecture's end, and Lecture 5 repeats them marked extra reading, so they likely weigh less in the CA (Claude's inference).",
    "v": 1
   },
   {

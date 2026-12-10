@@ -1,0 +1,441 @@
+{
+ "lecture": "qiao-l5",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Qiao Lecture 5: warm-up quizzes on enolate choice, aldol (self, intramolecular, crossed, LDA), Claisen and Dieckmann, Henry and Mannich, conjugate addition and the Michael reaction. Noted: nucleophilic epoxidation is in the lecture itself (slide 30), not only extra reading; the lexicon entry was corrected."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "wu",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Warm-up: one ketone, three conditions, three products",
+   "text": "The lecture opens with three quizzes that sum up Lectures 3–4 and point to this one: the base and temperature decide which enolate forms, and an aldehyde reacts with its own enolate before any alkyl halide can [[1, 2, 3]].",
+   "v": 1
+  },
+  {
+   "id": "chk.q1",
+   "parent": "wu",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Quiz 1: heptan-2-one, LDA at −78 °C, then BnBr",
+   "q": "Heptan-2-one is treated with 1) LDA, THF, −78 °C, 2) BnBr. Major product?",
+   "options": [
+    "1-phenyloctan-3-one (benzyl on the CH₃ side)",
+    "3-benzylheptan-2-one (benzyl on the CH₂ side)",
+    "1,3-diphenylacetone",
+    "an aldol condensation product"
+   ],
+   "answer": 0,
+   "after": "The slide circles B, 1-phenyloctan-3-one [[1]]: LDA cold gives the kinetic, less substituted enolate (Lecture 4).",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "chk.q2",
+   "parent": "wu",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Quiz 2: the same ketone, NaOEt with heat",
+   "q": "Heptan-2-one is treated with 1) NaOEt, EtOH, Δ, 2) BnBr. Major product?",
+   "options": [
+    "3-benzylheptan-2-one (benzyl on the CH₂ side)",
+    "1-phenyloctan-3-one (benzyl on the CH₃ side)",
+    "1,3-diphenylacetone",
+    "2-butyloct-2-enal"
+   ],
+   "answer": 0,
+   "after": "The slide circles A, 3-benzylheptan-2-one [[2]]: equilibrating conditions give the more substituted, thermodynamic enolate (Lecture 4).",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "chk.q3",
+   "parent": "wu",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Quiz 3: hexanal under the same conditions",
+   "q": "Hexanal is treated with 1) NaOEt, EtOH; NaOH, Δ, 2) BnBr. Major product?",
+   "options": [
+    "2-butyloct-2-enal, the aldol condensation product",
+    "2-benzylhexanal",
+    "1-phenylheptan-2-ol",
+    "an alcohol from BnBr"
+   ],
+   "answer": 0,
+   "after": "The slide circles E [[3]]: an aldehyde is attacked by its own enolate (self-aldol), and heat dehydrates the aldol, before BnBr matters [[11, 12]].",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "al",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Aldol: an enolate adds to a carbonyl; heat removes water",
+   "text": "The enolate of one carbonyl compound is the nucleophile, a second carbonyl compound the C⁺ electrophile. The product is a β-hydroxy carbonyl compound (the aldol); with NaOH and heat it loses water to the α,β-unsaturated carbonyl compound (aldol condensation) [[10, 11, 12]].",
+   "v": 1
+  },
+  {
+   "id": "al.add",
+   "parent": "al",
+   "kind": "claim",
+   "title": "Aldol addition and condensation",
+   "text": "2 CH₃CHO with NaOEt in EtOH gives 3-hydroxybutanal (self-aldol). Mechanism: EtO⁻ removes the α-H; the enolate attacks the second aldehyde; the alkoxide takes H from EtOH [[11]]. NaOH then removes the α-H again and the enolate pushes out HO⁻, giving but-2-enal [[12]]. Drawn below: two acetaldehydes to but-2-enal.<x-scheme e=\"aldol\"></x-scheme>",
+   "learn": "aldol",
+   "drill": {
+    "lex": [
+     "aldol"
+    ],
+    "mech": "aldol"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "al.intra",
+   "parent": "al",
+   "kind": "claim",
+   "title": "Intramolecular aldol: a way to cyclic ketones",
+   "text": "Hexane-2,5-dione with NaOH in CH₃OH and heat gives 3-methylcyclopent-2-enone: the enolate of one ketone attacks the other, closing a five-membered ring, and the aldol dehydrates. The slide asks for the mechanism, set as a Tutorial 5 question [[13]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC(=O)CCC(C)=O",
+      "cap": "hexane-2,5-dione"
+     },
+     {
+      "s": "CC1=CC(=O)CC1",
+      "cap": "3-methylcyclopent-2-enone"
+     }
+    ]
+   },
+   "learn": "intramolecular-aldol-mech",
+   "drill": {
+    "lex": [
+     "intramolecular-aldol"
+    ],
+    "mech": "intramolecular-aldol-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "al.cross",
+   "parent": "al",
+   "kind": "claim",
+   "title": "Crossed aldol: one partner must be non-enolisable, or use LDA",
+   "text": "Acetone (enolisable) with 2 benzaldehyde (non-enolisable) and NaOH gives dibenzylideneacetone [[14]]. Malonate as the nucleophile with PhCHO and NaOEt gives the benzylidene malonate (Knoevenagel) [[15]]. If both carbonyl compounds are enolisable, as cyclohexanone and acetaldehyde with NaOEt and NaOH, you get mixtures [[16]]. The fix: form one enolate quantitatively with LDA in THF at −78 °C, then add the second carbonyl: cyclohexanone, LDA, then MeCHO gives 2-(1-hydroxyethyl)cyclohexanone after work-up [[17]]. Drawn below: benzaldehyde and acetone.<x-scheme e=\"crossed-aldol\"></x-scheme> Drawn below: benzaldehyde and malonate.<x-scheme e=\"knoevenagel\"></x-scheme>",
+   "learn": "lda-cross-aldol",
+   "drill": {
+    "lex": [
+     "crossed-aldol",
+     "knoevenagel"
+    ],
+    "mech": "lda-cross-aldol"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.mix",
+   "parent": "al.cross",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Quiz: cyclohexanone and acetaldehyde, NaOEt",
+   "q": "Cyclohexanone and acetaldehyde with NaOEt, EtOH, then NaOH and heat. What forms?",
+   "options": [
+    "a mixture",
+    "2-ethylidenecyclohexanone only",
+    "cyclohexylideneacetaldehyde only",
+    "but-2-enal only"
+   ],
+   "answer": 0,
+   "after": "The slide circles mixtures [[16]]: both partners are enolisable, so each enolate can attack either carbonyl. LDA first, then the second partner, makes it selective [[17]].",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "al.ginger",
+   "parent": "al.cross",
+   "kind": "note",
+   "title": "Older ginger is more pungent",
+   "text": "Gingerol, a β-hydroxy ketone, loses water on drying to shogaol, the conjugated enone, which is more pungent [[17]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "al.retro",
+   "parent": "al",
+   "kind": "example",
+   "title": "Self-practice: aldol retrosynthesis",
+   "text": "Cut an enone at the C=C or a β-hydroxy ketone at the Cα–Cβ bond; the carbonyl half becomes the enolate and the other half the aldehyde or ketone. The slide's answers use LDA (THF, −80 °C) on one partner, then the other, then H₃O⁺ (with heating for the enones): pinacolone with cyclopentanecarbaldehyde gives the enone; pentan-3-one with isobutyraldehyde gives the β-hydroxy ketone; cyclopentanone with formaldehyde gives 2-methylenecyclopentanone; 2-methylcyclopentanone with β-tetralone gives the tetralinylidene ketone [[18, 19]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC(C)(C)C(=O)/C=C/C1CCCC1",
+      "cap": "the enone"
+     },
+     {
+      "s": "CCC(=O)C(C)C(O)C(C)C",
+      "cap": "the β-hydroxy ketone"
+     },
+     {
+      "s": "C=C1CCCC1=O",
+      "cap": "2-methylenecyclopentanone"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "crossed-aldol",
+     "aldol"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "cl",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Claisen: an ester enolate attacks a second ester, and EtO⁻ leaves",
+   "text": "Put an ester in place of the aldehyde and the tetrahedral intermediate expels the alkoxide instead of being protonated, giving a β-keto ester. Its doubly activated C–H is removed at once; that stabilised carbanion is inert, and acid work-up gives the product [[20]].",
+   "v": 1
+  },
+  {
+   "id": "cl.mech",
+   "parent": "cl",
+   "kind": "claim",
+   "title": "The Claisen condensation of ethyl acetate",
+   "text": "2 CH₃CO₂Et with NaOEt in EtOH gives ethyl acetoacetate. EtO⁻ removes the α-H; the enolate attacks the second ester; the alkoxide re-forms C=O and EtO⁻ leaves; EtO⁻ removes the H between the two carbonyls (a stabilised carbanion, inert, no further reaction); H₃O⁺ work-up gives the β-keto ester [[20]]. Drawn below: two ethyl acetates.<x-scheme e=\"claisen\"></x-scheme>",
+   "learn": "claisen",
+   "drill": {
+    "lex": [
+     "claisen"
+    ],
+    "mech": "claisen"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "cl.dk",
+   "parent": "cl",
+   "kind": "claim",
+   "title": "Dieckmann: the intramolecular Claisen",
+   "text": "Diethyl heptanedioate (a 1,7-diester) with NaOEt, EtOH, then H₃O⁺ gives ethyl 2-oxocyclohexanecarboxylate: the enolate at one end attacks the other ester, closing a six-membered ring; NaOEt removes the doubly activated H; H₃O⁺ returns it [[21]]. Drawn below: diethyl adipate to the five-membered ring.<x-scheme e=\"dieckmann\"></x-scheme>",
+   "learn": "dieckmann-mech",
+   "drill": {
+    "lex": [
+     "dieckmann"
+    ],
+    "mech": "dieckmann-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.cl",
+   "parent": "cl.mech",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Quiz 4: methyl propanoate and NaOMe",
+   "q": "Methyl propanoate is treated with 1) NaOCH₃, 2) H₃O⁺. What forms?",
+   "options": [
+    "methyl 2-methyl-3-oxopentanoate",
+    "methyl 3-oxopentanoate",
+    "methyl 4-oxohexanoate",
+    "4-methylheptane-3,5-dione"
+   ],
+   "answer": 0,
+   "after": "The slide circles III [[22]]: the enolate forms at the CH₂ next to the ester, so the new C–C bond is at the carbon bearing the CH₃ [[20]].",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "hm",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Aldol variations: a nitronate as the nucleophile, an iminium as the electrophile",
+   "text": "Swap the enolate for the anion of a nitroalkane (Henry), or the carbonyl electrophile for an iminium ion (Mannich); the bond-forming step is the same [[23, 24]].",
+   "v": 1
+  },
+  {
+   "id": "hm.henry",
+   "parent": "hm",
+   "kind": "claim",
+   "title": "Henry: CH₃NO₂ (pKa 10) and NaOH",
+   "text": "Nitromethane with benzaldehyde and NaOH gives (E)-β-nitrostyrene. HO⁻ removes a CH₃ proton (pKa 10); the nitronate adds to the aldehyde; the alkoxide takes H from water; HO⁻ removes the α-H again and HO⁻ leaves, giving the conjugated nitroalkene [[23]]. Drawn below: nitromethane and acetaldehyde.<x-scheme e=\"henry\"></x-scheme>",
+   "learn": "henry-mech",
+   "drill": {
+    "lex": [
+     "henry"
+    ],
+    "mech": "henry-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "hm.mannich",
+   "parent": "hm",
+   "kind": "claim",
+   "title": "Mannich: formaldehyde and Me₂NH make the electrophile",
+   "text": "CH₂O and Me₂NH give the iminium cation (−H₂O); the enol of butanone attacks its CH₂, giving the β-amino ketone with the CH₂NMe₂ on the more substituted α-carbon, as drawn [[24]]. Drawn below: acetone and the iminium.<x-scheme e=\"mannich\"></x-scheme>",
+   "learn": "mannich-mech",
+   "drill": {
+    "lex": [
+     "mannich"
+    ],
+    "mech": "mannich-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mi",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Conjugate addition: soft nucleophiles go to C4, hard ones to the C=O",
+   "text": "An α,β-unsaturated carbonyl compound has two electrophilic carbons: the carbonyl carbon (1,2-addition) and the β-carbon (1,4-addition, conjugate addition), through resonance [[26, 27]]. Hard acids prefer hard bases and soft acids soft bases [[28]]; the soft bases on the slides add 1,4 [[29, 30]], and stabilised carbanions doing it is the Michael reaction [[31]].",
+   "v": 1
+  },
+  {
+   "id": "mi.14",
+   "parent": "mi",
+   "kind": "claim",
+   "title": "1,2 against 1,4",
+   "text": "1,2-Addition: A–B across X=Y. 1,4-Addition: across X=Y–Z=W, ends at X and W. Electrophilic example: Br₂ and butadiene give the 1,2- and 1,4-dibromides [[26]]. Nucleophilic: B⁻ at C2 gives the allylic alcohol after H₃O⁺; B⁻ at C4 gives the enolate, then the enol, which tautomerises to the saturated carbonyl [[27]].",
+   "learn": "michael",
+   "drill": {
+    "lex": [
+     "hard-soft-addition"
+    ],
+    "mech": "michael"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mi.hsab",
+   "parent": "mi",
+   "kind": "claim",
+   "title": "HSAB in four lines",
+   "text": "Hard Lewis acid: small, high positive charge. Soft Lewis acid: larger, low positive charge. Hard Lewis base: small, large electronegativity. Soft Lewis base: larger, small electronegativity. Hard acids prefer hard bases, soft acids soft bases [[28]]. The tables of which nucleophiles are hard or soft are extra reading [[38, 39]].",
+   "drill": {
+    "lex": [
+     "hard-soft-addition"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mi.soft",
+   "parent": "mi",
+   "kind": "claim",
+   "title": "Soft nucleophiles that add 1,4: amines, thiolates, cyanide, hydroperoxide",
+   "text": "HNMe₂ with cyclohexenone in EtOH gives 3-(dimethylamino)cyclohexanone (with amines there is usually a competition between 1,2 and 1,4) [[29]]. BnSH with methyl acrylate and NaOMe in MeOH gives BnSCH₂CH₂CO₂Me [[29]]. NaCN in CH₃CO₂H adds to cycloheptenone at C3, under acidic conditions [[30]]. NaOOH adds 1,4 to cyclohexenone and the enolate attacks the O–O bond, giving the epoxy ketone; applicable only to electron-deficient alkenes [[30]], where mCPBA suits electron-rich ones (extra reading [[37]]). Drawn below: cyclohexenone and dimethylamine.<x-scheme e=\"hetero-michael\"></x-scheme> Drawn below: cyclohexenone and alkaline H₂O₂.<x-scheme e=\"nucleophilic-epoxidation\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "hetero-michael",
+     "cyanide-conjugate",
+     "nucleophilic-epoxidation"
+    ],
+    "mech": "amine-conjugate"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mi.cn",
+   "parent": "mi.soft",
+   "kind": "note",
+   "title": "Thiolate and cyanide: the mechanisms",
+   "text": "Thiolate: the BnS⁻ adds to C3 of the acrylate, and the ester enolate takes H from MeOH [[29]]. Cyanide in acid: the enone is protonated on O, ⁻CN adds to C3, and the enol tautomerises to the ketone [[30]]. Drawn below: cyclohexenone and NaCN, AcOH.<x-scheme e=\"cyanide-conjugate\"></x-scheme>",
+   "learn": "cyanide-conjugate-mech",
+   "drill": {
+    "lex": [
+     "cyanide-conjugate"
+    ],
+    "mech": "cyanide-conjugate-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mi.michael",
+   "parent": "mi",
+   "kind": "claim",
+   "title": "The Michael reaction: a stabilised carbanion adds 1,4",
+   "text": "Ethyl acetoacetate (Michael donor) with methyl vinyl ketone (Michael acceptor), NaOEt in EtOH, gives the 1,5-dicarbonyl product. Deprotonation; 1,4-addition; protonation of the enolate by EtOH [[31]]. Donors: β-diketones, β-keto esters, malonates, β-cyano esters, nitro compounds. Acceptors: CH₂=CH–COZ with Z = H, R, OR or NR₂, acrylonitrile, nitroethene, phenyl vinyl sulfone [[32]]. Drawn below: malonate and cyclohexenone.<x-scheme e=\"michael\"></x-scheme>",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC(=O)CC(=O)OCC",
+      "cap": "donor: ethyl acetoacetate"
+     },
+     {
+      "s": "C=CC(C)=O",
+      "cap": "acceptor: methyl vinyl ketone"
+     },
+     {
+      "s": "CCOC(=O)C(CCC(C)=O)C(C)=O",
+      "cap": "the Michael adduct"
+     }
+    ]
+   },
+   "learn": "michael",
+   "drill": {
+    "lex": [
+     "michael"
+    ],
+    "mech": "michael"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.mi",
+   "parent": "mi.michael",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "1,2 or 1,4?",
+   "q": "Cyclohexenone is treated separately with (a) diethyl malonate and NaOEt, (b) MeMgBr then H₃O⁺. Where does each add?",
+   "options": [
+    "(a) 1,4 at C3; (b) 1,2 at the C=O",
+    "both 1,4",
+    "both 1,2",
+    "(a) 1,2; (b) 1,4"
+   ],
+   "answer": 0,
+   "after": "The stabilised malonate anion is a soft Michael donor [[31, 32]]; a Grignard is hard and adds to the C=O (the lexicon's hard–soft rule; Lecture 1 for RMgX). Claude's question.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "mi.recap",
+   "parent": "mi",
+   "kind": "note",
+   "title": "The three reactions side by side",
+   "text": "Aldol: propanal + propanal, NaOH, H₂O, then NaOH and heat, gives 2-methylpent-2-enal. Claisen: ethyl propanoate twice, NaOEt, then H₃O⁺. Michael: diethyl malonate + ethyl acrylate, NaOEt, then H₃O⁺ [[33]].",
+   "v": 1,
+   "basis": "notes"
+  }
+ ]
+}

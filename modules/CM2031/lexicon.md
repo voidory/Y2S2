@@ -1031,7 +1031,7 @@ Every example reaction is parsed by RDKit, and ring cis/trans claims are checked
 `nucleophilic-epoxidation` · skill `org.michael-robinson`
 - **Change:** Enone → α,β-epoxy ketone
 - **Rule:** HOO⁻ adds 1,4, and the enolate displaces OH⁻ from the O–O bond to close the epoxide. Electron-poor alkenes need this; mCPBA prefers electron-rich alkenes.
-- **Taught:** Qiao L5 p37, marked "extra reading"
+- **Taught:** Qiao L5 p30 (in the lecture itself); repeated on p37 as extra reading
 - **Example** (H2O2, NaOH): `O=C1C=CCCC1>>O=C1CCCC2OC12`
 - **Seen:** CA2 AY23/24 1 box 9
 
