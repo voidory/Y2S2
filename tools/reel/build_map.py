@@ -20,11 +20,11 @@ textbook | user, v, and optionally
   answers [poke ids]
   eq      a claim's key equation (TeX, display), shown under its title
   read    [{tex, says}]  "read it": what each part of the equation says (Sherin's symbolic forms, in words)
-  fig     {plot: consec | lindemann | hbr | mm | lb, inhib?}  an interactive plot (app/src/plots.js)
+  fig     {plot: consec | lindemann | hbr | mm | lb | work | adiabat | vdw | carnot, inhib?}  an interactive plot (app/src/plots.js)
   drill   {items: [item ids]}  practice items (CM2041 packs) behind "practice"
 A derive node is a derivation ladder: given, target (TeX), steps [{goal, tex, why}] where goal is the subgoal label
 (always shown, even when the step is faded) and why a key of the map's `principles`; `verify` names a check in
-tools/derive/check_kinetics.py, run here, so the displayed algebra is never only hand-checked.
+tools/derive/check_kinetics.py or check_thermo.py, run here, so the displayed algebra is never only hand-checked.
 A check node is a one-question sensemaking check: q, options, answer (index), after (the explanation), strategy
 units | special | limit | covary (dimensional, special-case, limiting-case and covariational analysis).
 
@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "reel"))
 APP = ROOT / "app" / "content"
 KINDS = {"idea", "claim", "note", "why", "example", "question", "derive", "check"}
-PLOTS = {"consec", "lindemann", "hbr", "mm", "lb"}
+PLOTS = {"consec", "lindemann", "hbr", "mm", "lb", "work", "adiabat", "vdw", "carnot"}
 STRATEGIES = {"units", "special", "limit", "covary"}
 BASES = {"notes", "claude", "key", "textbook", "user"}
 CITE = re.compile(r"\[\[([0-9,\s]+)\]\]")
@@ -116,7 +116,9 @@ def main():
                 if not n.get("verify"): fail(f"{w}: a derivation needs `verify` (a sympy check)")
                 if checks is None:
                     sys.path.insert(0, str(ROOT / "tools" / "derive"))
-                    from check_kinetics import CHECKS as checks
+                    from check_kinetics import CHECKS as kin
+                    from check_thermo import CHECKS as thermo
+                    checks = {**kin, **thermo}
                 if n["verify"] not in checks: fail(f"{w}: no check {n['verify']}")
                 bad = [c for c, ok in checks[n["verify"]]() if not ok]
                 if bad: fail(f"{w}: sympy says these do not hold: {bad}")

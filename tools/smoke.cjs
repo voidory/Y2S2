@@ -210,6 +210,21 @@ function seeded(NOW = Date.now()) {
     check(await p.evaluate(k => (JSON.parse(localStorage.getItem('y2s2.prefs.v1')).deriveFade || {})[k] === 2, dk), 'physical outline: a full-marks run did not hide one more step');
     await noOverflow(p, 'physical outline');
     await shot(p, 'new-physical-outline');
+    // every other physical outline: opens, renders its equations, and every plot's slider redraws it
+    for (const L3 of JSON.parse(fs.readFileSync(path.resolve(__dirname, '../app/content/lectures.json'), 'utf8')).lectures.filter(x => x.module === 'CM2041' && x.id !== 'goto-ch2')) {
+      const pdf3 = require('child_process').execFileSync('git', ['show', `origin/Sources:${L3.source}`], { cwd: path.resolve(__dirname, '..'), maxBuffer: 1 << 28 });
+      await p.context().route(L3.url, r => r.fulfill({ status: 200, contentType: 'application/pdf', body: pdf3 }));
+      await visit(p, `lectures/${L3.id}`); await p.waitForTimeout(1200);
+      await p.click('[data-a="ol-all"][data-v="1"]'); await p.waitForTimeout(600);
+      check(await p.$$eval('.ol-eq .katex', x => x.length) > 3, `${L3.id}: key equations not rendered`);
+      check(await p.$$eval('.ol-eq .katex-error, .ol .katex-error', x => x.length) === 0, `${L3.id}: a TeX error in the outline`);
+      for (const k of await p.$$eval('.pl', x => x.map(f => f.dataset.id))) {
+        const sel = `.pl[data-id="${k}"]`, s0 = await p.$eval(`${sel} .pl-say`, e => e.textContent);
+        await p.$eval(`${sel} input[data-pl]`, e => { e.value = e.min; e.dispatchEvent(new Event('input', { bubbles: true })); });
+        check(await p.$eval(`${sel} .pl-say`, e => e.textContent) !== s0, `${L3.id}: plot ${k} did not redraw`);
+      }
+      await noOverflow(p, `${L3.id} outline`);
+    }
     // lectures as lookup: a chunk page links the claims that teach it; a link opens the outline at that claim
     await visit(p, 'chunk/CM2031/I13'); await p.waitForTimeout(300);
     check(/organic/.test(await p.textContent('#top .course [aria-selected="true"]')), 'chunk: a chunk link did not switch to its course');

@@ -86,6 +86,35 @@ const PLOTS = {
       };
     },
   },
+  work: {
+    title: 'Expansion work: one step against p_ex, or reversibly',
+    sliders: [{ n: 'pe', label: 'p_ex / p_f (1 = the most one step can take)', min: 0, max: 1, step: 0.05, v: 0.6 }],
+    draw({ pe }) {
+      // Ideal gas, isothermal, V from 1 to 3 (reduced: p in units of nRT/V_i, so p = 1/V). |w| in units of nRT.
+      const Vi = 1, Vf = 3, pf = 1 / Vf, pex = pe * pf, xs = Array.from({ length: 121 }, (_, i) => Vi + (i / 120) * (Vf - Vi));
+      const wIrr = pex * (Vf - Vi), wRev = Math.log(Vf / Vi);
+      return {
+        x: { label: 'V / V_i', min: 0, max: 3.2 }, y: { label: 'p / p_i', min: 0, max: 1.05 },
+        series: [['gas pressure on the isotherm', COL.C, xs.map(V => [V, 1 / V])], ['p_ex (one step)', COL.B, [[Vi, pex], [Vf, pex]]], ['V_i', COL.ref, [[Vi, 0], [Vi, 1]]], ['V_f', COL.ref, [[Vf, 0], [Vf, pf]]]],
+        marks: [{ x: Vf, y: pf, label: 'p_f' }],
+        say: `|w| is the area under p_ex: one step against p_ex = ${fmt(pe)} p_f takes ${fmt(wIrr)} nRT; the reversible path (p_ex = p all the way) takes ln 3 = ${fmt(wRev)} nRT, ${fmt(wRev / Math.max(wIrr, 1e-9), 1)} times as much. ${pe === 0 ? 'p_ex = 0 is free expansion: no work at all.' : 'Reversible expansion does the most work.'}`,
+      };
+    },
+  },
+  adiabat: {
+    title: 'Adiabat against isotherm from the same start',
+    sliders: [{ n: 'c', label: 'c = C_V,m / R (1.5 atom · 2.5 linear · 3 non-linear)', min: 1.5, max: 3, step: 0.5, v: 2.5 }],
+    draw({ c }) {
+      const g = 1 + 1 / c, xs = Array.from({ length: 121 }, (_, i) => 1 + (i / 120) * 3);
+      const pa = V => V ** -g, Ta = V => V ** (-1 / c);
+      return {
+        x: { label: 'V / V_i', min: 1, max: 4 }, y: { label: 'p / p_i', min: 0, max: 1 },
+        series: [['isotherm: pV constant', COL.A, xs.map(V => [V, 1 / V])], ['adiabat: pV^γ constant', COL.B, xs.map(V => [V, pa(V)])]],
+        marks: [{ x: 2, y: pa(2), label: `T = ${fmt(Ta(2))} T_i` }],
+        say: `c = ${fmt(c, 1)}, γ = ${fmt(g)}. Doubling V reversibly and adiabatically leaves p at ${fmt(pa(2))} p_i (isothermal: 0.50) because the gas pays the work from U and cools to ${fmt(Ta(2))} T_i. Fewer ways to store energy (smaller c) means a bigger γ and a steeper drop.`,
+      };
+    },
+  },
 };
 
 function svg(P, vals) {

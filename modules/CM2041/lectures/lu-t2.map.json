@@ -1,0 +1,806 @@
+{
+ "lecture": "lu-t2",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Dr Lu's Topic 2 (the first law): five ideas, equations to read, six derivations to fade, sensemaking checks, two plots."
+  }
+ ],
+ "principles": {
+  "first": "first law: dU = δq + δw",
+  "adia": "adiabatic: δq = 0",
+  "rev": "reversible: p_ex = p",
+  "ideal": "ideal gas: pV = nRT, and U, H depend on T only",
+  "def": "use a definition (H = U + pV, C_V, C_p)",
+  "sep": "separate the variables and integrate",
+  "logs": "take logs, or exponentiate",
+  "mayer": "Mayer: C_p,m = C_V,m + R",
+  "small": "drop the product of two small changes",
+  "constp": "constant pressure: dp = 0",
+  "sum": "apply to each species and sum with ν",
+  "diff": "differentiate with respect to T",
+  "alg": "rearrange: cancel, collect, divide"
+ },
+ "nodes": [
+  {
+   "id": "work",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Work is −∫p_ex dV: the path decides it",
+   "text": "Every work formula in the topic is one integral, $w = -\\int p_{ex}\\,\\dd V$, evaluated along a different path; the slides' own summary says so [[98]]. What changes from case to case is only what $p_{ex}$ is while the volume moves.",
+   "v": 1
+  },
+  {
+   "id": "work.sign",
+   "parent": "work",
+   "kind": "claim",
+   "title": "Work is force × distance; the sign is the system’s",
+   "text": "Work is energy moved by an unbalanced force, $w = \\vec F\\cdot\\vec L$ [[4, 6]]; a varying force is integrated, $w = \\int F\\,\\dd x$ (Example 1: $F = 2x + 1$ over 5 m gives 30 J) [[7, 8, 9]]. Work done against an opposing force is $w = -F\\Delta z$, and for a piston $F = p_{ex}A$, so $w = -p_{ex}\\Delta V$ [[10, 12]]. Signs are counted from the system: energy in (heat absorbed, work done on it) is positive, so an expanding gas has $w < 0$ [[24]].",
+   "eq": "w = -p_{ex}\\Delta V",
+   "read": [
+    {
+     "tex": "-",
+     "says": "the system's view: expanding (ΔV > 0) costs the gas energy"
+    },
+    {
+     "tex": "p_{ex}",
+     "says": "the pressure the gas pushes against, not the gas's own pressure"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "work.int",
+   "parent": "work",
+   "kind": "claim",
+   "title": "w = −∫p_ex dV, and three special cases",
+   "text": "In small steps $\\dd w = -p_{ex}\\,\\dd V$, so $w = -\\int_{V_i}^{V_f} p_{ex}\\,\\dd V$, the area under $p_{ex}$ on a $p$–$V$ (indicator) diagram [[18, 19]]. Free expansion ($p_{ex} = 0$): $w = 0$. No volume change: $w = 0$. Constant $p_{ex}$: $w = -p_{ex}\\Delta V$ [[19]]. Example 2: 2.00 → 5.50 L against 1.75 atm gives $w = -621$ J (1 atm L = 101.32 J), and at constant $T$, $p_f = 2.91$ atm [[13, 14, 15]].",
+   "eq": "w = -\\int_{V_i}^{V_f} p_{ex}\\,\\dd V",
+   "read": [
+    {
+     "tex": "p_{ex}\\,\\dd V",
+     "says": "one thin strip of area under the external pressure"
+    },
+    {
+     "tex": "\\int_{V_i}^{V_f}",
+     "says": "add the strips along the path actually taken"
+    }
+   ],
+   "fig": {
+    "plot": "work"
+   },
+   "drill": {
+    "items": [
+     "pp-cm2041-c12122-q3",
+     "pp-cm2041-f2223-q2"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "work.rev",
+   "parent": "work",
+   "kind": "claim",
+   "title": "Reversible: p_ex = p at every step",
+   "text": "An irreversible change runs one way across a finite difference (100 K against 10 K, 100 Pa against 10 Pa); a reversible one keeps equilibrium, so an infinitesimal change reverses it. It is the ideal case theory uses, not what happens in daily life [[25, 26, 27, 28]]. Reversibly $p_{ex} = p = nRT/V$, so $w = -\\int nRT/V\\,\\dd V$ (Eq 2.8); at constant $T$, $w = -nRT\\ln(V_f/V_i)$ (Eq 2.9): negative for expansion, positive for compression [[29, 30]].",
+   "eq": "w = -nRT\\ln\\frac{V_f}{V_i}\\quad(\\text{reversible, isothermal})",
+   "read": [
+    {
+     "tex": "nRT",
+     "says": "set by the temperature, which stays fixed"
+    },
+    {
+     "tex": "\\ln\\frac{V_f}{V_i}",
+     "says": "only the ratio of volumes matters: doubling from 1 L or from 10 L costs the same"
+    }
+   ],
+   "drill": {
+    "items": [
+     "pp-cm2041-f2223-q1a"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.iso",
+   "parent": "work.rev",
+   "kind": "derive",
+   "verify": "isothermal_work",
+   "title": "Derive the reversible isothermal work",
+   "text": "Slides 29–30. [[29, 30]]",
+   "given": "w = -\\int_{V_i}^{V_f} p_{ex}\\,\\dd V",
+   "target": "w",
+   "steps": [
+    {
+     "goal": "Reversible: the outside matches the gas",
+     "why": "rev",
+     "tex": "p_{ex} = p"
+    },
+    {
+     "goal": "Ideal gas pressure",
+     "why": "ideal",
+     "tex": "w = -\\int_{V_i}^{V_f}\\frac{nRT}{V}\\,\\dd V"
+    },
+    {
+     "goal": "T is constant: take nRT out",
+     "why": "alg",
+     "tex": "w = -nRT\\int_{V_i}^{V_f}\\frac{\\dd V}{V}"
+    },
+    {
+     "goal": "Integrate",
+     "why": "sep",
+     "tex": "w = -nRT\\ln\\frac{V_f}{V_i}"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.iso.sign",
+   "parent": "work.rev",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "special",
+   "title": "Compression",
+   "q": "A gas is compressed reversibly at constant $T$ to half its volume. $w = -nRT\\ln\\frac{V_f}{V_i}$ is…",
+   "options": [
+    "positive: $+nRT\\ln 2$",
+    "negative: $-nRT\\ln 2$",
+    "zero, because $\\Delta T = 0$",
+    "$-nRT/2$"
+   ],
+   "answer": 0,
+   "after": "$V_f/V_i = 1/2$ and $\\ln\\frac12 = -\\ln 2$, so $w = +nRT\\ln 2$: work is done on the gas. $\\Delta U = 0$ (isothermal ideal gas) but $w$ is not, so $q = -w$: the gas gives out that much heat. [[30]]",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "chk.work.max",
+   "parent": "work.int",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "covary",
+   "title": "Which path does the most work?",
+   "q": "The same gas expands isothermally from $V_i$ to $V_f$ (a) in one step against $p_{ex} = p_f$, (b) reversibly. Which gives the larger $|w|$?",
+   "options": [
+    "(b), reversible",
+    "(a), one step",
+    "the same: same start and end",
+    "(a), because $p_{ex}$ is fixed"
+   ],
+   "answer": 0,
+   "after": "$|w|$ is the area under $p_{ex}$. Reversibly $p_{ex}$ follows the gas pressure down from $p_i$, so the area is the whole region under the isotherm; one step at $p_f$ is only the rectangle below it. Same end states, different $w$: work is a path function. Try the slider on the plot above. [[19, 29]]",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "u",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "U is a state function; for an ideal gas it is set by T alone",
+   "text": "Heat and work are two ways to change one stored quantity, $U$. Because $U$ belongs to the state, any convenient path between the same two states gives the same $\\Delta U$, which is the trick the adiabatic section uses [[44, 48, 84]].",
+   "v": 1
+  },
+  {
+   "id": "u.first",
+   "parent": "u",
+   "kind": "claim",
+   "title": "The first law: ΔU = q + w",
+   "text": "Energy is conserved: $\\Delta U = q + w$, or $\\dd U = \\delta q + \\delta w$ (Eq 2.15). Heat and work are the only two ways to change $U$, and a perpetual motion machine is ruled out [[44]]; $\\Delta U = 0$ for an isolated system [[98]]. Example 5: 4.00 → 6.00 L against 1.50 atm while absorbing 1000 J gives $w = -304$ J and $\\Delta U = 696$ J [[45, 46]].",
+   "eq": "\\Delta U = q + w",
+   "read": [
+    {
+     "tex": "q",
+     "says": "energy in as heat (positive into the system)"
+    },
+    {
+     "tex": "w",
+     "says": "energy in as work (negative when the gas expands)"
+    }
+   ],
+   "drill": {
+    "items": [
+     "pp-cm2041-c12122-q3"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "u.state",
+   "parent": "u",
+   "kind": "claim",
+   "title": "State functions and path functions",
+   "text": "$U$ (also $p$, $V$, $T$) is a state function: $\\Delta U = \\int_i^f \\dd U = U_f - U_i$, the same for every path, and \"state i has internal energy $U_i$\" makes sense. $q$ and $w$ are path functions: they depend on the route, belong to no single state, and so are written without Δ [[47, 48, 49]]. Two of $p, V, T$ fix the state of a gas, because $pV = nRT$ ties the third [[101]].",
+   "drill": {
+    "items": [
+     "t6-state-path",
+     "pp-cm2041-c12324-q1"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "u.ideal",
+   "parent": "u",
+   "kind": "claim",
+   "title": "Ideal gas: U = U(T), with a slope set by the molecule",
+   "text": "$U = \\sum(E_k + E_p) = U_k + U_p$, split into translational, rotational and vibrational kinetic terms and inter- and intramolecular potential terms (Eqs 2.10–2.11) [[32, 33]]; at ordinary $T$ the vibrational and intramolecular parts are constant [[34]]. Equipartition gives each quadratic term ½kT per molecule, so translation is $\\tfrac32 nRT$ [[35, 36]]. A real gas has $U_p(\\text{inter})$ that depends on $V$; an ideal gas has none, so $U = U(T)$ (Eq 2.14) [[37, 38, 39]]: $U(0) + \\tfrac32 nRT$ (monatomic), $+\\tfrac52 nRT$ (linear), $+3nRT$ (non-linear) [[40, 41]], and $\\dd U_m/\\dd T = 1.5R,\\ 2.5R,\\ 3R$ (Example 4) [[42, 43]].",
+   "eq": "U_m(T) = U_m(0) + \\tfrac32RT\\ \\ (\\text{atom}),\\quad +\\tfrac52RT\\ \\ (\\text{linear}),\\quad +3RT\\ \\ (\\text{non-linear})",
+   "read": [
+    {
+     "tex": "U_m(0)",
+     "says": "the part that does not change with T (bonds, vibration at ordinary T)"
+    },
+    {
+     "tex": "\\tfrac32RT",
+     "says": "three translations at ½RT each; rotations add ½RT each (two for a line, three otherwise)"
+    }
+   ],
+   "drill": {
+    "items": [
+     "pp-cm2041-c12223-q1",
+     "pp-cm2041-c12223-q2"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.u.slope",
+   "parent": "u.ideal",
+   "kind": "check",
+   "strategy": "covary",
+   "title": "Which heats faster?",
+   "q": "Equal moles of argon and of methane (ideal) take in the same heat at constant volume. Which temperature rises more?",
+   "options": [
+    "argon: its $U_m$ rises 1.5R per kelvin, methane's 3R",
+    "methane: more atoms",
+    "the same: both ideal gases",
+    "cannot tell without masses"
+   ],
+   "answer": 0,
+   "after": "$q_V = \\Delta U = nC_{V,m}\\Delta T$. Argon stores energy only in translation ($C_{V,m} = 1.5R$); methane also rotates in three ways ($3R$), so the same heat raises argon's $T$ twice as much. \"$U_m$ for a non-linear molecule increases twice as rapidly with $T$\" [[41]]; the same table gives $c$ and $\\gamma$ later [[89]].",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "hc",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Heat capacities: C_V counts ΔU, C_p counts ΔH",
+   "text": "At constant volume all the heat goes into $U$; at constant pressure some leaves again as expansion work. Enthalpy is the bookkeeping device that makes constant-pressure heat a state function too, and the gap between the two heat capacities is exactly that work [[57, 66]].",
+   "v": 1
+  },
+  {
+   "id": "hc.q",
+   "parent": "hc",
+   "kind": "claim",
+   "title": "q = mCΔT",
+   "text": "Heat flows from hot to cold until the temperatures meet, $q = C_A(T_1 - T_3) = C_B(T_3 - T_2)$ [[20, 21]]; $q = mC\\Delta T$ (Eq 2.7); 1 cal = 4.184 J. Example 3: 400.0 J into 7.50 g of iron ($C = 0.450$ J g⁻¹ K⁻¹) gives $\\Delta T = +118$ K [[22, 23]].",
+   "eq": "q = mC\\Delta T",
+   "drill": {
+    "items": [
+     "n-t8-final-temp"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "hc.cv",
+   "parent": "hc",
+   "kind": "claim",
+   "title": "C_V = (∂U/∂T)_V, and ΔU = q_V",
+   "text": "Take $U = U(V, T)$: $\\dd U = (\\partial U/\\partial T)_V\\,\\dd T + (\\partial U/\\partial V)_T\\,\\dd V$ (Eq 2.18) [[52]]. The first coefficient is $C_V$ (J/K), and $C_{V,m} = C_V/n$. At constant volume $w = 0$, so $\\Delta U = \\int C_V\\,\\dd T = q_V$ (Eq 2.20), or $nC_{V,m}\\Delta T$ if $C_V$ is constant (Eq 2.21) [[53, 54]]. Example 6: 1.00 mol O₂ from −20.0 to 37.0 °C: 1184 J with $C_V = 20.78$; 1177 J by integrating $C_V(T)$ [[55, 56]].",
+   "eq": "C_V = \\left(\\frac{\\partial U}{\\partial T}\\right)_V,\\qquad \\Delta U = \\int_{T_i}^{T_f} C_V\\,\\dd T = q_V",
+   "read": [
+    {
+     "tex": "\\left(\\frac{\\partial U}{\\partial T}\\right)_V",
+     "says": "how fast U climbs with T when the volume is held"
+    },
+    {
+     "tex": "q_V",
+     "says": "heat at constant volume: none leaks out as work, so it all shows up in U"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "hc.h",
+   "parent": "hc",
+   "kind": "claim",
+   "title": "H = U + pV, so ΔH = q_p",
+   "text": "At constant external pressure part of the heat goes into expansion work, so $\\Delta U \\ne q$. Define $H = U + pV$ (Eq 2.22); then $\\dd H = \\delta q_p$ and $\\Delta H = q_p$ (Eqs 2.23–2.24) [[57]], shown in Example 7 [[58, 59]]. Like $U$, $H = H(p, T)$ and $\\dd H = (\\partial H/\\partial T)_p\\,\\dd T + (\\partial H/\\partial p)_T\\,\\dd p$ (Eq 2.27) [[61]].",
+   "eq": "H = U + pV,\\qquad \\Delta H = q_p",
+   "read": [
+    {
+     "tex": "pV",
+     "says": "the energy the system spent making room for itself against the atmosphere"
+    },
+    {
+     "tex": "q_p",
+     "says": "heat at constant pressure, now equal to the change of a state function"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.dhqp",
+   "parent": "hc.h",
+   "kind": "derive",
+   "verify": "dh_qp",
+   "title": "Show that ΔH = q_p (Example 7)",
+   "text": "Slides 58–59. [[58, 59]]",
+   "given": "H = U + pV",
+   "target": "\\Delta H = q_p",
+   "steps": [
+    {
+     "goal": "Change every term a little",
+     "why": "def",
+     "tex": "H + \\dd H = U + \\dd U + (p + \\dd p)(V + \\dd V)"
+    },
+    {
+     "goal": "Cancel H = U + pV",
+     "why": "alg",
+     "tex": "\\dd H = \\dd U + p\\,\\dd V + V\\,\\dd p + \\dd p\\,\\dd V"
+    },
+    {
+     "goal": "Drop the product of two small changes",
+     "why": "small",
+     "tex": "\\dd H = \\dd U + p\\,\\dd V + V\\,\\dd p"
+    },
+    {
+     "goal": "Constant pressure",
+     "why": "constp",
+     "tex": "\\dd p = 0"
+    },
+    {
+     "goal": "First law with expansion work",
+     "why": "first",
+     "tex": "\\dd U = \\delta q - p\\,\\dd V"
+    },
+    {
+     "goal": "Substitute and integrate",
+     "why": "alg",
+     "tex": "\\dd H = \\delta q_p \\;\\Rightarrow\\; \\Delta H = q_p"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "hc.cp",
+   "parent": "hc",
+   "kind": "claim",
+   "title": "C_p = (∂H/∂T)_p, and ΔH = ∫C_p dT",
+   "text": "The first coefficient of Eq 2.27 is $C_p$, so at constant pressure $\\Delta H = \\int C_p\\,\\dd T = q_p$ (Eq 2.29) [[62]]. Example 9: one mole with $C_p = 20.17 + 0.366T$ from 25 to 200 °C. At constant $p$: $\\Delta H = q$, $w = -nR\\Delta T = -1.45$ kJ, $\\Delta U = 26.8$ kJ. At constant $V$: $q = \\Delta U$, using $C_V = C_p - R$ [[68, 69, 70]]. The slide gives $\\Delta H = 28.3$ kJ; the integral is 28.2 kJ (recomputed; its own working also writes 0.365 for 0.366).",
+   "eq": "C_p = \\left(\\frac{\\partial H}{\\partial T}\\right)_p,\\qquad \\Delta H = \\int_{T_i}^{T_f} C_p\\,\\dd T = q_p",
+   "drill": {
+    "items": [
+     "n-t8-cp-poly"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "hc.mayer",
+   "parent": "hc",
+   "kind": "claim",
+   "title": "Ideal gas: C_p − C_V = nR (Mayer)",
+   "text": "For an ideal gas $U = U(T)$ and $pV = nRT$, so $H = U + nRT = H(T)$ (Example 8) [[63, 64]]. Then $C_p - C_V = nR$ (Eq 2.30) and $C_{p,m} - C_{V,m} = R$ (Eq 2.31), Mayer's relation [[66]]. For other substances, $C_p - C_V = VT\\alpha^2/\\kappa_T$ (Eq 2.32), with $\\alpha$ the expansion coefficient and $\\kappa_T$ the isothermal compressibility [[67]].",
+   "eq": "C_p - C_V = nR,\\qquad C_{p,m} - C_{V,m} = R",
+   "read": [
+    {
+     "tex": "nR",
+     "says": "the extra heat per kelvin at constant pressure: the expansion work pΔV = nRΔT"
+    }
+   ],
+   "drill": {
+    "items": [
+     "pp-cm2041-c12122-q5",
+     "n-t8-cp-cv"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.mayer",
+   "parent": "hc.mayer",
+   "kind": "derive",
+   "basis": "claude",
+   "verify": "mayer",
+   "title": "Show that C_p − C_V = nR",
+   "text": "The slides state the result [[66]] without deriving it; CA1 AY21/22 Q5 asked for it (20 marks). This route is Claude's, built only from the notes' definitions and Example 8. [[53, 62, 64]]",
+   "given": "H = U + pV",
+   "target": "C_p - C_V",
+   "steps": [
+    {
+     "goal": "Ideal gas: replace pV",
+     "why": "ideal",
+     "tex": "H = U + nRT"
+    },
+    {
+     "goal": "U, hence H, depends on T only",
+     "why": "ideal",
+     "tex": "C_V = \\frac{\\dd U}{\\dd T},\\quad C_p = \\frac{\\dd H}{\\dd T}"
+    },
+    {
+     "goal": "Differentiate H = U + nRT",
+     "why": "diff",
+     "tex": "\\frac{\\dd H}{\\dd T} = \\frac{\\dd U}{\\dd T} + nR"
+    },
+    {
+     "goal": "Name the terms",
+     "why": "def",
+     "tex": "C_p - C_V = nR"
+    }
+   ],
+   "v": 1
+  },
+  {
+   "id": "chk.mayer.why",
+   "parent": "hc.mayer",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "units",
+   "title": "Where nR comes from",
+   "q": "Heat one mole of ideal gas by 1 K at constant pressure. How much more heat than at constant volume, and where does it go?",
+   "options": [
+    "$R$ (8.314 J): the work $p\\Delta V = R\\Delta T$ done pushing back the surroundings",
+    "$R$: it raises $U$ further",
+    "nothing: $U$ depends only on $T$",
+    "$\\tfrac32R$: the translational energy"
+   ],
+   "answer": 0,
+   "after": "$\\Delta U$ is the same either way ($U = U(T)$). At constant pressure the gas also expands, doing $p\\Delta V = nR\\Delta T$ of work, and that has to be paid for with extra heat: $C_p - C_V = nR$. J K⁻¹ mol⁻¹ on both sides, as it must be. [[66]]",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "tc",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Thermochemistry: build ΔrH from formation enthalpies, then move it in T",
+   "text": "Because $H$ is a state function, a reaction can be routed through its elements; and because $\\partial H/\\partial T = C_p$, a reaction enthalpy known at 298 K can be carried to any temperature [[75, 80]].",
+   "v": 1
+  },
+  {
+   "id": "tc.std",
+   "parent": "tc",
+   "kind": "claim",
+   "title": "Standard states",
+   "text": "$\\Delta H^\\circ$ is for reactants and products in their standard states: the pure form at 1 bar (1 M for a solution) at the stated temperature [[72, 73]]. An element in its standard state (N₂(g), K(s) at 1 bar and 25 °C) has zero enthalpy of formation [[73]]. The slides tabulate the named transition enthalpies (fusion, vaporisation, sublimation, …, formation, combustion) [[74]]; e.g. $\\Delta_{vap}H^\\circ(\\text{H}_2\\text{O}) = +40.66$ kJ mol⁻¹ [[72]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "tc.form",
+   "parent": "tc",
+   "kind": "claim",
+   "title": "ΔrH° from formation enthalpies",
+   "text": "Decompose reactants into elements, then form the products: $\\Delta_rH^\\circ = \\sum_{\\text{prod}}\\nu\\Delta_fH^\\circ - \\sum_{\\text{react}}\\nu\\Delta_fH^\\circ$ (Eq 2.34), with the stoichiometric coefficients included [[75]]. Example 10: $2\\text{Na} + 2\\text{H}_2\\text{O(l)} \\to 2\\text{NaOH(aq)} + \\text{H}_2$ gives −368 kJ [[76, 77]].",
+   "eq": "\\Delta_rH^\\circ = \\sum_{\\text{prod}}\\nu\\,\\Delta_fH^\\circ - \\sum_{\\text{react}}\\nu\\,\\Delta_fH^\\circ",
+   "drill": {
+    "items": [
+     "n-t9-alkane",
+     "n-t9-gibbs-na"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "tc.kirch",
+   "parent": "tc",
+   "kind": "claim",
+   "title": "Kirchhoff's law: ΔrH at a new temperature",
+   "text": "Heating one substance, $H(T_2) = H(T_1) + \\int C_p\\,\\dd T$ (Eq 2.35); applied to every species, $\\Delta_rH^\\circ(T_2) = \\Delta_rH^\\circ(T_1) + \\int\\Delta_rC_p\\,\\dd T$ with $\\Delta_rC_p = \\sum\\nu C_{p,m}(\\text{prod}) - \\sum\\nu C_{p,m}(\\text{react})$ (Eq 2.36) [[80]]. Example 11 (CO + H₂O → CO₂ + H₂, 298 → 500 K): $\\Delta_rC_p = 3.3$ J K⁻¹ mol⁻¹, $\\Delta_rH^\\circ(298) = -41.2$ kJ, so $-41.2 + 0.667 = -40.5$ kJ mol⁻¹ [[81, 82]].",
+   "eq": "\\Delta_rH^\\circ(T_2) = \\Delta_rH^\\circ(T_1) + \\int_{T_1}^{T_2}\\Delta_rC_p\\,\\dd T",
+   "read": [
+    {
+     "tex": "\\Delta_rH^\\circ(T_1)",
+     "says": "the table value, usually at 298 K"
+    },
+    {
+     "tex": "\\Delta_rC_p",
+     "says": "how much more heat the products soak up per kelvin than the reactants did"
+    }
+   ],
+   "drill": {
+    "items": [
+     "t4-kirchhoff",
+     "pp-cm2041-c12223-q5",
+     "pp-cm2041-c12324-q5"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.kirch",
+   "parent": "tc.kirch",
+   "kind": "derive",
+   "verify": "kirchhoff",
+   "title": "Derive Kirchhoff's law",
+   "text": "Slide 80. [[80]]",
+   "given": "H(T_2) = H(T_1) + \\int_{T_1}^{T_2} C_p\\,\\dd T",
+   "target": "\\Delta_rH^\\circ(T_2)",
+   "steps": [
+    {
+     "goal": "Write Eq 2.35 for each species",
+     "why": "sum",
+     "tex": "H_j(T_2) = H_j(T_1) + \\int_{T_1}^{T_2} C_{p,m,j}\\,\\dd T"
+    },
+    {
+     "goal": "Products minus reactants, with ν",
+     "why": "sum",
+     "tex": "\\Delta_rH^\\circ(T_2) = \\sum\\nu H_j(T_2)\\Big|_{\\text{prod}} - \\sum\\nu H_j(T_2)\\Big|_{\\text{react}}"
+    },
+    {
+     "goal": "Collect the T₁ terms and the integrals",
+     "why": "alg",
+     "tex": "\\Delta_rH^\\circ(T_2) = \\Delta_rH^\\circ(T_1) + \\int_{T_1}^{T_2}\\Delta_rC_p\\,\\dd T"
+    },
+    {
+     "goal": "Constant ΔrCp",
+     "why": "alg",
+     "tex": "\\Delta_rH^\\circ(T_2) = \\Delta_rH^\\circ(T_1) + \\Delta_rC_p(T_2 - T_1)"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.kirch.units",
+   "parent": "tc.kirch",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "units",
+   "title": "J against kJ",
+   "q": "$\\Delta_rH^\\circ(298) = -41.2$ kJ mol⁻¹ and $\\Delta_rC_p(T_2 - T_1) = 3.3 \\times 202 = 666.6$. What is $\\Delta_rH^\\circ(500)$?",
+   "options": [
+    "−40.5 kJ mol⁻¹",
+    "+625 kJ mol⁻¹",
+    "−707.8 kJ mol⁻¹",
+    "−41.2 kJ mol⁻¹: ΔrCp is too small to matter"
+   ],
+   "answer": 0,
+   "after": "$C_p$ is in J K⁻¹ mol⁻¹, so the correction is 666.6 J = 0.667 kJ: $-41.2 + 0.667 = -40.5$ kJ mol⁻¹. Adding 666.6 to −41.2 without converting is the classic slip; a CA1 solution in this course makes it in its working too. [[82]]",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "ad",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Adiabatic: no heat, so the work comes out of U",
+   "text": "With $q = 0$ the first law gives $w = \\Delta U = C_V\\Delta T$ for any adiabatic change of an ideal gas, reversible or not. Only the reversible case also gives the $T$–$V$ and $p$–$V$ relations, because only then is $p_{ex}$ the gas pressure [[100]].",
+   "v": 1
+  },
+  {
+   "id": "ad.w",
+   "parent": "ad",
+   "kind": "claim",
+   "title": "w_ad = C_V ΔT, by a detour through two easy steps",
+   "text": "Adiabatic: $q = 0$, so $\\Delta U = w_{ad}$ [[83]]. $w_{ad}$ cannot be computed on the real path, but $U$ is a state function, so take a detour between the same states: constant $T$ ($\\Delta U = 0$), then constant $V$ ($\\Delta U = q_V = C_V\\Delta T$). So $w_{ad} = C_V\\Delta T$ (Eq 2.37) [[84]], for reversible and irreversible changes alike [[100]].",
+   "eq": "w_{ad} = \\Delta U = C_V\\Delta T",
+   "read": [
+    {
+     "tex": "C_V\\Delta T",
+     "says": "the drop in U: an expanding gas pays for its work by cooling"
+    }
+   ],
+   "drill": {
+    "items": [
+     "pp-cm2041-c12122-q3",
+     "pp-cm2041-f2223-q2"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ad.rev",
+   "parent": "ad",
+   "kind": "claim",
+   "title": "Reversible adiabat: VTᶜ and pVᵞ are constant",
+   "text": "Reversibly, $C_V\\,\\dd T = -p\\,\\dd V = -(nRT/V)\\,\\dd V$; integrating gives $T_f = T_i(V_i/V_f)^{1/c}$, i.e. $VT^c$ constant with $c = C_{V,m}/R$ (Eq 2.38) [[85, 86]]. Replacing $T$ by $pV/nR$ and using $C_{p,m} = C_{V,m} + R$ gives $p_iV_i^\\gamma = p_fV_f^\\gamma$ with $\\gamma = C_{p,m}/C_{V,m}$ (Eq 2.39) [[87]]. CA1 AY21/22 Q1 asked for exactly this derivation (20 marks).",
+   "eq": "VT^c = \\text{const}\\ \\ (c = C_{V,m}/R),\\qquad pV^\\gamma = \\text{const}\\ \\ (\\gamma = C_{p,m}/C_{V,m})",
+   "read": [
+    {
+     "tex": "c",
+     "says": "how many ½R 'slots' the molecule has, halved: more slots, less cooling per unit of expansion"
+    },
+    {
+     "tex": "\\gamma > 1",
+     "says": "p falls faster than on the isotherm, because T falls too"
+    }
+   ],
+   "fig": {
+    "plot": "adiabat"
+   },
+   "drill": {
+    "items": [
+     "pp-cm2041-c12122-q1",
+     "pp-cm2041-c12122-q4",
+     "pp-cm2041-c12324-q4",
+     "pp-cm2041-c12223-q4",
+     "t1-rev-adiabatic-work"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.adiabat",
+   "parent": "ad.rev",
+   "kind": "derive",
+   "verify": "adiabat",
+   "title": "Derive pVᵞ = constant",
+   "text": "Slides 85–87. [[85, 86, 87]]",
+   "given": "\\dd U = \\delta q + \\delta w",
+   "target": "p_iV_i^\\gamma = p_fV_f^\\gamma",
+   "steps": [
+    {
+     "goal": "Adiabatic and reversible",
+     "why": "adia",
+     "tex": "C_V\\,\\dd T = -p\\,\\dd V"
+    },
+    {
+     "goal": "Ideal gas, divide by T",
+     "why": "ideal",
+     "tex": "C_V\\frac{\\dd T}{T} = -nR\\frac{\\dd V}{V}"
+    },
+    {
+     "goal": "Integrate from i to f",
+     "why": "sep",
+     "tex": "C_V\\ln\\frac{T_f}{T_i} = -nR\\ln\\frac{V_f}{V_i}"
+    },
+    {
+     "goal": "Exponentiate (c = C_V,m/R)",
+     "why": "logs",
+     "tex": "\\frac{T_f}{T_i} = \\left(\\frac{V_i}{V_f}\\right)^{R/C_{V,m}}"
+    },
+    {
+     "goal": "Replace T by pV/nR",
+     "why": "ideal",
+     "tex": "\\frac{p_f}{p_i} = \\left(\\frac{V_i}{V_f}\\right)^{1 + R/C_{V,m}}"
+    },
+    {
+     "goal": "Mayer turns the exponent into γ",
+     "why": "mayer",
+     "tex": "1 + \\frac{R}{C_{V,m}} = \\frac{C_{p,m}}{C_{V,m}} = \\gamma \\;\\Rightarrow\\; p_iV_i^\\gamma = p_fV_f^\\gamma"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.ad.gamma",
+   "parent": "ad.rev",
+   "kind": "check",
+   "strategy": "special",
+   "title": "γ for a monatomic gas",
+   "q": "For a monatomic ideal gas, $c = C_{V,m}/R$ and $\\gamma = C_{p,m}/C_{V,m}$ are…",
+   "options": [
+    "$c = 1.5$, $\\gamma = 5/3$",
+    "$c = 2.5$, $\\gamma = 7/5$",
+    "$c = 3$, $\\gamma = 4/3$",
+    "$c = 1$, $\\gamma = 2$"
+   ],
+   "answer": 0,
+   "after": "$C_{V,m} = \\tfrac32R$ (translation only) and $C_{p,m} = \\tfrac52R$, so $c = 1.5$ and $\\gamma = 5/3$. Linear: 2.5 and 7/5; non-linear: 3 and 4/3 (Example 12) [[88, 89]].",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "chk.ad.limit",
+   "parent": "ad.rev",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "limit",
+   "title": "A molecule with very many modes",
+   "q": "Imagine $C_{V,m} \\to \\infty$ (a huge molecule with endless ways to store energy). The reversible adiabat $pV^\\gamma$ = const becomes…",
+   "options": [
+    "the isotherm: $\\gamma \\to 1$, $T$ barely changes",
+    "a vertical line",
+    "$p$ constant",
+    "steeper than ever"
+   ],
+   "answer": 0,
+   "after": "$\\gamma = 1 + R/C_{V,m} \\to 1$, so $pV^\\gamma \\to pV$: the isotherm. The work taken out is spread over so many modes that $T$ hardly drops. The opposite end, a monatomic gas, cools the most. Slide $c$ on the plot to see it. [[87, 89]]",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "ad.pT",
+   "parent": "ad",
+   "kind": "claim",
+   "title": "The p–T form: the cloud over the mountain",
+   "text": "Example 15: a cloud rises from 2000 m (0.802 atm, 288 K) to 3500 m (0.602 atm), taken as reversible and adiabatic because the air mass is large. Writing $V_i/V_f$ through $T$ and $p$ gives $\\ln(T_f/T_i) = (R/C_{p,m})\\ln(p_f/p_i) = -0.0826$, so $T_f = 265$ K: snow [[96, 97]].",
+   "eq": "\\frac{T_f}{T_i} = \\left(\\frac{p_f}{p_i}\\right)^{R/C_{p,m}}",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.adpT",
+   "parent": "ad.pT",
+   "kind": "derive",
+   "verify": "adiabat_pT",
+   "title": "Derive the p–T form of the adiabat",
+   "text": "Slide 97. [[97]]",
+   "given": "\\frac{T_f}{T_i} = \\left(\\frac{V_i}{V_f}\\right)^{R/C_{V,m}}",
+   "target": "T_f/T_i",
+   "steps": [
+    {
+     "goal": "Take logs",
+     "why": "logs",
+     "tex": "\\ln\\frac{T_f}{T_i} = -\\frac{R}{C_{V,m}}\\ln\\frac{V_f}{V_i}"
+    },
+    {
+     "goal": "Ideal gas: V_f/V_i in T and p",
+     "why": "ideal",
+     "tex": "\\frac{V_f}{V_i} = \\frac{T_f}{T_i}\\cdot\\frac{p_i}{p_f}"
+    },
+    {
+     "goal": "Split the log",
+     "why": "alg",
+     "tex": "\\ln\\frac{T_f}{T_i} = -\\frac{R}{C_{V,m}}\\ln\\frac{T_f}{T_i} - \\frac{R}{C_{V,m}}\\ln\\frac{p_i}{p_f}"
+    },
+    {
+     "goal": "Collect ln(Tf/Ti); Mayer",
+     "why": "mayer",
+     "tex": "\\frac{C_{V,m} + R}{C_{V,m}}\\ln\\frac{T_f}{T_i} = \\frac{R}{C_{V,m}}\\ln\\frac{p_f}{p_i}"
+    },
+    {
+     "goal": "Divide through",
+     "why": "alg",
+     "tex": "\\ln\\frac{T_f}{T_i} = \\frac{R}{C_{p,m}}\\ln\\frac{p_f}{p_i}"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ad.paths",
+   "parent": "ad",
+   "kind": "example",
+   "title": "Example 13: three paths between the same two states",
+   "text": "1 mol of perfect gas from $(p_1, V_1, T_1)$ to $(p_2, V_2, T_1)$: A reversible isothermal ($\\Delta U = 0$, $q = -w = RT_1\\ln(V_2/V_1)$); B + C reversible adiabatic then constant volume ($w_B = C_{V,m}(T_2 - T_1)$, $q_C = C_{V,m}(T_1 - T_2)$); D + E constant pressure then constant volume. Every path has $\\Delta U = 0$; $q$ and $w$ differ [[90, 91, 92, 93]]. The Diesel cycle in final AY22/23 Q1 is this bookkeeping leg by leg.",
+   "drill": {
+    "items": [
+     "pp-cm2041-f2223-q1a"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ad.vap",
+   "parent": "ad",
+   "kind": "example",
+   "title": "Example 14: vaporising 1 g of water",
+   "text": "At 100 °C and 1.00 atm: $q = \\Delta H = 2260$ J; the vapour (ideal) fills 1.70 L against 0.001 L of liquid, so $w = -p\\Delta V = -172$ J and $\\Delta U = 2088$ J [[94, 95]]. Constant pressure, so the heat is $\\Delta H$, not $\\Delta U$; the summary lists the rules [[98, 99]].",
+   "v": 1,
+   "basis": "notes"
+  }
+ ]
+}
