@@ -1,0 +1,474 @@
+{
+ "lecture": "qiao-l1",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Qiao Lecture 1: acidity and pKa, basicity against nucleophilicity, Grignard reagents, retrosynthesis of alcohols, ketones and acids. Noted: the O–H appendix (slide 16) prints phenol as 5 against 10 on slides 10 and 15; slide 49 lists EtO⁻ as a by-product where Cl⁻ leaves."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "acid",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Acid strength is the stability of the conjugate base",
+   "text": "An acid is as strong as its conjugate base is stable. Three things stabilise the base: a more electronegative or larger atom carrying the charge, electron-withdrawing groups nearby (induction), and resonance that spreads the charge [[12]]. The pKa scale puts numbers on it: a strong acid has a high Ka and a low pKa [[9]].",
+   "v": 1
+  },
+  {
+   "id": "acid.def",
+   "parent": "acid",
+   "kind": "claim",
+   "title": "Brønsted acids give H⁺; Lewis acids take an electron pair",
+   "text": "A Brønsted–Lowry acid donates H⁺: HCl protonates CH₃OH to CH₃OH₂⁺ [[7]]. A Lewis acid accepts an electron pair: BF₃ (sp² boron with a vacant 2p orbital, planar) takes the lone pair of NH₃ and becomes tetrahedral sp³ F₃B⁻–NH₃⁺. Acid = electron poor = electrophile; base = electron rich = nucleophile [[8]]. Ag⁺ with 2 NH₃ forms H₃N→Ag⁺←NH₃: the dative (coordinate covalent) bond shows both electrons came from the Lewis base, and the adduct is a coordination compound [[22]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "acid.pka",
+   "parent": "acid",
+   "kind": "claim",
+   "title": "The pKa numbers to know",
+   "text": "HCl −8, H₂SO₄ −3, H₃PO₄ 2, CH₃CO₂H 5, Et₃NH⁺ 10, phenol 10, H₂O 15, EtOH 16 [[10]]. Read them as equilibria with water: for H₂O (15) the equilibrium lies far to the left, for acetic acid (5) still to the left, for HCl (−8) fully to the right [[9, 11]].",
+   "drill": {
+    "lex": [
+     "pka-ladder"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "acid.en",
+   "parent": "acid",
+   "kind": "claim",
+   "title": "Across a row: electronegativity. Down a group: size",
+   "text": "Across the row the atom gets more electronegative and the acid stronger: H–CH₃ 50, H–NH₂ 36, H–OH 15, H–F 3. Down the group the atom gets much larger, the charge is spread over more volume, and the acid stronger again: H–F 3, H–Cl −8, H–Br −9, H–I −10 [[13]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "acid.ind",
+   "parent": "acid",
+   "kind": "claim",
+   "title": "Induction: chlorines near the CO₂H, the closer the stronger",
+   "text": "Acetic acid 4.8; ClCH₂CO₂H 2.8, Cl₂CHCO₂H 1.3, Cl₃CCO₂H 0.7; FCH₂CO₂H 2.6. Moving the Cl away weakens the effect: 3-chloro 4.1, 4-chloro 4.5, 5-chloro 4.7. The C–Cl dipole pulls electron density from the carboxylate and stabilises its charge [[14]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC(=O)O",
+      "cap": "acetic acid, 4.8"
+     },
+     {
+      "s": "OC(=O)CCl",
+      "cap": "chloroacetic acid, 2.8"
+     },
+     {
+      "s": "OC(=O)C(Cl)(Cl)Cl",
+      "cap": "trichloroacetic acid, 0.7"
+     },
+     {
+      "s": "OC(=O)CCCCCl",
+      "cap": "5-chloropentanoic acid, 4.7"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "acid.res",
+   "parent": "acid",
+   "kind": "claim",
+   "title": "Resonance: phenol (10) is stronger than ethanol (16)",
+   "text": "Ethoxide keeps its charge on one O; phenoxide spreads it into the ring, so phenol is the stronger acid: 10 against 16 [[15]]. The O–H appendix prints phenol as 5 [[16]], against 10 on two other slides [[10, 15]]; use 10 (Claude's reading: 5 is the acetic acid value next to it).",
+   "fig": {
+    "mols": [
+     {
+      "s": "CCO",
+      "cap": "ethanol, 16"
+     },
+     {
+      "s": "Oc1ccccc1",
+      "cap": "phenol, 10"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "acid.app",
+   "parent": "acid",
+   "kind": "claim",
+   "title": "The appendix tables: O–H, N–H and C–H acids",
+   "text": "O–H: t-BuOH 17, EtOH 16, H₂O 15, AcOH 5; protonated water, methanol and THF about −2, Me₂OH⁺ −4; H₃PO₄ 2, H₂SO₄ −3, TsOH −3, TfOH −14 [[16]]. N–H: NH₃ 38, i-Pr₂NH 36 (in THF), aniline 30, pyrrole 23, benzamide 15, phthalimide 8, Et₃NH⁺ 11, NH₄⁺ 9, pyridinium 5 [[17]]. C–H: butane 50, benzene 44, ethene 43, ethyne 24, H₂ about 36, propene (allylic) 36, toluene (benzylic) 35 [[18]].",
+   "drill": {
+    "lex": [
+     "pka-ladder"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "acid.co",
+   "parent": "acid",
+   "kind": "claim",
+   "title": "C–H next to C=O: resonance into the oxygen",
+   "text": "An α-H is acidic because the anion is shared with the carbonyl O: Me₂NCOCH₃ 28, EtOCOCH₃ 25, acetone 20, acetaldehyde 17; MeCN 25, MeNO₂ 10 [[19]]. Between two C=O groups the charge spreads over both O atoms: diethyl malonate 13, ethyl acetoacetate 11, acetylacetone 9, against EtOH 16 [[20]]. So ethoxide fully removes the H of a 1,3-dicarbonyl but not of acetone (Claude's corollary).",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC(C)=O",
+      "cap": "acetone, 20"
+     },
+     {
+      "s": "CCOC(=O)CC(=O)OCC",
+      "cap": "diethyl malonate, 13"
+     },
+     {
+      "s": "CC(=O)CC(=O)OCC",
+      "cap": "ethyl acetoacetate, 11"
+     },
+     {
+      "s": "CC(=O)CC(C)=O",
+      "cap": "acetylacetone, 9"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "pka-ladder"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.quiz2",
+   "parent": "acid.co",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Quiz 2: rank the C–H acids",
+   "q": "Rank by decreasing pKa of the indicated H: (1) CH₃ of ethyl acetate, (2) CH₃ of acetone, (3) CH₂ of ethyl acetoacetate, (4) CH₃ of diethyl ether.",
+   "options": [
+    "4 > 1 > 2 > 3",
+    "4 > 2 > 1 > 3",
+    "3 > 1 > 2 > 4",
+    "3 > 2 > 1 > 4"
+   ],
+   "answer": 0,
+   "after": "The slide's boxed answer is 4 > 1 > 2 > 3 [[21]]. Ester CH₃ 25, ketone CH₃ 20, the CH₂ between two C=O 11 [[19, 20]]; the ether C–H has no carbonyl to take the charge. Claude's reason for ester against ketone: the OEt lone pair already feeds the C=O, so it takes the anion's charge less well.",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "nu",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Basicity is thermodynamics, nucleophilicity is kinetics",
+   "text": "Both are about a lone pair, but they are measured differently: basicity by the conjugate acid's pKa (an equilibrium), nucleophilicity by the rate constant of an SN2 reaction (a rate). The target differs too: H⁺ for a base, mainly C⁺ or its equivalent such as C=O for a nucleophile [[23]]. So they usually go together, and part where size or polarisability matters [[25, 26]].",
+   "drill": {
+    "lex": [
+     "base-vs-nucleophile"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "nu.bulk",
+   "parent": "nu",
+   "kind": "claim",
+   "title": "Bulk: t-BuO⁻ is the stronger base and the weaker nucleophile",
+   "text": "Conjugate-acid pKa: EtOH 15.9, i-PrOH 16.5, t-BuOH 17.0, so basicity runs EtO⁻ < i-PrO⁻ < t-BuO⁻, but nucleophilicity runs the other way, EtO⁻ > i-PrO⁻ > t-BuO⁻ [[25]]. With bromoethane, the t-BuO⁻ products lie lower in energy, yet its SN2 barrier is higher: the bulky groups crowd the transition state [[24]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC[O-]",
+      "cap": "ethoxide: better nucleophile"
+     },
+     {
+      "s": "CC(C)(C)[O-]",
+      "cap": "t-butoxide: stronger base"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "base-vs-nucleophile"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "nu.charge",
+   "parent": "nu",
+   "kind": "claim",
+   "title": "Charge, and the same row: nucleophilicity follows basicity",
+   "text": "A negatively charged species is the better nucleophile: HO⁻ > H₂O, ⁻NH₂ > NH₃, CH₃COO⁻ > CH₃COOH, CH₃CH₂NH⁻ > CH₃CH₂NH₂, the same trend as basicity [[25]]. Along a row nucleophilicity falls left to right, ⁻NH₂ > ⁻OH > ⁻F, again the same as basicity [[26]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "nu.group",
+   "parent": "nu",
+   "kind": "claim",
+   "title": "Down a group: nucleophilicity rises, basicity falls",
+   "text": "F⁻ < Cl⁻ < Br⁻ < I⁻ in nucleophilicity, the opposite of basicity. The reason is polarisation: how easily the electrons are distorted. I⁻ is a weak base but a strong nucleophile [[26]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.nu",
+   "parent": "nu.group",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Which is the better nucleophile?",
+   "q": "In an SN2 reaction with bromoethane, which pair is ranked correctly as nucleophiles?",
+   "options": [
+    "I⁻ > Cl⁻, and EtO⁻ > t-BuO⁻",
+    "Cl⁻ > I⁻, and t-BuO⁻ > EtO⁻",
+    "I⁻ > Cl⁻, and t-BuO⁻ > EtO⁻",
+    "Cl⁻ > I⁻, and EtO⁻ > t-BuO⁻"
+   ],
+   "answer": 0,
+   "after": "Down a group polarisability wins [[26]]; between alkoxides bulk lowers nucleophilicity although it raises basicity [[24, 25]]. Claude's question.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "cb",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Carbanions make C–C bonds; Grignard and organolithium reagents are the course's carbanions",
+   "text": "A C–C bond can be thought of as an electrophile “C⁺” plus a nucleophile “C⁻” (or two radicals) [[28]]. Breaking a target alcohol or carbonyl compound at the bond next to the functional group always leaves an “R⁻” synthon [[29]]. The organometallics this course uses for R⁻ are Grignard and organolithium reagents [[30]].",
+   "v": 1
+  },
+  {
+   "id": "cb.make",
+   "parent": "cb",
+   "kind": "claim",
+   "title": "Two ways to make an organometallic",
+   "text": "Metal–halogen exchange: R–X + M gives R–M (R–M–X), or R–X + R′–M gives R–M + R′–X when R–M is more stable than R′M. Deprotonation: R–H + M–B gives R–M + H–B when R–H is acidic enough [[30]].",
+   "drill": {
+    "lex": [
+     "organometallic-formation",
+     "li-halogen-exchange"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "cb.rmgx",
+   "parent": "cb",
+   "kind": "claim",
+   "title": "The C–Mg bond: carbon carries the negative charge",
+   "text": "Covalent and ionic forms are drawn as resonance structures; electronegativity Mg 1.3, C 2.5, so the C–Mg bond is polarised Cδ⁻–Mgδ⁺ and reacts as an R⁻ reagent (Grignard, Nobel 1912) [[31]]. R–X + Mg in Et₂O (or THF) gives R–Mg–X; reactivity C–I > C–Br > C–Cl, and C–F does not react. Alkyl, vinyl and phenyl bromides all work [[32]]. Drawn below: 1-bromopropane to the Grignard.<x-scheme e=\"organometallic-formation\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "organometallic-formation"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "cb.wheel",
+   "parent": "cb",
+   "kind": "claim",
+   "title": "What a Grignard reacts with",
+   "text": "The two reaction wheels (from Wikipedia) show RMgX adding to formaldehyde, aldehydes and ketones (1°, 2°, 3° alcohols), esters (3° alcohols), CO₂ (acids), Weinreb amides and nitriles (ketones), formamides (aldehydes), epoxides (R–CH₂CH₂OH), O₂ and S₈; with Cu(I), enones add 1,4 [[33, 34]]. The ones this lecture builds on are the C=O additions, CO₂ and the Weinreb amide (Claude's selection, from the later slides) [[35, 36, 37, 39, 40, 41]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "rs",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Retrosynthesis with Grignards: cut the bond to the carbinol carbon",
+   "text": "Find the carbon bearing the OH (or C=O), cut one of its C–C bonds, and write the two synthons: R⁻ (the Grignard) and a carbonyl cation (the C=O compound). Synthons are imaginary species that help planning; synthetic equivalents are the real reagents [[35]]. Each choice should ask: is the Grignard stable, easy to make, cheap [[36]]?",
+   "v": 1
+  },
+  {
+   "id": "rs.alc",
+   "parent": "rs",
+   "kind": "claim",
+   "title": "1°, 2°, 3° alcohols: formaldehyde, an aldehyde, a ketone or an ester",
+   "text": "A primary alcohol RCH₂OH comes from RMgX and formaldehyde [[35]]. A secondary alcohol has two cuts: RMgX with acetaldehyde, or CH₃MgX with RCHO [[36]]. A tertiary alcohol R–C(OH)Me₂ has three: RMgX with acetone, CH₃MgX with RCOCH₃, or two CH₃MgX with an ester RCO₂R′ [[37]]. Drawn below: propylmagnesium bromide and acetaldehyde.<x-scheme e=\"grignard-carbonyl\"></x-scheme>",
+   "learn": "grignard-carbonyl",
+   "drill": {
+    "lex": [
+     "grignard-carbonyl",
+     "grignard-ester"
+    ],
+    "mech": "grignard-carbonyl"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.quiz3",
+   "parent": "rs.alc",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Quiz 3: ethyl acetate and MeMgBr",
+   "q": "Ethyl acetate is treated with CH₃MgBr (then work-up). Which product forms?",
+   "options": [
+    "methyl acetate",
+    "acetone",
+    "2-methylpropan-2-ol (t-butanol)",
+    "propan-2-ol"
+   ],
+   "answer": 2,
+   "after": "The slide's circled answer is t-butanol [[38]]: the first CH₃ gives acetone, which is more reactive than the ester and takes a second CH₃ [[39]].",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "rs.ester",
+   "parent": "rs",
+   "kind": "claim",
+   "title": "Why a Grignard cannot stop at the ketone",
+   "text": "An ester with CH₃MgBr undergoes acyl substitution: EtOMgBr leaves and the ketone forms, but the ketone is more reactive than the ester and adds a second CH₃, giving the tertiary alkoxide: “problematic!” [[39]]. Drawn below: ethyl acetate with MeMgBr to t-butanol.<x-scheme e=\"grignard-ester\"></x-scheme>",
+   "learn": "grignard-ester-mech",
+   "drill": {
+    "lex": [
+     "grignard-ester"
+    ],
+    "mech": "grignard-ester-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "rs.ketone",
+   "parent": "rs",
+   "kind": "claim",
+   "title": "Three ways to a ketone",
+   "text": "Solution 1: make the secondary alcohol (CH₃MgBr + RCHO) and oxidise it [[39]]. Solution 2: a Weinreb amide RCON(OMe)Me with CH₃MgBr; the amide comes from the acid chloride and MeONHMe [[40]]. Solution 3: the acid chloride with Me₂CuLi (a Gilman organocuprate), marked not tested [[40]]. Drawn below: an N-methoxy-N-methylamide with PrMgBr.<x-scheme e=\"weinreb-ketone\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "weinreb-ketone",
+     "grignard-carbonyl"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "rs.weinreb",
+   "parent": "rs.ketone",
+   "kind": "note",
+   "title": "Weinreb amide: how to make it and what else it gives",
+   "text": "RCOCl with MeONHMe·HCl and pyridine in CHCl₃ at 0 °C for 1 h gives the Weinreb amide; R₂Li or R₂MgBr then gives the ketone R₁COR₂, and LiAlH₄ gives the aldehyde R₁CHO [[48]]. Why it stops at the ketone (the chelated intermediate) is in Ito Topic 5.",
+   "drill": {
+    "lex": [
+     "weinreb-ketone"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "rs.gilman",
+   "parent": "rs.ketone",
+   "kind": "note",
+   "title": "Gilman reagent (not tested)",
+   "text": "Excess R′MgBr on an acid chloride gives the 3° alcohol; R′₂CuLi gives the ketone, which R₂CuLi does not attack further. Mechanism: addition to the alkoxide, then Cl⁻ is expelled [[49]]. The slide's product line lists “+ EtO⁻” although the leaving group drawn is Cl⁻ (Claude's reading: a slip). Marked not tested [[40]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "rs.acid",
+   "parent": "rs",
+   "kind": "claim",
+   "title": "Carboxylic acids: Grignard + CO₂, or nitrile + hydrolysis",
+   "text": "Benzoic acid: cut to ⁻Ph and ⁺CO₂H, whose equivalent is CO₂ (then H⁺). PhMgBr adds to CO₂ to the magnesium carboxylate, and aqueous HCl gives PhCO₂H [[41]]. For an aliphatic acid there is a second route: SN2 of the bromide with KCN, then hydrolysis (H₃O⁺) of the nitrile; the slide adds that KCN is lethal at 3–8 mg/kg [[42]]. Both add one carbon (Claude's note). Drawn below: PhMgBr and CO₂.<x-scheme e=\"grignard-co2\"></x-scheme> Drawn below: the bromide to the nitrile, one carbon longer.<x-scheme e=\"sn2-cyanide\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "grignard-co2",
+     "sn2-cyanide",
+     "nitrile-hydrolysis"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "rs.nitrile",
+   "parent": "rs.acid",
+   "kind": "note",
+   "title": "Nitrile hydrolysis under acid: the mechanism",
+   "text": "Protonate N; water adds to the nitrile carbon; tautomerise to the protonated amide; water adds to the C=O; proton transfer; NH₃ leaves; NH₃ takes the proton. Products: the acid and 1 equiv NH₄⁺ [[47]]. Drawn below: phenylacetonitrile to phenylacetic acid.<x-scheme e=\"nitrile-hydrolysis\"></x-scheme>",
+   "learn": "nitrile-hydrolysis-mech",
+   "drill": {
+    "lex": [
+     "nitrile-hydrolysis"
+    ],
+    "mech": "nitrile-hydrolysis-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "rs.ex",
+   "parent": "rs",
+   "kind": "example",
+   "basis": "claude",
+   "title": "Practice from the slides: phenethyl alcohol two ways",
+   "text": "The slide asks for two Grignard routes to 2-phenylethanol and leaves it for practice [[43]]. Claude's answer, both from the reaction wheel [[33, 34]]: cut the C1–C2 bond, giving PhCH₂MgBr + formaldehyde (as in the primary-alcohol pattern [[35]]); or cut Ph–C2, giving PhMgBr + ethylene oxide (an epoxide gives R–CH₂CH₂OH [[34]]).",
+   "fig": {
+    "mols": [
+     {
+      "s": "OCCc1ccccc1",
+      "cap": "2-phenylethanol"
+     },
+     {
+      "s": "Br[Mg]Cc1ccccc1",
+      "cap": "benzylmagnesium bromide + HCHO"
+     },
+     {
+      "s": "Br[Mg]c1ccccc1",
+      "cap": "PhMgBr + ethylene oxide"
+     },
+     {
+      "s": "C1CO1",
+      "cap": "ethylene oxide"
+     }
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "chk.rs",
+   "parent": "rs.ex",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Which pair makes 2-methylbutan-2-ol?",
+   "q": "Which Grignard and carbonyl pair, after work-up, does not give 2-methylbutan-2-ol, EtC(OH)Me₂?",
+   "options": [
+    "EtMgBr + acetaldehyde",
+    "EtMgBr + acetone",
+    "MeMgBr + butanone",
+    "2 MeMgBr + ethyl propanoate"
+   ],
+   "answer": 0,
+   "after": "Acetaldehyde gives the secondary alcohol butan-2-ol. The other three are the three tertiary-alcohol cuts [[37]]. Claude's question.",
+   "v": 1,
+   "text": ""
+  }
+ ]
+}

@@ -533,6 +533,44 @@
    }
   },
   {
+   "id": "qiao-l1",
+   "module": "CM2031",
+   "title": "Acid/base, electrophile/nucleophile and Grignard reagents",
+   "lecturer": "Qiao",
+   "order": 7,
+   "source": "Qiao Yuan Materials/Lecture1-complete notes-2026.pdf",
+   "pages": 49,
+   "note": "Claude's outline of Dr Qiao's Lecture 1 slides (the complete notes), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Reactions are drawn from the lexicon and molecules by RDKit, with curved-arrow mechanisms to step through. Lines marked Claude's are Claude's framing, not on the slides. CA2 covers Lectures 1–6 (slide 2).",
+   "skip": {
+    "1": "title",
+    "2": "timetable and assessment",
+    "3": "course outline",
+    "4": "general points for lessons",
+    "5": "lecture overview",
+    "6": "lecture goals",
+    "27": "break",
+    "44": "the end",
+    "45": "extra reading (textbook excerpt)",
+    "46": "extra reading (textbook excerpt)"
+   },
+   "sections": [],
+   "url": "https://raw.githubusercontent.com/voidory/Y2S2/Sources/Qiao Yuan Materials/Lecture1-complete notes-2026.pdf",
+   "view": "https://github.com/voidory/Y2S2/blob/Sources/Qiao Yuan Materials/Lecture1-complete notes-2026.pdf",
+   "bytes": 1132875,
+   "uncited": {
+    "1": "title",
+    "2": "timetable and assessment",
+    "3": "course outline",
+    "4": "general points for lessons",
+    "5": "lecture overview",
+    "6": "lecture goals",
+    "27": "break",
+    "44": "the end",
+    "45": "extra reading (textbook excerpt)",
+    "46": "extra reading (textbook excerpt)"
+   }
+  },
+  {
    "id": "lu-t1",
    "module": "CM2041",
    "title": "Gases, and the maths of state functions",

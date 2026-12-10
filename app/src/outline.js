@@ -87,11 +87,16 @@ function marks(n) {
   const c = confs()[key(n.id)], p = openPokes(n.id).length;
   return `${n.v > O.seen && O.seen ? '<span class="ol-new">new</span>' : ''}${p ? `<span class="ol-pn">${plural(p, 'poke')}</span>` : ''}${c ? `<span class="ol-g ${c}">${c}</span>` : ''}`;
 }
+// an opening idea (id 'open', as in Ito T5) gets a dot and the rest count from 1; otherwise count from 1
+function ideaNum(I, k) {
+  if (I.id === 'open') return '·';
+  return String(O.M.nodes.find(n => n.kind === 'idea')?.id === 'open' ? k : k + 1);
+}
 function ideaHTML(I, k) {
   const cl = kidsOf(I.id), n = practiceOf(under(I.id)).length, on = isOpen(I.id);
   const g = cl.filter(c => c.kind === 'claim').map(c => confs()[key(c.id)] || '');
   return `<li class="ol-i${on ? ' on' : ''}" id="ol-${esc(I.id)}">
-    <button type="button" class="ol-h" data-a="ol-tog" data-id="${esc(I.id)}" aria-expanded="${on}"><span class="ol-n">${k ? `${k}` : '·'}</span>
+    <button type="button" class="ol-h" data-a="ol-tog" data-id="${esc(I.id)}" aria-expanded="${on}"><span class="ol-n">${ideaNum(I, k)}</span>
       <span class="ol-t"><b>${I.title}</b><span class="ol-gist">${I.text ? rich(plain(noCites(I.text))) : ''}</span></span>
       <span class="ol-meta"><span class="ol-dots" aria-label="your grasp of its claims">${g.map(x => `<i class="${x}"></i>`).join('')}</span>${marks(I)}</span></button>
     ${on ? `<div class="ol-b">${rowTools(I, n)}<ol class="ol-cl">${cl.map(c => (c.kind === 'claim' ? claimHTML(c) : detailHTML(c))).join('')}</ol></div>` : ''}</li>`;
