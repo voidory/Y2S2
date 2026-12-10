@@ -1,0 +1,429 @@
+{
+ "lecture": "ito-t6",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Ito Topic 6 (oxidation): four ideas, lexicon reactions with their mechanisms, RDKit-checked diol and alkene stereo, prediction checks. Noted: slide 10 prints the buffer as NaHPO₄; slide 18 (sordarin) is marked not tested."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "alc",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Alcohol oxidation: the reagent decides where a primary alcohol stops",
+   "text": "Secondary alcohols go to ketones and stop. Primary alcohols go to the aldehyde, and on to the acid only if water can turn the aldehyde into its hydrate: dry PCC or PDC in CH₂Cl₂ and Swern stop at the aldehyde; PDC (or PCC) in DMF goes on to the acid [[3, 8]].",
+   "v": 1
+  },
+  {
+   "id": "alc.map",
+   "parent": "alc",
+   "kind": "claim",
+   "title": "The summary map",
+   "text": "Primary alcohol → aldehyde with PCC in CH₂Cl₂ or Swern; aldehyde → acid with NaClO₂; primary alcohol → acid directly with PCC in DMF. Secondary alcohol → ketone with PCC or Swern; ketone → ester with mCPBA (Baeyer–Villiger). Benzylic or allylic alcohol → aldehyde or ketone with MnO₂ [[3, 8]].",
+   "drill": {
+    "lex": [
+     "pcc-pdc-dry",
+     "pdc-wet",
+     "pinnick",
+     "baeyer-villiger"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "alc.cr",
+   "parent": "alc",
+   "kind": "claim",
+   "title": "Cr(VI) reagents and the chromate ester",
+   "text": "Five Cr(VI) reagents: CrO₃; Jones reagent (CrO₃, H₂SO₄, acetone); Collins reagent (CrO₃·2 pyridine, a moisture-sensitive red solid); PCC (pyridinium chlorochromate, an air-stable red solid); PDC (pyridinium dichromate) [[4]]. The alcohol forms a chromate ester; the C–H electrons form C=O and Cr(VI) leaves as Cr(IV) [[4]]. Drawn below: 2-phenylethanol to its aldehyde.<x-scheme e=\"pcc-pdc-dry\"></x-scheme>",
+   "learn": "chromate-ester",
+   "drill": {
+    "lex": [
+     "pcc-pdc-dry"
+    ],
+    "mech": "chromate-ester"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "alc.dmf",
+   "parent": "alc",
+   "kind": "claim",
+   "title": "CH₂Cl₂ (dry) or DMF (wet): the hydrate is the difference",
+   "text": "PDC in CH₂Cl₂ oxidises primary alcohols to aldehydes and secondary to ketones; in DMF a primary alcohol goes through the aldehyde to the acid [[5]]. The reason: the aldehyde does not react with PDC in dry CH₂Cl₂, but in wet DMF it adds water to the hydrate R–CH(OH)₂, which is an alcohol again and forms a chromate ester that breaks down to the acid [[6]]. Drawn below: the same alcohol taken on to the acid.<x-scheme e=\"pdc-wet\"></x-scheme>",
+   "learn": "chromate-hydrate",
+   "drill": {
+    "lex": [
+     "pdc-wet",
+     "pcc-pdc-dry"
+    ],
+    "mech": "chromate-hydrate"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.dmf",
+   "parent": "alc.dmf",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Wet or dry?",
+   "q": "Cyclohexylmethanol is treated with PDC in DMF. What is the product?",
+   "options": [
+    "cyclohexanecarboxylic acid",
+    "cyclohexanecarbaldehyde",
+    "cyclohexanone",
+    "no reaction"
+   ],
+   "answer": 0,
+   "after": "DMF (wet) lets the aldehyde form its hydrate, which PDC oxidises again [[5, 6]]. In dry CH₂Cl₂ the same reagent would stop at the aldehyde. Claude's substrate.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "alc.mno2",
+   "parent": "alc",
+   "kind": "claim",
+   "title": "MnO₂: only allylic, benzylic and propargylic alcohols",
+   "text": "MnO₂ oxidises allylic, benzylic and propargylic alcohols to the aldehyde (R = H) or ketone (R ≠ H). The slide's reason: these substrates are reactive owing to relatively higher acidity [[7]]. So MnO₂ can oxidise such an alcohol and leave an ordinary one untouched (Claude's corollary).",
+   "fig": {
+    "mols": [
+     {
+      "s": "OC/C=C/C",
+      "cap": "an allylic alcohol"
+     },
+     {
+      "s": "O=C/C=C/C",
+      "cap": "the enal (MnO₂)"
+     },
+     {
+      "s": "OCc1ccccc1",
+      "cap": "benzyl alcohol"
+     },
+     {
+      "s": "O=Cc1ccccc1",
+      "cap": "benzaldehyde (MnO₂)"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.mno2",
+   "parent": "alc.mno2",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Which OH does MnO₂ take?",
+   "q": "A diol has one allylic CH₂OH and one ordinary CH₂OH. With MnO₂, what forms?",
+   "options": [
+    "only the allylic one becomes CHO",
+    "both become CHO",
+    "both become CO₂H",
+    "the ordinary one only"
+   ],
+   "answer": 0,
+   "after": "MnO₂ acts only on allylic, benzylic and propargylic alcohols [[7]]. Claude's question; PCC would oxidise both [[3]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "alc.swern",
+   "parent": "alc",
+   "kind": "claim",
+   "title": "Swern: DMSO and oxalyl chloride, then Et₃N, at −78 °C",
+   "text": "1) (COCl)₂ and DMSO, 2) Et₃N, CH₂Cl₂, −78 °C turns RCH₂OH into RCHO (Omura and Swern, 1978). DMSO attacks oxalyl chloride; chloride attacks sulfur and the fragments leave, giving chloro(dimethyl)sulfonium; the alcohol replaces Cl on S; Et₃N removes an H from a methyl, and the CH₂⁻ takes the H on the alcohol carbon, giving the aldehyde and dimethyl sulfide [[9]].",
+   "learn": "swern",
+   "drill": {
+    "mech": "swern"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "co",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Carbonyl oxidation: aldehyde to acid (Pinnick), ketone to ester (Baeyer–Villiger)",
+   "text": "Pinnick turns an aldehyde into the acid under mild conditions; Baeyer–Villiger puts an O between the carbonyl carbon and one of its groups, and the group that migrates is the one best at carrying positive charge [[10, 11, 12, 13]].",
+   "v": 1
+  },
+  {
+   "id": "co.pinnick",
+   "parent": "co",
+   "kind": "claim",
+   "title": "Pinnick (Kraus): NaClO₂, phosphate buffer, 2-methyl-2-butene",
+   "text": "NaClO₂ (sodium chlorite) in aqueous phosphate with 2-methyl-2-butene turns RCHO into RCO₂H: mild conditions, functional-group compatible. Chlorite adds to the protonated aldehyde; a six-membered ring moves the C–H hydrogen to O and HOCl (hypochlorous acid) leaves. The alkene consumes the HOCl, through a chloronium ion to the chlorohydrin [[10]]. The slide prints the buffer as NaHPO₄. Drawn below: cinnamaldehyde to cinnamic acid, the C=C kept.<x-scheme e=\"pinnick\"></x-scheme>",
+   "learn": "pinnick-mech",
+   "drill": {
+    "lex": [
+     "pinnick"
+    ],
+    "mech": "pinnick-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "co.bv",
+   "parent": "co",
+   "kind": "claim",
+   "title": "Baeyer–Villiger: peracid adds, a group migrates to O",
+   "text": "A ketone with mCPBA gives an ester. Peracid reactivity: CF₃CO₃H > mCPBA > PhCO₃H > MeCO₃H. The peracid adds to C=O; the OH lone pair pushes, one group moves from carbon to oxygen as the O–O bond breaks, and ArCO₂⁻ leaves [[11]]. Drawn below: butanone to ethyl acetate.<x-scheme e=\"baeyer-villiger\"></x-scheme>",
+   "learn": "baeyer-villiger-mech",
+   "drill": {
+    "lex": [
+     "baeyer-villiger"
+    ],
+    "mech": "baeyer-villiger-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "co.sel",
+   "parent": "co",
+   "kind": "claim",
+   "title": "Which group migrates: tertiary > secondary > phenyl > primary > methyl",
+   "text": "With CF₃CO₃H, PhCOMe gives phenyl acetate (0% : 90%), PhCOEt 6% : 87%, PhCO-i-Pr 63% : 33%, PhCO-t-Bu 77% : 2% (methyl ester of the group shown first : phenyl ester) [[12]]. The reason: in the transition state the migrating carbon carries partial positive charge, so the group that stabilises it best moves [[13]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC(=O)c1ccccc1",
+      "cap": "acetophenone"
+     },
+     {
+      "s": "CC(=O)Oc1ccccc1",
+      "cap": "phenyl acetate: Ph migrated"
+     },
+     {
+      "s": "CC(C)(C)C(=O)c1ccccc1",
+      "cap": "pivalophenone"
+     },
+     {
+      "s": "CC(C)(C)OC(=O)c1ccccc1",
+      "cap": "t-butyl benzoate: t-Bu migrated"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "baeyer-villiger"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.bv",
+   "parent": "co.sel",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Cyclohexyl methyl ketone",
+   "q": "Cyclohexyl methyl ketone is treated with mCPBA. Which ester forms?",
+   "options": [
+    "cyclohexyl acetate: the secondary group migrates",
+    "methyl cyclohexanecarboxylate: methyl migrates",
+    "a 1 : 1 mixture",
+    "no reaction"
+   ],
+   "answer": 0,
+   "after": "Secondary beats methyl in the course's order [[12, 13]]. Claude's substrate.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "ene",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Alkene oxidation without cleavage: epoxide or syn diol, both stereospecific",
+   "text": "mCPBA adds one O in a single concerted step; OsO₄ adds two OH to the same face. In both the alkene's geometry fixes the product's relative stereochemistry [[14, 15]].",
+   "v": 1
+  },
+  {
+   "id": "ene.epox",
+   "parent": "ene",
+   "kind": "claim",
+   "title": "mCPBA epoxidation: concerted, single step",
+   "text": "Cyclohexene with mCPBA gives cyclohexene oxide through one concerted transition state [[14]]. Topic 4 has the selectivity and the ring openings. Drawn below: limonene, the lexicon's example.<x-scheme e=\"epoxidation\"></x-scheme>",
+   "learn": "epoxidation",
+   "drill": {
+    "lex": [
+     "epoxidation"
+    ],
+    "mech": "epoxidation"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ene.oso4",
+   "parent": "ene",
+   "kind": "claim",
+   "title": "OsO₄: syn-dihydroxylation, stereospecific",
+   "text": "OsO₄, then H₂O, turns an alkene into a 1,2-diol. It is stereospecific: a Z-alkene and an E-alkene give different diastereomers. The mechanism is a concerted cycloaddition to an Os(VI) osmate ester (syn addition), which water hydrolyses [[15]]. Drawn: (Z)-hex-3-ene gives the meso diol (3R,4S); the E isomer gives the (3R,4R)/(3S,4S) pair (RDKit-checked, Claude's example of the slide's R groups). Drawn below: cyclohexene to cis-cyclohexane-1,2-diol.<x-scheme e=\"oso4-diol\"></x-scheme>",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC/C=C\\CC",
+      "cap": "(Z)-hex-3-ene"
+     },
+     {
+      "s": "CC[C@@H](O)[C@H](O)CC",
+      "cap": "meso-hexane-3,4-diol (3R,4S)"
+     },
+     {
+      "s": "CC/C=C/CC",
+      "cap": "(E)-hex-3-ene"
+     },
+     {
+      "s": "CC[C@@H](O)[C@@H](O)CC",
+      "cap": "(3R,4R), with its enantiomer"
+     }
+    ]
+   },
+   "learn": "oso4-cyclo",
+   "drill": {
+    "lex": [
+     "oso4-diol",
+     "anti-diol"
+    ],
+    "mech": "oso4-cyclo"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ene.cat",
+   "parent": "ene",
+   "kind": "claim",
+   "title": "Catalytic OsO₄ with NMO",
+   "text": "The slide's stoichiometric run needs 1.0 mol OsO₄ (254 g) for 1.0 mol of the alkene with R = Et (84 g) [[15]]. With catalytic OsO₄ and NMO (N-methylmorpholine N-oxide), NMO turns the Os(VI) left after hydrolysis back into Os(VIII), so a little osmium does the whole job [[16]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.syn",
+   "parent": "ene.cat",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Syn or anti?",
+   "q": "1-Methylcyclohexene is converted in one route with cat. OsO₄/NMO and in another with mCPBA then H₃O⁺. How are the two diols related?",
+   "options": [
+    "OsO₄ gives the cis diol, epoxide opening the trans diol",
+    "both cis",
+    "both trans",
+    "the same compound"
+   ],
+   "answer": 0,
+   "after": "OsO₄ adds both O to one face [[15, 16]]; the epoxide is opened from the face opposite the O, so the two OH end up trans (Topic 4).",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "cut",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Cutting the C=C: periodate on the diol, or ozone",
+   "text": "Two ways to break an alkene into two carbonyls: make the diol and cut it with NaIO₄ (in one pot, Lemieux–Johnson), or ozonolysis, whose workup sets the oxidation level: Me₂S gives aldehydes and ketones, NaBH₄ the alcohols [[17, 19]].",
+   "v": 1
+  },
+  {
+   "id": "cut.lj",
+   "parent": "cut",
+   "kind": "claim",
+   "title": "NaIO₄ cleaves a 1,2-diol; with cat. OsO₄, the alkene (Lemieux–Johnson)",
+   "text": "OsO₄/H₂O makes the diol; sodium periodate cuts it into two aldehydes, or both steps at once with catalytic OsO₄ and NaIO₄ (Pappo, Allen, Lemieux and Johnson, 1956). Periodate (I(VII)) forms a cyclic ester with the diol; the C–C bond breaks as both C=O form, leaving I(V) [[17]]. Drawn below: 1-methylcyclohexene cut to a keto-aldehyde.<x-scheme e=\"lemieux-johnson\"></x-scheme>",
+   "learn": "periodate-cleavage",
+   "drill": {
+    "lex": [
+     "lemieux-johnson",
+     "naio4-cleavage"
+    ],
+    "mech": "periodate-cleavage"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "cut.o3",
+   "parent": "cut",
+   "kind": "claim",
+   "title": "Ozonolysis: the workup decides the product",
+   "text": "O₃ then Me₂S (or PPh₃) gives two carbonyl compounds; O₃ then NaBH₄ gives the two alcohols [[19]]. Mechanism: ozone, a 1,3-dipole, adds to the alkene (1,3-dipolar cycloaddition) to the molozonide (primary ozonide); a retro-1,3-dipolar cycloaddition splits it into a carbonyl oxide and an aldehyde, which recombine by 1,3-dipolar cycloaddition to the ozonide (secondary ozonide: potentially explosive, relatively stable). Me₂S or NaBH₄ then breaks it down [[20]]. Drawn below: 2-methylbut-1-ene.<x-scheme e=\"ozonolysis-reductive\"></x-scheme>",
+   "learn": "ozonolysis-mech",
+   "drill": {
+    "lex": [
+     "ozonolysis-reductive",
+     "kmno4-cleavage"
+    ],
+    "mech": "ozonolysis-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.o3",
+   "parent": "cut.o3",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Same alkene, two workups",
+   "q": "1-Methylcyclohexene is treated with O₃, then NaBH₄. What forms?",
+   "options": [
+    "one chain with a secondary OH at one end and a primary OH at the other",
+    "a keto-aldehyde",
+    "a keto-acid",
+    "two separate molecules"
+   ],
+   "answer": 0,
+   "after": "A ring alkene gives one chain with a carbonyl at each end; NaBH₄ instead of Me₂S takes both to alcohols [[19]]. Claude's substrate; with Me₂S it is the same keto-aldehyde as Lemieux–Johnson [[17]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "cut.app",
+   "parent": "cut",
+   "kind": "claim",
+   "title": "Birch, then ozonolysis of the electron-rich C=C",
+   "text": "4-Methylanisole with Li in liquid NH₃ gives 1-methoxy-4-methylcyclohexa-1,4-diene. O₃ cleaves the enol ether C=C to an ozonide; NaBH₄ breaks it down, giving the aldehyde (with the methoxy end as the methyl ester), which NaBH₄ reduces to the alcohol. The other C=C survives [[21]]. The ring's cis geometry is kept: the product is Z (RDKit). Drawn below: the lexicon's selective ozonolysis on a methoxy diene.<x-scheme e=\"selective-ozonolysis\"></x-scheme>",
+   "fig": {
+    "mols": [
+     {
+      "s": "COc1ccc(C)cc1",
+      "cap": "4-methylanisole"
+     },
+     {
+      "s": "COC1=CCC(C)=CC1",
+      "cap": "Birch product"
+     },
+     {
+      "s": "OCC/C(C)=C\\CC(=O)OC",
+      "cap": "the (Z) hydroxy ester"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "selective-ozonolysis",
+     "ozonolysis-reductive"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  }
+ ]
+}

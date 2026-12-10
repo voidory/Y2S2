@@ -1,0 +1,16 @@
+{
+ "id": "ito-t6",
+ "module": "CM2031",
+ "title": "Oxidation",
+ "lecturer": "Ito",
+ "order": 6,
+ "source": "CM2031_Topic6_Note_Answer.pdf",
+ "pages": 21,
+ "note": "Claude's outline of Dr Ito's Topic 6 slides (the answer version), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Reactions are drawn from the lexicon and molecules by RDKit, with curved-arrow mechanisms to step through. Lines marked Claude's are Claude's framing, not on the slides.",
+ "skip": {
+  "1": "course outline",
+  "2": "contents of Topic 6",
+  "18": "marked Not Tested (total synthesis of sordarin)"
+ },
+ "sections": []
+}
