@@ -1,0 +1,389 @@
+{
+ "lecture": "qiao-l2",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Qiao Lecture 2: epoxides as ⁺CH₂CH₂OH, which Grignards can be made, organolithiums by exchange, alkynyl nucleophiles and their reductions. Alkene geometry in the home practice checked by RDKit."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ep",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "An epoxide is the synthetic equivalent of ⁺CH₂CH₂OH",
+   "text": "Lecture 1's cut leaves R⁻ and a carbonyl cation. Cutting one carbon further from the OH leaves a cation with no C=O to stand for it, and the epoxide fills that gap: the Grignard opens the ring at carbon and the O becomes the OH two carbons away [[6, 8, 9]].",
+   "v": 1
+  },
+  {
+   "id": "ep.phen",
+   "parent": "ep",
+   "kind": "claim",
+   "title": "Phenethyl alcohol two ways",
+   "text": "Case 1: cut next to the carbinol carbon, giving PhCH₂⁻ (PhCH₂MgBr) and formaldehyde. Case 2: cut Ph–CH₂, giving Ph⁻ (PhMgBr) and ⁺CH₂CH₂OH, whose synthetic equivalent is ethylene oxide with H⁺. Actual synthesis: PhBr, Mg, Et₂O; then ethylene oxide; then H₂O [[7, 8]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "OCCc1ccccc1",
+      "cap": "2-phenylethanol"
+     },
+     {
+      "s": "Br[Mg]Cc1ccccc1",
+      "cap": "case 1: PhCH₂MgBr + HCHO"
+     },
+     {
+      "s": "Br[Mg]c1ccccc1",
+      "cap": "case 2: PhMgBr"
+     },
+     {
+      "s": "C1CO1",
+      "cap": "+ ethylene oxide"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "epoxide-grignard",
+     "grignard-carbonyl"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ep.sub",
+   "parent": "ep",
+   "kind": "claim",
+   "title": "A secondary alcohol two carbons out: a substituted epoxide",
+   "text": "PhCH₂CH(OH)R disconnects to Ph⁻ and ⁺CH₂CH(OH)R, so PhMgBr and the epoxide bearing R [[9]]. The Grignard adds to the less hindered CH₂ end (Claude's note; Ito Topic 4 gives the regiochemistry of basic ring opening). Drawn below: PhMgBr and propylene oxide.<x-scheme e=\"epoxide-grignard\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "epoxide-grignard"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "gm",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "A Grignard must not carry anything that reacts with a Grignard",
+   "text": "Grignard reagents are strong bases and good nucleophiles (conjugate-acid pKa about 40–50). So the molecule cannot carry acidic hydrogens, polar groups such as C=O or an epoxide, or a leaving group on the β-carbon [[11]].",
+   "drill": {
+    "lex": [
+     "organometallic-formation"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "gm.h",
+   "parent": "gm",
+   "kind": "claim",
+   "title": "Acidic protons: the C–Mg bond deprotonates them",
+   "text": "Carboxylic acids, alcohols, phenols, amides, amines, anilines, malonate C–H and terminal alkyne C–H all destroy the reagent: the C–Mg bond deprotonates them, in the same or another molecule [[12]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "gm.co",
+   "parent": "gm",
+   "kind": "claim",
+   "title": "C=O and epoxides: the Grignard attacks them",
+   "text": "Aldehydes, ketones, esters, amides and epoxides in the chain are attacked by the same or another Grignard molecule [[13]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "gm.beta",
+   "parent": "gm",
+   "kind": "claim",
+   "title": "β-Leaving groups: elimination to the alkene",
+   "text": "With OMe, NMe₂ or Br on the β-carbon, the C–Mg electrons form a C=C and push out the leaving group: ethene and BrMg–X. Beta-eliminations give alkenes and strong Mg–X bonds [[14]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "COCC[Mg]Br",
+      "cap": "β-OMe: eliminates"
+     },
+     {
+      "s": "C=C",
+      "cap": "ethene"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "gm.ok",
+   "parent": "gm",
+   "kind": "claim",
+   "title": "What a Grignard tolerates, and the way round the rest",
+   "text": "Alkenes, internal alkynes, chlorides, aryl ethers, acetals and silyl ethers can sit in a Grignard [[16]]. So protect the problem group first: a ketone as its acetal, an alcohol as its trimethylsilyl ether, and the Grignard can then be made (details in the protecting-groups topic) [[15]].",
+   "drill": {
+    "lex": [
+     "acetal-protection",
+     "silyl-ether"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.quiz1",
+   "parent": "gm.ok",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Quiz: which Grignard can you make?",
+   "q": "Which can be prepared? (a) BrMgCH₂CH₂NH₂, (b) BrMgCH₂CO₂H, (c) BrMgCH₂-oxirane, (d) BrMgCH₂COCH₃, (e) BrMgCH₂CH₂CH=CH₂",
+   "options": [
+    "(e), the alkene",
+    "(a), the amine",
+    "(c), the epoxide",
+    "(d), the ketone"
+   ],
+   "answer": 0,
+   "after": "The slide circles (e) [[10, 17]]: an alkene is tolerated [[16]]; NH₂ and CO₂H are acidic [[12]]; the epoxide and the ketone are attacked [[13]].",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "li",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Organolithiums: made by exchange, and the more stable carbanion wins",
+   "text": "Li and Mg are the widely used metals: highly electropositive, but not so reactive as Na and K [[18]]. RLi is made from R–X with Li metal, or by exchanging with n-BuLi, which only runs if the new carbanion is more stable than butyl: sp > sp² > sp³ [[20, 21]].",
+   "drill": {
+    "lex": [
+     "li-halogen-exchange"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "li.metal",
+   "parent": "li",
+   "kind": "claim",
+   "title": "Which metal: the electropositivity scale",
+   "text": "Na, K: too highly electropositive, highly reactive and unstable. Li, Mg: highly electropositive, widely used. Zn, Al, Ti: medium; B, Si, Sn: low; both used in specialised situations. Cu and the d-block: special [[18]]. Two ways to any organometallic: metal–halogen exchange or deprotonation of an acidic enough C–H [[19]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "li.i",
+   "parent": "li",
+   "kind": "claim",
+   "title": "Type i: R–X with two Li",
+   "text": "1-Iodobutane + 2 Li gives n-BuLi + LiI; bromocyclopropane + 2 Li gives cyclopropyllithium + LiI as drawn [[20]]. n-BuLi is commercially available, as are its isomers sec-BuLi and t-BuLi. BuLi can react with ethers, so it is stored as a hexane solution [[20]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "CCCC[Li]",
+      "cap": "n-BuLi"
+     },
+     {
+      "s": "CCC(C)[Li]",
+      "cap": "sec-BuLi"
+     },
+     {
+      "s": "CC(C)(C)[Li]",
+      "cap": "t-BuLi"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "li.ii",
+   "parent": "li",
+   "kind": "claim",
+   "title": "Type ii: exchange with n-BuLi, towards the more stable carbanion",
+   "text": "Bromobenzene with n-BuLi in THF at −78 °C gives phenyllithium and n-BuBr: the product carbanion must be more stable than n-BuLi. In general carbanion stability runs sp C⁻ > sp² C⁻ > sp³ C⁻ [[21]]. Drawn below: bromobenzene and n-BuLi.<x-scheme e=\"li-halogen-exchange\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "li-halogen-exchange"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "li.safe",
+   "parent": "li",
+   "kind": "note",
+   "title": "Why the safety slide",
+   "text": "The slide shows the 2019 news article on Sheri Sangji, a research assistant who died after a fire while handling t-butyllithium, which is pyrophoric, during a scaled-up reaction [[22]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.li",
+   "parent": "li.ii",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Will the exchange run?",
+   "q": "Which mixture gives a useful exchange, a new organolithium and n-BuBr?",
+   "options": [
+    "vinyl bromide + n-BuLi",
+    "1-bromopentane + n-BuLi",
+    "bromocyclohexane + n-BuLi",
+    "none: n-BuLi never exchanges"
+   ],
+   "answer": 0,
+   "after": "Vinyl is an sp² carbanion, more stable than sp³ butyl [[21]]. A primary or secondary alkyl bromide gives another sp³ carbanion, so nothing is gained (and alkyl halides and alkyl organometallics just sit in equilibrium [[27]]). Claude's question.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "yn",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Alkynyl nucleophiles: deprotonate, add, then set the alkene geometry",
+   "text": "A terminal alkyne (pKa about 24) is acidic enough to deprotonate with n-BuLi, EtMgBr or NaNH₂; the alkynyl metal adds to aldehydes and epoxides and, unlike other organometallics, does SN2 on alkyl halides. Reducing the triple bond afterwards gives the alkane, the Z alkene or the E alkene [[23, 25, 26]].",
+   "v": 1
+  },
+  {
+   "id": "yn.make",
+   "parent": "yn",
+   "kind": "claim",
+   "title": "Three bases for R–C≡C–H",
+   "text": "R–C≡C–H (pKa about 24) with n-BuLi at −20 °C (butane, pKa about 50) gives the lithium acetylide; EtMgBr with heat (ethane, about 50) gives the alkynyl Grignard; NaNH₂ in liquid NH₃ (NH₃, about 38) gives the sodium acetylide. The C–H compound must not carry groups that react with organolithiums. Direct deprotonation of an sp² C–H (ethene, about 43) does not usually occur [[23]]. Drawn below: pent-1-yne and NaNH₂.<x-scheme e=\"acetylide-formation\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "acetylide-formation",
+     "pka-ladder"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "yn.co",
+   "parent": "yn",
+   "kind": "claim",
+   "title": "Add to an aldehyde, then choose the reduction",
+   "text": "R–C≡C–Li adds to R′CHO to give the propargylic alcohol. Then H₂, Pd/C gives the saturated alcohol; H₂ with Lindlar's catalyst the cis (Z) allylic alcohol; Na in liquid NH₃ the trans (E) one [[25]]. Drawn below: propyne, NaNH₂, then benzaldehyde.<x-scheme e=\"acetylide-carbonyl\"></x-scheme>",
+   "fig": {
+    "mols": [
+     {
+      "s": "CCC#CC(C)O",
+      "cap": "a propargylic alcohol"
+     },
+     {
+      "s": "CC/C=C\\C(C)O",
+      "cap": "Lindlar: Z"
+     },
+     {
+      "s": "CC/C=C/C(C)O",
+      "cap": "Na, NH₃: E"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "acetylide-carbonyl",
+     "lindlar",
+     "dissolving-metal-alkyne",
+     "catalytic-hydrogenation"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "yn.ep",
+   "parent": "yn",
+   "kind": "claim",
+   "title": "Epoxides need BF₃; alkyl halides only work with alkynyl metals",
+   "text": "R–C≡C–Li opens an epoxide when BF₃ is added: the Lewis acid binds the O and makes the epoxide more reactive; then H₂O gives the homopropargylic alcohol. Grignard reagents can also be used here. With a primary alkyl iodide the acetylide does SN2 to the internal alkyne, best with primary halides [[26]]. Drawn below: propyne and 1-bromopropane.<x-scheme e=\"acetylide-alkylation\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "acetylide-alkylation",
+     "epoxide-grignard"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "yn.only",
+   "parent": "yn.ep",
+   "kind": "note",
+   "title": "Why an alkyl Grignard does not couple with an alkyl bromide",
+   "text": "The alkynyl Grignard with 1-bromobutane gives the coupled alkyne; propylmagnesium bromide with 1-bromobutane does not couple but sits in equilibrium with propyl bromide and butylmagnesium bromide. Only alkynyl metal derivatives react with alkyl halides [[27]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.quiz",
+   "parent": "yn.ep",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Quiz: propyne, EtMgBr, propylene oxide",
+   "q": "Propyne is treated with 1) CH₃CH₂MgBr, 2) propylene oxide (methyloxirane), 3) H₃O⁺. What forms?",
+   "options": [
+    "hex-4-yn-2-ol, CH₃C≡CCH₂CH(OH)CH₃",
+    "pentan-2-ol (EtMgBr opens the epoxide)",
+    "2-methylpent-3-yn-1-ol (attack at the CH carbon)",
+    "no reaction"
+   ],
+   "answer": 0,
+   "after": "The slide circles the alkynol (c) [[24]]: EtMgBr only deprotonates propyne (pKa 24 against ethane's 50) [[23]], and the alkynyl Grignard opens the epoxide at the less hindered CH₂ [[26]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC#CCC(C)O",
+      "cap": "hex-4-yn-2-ol"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "yn.home",
+   "parent": "yn",
+   "kind": "example",
+   "title": "Home practice: cis and trans allylic alcohols",
+   "text": "(Z)-4-Phenylbut-3-en-2-ol: a cis alkene, so think H₂ and Lindlar's catalyst; back to the propargylic alcohol, then phenylacetylene and acetaldehyde. (E)-5-Phenylpent-4-en-2-ol: a trans alkene, so think Na in liquid NH₃; back to the homopropargylic alcohol, then phenylacetylene and propylene oxide [[28]]. Geometry checked by RDKit.",
+   "fig": {
+    "mols": [
+     {
+      "s": "CC(O)/C=C\\c1ccccc1",
+      "cap": "(Z)-4-phenylbut-3-en-2-ol"
+     },
+     {
+      "s": "CC(O)C/C=C/c1ccccc1",
+      "cap": "(E)-5-phenylpent-4-en-2-ol"
+     },
+     {
+      "s": "C#Cc1ccccc1",
+      "cap": "phenylacetylene, the start of both"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "acetylide-carbonyl",
+     "lindlar",
+     "dissolving-metal-alkyne",
+     "epoxide-grignard"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  }
+ ]
+}

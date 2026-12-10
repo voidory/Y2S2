@@ -60,7 +60,7 @@ export function outlineHTML(L) {
   store.setPref('mapSeen', { ...S, [L.id]: M.version });
   const ideas = M.nodes.filter(n => n.kind === 'idea');
   const claims = M.nodes.filter(n => n.kind === 'claim').length, nd = M.nodes.filter(n => n.kind === 'derive').length, nc = M.nodes.filter(n => n.kind === 'check').length;
-  const how = R ? 'each claim plays its own part of the narration' : `${plural(nd, 'derivation')} to read worked and then write yourself, ${plural(nc, 'quick check')} on what the equations say`;
+  const how = R ? 'each claim plays its own part of the narration' : [nd ? `${plural(nd, 'derivation')} to read worked and then write yourself` : '', nc ? `${plural(nc, 'quick check')} ${M.nodes.some(n => n.eq) ? 'on what the equations say' : 'to answer before reading on'}` : ''].filter(Boolean).join(', ');
   return `<div class="ol-top"><p class="sm">${plural(ideas.length, 'idea')}, ${plural(claims, 'claim')}. Open what you need; ${how}. Mark your grasp and poke anything: Claude reshapes the outline from your pokes (version ${M.version}).</p>
       <p class="ol-tools"><button type="button" class="link" data-a="ol-all" data-v="1">open all</button> · <button type="button" class="link" data-a="ol-all" data-v="0">close all</button></p>
       <div id="ol-pokes">${pokesHTML()}</div></div>

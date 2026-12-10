@@ -1,0 +1,22 @@
+{
+ "id": "qiao-l2",
+ "module": "CM2031",
+ "title": "Organolithium reagents: preparations and applications",
+ "lecturer": "Qiao",
+ "order": 8,
+ "source": "Qiao Yuan Materials/Lecture 2-Complete notes.pdf",
+ "pages": 32,
+ "note": "Claude's outline of Dr Qiao's Lecture 2 slides (the complete notes), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Reactions are drawn from the lexicon and molecules by RDKit. Lines marked Claude's are Claude's framing, not on the slides. CA2 covers Lectures 1–6.",
+ "skip": {
+  "1": "title",
+  "2": "timetable and assessment",
+  "3": "course outline",
+  "4": "lecture overview",
+  "5": "lecture goals",
+  "29": "the end",
+  "30": "extra reading (textbook excerpt)",
+  "31": "extra reading (textbook excerpt)",
+  "32": "extra reading (textbook excerpt)"
+ },
+ "sections": []
+}

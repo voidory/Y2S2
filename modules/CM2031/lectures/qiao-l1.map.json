@@ -428,7 +428,7 @@
    "kind": "example",
    "basis": "claude",
    "title": "Practice from the slides: phenethyl alcohol two ways",
-   "text": "The slide asks for two Grignard routes to 2-phenylethanol and leaves it for practice [[43]]. Claude's answer, both from the reaction wheel [[33, 34]]: cut the C1–C2 bond, giving PhCH₂MgBr + formaldehyde (as in the primary-alcohol pattern [[35]]); or cut Ph–C2, giving PhMgBr + ethylene oxide (an epoxide gives R–CH₂CH₂OH [[34]]).",
+   "text": "The slide asks for two Grignard routes to 2-phenylethanol and leaves it for practice [[43]]. Claude's answer, both from the reaction wheel [[33, 34]]: cut the C1–C2 bond, giving PhCH₂MgBr + formaldehyde (as in the primary-alcohol pattern [[35]]); or cut Ph–C2, giving PhMgBr + ethylene oxide (an epoxide gives R–CH₂CH₂OH [[34]]). Lecture 2 opens with the same two routes.",
    "fig": {
     "mols": [
      {
