@@ -1,0 +1,492 @@
+{
+ "lecture": "ito-t1",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Ito Topic 1 (nucleophilic substitution, revision of CM1002): seven ideas, lexicon reactions with their mechanisms, RDKit-checked configurations, prediction checks. Noted: slide 15's mechanism draws the base as ⁻OMe though the reagent is t-BuOK."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "two",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Two mechanisms: SN2 in one step with inversion, SN1 through a cation with racemisation",
+   "text": "Every substitution question asks four things: rate, mechanism, stereochemistry, and whether elimination competes [[2]]. The rate law tells the mechanisms apart: SN2 depends on substrate and nucleophile, SN1 on the substrate alone [[6, 36]].",
+   "v": 1
+  },
+  {
+   "id": "two.rate",
+   "parent": "two",
+   "kind": "claim",
+   "title": "Rate laws and the rate-determining step",
+   "text": "Rate ∝ [X]; k = A e^(−Ea/RT); rate = k[X]ᵐ[Y]ⁿ, with m and n found by experiment, and they report on the rate-determining step, the slowest step, the one with the highest activation energy [[3]]. HBr adding to ethylene shows a two-step profile: the first transition state, to the carbocation, is the rate-determining one [[4]]. Stabilising the transition state lowers the activation energy and raises the rate [[13]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "two.sn2",
+   "parent": "two",
+   "kind": "claim",
+   "title": "SN2: bimolecular, one step, inversion",
+   "text": "Nu⁻ attacks as L leaves, in a single step [[5]]. For I⁻ + CH₃Br, rate = k[CH₃Br][I⁻]: both are in the transition state, and the carbon's configuration is inverted [[6]]; the carbon passes through a planar arrangement with Nu and X on opposite sides [[7, 13]]. Drawn below: (S)-2-bromobutane with azide to (R)-2-azidobutane (RDKit).<x-scheme e=\"sn2-inversion\"></x-scheme>",
+   "learn": "sn2-inversion",
+   "drill": {
+    "lex": [
+     "sn2-inversion"
+    ],
+    "mech": "sn2-inversion"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "two.sn1",
+   "parent": "two",
+   "kind": "claim",
+   "title": "SN1: unimolecular, two steps, loss of chirality",
+   "text": "L leaves first to give a carbocation, then Nu⁻ adds [[5]]. For MeOH + t-BuBr, rate = k[CMe₃Br]: only the substrate is in the transition state, and the carbon loses its chirality [[36]]. The steps: ionisation (slow), attack of MeOH on the cation (fast), loss of the proton to the solvent (fast) [[37]]. The planar cation is attacked from either face: racemic in theory, 50% inversion and 50% retention [[38]]. Drawn below: t-BuBr in water to t-BuOH.<x-scheme e=\"sn1\"></x-scheme>",
+   "learn": "sn1",
+   "drill": {
+    "lex": [
+     "sn1"
+    ],
+    "mech": "sn1"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "two.dogma",
+   "parent": "two",
+   "kind": "claim",
+   "title": "An aside: SN2-like inversion at a tertiary centre",
+   "text": "Pronin, Reiher and Shenvi (Nature 2013) turned tertiary alcohols into tertiary isonitriles with inversion, through the trifluoroacetate and Sc(OTf)₃ with TMSCN: 'breaking dogma' [[18]]. Shown as research, not as a rule to apply.",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "el",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "SN2 rate: first the electrophile, crowded or not",
+   "text": "Four factors set the SN2 rate: the electrophile's steric and electronic nature, the nucleophile, the leaving group and the solvent [[8]]. Steric crowding at the carbon matters most: methyl reacts millions of times faster than tertiary [[9, 10]].",
+   "v": 1
+  },
+  {
+   "id": "el.ster",
+   "parent": "el",
+   "kind": "claim",
+   "title": "Methyl > primary > secondary > neopentyl > tertiary",
+   "text": "R₃CX < R₂CHX < RCH₂X < CH₃X: the least crowded reacts fastest [[9]]. For R–Br + Cl⁻ the relative rates are tertiary < 1, neopentyl 1, secondary 500, primary 40,000, methyl 2,000,000; the hindered substrate has the higher barrier [[10]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "el.elec",
+   "parent": "el",
+   "kind": "claim",
+   "title": "No SN2 at C=C or on an arene; allylic, benzylic and α-alkoxy C–X are faster",
+   "text": "Vinyl and aryl halides do not react: the π electron cloud blocks the nucleophile's approach (electrostatic repulsion). Allylic and benzylic C–X bonds are weaker (289 and 293 kJ/mol against 338 for CH₃CH₂–Cl) and promote SN2 [[11]]. With I⁻: MeCl 200, i-PrCl 0.02, allyl chloride 79, benzyl chloride 200, MeOCH₂Cl 920; the π system or the oxygen lone pair conjugates with the transition state [[12]]. Drawn below: one equivalent of cyanide picking the allylic C–Br of a dibromide.<x-scheme e=\"sn2-chemoselectivity\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "sn2-chemoselectivity"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "el.ca1",
+   "parent": "el",
+   "kind": "claim",
+   "title": "The CA1 question on the slides",
+   "text": "From CM2031 AY22/23 CA1: a tribromide with one allylic, one vinylic and one ordinary primary C–Br and NaN₃ (1.0 equiv). Product F replaces only the allylic Br [[14]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "BrCC=C(Br)CCBr",
+      "cap": "the tribromide"
+     },
+     {
+      "s": "[N-]=[N+]=NCC=C(Br)CCBr",
+      "cap": "F: azide at the allylic carbon"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "sn2-chemoselectivity"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "nu",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Nucleophiles: charge, and in solution, size",
+   "text": "An anion beats its neutral conjugate acid, and in solution nucleophilicity rises down a group (I⁻ > Br⁻ > Cl⁻, SH⁻ > OH⁻), because small anions are held back by solvation [[20, 48]].",
+   "v": 1
+  },
+  {
+   "id": "nu.order",
+   "parent": "nu",
+   "kind": "claim",
+   "title": "The nucleophilicity order",
+   "text": "Nucleophiles may be anions (neutral product) or neutral (positively charged product): CH₃S⁻, HS⁻, CN⁻, N₃⁻, I⁻, CH₃O⁻, HO⁻, Cl⁻, NH₃, CH₃CO₂⁻, (CH₃)₃N and H⁻ all displace Br⁻ from CH₃Br [[19]]. Relative rates with CH₃Br: H₂O 1, CH₃CO₂⁻ 500, NH₃ 700, Cl⁻ 1,000, OH⁻ 16,000, CH₃O⁻ 25,000, I⁻ 100,000, CN⁻ and HS⁻ 125,000. OH⁻ > H₂O and NH₂⁻ > NH₃ [[20]]. Electronegativities are on the periodic table [[21]]. Against CH₃OH = 1, PhO⁻ is 560,000 and CH₃O⁻ 1,900,000: resonance spreads phenoxide's charge onto the ring [[22]].",
+   "drill": {
+    "lex": [
+     "base-vs-nucleophile"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "nu.amine",
+   "parent": "nu",
+   "kind": "claim",
+   "title": "Amines alkylate more than once",
+   "text": "Iodobutane (100 mol) with NH₃ (100 mol) gives butylamine (30 mol) and three side products: dibutylamine (10 mol), tributylamine (10 mol) and the tetrabutylammonium iodide (5 mol), with 45 mol NH₃ recovered: each amine is itself a nucleophile, alkylated again after loss of H⁺ [[23]]. Drawn below: an aniline N-alkylated twice by 1,4-dibromobutane.<x-scheme e=\"n-alkylation\"></x-scheme>",
+   "learn": "amine-overalkylation",
+   "drill": {
+    "lex": [
+     "n-alkylation"
+    ],
+    "mech": "amine-overalkylation"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "nu.gab",
+   "parent": "nu",
+   "kind": "claim",
+   "title": "Gabriel synthesis: one alkylation, then hydrazine",
+   "text": "Phthalimide and KOH give the phthalimide anion, which does one SN2 on iodobutane; hydrazine removes the phthalimide by acyl substitution, releasing butylamine (Gabriel, 1887) [[24]]. Drawn below: iodobutane to butylamine, the slide's case.<x-scheme e=\"gabriel\"></x-scheme>",
+   "learn": "gabriel",
+   "drill": {
+    "lex": [
+     "gabriel"
+    ],
+    "mech": "gabriel"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.nu",
+   "parent": "nu.gab",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Butylamine cleanly",
+   "q": "Why does the Gabriel route give butylamine without the di-, tri- and tetrabutyl products?",
+   "options": [
+    "the N–alkyl phthalimide's N has no lone pair to spare and no H left: it cannot react again",
+    "hydrazine destroys the side products",
+    "iodobutane is used in excess",
+    "KOH removes them"
+   ],
+   "answer": 0,
+   "after": "The imide N is flanked by two C=O, and after one alkylation it carries no H; the amine is freed only at the end [[23, 24]]. Claude's wording of the reason.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "lg",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Leaving groups: stable anions leave; turn OH into one first",
+   "text": "A leaving group is good when its anion is stable, roughly when the conjugate acid has pKa below 10. So OH, OR, NH₂ and F do not leave in SN2, and an alcohol is first converted to a tosylate, chlorosulfite, phosphite or Mitsunobu intermediate [[25, 27]].",
+   "v": 1
+  },
+  {
+   "id": "lg.order",
+   "parent": "lg",
+   "kind": "claim",
+   "title": "F⁻ < Cl⁻ < Br⁻ < I⁻ < TsO⁻",
+   "text": "Relative reactivity: OH⁻, NH₂⁻, OR⁻ ≪ 1; F⁻ 1; Cl⁻ 200; Br⁻ 10,000; I⁻ 30,000; TsO⁻ 60,000 (p-toluenesulfonate). Stable anions are good leaving groups, more so when the charge can be delocalised; a very basic or small leaving group retards SN2, so alkyl fluorides, alcohols, ethers and amines typically do not react, especially under basic conditions. Rough guide: the conjugate acid's pKa below 10 [[25]]. In the transition state the charge is spread over Nu and Y, so the better Y stabilises it, the lower the barrier [[26]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "lg.why",
+   "parent": "lg",
+   "kind": "claim",
+   "title": "Why good nucleophiles are good leaving groups",
+   "text": "Leaving ability I⁻ > Br⁻ > Cl⁻ > F⁻ follows anion stability (HI > HBr > HCl > HF in acidity; H–I is the weakest bond). Nucleophilicity is I⁻ > Br⁻ > Cl⁻ > F⁻ in solution, though basicity runs the other way, and reverses in the gas phase: smaller anions are better solvated [[48]]. F⁻ leaves worse although it is better solvated, because the R–F bond is much harder to break (dissociation 536 against 209 kJ/mol for R–I; solvation 465 against 275) [[49]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "lg.ts",
+   "parent": "lg",
+   "kind": "claim",
+   "title": "TsCl, pyridine: OH becomes OTs, with retention",
+   "text": "–OH is a poor leaving group, the conjugate base of the weak acid H₂O. TsCl and pyridine make the tosylate by acyl-type substitution at sulfur, so the carbon keeps its configuration; a nucleophile then displaces TsO⁻ by SN2, with inversion [[27]]. Acyl substitution goes through a short-lived tetrahedral intermediate [[28]]. Drawn below: (R)-butan-2-ol to its tosylate, configuration kept.<x-scheme e=\"tosylation\"></x-scheme>",
+   "learn": "tosylation",
+   "drill": {
+    "lex": [
+     "tosylation"
+    ],
+    "mech": "tosylation"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "lg.socl2",
+   "parent": "lg",
+   "kind": "claim",
+   "title": "SOCl₂: inversion in pyridine, retention in ether",
+   "text": "In pyridine: the alcohol attacks S, Cl⁻ leaves, pyridine takes the H and then replaces Cl on S; free Cl⁻ attacks the carbon from the back (SN2), giving R–Cl with inversion, plus SO₂ [[29]]. In diethyl ether: the chlorosulfite forms and HCl leaves as a gas; the Cl on S is delivered to the same face as SO₂ leaves (SNi), with retention of configuration [[30]]. Drawn below: (R)-butan-2-ol to (R)-2-chlorobutane in ether (RDKit).<x-scheme e=\"socl2-sni\"></x-scheme>",
+   "learn": "socl2-sni",
+   "also": [
+    "socl2-pyridine"
+   ],
+   "drill": {
+    "lex": [
+     "socl2-sni"
+    ],
+    "mech": "socl2-sni"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "lg.pbr3",
+   "parent": "lg",
+   "kind": "claim",
+   "title": "PBr₃: inversion, stepwise",
+   "text": "The OH substitutes at P of PBr₃ (Br⁻ leaves); Br⁻ then attacks the carbon by SN2, displacing HOPBr₂: inversion of the stereocentre, stepwise [[31]]. Drawn below: (R)-butan-2-ol to (S)-2-bromobutane (RDKit).<x-scheme e=\"pbr3\"></x-scheme>",
+   "learn": "pbr3",
+   "drill": {
+    "lex": [
+     "pbr3"
+    ],
+    "mech": "pbr3"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "lg.mits",
+   "parent": "lg",
+   "kind": "claim",
+   "title": "Mitsunobu: alcohol to ester with inversion",
+   "text": "ROH + PhCO₂H with DEAD (diethyl azodicarboxylate) and PPh₃ gives the ester with inversion, stepwise (Mitsunobu, 1967) [[32]]. PPh₃ adds to DEAD, and the adduct takes the acid's proton (carboxylate made); the alcohol O attacks P (alcohol activated); the carboxylate displaces Ph₃PO by SN2 [[33]]. Drawn below: (R)-butan-2-ol and benzoic acid to the (S)-ester.<x-scheme e=\"mitsunobu\"></x-scheme>",
+   "learn": "mitsunobu",
+   "drill": {
+    "lex": [
+     "mitsunobu"
+    ],
+    "mech": "mitsunobu"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.lg",
+   "parent": "lg.mits",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Keep or invert?",
+   "q": "(R)-Butan-2-ol is to become 2-chlorobutane with the same configuration at C2. Which conditions?",
+   "options": [
+    "SOCl₂ in diethyl ether (SNi)",
+    "SOCl₂ in pyridine",
+    "TsCl/pyridine, then NaCl"
+   ],
+   "answer": 0,
+   "after": "Only SNi keeps the configuration in one step [[30]]. Pyridine gives inversion [[29]]; the tosylate keeps the configuration and Cl⁻ then inverts it [[27]]. Claude's question.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "sol",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Solvent: polar aprotic for SN2, polar protic for SN1",
+   "text": "A protic solvent hydrogen-bonds the nucleophile, so SN2 slows; a polar aprotic solvent dissolves the salt by holding the cation and leaves the anion bare. SN1 instead needs the cation and leaving group stabilised, which polar protic solvents do [[34, 35, 45]].",
+   "v": 1
+  },
+  {
+   "id": "sol.sn2",
+   "parent": "sol",
+   "kind": "claim",
+   "title": "SN2: CH₃OH 1 … HMPA 200,000",
+   "text": "Protic solvents (H₂O, CH₃OH: labile H⁺) hydrogen-bond the nucleophile, stabilising it: higher activation energy, slower rate [[34]]. For CH₃CH₂CH₂CH₂Br + NaN₃: CH₃OH 1, H₂O 7, DMSO 1,300, DMF 2,800, CH₃CN 5,000, HMPA 200,000. Polar aprotic solvents solubilise ionic salts by stabilising the cation, but form no hydrogen bonds with anions, which enhances nucleophilicity [[35]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.sol",
+   "parent": "sol.sn2",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Choose the solvent",
+   "q": "NaCN is to displace bromide from 1-bromopentane by SN2. Which solvent gives the fastest reaction?",
+   "options": [
+    "DMSO",
+    "methanol",
+    "water",
+    "ethanol"
+   ],
+   "answer": 0,
+   "after": "The slide's ranking for azide holds for any anionic nucleophile: polar aprotic leaves the anion unsolvated [[35]]. Claude's case.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "sol.sn1",
+   "parent": "sol",
+   "kind": "claim",
+   "title": "SN1: water 100,000 times faster than ethanol",
+   "text": "In SN2 the solvent acts on the nucleophile; in SN1 on the transition state: polar solvents stabilise the carbocation-like transition state, and protic solvents solvate both ions [[45]]. For t-BuCl + ROH: ethanol 1, 40% water/60% ethanol 100, 80% water 14,000, water 100,000. Dielectric polarisations: aprotic hexane 1.9 … DMSO 48; protic acetic acid 6.2 … water 80.4 [[46]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "s1",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "SN1 rate is the cation's stability; the nucleophile does not count",
+   "text": "Same four factors, but the nucleophile is not in the rate-determining step, so only the electrophile, the leaving group and the solvent matter; the more stable the carbocation, the faster [[39, 40, 43, 47]].",
+   "v": 1
+  },
+  {
+   "id": "s1.cat",
+   "parent": "s1",
+   "kind": "claim",
+   "title": "Tertiary fastest; allylic, benzylic and heteroatom cations too",
+   "text": "Tertiary alkyl halides are most reactive: the rate is set by carbocation stability, the reverse of the SN2 order [[40]]. Solvolysis in aqueous formic acid: methyl < 1, ethyl < 1, isopropyl 43, t-butyl 100,000,000; methyl < primary < allyl ≈ benzyl ≈ secondary < tertiary [[41]]. Stable cations: tertiary (good), secondary (not so good), allylic and benzylic (conjugated), and oxygen- or nitrogen-stabilised (oxonium, iminium). ROCH₂–X, Bn–X and allyl–X also react by SN2 [[42]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "s1.nu",
+   "parent": "s1",
+   "kind": "claim",
+   "title": "The nucleophile is not in the rate law; H₂O leaves under acid",
+   "text": "2-Methyl-2-propanol with HX gives the alkyl halide at the same rate for X = Cl, Br, I: rate = k[CMe₃OH] [[43]]. Leaving ability follows the SN2 trend, H₂O < Cl⁻ < Br⁻ < I⁻ ≈ TsO⁻, and H₂O can leave in SN1 under acidic conditions: protonation of O, loss of water to the cation, attack by Br⁻ [[44]].",
+   "learn": "sn1-hbr",
+   "drill": {
+    "lex": [
+     "sn1"
+    ],
+    "mech": "sn1-hbr"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.s1",
+   "parent": "s1.nu",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Rank by SN1",
+   "q": "Rank by SN1 rate in aqueous formic acid: 2-bromopropane, bromoethane, 2-bromo-2-methylpropane.",
+   "options": [
+    "2-bromo-2-methylpropane > 2-bromopropane > bromoethane",
+    "bromoethane > 2-bromopropane > 2-bromo-2-methylpropane",
+    "all the same",
+    "2-bromopropane fastest"
+   ],
+   "answer": 0,
+   "after": "Tertiary 100,000,000, secondary 43, primary < 1 [[41]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "se",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Substitution or elimination: read the table by substrate and base",
+   "text": "One table decides it: the substrate (methyl to tertiary) against the reagent (poor nucleophile, weakly basic nucleophile, strong unhindered base, strong hindered base) [[16]].",
+   "v": 1
+  },
+  {
+   "id": "se.table",
+   "parent": "se",
+   "kind": "claim",
+   "title": "The SN/E table",
+   "text": "Methyl: no reaction with a poor nucleophile (H₂O, ROH, acid conditions), otherwise SN2. Primary unhindered: SN2, except E2 with a strongly basic hindered nucleophile (DBU, DBN, t-BuO⁻). Primary hindered: SN2 with a weakly basic nucleophile (I⁻, RS⁻), otherwise E2. Secondary: SN1/E1 (slow) with a poor nucleophile, SN2 with a weakly basic one, E2 with strong bases. Tertiary: E1 or SN1 with a poor nucleophile, SN1/E1 with a weakly basic one, E2 with strong bases [[16]]. Drawn below: 1-iodobutane with a strong base to but-1-ene.<x-scheme e=\"e2-zaitsev-hofmann\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "e2-zaitsev-hofmann",
+     "base-vs-nucleophile",
+     "sn2-inversion",
+     "sn1"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "se.quiz",
+   "parent": "se",
+   "kind": "claim",
+   "title": "The two E2 quizzes",
+   "text": "1-Iodobutane with t-BuOK gives but-1-ene by E2 [[15]]; the slide's arrows draw the base as ⁻OMe although the reagent is t-BuO⁻. 2-Iodo-2-methylpentane with MeO⁻ gives two E2 alkenes, 2-methylpent-1-ene (A) and 2-methylpent-2-ene (B), from the two kinds of H next to the C–I [[17]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "CCCC(C)(C)I",
+      "cap": "2-iodo-2-methylpentane"
+     },
+     {
+      "s": "C=C(C)CCC",
+      "cap": "A"
+     },
+     {
+      "s": "CC=C(C)C",
+      "cap": "B"
+     }
+    ]
+   },
+   "learn": "e2",
+   "drill": {
+    "lex": [
+     "e2-zaitsev-hofmann"
+    ],
+    "mech": "e2"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.se",
+   "parent": "se.quiz",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Secondary halide, two reagents",
+   "q": "2-Bromopropane is treated once with NaI in acetone and once with t-BuOK. What forms?",
+   "options": [
+    "2-iodopropane (SN2), then propene (E2)",
+    "propene both times",
+    "2-iodopropane both times",
+    "propan-2-ol, then propene"
+   ],
+   "answer": 0,
+   "after": "Secondary with a weakly basic nucleophile (I⁻): SN2; with a strong hindered base: E2 [[16]]. Claude's pair; acetone is Claude's choice of a polar aprotic solvent [[35]].",
+   "v": 1,
+   "text": ""
+  }
+ ]
+}
