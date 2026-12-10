@@ -1,0 +1,383 @@
+{
+ "lecture": "qiao-l4",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Qiao Lecture 4: base choice by pKa, malonic and acetoacetic ester syntheses, direct alkylation with LDA, kinetic against thermodynamic enolates, O- against C-alkylation."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "base",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Match the base to the α-H: the pKa gap decides how much enolate forms",
+   "text": "An enolate attacks an alkyl halide by SN2 at its α-carbon [[7]]. How much enolate you have depends on the gap between the α-H's pKa and the base's conjugate acid: hydroxide makes almost none from a ketone, LDA makes all of it, and a 1,3-dicarbonyl is acidic enough for ethoxide [[8, 9]].",
+   "v": 1
+  },
+  {
+   "id": "base.sn2",
+   "parent": "base",
+   "kind": "claim",
+   "title": "α-Alkylation is an SN2 on R–X",
+   "text": "PhCOCH₃, base, then X–R gives PhCOCH₂R. R should be primary or methyl, with allylic and benzylic best; X a good leaving group, I⁻, ⁻OTs > Br⁻ > Cl⁻. Nucleophilicity: enolate > enamine > enol [[7]]. Drawn below: acetone, LDA, then allyl bromide.<x-scheme e=\"enolate-alkylation\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "enolate-alkylation"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "base.lda",
+   "parent": "base",
+   "kind": "claim",
+   "title": "HO⁻ gives 1 in 10⁵; LDA gives all of it",
+   "text": "Read each equilibrium as left : right. Acetone (pKa 20) with ⁻OH (water, 15): 10⁵ : 1, almost no enolate. With LDA (i-Pr₂NH, 36): 1 : 10¹⁶, all enolate. LDA (LiN-i-Pr₂) is made from n-BuLi (50) and i-Pr₂NH [[8]]. The ratio is 10 to the pKa gap (Claude's gloss: 20 − 15 = 5, 36 − 20 = 16).",
+   "drill": {
+    "lex": [
+     "pka-ladder",
+     "kinetic-enolate"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "base.why",
+   "parent": "base.lda",
+   "kind": "note",
+   "title": "Why complete enolate formation matters",
+   "text": "With a strong base the anion forms completely before the alkyl halide goes in; a weak base leaves the anion in equilibrium with the starting material [[25]], which can then react with its own enolate (Claude's link to the aldol problem [[16]]).",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.base",
+   "parent": "base.lda",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Which base for which C–H?",
+   "q": "Which pairing leaves the substrate almost completely deprotonated?",
+   "options": [
+    "diethyl malonate (13) with NaOEt (EtOH 16)",
+    "acetone (20) with NaOH (water 15)",
+    "ethyl acetate (25) with NaOEt (EtOH 16)",
+    "acetone (20) with Et₃N (Et₃NH⁺ 10)"
+   ],
+   "answer": 0,
+   "after": "Only malonate is more acidic than the base's conjugate acid, by 3 units, so about 10³ : 1 enolate [[9]]. The others sit far on the ketone or ester side [[8]]. Claude's question, course pKa values.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "mal",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Malonic and acetoacetic esters: alkylate, hydrolyse, lose CO₂",
+   "text": "The CH₂ between two esters (pKa 13) is removed by NaOEt (EtOH 16) and alkylated; hydrolysis and heat then remove one carboxyl as CO₂. The net change is an acid (from malonate) or a methyl ketone (from acetoacetate) with a new alkyl group on the α-carbon [[9, 10, 11, 13]].",
+   "v": 1
+  },
+  {
+   "id": "mal.acid",
+   "parent": "mal",
+   "kind": "claim",
+   "title": "Malonate: much more easily deprotonated",
+   "text": "Ethyl acetate 25, diethyl malonate 13, NaOEt's conjugate acid 16. Malonate is much more easily deprotonated, by a rather weaker base: its anion is shared over both C=O groups [[9]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "CCOC(C)=O",
+      "cap": "ethyl acetate, 25"
+     },
+     {
+      "s": "CCOC(=O)CC(=O)OCC",
+      "cap": "diethyl malonate, 13"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mal.seq",
+   "parent": "mal",
+   "kind": "claim",
+   "title": "The sequence: NaOEt, R–Br, NaOH, H₃O⁺ and heat",
+   "text": "1) NaOEt, EtOH; 2) R–Br; 3) NaOH; 4) H₃O⁺, Δ turns diethyl malonate into RCH₂CO₂H. Retrosynthesis: the acid's α-carbon is a ⁻CH₂CO₂H synthon whose equivalent is malonate, with X–R [[10, 11]]. Drawn below: malonate and 1,4-dibromobutane closing a ring.<x-scheme e=\"malonic-ester\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "malonic-ester",
+     "decarboxylation"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mal.co2",
+   "parent": "mal",
+   "kind": "claim",
+   "title": "Decarboxylation: a six-membered ring",
+   "text": "The substituted malonic acid loses CO₂ on heating through a six-membered cyclic transition state: the C=O oxygen takes the acid's H, the C–C bond breaks, and the enol formed tautomerises to the acid [[10]]. Drawn below: acetoacetic acid to acetone.<x-scheme e=\"decarboxylation\"></x-scheme>",
+   "learn": "decarboxylation-mech",
+   "drill": {
+    "lex": [
+     "decarboxylation"
+    ],
+    "mech": "decarboxylation-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mal.two",
+   "parent": "mal",
+   "kind": "claim",
+   "title": "Two alkylations: allyl, then methyl",
+   "text": "2-Methylpent-4-enoic acid disconnects to ⁻CH(CO₂H) with ⁺CH₃ and the allyl cation, so malonate, allyl bromide and MeI. Synthesis: NaOEt, allyl bromide; NaOEt, CH₃I; then NaOH, H₃O⁺, Δ [[12]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "C=CCC(C(=O)OCC)C(=O)OCC",
+      "cap": "after allyl bromide"
+     },
+     {
+      "s": "C=CCC(C)(C(=O)OCC)C(=O)OCC",
+      "cap": "after CH₃I"
+     },
+     {
+      "s": "C=CCC(C)C(=O)O",
+      "cap": "2-methylpent-4-enoic acid"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "malonic-ester"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mal.aa",
+   "parent": "mal",
+   "kind": "claim",
+   "title": "Acetoacetic ester: the route to a methyl ketone",
+   "text": "Hex-5-en-2-one disconnects to the acetone enolate and the allyl cation; the equivalent is ethyl acetoacetate with allyl bromide. NaOEt/EtOH, allyl bromide, then NaOH and H₃O⁺/Δ; the β-keto acid decarboxylates to the ketone [[13]]. Drawn below: ethyl acetoacetate to hex-5-en-2-one.<x-scheme e=\"acetoacetic-ester\"></x-scheme>",
+   "learn": "acetoacetic-alkylation",
+   "drill": {
+    "lex": [
+     "acetoacetic-ester",
+     "decarboxylation"
+    ],
+    "mech": "acetoacetic-alkylation"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.mal",
+   "parent": "mal.aa",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Malonate or acetoacetate?",
+   "q": "You want 4-phenylbutan-2-one, PhCH₂CH₂COCH₃, by this lecture's method. Which pair?",
+   "options": [
+    "ethyl acetoacetate + benzyl bromide",
+    "diethyl malonate + benzyl bromide",
+    "ethyl acetoacetate + bromobenzene",
+    "diethyl malonate + PhCH₂CH₂Br"
+   ],
+   "answer": 0,
+   "after": "A methyl ketone comes from acetoacetate [[13]]; malonate gives an acid [[11]]. The new bond is CH₂–CH₂Ph, so the halide is benzyl bromide; an aryl halide does not do SN2 [[7]]. Claude's question.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "lda",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Direct α-alkylation: LDA at −78 °C, then R–X",
+   "text": "A simple ketone, ester or nitrile needs 100% enolate formation, so a strong base: LDA in THF at −78 °C, then the alkyl halide [[14, 15, 16]]. Aldehydes are the exception: they are attacked by their own enolate [[16]].",
+   "v": 1
+  },
+  {
+   "id": "lda.k",
+   "parent": "lda",
+   "kind": "claim",
+   "title": "Ketones, lactones, esters, nitriles",
+   "text": "Cyclohexanone, LDA, then BnBr gives 2-benzylcyclohexanone (the alternative disconnection uses ethyl 2-oxocyclohexanecarboxylate) [[14]]. γ-Butyrolactone and t-butyl cyclopentanecarboxylate are alkylated the same way, with BnBr and CH₃I [[15]]. Phenylacetonitrile, LDA, then CH₃I gives 2-phenylpropanenitrile [[16]]. Drawn below: acetonitrile and benzyl bromide.<x-scheme e=\"nitrile-alkylation\"></x-scheme>",
+   "fig": {
+    "mols": [
+     {
+      "s": "O=C1CCCCC1Cc1ccccc1",
+      "cap": "2-benzylcyclohexanone"
+     },
+     {
+      "s": "O=C1OCCC1Cc1ccccc1",
+      "cap": "the benzylated lactone"
+     },
+     {
+      "s": "CC(C#N)c1ccccc1",
+      "cap": "2-phenylpropanenitrile"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "enolate-alkylation",
+     "nitrile-alkylation"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "lda.ald",
+   "parent": "lda",
+   "kind": "claim",
+   "title": "Aldehydes: the self-aldol cannot be avoided",
+   "text": "Propanal with LDA forms the enolate, but the aldehyde is a very reactive electrophile: the enolate attacks unreacted propanal (self-aldol) instead of waiting for R–X [[16]]. Lecture 5 turns this into a reaction.",
+   "drill": {
+    "lex": [
+     "aldol"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "lda.se",
+   "parent": "lda",
+   "kind": "claim",
+   "title": "Selenium: the enolate to the enone",
+   "text": "Cyclohexanone, LDA, then PhSeCl gives 2-(phenylseleno)cyclohexanone; H₂O₂ oxidises Se to the selenoxide, which eliminates (the O takes the β-H in a ring) to cyclohex-2-enone and PhSeOH [[17]]. Drawn below: cyclohexanone to cyclohexenone.<x-scheme e=\"selenoxide-elimination\"></x-scheme>",
+   "learn": "selenoxide-mech",
+   "drill": {
+    "lex": [
+     "selenoxide-elimination"
+    ],
+    "mech": "selenoxide-mech"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "reg",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Unsymmetrical ketones: LDA cold for the kinetic enolate, NaOEt warm for the thermodynamic one",
+   "text": "2-Methylcyclohexanone has α-H on both sides. Removing the H on the CH₃ side gives the more substituted, more stable thermodynamic enolate, with the larger activation energy (slow); removing the other gives the less substituted, less stable kinetic enolate, with the smaller (fast) [[18, 20]].",
+   "v": 1
+  },
+  {
+   "id": "reg.cond",
+   "parent": "reg",
+   "kind": "claim",
+   "title": "The conditions",
+   "text": "Kinetic control, LDA in THF at −78 °C: the less substituted enolate is major. Thermodynamic control, NaOEt in EtOH with heat: the more substituted is major [[19]]. Thermodynamic: reversible (equilibrium), weaker base, higher temperature, protic or aprotic solvent. Kinetic: irreversible, stronger and bulky base, low temperature (−78 °C), aprotic solvent [[21]]. Thermodynamic enolates are favoured by excess ketone, high temperature and long reaction time; kinetic ones by a strong, hindered base, low temperature and short reaction time [[26]]. Drawn below: 2-methylcyclohexanone, LDA, MeI.<x-scheme e=\"kinetic-enolate\"></x-scheme> Drawn below: the same ketone, NaOEt, MeI.<x-scheme e=\"thermodynamic-enolate\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "kinetic-enolate",
+     "thermodynamic-enolate"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "reg.ts",
+   "parent": "reg.cond",
+   "kind": "note",
+   "title": "Why: the bulky base reaches the open side faster",
+   "text": "The two transition states: the base must approach H_a beside the methyl or H_b on the open side; the curve to the kinetic enolate has the lower barrier, the curve to the thermodynamic enolate ends lower [[20]]. The two pathways, each followed by Me–X, give regioisomeric products [[26]]. (That the methyl hinders the approach is Claude's reading of the drawn transition states.)",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.reg",
+   "parent": "reg.cond",
+   "kind": "check",
+   "strategy": "predict",
+   "title": "Self practice: LDA, then allyl bromide",
+   "q": "2-Methylcyclohexanone is treated with LDA in THF at −78 °C, then allyl bromide. Where does the allyl group go?",
+   "options": [
+    "C6, the CH₂ side: 2-allyl-6-methylcyclohexanone",
+    "C2, beside the methyl: 2-allyl-2-methylcyclohexanone",
+    "on oxygen: the allyl enol ether",
+    "both sides equally"
+   ],
+   "answer": 0,
+   "after": "The slide's answer is 2-allyl-6-methylcyclohexanone [[22]]: LDA cold gives the kinetic, less substituted enolate [[19]].",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "oc",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "O- or C-alkylation: hard and soft ends of the enolate",
+   "text": "The enolate oxygen is the harder base, the carbon the softer one. Hard loves hard, soft loves soft; the Cδ⁺ of an alkyl halide is soft, which is why C-alkylation is major. Three things move the balance: the leaving group, the solvent and the metal cation [[27, 28, 29]].",
+   "v": 1
+  },
+  {
+   "id": "oc.x",
+   "parent": "oc",
+   "kind": "claim",
+   "title": "Leaving group: a harder X makes a harder carbon",
+   "text": "Ethyl acetoacetate's sodium enolate with EtX: O : C alkylation 1 : > 99 for X = I, 13 : 87 for X = OTs. The Cδ⁺ became a bit harder due to the hard OTs [[27]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "oc.solv",
+   "parent": "oc",
+   "kind": "claim",
+   "title": "Solvent: hydrogen bonds block the oxygen",
+   "text": "With ethyl sulfate (X = OSO₂Et): O : C 8 : 92 in EtOH, 73 : 27 in DMSO. Protic solvents hydrogen-bond to the O and block access to it [[28]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "oc.m",
+   "parent": "oc",
+   "kind": "claim",
+   "title": "Metal: a harder cation sits on O",
+   "text": "With EtBr in DME (1,2-dimethoxyethane), O : C is 1.4 : 98.6 for Li⁺ (1 : 70), 1.6 : 98.4 for Na⁺ (1 : 60), 2.4 : 97.6 for K⁺ (1 : 41) and 9.1 : 90.9 for Cs⁺ (1 : 10). Hard cations bind more strongly to the hard O and encourage reaction at C [[29]]. The ratios in brackets check against the percentages (Claude).",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.oc",
+   "parent": "oc.m",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Which change gives more O-alkylation?",
+   "q": "Starting from Na⁺ enolate + EtI in EtOH, which single change gives the most O-alkylation?",
+   "options": [
+    "switching the solvent to DMSO",
+    "switching Na⁺ to Li⁺",
+    "switching EtI for EtBr",
+    "cooling to −78 °C"
+   ],
+   "answer": 0,
+   "after": "Removing the hydrogen bonds to O had the biggest effect on the slides, 8 % to 73 % O [[28]]; Li⁺ binds O more tightly and gives less O-alkylation [[29]]; a softer leaving group favours C [[27]]. Temperature is not on the slides. Claude's question.",
+   "v": 1,
+   "text": ""
+  }
+ ]
+}

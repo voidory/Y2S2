@@ -647,6 +647,40 @@
    }
   },
   {
+   "id": "qiao-l4",
+   "module": "CM2031",
+   "title": "Carbonyl α-alkylation",
+   "lecturer": "Qiao",
+   "order": 10,
+   "source": "Qiao Yuan Materials/Lecture 4-complete note.pdf",
+   "pages": 29,
+   "note": "Claude's outline of Dr Qiao's Lecture 4 slides (the complete notes), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Reactions are drawn from the lexicon and molecules by RDKit, with curved-arrow mechanisms to step through. Lines marked Claude's are Claude's framing, not on the slides. CA2 covers Lectures 1–6.",
+   "skip": {
+    "1": "title",
+    "2": "course outline",
+    "3": "lecture overview",
+    "4": "lecture goals",
+    "5": "the carbonyl's two roles (Lecture 3)",
+    "6": "enol and enolate with E⁺ (Lecture 3)",
+    "23": "recap",
+    "24": "the end"
+   },
+   "sections": [],
+   "url": "https://raw.githubusercontent.com/voidory/Y2S2/Sources/Qiao Yuan Materials/Lecture 4-complete note.pdf",
+   "view": "https://github.com/voidory/Y2S2/blob/Sources/Qiao Yuan Materials/Lecture 4-complete note.pdf",
+   "bytes": 662192,
+   "uncited": {
+    "1": "title",
+    "2": "course outline",
+    "3": "lecture overview",
+    "4": "lecture goals",
+    "5": "the carbonyl's two roles (Lecture 3)",
+    "6": "enol and enolate with E⁺ (Lecture 3)",
+    "23": "recap",
+    "24": "the end"
+   }
+  },
+  {
    "id": "lu-t1",
    "module": "CM2041",
    "title": "Gases, and the maths of state functions",

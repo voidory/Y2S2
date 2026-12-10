@@ -474,6 +474,7 @@ ul.plain { list-style: none; padding: 0; margin: 0; }
 @keyframes vt-in { from { opacity: 0; transform: translateX(28px); } }
 
 /* Question card: slides in as a new question appears, out as it leaves. */
+main.stage { overflow-x: clip; } /* the slide-in starts 60px to the right; clip so a phone page never scrolls sideways mid-animation */
 .qin.enter { animation: qenter 520ms var(--ease) both; }
 .qin.leave { animation: qleave 260ms var(--ease-io) both; }
 @keyframes qenter { from { opacity: 0; transform: translateX(60px); } }
