@@ -162,7 +162,56 @@ def heat_capacity_examples():
     ]
 
 
-CHECKS = {f.__name__: f for f in (vdw_virial, vdw_partials, alpha_kappa, isothermal_work, dh_qp, mayer, adiabat, adiabat_pT, kirchhoff, heat_capacity_examples)}
+# ---------------------------------------------------------------- Lecture III: the second and third laws
+def carnot():
+    n, R, Th, Tc, VA, VB, c = sp.symbols('n R T_h T_c V_A V_B c', positive=True)
+    VC = VB * (Th / Tc)**c                                             # (3) V_B T_h^c = V_C T_c^c
+    VD = VA * (Th / Tc)**c                                             # (4) V_A T_h^c = V_D T_c^c
+    qh = n * R * Th * sp.log(VB / VA)
+    qc = n * R * Tc * sp.log(VD / VC)
+    eta = 1 + qc / qh
+    ok_vd = _eq(VA / VB, VD / VC)
+    ok_qc = _eq(sp.expand_log(qc, force=True), sp.expand_log(-n * R * Tc * sp.log(VB / VA), force=True))
+    # irreversible first step (slide 20): q_h = p_B (V_B - V_A) < nRT_h ln(V_B/V_A) for V_B > V_A, so eta falls
+    x = sp.Symbol('x', positive=True)                                  # x = V_B / V_A > 1
+    gap = sp.log(x) - (1 - 1 / x)                                      # nRT_h ln x - p_B(V_B - V_A), divided by nRT_h
+    return [
+        ('adiabats (3), (4) give V_A/V_B = V_D/V_C', ok_vd),
+        ('q_c = -nRT_c ln(V_B/V_A)', ok_qc),
+        ('q_h/T_h + q_c/T_c = 0 (Eq 3.3)', _eq(sp.expand_log(qh / Th + qc / Tc, force=True), 0)),
+        ('eta = 1 + q_c/q_h = 1 - T_c/T_h (Eq 3.2)', _eq(sp.expand_log(sp.simplify(eta), force=True), 1 - Tc / Th)),
+        ('one-step first stroke absorbs less heat than the reversible one: ln x > 1 - 1/x for x > 1', sp.diff(gap, x).subs(x, 2) > 0 and gap.subs(x, 1) == 0 and _eq(sp.diff(gap, x), (x - 1) / x**2)),
+        ('Example 1: eta = 1 - 200/500 = 0.6, w = 600 J', _close(1 - 200 / 500, 0.6, 1e-12) and _close(0.6 * 1000, 600, 1e-9)),
+    ]
+
+
+def entropy_cases():
+    n, R, T, Vi, Vf, Cp, Ti, Tf, Th, Tc, dq = sp.symbols('n R T V_i V_f C_p T_i T_f T_h T_c dq', positive=True)
+    V = sp.Symbol('V', positive=True)
+    qrev = sp.integrate(n * R * T / V, (V, Vi, Vf))                    # q_rev = -w_rev on the isotherm
+    dS_iso = qrev / T
+    Tv = sp.Symbol('Tv', positive=True)
+    dS_heat = sp.integrate(Cp / Tv, (Tv, Ti, Tf))
+    x1 = sp.Symbol('x1', positive=True)
+    mix = -R * (x1 * sp.log(x1) + (1 - x1) * sp.log(1 - x1))           # per mole of mixture, binary
+    n1 = 0.550 * 10.0 / (0.08205 * 300.0); n2 = 0.550 * 3.50 / (0.08205 * 300.0); xN2 = n1 / (n1 + n2)
+    import math
+    S4 = -8.314 * (n1 * math.log(xN2) + n2 * math.log(1 - xN2))
+    S3 = 8.314 * math.log(1.50 / 15.0) + 20.78 * math.log(100.0 / 298.0)
+    return [
+        ('isothermal: ΔS = q_rev/T = nR ln(V_f/V_i) (Eq 3.8)', _eq(sp.expand_log(dS_iso, force=True), sp.expand_log(n * R * sp.log(Vf / Vi), force=True))),
+        ('heating at constant p: ΔS = C_p ln(T_f/T_i) (Eq 3.19)', _eq(sp.expand_log(dS_heat, force=True), sp.expand_log(Cp * sp.log(Tf / Ti), force=True))),
+        ('heat dq from T_h to T_c: dS = dq(T_h - T_c)/(T_h T_c) > 0', _eq(-dq / Th + dq / Tc, dq * (Th - Tc) / (Th * Tc))),
+        ('mixing entropy is positive for 0 < x < 1', float(mix.subs({R: 1, x1: 0.3})) > 0 and float(mix.subs({R: 1, x1: 0.5})) > float(mix.subs({R: 1, x1: 0.3}))),
+        ('Example 2: R ln 2 = 5.76 J/K', _close(8.314 * math.log(2), 5.76, 0.005)),
+        ('Example 3: ΔS1 = -19.1, ΔS2 = -22.7, total -41.8 J/K (the slide prints -41.7)', _close(8.314 * math.log(0.1), -19.1, 0.05) and _close(20.78 * math.log(100 / 298), -22.7, 0.05) and _close(S3, -41.8, 0.05)),
+        ('Example 4: n = 0.223 and 0.0782 mol, x(N2) = 0.741 (the slide prints 0.714), x(N2O) = 0.259', _close(n1, 0.223, 0.0005) and _close(n2, 0.0782, 0.00005) and _close(xN2, 0.741, 0.0005)),
+        ('Example 4: Δmix S = 1.43 J/K (1.435 unrounded)', _close(S4, 1.435, 0.001)),
+        ('Example 5: ΔS° = (2×50 + 131) - (2×51 + 2×70) = -11 J/K', (2 * 50 + 131) - (2 * 51 + 2 * 70) == -11),
+    ]
+
+
+CHECKS = {f.__name__: f for f in (vdw_virial, vdw_partials, alpha_kappa, isothermal_work, dh_qp, mayer, adiabat, adiabat_pT, kirchhoff, heat_capacity_examples, carnot, entropy_cases)}
 
 if __name__ == '__main__':
     bad = 0

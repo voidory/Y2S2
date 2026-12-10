@@ -218,6 +218,8 @@ function seeded(NOW = Date.now()) {
       await p.click('[data-a="ol-all"][data-v="1"]'); await p.waitForTimeout(600);
       check(await p.$$eval('.ol-eq .katex', x => x.length) > 3, `${L3.id}: key equations not rendered`);
       check(await p.$$eval('.ol-eq .katex-error, .ol .katex-error', x => x.length) === 0, `${L3.id}: a TeX error in the outline`);
+      const raw3 = await p.$eval('.ol', o => { const c = o.cloneNode(true); c.querySelectorAll('.katex').forEach(k => k.remove()); return (c.textContent.match(/.{0,30}\$.{0,30}/) || [''])[0]; });
+      check(!raw3, `${L3.id}: TeX left unrendered in the outline: ${raw3}`);
       for (const k of await p.$$eval('.pl', x => x.map(f => f.dataset.id))) {
         const sel = `.pl[data-id="${k}"]`, s0 = await p.$eval(`${sel} .pl-say`, e => e.textContent);
         await p.$eval(`${sel} input[data-pl]`, e => { e.value = e.min; e.dispatchEvent(new Event('input', { bubbles: true })); });

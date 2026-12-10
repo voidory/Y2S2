@@ -1,0 +1,32 @@
+{
+ "id": "lu-t3",
+ "module": "CM2041",
+ "title": "The second and third laws",
+ "lecturer": "Lu",
+ "order": 3,
+ "source": "III. The Second and Third Laws of Thermodynamics.pdf",
+ "pages": 54,
+ "note": "Claude's outline of Dr Lu's Topic 3 slides, organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Derivations are laid out as labelled steps you can fade and write yourself; the algebra of each, and the arithmetic of the worked examples quoted, is checked by computer algebra when the app is built. Lines marked Claude's are Claude's framing, not on the slides.",
+ "skip": {
+  "1": "title slide",
+  "2": "outline",
+  "3": "unfilled copy of slide 4",
+  "5": "unfilled copy of slide 6",
+  "11": "unfilled copy of slide 12",
+  "17": "question only; answered on slide 18",
+  "24": "copy of slide 27",
+  "25": "copy of slide 27",
+  "26": "copy of slide 27",
+  "28": "build-up of slide 31",
+  "29": "build-up of slide 31",
+  "30": "build-up of slide 31",
+  "31": "build-up of slide 32",
+  "33": "question only; answered on slide 34",
+  "42": "unfilled copy of slide 43",
+  "44": "question only; answered on slides 45–46",
+  "48": "question only; answered on slide 49",
+  "52": "question only; answered on slide 53",
+  "54": "reading list (Atkins 9e pp 94–127; Ball 2e pp 75–122, 131–149)"
+ },
+ "sections": []
+}

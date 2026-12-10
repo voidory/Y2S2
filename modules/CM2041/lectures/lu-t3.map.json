@@ -1,0 +1,648 @@
+{
+ "lecture": "lu-t3",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Dr Lu's Topic 3 (second and third laws): five ideas, four derivations, checks, the Carnot p–V plot. Recomputed: Example 3 totals −41.8 J/K (slide −41.7); Example 4's x(N₂) is 0.741 (slide 0.714)."
+  }
+ ],
+ "principles": {
+  "first": "first law: ΔU = q + w",
+  "ideal": "perfect gas at constant T: ΔU = 0",
+  "iso": "reversible isothermal: w = −nRT ln(V_f/V_i), q = −w",
+  "adia": "reversible adiabat: V T^c constant",
+  "alg": "rearrange: divide, collect, common denominator",
+  "logs": "ln(1/x) = −ln x",
+  "def": "use a definition (η, dq_rev = C dT, dS = dq_rev/T)",
+  "sep": "divide by T and integrate",
+  "constT": "T constant: take it outside the integral",
+  "sign": "read off the sign"
+ },
+ "nodes": [
+  {
+   "id": "law",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "The first law cannot tell you which way things go; entropy can",
+   "text": "Energy is conserved either way, so the first law is silent on direction: a gas expanding into a vacuum has $\\Delta U = 0$ and still goes [[4]]. The second law adds the arrow: the entropy of the universe rises in every spontaneous process [[6]].",
+   "v": 1
+  },
+  {
+   "id": "law.spont",
+   "parent": "law",
+   "kind": "claim",
+   "title": "Spontaneous: a process that does occur under the given conditions",
+   "text": "A spontaneous process is one that does occur under a specific set of conditions. Its direction cannot be predicted from the first law: free expansion has $\\Delta U = 0$, and many endothermic reactions are spontaneous [[4]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "law.second",
+   "parent": "law",
+   "kind": "claim",
+   "title": "Second law: ΔS_univ > 0 for a spontaneous process",
+   "text": "In any spontaneous process the entropy of the universe increases; the total energy is constant but the entropy is increasing. $\\Delta S_\\text{univ} = \\Delta S_\\text{sys} + \\Delta S_\\text{surr}$: $> 0$ spontaneous, $< 0$ nonspontaneous, $= 0$ at equilibrium [[6]]. Clausius: heat never passes from a colder to a warmer body without some other change; Kelvin: no work from cooling matter below its coldest surroundings [[6]].",
+   "eq": "\\Delta S_\\text{univ} = \\Delta S_\\text{sys} + \\Delta S_\\text{surr} \\;\\begin{cases} > 0 & \\text{spontaneous} \\\\ = 0 & \\text{equilibrium} \\\\ < 0 & \\text{nonspontaneous} \\end{cases}",
+   "read": [
+    {
+     "tex": "\\Delta S_\\text{univ}",
+     "says": "the test is on system plus surroundings, never the system alone"
+    },
+    {
+     "tex": "= 0",
+     "says": "equilibrium: a reversible process, which runs either way"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.law",
+   "parent": "law.second",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "special",
+   "title": "The system’s entropy falls",
+   "q": "Water freezes at −10 °C: $\\Delta S_\\text{sys} < 0$. Is that a violation of the second law?",
+   "options": [
+    "No: the heat released raises $S_\\text{surr}$ by more",
+    "Yes: entropy must always rise",
+    "No: freezing is reversible, so $\\Delta S = 0$",
+    "Yes, unless the water is isolated"
+   ],
+   "answer": 0,
+   "after": "The second law is about $\\Delta S_\\text{univ}$. Freezing releases heat into the surroundings, $\\Delta S_\\text{surr} = q_\\text{surr}/T_\\text{surr} > 0$, and below 0 °C that more than pays for the drop in $S_\\text{sys}$ [[6, 40]]. Claude’s example; the slides use free expansion.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "car",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Heat engines: some heat must always be thrown away",
+   "text": "Carnot asked how much of the heat taken in can become work. The answer, $\\eta = 1 - T_c/T_h$, depends only on the two temperatures, needs a cold sink, and is reached only by a reversible cycle [[8, 16]].",
+   "v": 1
+  },
+  {
+   "id": "car.cycle",
+   "parent": "car",
+   "kind": "claim",
+   "title": "Four reversible steps: isothermal, adiabatic, isothermal, adiabatic",
+   "text": "A heat engine converts heat into mechanical work [[7]]. Carnot's ideal cycle showed the need for a cold sink as well as a hot source, and that the maximum efficiency depends only on temperature, with the reversible process the most efficient [[8]]. Steps: A→B isothermal expansion at $T_h$ (takes in $q_h$), B→C adiabatic expansion ($T_h \\to T_c$), C→D isothermal compression at $T_c$ (gives out $q_c$), D→A adiabatic compression; $|w_2| = |w_4|$ [[9, 10]]. By the first law: on the isotherms $\\Delta U = 0$ and $q_h = nRT_h\\ln(V_B/V_A)$, $q_c = nRT_c\\ln(V_D/V_C)$; on the adiabats $q = 0$ and $w = \\Delta U = C_V(T_C - T_H)$, then $C_V(T_H - T_C)$ [[12]].",
+   "fig": {
+    "plot": "carnot"
+   },
+   "drill": {
+    "items": [
+     "t5-carnot-max-work",
+     "t5-carnot-irreversible",
+     "pp-cm2041-f2223-q1c"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "car.eta",
+   "parent": "car",
+   "kind": "claim",
+   "title": "η = −w/q_h = 1 + q_c/q_h = 1 − T_c/T_h",
+   "text": "Round the cycle $\\Delta U = 0$, so $-w = q_h + q_c$: the system took in $q_h$, did work $-w$ and wasted $q_c$ [[13]]. Efficiency is work performed over heat absorbed from the hot source, $\\eta = -w/q_h = 1 + q_c/q_h$ (Eq 3.1), with $\\eta = 1$ the best case [[14]]. For the Carnot cycle $\\eta = 1 - T_c/T_h$ (Eq 3.2), which depends only on the two temperatures [[15, 16]]. Example 1: between 500 and 200 K, $\\eta = 0.6$, so 1000 J in gives at most 600 J of work [[18]].",
+   "eq": "\\eta = \\frac{-w}{q_h} = 1 + \\frac{q_c}{q_h} = 1 - \\frac{T_c}{T_h}",
+   "read": [
+    {
+     "tex": "-w",
+     "says": "the work the engine does on the surroundings, made positive (the slides switch convention here)"
+    },
+    {
+     "tex": "q_c",
+     "says": "negative: heat leaving to the cold sink, so the efficiency is below 1"
+    },
+    {
+     "tex": "\\frac{T_c}{T_h}",
+     "says": "in kelvin: only $T_c = 0$ K would make η = 1"
+    }
+   ],
+   "drill": {
+    "items": [
+     "t5-carnot-max-work",
+     "t5-otto-efficiency",
+     "t5-otto-derive"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.carnot",
+   "parent": "car.eta",
+   "kind": "derive",
+   "verify": "carnot",
+   "title": "The Carnot efficiency from the four steps",
+   "text": "Slides 15–16, with Eq 3.3 from slide 21. [[15, 16, 21]]",
+   "given": "\\eta = 1 + \\frac{q_c}{q_h}",
+   "target": "\\eta = 1 - T_c/T_h",
+   "steps": [
+    {
+     "goal": "Heat on the two isotherms",
+     "why": "iso",
+     "tex": "q_h = nRT_h\\ln\\frac{V_B}{V_A},\\qquad q_c = nRT_c\\ln\\frac{V_D}{V_C}"
+    },
+    {
+     "goal": "The two adiabats",
+     "why": "adia",
+     "tex": "V_B T_h^{\\,c} = V_C T_c^{\\,c},\\qquad V_A T_h^{\\,c} = V_D T_c^{\\,c}"
+    },
+    {
+     "goal": "Divide one by the other",
+     "why": "alg",
+     "tex": "\\frac{V_A}{V_B} = \\frac{V_D}{V_C}"
+    },
+    {
+     "goal": "Rewrite q_c with V_B/V_A",
+     "why": "logs",
+     "tex": "q_c = nRT_c\\ln\\frac{V_A}{V_B} = -nRT_c\\ln\\frac{V_B}{V_A}"
+    },
+    {
+     "goal": "Ratio of the heats",
+     "why": "alg",
+     "tex": "\\frac{q_c}{q_h} = -\\frac{T_c}{T_h}\\quad\\Longleftrightarrow\\quad \\frac{q_h}{T_h} + \\frac{q_c}{T_c} = 0"
+    },
+    {
+     "goal": "Into the efficiency",
+     "why": "def",
+     "tex": "\\eta = 1 - \\frac{T_c}{T_h}"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.car.limit",
+   "parent": "car.eta",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "limit",
+   "title": "Equal temperatures",
+   "q": "What does $\\eta = 1 - T_c/T_h$ give as $T_c \\to T_h$?",
+   "options": [
+    "$\\eta \\to 0$: no temperature difference, no work",
+    "$\\eta \\to 1$",
+    "$\\eta \\to 1/2$",
+    "It is undefined"
+   ],
+   "answer": 0,
+   "after": "With no temperature difference there is nothing to run the engine on: the loop on the p–V plot shrinks to a line. This is why a cold sink is not optional [[8, 13]]. Slide $T_c/T_h$ towards 1 on the Carnot plot.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "chk.car.units",
+   "parent": "car.eta",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "units",
+   "title": "Celsius or kelvin?",
+   "q": "An engine runs between 100 °C and 25 °C. Its maximum efficiency is…",
+   "options": [
+    "$1 - 298/373 = 0.20$",
+    "$1 - 25/100 = 0.75$",
+    "$25/100 = 0.25$",
+    "$1 - 373/298$"
+   ],
+   "answer": 0,
+   "after": "The temperatures come from $q/T$ on the isotherms (Eq 3.3), an absolute temperature, so they must be in kelvin [[16, 21]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "car.irr",
+   "parent": "car",
+   "kind": "claim",
+   "title": "An irreversible cycle is less efficient",
+   "text": "Thermal: with a large temperature difference some heat only warms up the system, so efficiency falls [[19]]. Mechanical: replace the first step with expansion against a constant $p_\\text{ex} = p_B$; then $w_1 = -p_B(V_B - V_A)$, $q_h = p_B(V_B - V_A)$ and $\\eta = 1 + nRT_c\\ln(V_D/V_C)/[p_B(V_B - V_A)]$ [[20]]. Because $p_B(V_B - V_A)$ is less than the reversible $nRT_h\\ln(V_B/V_A)$ while $q_c$ is unchanged, this $\\eta$ is lower than $1 - T_c/T_h$ (Claude's comparison; the slide gives the formula).",
+   "drill": {
+    "items": [
+     "t5-carnot-irreversible"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ent",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Entropy: dq_rev/T, computed on any reversible path you like",
+   "text": "The Carnot result $q_h/T_h + q_c/T_c = 0$ says $q_\\text{rev}/T$ sums to zero round a cycle, so it is the change of a state function, entropy [[21, 22]]. Because S is a state function, compute ΔS on a convenient reversible path even when the real one is irreversible [[35]].",
+   "v": 1
+  },
+  {
+   "id": "ent.def",
+   "parent": "ent",
+   "kind": "claim",
+   "title": "dS = dq_rev/T: the reversible heat, always",
+   "text": "Round one reversible Carnot cycle $q_h/T_h + q_c/T_c = 0$ (Eq 3.3) [[21]]. Entropy: $\\dd S = \\dd q_\\text{rev}/T$, $\\Delta S = \\int_i^f \\dd q_\\text{rev}/T$ (Eq 3.4); the heat must be for a reversible path. $\\Delta S = S_f - S_i$ (Eq 3.5), but absolute S is usually not known, so integrate; at constant T, $\\Delta S = q_\\text{rev}/T$ (Eq 3.6) [[22]]. If the actual path was irreversible, choose a reversible one between the same states: ΔS is the same for both [[35]].",
+   "eq": "\\dd S = \\frac{\\dd q_\\text{rev}}{T},\\qquad \\Delta S = \\int_i^f \\frac{\\dd q_\\text{rev}}{T}",
+   "read": [
+    {
+     "tex": "\\dd q_\\text{rev}",
+     "says": "the heat along a reversible path between the same two states, not the heat that actually flowed"
+    },
+    {
+     "tex": "\\frac{1}{T}",
+     "says": "the same heat counts for more entropy when it enters a cold body"
+    }
+   ],
+   "drill": {
+    "items": [
+     "t2-isothermal-entropy"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ent.iso",
+   "parent": "ent",
+   "kind": "claim",
+   "title": "Case I: isothermal expansion, ΔS = nR ln(V_f/V_i)",
+   "text": "For a perfect gas at constant T, $\\Delta U = 0$, so $q_\\text{rev} = -w_\\text{rev} = nRT\\ln(V_f/V_i)$ [[23, 27]]; then $\\Delta S = q_\\text{rev}/T = nR\\ln(V_f/V_i)$ (Eq 3.8), a logarithmic increase [[32]]. Example 2: doubling the volume of 1.00 mol gives $\\Delta S = R\\ln 2 = 5.76$ J K⁻¹, for any perfect gas [[34]].",
+   "eq": "\\Delta S = nR\\ln\\frac{V_f}{V_i} = nR\\ln\\frac{p_i}{p_f}",
+   "read": [
+    {
+     "tex": "\\frac{V_f}{V_i}",
+     "says": "more room, more ways to arrange the molecules: S rises on expansion"
+    },
+    {
+     "tex": "\\frac{p_i}{p_f}",
+     "says": "the same thing at constant T, since $pV$ is constant (used in Example 3)"
+    }
+   ],
+   "drill": {
+    "items": [
+     "t2-isothermal-entropy",
+     "pp-cm2041-f2324-q2a"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.siso",
+   "parent": "ent.iso",
+   "kind": "derive",
+   "verify": "entropy_cases",
+   "title": "ΔS for a reversible isothermal expansion",
+   "text": "Slides 24–32. [[27, 32]]",
+   "given": "\\dd S = \\dd q_\\text{rev}/T",
+   "target": "\\Delta S = nR\\ln(V_f/V_i)",
+   "steps": [
+    {
+     "goal": "First law",
+     "why": "first",
+     "tex": "\\Delta U = q_\\text{rev} + w_\\text{rev}"
+    },
+    {
+     "goal": "Perfect gas at constant T",
+     "why": "ideal",
+     "tex": "\\Delta U = 0\\ \\Rightarrow\\ q_\\text{rev} = -w_\\text{rev}"
+    },
+    {
+     "goal": "Reversible isothermal work",
+     "why": "iso",
+     "tex": "w_\\text{rev} = -nRT\\ln\\frac{V_f}{V_i}\\ \\Rightarrow\\ q_\\text{rev} = nRT\\ln\\frac{V_f}{V_i}"
+    },
+    {
+     "goal": "T is constant: take it out of the integral",
+     "why": "constT",
+     "tex": "\\Delta S = \\frac1T\\int_i^f \\dd q_\\text{rev} = \\frac{q_\\text{rev}}{T}"
+    },
+    {
+     "goal": "Substitute",
+     "why": "alg",
+     "tex": "\\Delta S = nR\\ln\\frac{V_f}{V_i}"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ent.heat",
+   "parent": "ent",
+   "kind": "claim",
+   "title": "Case II: heating, ΔS = C ln(T_f/T_i)",
+   "text": "Heating from $T_i$ to $T_f$: at constant pressure $\\dd q_\\text{rev} = C_p\\,\\dd T$, so $\\Delta S = C_p\\ln(T_f/T_i)$ (Eq 3.19); at constant volume $\\Delta S = C_V\\ln(T_f/T_i)$ (Eq 3.20). The surroundings: $\\Delta S_\\text{surr} = -C_p\\Delta T/T_\\text{surr}$ (or $C_V$) [[43]]. Example 3 (1.00 mol He, 298 K and 1.50 atm → 100 K and 15.0 atm) splits the change into an isothermal compression and cooling at constant pressure [[45]]: $\\Delta S_1 = R\\ln(1.50/15.0) = -19.1$ J K⁻¹, $\\Delta S_2 = 20.78\\ln(100/298) = -22.7$ J K⁻¹ [[46]]. The total is −41.8 J K⁻¹; the slide prints −41.7.",
+   "eq": "\\Delta S = C_p\\ln\\frac{T_f}{T_i}\\ \\ (\\text{constant } p),\\qquad \\Delta S = C_V\\ln\\frac{T_f}{T_i}\\ \\ (\\text{constant } V)",
+   "read": [
+    {
+     "tex": "C_p",
+     "says": "heat capacity of the whole sample (n C_p,m), taken as constant over the range"
+    },
+    {
+     "tex": "\\ln\\frac{T_f}{T_i}",
+     "says": "from integrating $C\\,\\dd T/T$; negative on cooling"
+    }
+   ],
+   "drill": {
+    "items": [
+     "pp-cm2041-f2324-q1b",
+     "pp-cm2041-f2223-q1b"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.sheat",
+   "parent": "ent.heat",
+   "kind": "derive",
+   "verify": "entropy_cases",
+   "title": "ΔS on heating at constant pressure",
+   "text": "Slide 43. [[43]]",
+   "given": "\\dd S = \\dd q_\\text{rev}/T",
+   "target": "\\Delta S = C_p\\ln(T_f/T_i)",
+   "steps": [
+    {
+     "goal": "Heat at constant p",
+     "why": "def",
+     "tex": "\\dd q_\\text{rev} = C_p\\,\\dd T"
+    },
+    {
+     "goal": "Divide by T and integrate",
+     "why": "sep",
+     "tex": "\\Delta S = \\int_{T_i}^{T_f} \\frac{C_p}{T}\\,\\dd T"
+    },
+    {
+     "goal": "C_p constant",
+     "why": "alg",
+     "tex": "\\Delta S = C_p\\ln\\frac{T_f}{T_i}"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ex.he",
+   "parent": "ent.heat",
+   "kind": "example",
+   "title": "Example 3: split one change into two easy paths",
+   "text": "He goes from (298 K, 1.50 atm) to (100 K, 15.0 atm). S is a state function, so take any two-step route: isothermal compression at 298 K, then cooling at 15.0 atm [[45]]. Step 1 uses $nR\\ln(p_i/p_f)$, step 2 $nC_{p,m}\\ln(T_f/T_i)$ [[46]]: −19.1 + (−22.7) = −41.8 J K⁻¹ (recomputed; the slide prints −41.7).",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.heat.sign",
+   "parent": "ent.heat",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "covary",
+   "title": "Cooling and compressing",
+   "q": "Both steps of Example 3 give a negative ΔS. Which statement explains both signs?",
+   "options": [
+    "Less room (compression) and less thermal motion (cooling) both mean fewer arrangements",
+    "ΔS is negative because the process is irreversible",
+    "Helium is monatomic",
+    "The surroundings gain the entropy, so the system must lose it"
+   ],
+   "answer": 0,
+   "after": "$\\ln(p_i/p_f) < 0$ when $p$ rises and $\\ln(T_f/T_i) < 0$ when T falls [[46]]. Whether the real path was reversible does not change ΔS of the system [[35]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "ent.mix",
+   "parent": "ent",
+   "kind": "claim",
+   "title": "Case IV: mixing ideal gases, ΔS = −R Σ n_i ln x_i",
+   "text": "Two gases mixing at constant T and p is spontaneous: the container is rigid, $w = 0$, T is constant, so $q = 0$ and $\\Delta U = 0$; still $\\Delta S = -n_1R\\ln x_1 - n_2R\\ln x_2$ (Eq 3.11), and for any number of gases $\\Delta S = -R\\sum n_i\\ln x_i$ (Eq 3.12) [[47]]. Example 4 (10.0 L N₂ with 3.50 L N₂O at 300.0 K and 0.550 atm): $n = 0.223$ and 0.0782 mol, $\\Delta_\\text{mix}S = 1.43$ J K⁻¹ [[49]]. The slide's $x_{N_2} = 0.714$ swaps two digits: it is 0.741 (its $x_{N_2O} = 0.259$ is right).",
+   "eq": "\\Delta_\\text{mix} S = -R\\sum_i n_i\\ln x_i",
+   "read": [
+    {
+     "tex": "x_i",
+     "says": "mole fraction, below 1, so each ln is negative and ΔS positive"
+    },
+    {
+     "tex": "n_i",
+     "says": "moles of each gas: each gas expands from its own volume into the whole"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.mix",
+   "parent": "ent.mix",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "special",
+   "title": "Mixing a gas with itself",
+   "q": "Remove a partition between two samples of the same gas at the same T and p. ΔS is…",
+   "options": [
+    "0: nothing distinguishable has changed",
+    "$-R\\sum n_i\\ln x_i$, as for different gases",
+    "Negative",
+    "$R\\ln 2$ per mole"
+   ],
+   "answer": 0,
+   "after": "Eq 3.12 is for different gases, each spreading into the whole volume [[47]]. With identical gases the final state is the same as the start, and S is a state function. Claude’s check, beyond the slides (the Gibbs paradox).",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "ent.claus",
+   "parent": "ent",
+   "kind": "claim",
+   "title": "Clausius inequality: dS ≥ dq/T",
+   "text": "$\\dd q_\\text{rev}/T \\ge \\dd q/T$ (Eq 3.9): the left side is $\\dd S$; the right side is not an entropy. So in general $\\dd S \\ge \\dd q/T$, the Clausius inequality (Eq 3.17), which in this form is not very useful in practice [[36]]. Within an isolated system, heat $\\dd q$ flowing from a part at $T_h$ to a part at $T_c$ gives $\\dd S = \\dd q\\,(T_h - T_c)/(T_hT_c) > 0$: irreversible, and S keeps rising until thermal equilibrium, where $\\dd S = 0$ [[37]].",
+   "eq": "\\dd S \\ge \\frac{\\dd q}{T}",
+   "read": [
+    {
+     "tex": "\\ge",
+     "says": "equality only for a reversible change"
+    },
+    {
+     "tex": "\\dd q",
+     "says": "the heat that actually flowed, which can be less than the reversible heat"
+    }
+   ],
+   "drill": {
+    "items": [
+     "pp-cm2041-f2324-q1b"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.claus",
+   "parent": "ent.claus",
+   "kind": "derive",
+   "verify": "entropy_cases",
+   "title": "Heat flowing hot → cold raises S",
+   "text": "Slide 37. [[37]]",
+   "given": "\\dd S = \\dd q_\\text{rev}/T",
+   "target": "\\dd S > 0",
+   "steps": [
+    {
+     "goal": "Each part as its own reversible reservoir",
+     "why": "def",
+     "tex": "\\dd S = -\\frac{|\\dd q|}{T_h} + \\frac{|\\dd q|}{T_c}"
+    },
+    {
+     "goal": "Common denominator",
+     "why": "alg",
+     "tex": "\\dd S = |\\dd q|\\,\\frac{T_h - T_c}{T_hT_c}"
+    },
+    {
+     "goal": "T_h > T_c",
+     "why": "sign",
+     "tex": "\\dd S > 0"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "sur",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "The surroundings are a big reservoir: ΔS_sur = q_sur/T_sur",
+   "text": "To use $\\dd S \\ge 0$ the whole must be isolated, so add the surroundings. They are so large that any heat they take is reversible for them, at fixed T, which makes their entropy change simple [[38, 40]].",
+   "v": 1
+  },
+  {
+   "id": "sur.calc",
+   "parent": "sur",
+   "kind": "claim",
+   "title": "ΔS_sur = q_sur/T_sur, even for an irreversible process",
+   "text": "A system is not always isolated; redefine system + surroundings as one isolated system, $S_\\text{tot} = S + S_\\text{sur}$, with $\\dd S_\\text{tot} \\ge 0$ [[38]]. The surroundings can be taken at constant volume ($\\dd U = \\dd q$) because they are big, so their heat is the same on any path and the actual $q$ can be used even for an irreversible process [[39]]; with $T_\\text{sur}$ constant, $\\Delta S_\\text{sur} = q_\\text{sur}/T_\\text{sur}$ (Eq 3.10) [[40]].",
+   "eq": "\\Delta S_\\text{sur} = \\frac{q_\\text{sur}}{T_\\text{sur}} = -\\frac{q}{T_\\text{sur}}",
+   "read": [
+    {
+     "tex": "q_\\text{sur}",
+     "says": "the actual heat into the surroundings, minus the heat into the system"
+    },
+    {
+     "tex": "T_\\text{sur}",
+     "says": "constant: the surroundings are too big to warm up"
+    }
+   ],
+   "drill": {
+    "items": [
+     "pp-cm2041-f2324-q2b"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "sur.free",
+   "parent": "sur",
+   "kind": "claim",
+   "title": "Reversible against free expansion: same ΔS, different ΔS_tot",
+   "text": "Reversible isothermal expansion: $\\Delta S = nR\\ln(V_f/V_i)$; the heat came from the surroundings, so $\\Delta S_\\text{sur} = -q_\\text{rev}/T = -nR\\ln(V_f/V_i)$ and $\\Delta S_\\text{tot} = 0$. Isothermal free expansion: $w = 0$, $\\Delta U = 0$, so $q = 0$ and $\\Delta S_\\text{sur} = 0$; $\\Delta S_\\text{tot} = nR\\ln(V_f/V_i) > 0$: spontaneous [[41]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.free",
+   "parent": "sur.free",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "special",
+   "title": "What differs between the two paths?",
+   "q": "1 mol of gas doubles its volume at 298 K, once reversibly and once into a vacuum. Which quantity is the same on both paths?",
+   "options": [
+    "$\\Delta S_\\text{sys} = R\\ln 2$",
+    "$\\Delta S_\\text{sur}$",
+    "$q$",
+    "$\\Delta S_\\text{tot}$"
+   ],
+   "answer": 0,
+   "after": "S is a state function, so the system's change is $R\\ln 2 = 5.76$ J K⁻¹ both times [[34, 35]]. q, and hence $\\Delta S_\\text{sur}$ and $\\Delta S_\\text{tot}$, depend on the path: $\\Delta S_\\text{tot} = 0$ reversibly, $+5.76$ J K⁻¹ into a vacuum [[41]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "third",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Third law: S has a zero, so entropies are absolute",
+   "text": "Unlike U and H, entropy has a natural zero, a perfect crystal at 0 K. Heat it up step by step and add up $C_p/T$ and the phase changes to get $S^\\circ$, which is what the tables give [[50, 51]].",
+   "v": 1
+  },
+  {
+   "id": "third.law",
+   "parent": "third",
+   "kind": "claim",
+   "title": "S = 0 for a perfect crystal at 0 K; build S(T) step by step",
+   "text": "The entropy of a perfect crystal at 0 K is zero, and the entropy of a substance increases with temperature: $S_m(T) = S_m(0) + \\int_0^{T_f} C_{p,m}(s)/T\\,\\dd T + \\Delta_\\text{fus}H/T_f + \\int_{T_f}^{T_b} C_{p,m}(l)/T\\,\\dd T + \\Delta_\\text{vap}H/T_b + \\int_{T_b}^{T} C_{p,m}(g)/T\\,\\dd T$ (Eq 3.13) [[50]].",
+   "eq": "S_m(T) = S_m(0) + \\int_0^{T_f}\\!\\frac{C_{p,m}(\\text{s})}{T}\\dd T + \\frac{\\Delta_\\text{fus}H}{T_f} + \\int_{T_f}^{T_b}\\!\\frac{C_{p,m}(\\text{l})}{T}\\dd T + \\frac{\\Delta_\\text{vap}H}{T_b} + \\int_{T_b}^{T}\\!\\frac{C_{p,m}(\\text{g})}{T}\\dd T",
+   "read": [
+    {
+     "tex": "\\frac{\\Delta_\\text{fus}H}{T_f}",
+     "says": "a phase change at constant T: $q_\\text{rev}/T$ with the latent heat (Eq 3.6)"
+    },
+    {
+     "tex": "\\int\\frac{C_{p,m}}{T}\\dd T",
+     "says": "heating within one phase (Eq 3.19 with C varying)"
+    }
+   ],
+   "drill": {
+    "items": [
+     "pp-cm2041-f2324-q2b"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "third.rxn",
+   "parent": "third",
+   "kind": "claim",
+   "title": "ΔS°_rxn = Σ n S°(products) − Σ n S°(reactants)",
+   "text": "Standard entropies $S^\\circ$ are the entropy gained heating a substance from 0 K to 298 K at 1 atm. For a reaction, $\\Delta S^\\circ_\\text{reaction} = \\sum n_pS^\\circ_\\text{products} - \\sum n_rS^\\circ_\\text{reactants}$ (Eq 3.14) [[51]]. Example 5: $2\\text{Na(s)} + 2\\text{H}_2\\text{O(l)} \\to 2\\text{NaOH(aq)} + \\text{H}_2\\text{(g)}$ gives $(2\\times50 + 131) - (2\\times51 + 2\\times70) = -11$ J K⁻¹ [[53]].",
+   "eq": "\\Delta S^\\circ_\\text{r} = \\sum n_p S^\\circ_\\text{products} - \\sum n_r S^\\circ_\\text{reactants}",
+   "read": [
+    {
+     "tex": "S^\\circ",
+     "says": "absolute, from the third law: elements do not have $S^\\circ = 0$, unlike $\\Delta_f H^\\circ$"
+    }
+   ],
+   "drill": {
+    "items": [
+     "n-t9-gibbs-na"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.rxn",
+   "parent": "third.rxn",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "covary",
+   "title": "A gas is made, yet ΔS° < 0",
+   "q": "Example 5 makes a mole of H₂ gas, yet $\\Delta S^\\circ = -11$ J K⁻¹. What wins?",
+   "options": [
+    "Two liquid waters and two Na become ordered NaOH(aq), which outweighs one H₂",
+    "Gases always have low entropy",
+    "$S^\\circ$ of elements is zero",
+    "The reaction is exothermic"
+   ],
+   "answer": 0,
+   "after": "Using the table: H₂ adds 131, but the products lose $2(51 + 70) - 2(50) = 142$ elsewhere [[53]]. The rule of thumb “more gas, more entropy” usually holds, but check the numbers. Claude’s framing.",
+   "v": 1,
+   "text": ""
+  }
+ ]
+}

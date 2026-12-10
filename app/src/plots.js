@@ -129,6 +129,23 @@ const PLOTS = {
       };
     },
   },
+  carnot: {
+    title: 'Carnot cycle on a p–V diagram',
+    sliders: [{ n: 'r', label: 'T_c / T_h', min: 0.4, max: 0.95, step: 0.05, v: 0.6 }],
+    draw({ r }) {
+      // Monatomic ideal gas (c = C_V,m/R = 1.5), nR = 1, T_h = 1, V_A = 1, V_B = 2; reduced p = T/V.
+      // Adiabats: V T^c constant, so V_C = V_B (T_h/T_c)^c and V_D = V_A (T_h/T_c)^c.
+      const c = 1.5, k = r ** -c, VA = 1, VB = 2, VC = VB * k, VD = VA * k, seg = (a, b, f) => Array.from({ length: 61 }, (_, i) => { const V = a + (i / 60) * (b - a); return [V, f(V)]; });
+      const adi = (V0, V) => (V0 / V) ** (1 + 1 / c) / V0;                // p on the adiabat through (V0, p = 1/V0)
+      const eta = 1 - r, qh = Math.log(VB / VA);
+      return {
+        x: { label: 'V / V_A', min: 0, max: 8 }, y: { label: 'p (reduced)', min: 0, max: 1.05 },
+        series: [['A→B isotherm at T_h (takes q_h)', COL.B, seg(VA, VB, V => 1 / V)], ['B→C, D→A adiabats (q = 0)', COL.A, seg(VB, VC, V => adi(VB, V))], ['C→D isotherm at T_c (gives up q_c)', COL.C, seg(VC, VD, V => r / V)], ['', COL.A, seg(VD, VA, V => adi(VA, V))]],
+        marks: [{ x: VA, y: 1, label: 'A' }, { x: VB, y: 0.5, label: 'B' }, { x: VC, y: r / VC, label: 'C' }, { x: VD, y: r / VD, label: 'D' }],
+        say: `T_c = ${fmt(r)} T_h. The enclosed area is the work, (T_h − T_c) nR ln 2 = ${fmt(eta * qh)} in units of nRT_h; q_h = nRT_h ln 2 = ${fmt(qh)}. η = 1 − T_c/T_h = ${fmt(eta)}: the closer the two temperatures, the thinner the loop and the less of q_h becomes work.`,
+      };
+    },
+  },
 };
 
 function svg(P, vals) {
@@ -141,7 +158,7 @@ function svg(P, vals) {
     <text x="${PAD.l + iw / 2}" y="${H - 8}" class="pl-ax" text-anchor="middle">${esc(D.x.label)}</text><text x="12" y="${PAD.t + ih / 2}" class="pl-ax" text-anchor="middle" transform="rotate(-90 12 ${PAD.t + ih / 2})">${esc(D.y.label)}</text>
     <text x="${PAD.l - 6}" y="${PAD.t + ih}" class="pl-t" text-anchor="end">${fmt(D.y.min, 1)}</text><text x="${PAD.l - 6}" y="${PAD.t + 10}" class="pl-t" text-anchor="end">${fmt(D.y.max, 1)}</text>
     <text x="${PAD.l}" y="${PAD.t + ih + 14}" class="pl-t" text-anchor="middle">${fmt(D.x.min, Number.isInteger(D.x.min) ? 0 : 1)}</text><text x="${PAD.l + iw}" y="${PAD.t + ih + 14}" class="pl-t" text-anchor="end">${fmt(D.x.max, Number.isInteger(D.x.max) ? 0 : 1)}</text>`;
-  const key = D.series.filter(([, c]) => c !== COL.ref).map(([n, c]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('');
+  const key = D.series.filter(([n, c]) => c !== COL.ref && n).map(([n, c]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('');
   return { svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P.title)}">${axes}${lines}${marks}</svg>`, say: D.say, key };
 }
 

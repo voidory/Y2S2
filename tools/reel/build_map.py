@@ -46,6 +46,12 @@ BASES = {"notes", "claude", "key", "textbook", "user"}
 CITE = re.compile(r"\[\[([0-9,\s]+)\]\]")
 
 
+def _strings(x):
+    if isinstance(x, str): yield x
+    elif isinstance(x, dict): yield from (s for v in x.values() for s in _strings(v))
+    elif isinstance(x, list): yield from (s for v in x for s in _strings(v))
+
+
 def fail(m):
     sys.exit(f"build_map: {m}")
 
@@ -66,6 +72,9 @@ def main():
     out = {}
     for p in sorted(ROOT.glob("modules/*/lectures/*.map.json")):
         M = json.loads(p.read_text())
+        # A control character in a string is almost always a TeX command eaten by a Python escape (\text → tab + "ext").
+        bad = [s for s in _strings(M) if re.search(r"[\x00-\x09\x0b-\x1f]", s)]
+        if bad: fail(f"{p.name}: control character in {bad[0][:60]!r} (a TeX backslash lost to an escape?)")
         lid = M["lecture"]
         L = lectures.get(lid) or fail(f"{p.name}: no lecture {lid}")
         R = reels.get(M.get("reel")) if M.get("reel") else None

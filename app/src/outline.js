@@ -92,7 +92,7 @@ function ideaHTML(I, k) {
   const g = cl.filter(c => c.kind === 'claim').map(c => confs()[key(c.id)] || '');
   return `<li class="ol-i${on ? ' on' : ''}" id="ol-${esc(I.id)}">
     <button type="button" class="ol-h" data-a="ol-tog" data-id="${esc(I.id)}" aria-expanded="${on}"><span class="ol-n">${k ? `${k}` : '·'}</span>
-      <span class="ol-t"><b>${I.title}</b><span class="ol-gist">${I.text ? plain(noCites(I.text)) : ''}</span></span>
+      <span class="ol-t"><b>${I.title}</b><span class="ol-gist">${I.text ? rich(plain(noCites(I.text))) : ''}</span></span>
       <span class="ol-meta"><span class="ol-dots" aria-label="your grasp of its claims">${g.map(x => `<i class="${x}"></i>`).join('')}</span>${marks(I)}</span></button>
     ${on ? `<div class="ol-b">${rowTools(I, n)}<ol class="ol-cl">${cl.map(c => (c.kind === 'claim' ? claimHTML(c) : detailHTML(c))).join('')}</ol></div>` : ''}</li>`;
 }
@@ -113,7 +113,7 @@ function claimHTML(c) {
       ${c.fig?.shots ? `<figure class="ol-fig" data-id="${esc(c.id)}"><div class="ol-fh"></div>${sp ? `<figcaption><button type="button" class="ol-play" data-a="ol-play" data-id="${esc(c.id)}"><span class="tri"></span>listen · ${Math.round(sp[1] - sp[0])} s</button> <span class="sm">Claude's drawing; molecules by RDKit</span></figcaption>` : ''}</figure>` : ''}
       ${c.fig?.mols ? molsHTML(c) : ''}
       ${c.eq ? `<div class="ol-eq">${rich(`$$${c.eq}$$`)}</div>` : ''}
-      ${c.read?.length ? `<details class="ol-read"><summary>read it: what each part says</summary><dl>${c.read.map(r => `<div><dt>${rich(`$${r.tex}$`)}</dt><dd>${esc(r.says)}</dd></div>`).join('')}</dl><p class="sm">Claude's reading of the notes' equation.</p></details>` : ''}
+      ${c.read?.length ? `<details class="ol-read"><summary>read it: what each part says</summary><dl>${c.read.map(r => `<div><dt>${rich(`$${r.tex}$`)}</dt><dd>${rich(esc(r.says))}</dd></div>`).join('')}</dl><p class="sm">Claude's reading of the notes' equation.</p></details>` : ''}
       <p class="ol-tx">${T(c.text)} <span class="lp-b ${c.basis === 'claude' ? 'claude' : ''}">${esc(BASIS[c.basis] || c.basis)}</span></p>
       ${c.fig?.plot ? plotHTML(c.fig, c.id) : ''}
       ${rowTools(c)}
