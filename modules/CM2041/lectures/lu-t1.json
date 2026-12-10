@@ -1,0 +1,30 @@
+{
+ "id": "lu-t1",
+ "module": "CM2041",
+ "title": "Gases, and the maths of state functions",
+ "lecturer": "Lu",
+ "order": 1,
+ "source": "I. Gas Properties and Basic Mathematics in Thermodynamics.pdf",
+ "pages": 56,
+ "note": "Claude's outline of Dr Lu's Topic 1 slides (CA1 material), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Derivations are laid out as labelled steps you can fade and write yourself; the algebra of each, and the arithmetic of the worked examples quoted, is checked by computer algebra when the app is built. Lines marked Claude's are Claude's framing, not on the slides.",
+ "skip": {
+  "1": "title slide",
+  "2": "outline",
+  "3": "unfilled copy of slide 4",
+  "5": "unfilled copy of slide 7",
+  "6": "unfilled copy of slide 7",
+  "8": "unfilled copy of slide 9",
+  "11": "unfilled copy of slide 13",
+  "12": "unfilled copy of slide 13",
+  "18": "unfilled copy of slide 20",
+  "19": "unfilled copy of slide 20",
+  "22": "unfilled copy of slide 23",
+  "30": "unfilled copy of slide 31",
+  "32": "unfilled copy of slide 33",
+  "34": "unfilled copy of slide 35",
+  "42": "unfilled copy of slide 44",
+  "43": "unfilled copy of slide 44",
+  "56": "reading list (Atkins 9e pp 19–39; Ball 2e pp 1–21)"
+ },
+ "sections": []
+}

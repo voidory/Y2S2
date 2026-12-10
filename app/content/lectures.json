@@ -6,6 +6,7 @@
    "module": "CM2031",
    "title": "Reduction",
    "lecturer": "Ito",
+   "order": 5,
    "source": "CM2031_Topic5_Note_Answer.pdf",
    "pages": 43,
    "note": "Claude's summary of Ito's Topic 5 slides (the answer version), organised by idea rather than slide order. Every claim cites the slides it rests on: click a number to see the slide. The section openers and lines marked Claude's are Claude's framing, not on the slides.",
@@ -416,22 +417,55 @@
    }
   },
   {
-   "id": "goto-ch2",
+   "id": "lu-t1",
    "module": "CM2041",
-   "title": "Kinetics of complex reactions",
-   "lecturer": "Goto",
-   "source": "25S2 CM2041 Chapter 2 Kinetics of Complex Reactions.pdf",
-   "pages": 71,
-   "note": "Claude's outline of Goto's Chapter 2 slides, organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Derivations are laid out as labelled steps you can fade and write yourself; the algebra of each is checked by computer algebra when the app is built. Lines marked Claude's are Claude's framing, not on the slides.",
+   "title": "Gases, and the maths of state functions",
+   "lecturer": "Lu",
+   "order": 1,
+   "source": "I. Gas Properties and Basic Mathematics in Thermodynamics.pdf",
+   "pages": 56,
+   "note": "Claude's outline of Dr Lu's Topic 1 slides (CA1 material), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Derivations are laid out as labelled steps you can fade and write yourself; the algebra of each, and the arithmetic of the worked examples quoted, is checked by computer algebra when the app is built. Lines marked Claude's are Claude's framing, not on the slides.",
    "skip": {
-    "1": "title slide"
+    "1": "title slide",
+    "2": "outline",
+    "3": "unfilled copy of slide 4",
+    "5": "unfilled copy of slide 7",
+    "6": "unfilled copy of slide 7",
+    "8": "unfilled copy of slide 9",
+    "11": "unfilled copy of slide 13",
+    "12": "unfilled copy of slide 13",
+    "18": "unfilled copy of slide 20",
+    "19": "unfilled copy of slide 20",
+    "22": "unfilled copy of slide 23",
+    "30": "unfilled copy of slide 31",
+    "32": "unfilled copy of slide 33",
+    "34": "unfilled copy of slide 35",
+    "42": "unfilled copy of slide 44",
+    "43": "unfilled copy of slide 44",
+    "56": "reading list (Atkins 9e pp 19–39; Ball 2e pp 1–21)"
    },
    "sections": [],
-   "url": "https://raw.githubusercontent.com/voidory/Y2S2/Sources/25S2 CM2041 Chapter 2 Kinetics of Complex Reactions.pdf",
-   "view": "https://github.com/voidory/Y2S2/blob/Sources/25S2 CM2041 Chapter 2 Kinetics of Complex Reactions.pdf",
-   "bytes": 1756370,
+   "url": "https://raw.githubusercontent.com/voidory/Y2S2/Sources/I. Gas Properties and Basic Mathematics in Thermodynamics.pdf",
+   "view": "https://github.com/voidory/Y2S2/blob/Sources/I. Gas Properties and Basic Mathematics in Thermodynamics.pdf",
+   "bytes": 1875271,
    "uncited": {
-    "1": "title slide"
+    "1": "title slide",
+    "2": "outline",
+    "3": "unfilled copy of slide 4",
+    "5": "unfilled copy of slide 7",
+    "6": "unfilled copy of slide 7",
+    "8": "unfilled copy of slide 9",
+    "11": "unfilled copy of slide 13",
+    "12": "unfilled copy of slide 13",
+    "18": "unfilled copy of slide 20",
+    "19": "unfilled copy of slide 20",
+    "22": "unfilled copy of slide 23",
+    "30": "unfilled copy of slide 31",
+    "32": "unfilled copy of slide 33",
+    "34": "unfilled copy of slide 35",
+    "42": "unfilled copy of slide 44",
+    "43": "unfilled copy of slide 44",
+    "56": "reading list (Atkins 9e pp 19–39; Ball 2e pp 1–21)"
    }
   },
   {
@@ -439,6 +473,7 @@
    "module": "CM2041",
    "title": "The first law of thermodynamics",
    "lecturer": "Lu",
+   "order": 2,
    "source": "II. The First Law of Thermodynamics.pdf",
    "pages": 102,
    "note": "Claude's outline of Dr Lu's Topic 2 slides (CA1 material), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Derivations are laid out as labelled steps you can fade and write yourself; the algebra of each, and the arithmetic of the worked examples quoted, is checked by computer algebra when the app is built. Lines marked Claude's are Claude's framing, not on the slides.",
@@ -481,6 +516,26 @@
     "78": "unfilled copy of slide 80",
     "79": "unfilled copy of slide 80",
     "102": "reading list (Atkins 9e pp 44–83; Ball 2e pp 31–69)"
+   }
+  },
+  {
+   "id": "goto-ch2",
+   "module": "CM2041",
+   "title": "Kinetics of complex reactions",
+   "lecturer": "Goto",
+   "order": 12,
+   "source": "25S2 CM2041 Chapter 2 Kinetics of Complex Reactions.pdf",
+   "pages": 71,
+   "note": "Claude's outline of Goto's Chapter 2 slides, organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Derivations are laid out as labelled steps you can fade and write yourself; the algebra of each is checked by computer algebra when the app is built. Lines marked Claude's are Claude's framing, not on the slides.",
+   "skip": {
+    "1": "title slide"
+   },
+   "sections": [],
+   "url": "https://raw.githubusercontent.com/voidory/Y2S2/Sources/25S2 CM2041 Chapter 2 Kinetics of Complex Reactions.pdf",
+   "view": "https://github.com/voidory/Y2S2/blob/Sources/25S2 CM2041 Chapter 2 Kinetics of Complex Reactions.pdf",
+   "bytes": 1756370,
+   "uncited": {
+    "1": "title slide"
    }
   }
  ]

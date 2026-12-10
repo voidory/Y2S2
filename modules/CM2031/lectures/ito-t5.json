@@ -3,6 +3,7 @@
  "module": "CM2031",
  "title": "Reduction",
  "lecturer": "Ito",
+ "order": 5,
  "source": "CM2031_Topic5_Note_Answer.pdf",
  "pages": 43,
  "note": "Claude's summary of Ito's Topic 5 slides (the answer version), organised by idea rather than slide order. Every claim cites the slides it rests on: click a number to see the slide. The section openers and lines marked Claude's are Claude's framing, not on the slides.",

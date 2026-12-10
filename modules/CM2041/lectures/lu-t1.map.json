@@ -1,0 +1,416 @@
+{
+ "lecture": "lu-t1",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Dr Lu's Topic 1 (gases and the maths of state functions): four ideas, three derivations, checks, the van der Waals Z plot."
+  }
+ ],
+ "principles": {
+  "alg": "rearrange: solve for the variable you want",
+  "def": "use a definition (Z = pV_m/RT, α, κ_T)",
+  "series": "Taylor series: 1/(1 − x) ≈ 1 + x + x² for x ≪ 1",
+  "compare": "compare coefficients of the same power",
+  "cond": "apply the condition that defines the quantity",
+  "hold": "partial derivative: hold the other variable constant"
+ },
+ "nodes": [
+  {
+   "id": "ideal",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "The ideal gas: a model with no forces and no size",
+   "text": "Everything later in the course measures a real gas against this model. Its two missing ingredients, attraction and molecular volume, are exactly the two van der Waals constants [[4, 9]].",
+   "v": 1
+  },
+  {
+   "id": "ideal.law",
+   "parent": "ideal",
+   "kind": "claim",
+   "title": "pV = nRT, and what \"ideal\" leaves out",
+   "text": "The ideal gas describes a gas at low pressure and normal temperature: no molecular interactions, no molecular volume, non-stop random motion. Its state is fixed by $p, T, n, V$ in one state equation [[4]]: $pV = nRT$ (Eq 1.1), or $pV_m = RT$ with $V_m = V/n$ (Eq 1.2); $R = 8.314$ J mol⁻¹ K⁻¹ $= 0.08205$ atm L mol⁻¹ K⁻¹ [[7]].",
+   "eq": "pV = nRT,\\qquad pV_m = RT",
+   "read": [
+    {
+     "tex": "V_m",
+     "says": "the volume one mole takes: the same for any amount of the same gas in the same state"
+    },
+    {
+     "tex": "R",
+     "says": "8.314 in J, 0.08205 in atm L: pick the one that matches your pressure and volume units"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "real",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Real gases: van der Waals adds attraction (a) and size (b)",
+   "text": "Two corrections, one for each thing the ideal model ignores: attraction pulls molecules back from the wall, so the measured pressure is low; size takes volume away from the free space [[9, 10, 13]].",
+   "v": 1
+  },
+  {
+   "id": "real.vdw",
+   "parent": "real",
+   "kind": "claim",
+   "title": "The van der Waals equation",
+   "text": "Real gases have non-zero interactions and molecular volume; there are many real-gas equations [[9]]. Near a wall a molecule is pulled back by its neighbours, which a dense gas does more [[10]]. Van der Waals' correction: $(p + an^2/V^2)(V - nb) = nRT$ (Eq 1.3), or $(p + a/V_m^2)(V_m - b) = RT$ (Eq 1.4) [[13]].",
+   "eq": "\\left(p + \\frac{a}{V_m^2}\\right)(V_m - b) = RT",
+   "read": [
+    {
+     "tex": "\\frac{a}{V_m^2}",
+     "says": "the pressure lost to attraction: grows with the square of the density (pairs of molecules)"
+    },
+    {
+     "tex": "V_m - b",
+     "says": "the free volume: what is left after the molecules' own size is taken out"
+    }
+   ],
+   "drill": {
+    "items": [
+     "pp-cm2041-c12223-q2"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "real.ab",
+   "parent": "real",
+   "kind": "claim",
+   "title": "a measures attraction, b measures size",
+   "text": "$a$ is the pressure correction and depends on how strongly particles interact; $b$ is the volume correction and depends on particle size [[14]]. In the table, the hydrogen-bonding or polar gases (H₂O 5.464, NH₃ 4.170, HF 9.431 atm L² mol⁻²) have much larger $a$ than H₂ (0.244), He (0.0351) or N₂ (1.390); larger molecules (propane, 0.0845 L mol⁻¹) have larger $b$ [[14]].",
+   "drill": {
+    "items": [
+     "pp-cm2041-c12324-q2"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.ab",
+   "parent": "real.ab",
+   "kind": "check",
+   "strategy": "covary",
+   "title": "Which has the bigger a?",
+   "q": "Which pair is ordered by $a$ correctly, largest first?",
+   "options": [
+    "HF > N₂: hydrogen bonding against dispersion only",
+    "He > H₂O: helium atoms are smaller",
+    "N₂ > NH₃: N₂ is heavier",
+    "CH₄ > propane: fewer electrons attract more"
+   ],
+   "answer": 0,
+   "after": "$a$ follows the strength of the attraction: HF (9.431) hydrogen-bonds; N₂ (1.390) has only dispersion. He has almost none (0.0351). Size shows up in $b$, not $a$. [[14]]",
+   "v": 1,
+   "basis": "notes",
+   "text": ""
+  },
+  {
+   "id": "real.ex1",
+   "parent": "real",
+   "kind": "example",
+   "title": "Example 1: SO₂, ideal against van der Waals",
+   "text": "1.00 mol SO₂ at 5.00 atm in 10.0 L. Ideal: $T = pV/nR = 609$ K. Van der Waals ($a = 6.714$, $b = 0.05636$): $T = (p + an^2/V^2)(V - nb)/nR$ [[15, 16, 17]]. The slide gives 613 K, \"4 degrees higher\"; recomputed it is 614 K. The attraction term raises $T$ more than the size term lowers it.",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "vir",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Virial series and the Boyle temperature: where attraction and size cancel",
+   "text": "Write how far a gas is from ideal as a power series in density. The first coefficient, $B$, is attraction against size; the temperature where they cancel is the Boyle temperature [[20, 23]].",
+   "v": 1
+  },
+  {
+   "id": "vir.z",
+   "parent": "vir",
+   "kind": "claim",
+   "title": "Z = pV_m/RT, and the virial series",
+   "text": "The compressibility factor $Z = pV_m/RT$ is 1 for an ideal gas (Eq 1.5) [[20]]. For a real gas, $Z = 1 + B/V_m + C/V_m^2 + D/V_m^3 + \\cdots$ (Eq 1.6), with virial coefficients $B, C, D$ [[20]]. Measured $Z$ against $p$ dips below 1 for N₂, CH₄ and CO₂ at moderate pressure before rising; H₂ rises from the start [[21]].",
+   "eq": "Z = \\frac{pV_m}{RT} = 1 + \\frac{B}{V_m} + \\frac{C}{V_m^2} + \\cdots",
+   "read": [
+    {
+     "tex": "Z",
+     "says": "how far from ideal: below 1, the gas is easier to squeeze (attraction); above 1, harder (size)"
+    },
+    {
+     "tex": "\\frac{B}{V_m}",
+     "says": "the first correction, the one that matters most at low density"
+    }
+   ],
+   "fig": {
+    "plot": "vdw"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "vir.boyle",
+   "parent": "vir",
+   "kind": "claim",
+   "title": "Boyle temperature: B = 0, so T_B = a/(bR)",
+   "text": "$B$ is the most important coefficient, $Z \\approx 1 + B/V_m$ (Eq 1.7). $B$ varies with temperature and is zero at the Boyle temperature $T_B$, where a real gas behaves like an ideal gas; for a van der Waals gas $T_B = a/(bR)$ (Eq 1.8) [[23]]. Example 2: He 18.0 K, CH₄ 642 K [[24, 25]]. The measured values are 25 K and 509 K [[26]], so the van der Waals estimate is rough.",
+   "eq": "B = b - \\frac{a}{RT},\\qquad T_B = \\frac{a}{bR}",
+   "read": [
+    {
+     "tex": "b",
+     "says": "size pushes Z up (B positive)"
+    },
+    {
+     "tex": "-\\frac{a}{RT}",
+     "says": "attraction pulls Z down, less at high T where molecules fly past each other"
+    }
+   ],
+   "drill": {
+    "items": [
+     "pp-cm2041-c12122-q2",
+     "pp-cm2041-c12223-q3",
+     "pp-cm2041-f2324-q1a",
+     "pp-cm2041-c12324-q3",
+     "t3-vdw-virial"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.vdw",
+   "parent": "vir.boyle",
+   "kind": "derive",
+   "basis": "key",
+   "verify": "vdw_virial",
+   "title": "From van der Waals to B, C and T_B",
+   "text": "The slides state $T_B = a/(bR)$ [[23]]; the steps follow the Tutorial I Q4 answers, and CA1 AY21/22 Q2 and AY22/23 Q3 asked for them.",
+   "given": "\\left(p + \\frac{a}{V_m^2}\\right)(V_m - b) = RT",
+   "target": "T_B",
+   "steps": [
+    {
+     "goal": "Solve for p",
+     "why": "alg",
+     "tex": "p = \\frac{RT}{V_m - b} - \\frac{a}{V_m^2}"
+    },
+    {
+     "goal": "Form Z = pV_m/RT",
+     "why": "def",
+     "tex": "Z = \\frac{1}{1 - b/V_m} - \\frac{a}{RTV_m}"
+    },
+    {
+     "goal": "Expand with x = b/V_m ≪ 1",
+     "why": "series",
+     "tex": "\\frac{1}{1 - x} \\approx 1 + x + x^2"
+    },
+    {
+     "goal": "Collect powers of 1/V_m",
+     "why": "alg",
+     "tex": "Z = 1 + \\left(b - \\frac{a}{RT}\\right)\\frac{1}{V_m} + \\frac{b^2}{V_m^2} + \\cdots"
+    },
+    {
+     "goal": "Compare with the virial series",
+     "why": "compare",
+     "tex": "B = b - \\frac{a}{RT},\\quad C = b^2"
+    },
+    {
+     "goal": "Boyle: B = 0",
+     "why": "cond",
+     "tex": "T_B = \\frac{a}{bR}"
+    }
+   ],
+   "v": 1
+  },
+  {
+   "id": "chk.boyle.limit",
+   "parent": "vir.boyle",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "limit",
+   "title": "Very hot gas",
+   "q": "Far above the Boyle temperature ($T \\to \\infty$), $B = b - a/RT$ tends to…",
+   "options": [
+    "$b$: positive, size wins",
+    "$0$: the gas becomes ideal",
+    "$-\\infty$",
+    "$-a/R$"
+   ],
+   "answer": 0,
+   "after": "$a/RT \\to 0$, so $B \\to b > 0$: molecules move too fast for attraction to matter, and only their size is left, so $Z > 1$. Below $T_B$, $B < 0$ and $Z$ dips below 1 first, as N₂, CH₄ and CO₂ do on the plot of Z [[21, 23]]. Move the slider on the Z plot through $T/T_B = 1$.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "chk.boyle.units",
+   "parent": "vir.boyle",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "units",
+   "title": "Units of a/(bR)",
+   "q": "With $a$ in atm L² mol⁻², $b$ in L mol⁻¹ and $R = 0.08205$ atm L mol⁻¹ K⁻¹, $a/(bR)$ comes out in…",
+   "options": [
+    "K",
+    "atm",
+    "L mol⁻¹",
+    "K⁻¹"
+   ],
+   "answer": 0,
+   "after": "(atm L² mol⁻²) / [(L mol⁻¹)(atm L mol⁻¹ K⁻¹)] = K. Using $R = 8.314$ with $a$ in atm units would give a wrong number: match $R$ to the units of $a$ and $b$, as Example 2 does [[25]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "math",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "The maths: one variable at a time",
+   "text": "Thermodynamics is about changes. When only an infinitesimal change can be computed, take it and integrate [[27]]; when a quantity depends on two variables, change one at a time (a partial derivative) and add the pieces (the total differential) [[33]].",
+   "v": 1
+  },
+  {
+   "id": "math.diff",
+   "parent": "math",
+   "kind": "claim",
+   "title": "Differentials, derivatives, integrals",
+   "text": "For state variables $\\Delta X = X_f - X_i$; when that is not available, find $\\dd X$ and integrate [[27]]. $\\dd y = (\\dd y/\\dd x)\\,\\dd x$ is a small change; $\\dd y/\\dd x$ is a slope: don't mix them up [[28]]. Rules: $x^n \\to nx^{n-1}$, constant $\\to 0$, $\\ln x \\to 1/x$ [[29]]. At a minimum the first derivative is zero (Example 5: $f = -\\ln x - 1 + x$, minimum at $x = 1$) [[40, 41]]. $\\int x^n\\,\\dd x = x^{n+1}/(n+1) + C$, $\\int \\dd x/x = \\ln x + C$ [[52]], and $\\int_a^b \\dd x/x = \\ln(b/a)$ [[53]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "math.partial",
+   "parent": "math",
+   "kind": "claim",
+   "title": "Partial derivatives and the total differential",
+   "text": "$p = RT/V_m$ is a function of two variables (Eq 1.9) [[31]]. Its total differential is $\\dd p = (\\partial p/\\partial T)_{V_m}\\dd T + (\\partial p/\\partial V_m)_T\\dd V_m$ (Eq 1.10): each partial derivative changes one variable and holds the other [[33]], and the same holds for any number of variables (Eq 1.11) [[35]]. Example 3 (ideal): $R/V_m$ and $-RT/V_m^2$ [[36, 37]]. Example 4 (van der Waals): $R/(V_m - b)$ and $-RT/(V_m - b)^2 + 2a/V_m^3$ [[38, 39]].",
+   "eq": "\\dd p = \\left(\\frac{\\partial p}{\\partial T}\\right)_{V_m}\\dd T + \\left(\\frac{\\partial p}{\\partial V_m}\\right)_T\\dd V_m",
+   "read": [
+    {
+     "tex": "\\left(\\frac{\\partial p}{\\partial T}\\right)_{V_m}",
+     "says": "how p responds to T with the volume held fixed"
+    },
+    {
+     "tex": "\\dd T,\\ \\dd V_m",
+     "says": "the two small changes; the total change in p is the two responses added"
+    }
+   ],
+   "drill": {
+    "items": [
+     "n-t7-hard-sphere",
+     "n-t7-virial"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.vdwp",
+   "parent": "math.partial",
+   "kind": "derive",
+   "verify": "vdw_partials",
+   "title": "Partial derivatives of the van der Waals equation (Example 4)",
+   "text": "Slides 38–39. [[38, 39]]",
+   "given": "\\left(p + \\frac{a}{V_m^2}\\right)(V_m - b) = RT",
+   "target": "(\\partial p/\\partial T)_{V_m},\\ (\\partial p/\\partial V_m)_T",
+   "steps": [
+    {
+     "goal": "Solve for p",
+     "why": "alg",
+     "tex": "p = \\frac{RT}{V_m - b} - \\frac{a}{V_m^2}"
+    },
+    {
+     "goal": "Hold V_m, differentiate in T",
+     "why": "hold",
+     "tex": "\\left(\\frac{\\partial p}{\\partial T}\\right)_{V_m} = \\frac{R}{V_m - b}"
+    },
+    {
+     "goal": "Hold T, differentiate in V_m",
+     "why": "hold",
+     "tex": "\\left(\\frac{\\partial p}{\\partial V_m}\\right)_T = -\\frac{RT}{(V_m - b)^2} + \\frac{2a}{V_m^3}"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "math.ak",
+   "parent": "math",
+   "kind": "claim",
+   "title": "α and κ_T, and the rules partial derivatives obey",
+   "text": "Thermal expansion coefficient $\\alpha = \\frac1V(\\partial V/\\partial T)_p$ (Eq 1.12) and isothermal compressibility $\\kappa_T = -\\frac1V(\\partial V/\\partial p)_T$ (Eq 1.13) [[44]]; for an ideal gas $\\alpha = 1/T$ and $\\kappa_T = 1/p$ (Example 6) [[45, 46]]. Partial derivatives obey some rules of fractions: the reciprocal rule, $(\\partial T/\\partial p)_{V_m} = V_m/R$ (Eqs 1.14–1.15, Example 7) [[47, 48, 49]]; the cyclic rule $(\\partial p/\\partial T)_V(\\partial V/\\partial p)_T(\\partial T/\\partial V)_p = -1$ (Eq 1.16) [[50]]; and the chain rule (Eq 1.17) [[51]]. Example 8 integrates one: $\\int (R/V_m)\\,\\dd T = (R/V_m)(T_2 - T_1)$ [[54, 55]].",
+   "eq": "\\alpha = \\frac1V\\left(\\frac{\\partial V}{\\partial T}\\right)_p,\\qquad \\kappa_T = -\\frac1V\\left(\\frac{\\partial V}{\\partial p}\\right)_T",
+   "read": [
+    {
+     "tex": "\\frac1V",
+     "says": "per unit volume, so a big and a small sample of the same gas give the same number"
+    },
+    {
+     "tex": "-",
+     "says": "V falls as p rises, so the minus sign makes κ positive"
+    }
+   ],
+   "drill": {
+    "items": [
+     "n-t7-alpha-kappa",
+     "n-t7-cyclic"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.ak",
+   "parent": "math.ak",
+   "kind": "derive",
+   "verify": "alpha_kappa",
+   "title": "α = 1/T and κ_T = 1/p for an ideal gas (Example 6)",
+   "text": "Slide 46. [[46]]",
+   "given": "pV = nRT",
+   "target": "\\alpha,\\ \\kappa_T",
+   "steps": [
+    {
+     "goal": "Write V as a function of T and p",
+     "why": "alg",
+     "tex": "V = \\frac{nRT}{p}"
+    },
+    {
+     "goal": "Hold p, differentiate in T",
+     "why": "hold",
+     "tex": "\\alpha = \\frac1V\\cdot\\frac{nR}{p} = \\frac1T"
+    },
+    {
+     "goal": "Hold T, differentiate in p",
+     "why": "hold",
+     "tex": "\\kappa_T = -\\frac1V\\cdot\\left(-\\frac{nRT}{p^2}\\right) = \\frac1p"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.ak.units",
+   "parent": "math.ak",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "units",
+   "title": "Units of α",
+   "q": "What are the units of $\\alpha = \\frac1V(\\partial V/\\partial T)_p$?",
+   "options": [
+    "K⁻¹",
+    "m³ K⁻¹",
+    "dimensionless",
+    "Pa⁻¹"
+   ],
+   "answer": 0,
+   "after": "$\\frac1V$ cancels the volume, leaving per kelvin; $\\kappa_T$ likewise is per pascal. $\\alpha = 1/T$ for the ideal gas has the right units, a quick check on Example 6. [[44, 46]]",
+   "v": 1,
+   "text": ""
+  }
+ ]
+}

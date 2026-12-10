@@ -15,6 +15,59 @@ def _close(a, b, tol):
     return abs(float(a) - float(b)) <= tol
 
 
+# ---------------------------------------------------------------- Lecture I: gases and the maths of state functions
+def vdw_virial():
+    R, T, a, b, V = sp.symbols('R T a b V_m', positive=True)
+    p = R * T / (V - b) - a / V**2
+    Z = sp.simplify(p * V / (R * T))
+    x = sp.Symbol('x', positive=True)                                  # x = 1/V_m
+    ser = sp.series(Z.subs(V, 1 / x), x, 0, 3).removeO()
+    B, C = sp.expand(ser).coeff(x, 1), sp.expand(ser).coeff(x, 2)
+    TB = sp.solve(sp.Eq(B, 0), T)[0]
+    return [
+        ('Z = 1/(1 - b/Vm) - a/(R T Vm)', _eq(Z, 1 / (1 - b / V) - a / (R * T * V))),
+        ('B = b - a/RT', _eq(B, b - a / (R * T))),
+        ('C = b^2', _eq(C, b**2)),
+        ('B(T_B) = 0 gives T_B = a/(bR)', _eq(TB, a / (b * R))),
+        ('above T_B, B > 0 (repulsion wins); below, B < 0', float(B.subs({R: 1, a: 1, b: 1, T: 2})) > 0 and float(B.subs({R: 1, a: 1, b: 1, T: 0.5})) < 0),
+        ('Example 1 (SO2, 5.00 atm, 10.0 L): ideal T = 609 K', _close(5.00 * 10.0 / 0.08205, 609.4, 0.1)),
+        ('Example 1: vdW T = 614 K (the slide prints 613)', _close((5.00 + 6.714 / 10.0**2) * (10.0 - 0.05636) / 0.08205, 614.1, 0.1)),
+        ('Example 2: T_B(He) = 18.0 K, T_B(CH4) = 642 K', _close(0.03508 / (0.08205 * 0.0237), 18.04, 0.01) and _close(2.253 / (0.08205 * 0.0428), 641.6, 0.1)),
+    ]
+
+
+def vdw_partials():
+    R, T, a, b, V = sp.symbols('R T a b V_m', positive=True)
+    p = R * T / (V - b) - a / V**2
+    return [
+        ('ideal: (dp/dT)_V = R/Vm, (dp/dVm)_T = -RT/Vm^2', _eq(sp.diff(R * T / V, T), R / V) and _eq(sp.diff(R * T / V, V), -R * T / V**2)),
+        ('vdW: (dp/dT)_Vm = R/(Vm - b)', _eq(sp.diff(p, T), R / (V - b))),
+        ('vdW: (dp/dVm)_T = -RT/(Vm - b)^2 + 2a/Vm^3', _eq(sp.diff(p, V), -R * T / (V - b)**2 + 2 * a / V**3)),
+        ('reciprocal (Example 7): (dT/dp)_Vm = Vm/R = 1/(dp/dT)_Vm for the ideal gas', _eq(sp.diff(sp.Symbol('p') * V / R, sp.Symbol('p')), 1 / sp.diff(R * T / V, T))),
+        ('Example 5: f = -ln x - 1 + x has f\' = 0 and f\'\' > 0 at x = 1', _eq(sp.diff(-sp.log(sp.Symbol('x')) - 1 + sp.Symbol('x'), sp.Symbol('x')).subs(sp.Symbol('x'), 1), 0) and sp.diff(-sp.log(sp.Symbol('x')), sp.Symbol('x'), 2).subs(sp.Symbol('x'), 1) > 0),
+    ]
+
+
+def alpha_kappa():
+    n, R, T, p, V, a, b = sp.symbols('n R T p V a b', positive=True)
+    Vid = n * R * T / p
+    alpha = sp.diff(Vid, T) / Vid
+    kappa = -sp.diff(Vid, p) / Vid
+    # cyclic rule on the van der Waals gas, written as p(T, V)
+    pv = n * R * T / (V - n * b) - a * n**2 / V**2
+    dpdT = sp.diff(pv, T); dpdV = sp.diff(pv, V)
+    dVdT_p = -dpdT / dpdV                                              # implicit: (dV/dT)_p
+    dTdV_p = 1 / dVdT_p
+    dVdp_T = 1 / dpdV
+    return [
+        ('ideal: alpha = (1/V)(dV/dT)_p = 1/T', _eq(alpha, 1 / T)),
+        ('ideal: kappa_T = -(1/V)(dV/dp)_T = 1/p', _eq(kappa, 1 / p)),
+        ('ideal: kappa_T = (T/p) alpha (Tutorial I Q5)', _eq(kappa, T / p * alpha)),
+        ('cyclic rule holds for a vdW gas: (dp/dT)_V (dV/dp)_T (dT/dV)_p = -1', _eq(dpdT * dVdp_T * dTdV_p, -1)),
+        ('Example 8: ∫ (R/Vm) dT from T1 to T2 = (R/Vm)(T2 - T1)', _eq(sp.integrate(R / V, (T, sp.Symbol('T1'), sp.Symbol('T2'))), R / V * (sp.Symbol('T2') - sp.Symbol('T1')))),
+    ]
+
+
 # ---------------------------------------------------------------- Lecture II: the first law
 def isothermal_work():
     n, R, T, V, Vi, Vf = sp.symbols('n R T V V_i V_f', positive=True)
@@ -109,7 +162,7 @@ def heat_capacity_examples():
     ]
 
 
-CHECKS = {f.__name__: f for f in (isothermal_work, dh_qp, mayer, adiabat, adiabat_pT, kirchhoff, heat_capacity_examples)}
+CHECKS = {f.__name__: f for f in (vdw_virial, vdw_partials, alpha_kappa, isothermal_work, dh_qp, mayer, adiabat, adiabat_pT, kirchhoff, heat_capacity_examples)}
 
 if __name__ == '__main__':
     bad = 0

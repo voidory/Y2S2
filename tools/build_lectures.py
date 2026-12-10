@@ -110,6 +110,8 @@ def main():
         lectures.append(L)
     if errs:
         sys.exit("build_lectures: failed\n  " + "\n  ".join(errs))
+    # Course order within a module (`order`: the topic's place in the semester; thermo before kinetics in CM2041).
+    lectures.sort(key=lambda L: (L["module"], L.get("order", 99), L["id"]))
     OUT.write_text(json.dumps({"format": 1, "lectures": lectures}, ensure_ascii=False, indent=1) + "\n")
     n = sum(len(s["points"]) for L in lectures for s in L["sections"])
     print(f"wrote {OUT.relative_to(ROOT)}: {len(lectures)} lecture(s), {n} points")

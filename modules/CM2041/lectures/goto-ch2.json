@@ -3,6 +3,7 @@
  "module": "CM2041",
  "title": "Kinetics of complex reactions",
  "lecturer": "Goto",
+ "order": 12,
  "source": "25S2 CM2041 Chapter 2 Kinetics of Complex Reactions.pdf",
  "pages": 71,
  "note": "Claude's outline of Goto's Chapter 2 slides, organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Derivations are laid out as labelled steps you can fade and write yourself; the algebra of each is checked by computer algebra when the app is built. Lines marked Claude's are Claude's framing, not on the slides.",
