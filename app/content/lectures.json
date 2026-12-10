@@ -2,6 +2,22 @@
  "format": 1,
  "lectures": [
   {
+   "id": "ito-t4",
+   "module": "CM2031",
+   "title": "Alkenes and epoxides",
+   "lecturer": "Ito",
+   "order": 4,
+   "source": "CM2031_Topic4_Note_Answer.pdf",
+   "pages": 11,
+   "note": "Claude's outline of Dr Ito's Topic 4 slides (the answer version), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Each reaction is drawn from the lexicon (checked by RDKit), with its curved-arrow mechanism to step through. Lines marked Claude's are Claude's framing, not on the slides.",
+   "skip": {},
+   "sections": [],
+   "url": "https://raw.githubusercontent.com/voidory/Y2S2/Sources/CM2031_Topic4_Note_Answer.pdf",
+   "view": "https://github.com/voidory/Y2S2/blob/Sources/CM2031_Topic4_Note_Answer.pdf",
+   "bytes": 1229472,
+   "uncited": {}
+  },
+  {
    "id": "ito-t5",
    "module": "CM2031",
    "title": "Reduction",

@@ -25,7 +25,7 @@ const POKES = [['why', 'why?'], ['example', 'an example'], ['split', 'split this
 const BASIS = { notes: 'lecture notes', claude: "Claude's words", user: 'your words', key: 'key', textbook: 'textbook' };
 const KIND = { note: 'from the notes', why: 'why', example: 'example', question: 'open question', derive: 'derive it' };
 // Sensemaking checks (CM2041): the strategy each one trains, as its row label.
-const STRAT = { units: 'check the units', special: 'special case', limit: 'limiting case', covary: 'what if…' };
+const STRAT = { units: 'check the units', special: 'special case', limit: 'limiting case', covary: 'what if…', predict: 'predict first' };
 const checks = () => store.prefs.eqChecks || {};
 const T = s => rich(cites(s || ''));  // text with slide chips and maths
 const noCites = s => (s || '').replace(/\s*\[\[[0-9,\s]+\]\]/g, '');
@@ -98,7 +98,7 @@ function ideaHTML(I, k) {
 }
 function rowTools(n, np = practiceOf(under(n.id)).length) {
   const c = confs()[key(n.id)];
-  return `<p class="ol-tools">${np ? `<button type="button" data-a="ol-practice" data-id="${esc(n.id)}">practice · ${np}</button>` : ''}
+  return `<p class="ol-tools">${np ? `<button type="button" data-a="ol-practice" data-id="${esc(n.id)}">practice · ${np}</button>` : ''}${n.kind !== 'idea' && n.learn ? `<a class="ol-learn" href="#/learn/${esc(n.learn)}">step through the mechanism</a>` : ''}
     <span class="ol-grasp" role="group" aria-label="Your grasp">grasp <button type="button" data-a="ol-conf" data-id="${esc(n.id)}" data-v="shaky" aria-pressed="${c === 'shaky'}">shaky</button><button type="button" data-a="ol-conf" data-id="${esc(n.id)}" data-v="solid" aria-pressed="${c === 'solid'}">solid</button></span>
     <button type="button" class="link" data-a="ol-poke" data-id="${esc(n.id)}">poke</button></p><div class="ol-pf" id="pf-${esc(n.id)}" hidden></div>`;
 }

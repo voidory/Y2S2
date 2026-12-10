@@ -20,7 +20,7 @@ textbook | user, v, and optionally
   answers [poke ids]
   eq      a claim's key equation (TeX, display), shown under its title
   read    [{tex, says}]  "read it": what each part of the equation says (Sherin's symbolic forms, in words)
-  fig     {plot: consec | lindemann | hbr | mm | lb | work | adiabat | vdw | carnot, inhib?}  an interactive plot (app/src/plots.js)
+  fig     {plot: consec | lindemann | hbr | mm | lb | work | adiabat | vdw | carnot | gibbs, inhib?}  an interactive plot (app/src/plots.js)
   drill   {items: [item ids]}  practice items (CM2041 packs) behind "practice"
 A derive node is a derivation ladder: given, target (TeX), steps [{goal, tex, why}] where goal is the subgoal label
 (always shown, even when the step is faded) and why a key of the map's `principles`; `verify` names a check in
@@ -41,7 +41,7 @@ sys.path.insert(0, str(ROOT / "tools" / "reel"))
 APP = ROOT / "app" / "content"
 KINDS = {"idea", "claim", "note", "why", "example", "question", "derive", "check"}
 PLOTS = {"consec", "lindemann", "hbr", "mm", "lb", "work", "adiabat", "vdw", "carnot", "gibbs"}
-STRATEGIES = {"units", "special", "limit", "covary"}
+STRATEGIES = {"units", "special", "limit", "covary", "predict"}  # predict: organic, name the product or site before looking
 BASES = {"notes", "claude", "key", "textbook", "user"}
 CITE = re.compile(r"\[\[([0-9,\s]+)\]\]")
 
@@ -61,7 +61,9 @@ def main():
     reels = {r["id"]: r for r in json.loads((APP / "reels.json").read_text())["reels"]}
     whys = json.loads((APP / "whys.json").read_text())["whys"]
     mechs = {m["id"] for m in json.loads((ROOT / "modules" / "CM2031" / "mechanisms.json").read_text())}
-    lex = {e["id"] for e in json.loads((ROOT / "modules" / "CM2031" / "lexicon.json").read_text())}
+    lexL = json.loads((ROOT / "modules" / "CM2031" / "lexicon.json").read_text())
+    lex = {e["id"] for e in lexL}
+    lexr = {e["id"] for e in json.loads((APP / "cm2031.json").read_text())["lexicon"] if e.get("r")}  # drawable in <x-scheme>
     issues = {i["id"] for i in json.loads((ROOT / "modules" / "CM2031" / "issues.json").read_text())}
     items = set()
     for f in ("cm2041.json", "cm2041-pastpapers.json", "cm2041-notes.json", "cm2031.json", "cm2031-pastpapers.json"):
@@ -98,6 +100,11 @@ def main():
                 for s in g.split(","):
                     if not 1 <= int(s) <= L["pages"]: fail(f"{w}: cites slide {s}; the PDF has {L['pages']}")
             if re.search(r"\b(TODO|NOTE|CAUTION|FIXME)\b", " ".join(str(n.get(k, "")) for k in ("text", "title", "q", "after"))): fail(f"{w}: author note in the text")
+            body = " ".join(str(n.get(k, "")) for k in ("text", "q", "after"))
+            for e in re.findall(r'<x-scheme e="([^"]+)"', body):
+                if e not in lexr: fail(f"{w}: <x-scheme> names {e}, not a lexicon entry with a reaction")
+            for m in re.findall(r'<x-mech m="([^"]+)"', body):
+                if m not in mechs: fail(f"{w}: <x-mech> names {m}, not a mechanism")
             f = n.get("fig") or {}
             for b, s in f.get("shots", []):
                 if not R or b >= len(R["beats"]) or s >= len(R["beats"][b]["shots"]): fail(f"{w}: no shot {b},{s} in the reel")

@@ -104,7 +104,7 @@ function seeded(NOW = Date.now()) {
   }
   // Lectures: the summary, the slide rail rendered from the PDF (served here from origin/Sources, so no network),
   // a point played (captions only: headless Chromium has no voice), the lightbox.
-  const lec = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../app/content/lectures.json'), 'utf8')).lectures[0];
+  const lec = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../app/content/lectures.json'), 'utf8')).lectures.find(x => x.id === 'ito-t5');  // the lecture with a reel and a map
   const pdf = require('child_process').execFileSync('git', ['show', `origin/Sources:${lec.source}`], { cwd: path.resolve(__dirname, '..'), maxBuffer: 1 << 28 });
   await p.context().route(lec.url, r => r.fulfill({ status: 200, contentType: 'application/pdf', body: pdf }));
   await visit(p, `lectures/${lec.id}`); await p.waitForTimeout(3000); await noOverflow(p, 'lecture');
@@ -226,6 +226,18 @@ function seeded(NOW = Date.now()) {
         check(await p.$eval(`${sel} .pl-say`, e => e.textContent) !== s0, `${L3.id}: plot ${k} did not redraw`);
       }
       await noOverflow(p, `${L3.id} outline`);
+    }
+    // organic outlines without a reel: lexicon drawings, a mechanism to step through, no raw TeX
+    for (const L4 of JSON.parse(fs.readFileSync(path.resolve(__dirname, '../app/content/lectures.json'), 'utf8')).lectures.filter(x => x.module === 'CM2031' && x.id !== 'ito-t5')) {
+      const pdf4 = require('child_process').execFileSync('git', ['show', `origin/Sources:${L4.source}`], { cwd: path.resolve(__dirname, '..'), maxBuffer: 1 << 28 });
+      await p.context().route(L4.url, r => r.fulfill({ status: 200, contentType: 'application/pdf', body: pdf4 }));
+      await visit(p, `lectures/${L4.id}`); await p.waitForTimeout(1200);
+      await p.click('[data-a="ol-all"][data-v="1"]'); await p.waitForTimeout(800);
+      check(await p.$$eval('.ol .scheme svg, .ol svg.mol', x => x.length) > 3, `${L4.id}: reactions not drawn`);
+      check(await p.$$eval('.ol a.ol-learn', x => x.length) > 0, `${L4.id}: no mechanism to step through`);
+      const raw4 = await p.$eval('.ol', o => { const c = o.cloneNode(true); c.querySelectorAll('.katex, svg').forEach(k => k.remove()); return (c.textContent.match(/.{0,30}(\$|<x-).{0,30}/) || [''])[0]; });
+      check(!raw4, `${L4.id}: markup left unrendered: ${raw4}`);
+      await noOverflow(p, `${L4.id} outline`);
     }
     // lectures as lookup: a chunk page links the claims that teach it; a link opens the outline at that claim
     await visit(p, 'chunk/CM2031/I13'); await p.waitForTimeout(300);

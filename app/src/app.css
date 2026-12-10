@@ -871,6 +871,7 @@ body.reel-on .reel-box:has(.reel-hit) { cursor: pointer; }
 .ol-tools { display: flex; flex-wrap: wrap; gap: var(--sp3); align-items: center; margin: var(--sp3) 0; font-size: var(--t1); }
 .ol-tools button:not(.link) { border: 1px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); padding: 2px 12px; font: inherit; cursor: pointer; }
 .ol-tools button:not(.link):hover { background: var(--ink); color: var(--bone); }
+.ol-tools a.ol-learn { color: var(--ink); text-underline-offset: 3px; }
 .ol-grasp { color: var(--grey); display: inline-flex; gap: 4px; align-items: center; }
 .ol-grasp button[aria-pressed="true"] { background: var(--ink) !important; color: var(--bone) !important; }
 .ol-pk { border: 1px solid var(--hair); padding: var(--sp2) var(--sp3); font-size: var(--t2); }

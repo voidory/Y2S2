@@ -1,0 +1,341 @@
+{
+ "lecture": "ito-t4",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Ito Topic 4 (alkenes and epoxides): five ideas, each reaction drawn from the lexicon with its mechanism to learn, prediction checks."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "map",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "One alkene, many products: what adds, where, and from which face",
+   "text": "Each reaction here is the same three questions asked of a C=C: what adds, which carbon it goes to (regiochemistry), and whether the two new groups end up on the same or opposite faces (stereochemistry) [[1]].",
+   "v": 1
+  },
+  {
+   "id": "map.what",
+   "parent": "map",
+   "kind": "claim",
+   "title": "Four things to know for each reaction",
+   "text": "From the alkene: halohydrin and alcohol (this topic), alkane (Topic 5), 1,2-diol and carbonyl (Topic 6), epoxide (this topic); the 1,2-dihalide and halide are CM1002 revision. For each, know the reagents and conditions, the mechanism, the stereochemistry where it matters, and the synthetic use [[1]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "br",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "A bridged cation forms, a nucleophile opens it from the back",
+   "text": "Br₂ (or Cl₂, I₂) gives a three-membered halonium ion. Whatever opens it must come from the opposite face, so the two new groups are anti; when the two carbons differ, it opens at the more substituted one [[2, 3]].",
+   "v": 1
+  },
+  {
+   "id": "br.anti",
+   "parent": "br",
+   "kind": "claim",
+   "title": "Dibromination: bromonium ion, then anti opening",
+   "text": "Cyclopentene with Br₂ gives trans-1,2-dibromocyclopentane as the sole product; the cis isomer is not formed. The alkene attacks Br₂ to give a bromonium ion, and Br⁻ opens it from the back [[2]]. Drawn below: 1-methylcyclohexene, the lexicon's example.<x-scheme e=\"dibromination\"></x-scheme>",
+   "learn": "bromonium",
+   "drill": {
+    "lex": [
+     "dibromination"
+    ],
+    "mech": "bromonium"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "br.regio",
+   "parent": "br",
+   "kind": "claim",
+   "title": "It opens at the more substituted carbon",
+   "text": "With 1-methylcyclohexene the bromonium bond to the more substituted carbon is longer and weaker, and Br⁻ attacks there, as in the ring-opening of an unsymmetrical epoxide; this matters only when the two carbons carry different numbers of substituents. When they carry the same number (cis-2-butene), sterics decide too [[3]]. The slide calls this “Markovnikov selectivity”; with Br₂ both groups are Br, so it shows only in the stereochemistry, and it decides the product in the halohydrin below.",
+   "drill": {
+    "lex": [
+     "dibromination"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.br",
+   "parent": "br.anti",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Syn or anti?",
+   "q": "cis-2-Butene reacts with Br₂. The two bromines end up…",
+   "options": [
+    "anti: added to opposite faces, through the bromonium ion",
+    "syn: added to the same face",
+    "a mixture of syn and anti",
+    "on the same carbon"
+   ],
+   "answer": 0,
+   "after": "The bromonium ion blocks one face, so Br⁻ comes in from the other [[2, 3]]. Draw it with wedges: on a ring the same rule gives the trans dibromide.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "br.hal",
+   "parent": "br",
+   "kind": "claim",
+   "title": "Halohydrins: water (or an alcohol) is the nucleophile",
+   "text": "In water, Br₂ gives a bromonium ion that water opens at the more substituted carbon: the OH goes there and Br to the other carbon. Cl₂ in ethanol gives the ethyl ether the same way [[4]]. Drawn below: 1-methylcyclohexene with NBS in water, the lexicon's example.<x-scheme e=\"bromohydrin\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "bromohydrin"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "br.lac",
+   "parent": "br",
+   "kind": "claim",
+   "title": "An OH in the same molecule closes a ring",
+   "text": "With I₂, a cyclopentene carrying a CH₂CH₂OH chain closes a five-membered cyclic ether: the tethered OH opens the iodonium ion from the back [[4]]. The lexicon files this with the carboxylate version as halolactonisation; whether the course names it is parked on the resolve page. Drawn below: pent-4-enoic acid with Br₂ and NaHCO₃, the carboxylate version the lexicon uses.<x-scheme e=\"halolactonisation\"></x-scheme>",
+   "issue": "lactonisation-name",
+   "drill": {
+    "lex": [
+     "halolactonisation"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.hal",
+   "parent": "br.hal",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Where does the OH go?",
+   "q": "1-Methylcyclohexene with Br₂ in water. The OH ends up on…",
+   "options": [
+    "the carbon carrying the methyl, trans to Br",
+    "the CH carbon, trans to Br",
+    "the carbon carrying the methyl, cis to Br",
+    "both carbons: a diol"
+   ],
+   "answer": 0,
+   "after": "Water opens the bromonium at the more substituted carbon, from the back: OH on the tertiary carbon, Br on the secondary one, trans [[3, 4]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "hyd",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Water onto an alkene: acid puts OH on the more substituted carbon, boron on the less",
+   "text": "Two ways to add H and OH, with opposite regiochemistry: through a carbocation (Markovnikov) or through a four-centred transition state with BH₃ (anti-Markovnikov) [[5, 6]].",
+   "v": 1
+  },
+  {
+   "id": "hyd.acid",
+   "parent": "hyd",
+   "kind": "claim",
+   "title": "Acid-catalysed hydration: protonate, add water, deprotonate",
+   "text": "With H₂SO₄ and H₂O the alkene is protonated to the carbocation, water attacks it, and loss of a proton gives the alcohol: Markovnikov, like hydrobromination. For 1-pentene the slide draws both cations, secondary at C2 and primary at C1, and the alcohol each gives [[5]]; “Markovnikov” says the more stable secondary cation wins, so pentan-2-ol (Claude's reading of the two drawings). Run backwards, the same steps are E1 dehydration. Drawn below: 2-methylbutan-2-ol with hot H₂SO₄, the lexicon's example.<x-scheme e=\"e1-dehydration\"></x-scheme>",
+   "learn": "e1-dehydration",
+   "drill": {
+    "lex": [
+     "e1-dehydration",
+     "hx-addition"
+    ],
+    "mech": "e1-dehydration"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "hyd.bh3",
+   "parent": "hyd",
+   "kind": "claim",
+   "title": "Hydroboration–oxidation: anti-Markovnikov, through a four-centred TS",
+   "text": "BH₃ adds through a four-centred transition state with boron on the less substituted carbon; the other orientation is disfavoured. H₂O₂ and NaOH then replace B by OH, so 1-pentene gives 1-pentanol [[6]]. Drawn below: 1-methylcyclohexene, the lexicon's example.<x-scheme e=\"hydroboration\"></x-scheme>",
+   "learn": "hydroboration-ts",
+   "drill": {
+    "lex": [
+     "hydroboration"
+    ],
+    "mech": "hydroboration-ts"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.hyd",
+   "parent": "hyd.bh3",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Which alcohol?",
+   "q": "1-Pentene is treated with 1) BH₃, 2) H₂O₂, NaOH. The product is…",
+   "options": [
+    "pentan-1-ol",
+    "pentan-2-ol",
+    "pentan-3-ol",
+    "pentane-1,2-diol"
+   ],
+   "answer": 0,
+   "after": "Boron goes to the terminal carbon in the four-centred transition state; oxidation puts OH where B was [[6]]. With H₂SO₄/H₂O instead, the OH goes to C2 [[5]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "ep",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Epoxides: a strained ring, made from the alkene in two ways",
+   "text": "The 60° angles of a three-membered ether make it reactive where THF is not [[7]]. It is made either through a halohydrin and base, or in one step with a peroxy acid [[8]].",
+   "v": 1
+  },
+  {
+   "id": "ep.strain",
+   "parent": "ep",
+   "kind": "claim",
+   "title": "Strain makes epoxides react with nucleophiles",
+   "text": "The epoxide's ring angle is 60°, against about 109° in a five-membered cyclic ether: strained, so reactive, while THF is not. Nucleophiles open it directly, or after acid protonates the oxygen [[7]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ep.make",
+   "parent": "ep",
+   "kind": "claim",
+   "title": "Two preparations: halohydrin then base, or mCPBA",
+   "text": "1) Cl₂/H₂O gives the trans chlorohydrin; NaOH deprotonates the OH and the alkoxide displaces Cl⁻ from the back, closing the ring. 2) A peroxy acid (mCPBA) transfers its O in one concerted step [[8]]. Drawn below: limonene with one equivalent of mCPBA, the lexicon's example.<x-scheme e=\"epoxidation\"></x-scheme>",
+   "learn": "epoxidation",
+   "drill": {
+    "lex": [
+     "epoxidation"
+    ],
+    "mech": "epoxidation"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ep.hb",
+   "parent": "ep",
+   "kind": "claim",
+   "title": "An allylic OH steers mCPBA to its own face",
+   "text": "With cyclohex-2-enol, mCPBA delivers its oxygen to the face that carries the OH: the OH hydrogen-bonds to the peracid in the transition state, so the epoxide forms cis to the OH [[9]]. The notes do not name it; textbooks call it the Henbest epoxidation. Drawn below: cyclohex-2-enol, as on the slide.<x-scheme e=\"henbest\"></x-scheme>",
+   "learn": "henbest-ts",
+   "drill": {
+    "lex": [
+     "henbest"
+    ],
+    "mech": "henbest-ts"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.ep",
+   "parent": "ep.make",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Why must the chlorohydrin be trans?",
+   "q": "The alkoxide closes the epoxide by attacking the C–Cl carbon. Why does this need O⁻ and Cl trans?",
+   "options": [
+    "It is an SN2: the oxygen must come in from the back of the C–Cl bond",
+    "Trans is more stable",
+    "Cl must leave first, as in SN1",
+    "It doesn't: cis works as well"
+   ],
+   "answer": 0,
+   "after": "Ring closure is an intramolecular backside attack, so the nucleophile and leaving group must be anti, which on the ring means trans [[8]]. Bromination gives exactly that trans arrangement [[2, 4]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "op",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Opening an epoxide: base attacks the less substituted carbon, acid the more",
+   "text": "Both are backside attacks, so the ring always opens anti. What changes with the conditions is the site: sterics rule under base, charge under acid [[10, 11]].",
+   "v": 1
+  },
+  {
+   "id": "op.base",
+   "parent": "op",
+   "kind": "claim",
+   "title": "Basic: SN2 at the less substituted carbon",
+   "text": "Methyloxirane with NaOMe: methoxide attacks the less substituted carbon, giving 1-methoxypropan-2-ol [[10]]. Drawn below: cyclohexene oxide with NaCN, the lexicon's example.<x-scheme e=\"epoxide-opening-basic\"></x-scheme>",
+   "learn": "epoxide-opening-basic",
+   "drill": {
+    "lex": [
+     "epoxide-opening-basic"
+    ],
+    "mech": "epoxide-opening-basic"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "op.acid",
+   "parent": "op",
+   "kind": "claim",
+   "title": "Acidic: the more substituted carbon, by an SN1-like SN2",
+   "text": "With HCl the oxygen is protonated first and Cl⁻ attacks the more substituted carbon, giving 2-chloropropan-1-ol [[10]]. In the neutral epoxide the two C–O bonds are almost the same length; once protonated, the C(sec)–O bond is longer than C(prim)–O (calculated 155 against 146 pm) and the LUMO sits on that carbon, so the nucleophile attacks there in an SN1-like SN2 [[11]]. Drawn below: 2,2-dimethyloxirane with methanol and acid, the lexicon's example.<x-scheme e=\"epoxide-opening-acidic\"></x-scheme>",
+   "learn": "epoxide-opening-acidic",
+   "drill": {
+    "lex": [
+     "epoxide-opening-acidic"
+    ],
+    "mech": "epoxide-opening-acidic"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "op.diol",
+   "parent": "op",
+   "kind": "claim",
+   "title": "Epoxidation then opening: anti dihydroxylation",
+   "text": "Putting the two steps together: syn epoxidation, then anti opening by water, gives the trans-diol from a cycloalkene. Compare OsO₄ (Topic 6), which gives the cis-diol. Claude's link of the notes' steps [[8, 10]]. Drawn below: 1-methylcyclohexene, the lexicon's example.<x-scheme e=\"anti-diol\"></x-scheme>",
+   "basis": "claude",
+   "drill": {
+    "lex": [
+     "anti-diol"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "chk.op",
+   "parent": "op.acid",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Same epoxide, two conditions",
+   "q": "Methyloxirane is opened by methanol, once with NaOMe and once with a trace of H₂SO₄. The OMe ends up on…",
+   "options": [
+    "CH₂ with NaOMe; the CH(CH₃) carbon with acid",
+    "the CH(CH₃) carbon both times",
+    "CH₂ both times",
+    "CH(CH₃) with NaOMe; CH₂ with acid"
+   ],
+   "answer": 0,
+   "after": "Under base the nucleophile goes where it is least hindered; under acid it goes to the carbon that holds the positive charge best, the more substituted one [[10, 11]].",
+   "v": 1,
+   "text": ""
+  }
+ ]
+}
