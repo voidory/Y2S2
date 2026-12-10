@@ -129,6 +129,22 @@ const PLOTS = {
       };
     },
   },
+  orders: {
+    title: 'Zero, first and second order: [A] against time',
+    sliders: [{ n: 'a', label: '[A]₀ (units of the reference [A]₀)', min: 0.25, max: 2, step: 0.25, v: 1.5 }],
+    draw({ a }) {
+      // Reduced units: k chosen so each law has t1/2 = 1 at [A]0 = 1 (k0 = 1/2, k1 = ln 2, k2 = 1).
+      // Zero: [A] = a − t/2, t1/2 = a; first: a e^(−t ln2), t1/2 = 1; second: a/(1 + a t), t1/2 = 1/a.
+      const ts = Array.from({ length: 161 }, (_, i) => i * 4 / 160);
+      const z = t => Math.max(0, a - t / 2), f = t => a * Math.exp(-Math.LN2 * t), s2 = t => a / (1 + a * t);
+      return {
+        x: { label: 't (units of the reference half-life)', min: 0, max: 4 }, y: { label: '[A]', min: 0, max: 2 },
+        series: [['zero order', COL.A, ts.map(t => [t, z(t)])], ['first order', COL.B, ts.map(t => [t, f(t)])], ['second order', COL.C, ts.map(t => [t, s2(t)])], ['[A]₀/2', COL.ref, [[0, a / 2], [4, a / 2]]]],
+        marks: Math.abs(a - 1) < 0.01 ? [{ x: 1, y: a / 2, label: 't½ = 1 for all three' }] : [{ x: a, y: a / 2, label: '0' }, { x: 1, y: a / 2, label: '1st' }, { x: 1 / a, y: a / 2, label: '2nd' }],
+        say: `All three have t½ = 1 at the reference [A]₀; here [A]₀ = ${fmt(a)} of it. Zero order: t½ = [A]₀/2k = ${fmt(a)}, it grows with [A]₀. First order: t½ = ln2/k = 1 whatever [A]₀. Second order: t½ = 1/k[A]₀ = ${fmt(1 / a)}, it shrinks as [A]₀ grows. Two half-lives at two starting amounts are enough to tell the order apart.`,
+      };
+    },
+  },
   gibbs: {
     title: 'Gibbs energy against the extent of reaction, A ⇌ B',
     sliders: [{ n: 'g', label: 'Δ_rG° / RT', min: -3, max: 3, step: 0.25, v: -1 }],

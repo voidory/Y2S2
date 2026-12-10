@@ -1,0 +1,777 @@
+{
+ "lecture": "goto-ch1",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Goto Chapter 1 (rates of chemical reactions): six ideas, four derivation ladders, the orders plot, every worked example answered and recomputed (ch1_examples), sensemaking checks. The notes leave the example answers blank; all numbers are Claude's."
+  }
+ ],
+ "principles": {
+  "def": "define the rate: divide each d[ ]/dt by its coefficient, minus for reactants",
+  "rate": "write the rate law",
+  "sep": "separate the variables",
+  "int": "integrate from 0 to t",
+  "half": "set [A] = [A]0/2",
+  "alg": "rearrange: cancel, divide through, take logs",
+  "pf": "partial fractions: split 1/((a−w)(b−w))",
+  "cons": "conservation: what is used of X is used of Y",
+  "elem": "an elementary step's rate law follows from its molecularity",
+  "slow": "the slow step sets the rate",
+  "peq": "pre-equilibrium: forward rate = back rate",
+  "solve": "solve for the intermediate",
+  "sub": "substitute back into the rate"
+ },
+ "nodes": [
+  {
+   "id": "rate",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "The rate: one number per reaction, however many species",
+   "text": "A rate is a change in concentration per unit time; divide each species' change by its coefficient and every species gives the same number. More collisions (concentration) and harder collisions (temperature) make it larger [[6, 10, 17]].",
+   "v": 1
+  },
+  {
+   "id": "rate.def",
+   "parent": "rate",
+   "kind": "claim",
+   "title": "rate = −(1/a) d[A]/dt = (1/c) d[C]/dt",
+   "text": "Rate is the change in concentration of a reactant or product per unit time, in mol L⁻¹ s⁻¹ (M s⁻¹); it must be positive, so a reactant's change carries a minus sign [[10, 11]]. For H₂ + I₂ → 2HI, rate = −d[H₂]/dt = −d[I₂]/dt = ½ d[HI]/dt [[16]], and in general, for aA + bB → cC + dD, rate = −(1/a)d[A]/dt = −(1/b)d[B]/dt = (1/c)d[C]/dt = (1/d)d[D]/dt [[17]]. Measured from the slope of [Br₂] against time for Br₂ + HCOOH, rate ∝ [Br₂] and k = 3.50 × 10⁻³ s⁻¹ [[13, 14, 15]].",
+   "eq": "\\text{rate} = -\\frac{1}{a}\\frac{\\dd\\conc{A}}{\\dd t} = \\frac{1}{c}\\frac{\\dd\\conc{C}}{\\dd t}",
+   "read": [
+    {
+     "tex": "\\frac{1}{a}",
+     "says": "per mole of reaction: A is used a times as fast as the reaction runs"
+    },
+    {
+     "tex": "-\\frac{\\dd\\conc{A}}{\\dd t}",
+     "says": "[A] falls, so the minus makes the rate positive"
+    }
+   ],
+   "drill": {
+    "items": [
+     "n-k8-rate-species",
+     "n-k8-species-n2o5",
+     "n-k8-units"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ex.1",
+   "parent": "rate.def",
+   "kind": "example",
+   "basis": "claude",
+   "title": "Examples 1 and 2: rates by species",
+   "text": "Example 1: for A + 3B → C + 2D at a rate of 1.0 mol dm⁻³ s⁻¹, A is consumed at 1.0, B at 3.0, C forms at 1.0 and D at 2.0 mol dm⁻³ s⁻¹ [[18]]. Example 2: 2NO + O₂ → N₂O₄ has rate = −½ d[NO]/dt = −d[O₂]/dt = d[N₂O₄]/dt; H₂ + I₂ → 2HI as above [[19]]. The notes leave the answers blank; these are Claude's, checked by build_map (ch1_examples).",
+   "drill": {
+    "items": [
+     "n-k8-rate-species",
+     "n-k8-species-n2o5",
+     "n-k8-units"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "rate.fac",
+   "parent": "rate",
+   "kind": "claim",
+   "title": "Concentration and temperature",
+   "text": "Higher concentration means more collisions per unit time, so a greater rate [[7]]. Higher temperature means more collisions and more energetic ones [[8]]; a reaction occurs only if the collision energy exceeds the activation energy, k = A e^(−Ea/RT) [[9]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "rate.p",
+   "parent": "rate",
+   "kind": "claim",
+   "title": "Gas reactions at constant volume: follow the total pressure",
+   "text": "For C₄H₈(g) → 2C₂H₄(g) at constant volume, the rate can be written through the total pressure (Example 3) [[21]]. Claude's working: if x of p₀ has reacted, p(C₄H₈) = p₀ − x and p(C₂H₄) = 2x, so p_total = p₀ + x and p(C₄H₈) = 2p₀ − p_total. Example 8 integrates it [[62, 63, 64]].",
+   "basis": "claude",
+   "drill": {
+    "items": [
+     "k3-a2b-rate-constant",
+     "k3-peroxide-total",
+     "k3-total-pressure-law",
+     "pp-cm2041-c22223-q3"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "law",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "The rate law is measured, not read off the equation",
+   "text": "Rate = k[A]ˣ[B]ʸ: x and y are found by experiment, are defined by reactant concentrations, and need not match the coefficients. k holds everything but concentration, so its units depend on the overall order [[23, 25, 27]].",
+   "v": 1
+  },
+  {
+   "id": "law.iso",
+   "parent": "law",
+   "kind": "claim",
+   "title": "Isolation: change one concentration, watch the rate",
+   "text": "For F₂ + 2ClO₂ → 2FClO₂: doubling [F₂] at constant [ClO₂] doubles the rate (x = 1); quadrupling [ClO₂] at constant [F₂] quadruples it (y = 1); rate = k[F₂][ClO₂], first order in ClO₂ though its coefficient is 2 [[24, 25]]. The reaction is xth order in A, yth in B and (x + y)th overall [[23]].",
+   "drill": {
+    "items": [
+     "k2-order-from-rates",
+     "pp-cm2041-f2324-q3a",
+     "pp-cm2041-c22122-q3",
+     "pp-cm2041-c22223-q2",
+     "pp-cm2041-c22324-q2"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ex.4",
+   "parent": "law.iso",
+   "kind": "example",
+   "basis": "claude",
+   "title": "Example 4: S₂O₈²⁻ + 3I⁻",
+   "text": "From experiments 1 and 2, halving [I⁻] halves the rate (first order in I⁻); from 2 and 3, doubling [S₂O₈²⁻] doubles it (first order in S₂O₈²⁻). Rate = k[S₂O₈²⁻][I⁻], and k = 2.2 × 10⁻⁴ / (0.08 × 0.034) = 0.081 M⁻¹ s⁻¹ [[26]]. Claude's working, checked by build_map.",
+   "drill": {
+    "items": [
+     "k2-order-from-rates",
+     "pp-cm2041-f2324-q3a",
+     "pp-cm2041-c22122-q3",
+     "pp-cm2041-c22223-q2",
+     "pp-cm2041-c22324-q2"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "law.k",
+   "parent": "law",
+   "kind": "claim",
+   "title": "Units of k follow the overall order",
+   "text": "k relates the rate to the concentrations, is independent of them, and depends on temperature (Arrhenius) [[27]]. The rate is always M s⁻¹, so k is M s⁻¹ for zero order, s⁻¹ for first and M⁻¹ s⁻¹ for second [[28]]. Examples of each: an enzyme hydrolysing lactose (zero), ¹⁴C decay, half-life 5720 years (first), 2HI → H₂ + I₂ (second); fractional orders mean a complex mechanism [[29]].",
+   "drill": {
+    "items": [
+     "n-k8-rate-species",
+     "n-k8-species-n2o5",
+     "n-k8-units"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.units",
+   "parent": "law.k",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "units",
+   "title": "Units of a third-order k",
+   "q": "Rate = $k\\conc{A}^2\\conc{B}$. What are the units of $k$?",
+   "options": [
+    "M⁻² s⁻¹",
+    "M⁻¹ s⁻¹",
+    "M² s⁻¹",
+    "s⁻¹"
+   ],
+   "answer": 0,
+   "after": "k = rate/(M³) = M s⁻¹ / M³ = M⁻² s⁻¹. Each extra power of concentration in the law takes one M⁻¹ into k [[28]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "int",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Integrated laws: separate, integrate, and the order picks the straight line",
+   "text": "Each order integrates to a straight line in a different plot: [A], ln[A] or 1/[A] against t. The half-life says the same thing: it grows with [A]₀ at zero order, ignores it at first order, and shrinks at second [[30, 33, 39, 45]].",
+   "v": 1
+  },
+  {
+   "id": "int.sum",
+   "parent": "int",
+   "kind": "claim",
+   "title": "The summary table",
+   "text": "Zero: rate = k, [A] = −kt + [A]₀, t½ = [A]₀/2k. First: rate = k[A], ln[A] = −kt + ln[A]₀, t½ = 0.693/k. Second: rate = k[A]², 1/[A] = kt + 1/[A]₀, t½ = 1/k[A]₀ [[45]]. Drag [A]₀ to see the three half-lives move apart.",
+   "eq": "\\ln\\conc{A}_t = -kt + \\ln\\conc{A}_0",
+   "fig": {
+    "plot": "orders"
+   },
+   "read": [
+    {
+     "tex": "\\ln\\conc{A}_t",
+     "says": "plotted against t, a straight line if and only if the reaction is first order"
+    },
+    {
+     "tex": "-k",
+     "says": "the slope"
+    },
+    {
+     "tex": "\\ln\\conc{A}_0",
+     "says": "the intercept"
+    }
+   ],
+   "drill": {
+    "items": [
+     "k1-first-order-time",
+     "k1-second-order-conc",
+     "k1-half-lives",
+     "pp-cm2041-c22122-q1",
+     "pp-cm2041-c22122-q2",
+     "pp-cm2041-c22223-q1",
+     "pp-cm2041-c22324-q1",
+     "pp-cm2041-f2324-q3d"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "der.0",
+   "parent": "int.sum",
+   "kind": "derive",
+   "basis": "notes",
+   "verify": "integrated_laws",
+   "title": "Zero order: [A] = [A]₀ − kt",
+   "text": "Slides 30–31; the half-life comes from setting [A] = [A]₀/2. Example: 2NH₃ → N₂ + 3H₂ on a hot surface, rate = k[NH₃]⁰ [[30, 31, 32]].",
+   "given": "-\\frac{\\dd\\conc{X}}{\\dd t} = k",
+   "target": "\\conc{X}_t,\\ t_{1/2}",
+   "steps": [
+    {
+     "goal": "Separate",
+     "why": "sep",
+     "tex": "\\dd\\conc{X} = -k\\,\\dd t"
+    },
+    {
+     "goal": "Integrate",
+     "why": "int",
+     "tex": "\\conc{X}_t - \\conc{X}_0 = -kt"
+    },
+    {
+     "goal": "Half-life",
+     "why": "half",
+     "tex": "\\tfrac12\\conc{X}_0 = \\conc{X}_0 - kt_{1/2} \\;\\Rightarrow\\; t_{1/2} = \\frac{\\conc{X}_0}{2k}"
+    }
+   ],
+   "v": 1
+  },
+  {
+   "id": "der.1",
+   "parent": "int.sum",
+   "kind": "derive",
+   "basis": "notes",
+   "verify": "integrated_laws",
+   "title": "First order: ln[A] = ln[A]₀ − kt",
+   "text": "Slides 33–34 and 38: the half-life does not depend on [A]₀ [[33, 34, 38]].",
+   "given": "-\\frac{\\dd\\conc{X}}{\\dd t} = k\\conc{X}",
+   "target": "\\conc{X}_t,\\ t_{1/2}",
+   "steps": [
+    {
+     "goal": "Separate",
+     "why": "sep",
+     "tex": "\\frac{\\dd\\conc{X}}{\\conc{X}} = -k\\,\\dd t"
+    },
+    {
+     "goal": "Integrate",
+     "why": "int",
+     "tex": "\\ln\\frac{\\conc{X}_t}{\\conc{X}_0} = -kt \\;\\Rightarrow\\; \\conc{X}_t = \\conc{X}_0 e^{-kt}"
+    },
+    {
+     "goal": "Half-life",
+     "why": "half",
+     "tex": "\\ln\\tfrac12 = -kt_{1/2} \\;\\Rightarrow\\; t_{1/2} = \\frac{\\ln 2}{k} = \\frac{0.693}{k}"
+    }
+   ],
+   "v": 1
+  },
+  {
+   "id": "der.2",
+   "parent": "int.sum",
+   "kind": "derive",
+   "basis": "notes",
+   "verify": "integrated_laws",
+   "title": "Second order (one species): 1/[A] = 1/[A]₀ + kt",
+   "text": "Slides 39 and 44 [[39, 44]].",
+   "given": "-\\frac{\\dd\\conc{X}}{\\dd t} = k\\conc{X}^2",
+   "target": "\\conc{X}_t,\\ t_{1/2}",
+   "steps": [
+    {
+     "goal": "Separate",
+     "why": "sep",
+     "tex": "\\frac{\\dd\\conc{X}}{\\conc{X}^2} = -k\\,\\dd t"
+    },
+    {
+     "goal": "Integrate",
+     "why": "int",
+     "tex": "\\frac{1}{\\conc{X}_t} - \\frac{1}{\\conc{X}_0} = kt"
+    },
+    {
+     "goal": "Half-life",
+     "why": "half",
+     "tex": "\\frac{2}{\\conc{X}_0} - \\frac{1}{\\conc{X}_0} = kt_{1/2} \\;\\Rightarrow\\; t_{1/2} = \\frac{1}{k\\conc{X}_0}"
+    }
+   ],
+   "v": 1
+  },
+  {
+   "id": "int.plot",
+   "parent": "int",
+   "kind": "claim",
+   "title": "Use the plots to find the order",
+   "text": "If ln[X] against t is straight, the reaction is first order, slope −k [[34]]: methyl isonitrile to acetonitrile at 198.9 °C gives a straight ln p plot, k = 5.1 × 10⁻⁵ s⁻¹ [[35, 36, 37]]. If 1/[X] against t is straight, second order, slope k [[40]]: NO₂ → NO + ½O₂ at 300 °C is curved in ln[NO₂] and straight in 1/[NO₂], so it is second order [[41, 42, 43]].",
+   "drill": {
+    "items": [
+     "k2-order-from-rates",
+     "pp-cm2041-f2324-q3a",
+     "pp-cm2041-c22122-q3",
+     "pp-cm2041-c22223-q2",
+     "pp-cm2041-c22324-q2"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.cov",
+   "parent": "int.plot",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "covary",
+   "title": "Doubling [A]₀",
+   "q": "Doubling $\\conc{A}_0$ halves the half-life. What is the order?",
+   "options": [
+    "second",
+    "first",
+    "zero",
+    "can't tell from one change"
+   ],
+   "answer": 0,
+   "after": "t½ = 1/k[A]₀ is the only one of the three that falls as [A]₀ rises [[45]]; zero order would double it, first order leave it. In general t½ ∝ [A]₀^(1−n) [[68]], so halving means 1 − n = −1.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "gen",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Beyond one species: X + Y by partial fractions, and any order n",
+   "text": "With two reactants the trick is one variable, w, the amount used of each; partial fractions then make the integral two logarithms. For a single reactant of any order n, one formula covers everything, half-life included [[46, 48, 68]].",
+   "v": 1
+  },
+  {
+   "id": "gen.xy",
+   "parent": "gen",
+   "kind": "claim",
+   "title": "Type II second order: X + Y, rate k[X][Y]",
+   "text": "−d[X]/dt = −d[Y]/dt = k[X][Y] integrates to the result below (“see a beauty of mathematics”) [[46]]. Partial fractions split a rational function into simpler fractions [[47]]. The general aA + bB cases are given for reference; slides 51–54 are not subjects of CA or final exam [[54]].",
+   "eq": "\\frac{1}{\\conc{Y}_0 - \\conc{X}_0}\\ln\\frac{\\conc{Y}\\conc{X}_0}{\\conc{X}\\conc{Y}_0} = kt",
+   "read": [
+    {
+     "tex": "\\frac{1}{\\conc{Y}_0-\\conc{X}_0}",
+     "says": "from the partial fractions; it blows up if the two start equal, when the one-species law applies instead"
+    },
+    {
+     "tex": "\\frac{\\conc{Y}\\conc{X}_0}{\\conc{X}\\conc{Y}_0}",
+     "says": "1 at t = 0 (so ln = 0), and grows as the scarcer reactant runs out"
+    }
+   ],
+   "drill": {
+    "items": [
+     "k1-first-order-time",
+     "k1-second-order-conc",
+     "k1-half-lives",
+     "pp-cm2041-c22122-q1",
+     "pp-cm2041-c22122-q2",
+     "pp-cm2041-c22223-q1",
+     "pp-cm2041-c22324-q1",
+     "pp-cm2041-f2324-q3d"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "der.xy",
+   "parent": "gen.xy",
+   "kind": "derive",
+   "basis": "notes",
+   "verify": "type2_second",
+   "title": "Derive the X + Y law",
+   "text": "Slides 48–50 [[48, 49, 50]].",
+   "given": "-\\frac{\\dd\\conc{X}}{\\dd t} = k\\conc{X}\\conc{Y},\\quad \\conc{X}_0 \\ne \\conc{Y}_0",
+   "target": "\\text{an expression for } kt",
+   "steps": [
+    {
+     "goal": "One variable: w used of each",
+     "why": "cons",
+     "tex": "\\conc{X} = \\conc{X}_0 - w,\\quad \\conc{Y} = \\conc{Y}_0 - w,\\quad \\frac{\\dd w}{\\dd t} = k(\\conc{X}_0 - w)(\\conc{Y}_0 - w)"
+    },
+    {
+     "goal": "Separate",
+     "why": "sep",
+     "tex": "\\frac{\\dd w}{(\\conc{X}_0 - w)(\\conc{Y}_0 - w)} = k\\,\\dd t"
+    },
+    {
+     "goal": "Split the fraction",
+     "why": "pf",
+     "tex": "\\frac{1}{\\conc{Y}_0 - \\conc{X}_0}\\left(\\frac{1}{\\conc{X}_0 - w} - \\frac{1}{\\conc{Y}_0 - w}\\right)"
+    },
+    {
+     "goal": "Integrate",
+     "why": "int",
+     "tex": "\\frac{1}{\\conc{Y}_0 - \\conc{X}_0}\\Big[-\\ln(\\conc{X}_0 - w) + \\ln(\\conc{Y}_0 - w)\\Big]_0^w = kt"
+    },
+    {
+     "goal": "Back to [X] and [Y]",
+     "why": "alg",
+     "tex": "\\frac{1}{\\conc{Y}_0 - \\conc{X}_0}\\ln\\frac{\\conc{Y}\\conc{X}_0}{\\conc{X}\\conc{Y}_0} = kt"
+    }
+   ],
+   "v": 1
+  },
+  {
+   "id": "gen.n",
+   "parent": "gen",
+   "kind": "claim",
+   "title": "n-th order: one formula for every n ≠ 1",
+   "text": "For rate = k[A]ⁿ, separating and integrating gives the law below; with [A]ₜ = [A]₀/2 the half-life is t½ = (2ⁿ⁻¹ − 1)/((n − 1)k[A]₀ⁿ⁻¹) [[68]]. The exercise before it asks for the one-third-order law, using ∫xⁿ dx = xⁿ⁺¹/(n + 1) [[67]].",
+   "eq": "\\frac{1}{\\conc{A}_t^{\\,n-1}} = (n-1)kt + \\frac{1}{\\conc{A}_0^{\\,n-1}}",
+   "read": [
+    {
+     "tex": "n-1",
+     "says": "n = 2 gives the second-order law; n = 1 is the one case it cannot cover (division by zero), where the integral is a logarithm"
+    }
+   ],
+   "drill": {
+    "items": [
+     "k1-first-order-time",
+     "k1-second-order-conc",
+     "k1-half-lives",
+     "pp-cm2041-c22122-q1",
+     "pp-cm2041-c22122-q2",
+     "pp-cm2041-c22223-q1",
+     "pp-cm2041-c22324-q1",
+     "pp-cm2041-f2324-q3d"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.lim",
+   "parent": "gen.n",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "limit",
+   "title": "n → 1",
+   "q": "What does $t_{1/2} = \\frac{2^{n-1} - 1}{(n-1)k\\conc{A}_0^{\\,n-1}}$ become as $n \\to 1$?",
+   "options": [
+    "ln 2 / k",
+    "1/k",
+    "0",
+    "it diverges"
+   ],
+   "answer": 0,
+   "after": "(2ⁿ⁻¹ − 1)/(n − 1) → ln 2 (the derivative of 2ˣ at x = 0), and [A]₀⁰ = 1: the first-order half-life [[38, 68]]. Checked by build_map.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "ex.pf1",
+   "parent": "gen.n",
+   "kind": "example",
+   "basis": "claude",
+   "title": "Past final question 1: a half-order reaction",
+   "text": "A → P, one-half order in [A] (8 + 4 + 8 marks) [[69]]. Claude's answer, checked by build_map: (a) d[A]/dt = −k[A]^½ integrates to [A]^½ = [A]₀^½ − ½kt. (b) Plot [A]^½ against t: a straight line of slope −k/2. (c) t½ = (2 − √2)[A]₀^½/k ≈ 0.586[A]₀^½/k, which depends on [A]₀ (it grows with it).",
+   "verify": "integrated_laws",
+   "drill": {
+    "items": [
+     "k1-first-order-time",
+     "k1-second-order-conc",
+     "k1-half-lives",
+     "pp-cm2041-c22122-q1",
+     "pp-cm2041-c22122-q2",
+     "pp-cm2041-c22223-q1",
+     "pp-cm2041-c22324-q1",
+     "pp-cm2041-f2324-q3d"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "wex",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Worked examples: find the order, then k, then answer the question",
+   "text": "The examples all run the same way: decide the order (half-lives, a straight-line plot, or a k that stays constant), get k from it, then use the integrated law for whatever is asked. The notes leave the answers blank; the numbers here are Claude's, recomputed by build_map [[55, 56, 59, 62, 65]].",
+   "v": 1
+  },
+  {
+   "id": "ex.5",
+   "parent": "wex",
+   "kind": "example",
+   "basis": "claude",
+   "title": "Example 5: half-lives at two pressures",
+   "text": "At 400 K the half-life was 340 s from 55.5 kPa and 178 s from 28.9 kPa [[55]]. The half-life ratio, 1.91, matches the pressure ratio, 1.92: t½ ∝ p₀, so 1 − n = 1 and the reaction is zero order.",
+   "drill": {
+    "items": [
+     "k2-order-from-rates",
+     "pp-cm2041-f2324-q3a",
+     "pp-cm2041-c22122-q3",
+     "pp-cm2041-c22223-q2",
+     "pp-cm2041-c22324-q2"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "ex.6",
+   "parent": "wex",
+   "kind": "example",
+   "basis": "claude",
+   "title": "Example 6: ammonium cyanate to urea",
+   "text": "22.9 g in 1.00 dm³; m(A) = 22.9, 15.9, 10.8, 9.1, 5.2 g at 0, 20, 50, 65, 150 min [[56]]. The half-life grows as [A] falls, which points to second order [[57]]; with M = 60 g mol⁻¹, 1/[A] against t is straight [[58]]: k = 0.0597 dm³ mol⁻¹ min⁻¹, [A] after 300 min = 0.049 mol dm⁻³, and 2.9 g of NH₄CNO is left.",
+   "drill": {
+    "items": [
+     "k1-first-order-time",
+     "k1-second-order-conc",
+     "k1-half-lives",
+     "pp-cm2041-c22122-q1",
+     "pp-cm2041-c22122-q2",
+     "pp-cm2041-c22223-q1",
+     "pp-cm2041-c22324-q1",
+     "pp-cm2041-f2324-q3d",
+     "k2-order-from-rates",
+     "pp-cm2041-f2324-q3a",
+     "pp-cm2041-c22122-q3",
+     "pp-cm2041-c22223-q2",
+     "pp-cm2041-c22324-q2"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "ex.7",
+   "parent": "wex",
+   "kind": "example",
+   "basis": "claude",
+   "title": "Example 7: N₂O₅ at 67 °C",
+   "text": "[N₂O₅] = 1.000, 0.705, 0.497, 0.349, 0.246, 0.173 mol dm⁻³ at 0–5 min [[59]]. It falls to about half (0.497) in 2 min and half again (0.246) in the next 2: a constant half-life, so first order [[60]]. k = −ln([A]/[A]₀)/t lies between 0.3496 and 0.3509 min⁻¹, average 0.350 min⁻¹, which confirms first order; t½ = 0.693/0.350 = 1.98 min [[61]].",
+   "drill": {
+    "items": [
+     "k1-first-order-time",
+     "k1-second-order-conc",
+     "k1-half-lives",
+     "pp-cm2041-c22122-q1",
+     "pp-cm2041-c22122-q2",
+     "pp-cm2041-c22223-q1",
+     "pp-cm2041-c22324-q1",
+     "pp-cm2041-f2324-q3d",
+     "k2-order-from-rates",
+     "pp-cm2041-f2324-q3a",
+     "pp-cm2041-c22122-q3",
+     "pp-cm2041-c22223-q2",
+     "pp-cm2041-c22324-q2"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "ex.8",
+   "parent": "wex",
+   "kind": "example",
+   "basis": "claude",
+   "title": "Example 8: cyclobutane by total pressure",
+   "text": "C₄H₈ → 2C₂H₄, first order, constant volume [[62]]. (a) p(C₄H₈) = 2p₀ − p_total [[63]], so ln((2p₀ − p_total)/p₀) = −kt [[64]]. (b) With k = 2.48 × 10⁻⁴ s⁻¹, t½ = 0.693/k = 2.79 × 10³ s. (c) 90% of p₀ is left after ln(1/0.9)/k = 425 s.",
+   "drill": {
+    "items": [
+     "k1-first-order-time",
+     "k1-second-order-conc",
+     "k1-half-lives",
+     "pp-cm2041-c22122-q1",
+     "pp-cm2041-c22122-q2",
+     "pp-cm2041-c22223-q1",
+     "pp-cm2041-c22324-q1",
+     "pp-cm2041-f2324-q3d",
+     "k3-a2b-rate-constant",
+     "k3-peroxide-total",
+     "k3-total-pressure-law",
+     "pp-cm2041-c22223-q3"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "ex.9",
+   "parent": "wex",
+   "kind": "example",
+   "basis": "claude",
+   "title": "Example 9: A + B at different starting amounts",
+   "text": "[A]₀ = 0.050, [B]₀ = 0.080 mol dm⁻³; after 1.0 h [A] = 0.020, so [B] = 0.050 [[65]]. (a) k = ln(0.050 × 0.050/(0.020 × 0.080))/(0.080 − 0.050) = 14.9 dm³ mol⁻¹ h⁻¹. (b) A's half-life: [A] = 0.025 and [B] = 0.055, t = 0.71 h. B's: [B] = 0.040 and [A] = 0.010, t = 2.05 h [[66]].",
+   "drill": {
+    "items": [
+     "k1-first-order-time",
+     "k1-second-order-conc",
+     "k1-half-lives",
+     "pp-cm2041-c22122-q1",
+     "pp-cm2041-c22122-q2",
+     "pp-cm2041-c22223-q1",
+     "pp-cm2041-c22324-q1",
+     "pp-cm2041-f2324-q3d"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "ex.pf2",
+   "parent": "wex",
+   "kind": "example",
+   "basis": "claude",
+   "title": "Past final question 2: SO₂Cl₂ by total pressure",
+   "text": "The question asks how p(SO₂Cl₂) changes, from total pressures 11.07, 14.79, 17.26, 18.90, 19.99, 20.71 kPa at 0–15 h (only for those who want to try) [[71, 72]]. Claude's working, assuming SO₂Cl₂ → SO₂ + Cl₂ as for cyclobutane: p(SO₂Cl₂) = 2 × 11.07 − p_total = 11.07, 7.35, 4.88, 3.24, 2.15, 1.43 kPa; ln p is linear in t, so first order, k = 0.136 h⁻¹ (t½ = 5.1 h).",
+   "drill": {
+    "items": [
+     "k1-first-order-time",
+     "k1-second-order-conc",
+     "k1-half-lives",
+     "pp-cm2041-c22122-q1",
+     "pp-cm2041-c22122-q2",
+     "pp-cm2041-c22223-q1",
+     "pp-cm2041-c22324-q1",
+     "pp-cm2041-f2324-q3d",
+     "k3-a2b-rate-constant",
+     "k3-peroxide-total",
+     "k3-total-pressure-law",
+     "pp-cm2041-c22223-q3"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "mech",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Mechanisms: elementary steps have rate laws you can write down; the slow one rules",
+   "text": "An overall equation says nothing about order; an elementary step's molecularity does. Find the slow step, write its rate law, and replace any intermediate in it, by a fast equilibrium before it if there is one [[75, 76, 80]].",
+   "v": 1
+  },
+  {
+   "id": "mech.elem",
+   "parent": "mech",
+   "kind": "claim",
+   "title": "Elementary steps, molecularity, the rate-determining step",
+   "text": "A mechanism is the sequence of elementary reactions, which cannot be broken down further [[74]]. Stoichiometry of the overall reaction is not related to the order; the molecularity of an elementary step is, and its rate law is written directly from the step [[75]]. In a multistep process the slowest step limits the rate [[76]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mech.slow",
+   "parent": "mech",
+   "kind": "claim",
+   "title": "Slow first step: NO₂ + CO",
+   "text": "NO₂ + CO → NO + CO₂ has rate = k[NO₂]²: CO is needed but does not appear [[77]]. Mechanism: NO₂ + NO₂ → NO₃ + NO (slow), then NO₃ + CO → NO₂ + CO₂ (fast); CO is not in the rate-determining step [[78]]. The same logic for H₂O₂ with I⁻ (slow first step H₂O₂ + I⁻ → H₂O + IO⁻) gives rate = k₁[H₂O₂][I⁻] [[83]] (Claude's answer).",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mech.peq",
+   "parent": "mech",
+   "kind": "claim",
+   "title": "Fast pre-equilibrium: 2NO + Br₂",
+   "text": "2NO + Br₂ → 2NOBr has rate = k[NO]²[Br₂]; termolecular steps are rare, so a two-step mechanism is suggested [[79]]: NO + Br₂ ⇌ NOBr₂ (fast), then NOBr₂ + NO → 2NOBr (slow) [[80]]. The fast step is at equilibrium [[81]], which gives [NOBr₂] and the rate law, with k = k₂k₁/k₋₁ [[82]].",
+   "eq": "\\text{rate} = \\frac{k_2 k_1}{k_{-1}}\\conc{NO}^2\\conc{Br_2}",
+   "read": [
+    {
+     "tex": "\\frac{k_1}{k_{-1}}",
+     "says": "the equilibrium constant of the fast step: how much NOBr₂ is there"
+    },
+    {
+     "tex": "k_2",
+     "says": "how fast that NOBr₂ goes on"
+    }
+   ],
+   "drill": {
+    "items": [
+     "k4-ssa-preequilibrium"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "der.peq",
+   "parent": "mech.peq",
+   "kind": "derive",
+   "basis": "notes",
+   "verify": "ch1_mechanisms",
+   "title": "Derive the NOBr rate law",
+   "text": "Slides 80–82 [[80, 81, 82]].",
+   "given": "\\mathrm{NO + Br_2 \\rightleftharpoons NOBr_2}\\ (k_1, k_{-1},\\ \\text{fast});\\quad \\mathrm{NOBr_2 + NO \\to 2NOBr}\\ (k_2,\\ \\text{slow})",
+   "target": "\\text{rate in terms of [NO] and [Br}_2]",
+   "steps": [
+    {
+     "goal": "Rate from the slow step",
+     "why": "slow",
+     "tex": "\\text{rate} = k_2\\conc{NOBr_2}\\conc{NO}"
+    },
+    {
+     "goal": "The fast step is at equilibrium",
+     "why": "peq",
+     "tex": "k_1\\conc{NO}\\conc{Br_2} = k_{-1}\\conc{NOBr_2}"
+    },
+    {
+     "goal": "Solve for the intermediate",
+     "why": "solve",
+     "tex": "\\conc{NOBr_2} = \\frac{k_1}{k_{-1}}\\conc{NO}\\conc{Br_2}"
+    },
+    {
+     "goal": "Substitute back",
+     "why": "sub",
+     "tex": "\\text{rate} = \\frac{k_2k_1}{k_{-1}}\\conc{NO}^2\\conc{Br_2}"
+    }
+   ],
+   "v": 1
+  },
+  {
+   "id": "ex.mech",
+   "parent": "mech.peq",
+   "kind": "example",
+   "basis": "claude",
+   "title": "Exercises 2 and 3: H₂ + Br₂ and 2N₂O₅",
+   "text": "H₂ + Br₂ through Br₂ ⇌ 2Br (fast), H₂ + Br → HBr + H (slow), H + Br₂ → HBr + Br (fast) [[84]]: the equilibrium gives [Br] = (k₁/k₋₁)^½[Br₂]^½, so the slow step's rate is k₂(k₁/k₋₁)^½[H₂][Br₂]^½, half order in Br₂. 2N₂O₅ through N₂O₅ ⇌ NO₂ + NO₃ (fast), NO₂ + NO₃ → NO + O₂ + NO₂ (slow), NO + NO₃ → 2NO₂ (fast) [[86]]: [NO₃] = (k₁/k₋₁)[N₂O₅]/[NO₂], so the rate is (k₂k₁/k₋₁)[N₂O₅], first order, as Example 7 found [[61]]. Claude's answers, checked by build_map; Chapter 2 treats both by the steady state.",
+   "verify": "ch1_mechanisms",
+   "drill": {
+    "items": [
+     "k4-ssa-preequilibrium"
+    ]
+   },
+   "v": 1
+  },
+  {
+   "id": "chk.mech",
+   "parent": "ex.mech",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "special",
+   "title": "What the slow step hides",
+   "q": "A slow first step A + B → I is followed by a fast I + B → P. What is the rate law?",
+   "options": [
+    "k₁[A][B]",
+    "k₁[A][B]²",
+    "k₁[A]",
+    "it needs a pre-equilibrium"
+   ],
+   "answer": 0,
+   "after": "Steps after the slow one cannot speed it up, so only its own molecularity counts, as for NO₂ + CO [[78]] and H₂O₂ with I⁻ [[83]].",
+   "v": 1,
+   "text": ""
+  }
+ ]
+}

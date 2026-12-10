@@ -1,0 +1,28 @@
+{
+ "id": "goto-ch1",
+ "module": "CM2041",
+ "title": "Rates of chemical reactions",
+ "lecturer": "Goto",
+ "order": 11,
+ "source": "25S2 CM2041 Chapter 1 Rates of Chemical Reactions.pdf",
+ "pages": 87,
+ "note": "Claude's outline of Goto's Chapter 1 slides, organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Derivations are laid out as labelled steps you can fade and write yourself; their algebra, and every worked-example number, is checked by computer algebra when the app is built. The notes leave the examples' answers blank: those answers are Claude's.",
+ "skip": {
+  "1": "title slide",
+  "2": "course information",
+  "3": "topics",
+  "4": "topics",
+  "5": "outline of Chapter 1",
+  "12": "no text on the slide: space for working in the lecture",
+  "20": "no text on the slide: space for working in the lecture",
+  "22": "no text on the slide: space for working in the lecture",
+  "51": "not a subject of CA or final exam (slide 54)",
+  "52": "not a subject of CA or final exam (slide 54)",
+  "53": "not a subject of CA or final exam (slide 54)",
+  "70": "no text on the slide: space for working in the lecture",
+  "73": "graph paper for the exercise",
+  "85": "no text on the slide: space for working in the lecture",
+  "87": "no text on the slide: space for working in the lecture"
+ },
+ "sections": []
+}
