@@ -575,6 +575,48 @@
    }
   },
   {
+   "id": "lu-t4",
+   "module": "CM2041",
+   "title": "Gibbs energy and chemical equilibrium",
+   "lecturer": "Lu",
+   "order": 4,
+   "source": "IV. Gibbs Energy, Chemical Potential and Chemical Equilibrium.pdf",
+   "pages": 34,
+   "note": "Claude's outline of Dr Lu's Topic 4 slides, organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Derivations are laid out as labelled steps you can fade and write yourself; the algebra of each, and the arithmetic of the worked examples quoted, is checked by computer algebra when the app is built. Lines marked Claude's are Claude's framing, not on the slides.",
+   "skip": {
+    "1": "title slide",
+    "2": "outline",
+    "4": "question only; answered on slide 5",
+    "9": "question only; answered on slides 10–11",
+    "15": "question only; answered on slides 17–18",
+    "16": "question only; answered on slides 17–18",
+    "19": "copy of slide 18",
+    "20": "question only; answered on slides 21–26",
+    "25": "copy of slide 24",
+    "28": "question only; answered on slide 29",
+    "31": "question only; answered on slides 32–33",
+    "34": "reading list (Atkins 9e pp 94–127; Ball 2e pp 75–122, 131–149)"
+   },
+   "sections": [],
+   "url": "https://raw.githubusercontent.com/voidory/Y2S2/Sources/IV. Gibbs Energy, Chemical Potential and Chemical Equilibrium.pdf",
+   "view": "https://github.com/voidory/Y2S2/blob/Sources/IV. Gibbs Energy, Chemical Potential and Chemical Equilibrium.pdf",
+   "bytes": 1100820,
+   "uncited": {
+    "1": "title slide",
+    "2": "outline",
+    "4": "question only; answered on slide 5",
+    "9": "question only; answered on slides 10–11",
+    "15": "question only; answered on slides 17–18",
+    "16": "question only; answered on slides 17–18",
+    "19": "copy of slide 18",
+    "20": "question only; answered on slides 21–26",
+    "25": "copy of slide 24",
+    "28": "question only; answered on slide 29",
+    "31": "question only; answered on slides 32–33",
+    "34": "reading list (Atkins 9e pp 94–127; Ball 2e pp 75–122, 131–149)"
+   }
+  },
+  {
    "id": "goto-ch2",
    "module": "CM2041",
    "title": "Kinetics of complex reactions",

@@ -129,6 +129,22 @@ const PLOTS = {
       };
     },
   },
+  gibbs: {
+    title: 'Gibbs energy against the extent of reaction, A ⇌ B',
+    sliders: [{ n: 'g', label: 'Δ_rG° / RT', min: -3, max: 3, step: 0.25, v: -1 }],
+    draw({ g }) {
+      // 1 mol of ideal gases A and B at p°: G/RT = ξ g + (1 − ξ) ln(1 − ξ) + ξ ln ξ (pure A at ξ = 0 as zero).
+      // Its slope is g + ln[ξ/(1 − ξ)] = Δ_rG°/RT + ln Q = Δ_rG/RT, zero where Q = K = e^(−g).
+      const G = x => x * g + (x > 0 && x < 1 ? (1 - x) * Math.log(1 - x) + x * Math.log(x) : 0), K = Math.exp(-g), xe = K / (1 + K);
+      const xs = Array.from({ length: 201 }, (_, i) => i / 200);
+      return {
+        x: { label: 'ξ (mol; 0 = all A, 1 = all B)', min: 0, max: 1 }, y: { label: 'G / RT', min: -3.5, max: 3 },
+        series: [['G', COL.B, xs.map(x => [x, G(x)])], ['no mixing: pure A to pure B', COL.ref, [[0, 0], [1, g]]]],
+        marks: [{ x: xe, y: G(xe), label: `Δ_rG = 0 at ξ = ${fmt(xe)}` }],
+        say: `Δ_rG° = ${fmt(g)} RT, so K = e^(−Δ_rG°/RT) = ${fmt(K)}. Left of the minimum the slope Δ_rG is negative and the reaction runs forward; right of it, backward. The minimum, ξ = K/(1 + K) = ${fmt(xe)}, is equilibrium: ${Math.abs(g) < 0.01 ? 'Δ_rG° = 0 puts it halfway.' : g < 0 ? 'Δ_rG° < 0 puts it towards products.' : 'Δ_rG° > 0 puts it towards reactants, but never at pure A: mixing always pays.'} At ξ = 0.5, Q = 1 and the slope is Δ_rG° itself.`,
+      };
+    },
+  },
   carnot: {
     title: 'Carnot cycle on a p–V diagram',
     sliders: [{ n: 'r', label: 'T_c / T_h', min: 0.4, max: 0.95, step: 0.05, v: 0.6 }],

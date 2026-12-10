@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "reel"))
 APP = ROOT / "app" / "content"
 KINDS = {"idea", "claim", "note", "why", "example", "question", "derive", "check"}
-PLOTS = {"consec", "lindemann", "hbr", "mm", "lb", "work", "adiabat", "vdw", "carnot"}
+PLOTS = {"consec", "lindemann", "hbr", "mm", "lb", "work", "adiabat", "vdw", "carnot", "gibbs"}
 STRATEGIES = {"units", "special", "limit", "covary"}
 BASES = {"notes", "claude", "key", "textbook", "user"}
 CITE = re.compile(r"\[\[([0-9,\s]+)\]\]")

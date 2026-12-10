@@ -1,0 +1,463 @@
+{
+ "lecture": "lu-t4",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Dr Lu's Topic 4 (Gibbs energy, chemical potential, equilibrium): four ideas, four derivations, checks, the G-against-ξ plot. Recomputed: Example 3 gives 4.61 and −0.83 kJ/mol (slides 4.60, −0.8); Example 6's ΔS° unit is kJ/K."
+  }
+ ],
+ "principles": {
+  "constT": "T constant: Δ(TS) = TΔS",
+  "ideal": "ideal gas at constant T: ΔU = 0",
+  "dS": "isothermal entropy change: ΔS = nR ln(V_f/V_i)",
+  "alg": "rearrange, substitute, divide",
+  "constTp": "constant T and p: dT = dp = 0",
+  "extent": "extent: dn_i = ν_i dξ",
+  "eq": "at equilibrium: Δ_rG = 0 and Q = K",
+  "sep": "separate the variables",
+  "const": "take Δ_rH constant and integrate"
+ },
+ "nodes": [
+  {
+   "id": "ga",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "G and A: the second law, written for the system alone",
+   "text": "Checking $\\Delta S_\\text{univ}$ means tracking the surroundings. At constant T and p (or T and V) two new state functions do it for you, from the system's own quantities: $G = H - TS$ and $A = U - TS$ [[3]].",
+   "v": 1
+  },
+  {
+   "id": "ga.def",
+   "parent": "ga",
+   "kind": "claim",
+   "title": "G = H − TS (constant p), A = U − TS (constant V)",
+   "text": "Constant pressure and constant volume are the two common conditions, so to study spontaneity under them two more state variables are introduced: the Gibbs energy $G = H - TS$ (Eq 4.1) and the Helmholtz energy $A = U - TS$ (Eq 4.2). Both are about the system; $G$ is the one more used in chemistry [[3]]. Example 1: reversible isothermal compression of 1 mol of ideal gas from 100.0 L to 22.4 L at 298 K: $\\Delta U = 0$, so $\\Delta A = -T\\Delta S = nRT\\ln(V_i/V_f) = 3710$ J, which equals $w_\\text{rev}$ [[5]].",
+   "eq": "G = H - TS,\\qquad A = U - TS",
+   "read": [
+    {
+     "tex": "H,\\ U",
+     "says": "the energy term: lower is favoured"
+    },
+    {
+     "tex": "-TS",
+     "says": "the entropy term, weighted by T: matters more when hot"
+    }
+   ],
+   "drill": {
+    "items": [
+     "n-t9-gibbs-na"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.helm",
+   "parent": "ga.def",
+   "kind": "derive",
+   "verify": "gibbs_cases",
+   "title": "ΔA = w_rev for a reversible isothermal ideal gas (Example 1)",
+   "text": "Slide 5. [[5]]",
+   "given": "A = U - TS",
+   "target": "\\Delta A = w_\\text{rev}",
+   "steps": [
+    {
+     "goal": "Change at constant T",
+     "why": "constT",
+     "tex": "\\Delta A = \\Delta U - T\\Delta S"
+    },
+    {
+     "goal": "Ideal gas, isothermal",
+     "why": "ideal",
+     "tex": "\\Delta U = 0\\ \\Rightarrow\\ \\Delta A = -T\\Delta S"
+    },
+    {
+     "goal": "Entropy of the isothermal change",
+     "why": "dS",
+     "tex": "\\Delta S = nR\\ln\\frac{V_f}{V_i}"
+    },
+    {
+     "goal": "Substitute",
+     "why": "alg",
+     "tex": "\\Delta A = -nRT\\ln\\frac{V_f}{V_i} = w_\\text{rev}"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.helm",
+   "parent": "ga.def",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "special",
+   "title": "Sign of ΔA on compression",
+   "q": "In Example 1 the gas is compressed from 100.0 L to 22.4 L. Why is ΔA positive?",
+   "options": [
+    "Work is done on the gas, and at constant T that work is stored as A",
+    "The gas heats up",
+    "S rises on compression",
+    "A is always positive"
+   ],
+   "answer": 0,
+   "after": "$\\Delta A = w_\\text{rev} > 0$: the surroundings do work on the gas. Expansion would give $\\Delta A < 0$, the most work the gas could do [[5]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "mu",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Chemical potential and extent: G as a function of how far the reaction has gone",
+   "text": "$\\mu_i$ is how much G changes per mole of $i$ added; the extent ξ counts how far the reaction has gone in one number for all species. Together they give G against ξ [[7, 8]].",
+   "v": 1
+  },
+  {
+   "id": "mu.def",
+   "parent": "mu",
+   "kind": "claim",
+   "title": "μ_i = (∂G/∂n_i) at constant T, p and the other n",
+   "text": "For a pure substance $\\mu = (\\partial G/\\partial n)_{T,p}$ (Eq 4.3) [[6]]; in a mixture $\\mu_i = (\\partial G/\\partial n_i)_{T,p,n_j}$ (Eq 4.4), the other components held constant. In general $\\dd G = -S\\,\\dd T + V\\,\\dd p + \\sum_i \\mu_i\\,\\dd n_i$ (Eq 4.5) [[7]].",
+   "eq": "\\dd G = -S\\,\\dd T + V\\,\\dd p + \\sum_i \\mu_i\\,\\dd n_i",
+   "read": [
+    {
+     "tex": "-S\\,\\dd T",
+     "says": "G falls as T rises, faster for a high-entropy substance"
+    },
+    {
+     "tex": "\\mu_i\\,\\dd n_i",
+     "says": "each species carries its own Gibbs energy per mole"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "mu.xi",
+   "parent": "mu",
+   "kind": "claim",
+   "title": "Extent ξ = (n_i − n_i,0)/ν_i, the same for every species",
+   "text": "$\\xi = (n_i - n_{i,0})/\\nu_i$ (Eq 4.6), with $\\nu_i$ positive for products and negative for reactants; ξ is the same whichever species it is computed from, and $\\dd n_i = \\nu_i\\,\\dd\\xi$ (Eq 4.7) [[8]]. Example 2 ($6\\text{H}_2 + \\text{P}_4 \\to 4\\text{PH}_3$ from 18.0, 2.0, 1.0 mol): all P₄ reacting gives ξ = 2.0 mol from each species [[10]]; all PH₃ going back gives ξ = −0.25 mol [[11]].",
+   "eq": "\\xi = \\frac{n_i - n_{i,0}}{\\nu_i},\\qquad \\dd n_i = \\nu_i\\,\\dd\\xi",
+   "read": [
+    {
+     "tex": "\\nu_i",
+     "says": "signed: negative for a reactant, so a reactant being used up still gives positive ξ"
+    },
+    {
+     "tex": "\\xi",
+     "says": "in mol; negative when the reaction runs backwards from the start"
+    }
+   ],
+   "drill": {
+    "items": [
+     "n-t10-extent"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.xi",
+   "parent": "mu.xi",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "special",
+   "title": "Which species to use?",
+   "q": "In Example 2a, ξ from H₂ is $(6.0 - 18.0)/(-6)$. What does ξ from PH₃ give?",
+   "options": [
+    "$(9.0 - 1.0)/4 = 2.0$ mol, the same",
+    "$8.0$ mol",
+    "$-2.0$ mol",
+    "$(9.0 - 1.0)/(-4)$"
+   ],
+   "answer": 0,
+   "after": "Dividing by the signed coefficient makes ξ species-independent: that is the point of defining it [[8, 10]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "rg",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Δ_rG is the slope of G against ξ: its sign gives the direction",
+   "text": "At constant T and p the reaction runs downhill on G against ξ. The slope there, $\\Delta_rG$, depends on the mixture through $Q$; equilibrium is the bottom, where the slope is zero and $Q = K$ [[12, 13, 14]].",
+   "v": 1
+  },
+  {
+   "id": "rg.slope",
+   "parent": "rg",
+   "kind": "claim",
+   "title": "Δ_rG = (∂G/∂ξ)_{T,p} = Σ ν_i μ_i; its sign gives the direction",
+   "text": "At constant T and p, $(\\dd G)_{T,p} = \\sum_i \\mu_i\\,\\dd n_i = \\sum_i \\mu_i\\nu_i\\,\\dd\\xi$ (Eq 4.8), so $\\Delta_rG = (\\partial G/\\partial\\xi)_{T,p} = \\sum_i \\mu_i\\nu_i$ (Eq 4.9), the reaction Gibbs energy [[12]]. $\\Delta_rG < 0$: forward, to products; $\\Delta_rG > 0$: backward, to reactants; $\\Delta_rG = 0$: chemical equilibrium, the minimum of G [[13]].",
+   "eq": "\\Delta_rG = \\left(\\frac{\\partial G}{\\partial \\xi}\\right)_{T,p} = \\sum_i \\nu_i\\mu_i",
+   "read": [
+    {
+     "tex": "\\frac{\\partial G}{\\partial \\xi}",
+     "says": "a slope at the current mixture, not a difference between two states"
+    },
+    {
+     "tex": "\\sum_i \\nu_i\\mu_i",
+     "says": "products' μ minus reactants' μ, weighted by the equation"
+    }
+   ],
+   "fig": {
+    "plot": "gibbs"
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.rg",
+   "parent": "rg.slope",
+   "kind": "derive",
+   "verify": "gibbs_cases",
+   "title": "From dG to Δ_rG = Σ ν_i μ_i",
+   "text": "Slides 7–12. [[7, 8, 12]]",
+   "given": "\\dd G = -S\\,\\dd T + V\\,\\dd p + \\sum_i \\mu_i\\,\\dd n_i",
+   "target": "\\Delta_rG = \\sum_i\\nu_i\\mu_i",
+   "steps": [
+    {
+     "goal": "Hold T and p",
+     "why": "constTp",
+     "tex": "(\\dd G)_{T,p} = \\sum_i \\mu_i\\,\\dd n_i"
+    },
+    {
+     "goal": "One variable for all species",
+     "why": "extent",
+     "tex": "\\dd n_i = \\nu_i\\,\\dd\\xi\\ \\Rightarrow\\ (\\dd G)_{T,p} = \\sum_i \\mu_i\\nu_i\\,\\dd\\xi"
+    },
+    {
+     "goal": "Divide by dξ",
+     "why": "alg",
+     "tex": "\\Delta_rG = \\left(\\frac{\\partial G}{\\partial\\xi}\\right)_{T,p} = \\sum_i \\nu_i\\mu_i"
+    }
+   ],
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "rg.q",
+   "parent": "rg",
+   "kind": "claim",
+   "title": "Δ_rG = Δ_rG° + RT ln Q, and Δ_rG° = −RT ln K",
+   "text": "$\\Delta_rG = \\Delta_rG^\\circ + RT\\ln Q$ (Eq 4.10), with $Q$ the reaction quotient, and $\\Delta_rG^\\circ = -RT\\ln K$ (Eq 4.11), with $K$ the equilibrium constant [[14]]. $\\Delta_rG^\\circ$ is one number for the reaction at T; $\\Delta_rG$ depends on the mixture you have. Example 3 ($\\text{H}_2 + \\text{I}_2 \\rightleftharpoons 2\\text{HI}$, $\\Delta_rG^\\circ = 2.60$ kJ mol⁻¹ at 25 °C): with 2.0, 2.0 and 3.0 atm, $Q = 2.25$ and $\\Delta_rG = +4.61$ kJ mol⁻¹ [[17]]; with 1.0 atm HI, $Q = 0.25$ and $\\Delta_rG = -0.83$ kJ mol⁻¹ [[18]] (the slides print 4.60 and −0.8).",
+   "eq": "\\Delta_rG = \\Delta_rG^\\circ + RT\\ln Q,\\qquad \\Delta_rG^\\circ = -RT\\ln K",
+   "read": [
+    {
+     "tex": "\\Delta_rG^\\circ",
+     "says": "the standard value: all species at 1 bar (1 atm on these slides)"
+    },
+    {
+     "tex": "RT\\ln Q",
+     "says": "the mixture's correction: few products (Q small) pull Δ_rG down"
+    },
+    {
+     "tex": "-RT\\ln K",
+     "says": "K > 1 exactly when Δ_rG° < 0"
+    }
+   ],
+   "drill": {
+    "items": [
+     "n-t10-gibbs-q",
+     "n-t10-k-from-g"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.k",
+   "parent": "rg.q",
+   "kind": "derive",
+   "basis": "claude",
+   "verify": "gibbs_cases",
+   "title": "Why Δ_rG° = −RT ln K follows from Eq 4.10",
+   "text": "The slides give both equations [[14]]; joining them uses $\\Delta_rG = 0$ at equilibrium, as Example 4 does [[21]]. Claude's step.",
+   "given": "\\Delta_rG = \\Delta_rG^\\circ + RT\\ln Q",
+   "target": "\\Delta_rG^\\circ = -RT\\ln K",
+   "steps": [
+    {
+     "goal": "At equilibrium",
+     "why": "eq",
+     "tex": "\\Delta_rG = 0,\\qquad Q = K"
+    },
+    {
+     "goal": "Substitute",
+     "why": "alg",
+     "tex": "0 = \\Delta_rG^\\circ + RT\\ln K"
+    },
+    {
+     "goal": "Rearrange",
+     "why": "alg",
+     "tex": "\\Delta_rG^\\circ = -RT\\ln K"
+    }
+   ],
+   "v": 1
+  },
+  {
+   "id": "chk.q.special",
+   "parent": "rg.q",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "special",
+   "title": "Uphill standard, downhill here",
+   "q": "In Example 3b, $\\Delta_rG^\\circ = +2.60$ kJ mol⁻¹, yet $\\Delta_rG = -0.83$ kJ mol⁻¹. What happens?",
+   "options": [
+    "HI forms: with so little HI, $Q < K$",
+    "HI decomposes, because $\\Delta_rG^\\circ > 0$",
+    "Nothing: the mixture is at equilibrium",
+    "It depends on the rate"
+   ],
+   "answer": 0,
+   "after": "Direction comes from $\\Delta_rG$, not $\\Delta_rG^\\circ$ [[13, 14]]. Here $K = e^{-2600/(8.314 \\times 298)} = 0.35$ and $Q = 0.25 < K$, so the reaction runs forward until $Q = K$.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "chk.q.units",
+   "parent": "rg.q",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "units",
+   "title": "kJ and J",
+   "q": "$\\Delta_rG^\\circ = 2.60$ kJ mol⁻¹ and $R = 8.314$ J K⁻¹ mol⁻¹. Before adding $RT\\ln Q$…",
+   "options": [
+    "put both in the same unit: $R = 8.314 \\times 10^{-3}$ kJ K⁻¹ mol⁻¹",
+    "nothing: ln Q has no units",
+    "convert T to °C",
+    "divide by $n$"
+   ],
+   "answer": 0,
+   "after": "Example 3 writes $8.314 \\times 10^{-3}$ kJ K⁻¹ mol⁻¹ for this reason [[17]]. Adding 2.60 to a number in J is the commonest slip here.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "ex.est",
+   "parent": "rg.q",
+   "kind": "example",
+   "title": "Example 4: from K to ΔrG° and the extent",
+   "text": "Ethyl acetate + water ⇌ acetic acid + ethanol, $K = 4.00$ at 120 °C. At equilibrium $\\Delta_rG = 0$; $\\Delta_rG^\\circ = -RT\\ln K = -8.314 \\times 393.15 \\times \\ln 4 = -4.53$ kJ mol⁻¹ [[21]]. From 1.00 bar of each reactant in 10.0 L, take the change from partial pressures [[22]] with an ICE table [[23]]: $x^2/(1 - x)^2 = 4$ gives $x = 0.667$ bar, the other root unreasonable [[24]]. By the ideal gas law water goes from 0.306 to 0.102 mol, so $\\xi = (0.102 - 0.306)/(-1) = 0.204$ mol [[26]].",
+   "drill": {
+    "items": [
+     "n-t10-extent"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "vh",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "K changes with T by van 't Hoff; Δ_rG° comes from tables",
+   "text": "$\\Delta_rH$ sets how K moves with temperature [[27]]. $\\Delta_rG^\\circ$ itself is either summed from formation values or built from $\\Delta_rH^\\circ - T\\Delta_rS^\\circ$, which must agree [[30, 33]].",
+   "v": 1
+  },
+  {
+   "id": "vh.eq",
+   "parent": "vh",
+   "kind": "claim",
+   "title": "van 't Hoff: ln(K₂/K₁) = (Δ_rH/R)(1/T₁ − 1/T₂)",
+   "text": "K depends on temperature: $\\partial\\ln K/\\partial T = \\Delta_rH/RT^2$ (Eq 4.12); the integrated form $\\ln(K_2/K_1) = (\\Delta_rH/R)(1/T_1 - 1/T_2)$ (Eq 4.13) is more used [[27]]. Example 5: a protein dimerises with $K = 1.3 \\times 10^7$ at 4 °C and $1.5 \\times 10^7$ at 15 °C, so $\\Delta_rH = 8.6$ kJ mol⁻¹ [[29]].",
+   "eq": "\\ln\\frac{K_2}{K_1} = \\frac{\\Delta_rH}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)",
+   "read": [
+    {
+     "tex": "\\frac{1}{T_1} - \\frac{1}{T_2}",
+     "says": "positive when $T_2 > T_1$"
+    },
+    {
+     "tex": "\\Delta_rH",
+     "says": "endothermic (> 0): K rises with T; exothermic: K falls"
+    }
+   ],
+   "drill": {
+    "items": [
+     "n-t10-vant-hoff"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "derive.vh",
+   "parent": "vh.eq",
+   "kind": "derive",
+   "basis": "claude",
+   "verify": "gibbs_cases",
+   "title": "Integrating van 't Hoff (Eq 4.12 → 4.13)",
+   "text": "The slide states both forms [[27]]; the integration, with $\\Delta_rH$ taken constant over the range, is Claude's.",
+   "given": "\\frac{\\dd\\ln K}{\\dd T} = \\frac{\\Delta_rH}{RT^2}",
+   "target": "\\ln\\frac{K_2}{K_1}",
+   "steps": [
+    {
+     "goal": "Separate the variables",
+     "why": "sep",
+     "tex": "\\dd\\ln K = \\frac{\\Delta_rH}{R}\\,\\frac{\\dd T}{T^2}"
+    },
+    {
+     "goal": "Δ_rH constant over T₁ to T₂",
+     "why": "const",
+     "tex": "\\int_{K_1}^{K_2}\\dd\\ln K = \\frac{\\Delta_rH}{R}\\int_{T_1}^{T_2}\\frac{\\dd T}{T^2}"
+    },
+    {
+     "goal": "Integrate",
+     "why": "alg",
+     "tex": "\\ln\\frac{K_2}{K_1} = \\frac{\\Delta_rH}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)"
+    }
+   ],
+   "v": 1
+  },
+  {
+   "id": "chk.vh",
+   "parent": "vh.eq",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "covary",
+   "title": "K rose on warming",
+   "q": "In Example 5, K rises from $1.3 \\times 10^7$ to $1.5 \\times 10^7$ between 4 and 15 °C. Before computing, $\\Delta_rH$ must be…",
+   "options": [
+    "positive: endothermic",
+    "negative: exothermic",
+    "zero",
+    "cannot tell without ΔS"
+   ],
+   "answer": 0,
+   "after": "$\\ln(K_2/K_1) > 0$ and $1/T_1 - 1/T_2 > 0$, so $\\Delta_rH > 0$; the answer, 8.6 kJ mol⁻¹, agrees [[29]]. Use kelvin: in °C, $1/4 - 1/15$ is nonsense.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "vh.form",
+   "parent": "vh",
+   "kind": "claim",
+   "title": "Δ_rG° = Σ ν ΔG_f°(products) − Σ ν ΔG_f°(reactants)",
+   "text": "$\\Delta G_f^\\circ$ is the free energy change when 1 mol of a substance in its standard state forms from its elements in their reference forms; for an element in its standard state it is zero. For a reaction, $\\Delta_rG^\\circ = \\sum\\nu_p\\Delta G_f^\\circ(\\text{products}) - \\sum\\nu_r\\Delta G_f^\\circ(\\text{reactants})$ (Eq 4.14) [[30]]. Example 6 ($2\\text{H}_2 + \\text{O}_2 \\to 2\\text{H}_2\\text{O(l)}$ at 298.15 K) gets −474.26 kJ both ways: from Eq 4.14, $2 \\times (-237.13)$ [[32]]; from $\\Delta H^\\circ - T\\Delta S^\\circ$ with $\\Delta H^\\circ = -571.66$ kJ and $\\Delta S^\\circ = -326.68$ J K⁻¹ [[33]] (the slide writes the unit as kJ/mol; it is kJ/K).",
+   "eq": "\\Delta_rG^\\circ = \\sum \\nu_p\\,\\Delta G_f^\\circ(\\text{products}) - \\sum \\nu_r\\,\\Delta G_f^\\circ(\\text{reactants}) = \\Delta_rH^\\circ - T\\Delta_rS^\\circ",
+   "read": [
+    {
+     "tex": "\\Delta G_f^\\circ",
+     "says": "zero for elements, like $\\Delta_fH^\\circ$; unlike $S^\\circ$"
+    },
+    {
+     "tex": "T\\Delta_rS^\\circ",
+     "says": "ΔS in J K⁻¹ but ΔH in kJ: convert one before subtracting"
+    }
+   ],
+   "drill": {
+    "items": [
+     "n-t9-gibbs-na"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  }
+ ]
+}

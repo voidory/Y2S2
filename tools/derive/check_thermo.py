@@ -211,7 +211,47 @@ def entropy_cases():
     ]
 
 
-CHECKS = {f.__name__: f for f in (vdw_virial, vdw_partials, alpha_kappa, isothermal_work, dh_qp, mayer, adiabat, adiabat_pT, kirchhoff, heat_capacity_examples, carnot, entropy_cases)}
+# ---------------------------------------------------------------- Lecture IV: Gibbs energy and equilibrium
+def gibbs_cases():
+    import math
+    n, R, T, Vi, Vf, dH, T1, T2, K1 = sp.symbols('n R T V_i V_f Delta_rH T_1 T_2 K_1', positive=True)
+    dA = 0 - T * n * R * sp.log(Vf / Vi)                               # ΔA = ΔU - TΔS with ΔU = 0
+    wrev = -n * R * T * sp.log(Vf / Vi)
+    # van't Hoff: d lnK/dT = ΔH/RT^2, ΔH constant, integrate T1 -> T2
+    Tv = sp.Symbol('Tv', positive=True)
+    lnK2_K1 = sp.integrate(dH / (R * Tv**2), (Tv, T1, T2))
+    # G(ξ) for A ⇌ B (1 mol, ideal mixing): G/RT = ξ g + (1-ξ)ln(1-ξ) + ξ ln ξ; its slope is g + ln Q
+    xi, g = sp.symbols('xi g', positive=True)
+    mus, n0s, nus = sp.symbols('mu1:4'), sp.symbols('n1:4'), (-6, -1, 4)        # 6H2 + P4 -> 4PH3, μ held at fixed T, p
+    G = xi * g + (1 - xi) * sp.log(1 - xi) + xi * sp.log(xi)
+    slope = sp.diff(G, xi)
+    xeq = sp.exp(-g) / (1 + sp.exp(-g))
+    RT = 8.314e-3 * 298
+    a3 = 2.60 + RT * math.log(3.0**2 / (2.0 * 2.0)); b3 = 2.60 + RT * math.log(1.0**2 / (2.0 * 2.0))
+    nH2O = 1.00e5 * 10.0e-3 / (8.314 * 393.15)
+    x4 = sp.nsolve(sp.Symbol('x')**2 / (1 - sp.Symbol('x'))**2 - 4, 0.6)
+    dH5 = 8.314 * math.log(1.5e7 / 1.3e7) / (1 / 277 - 1 / 288)
+    dS6 = 2 * 69.91 - (205.14 + 2 * 130.68)
+    return [
+        ('Example 1: ΔA = -TΔS = -nRT ln(V_f/V_i) = w_rev', _eq(dA, wrev)),
+        ('Example 1: ΔA = 8.314 × 298 × ln(100.0/22.4) = 3.71 kJ', _close(8.314 * 298 * math.log(100.0 / 22.4), 3707, 1)),
+        ('Example 2: ξ = 2.0 mol from H2, P4 and PH3; -0.25 mol the other way', all(_close(v, 2.0, 1e-9) for v in ((6.0 - 18.0) / -6, (0.0 - 2.0) / -1, (9.0 - 1.0) / 4)) and all(_close(v, -0.25, 1e-9) for v in ((19.5 - 18.0) / -6, (2.25 - 2.0) / -1, (0.0 - 1.0) / 4))),
+        ('dG at constant T, p is Σ μ_i ν_i dξ, so ΔrG = Σ ν_i μ_i', _eq(sp.diff(sum(m * (n0 + nu * xi) for m, n0, nu in zip(mus, n0s, nus)), xi), sum(m * nu for m, nu in zip(mus, nus)))),
+        ('G(ξ) slope = g + ln(ξ/(1-ξ)) = ΔrG°/RT + ln Q', _eq(sp.expand_log(slope, force=True), sp.expand_log(g + sp.log(xi / (1 - xi)), force=True))),
+        ('the slope is zero at ξ/(1-ξ) = e^(-g) = K', _eq(slope.subs(xi, xeq), 0)),
+        ('ΔrG = 0 and Q = K give ΔrG° = -RT ln K (Eq 4.11 from 4.10)', _eq(sp.solve(sp.Symbol('G0') + R * T * sp.log(K1), sp.Symbol('G0'))[0], -R * T * sp.log(K1))),
+        ("van't Hoff integrated: ln(K2/K1) = (ΔH/R)(1/T1 - 1/T2) (Eq 4.13)", _eq(lnK2_K1, dH / R * (1 / T1 - 1 / T2))),
+        ('Example 3a: Q = 2.25, ΔrG = 4.61 kJ/mol (the slide prints 4.60)', _close(a3, 4.61, 0.005)),
+        ('Example 3b: Q = 0.25, ΔrG = -0.83 kJ/mol (the slide prints -0.8)', _close(b3, -0.83, 0.005)),
+        ('Example 4a: ΔrG° = -RT ln 4 at 393.15 K = -4.53 kJ/mol', _close(-8.314 * 393.15 * math.log(4) / 1000, -4.53, 0.005)),
+        ('Example 4b: x = 0.667 bar; n(H2O) 0.306 → 0.102 mol; ξ = 0.204 mol', _close(x4, 2 / 3, 1e-9) and _close(nH2O, 0.306, 0.0005) and _close(nH2O / 3, 0.102, 0.0005) and _close(nH2O * 2 / 3, 0.204, 0.0005)),
+        ('Example 5: ΔrH = 8.6 kJ/mol', _close(dH5 / 1000, 8.6, 0.05)),
+        ('Example 6: ΔrS° = -326.68 J/K (the slide writes -0.327 kJ/mol; the unit is kJ/K)', _close(dS6, -326.68, 0.005)),
+        ('Example 6: ΔrG° = -571.66 + 298.15 × 0.32668 = -474.26 kJ, = 2 × (-237.13)', _close(-571.66 - 298.15 * dS6 / 1000, -474.26, 0.01) and _close(2 * -237.13, -474.26, 1e-9)),
+    ]
+
+
+CHECKS = {f.__name__: f for f in (vdw_virial, vdw_partials, alpha_kappa, isothermal_work, dh_qp, mayer, adiabat, adiabat_pT, kirchhoff, heat_capacity_examples, carnot, entropy_cases, gibbs_cases)}
 
 if __name__ == '__main__':
     bad = 0

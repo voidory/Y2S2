@@ -113,7 +113,7 @@ function claimHTML(c) {
       ${c.fig?.shots ? `<figure class="ol-fig" data-id="${esc(c.id)}"><div class="ol-fh"></div>${sp ? `<figcaption><button type="button" class="ol-play" data-a="ol-play" data-id="${esc(c.id)}"><span class="tri"></span>listen · ${Math.round(sp[1] - sp[0])} s</button> <span class="sm">Claude's drawing; molecules by RDKit</span></figcaption>` : ''}</figure>` : ''}
       ${c.fig?.mols ? molsHTML(c) : ''}
       ${c.eq ? `<div class="ol-eq">${rich(`$$${c.eq}$$`)}</div>` : ''}
-      ${c.read?.length ? `<details class="ol-read"><summary>read it: what each part says</summary><dl>${c.read.map(r => `<div><dt>${rich(`$${r.tex}$`)}</dt><dd>${rich(esc(r.says))}</dd></div>`).join('')}</dl><p class="sm">Claude's reading of the notes' equation.</p></details>` : ''}
+      ${c.read?.length ? `<details class="ol-read"><summary>read it: what each part says</summary><dl>${c.read.map(r => `<div><dt>${rich(`$${r.tex}$`)}</dt><dd>${rich(r.says)}</dd></div>`).join('')}</dl><p class="sm">Claude's reading of the notes' equation.</p></details>` : ''}
       <p class="ol-tx">${T(c.text)} <span class="lp-b ${c.basis === 'claude' ? 'claude' : ''}">${esc(BASIS[c.basis] || c.basis)}</span></p>
       ${c.fig?.plot ? plotHTML(c.fig, c.id) : ''}
       ${rowTools(c)}
