@@ -9,13 +9,15 @@ import { fill, unfilled } from '../src/gen.js';
 
 const bundled = JSON.parse(readFileSync(new URL('../content/cm2041.json', import.meta.url)));
 const pastpaperURL = new URL('../content/cm2041-pastpapers.json', import.meta.url);
+// The notes pack holds chunks K8, T7-T10, S5, S6; past-paper items may land in one (T8: CA1 AY21/22 Q5).
+const notes = JSON.parse(readFileSync(new URL('../content/cm2041-notes.json', import.meta.url)));
 
 test('past-paper pack merges onto the bundled CM2041 module via the real mergePacks', () => {
   const priv = JSON.parse(readFileSync(pastpaperURL));
   assert.equal(priv.format, 'y2s2-content/1');
 
   // Merge bundled + past-paper pack through the real store.js code (as the app does).
-  const content = mergePacks([bundled, priv]);
+  const content = mergePacks([bundled, priv, notes]);
   const cm = content.modules.find(m => m.code === 'CM2041');
   assert.ok(cm, 'merged content has a CM2041 module');
   const chunkIds = new Set(cm.chunks.map(c => `CM2041/${c.id}`));
