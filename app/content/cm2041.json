@@ -1,7 +1,7 @@
 {
  "format": "y2s2-content/1",
  "name": "CM2041 starter pack",
- "note": "Chunk list and marks from the CM2041 audit (6 papers, 650 marks). Items are Claude-written; two follow lecture examples from the Chapter 2 notes, with Claude-written solutions. No past-paper text.",
+ "note": "Chunk list and marks from the CM2041 audit (7 papers, 750 marks). Items are Claude-written; two follow lecture examples from the Chapter 2 notes, with Claude-written solutions. No past-paper text.",
  "modules": [
   {
    "code": "CM2041",
@@ -10,9 +10,9 @@
     {
      "id": "T1",
      "name": "First-law bookkeeping",
-     "marks": 88,
+     "marks": 148,
      "kind": "computation",
-     "blurb": "Work, heat, ΔU and ΔH for each leg of a process: reversible and irreversible, isothermal and adiabatic. The heaviest CM2041 chunk. CA1 reused a first-law tutorial exercise word for word in two of the audited years.",
+     "blurb": "Work, heat, ΔU and ΔH for each leg of a process: reversible and irreversible, isothermal and adiabatic. The heaviest CM2041 chunk. CA1 reused first-law tutorial exercises word for word in all three audited years (2.14(a) and 2.15(a) in AY21/22; 2.10(a) in AY22/23; 2.15(a) again in AY23/24).",
      "short": "First|law"
     },
     {
@@ -26,7 +26,7 @@
     {
      "id": "T3",
      "name": "Real gases: van der Waals to virial",
-     "marks": 55,
+     "marks": 75,
      "kind": "derivation",
      "blurb": "From the van der Waals equation to the virial series: Z, B = b − a/RT, and the Boyle temperature. In the CAs these are tutorial items with the numbers changed.",
      "short": "Real|gases"

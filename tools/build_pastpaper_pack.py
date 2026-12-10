@@ -65,6 +65,7 @@ SKILL_TO_CHUNK = {
     "thermo.vdw-constants-meaning": "T6",
     "thermo.internal-energy-structure": "T6",
     "thermo.real-gas-pressure": "T6",
+    "thermo.cp-cv": "T8",  # T8 lives in cm2041-notes.json (first picked as notes-only; CA1 AY21/22 Q5 examines it)
     # Kinetics
     "kin.integrated-law": "K1",
     "kin.order-from-data": "K2",
@@ -197,7 +198,7 @@ def build_pack(audit_path=AUDIT, manifest_path=MANIFEST):
         "name": "CM2041 past-paper pack",
         "note": (
             "Real past-paper question parts from non-held-out CM2041 papers "
-            "(CA1 AY22/23 & AY23/24; CA2 AY21/22, AY22/23, AY23/24; final AY22/23 & AY23/24), "
+            "(CA1 AY21/22, AY22/23 & AY23/24; CA2 AY21/22, AY22/23, AY23/24; final AY22/23 & AY23/24), "
             "transcribed in modules/CM2041/pastpaper/*.json, with answers recomputed and rubric marks "
             "per point (Claude's split of each part's marks). Held-out papers are excluded in code."
         ),

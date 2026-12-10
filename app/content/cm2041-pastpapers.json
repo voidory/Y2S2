@@ -1,7 +1,7 @@
 {
  "format": "y2s2-content/1",
  "name": "CM2041 past-paper pack",
- "note": "Real past-paper question parts from non-held-out CM2041 papers (CA1 AY22/23 & AY23/24; CA2 AY21/22, AY22/23, AY23/24; final AY22/23 & AY23/24), transcribed in modules/CM2041/pastpaper/*.json, with answers recomputed and rubric marks per point (Claude's split of each part's marks). Held-out papers are excluded in code.",
+ "note": "Real past-paper question parts from non-held-out CM2041 papers (CA1 AY21/22, AY22/23 & AY23/24; CA2 AY21/22, AY22/23, AY23/24; final AY22/23 & AY23/24), transcribed in modules/CM2041/pastpaper/*.json, with answers recomputed and rubric marks per point (Claude's split of each part's marks). Held-out papers are excluded in code.",
  "modules": [
   {
    "code": "CM2041",
@@ -1187,6 +1187,129 @@
    ],
    "author": "CM2041 CA2 AY23/24",
    "source": "CM2041 CA2 AY23/24 Q5 (past paper)"
+  },
+  {
+   "id": "pp-cm2041-c12122-q1",
+   "chunk": "CM2041/T1",
+   "type": "self",
+   "marks": 20,
+   "prompt": "<p>An ideal gas undergoes a reversible adiabatic expansion from $(p_i, V_i, T_i)$ to $(p_f, V_f, T_f)$. Starting from an energy analysis with the first law, derive the state equation $p_iV_i^\\gamma = p_fV_f^\\gamma$ ($\\gamma = C_{p,\\mathrm{m}}/C_{V,\\mathrm{m}}$). Draw a diagram to help if needed. (Use the lecture notes on adiabatic expansion.)</p>",
+   "answer": "<p><b>1. First law with $q = 0$:</b> $\\dd U = \\delta w$. For an ideal gas $\\dd U = C_V\\,\\dd T$, and reversibly $\\delta w = -p\\,\\dd V$, so $C_V\\,\\dd T = -p\\,\\dd V$.</p><p><b>2. Ideal gas:</b> $p = nRT/V$, so $C_V\\,\\dd T = -\\dfrac{nRT}{V}\\dd V$; divide by $T$: $C_V\\dfrac{\\dd T}{T} = -nR\\dfrac{\\dd V}{V}$.</p><p><b>3. Integrate</b> from initial to final state: $C_V\\ln\\dfrac{T_f}{T_i} = -nR\\ln\\dfrac{V_f}{V_i}$, so with $c = C_{V,\\mathrm{m}}/R$: $\\left(\\dfrac{T_f}{T_i}\\right)^{c} = \\dfrac{V_i}{V_f}$, i.e. $\\dfrac{T_f}{T_i} = \\left(\\dfrac{V_i}{V_f}\\right)^{R/C_{V,\\mathrm{m}}}$ (Eq 2.38).</p><p><b>4. Swap $T$ for $pV$:</b> $\\dfrac{T_f}{T_i} = \\dfrac{p_fV_f}{p_iV_i}$, so $\\dfrac{p_f}{p_i} = \\dfrac{V_i}{V_f}\\left(\\dfrac{V_i}{V_f}\\right)^{R/C_{V,\\mathrm{m}}} = \\left(\\dfrac{V_i}{V_f}\\right)^{1 + R/C_{V,\\mathrm{m}}}$.</p><p><b>5. Mayer:</b> $C_{p,\\mathrm{m}} = C_{V,\\mathrm{m}} + R$, so $1 + R/C_{V,\\mathrm{m}} = C_{p,\\mathrm{m}}/C_{V,\\mathrm{m}} = \\gamma$, giving $\\mathbf{p_iV_i^\\gamma = p_fV_f^\\gamma}$ (Eq 2.39).</p><p>Diagram (optional): the adiabat on a $p$–$V$ plot falls more steeply than the isotherm through the same start point, because the gas cools as it expands.</p>",
+   "rubric": [
+    "First law with $q=0$: $C_V\\,\\dd T = -p\\,\\dd V$ (reversible, $p_{ex}=p$)",
+    "$p = nRT/V$ and separate: $C_V\\,\\dd T/T = -nR\\,\\dd V/V$",
+    "Integrate: $T_f/T_i = (V_i/V_f)^{R/C_{V,\\mathrm{m}}}$",
+    "Replace $T$ with $pV/nR$: $p_f/p_i = (V_i/V_f)^{1+R/C_{V,\\mathrm{m}}}$",
+    "$1 + R/C_{V,\\mathrm{m}} = \\gamma$ (Mayer), so $pV^\\gamma$ is constant"
+   ],
+   "weights": [
+    5,
+    4,
+    4,
+    4,
+    3
+   ],
+   "author": "CM2041 CA1 AY21/22",
+   "source": "CM2041 CA1 AY21/22 Q1 (past paper)",
+   "check": "The scan shows \"derive the state equation: .\" with the equation missing. The paper points to the Topic 2 notes on adiabatic expansion, whose result is $p_iV_i^\\gamma = p_fV_f^\\gamma$ (Eq 2.39); the item assumes that target. No answer key exists; the answer follows the lecture's own steps (Lecture II slides 85–87)."
+  },
+  {
+   "id": "pp-cm2041-c12122-q2",
+   "chunk": "CM2041/T3",
+   "type": "self",
+   "marks": 20,
+   "prompt": "<p>Use the Taylor-series approximation $\\dfrac{1}{1-x} \\approx 1 + x + x^2 + \\cdots$ for $x \\ll 1$ to show that the Boyle temperature of a van der Waals gas is $T_B = \\dfrac{a}{bR}$, where $a$ and $b$ are the van der Waals constants of the gas.</p>",
+   "answer": "<p><b>1. Solve for $p$:</b> $p = \\dfrac{RT}{V_\\mathrm{m} - b} - \\dfrac{a}{V_\\mathrm{m}^2}$.</p><p><b>2. Form $Z$:</b> $Z = \\dfrac{pV_\\mathrm{m}}{RT} = \\dfrac{1}{1 - b/V_\\mathrm{m}} - \\dfrac{a}{RTV_\\mathrm{m}}$.</p><p><b>3. Expand</b> with $x = b/V_\\mathrm{m} \\ll 1$: $Z = 1 + \\left(b - \\dfrac{a}{RT}\\right)\\dfrac{1}{V_\\mathrm{m}} + \\dfrac{b^2}{V_\\mathrm{m}^2} + \\cdots$, so the second virial coefficient is $B = b - \\dfrac{a}{RT}$.</p><p><b>4. Boyle condition:</b> at $T_B$ the gas behaves ideally at low pressure, $B(T_B) = 0$: $b - \\dfrac{a}{RT_B} = 0$, so $\\mathbf{T_B = \\dfrac{a}{bR}}$.</p>",
+   "rubric": [
+    "vdW solved for $p$; $Z = 1/(1-b/V_\\mathrm{m}) - a/(RTV_\\mathrm{m})$",
+    "Series: $Z = 1 + (b - a/RT)/V_\\mathrm{m} + \\cdots$",
+    "$B = b - a/RT$",
+    "$B(T_B) = 0$ gives $T_B = a/(bR)$"
+   ],
+   "weights": [
+    6,
+    6,
+    3,
+    5
+   ],
+   "author": "CM2041 CA1 AY21/22",
+   "source": "CM2041 CA1 AY21/22 Q2 (past paper)",
+   "check": "The scan lost the equation objects (\"for x << 1\" and \"is .\"). The series and the result $T_B = a/(bR)$ are reconstructed from Tutorial I Q4, which asks the same thing. No answer key exists; the answer is Claude's."
+  },
+  {
+   "id": "pp-cm2041-c12122-q3",
+   "chunk": "CM2041/T1",
+   "type": "self",
+   "marks": 20,
+   "prompt": "<p>A sample of 4.0 mol O<sub>2</sub>(g) is originally confined in 20 dm³ at 270 K and then undergoes adiabatic expansion against a constant pressure of 600 Torr until the volume has increased by a factor of 3.0. Calculate $q$, $w$, $\\Delta T$, $\\Delta U$ and $\\Delta H$. Also calculate the final pressure of the gas. Use $C_{p,\\mathrm{m}} = 29.355\\un{J\\,K^{-1}\\,mol^{-1}}$.</p>",
+   "answer": "<p><b>1. Adiabatic:</b> $q = 0$.</p><p><b>2. Work against constant $p_{ex}$:</b> $p_{ex} = 600 \\times \\dfrac{101325}{760} = 7.999\\times10^4\\un{Pa}$, $\\Delta V = 60 - 20 = 40\\un{dm^3} = 4.0\\times10^{-2}\\un{m^3}$, so $w = -p_{ex}\\Delta V = \\mathbf{-3.20\\un{kJ}}$.</p><p><b>3. First law:</b> $\\Delta U = q + w = \\mathbf{-3.20\\un{kJ}}$.</p><p><b>4. Temperature:</b> $C_{V,\\mathrm{m}} = C_{p,\\mathrm{m}} - R = 21.04\\un{J\\,K^{-1}\\,mol^{-1}}$; $\\Delta T = \\dfrac{\\Delta U}{nC_{V,\\mathrm{m}}} = \\dfrac{-3200}{4.0 \\times 21.04} = \\mathbf{-38.0\\un{K}}$, so $T_f = 232\\un{K}$.</p><p><b>5. Enthalpy:</b> $\\Delta H = nC_{p,\\mathrm{m}}\\Delta T = 4.0 \\times 29.355 \\times (-38.0) = \\mathbf{-4.46\\un{kJ}}$.</p><p><b>6. Final pressure:</b> $p_f = \\dfrac{nRT_f}{V_f} = \\dfrac{4.0 \\times 8.314 \\times 232.0}{6.0\\times10^{-2}} = \\mathbf{1.29\\times10^5\\un{Pa}}$.</p>",
+   "rubric": [
+    "$q = 0$",
+    "$w = -p_{ex}\\Delta V = -3.20\\un{kJ}$ (Torr and dm³ converted)",
+    "$\\Delta U = w = -3.20\\un{kJ}$",
+    "$C_{V,\\mathrm{m}} = C_{p,\\mathrm{m}} - R$; $\\Delta T = -38.0\\un{K}$",
+    "$\\Delta H = nC_{p,\\mathrm{m}}\\Delta T = -4.46\\un{kJ}$",
+    "$p_f = nRT_f/V_f = 129\\un{kPa}$"
+   ],
+   "weights": [
+    2,
+    5,
+    3,
+    4,
+    3,
+    3
+   ],
+   "author": "CM2041 CA1 AY21/22",
+   "source": "CM2041 CA1 AY21/22 Q3 (past paper)",
+   "check": "Word for word the 1st-Law exercise 2.14(a) (Atkins 9e, modified). No answer key; Claude's numbers match the exercise solution, which never computes the final pressure. The final gas pressure (129 kPa) is above the 80 kPa outside, so the question takes for granted that the piston is stopped at three times the volume."
+  },
+  {
+   "id": "pp-cm2041-c12122-q4",
+   "chunk": "CM2041/T1",
+   "type": "self",
+   "marks": 20,
+   "prompt": "<p>1.0 mol of a perfect gas with $C_V = 20.8\\un{J\\,K^{-1}}$ is initially at 3.25 atm and 310 K. It expands reversibly and adiabatically until its pressure is 2.50 atm. Calculate the final volume, the final temperature and the work done. (Appendix: $pV^\\gamma$ = constant, $\\gamma = C_{p,\\mathrm{m}}/C_{V,\\mathrm{m}}$.)</p>",
+   "answer": "<p><b>1.</b> $\\gamma = \\dfrac{C_p}{C_V} = \\dfrac{20.8 + 8.314}{20.8} = 1.40$.</p><p><b>2. Initial volume:</b> $V_i = \\dfrac{nRT_i}{p_i} = \\dfrac{(1.0)(8.314)(310)}{3.25 \\times 1.013\\times10^5} = 7.83\\times10^{-3}\\un{m^3}$.</p><p><b>3. Final volume</b> from $p_fV_f^\\gamma = p_iV_i^\\gamma$: $V_f = V_i\\left(\\dfrac{p_i}{p_f}\\right)^{1/\\gamma} = 7.83\\times10^{-3} \\times (1.30)^{1/1.40} = \\mathbf{9.44\\times10^{-3}\\un{m^3}}$ (9.44 dm³).</p><p><b>4. Final temperature:</b> $T_f = \\dfrac{p_fV_f}{nR} = \\dfrac{(2.50 \\times 1.013\\times10^5)(9.44\\times10^{-3})}{8.314} = \\mathbf{288\\un{K}}$.</p><p><b>5. Work</b> ($q = 0$): $w = C_V\\Delta T = 20.8 \\times (287.6 - 310) = \\mathbf{-465\\un{J}}$ (−460 J if $T_f$ is rounded to 288 K first).</p>",
+   "rubric": [
+    "$\\gamma = 1.40$",
+    "$V_i = 7.83\\times10^{-3}\\un{m^3}$",
+    "$V_f = V_i(p_i/p_f)^{1/\\gamma} = 9.44\\times10^{-3}\\un{m^3}$",
+    "$T_f = 288\\un{K}$",
+    "$w = C_V\\Delta T \\approx -465\\un{J}$"
+   ],
+   "weights": [
+    3,
+    3,
+    5,
+    4,
+    5
+   ],
+   "author": "CM2041 CA1 AY21/22",
+   "source": "CM2041 CA1 AY21/22 Q4 (past paper)",
+   "check": "The same question, with the same numbers, as CA1 AY23/24 Q4 and the 1st-Law exercise 2.15(a). No answer key for this paper; the answer is the one checked for AY23/24."
+  },
+  {
+   "id": "pp-cm2041-c12122-q5",
+   "chunk": "CM2041/T8",
+   "type": "self",
+   "marks": 20,
+   "prompt": "<p>Show that $C_p - C_V = nR$ for an ideal gas, where $C_p$ is the heat capacity at constant pressure and $C_V$ the heat capacity at constant volume.</p>",
+   "answer": "<p><b>1. Definitions:</b> $C_V = \\left(\\dfrac{\\partial U}{\\partial T}\\right)_V$, $C_p = \\left(\\dfrac{\\partial H}{\\partial T}\\right)_p$, and $H = U + pV$.</p><p><b>2. Ideal gas:</b> $pV = nRT$, so $H = U + nRT$. $U$ depends on $T$ only (no intermolecular interactions), so $H$ does too: $H = H(T)$.</p><p><b>3. Because both depend on $T$ only,</b> the partial derivatives are ordinary ones: $C_V = \\dfrac{\\dd U}{\\dd T}$ and $C_p = \\dfrac{\\dd H}{\\dd T}$.</p><p><b>4. Differentiate</b> $H = U + nRT$ with respect to $T$: $\\dfrac{\\dd H}{\\dd T} = \\dfrac{\\dd U}{\\dd T} + nR$, so $\\mathbf{C_p - C_V = nR}$ (per mole: $C_{p,\\mathrm{m}} - C_{V,\\mathrm{m}} = R$).</p><p>Physically: heated at constant pressure the gas also does expansion work, $p\\Delta V = nR\\Delta T$, so it needs $nR$ more heat per kelvin.</p>",
+   "rubric": [
+    "$C_V = (\\partial U/\\partial T)_V$, $C_p = (\\partial H/\\partial T)_p$, $H = U + pV$",
+    "Ideal gas: $pV = nRT$, so $H = U + nRT$",
+    "$U$ and $H$ depend on $T$ only, so $C_V = \\dd U/\\dd T$, $C_p = \\dd H/\\dd T$",
+    "Differentiate: $C_p - C_V = nR$"
+   ],
+   "weights": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "author": "CM2041 CA1 AY21/22",
+   "source": "CM2041 CA1 AY21/22 Q5 (past paper)",
+   "check": "No answer key. The notes state Mayer's relation (Lecture II slides 65–66) without deriving it; this derivation is Claude's, built from the notes' own Example Question 8 ($H = U + nRT = H(T)$, slide 64) and the definitions of $C_V$ and $C_p$ (slides 53, 62)."
   }
  ]
 }

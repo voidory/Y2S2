@@ -132,7 +132,7 @@
   "title": "CM2041 T7 and T8: keep the notes-only chunks the blind audit may have influenced?",
   "items": [],
   "lex": [],
-  "problem": "When Claude wrote the rule that picked the CM2041 notes-only chunks, it had already read the held-out blind audit's skill list. Of the seven chunks chosen, T7 (partial derivatives) matches one of those skills and T8 (heat capacities) is close to another, so practice on them can raise the CM2041 mock score on held-out parts worth up to 30 of 300 marks (reports/cm2041-syllabus-pass_v1_2026-12-06.md).",
+  "problem": "When Claude wrote the rule that picked the CM2041 notes-only chunks, it had already read the held-out blind audit's skill list. Of the seven chunks chosen, T7 (partial derivatives) matches one of those skills and T8 (heat capacities) is close to another, so practice on them can raise the CM2041 mock score on held-out parts worth up to 30 of 300 marks (reports/cm2041-syllabus-pass_v1_2026-12-06.md). New fact (10 Dec): the open paper CA1 AY21/22, coded that day, asks in Q5 (20 marks) to show C_p − C_V = nR, which is T8 material. That item sits in T8 and follows this decision; T8 now carries 20 audited marks and is no longer notes-only.",
   "take": "The rule picks both up on its own terms and a real student would study them, so keeping them is the better bet for marks; dropping them until after the mock keeps the mock clean.",
   "options": [
    {

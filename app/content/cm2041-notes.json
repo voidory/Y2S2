@@ -30,9 +30,8 @@
      "name": "Heat capacities",
      "kind": "computation",
      "short": "Heat|capacity",
-     "blurb": "q = mcΔT, C<sub>p</sub> − C<sub>V</sub> = R, and integrating a temperature-dependent C<sub>p</sub>. Thermo II Examples 3 and 9. Notes only: on no open paper.",
-     "marks": 4,
-     "notes": true
+     "blurb": "q = mcΔT, C<sub>p</sub> − C<sub>V</sub> = R, and integrating a temperature-dependent C<sub>p</sub>. Thermo II Examples 3 and 9. Chosen first as notes-only; coding CA1 AY21/22 (10 Dec) found it on an open paper: Q5, show C<sub>p</sub> − C<sub>V</sub> = nR, 20 marks.",
+     "marks": 20
     },
     {
      "id": "T9",
