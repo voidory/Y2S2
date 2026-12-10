@@ -358,14 +358,14 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 .len .scale .on { background: var(--ink); color: var(--bone); }
 .len.drag .scale, .len:focus-visible .scale { display: flex; }
 .start {
-  flex: 0 0 auto; align-self: center; background: var(--act); color: var(--bone);
-  font-family: var(--display); font-size: var(--t4); font-weight: 760; font-stretch: 112%; line-height: 1;
-  padding: var(--sp3) var(--sp5); display: inline-flex; gap: var(--sp3); align-items: center;
-  transition: font-stretch var(--fast) var(--ease), font-weight var(--fast) var(--ease);
+  flex: 0 0 auto; align-self: center; color: var(--act);
+  font-family: var(--display); font-size: var(--t3); font-weight: 600; font-stretch: 92%; line-height: 1.2;
+  text-decoration: underline; text-decoration-color: var(--hair); text-decoration-thickness: 2px; text-underline-offset: .16em;
+  padding: var(--sp2) 0; display: inline-flex; gap: var(--sp2); align-items: center;
 }
-.start svg { width: .7em; height: .7em; fill: currentColor; }
-.start:hover:not(:disabled) { font-stretch: 130%; font-weight: 900; }
-.start:disabled { background: transparent; color: var(--grey); box-shadow: inset 0 0 0 1px var(--grey); font-weight: 400; }
+.start svg { width: .6em; height: .6em; fill: currentColor; }
+.start:hover:not(:disabled) { text-decoration-color: var(--act); }
+.start:disabled { color: var(--grey); text-decoration: none; font-weight: 400; }
 .start:focus-visible { outline-color: var(--ink); }
 .tclear, .tres { font-size: var(--t2); color: var(--grey); text-decoration: underline; text-underline-offset: .2em; align-self: center; white-space: nowrap; }
 .tclear:hover, .tres:hover { color: var(--ink); }
@@ -598,7 +598,7 @@ button.lab:hover { text-decoration: underline; text-decoration-thickness: 2px; t
 .rpath ol { margin: 0; padding-left: 1.3em; font-size: 14px; line-height: 1.3; }
 .rpath ol .rx1 { padding-left: 0; }
 .racts { display: flex; gap: var(--sp4); align-items: center; flex-wrap: wrap; }
-.racts .start { font-size: var(--t3); padding: var(--sp2) var(--sp4); }
+.racts .start { font-size: var(--t3); }
 .rpanel p, .rpanel h2 { margin: 0; }
 .rpanel .sm { font-size: var(--t1); color: var(--grey); line-height: 1.4; }
 .rpanel .hd2 { font-family: var(--display); font-size: var(--t2); font-weight: 700; font-stretch: 92%; }
