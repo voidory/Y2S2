@@ -2,6 +2,22 @@
  "format": 1,
  "lectures": [
   {
+   "id": "ito-t2",
+   "module": "CM2031",
+   "title": "Retrosynthesis",
+   "lecturer": "Ito",
+   "order": 2,
+   "source": "CM2031_Topic2_Note_Revised_Answer.pdf",
+   "pages": 13,
+   "note": "Claude's outline of Dr Ito's Topic 2 slides (the revised answer version), organised by idea. Every claim cites the slides it rests on: click a number to see the slide. Reactions are drawn from the lexicon and molecules by RDKit. Lines marked Claude's are Claude's framing, not on the slides.",
+   "skip": {},
+   "sections": [],
+   "url": "https://raw.githubusercontent.com/voidory/Y2S2/Sources/CM2031_Topic2_Note_Revised_Answer.pdf",
+   "view": "https://github.com/voidory/Y2S2/blob/Sources/CM2031_Topic2_Note_Revised_Answer.pdf",
+   "bytes": 575091,
+   "uncited": {}
+  },
+  {
    "id": "ito-t4",
    "module": "CM2031",
    "title": "Alkenes and epoxides",

@@ -234,7 +234,8 @@ function seeded(NOW = Date.now()) {
       await visit(p, `lectures/${L4.id}`); await p.waitForTimeout(1200);
       await p.click('[data-a="ol-all"][data-v="1"]'); await p.waitForTimeout(800);
       check(await p.$$eval('.ol .scheme svg, .ol svg.mol', x => x.length) > 3, `${L4.id}: reactions not drawn`);
-      check(await p.$$eval('.ol a.ol-learn', x => x.length) > 0, `${L4.id}: no mechanism to step through`);
+      const maps4 = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../app/content/maps.json'), 'utf8')), M4 = maps4[L4.id] || maps4.maps?.[L4.id];
+      if (M4.nodes.some(n => n.learn && n.kind === 'claim')) check(await p.$$eval('.ol a.ol-learn', x => x.length) > 0, `${L4.id}: no mechanism to step through`);
       const raw4 = await p.$eval('.ol', o => { const c = o.cloneNode(true); c.querySelectorAll('.katex, svg').forEach(k => k.remove()); return (c.textContent.match(/.{0,30}(\$|<x-).{0,30}/) || [''])[0]; });
       check(!raw4, `${L4.id}: markup left unrendered: ${raw4}`);
       await noOverflow(p, `${L4.id} outline`);

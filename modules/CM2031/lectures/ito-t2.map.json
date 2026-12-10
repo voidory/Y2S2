@@ -1,0 +1,304 @@
+{
+ "lecture": "ito-t2",
+ "version": 1,
+ "history": [
+  {
+   "v": 1,
+   "date": "2026-12-10",
+   "change": "First map of Ito Topic 2 (retrosynthesis): five ideas, the slides' worked targets drawn by RDKit, prediction checks, the synthesis past-paper questions to practise."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "back",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Retrosynthesis: start from the target and work backwards",
+   "text": "Forward, you know A and C and look for B. When only the target is known, work back from it, one step at a time, until you reach simple, commercially available compounds [[1, 2]].",
+   "v": 1
+  },
+  {
+   "id": "back.why",
+   "parent": "back",
+   "kind": "claim",
+   "title": "Forward synthesis, and why you plan it backwards",
+   "text": "Synthesis is the forward path: if C cannot be made from A directly, make it through B. Slide 1's example: (R)-2-butanol with benzoic acid, PPh₃ and DEAD gives the inverted ester B, and NaOH/H₂O then gives (S)-2-butanol [[1]]. Given only the target, design the route backwards (“retro”), repeating until the pieces are simple and commercially available. A backward step is drawn with an open double arrow (⇒), and the bond being disconnected with a wavy line [[2]]. Drawn below: the slide's own Mitsunobu step (configurations checked by RDKit: the ester is S, and hydrolysis keeps it).<x-scheme e=\"mitsunobu\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "mitsunobu"
+    ],
+    "items": [
+     "pp-cm2031-c12021-q3",
+     "pp-cm2031-c12223-q3",
+     "pp-cm2031-f2021-q4"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "back.two",
+   "parent": "back",
+   "kind": "claim",
+   "title": "Two moves: bond disconnection and functional group interconversion",
+   "text": "Every backward step is one of two kinds: a bond disconnection (BD), which changes the number of carbon atoms, or a functional group interconversion (FGI), which does not [[3, 13]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "bd",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Bond disconnection: cut a bond into a cation and an anion, then find real reagents",
+   "text": "Cut a bond heterolytically into an electrophile (C⁺) and a nucleophile (C⁻): imaginary synthons. Each synthon stands for a real reagent, its synthetic equivalent, and a cut is only good if those reagents react [[4, 5]].",
+   "v": 1
+  },
+  {
+   "id": "bd.syn",
+   "parent": "bd",
+   "kind": "claim",
+   "title": "Synthons and their synthetic equivalents",
+   "text": "A C–C bond is cleaved heterolytically into C⁺ (electrophile) and C⁻ (nucleophile); the imaginary fragments are called synthons or synthetic equivalents [[4]]. For anisole there are two cuts at the oxygen: Ph⁺ + ⁻OCH₃, whose reagents are bromobenzene and NaOCH₃, or PhO⁻ + ⁺CH₃, which are NaOPh and ICH₃. After disconnecting, conceive the chemicals, then simulate the synthesis [[5]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "COc1ccccc1",
+      "cap": "anisole"
+     },
+     {
+      "s": "Brc1ccccc1",
+      "cap": "PhBr + NaOCH₃ (blue cut)"
+     },
+     {
+      "s": "[Na+].[O-]c1ccccc1",
+      "cap": "NaOPh + ICH₃ (red cut)"
+     }
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.anis",
+   "parent": "bd.syn",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Which cut gives a reaction that works?",
+   "q": "Of the two anisole disconnections, which pair of reagents actually gives anisole?",
+   "options": [
+    "NaOPh + ICH₃: phenoxide does SN2 on methyl iodide",
+    "PhBr + NaOCH₃: methoxide does SN2 on bromobenzene",
+    "both work equally",
+    "neither: anisole needs Friedel–Crafts"
+   ],
+   "answer": 0,
+   "after": "SN2 needs backside attack at an sp³ carbon; the C–Br carbon of bromobenzene is sp², in the ring, so methoxide cannot do it. Methyl iodide is the ideal SN2 substrate [[5]]. The slide draws both cuts; this judgement is Claude's, the “simulate the synthesis” step.",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "bd.co2",
+   "parent": "bd",
+   "kind": "claim",
+   "title": "Benzoic acid: Ph⁻ + ⁺CO₂H, so PhMgBr and CO₂",
+   "text": "Cut the ring–carboxyl bond: Ph⁻ is phenylmagnesium bromide (from bromobenzene), and ⁺C(=O)OH is CO₂. Actual synthesis: PhMgBr with CO₂ gives the carboxylate, and H⁺ gives benzoic acid [[6]]. Drawn below: the slide's own example.<x-scheme e=\"grignard-co2\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "grignard-co2",
+     "organometallic-formation"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "bd.count",
+   "parent": "bd",
+   "kind": "claim",
+   "title": "Count the carbons: the synthons you need to know",
+   "text": "Count the carbon atoms before and after the disconnection. C1: NaCN (⁻CN), ICH₃ (⁺CH₃), CO₂ (⁺C(=O)OH). C2: acetylide (⁻C≡CH), ICH₂CH₃ (⁺CH₂CH₃). C3: allyl anion and allyl cation. N1: Gabriel amine synthesis, reductive amination [[13]].",
+   "drill": {
+    "lex": [
+     "sn2-cyanide",
+     "grignard-co2",
+     "acetylide-alkylation",
+     "gabriel",
+     "reductive-amination"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.count",
+   "parent": "bd.count",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "One more carbon",
+   "q": "You need to add exactly one carbon to an alkyl bromide and end with a carboxylic acid. Which C1 synthon fits?",
+   "options": [
+    "⁻CN (NaCN), then hydrolyse the nitrile",
+    "⁺CH₃ (ICH₃)",
+    "⁻C≡CH (acetylide)",
+    "CO₂ directly on the bromide"
+   ],
+   "answer": 0,
+   "after": "The bromide is the electrophile, so the new carbon must be a nucleophile: cyanide. Hydrolysis then turns CN into CO₂H without changing the count (an FGI). CO₂ needs the nucleophile on the other side, the Grignard of the bromide [[11, 13]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "fgi",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "FGI: change the functional group, keep the carbons",
+   "text": "When the carbon count stays the same, the backward step is a functional group interconversion. To find one you need the map of reactions in your head, for arenes and for aliphatic compounds [[7, 8, 12]].",
+   "v": 1
+  },
+  {
+   "id": "fgi.def",
+   "parent": "fgi",
+   "kind": "claim",
+   "title": "Benzoic acid ⇒ benzonitrile: an FGI",
+   "text": "An FGI converts one functional group into another without changing the number of carbon atoms. Benzoic acid ⇒ benzonitrile is one; forward, it is the acidic hydrolysis of benzonitrile with H₂SO₄ and H₂O [[7]]. Within the same count: nucleophilic substitution, reduction and oxidation, hydration and HX or X₂ addition to alkenes and alkynes, and electrophilic or nucleophilic aromatic substitution [[13]]. Drawn below: phenylacetonitrile, the lexicon's example (slide 11 uses it).<x-scheme e=\"nitrile-hydrolysis\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "nitrile-hydrolysis"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "fgi.maps",
+   "parent": "fgi",
+   "kind": "claim",
+   "title": "The two maps: arene and aliphatic transformations",
+   "text": "The arene map links benzene to its derivatives by electrophilic substitution (halogenation, nitration, sulfonation, Friedel–Crafts acylation and alkylation), nucleophilic substitution (on EWG-substituted haloarenes, via benzyne with NaNH₂) and FGIs (Zn/HCl reduction of NO₂, diazotisation and Sandmeyer reactions, Grignard then CO₂, KMnO₄ side-chain oxidation, nitrile hydrolysis, the cumene process) [[8]]. The aliphatic map does the same for alkenes, alkynes, alcohols, carbonyls, acids and amines, colour-coded oxidative, reductive or redox-neutral [[12]]. Every arrow on them is an entry in the lexicon.",
+   "drill": {
+    "lex": [
+     "nitration",
+     "fc-alkylation",
+     "benzylic-oxidation",
+     "nitro-reduction",
+     "sandmeyer",
+     "anti-diol",
+     "oxymercuration",
+     "tosylate-sn2",
+     "azide-reduction"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ring",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Two groups on a benzene: the order of steps is set by who directs where",
+   "text": "An electron-donating group (EDG) sends the next substituent ortho/para; an electron-withdrawing group (EWG) sends it meta. So to put two EWGs para, put one in as an EDG and convert it later [[9, 10]].",
+   "v": 1
+  },
+  {
+   "id": "ring.rule",
+   "parent": "ring",
+   "kind": "claim",
+   "title": "EDG/EWG patterns, and FGI to switch between them",
+   "text": "Para and ortho EDG/EDG or EDG/EWG pairs can be made directly (an EDG directs o/p); meta EWG/EWG also directly (an EWG directs meta). The others are reached by an FGI that turns an EDG into an EWG, or back, after the second group is on [[9]].",
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "ring.nba",
+   "parent": "ring",
+   "kind": "claim",
+   "title": "4-Nitrobenzoic acid: put NO₂ next to CH₃, then oxidise",
+   "text": "4-Nitrobenzoic acid is EWG/EWG para, which neither group directs. Route 1: FGI CO₂H ⇒ CH₃, so the target comes from 4-nitrotoluene, which comes from toluene (CH₃ directs para) and benzene. Route 2 carries NH₂ as the EDG through the steps and converts it to NO₂ at the end [[10]].",
+   "fig": {
+    "mols": [
+     {
+      "s": "Cc1ccccc1",
+      "cap": "toluene"
+     },
+     {
+      "s": "Cc1ccc([N+](=O)[O-])cc1",
+      "cap": "4-nitrotoluene: CH₃ sent NO₂ para"
+     },
+     {
+      "s": "OC(=O)c1ccc([N+](=O)[O-])cc1",
+      "cap": "4-nitrobenzoic acid, by KMnO₄"
+     }
+    ]
+   },
+   "drill": {
+    "lex": [
+     "nitration",
+     "benzylic-oxidation",
+     "fc-alkylation"
+    ],
+    "items": [
+     "pp-cm2031-c12021-q3",
+     "pp-cm2031-c12223-q3",
+     "pp-cm2031-f2021-q4"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  },
+  {
+   "id": "chk.nba",
+   "parent": "ring.nba",
+   "kind": "check",
+   "basis": "claude",
+   "strategy": "predict",
+   "title": "Wrong order",
+   "q": "Someone nitrates benzoic acid to make 4-nitrobenzoic acid. What do they mainly get?",
+   "options": [
+    "3-nitrobenzoic acid: CO₂H is an EWG and directs meta",
+    "4-nitrobenzoic acid",
+    "2-nitrobenzoic acid",
+    "no reaction at all"
+   ],
+   "answer": 0,
+   "after": "The order matters because the first group directs the second. Oxidising last, after CH₃ has placed the NO₂ para, is the whole point of route 1 [[9, 10]].",
+   "v": 1,
+   "text": ""
+  },
+  {
+   "id": "pa",
+   "parent": "",
+   "kind": "idea",
+   "basis": "claude",
+   "title": "Phenylacetic acid: one target, a BD route and an FGI route",
+   "text": "The same target can be reached two ways from benzyl bromide: cut off the carboxyl carbon, or turn it into a nitrile first. Both add the one carbon the target needs [[11]].",
+   "v": 1
+  },
+  {
+   "id": "pa.two",
+   "parent": "pa",
+   "kind": "claim",
+   "title": "BD: benzyl anion + CO₂; FGI: the nitrile",
+   "text": "Bond disconnection gives the benzyl anion and CO₂, so benzyl bromide with Mg and then CO₂. FGI gives phenylacetonitrile, made from benzyl bromide with NaCN and hydrolysed with H⁺ [[11]]. Drawn below: an alkyl bromide with NaCN, the lexicon's example.<x-scheme e=\"sn2-cyanide\"></x-scheme>",
+   "drill": {
+    "lex": [
+     "sn2-cyanide",
+     "nitrile-hydrolysis",
+     "grignard-co2"
+    ],
+    "items": [
+     "pp-cm2031-c12021-q3",
+     "pp-cm2031-c12223-q3",
+     "pp-cm2031-f2021-q4"
+    ]
+   },
+   "v": 1,
+   "basis": "notes"
+  }
+ ]
+}
