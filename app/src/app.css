@@ -158,6 +158,8 @@ sub, sup { font-size: .68em; line-height: 0; }
   .nav { font-size: var(--t3); }
   .lg li { grid-template-columns: 44px minmax(0, 1fr) 70px; }
   .lg li .cd, .lg li .src, .lg li .sec { display: none; }
+  .lg li .er { grid-column: 2 / -1; margin-top: -4px; }  /* the error class under the name, not wrapped under the time */
+  .lg li .er:empty { display: none; }
 }
 .mark { margin: 0; font-family: var(--display); font-size: var(--t4); font-weight: 800; font-stretch: 80%; line-height: 1.1; letter-spacing: -.01em; }
 a.start { text-decoration: none; }
@@ -203,6 +205,9 @@ a.start { text-decoration: none; }
 .fxb:hover { text-decoration: underline; }
 /* Round 7 Stats */
 .sx { padding-top: var(--sp4); max-width: 1180px; }
+.sx-toc { margin: 0 0 var(--sp4); font-size: var(--t1); color: var(--grey); }
+.sx-toc .sl { padding: 0 .5em; }
+.sx > section { scroll-margin-top: var(--sp3); }
 .sx .big { font-family: var(--display); font-size: var(--t5); font-stretch: 88%; font-weight: 300; line-height: 1.15; margin: 0 0 var(--sp3); }
 .sx .big b { font-weight: 800; }
 .sx .big .sm { font-family: var(--body); font-size: 13px; color: var(--grey); margin-left: var(--sp3); }
@@ -566,6 +571,8 @@ details.help[open] summary { margin-bottom: var(--sp2); }
 .lxr-n b { font-weight: 600; }
 .lxr-n small { display: block; font-size: 13px; color: var(--grey); margin-top: 2px; }
 .lxr-n small.lxr-m { color: var(--ink); }  /* where you are with its mechanism (the mechanism filter) */
+.lxr.has-go { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp3); }
+.lxr-go { font-family: var(--display); font-weight: 600; white-space: nowrap; padding: var(--sp2) 0; }
 .lxr-s { overflow-x: auto; }
 .lxr-t, .lxr-p { font-family: var(--mono); font-size: 12px; color: var(--grey); white-space: nowrap; }
 .lxl .lx { border-top: 0; border-bottom: 1px solid var(--hair); }

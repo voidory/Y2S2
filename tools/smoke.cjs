@@ -77,6 +77,11 @@ function seeded(NOW = Date.now()) {
   await visit(p, 'learn');
   check(await p.evaluate(() => location.hash === '#/lexicon' && document.querySelector('[data-a="lex-mech"]')?.getAttribute('aria-pressed') === 'true'), 'learn: #/learn does not open the lexicon filtered to mechanisms');
   check((await p.$$eval('.top .nav a', x => x.map(a => a.getAttribute('href')))).join() === '#/practice,#/atlas,#/lectures,#/lexicon,#/stats', 'desktop: organic pages are not practice, atlas, lectures, lexicon, stats');
+  await p.click('.lxr-go'); await p.waitForTimeout(300);
+  check(/^#\/learn\/./.test(await p.evaluate(() => location.hash)), 'learn: a row\'s "learn ›" does not open its walkthrough in one click');
+  await visit(p, 'stats');
+  await p.click('[data-a="st-jump"][data-to="log"]'); await p.waitForTimeout(800);
+  check(await p.evaluate(() => { const r = document.getElementById('log')?.getBoundingClientRect(); return !!r && r.top < innerHeight && r.bottom > 0; }), 'stats: "every attempt" in the contents line does not bring the log into view');
   await visit(p, 'practice');
   await p.click('.top .course button[data-code="CM2041"]'); await p.waitForTimeout(300);   // the lexicon visit switched to organic
   await p.keyboard.press('s'); await p.waitForTimeout(400);

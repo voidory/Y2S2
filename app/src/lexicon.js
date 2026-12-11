@@ -51,11 +51,14 @@ function mechWord(e) {
 }
 const mechNote = M => esc(learnStatus(M.id, M.steps.length));
 // One line per entry: name and change, the example reaction drawn small, topic and papers. Opens in place.
+// With the mechanism filter on, a row also carries a direct link into its next walkthrough (one click, as the old
+// learn index had), beside the button that opens the entry.
 function lexRowHTML(e) {
-  return `<li class="lxr" id="lx-${esc(e.id)}"><button type="button" data-a="lex-open" data-entry="${esc(e.id)}" aria-expanded="false">
+  const go = ui.lex.mech && e.mech?.length ? (e.mech.find(M => !learnDone(M.id, M.steps.length)) || e.mech[0]) : null;
+  return `<li class="lxr${go ? ' has-go' : ''}" id="lx-${esc(e.id)}"><button type="button" data-a="lex-open" data-entry="${esc(e.id)}" aria-expanded="false">
     <span class="lxr-n"><b>${e.nameHTML || esc(e.name)}</b>${e.differs ? ' <span class="neq" title="Course and textbook differ">≠</span>' : ''}${e.mech?.length && !ui.lex.mech ? ` <span class="sm">${e.mech.length > 1 ? `${e.mech.length} mechanisms` : 'mechanism'}</span>` : ''}<small>${e.change}</small>${ui.lex.mech && e.mech?.length ? `<small class="lxr-m">${esc(mechWord(e))}</small>` : ''}</span>
     <span class="lxr-s thumb">${e.r ? schemeHTML(e) : '<span class="sm">explain-type: no single reaction</span>'}</span>
-    <span class="lxr-t">${esc(e.topic.replace('-', '–'))}</span><span class="lxr-p" title="Seen in ${e.seen?.length || 0} audited question parts">${e.seen?.length || 0}×</span></button></li>`;
+    <span class="lxr-t">${esc(e.topic.replace('-', '–'))}</span><span class="lxr-p" title="Seen in ${e.seen?.length || 0} audited question parts">${e.seen?.length || 0}×</span></button>${go ? `<a class="lxr-go" href="#/learn/${esc(go.id)}" aria-label="Learn ${esc(go.title.replace(/<[^>]+>/g, ''))} step by step">learn ›</a>` : ''}</li>`;
 }
 function lexEntryHTML(e) {
   const its = app.content.items.filter(i => i.entry === e.id);

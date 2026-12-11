@@ -13,7 +13,10 @@ export function renderStats() {
   const F = findings(code), p = detectPrefs();
   ui.statsCode = code;
   const log = logHTML();   // the log is this page's last section (11 Dec): patterns, run-up, calibration, then every attempt
-  stage.innerHTML = `<div class="sx">${findingsHTML(F, p)}${runupHTML(F, code)}${calibrationHTML()}${log.body}</div>`;
+  // The page is long since the log joined it: a contents line jumps to each section (buttons, not #anchors, which the router owns).
+  const n = store.progress.attempts.filter(a => String(a.chunk).startsWith(`${code}/`)).length;
+  const toc = [['st-pat', 'patterns'], ['st-run', 'run-up'], ['st-cal', 'is the scheduler right'], ['log', `every attempt (${n})`]];
+  stage.innerHTML = `<div class="sx"><p class="sx-toc" role="navigation" aria-label="On this page">${toc.map(([id, w]) => `<button type="button" class="link" data-a="st-jump" data-to="${id}">${w}</button>`).join('<span class="sl">·</span>')}</p>${findingsHTML(F, p)}${runupHTML(F, code)}${calibrationHTML()}${log.body}</div>`;
   read.innerHTML = `<h2>How it decides</h2>
     <p>Nothing is looked for until the log holds <b>${p.minTotal}</b> attempts (${F.total} now). After that, each pattern compares two kinds of attempt on one chunk and needs <b>${p.minSide}</b> on each side.</p>
     <ol class="dets">${F.status.map(s => `<li class="${!F.active ? 'off' : s.count ? 'on' : ''}"><b>${esc(s.name)}</b><span class="st">${!F.active ? 'warming up' : s.count ? `${s.count} found` : 'watching'}</span><small>needs ${esc(s.needs)}</small></li>`).join('')}</ol>
@@ -25,13 +28,13 @@ export function renderStats() {
 }
 function findingsHTML(F, p) {
   if (!F.active) {
-    return `<section class="warm"><p class="big">Not looking yet: <b>${F.total}</b> of ${F.need} attempts.</p>
+    return `<section class="warm" id="st-pat"><p class="big">Not looking yet: <b>${F.total}</b> of ${F.need} attempts.</p>
       <div class="meter" aria-hidden="true"><i style="width:${Math.min(100, 100 * F.total / F.need)}%"></i></div>
       <p class="sm">Below ${F.need} attempts, a pattern is more likely to be chance than you. Keep going; patterns appear here once there is enough to go on.</p></section>`;
   }
   const dis = p.dismissed.length ? `<span class="sm"> · ${p.dismissed.length} dismissed <button type="button" class="link" data-a="st-undismiss">restore</button></span>` : '';
-  if (!F.flags.length) return `<section class="warm"><p class="big">Watching ${F.total} attempts. <b>No patterns</b> yet.${dis}</p><p class="sm">Each pattern needs ${p.minSide} attempts on each side of its comparison on one chunk. The list on the right says what each one waits for.</p></section>`;
-  return `<section class="fl"><p class="big"><b>${F.flags.length}</b> pattern${F.flags.length > 1 ? 's' : ''} in ${F.total} attempts${dis}</p>
+  if (!F.flags.length) return `<section class="warm" id="st-pat"><p class="big">Watching ${F.total} attempts. <b>No patterns</b> yet.${dis}</p><p class="sm">Each pattern needs ${p.minSide} attempts on each side of its comparison on one chunk. The list on the right says what each one waits for.</p></section>`;
+  return `<section class="fl" id="st-pat"><p class="big"><b>${F.flags.length}</b> pattern${F.flags.length > 1 ? 's' : ''} in ${F.total} attempts${dis}</p>
     <ol>${F.flags.map((f, i) => `<li class="f${i === 0 ? ' top' : ''}">
       <p class="cd">${f.chunks.map(k => esc(idOf(k))).join('<span class="amp">·</span>')}</p>
       <div class="bd"><h3>${esc(f.name)}<span class="chn">${f.chunks.map(k => esc(nameOf(k))).join(' and ')}</span></h3>
@@ -52,11 +55,11 @@ function runupHTML(F, code) {
   const flagged = new Set(F.flags.flatMap(f => f.chunks));
   const modsW = `<span class="mods">${esc(WORD[code] || code)}</span>`;
   const anyPh = as.some(a => a.placeholder);
-  if (!as.length) return `<section class="ru"><h2 class="sh">Mastery against the run-up ${modsW}</h2><p class="sm">No assessment dates ahead. Set them in calendar.json.</p></section>`;
+  if (!as.length) return `<section class="ru" id="st-run"><h2 class="sh">Mastery against the run-up ${modsW}</h2><p class="sm">No assessment dates ahead. Set them in calendar.json.</p></section>`;
   const end = as.at(-1).t + 0.12 * (as.at(-1).t - NOW), span = end - NOW, x = t => `${(100 * (t - NOW) / span).toFixed(2)}%`;
   const months = [];
   for (let d = new Date(NOW); d.getTime() < end; d.setMonth(d.getMonth() + 1, 1)) months.push(new Date(d.getFullYear(), d.getMonth(), 1).getTime());
-  return `<section class="ru"><h2 class="sh">Mastery against the run-up ${modsW}<span class="ph">as of today${anyPh ? ' · * placeholder dates, not yet known' : ''}</span></h2>
+  return `<section class="ru" id="st-run"><h2 class="sh">Mastery against the run-up ${modsW}<span class="ph">as of today${anyPh ? ' · * placeholder dates, not yet known' : ''}</span></h2>
     <div class="ruler" aria-hidden="true">${months.filter(t => t > NOW).map(t => `<span class="mo" style="left:${x(t)}">${new Date(t).toLocaleDateString('en-GB', { month: 'short' })}</span>`).join('')}
       <span class="today" style="left:0">today</span>${as.map(a => `<span class="mock" style="left:${x(a.t - 7 * DAY)}"></span><span class="as" style="left:${x(a.t)}"><b>${asName(a.id)}</b></span>`).join('')}</div>
     <div class="cols" style="--n:${as.length}">${as.map(a => {
@@ -68,6 +71,7 @@ function runupHTML(F, code) {
 }
 
 export const statsActions = {
+  'st-jump': el => document.getElementById(el.dataset.to)?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }),
   'st-dismiss': el => { setDetect({ dismissed: [...detectPrefs().dismissed, { key: el.dataset.key, t: Date.now() }] }); nav(); renderStats(); say('Dismissed. It is kept for the mock check.'); },
   'st-undismiss': () => { setDetect({ dismissed: [] }); nav(); renderStats(); },
   'st-min': el => openMenu(el, [['20', '20', 'quick, more false alarms'], ['40', '40', 'default'], ['80', '80', 'cautious'], ['200', '200', 'very cautious']], String(detectPrefs().minTotal), v => { setDetect({ minTotal: +v }); nav(); renderStats(); }),
@@ -79,11 +83,11 @@ function calibrationHTML() {
   const C = calibration(store.progress.attempts);
   const head = '<h2 class="sh">Is the scheduler right about you?</h2>';
   if (C.n < CALIBRATION_MIN) {
-    return `<section class="cal">${head}<p class="sm">Each attempt now records the score the scheduler expected. Once ${CALIBRATION_MIN} attempts on chunks you had tried before have one (${C.n} so far), this compares expected with actual, and later the spacing settings can be fitted to your own record.</p></section>`;
+    return `<section class="cal" id="st-cal">${head}<p class="sm">Each attempt now records the score the scheduler expected. Once ${CALIBRATION_MIN} attempts on chunks you had tried before have one (${C.n} so far), this compares expected with actual, and later the spacing settings can be fitted to your own record.</p></section>`;
   }
   const better = C.brier < C.base;
   const confRows = C.conf.filter(r => r.n);
-  return `<section class="cal">${head}
+  return `<section class="cal" id="st-cal">${head}
     <p class="sm">${C.n} attempts with a prediction. Prediction error (Brier score, lower is better): <b>${C.brier.toFixed(3)}</b>, against <b>${C.base.toFixed(3)}</b> for always guessing your average score. ${better ? 'The scheduler predicts better than that guess.' : '<b>The scheduler predicts no better than that guess</b>: its settings do not fit you yet.'}</p>
     <table class="dat"><tr><th>expected score</th><th>attempts</th><th>mean expected</th><th>mean actual</th></tr>${C.bins.map(b => `<tr><td>${pct(b.lo)}–${pct(b.hi)}</td><td>${b.n}</td><td>${b.n ? pct(b.pred) : '–'}</td><td>${b.n ? pct(b.score) : '–'}</td></tr>`).join('')}</table>
     ${confRows.length ? `<p class="sm">Full marks by how sure you said you were: ${confRows.map(r => `${esc(r.conf)} ${pct(r.full)} of ${r.n}`).join(' · ')}.${C.rated < 20 ? ' Too few to read much into yet.' : ''}</p>` : ''}</section>`;
