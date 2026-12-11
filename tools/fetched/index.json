@@ -1,0 +1,154 @@
+{
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_AMS-Regular.woff2": {
+  "file": "3f556afb16d24902.woff2",
+  "sha256": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Caligraphic-Bold.woff2": {
+  "file": "e1eddddab2e4a150.woff2",
+  "sha256": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Caligraphic-Regular.woff2": {
+  "file": "b24b2a1fd6b7778f.woff2",
+  "sha256": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Fraktur-Bold.woff2": {
+  "file": "e00bf071eff25a48.woff2",
+  "sha256": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Fraktur-Regular.woff2": {
+  "file": "38661a77f4f4becb.woff2",
+  "sha256": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Main-Bold.woff2": {
+  "file": "f7098bf519437000.woff2",
+  "sha256": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Main-BoldItalic.woff2": {
+  "file": "41a514615a3a9a24.woff2",
+  "sha256": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Main-Italic.woff2": {
+  "file": "ed375073be6edd10.woff2",
+  "sha256": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Main-Regular.woff2": {
+  "file": "25e9b8be859a4ffb.woff2",
+  "sha256": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Math-BoldItalic.woff2": {
+  "file": "d3071aa13279893e.woff2",
+  "sha256": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Math-Italic.woff2": {
+  "file": "dfe980f1810af99a.woff2",
+  "sha256": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_SansSerif-Bold.woff2": {
+  "file": "972345b438536055.woff2",
+  "sha256": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_SansSerif-Italic.woff2": {
+  "file": "c96a10b1a8eec5c1.woff2",
+  "sha256": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_SansSerif-Regular.woff2": {
+  "file": "ad55aed7a100c36f.woff2",
+  "sha256": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Script-Regular.woff2": {
+  "file": "58dd3f61964f2193.woff2",
+  "sha256": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Size1-Regular.woff2": {
+  "file": "01ecf4f109964f88.woff2",
+  "sha256": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Size2-Regular.woff2": {
+  "file": "525576e34120bfe7.woff2",
+  "sha256": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Size3-Regular.woff2": {
+  "file": "fd73ff13f10cd3e8.woff2",
+  "sha256": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Size4-Regular.woff2": {
+  "file": "abbf6d5320fe5ebf.woff2",
+  "sha256": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0"
+ },
+ "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/fonts/KaTeX_Typewriter-Regular.woff2": {
+  "file": "221de3f32900cba3.woff2",
+  "sha256": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b"
+ },
+ "https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400..600&display=swap": {
+  "file": "305ea17fe101ecd6.css",
+  "sha256": "dd3bb759eb31a44b36fe6f2ffbbf0f1c7eed9c680d45b93e1a022de97bd778af"
+ },
+ "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Inter:wght@400;500;600&display=block": {
+  "file": "91709a523ca13c8d.css",
+  "sha256": "e9941c2dfbaa50b6b478ab85eafee32768d78f980c4f8472ab1a1da00d9c9d08"
+ },
+ "https://fonts.googleapis.com/css2?family=Noto+Sans+Math&text=%E2%86%92%E2%87%8C%E2%8C%92%E2%86%90%E2%86%91%E2%86%93%E2%89%A1%E2%86%B5%E2%88%98%E2%86%97%E2%86%98%E2%88%9D%E2%88%92&display=swap": {
+  "file": "514913d3599160fd.css",
+  "sha256": "f06867b67611dc6468025f12dcfce8bfe55aa7d53784a0d79f1bf5e727e91937"
+ },
+ "https://fonts.googleapis.com/css2?family=Noto+Sans:wdth,wght@62.5..100,100..900&text=%CF%80%CE%B1%CE%B2%CE%B3%CF%83%CE%94%E2%81%BA%E2%81%BB%E2%82%80%E2%82%81%E2%82%82%E2%82%83%E2%82%84%E2%89%A0%E2%80%B2%C2%B3%C2%BD%E2%87%8C%E2%88%AB%E2%88%82&display=swap": {
+  "file": "93b5802b47b32c0d.css",
+  "sha256": "0bea8512e3be3e8351fff28007f8a5b19ffd894a09ea5d31cac84aa8be74f73b"
+ },
+ "https://fonts.gstatic.com/l/font?kit=7Aump_cpkSecTWaHRlH2hyV5UHkD4X7Sd31XQOFhIaCahGezv7KParCZIIUWFAD73rqcYN95f1rXV_dAVWA&skey=27a26f5b3f2d5ea1&v=v19": {
+  "file": "aef37c0854c4d59d.css",
+  "sha256": "f254a977a80f3d1f1ab14e94fb818990308f3fc18d5813a6bfe40ee310a00c9e"
+ },
+ "https://fonts.gstatic.com/l/font?kit=o-0IIpQlx3QUlC5A4PNb5yZyXj43L9WuhH4KOxgzDJ0Q-K2yCMK18h3cc7VzdoHbTlEsd3kX7vTha2Zqn1MhfHwPaJ_1zWzWMA&skey=2b960fe17823056f&v=v42": {
+  "file": "2072be54c5dcbff3.css",
+  "sha256": "b30003d1b0dc98e1e0df0fc5d0ff06ca059fd5faaba5c8d2acedae948859b34d"
+ },
+ "https://fonts.gstatic.com/s/anybody/v13/VuJxdNvK2Ib2ppdWSKHdOQ.woff2": {
+  "file": "f42aa725823be797.woff2",
+  "sha256": "041c675622919a7a380210851ecb00be81458a886441dab13269e1339b492354"
+ },
+ "https://fonts.gstatic.com/s/anybody/v13/VuJxdNvK2Ib2ppdWSK_dObFn.woff2": {
+  "file": "7c064f939c4953e0.woff2",
+  "sha256": "b31b9f987ba50ea706903efd00f610edf3c76b9cd65b3f3a3dd94788e9b6cf05"
+ },
+ "https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpT59CjCQ.woff2": {
+  "file": "325f4213afac4b9e.woff2",
+  "sha256": "768af2923e0ab1549f1dfba0a5c8ea749c4c01f01d8e77ffaf7fcd12f57a0a24"
+ },
+ "https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2": {
+  "file": "e9265aa2bb281e16.woff2",
+  "sha256": "e9201eddf1d41d0b62253295d869ce3cf65768f7102b797f02c7f8c876b4a9d5"
+ },
+ "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2": {
+  "file": "6327a85b529dde2b.woff2",
+  "sha256": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90"
+ },
+ "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2": {
+  "file": "e3e38162c43531d2.woff2",
+  "sha256": "3200c2fa36ae1ea9bf3090889e9c3fb97cab4422df551400eb46c2dca3c93ae3"
+ },
+ "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2": {
+  "file": "493f806e55dbaf8a.woff2",
+  "sha256": "8bfb02595f5ea5b0869793008207c2b3cd9f8bebb4760c53f761c23c5d80b110"
+ },
+ "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2": {
+  "file": "c8b23d7bdfd97c2e.woff2",
+  "sha256": "db5ff4db83e580426280e9337a58dc57d3a83784a1b03ad80914651594441d52"
+ },
+ "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2": {
+  "file": "0a7197f9e2dd7a3d.woff2",
+  "sha256": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be"
+ },
+ "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2": {
+  "file": "db1e206703a9e1dc.woff2",
+  "sha256": "0a557721b1f8b36d3f3f84442689a71ca4a744300abcb46a1953f51bfc663b66"
+ },
+ "https://fonts.gstatic.com/s/newsreader/v26/cY9VfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBAbDJYQraA.woff2": {
+  "file": "95f460007cb9608b.woff2",
+  "sha256": "ac6fa9ed533278f4c8fd3ae44a1fc78c7df736040237ab86fc1160d020af0af2"
+ },
+ "https://fonts.gstatic.com/s/newsreader/v26/cY9VfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBAbNJYQ.woff2": {
+  "file": "c12324c4cb62b4f3.woff2",
+  "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757"
+ }
+}

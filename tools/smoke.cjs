@@ -19,7 +19,7 @@ const shotsAt = process.argv.indexOf('--shots');
 const SHOTS = shotsAt > 0 ? path.resolve(process.argv[shotsAt + 1]) : null;
 const BASE = path.resolve(__dirname, 'baselines');
 const UPDATE = process.argv.includes('--update-baselines');
-const THRESHOLD = 0.0001; // share of pixels that may differ: reruns here differ by 0, and one changed word is ~0.1%
+const THRESHOLD = 0.0001; // share of pixels that may differ: reruns here differ by 0 (fonts pinned in tools/fetched since 11 Dec), and one changed word is ~0.03–0.1%
 const FIXED = Date.parse('2026-12-05T10:00:00Z');
 const DAY = 864e5, NOW = Date.now();
 const fails = [];

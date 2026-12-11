@@ -1,0 +1,9 @@
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=o-0IIpQlx3QUlC5A4PNb5yZyXj43L9WuhH4KOxgzDJ0Q-K2yCMK18h3cc7VzdoHbTlEsd3kX7vTha2Zqn1MhfHwPaJ_1zWzWMA&skey=2b960fe17823056f&v=v42) format('woff2');
+  unicode-range: U+3d, U+b3, U+bd, U+338, U+394, U+3b1-3b3, U+3c0, U+3c3, U+2032, U+207a-207b, U+2080-2084, U+21cc, U+2202, U+222b, U+2260;
+}

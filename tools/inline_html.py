@@ -17,12 +17,36 @@ from pathlib import Path
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 _cache = {}
 
+# Pinned downloads (11 Dec). Google Fonts serves different bytes for the same URL from one request to the next (two
+# builds of the same source embedded different Hanken Grotesk and JetBrains Mono files, which moved the screenshot
+# baselines). So every remote file the build uses is kept in tools/fetched/ (committed) and read from there: the same
+# source always builds the same app, and the build needs no network. A URL not yet pinned is downloaded once and
+# saved. To take newer files on purpose: Y2S2_REFETCH=1 python3 tools/build_app.py, then review the baselines.
+import hashlib, json, os
+PIN_DIR = Path(__file__).resolve().parent / 'fetched'
+PIN_INDEX = PIN_DIR / 'index.json'
+_pins = json.loads(PIN_INDEX.read_text()) if PIN_INDEX.exists() else {}
+REFETCH = os.environ.get('Y2S2_REFETCH') == '1'
+
 def fetch(url):
-    if url not in _cache:
+    if url in _cache:
+        return _cache[url]
+    pin = _pins.get(url)
+    if pin and not REFETCH:
+        data = (PIN_DIR / pin['file']).read_bytes()
+        if hashlib.sha256(data).hexdigest() != pin['sha256']:
+            raise SystemExit(f'inline_html: pinned copy of {url} does not match its recorded hash')
+    else:
         req = urllib.request.Request(url, headers={'User-Agent': UA})
         with urllib.request.urlopen(req, timeout=60) as r:
-            _cache[url] = r.read()
-    return _cache[url]
+            data = r.read()
+        name = hashlib.sha1(url.encode()).hexdigest()[:16] + (Path(url.split('?')[0]).suffix if '.' in url.split('?')[0].rsplit('/', 1)[-1] else '.css')
+        PIN_DIR.mkdir(exist_ok=True)
+        (PIN_DIR / name).write_bytes(data)
+        _pins[url] = {'file': name, 'sha256': hashlib.sha256(data).hexdigest()}
+        PIN_INDEX.write_text(json.dumps(_pins, indent=1, sort_keys=True) + '\n')
+    _cache[url] = data
+    return data
 
 def read(ref, base):
     if ref.startswith('http'):
