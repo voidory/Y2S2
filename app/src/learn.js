@@ -44,7 +44,7 @@ const MARK = { had: 1, part: 0.5, miss: 0 };
 const MARK_WORD = { had: 'had it', part: 'partly', miss: 'missed it' };
 
 export function renderLearn(id) {
-  if (!id) { L = null; renderIndex(); return; }
+  if (!id) { L = null; return; }   // #/learn alone is redirected to the lexicon's mechanism filter (main.js)
   if (!L || L.M.id !== id) {
     const row = mechList().find(r => r.M.id === id);
     if (!row) { stage.innerHTML = `<div class="pg"><h1>Mechanism not found</h1><p class="lede">There is no mechanism called ${esc(id)} in the loaded content. <a href="#/learn">All mechanisms</a></p></div>`; read.innerHTML = ''; dock.innerHTML = ''; return; }
@@ -58,27 +58,16 @@ function newRun(row, k) {
 const hidden = i => i >= L.n - L.k;        // this step's arrows are for you to predict
 const arrowsOf = i => (L.M.steps[i].svg.match(/<g class="ar">/g) || []).length;
 
-function renderIndex() {
-  const rows = mechList();
-  if (!rows.length) { stage.innerHTML = '<div class="pg"><h1>Learn</h1><p class="lede">No mechanisms in the loaded content.</p></div>'; read.innerHTML = ''; dock.innerHTML = ''; return; }
-  const byChunk = [];
-  for (const r of rows) { const g = byChunk[byChunk.length - 1]; if (g && g.key === r.key) g.rows.push(r); else byChunk.push({ key: r.key, chunk: r.chunk, rows: [r] }); }
-  stage.innerHTML = `<div class="pg wide"><h1>Learn</h1>
-    <p class="lede">Every curved-arrow mechanism in the app, step by step. The first time through, you watch. After that, you draw the arrows of the last steps yourself before they are shown, and each good run hides one more step.</p>
-    ${byChunk.map(g => `<h2 class="h2"><a href="#/chunk/${esc(g.key)}">${esc(g.chunk.id)}</a> ${esc(g.chunk.name)}</h2><ol class="lrn-l">${g.rows.map(r => {
-      const n = r.M.steps.length, ok = done(r.M.id, n);
-      return `<li><a href="#/learn/${esc(r.M.id)}"><span class="lrn-t">${r.M.title}</span><span class="lrn-n">${plural(n, 'step')}</span><span class="lrn-s${ok ? ' ok' : ''}">${esc(statusOf(r.M.id, n))}</span></a></li>`;
-    }).join('')}</ol>`).join('')}</div>`;
-  read.innerHTML = `<h2>How this works</h2>
-    <p>Watch first: every arrow is shown with the reason for it. Then predict: the arrows of the last step are hidden, you draw them on paper, show them one at a time, read why, and say whether you had it.</p>
+// The index of every mechanism is a filter of the lexicon since 11 Dec (lexicon.js): 85 of the 87 mechanisms hang on
+// a lexicon entry, so the reaction and its arrows are one thing to look up. These are what it shows of learn.
+export const learnStatus = (id, n) => statusOf(id, n);
+export const learnDone = (id, n) => done(id, n);
+// The next mechanism to work on: one started and not finished, else the first not finished (chunk order).
+export const nextMech = () => { const rows = mechList(); return rows.find(r => runsOf(r.M.id).length && !done(r.M.id, r.M.steps.length)) || rows.find(r => !done(r.M.id, r.M.steps.length)) || null; };
+export const LEARN_HOW = `<p>Watch first: every arrow is shown with the reason for it. Then predict: the arrows of the last step are hidden, you draw them on paper, show them one at a time, read why, and say whether you had it.</p>
     <p>A run where you had every hidden step hides one more step next time; a run under half right hides one fewer. When you can draw them all, the drill (start and end drawn, nothing else) is the test.</p>
     <p class="sm">Why this order: for a beginner, studying worked examples beats solving from cold, and taking the steps away one at a time from the end works well (worked-example and fading research, Sweller; Renkl and Atkinson). Once you can do it, the worked version stops helping, so it fades out on its own.</p>
     <p class="sm">Runs with hidden steps are logged as guided attempts on the mechanism's chunk. Watching is not logged.</p>`;
-  document.body.dataset.read = '';
-  const next = rows.find(r => runsOf(r.M.id).length && !done(r.M.id, r.M.steps.length)) || rows.find(r => !done(r.M.id, r.M.steps.length));
-  dock.innerHTML = next ? `<div class="ticket"><p class="sent">Next: ${next.M.title}.</p><a class="start" href="#/learn/${esc(next.M.id)}"><span class="tri"></span>Start</a></div>`
-    : '<div class="ticket"><p class="sent">Every mechanism predicted in full. The drills are the test now.</p><a class="start" href="#/practice">Practice</a></div>';
-}
 
 // A step drawn large: the SVG scaled up, with its arrow groups shown or hidden.
 function bigSvg(svg) {

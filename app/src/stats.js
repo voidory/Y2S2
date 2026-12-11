@@ -1,6 +1,8 @@
-// Stats: the pattern findings (detect.js) with their fixes, and mastery against the run-up to each assessment.
+// Stats: the pattern findings (detect.js) with their fixes, mastery against the run-up to each assessment, the
+// scheduler's calibration, and the log of every attempt (log.js) as the last section.
 
 import { slipInfo } from './slips.js';
+import { logHTML } from './log.js';
 import { CALIBRATION_MIN, PARAMS, calibration, rank } from './model.js';
 import { store } from './store.js';
 import { app, asName, assessments, chunkSchemes, currentModule, detectPrefs, dock, dot, esc, findings, idOf, mastText, modOf, nameOf, nav, noContent, openMenu, pct, read, rich, say, schemeHTML, setDetect, shownM, stage, ui, when, WORD } from './core.js';
@@ -10,11 +12,13 @@ export function renderStats() {
   const code = currentModule().code;
   const F = findings(code), p = detectPrefs();
   ui.statsCode = code;
-  stage.innerHTML = `<div class="sx">${findingsHTML(F, p)}${runupHTML(F, code)}${calibrationHTML()}</div>`;
+  const log = logHTML();   // the log is this page's last section (11 Dec): patterns, run-up, calibration, then every attempt
+  stage.innerHTML = `<div class="sx">${findingsHTML(F, p)}${runupHTML(F, code)}${calibrationHTML()}${log.body}</div>`;
   read.innerHTML = `<h2>How it decides</h2>
     <p>Nothing is looked for until the log holds <b>${p.minTotal}</b> attempts (${F.total} now). After that, each pattern compares two kinds of attempt on one chunk and needs <b>${p.minSide}</b> on each side.</p>
     <ol class="dets">${F.status.map(s => `<li class="${!F.active ? 'off' : s.count ? 'on' : ''}"><b>${esc(s.name)}</b><span class="st">${!F.active ? 'warming up' : s.count ? `${s.count} found` : 'watching'}</span><small>needs ${esc(s.needs)}</small></li>`).join('')}</ol>
-    <p class="hd2">How sure</p><p class="sm">Each pattern is a proxy, chosen by Claude's judgement from general findings on scaffolding, spacing and overconfidence; none is checked against your marks yet. After each mock, the patterns that predicted lost marks stay and the rest are dropped. "Not useful" is recorded for the same check.</p>`;
+    <p class="hd2">How sure</p><p class="sm">Each pattern is a proxy, chosen by Claude's judgement from general findings on scaffolding, spacing and overconfidence; none is checked against your marks yet. After each mock, the patterns that predicted lost marks stay and the rest are dropped. "Not useful" is recorded for the same check.</p>
+    <div class="side-log">${log.side}</div>`;
   const topF = F.flags[0];
   dock.innerHTML = `<div class="ticket"><p class="sent">Look for patterns after <span class="w" data-a="st-min" aria-haspopup="menu">${p.minTotal}</span> attempts, with <span class="w" data-a="st-side" aria-haspopup="menu">${p.minSide}</span> on each side.</p>
     ${topF ? `<button type="button" class="start" data-a="fix" data-key="${esc(topF.key)}"><span class="tri"></span>${esc(topF.fix.label)} · ${topF.chunks.map(idOf).join(', ')}</button>` : `<button type="button" class="start" data-a="start-default"><span class="tri"></span>Start practice</button>`}</div>`;

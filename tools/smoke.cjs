@@ -71,7 +71,12 @@ function seeded(NOW = Date.now()) {
   for (const r of ['practice', 'stats', 'log', 'files', 'lexicon', 'chunk/CM2031/I1']) {
     await visit(p, r); await shot(p, `new-${r.replace(/\//g, '-')}`); await noOverflow(p, r);
     if (r === 'stats') check(await p.$('.warm .meter'), 'stats: no warm-up meter for a new user');
+    if (r === 'log') check(await p.evaluate(() => location.hash === '#/stats' && !!document.getElementById('log')), 'log: #/log does not open the log section of Stats');
   }
+  // pages folded in on 11 Dec: the top line names five organic pages, and #/learn is the lexicon's mechanism filter
+  await visit(p, 'learn');
+  check(await p.evaluate(() => location.hash === '#/lexicon' && document.querySelector('[data-a="lex-mech"]')?.getAttribute('aria-pressed') === 'true'), 'learn: #/learn does not open the lexicon filtered to mechanisms');
+  check((await p.$$eval('.top .nav a', x => x.map(a => a.getAttribute('href')))).join() === '#/practice,#/atlas,#/lectures,#/lexicon,#/stats', 'desktop: organic pages are not practice, atlas, lectures, lexicon, stats');
   await visit(p, 'practice');
   await p.click('.top .course button[data-code="CM2041"]'); await p.waitForTimeout(300);   // the lexicon visit switched to organic
   await p.keyboard.press('s'); await p.waitForTimeout(400);
@@ -297,7 +302,7 @@ function seeded(NOW = Date.now()) {
     if (tag === 'phone') {
       await p.context().route(lec.url, r => r.fulfill({ status: 200, contentType: 'application/pdf', body: pdf }));
       // the other pages: nothing wider than the screen (clipped drawings included), and the bottom bar on screen
-      for (const r of ['lectures', `lectures/${lec.id}`, `lectures/${lec.id}/reel`, 'learn', 'atlas', 'forms', 'resolve', 'lexicon', 'files']) {
+      for (const r of ['lectures', `lectures/${lec.id}`, `lectures/${lec.id}/reel`, 'learn', 'learn/sn2-inversion', 'atlas', 'forms', 'resolve', 'lexicon', 'files']) {
         await visit(p, r); await p.waitForTimeout(/atlas|forms/.test(r) ? 1500 : 300); await noOverflow(p, `phone ${r}`);
         const wide = await p.evaluate(() => [...document.querySelectorAll('.stage .mol, .read .mol, button, .start')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.right > innerWidth + 1; }).length);
         check(!wide, `phone ${r}: ${wide} drawings or buttons run off the right edge`);
@@ -315,7 +320,7 @@ function seeded(NOW = Date.now()) {
       check(await p.isVisible('#tabs') && (await p.$$('#tabs a')).length === 5, 'phone: no tab bar of five');
       check((await p.$$eval('#tabs a', x => x.map(a => a.getAttribute('href')))).join() === '#/practice,#/atlas,#/lectures,#/stats,#/more', 'phone: organic tabs are not practice, atlas, lectures, stats, more');
       check((await p.textContent('#tabs a[aria-current="page"]'))?.startsWith('more'), 'phone: More is not the current tab');
-      check((await p.$$eval('.more-l a', x => x.map(a => a.getAttribute('href')))).join() === '#/learn,#/lexicon,#/log,#/resolve,#/files', 'phone: organic More does not list learn, lexicon, log, resolve, files');
+      check((await p.$$eval('.more-l a', x => x.map(a => a.getAttribute('href')))).join() === '#/lexicon,#/resolve,#/files', 'phone: organic More does not list lexicon, resolve, files');
       check(await p.evaluate(() => { const t = document.getElementById('tabs').getBoundingClientRect(); return Math.abs(t.bottom - innerHeight) < 1; }), 'phone: the tab bar is not at the bottom');
       check(await p.isVisible('.appbar .sm-course'), 'phone: no course switch in the app bar');
       await p.click('.more-l a[href="#/lexicon"]'); await p.waitForTimeout(300);

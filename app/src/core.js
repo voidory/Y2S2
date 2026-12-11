@@ -18,7 +18,7 @@ export const dock = $('dock');
 export const tabs = $('tabs');
 // Loaded content, replaced by loadContent (pages read app.content, never a copy).
 export const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {}, schemes: {}, issues: [] }, lexById: new Map(), mechById: new Map(), allItems: [] };
-export const ui = { page: 'practice', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null, lexOpen: null };
+export const ui = { page: 'practice', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, mech: false, chunk: '' }, lexFocus: null, lexOpen: null };
 // Set by main.js and home.js, so that modules loaded earlier can call them without an import cycle.
 export const hooks = { route: () => {}, homeSpec: () => null };
 // One interval at a time (the session clock); the router stops it.
@@ -80,8 +80,9 @@ function math(s) {
 // A reaction drawn as a mechanism: steps drawn at build time (RDKit structures, curved arrows placed from atom
 // coordinates; tools/mechsvg.py), then the products. The arrows are hand-written data, so each mechanism names its basis.
 // Curved-arrow mechanisms (tools/mechsvg.py): a list, each with its title, steps, end species and basis.
-export function mechHTML(list) {
-  return (list || []).map(M => `<section class="mech"><h3>${M.title} <a class="link mech-learn" href="#/learn/${esc(M.id)}">learn it step by step</a></h3><div class="mech-row">${M.steps.map((st, i) => `<figure class="mech-step">${st.svg}<figcaption><b>${i + 1}</b>${st.label && st.label !== M.steps[i - 1]?.label ? `<i class="mech-lab">${st.label}</i>` : ''} ${st.say}</figcaption></figure>`).join('<span class="mech-to" aria-hidden="true">→</span>')}${M.endSvg?.length ? `<span class="mech-to" aria-hidden="true">→</span><figure class="mech-step mech-end"><span class="mech-mols">${M.endSvg.join('<span class="plus">+</span>')}</span>${M.endSay ? `<figcaption>${M.endSay}</figcaption>` : ''}</figure>` : ''}</div>
+// note(M), if given, adds a short line after the link (the lexicon shows where you are with each mechanism).
+export function mechHTML(list, note) {
+  return (list || []).map(M => `<section class="mech"><h3>${M.title} <a class="link mech-learn" href="#/learn/${esc(M.id)}">learn it step by step</a>${note ? ` <span class="sm">${note(M)}</span>` : ''}</h3><div class="mech-row">${M.steps.map((st, i) => `<figure class="mech-step">${st.svg}<figcaption><b>${i + 1}</b>${st.label && st.label !== M.steps[i - 1]?.label ? `<i class="mech-lab">${st.label}</i>` : ''} ${st.say}</figcaption></figure>`).join('<span class="mech-to" aria-hidden="true">→</span>')}${M.endSvg?.length ? `<span class="mech-to" aria-hidden="true">→</span><figure class="mech-step mech-end"><span class="mech-mols">${M.endSvg.join('<span class="plus">+</span>')}</span>${M.endSay ? `<figcaption>${M.endSay}</figcaption>` : ''}</figure>` : ''}</div>
     <p class="mech-basis">${M.basis}</p></section>`).join('');
 }
 // The lexicon entries of a chunk that have a reaction to draw.
@@ -243,17 +244,20 @@ export const when = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric
 
 // The course is the top switch: each course shows only its own pages (Atlas, lectures, learn and the lexicon are
 // organic; Forms is physical), in that course's order. Practice, stats and log are in both, filtered to the course.
-export const PAGES = ['practice', 'atlas', 'forms', 'lectures', 'learn', 'lexicon', 'stats', 'log'];
+export const PAGES = ['practice', 'atlas', 'forms', 'lectures', 'learn', 'lexicon', 'stats'];  // #/log: Stats (main.js)
 const PAGE_MODULE = { atlas: 'CM2031', forms: 'CM2041', learn: 'CM2031', lexicon: 'CM2031' };
 const lectureModules = () => { const s = new Set((globalThis.__Y2S2_LECTURES__?.lectures || []).map(L => L.module)); return s.size ? s : new Set(['CM2031']); };
 export const pageModule = p => (p === 'lectures' ? (lectureModules().size === 1 ? [...lectureModules()][0] : null) : PAGE_MODULE[p] || null);
 // Which course an open problem belongs to: the held-out policy is the programme's; CM2041's carry its prefix.
 export const issueModule = i => (i.id === 'rule-heldout' ? null : /^cm2041/i.test(i.id) ? 'CM2041' : 'CM2031');
 export const issuesFor = code => (app.content.issues || []).filter(i => { const m = issueModule(i); return !m || m === code; });
+// 11 Dec (user: fewer tabs): one page per thing you come for. Practice; the course's map (Atlas or Forms); lectures;
+// the lexicon, which also indexes the mechanisms to learn (#/learn opens it filtered); stats, which ends with the log
+// of every attempt (#/log opens it there). Learn walkthroughs (#/learn/<id>) stay as sub-pages.
 export function pagesFor(code) {
-  const own = ['atlas', 'forms', 'lectures', 'learn', 'lexicon'].filter(p => (p === 'lectures' ? lectureModules().has(code) : PAGE_MODULE[p] === code));
-  const main = ['practice', ...own, 'stats', 'log'];
-  const tabs = ['practice', ...own.slice(0, 2), 'stats', ...(own.length < 2 ? ['log'] : []), 'more'];
+  const own = ['atlas', 'forms', 'lectures', 'lexicon'].filter(p => (p === 'lectures' ? lectureModules().has(code) : PAGE_MODULE[p] === code));
+  const main = ['practice', ...own, 'stats'];
+  const tabs = ['practice', ...own.slice(0, 2), 'stats', 'more'];
   const more = [...main, 'resolve', 'files'].filter(p => !tabs.includes(p));
   return { main, tabs, more };
 }
@@ -271,7 +275,7 @@ const courseHTML = (code, cls) => `<p class="${cls}" role="tablist" aria-label="
 export function nav() {
   const code = currentModule()?.code;
   const P = pagesFor(code);
-  const cur = { session: 'practice', chunk: 'practice' }[ui.page] || ui.page;
+  const cur = { session: 'practice', chunk: 'practice', learn: 'lexicon' }[ui.page] || ui.page;  // a walkthrough sits under the lexicon
   const tabOf = P.tabs.includes(cur) ? cur : P.more.includes(cur) ? 'more' : 'practice';
   const n = findings(code).flags.length, un = store.unsaved(), ud = store.unsavedDecisions();
   const open = issuesFor(code).filter(i => issueState(i, store.progress.decisions) === 'open').length;

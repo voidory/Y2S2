@@ -6,7 +6,7 @@ import { PAGES, app, closeMenu, currentModule, go, hooks, loadContent, menuOpen,
 import { renderSession, sessionKey, sessionActions } from './session.js';
 import { homeKey, renderHome, homeActions } from './home.js';
 import { renderStats, statsActions } from './stats.js';
-import { renderFiles, renderLog, logActions } from './log.js';
+import { renderFiles, logActions } from './log.js';
 import { renderLexicon, lexiconActions } from './lexicon.js';
 import { renderChunk, chunkActions } from './chunk.js';
 import { renderResolve, resolveActions } from './resolve.js';
@@ -21,11 +21,12 @@ import { renderMore } from './more.js';
 function up() {
   const p = location.hash.replace(/^#\/?/, '').split('/');
   if (ui.page === 'lectures' && p[2]) return `lectures/${p[1]}`;
-  if (['lectures', 'learn'].includes(ui.page) && p[1]) return ui.page;
+  if (ui.page === 'lectures' && p[1]) return 'lectures';
+  if (ui.page === 'learn' && p[1]) return 'learn';   // the lexicon, filtered to mechanisms (route)
   return pagesFor(currentModule()?.code).more.includes(ui.page) ? 'more' : 'practice';
 }
 // The course switch: pages both courses have stay put (now showing the other course); a course's own page goes to practice.
-const BOTH = ['practice', 'stats', 'log', 'resolve', 'files', 'more'];
+const BOTH = ['practice', 'stats', 'resolve', 'files', 'more'];
 const switchCourse = code => { setCourse(code); if (BOTH.includes(ui.page)) route(); else go('practice'); };
 hooks.switchCourse = switchCourse;
 const pageKey = k => pagesFor(currentModule()?.code).main[k - 1];
@@ -55,6 +56,11 @@ const ALIAS = { '': 'practice', lattice: 'practice', chunks: 'practice', practis
 function route() {
   closeMenu(); stopTimer(); leaveLecture(); leaveReel();
   const parts = location.hash.replace(/^#\/?/, '').split('/');
+  // Pages folded into others on 11 Dec keep their links: #/log is the last section of Stats, #/learn (the index)
+  // is the lexicon filtered to entries with a mechanism. The address becomes the page's own.
+  const toLog = parts[0] === 'log';
+  if (toLog) { history.replaceState(null, '', '#/stats'); parts.splice(0, parts.length, 'stats'); }
+  if (parts[0] === 'learn' && !parts[1]) { ui.lex = { topic: '', q: '', differs: false, mech: true, chunk: '' }; ui.lexOpen = null; history.replaceState(null, '', '#/lexicon'); parts.splice(0, parts.length, 'lexicon'); }
   const r = ALIAS[parts[0]] ?? parts[0];
   const known = [...PAGES, 'session', 'chunk', 'lexicon', 'files', 'resolve', 'learn', 'lectures', 'more'];
   ui.page = known.includes(r) ? r : 'practice';
@@ -83,8 +89,9 @@ function route() {
     if (ui.page === 'lectures' && parts[2] === 'at' && parts[3] && hooks.outline) { hooks.outline.pending = decodeURIComponent(parts[3]); history.replaceState(null, '', `#/lectures/${parts[1]}`); route(); return; }
     if (ui.page === 'lectures') { renderLecture(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'learn') { renderLearn(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
-    if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
-    ({ practice: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve, more: renderMore }[ui.page])();
+    if (ui.page === 'stats' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });  // the log's rows weigh names by mastery
+    ({ practice: renderHome, session: renderSession, stats: renderStats, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve, more: renderMore }[ui.page])();
+    if (toLog) document.getElementById('log')?.scrollIntoView({ block: 'start' });
   };
   // Swap the page. Behind the View Transitions API this cross-fades + slides; a missing API or reduced-motion
   // falls straight through to the plain render so navigation is never blocked or queued behind an animation.

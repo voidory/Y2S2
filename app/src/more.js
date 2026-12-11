@@ -5,13 +5,11 @@ import { issueState, store } from './store.js';
 import { WORD, app, currentModule, dock, issuesFor, pagesFor, plural, read, stage } from './core.js';
 
 const ROWS = {
-  log: 'Every attempt, with its error class',
-  lectures: 'Summaries that cite the slides; the short reels',
-  learn: 'Mechanisms, arrow by arrow',
-  lexicon: 'Reagents and what they do',
+  lectures: 'Outlines of each lecture that cite the slides',
+  lexicon: 'Reagents, what they do, and their mechanisms arrow by arrow',
   resolve: 'Open decisions that hold questions out of practice',
   files: 'Save or load progress; content packs',
-  atlas: 'The reactions as a map', forms: 'Conditions and equations', stats: 'Patterns and the run-up',
+  atlas: 'The reactions as a map', forms: 'Conditions and equations', stats: 'Patterns, the run-up and every attempt',
 };
 
 export function renderMore() {
@@ -21,10 +19,8 @@ export function renderMore() {
   const open = issuesFor(code).filter(i => issueState(i, P.decisions) === 'open').length;
   const lecs = (globalThis.__Y2S2_LECTURES__?.lectures || []).filter(L => L.module === code);
   const note = {
-    log: plural(P.attempts.filter(a => String(a.chunk).startsWith(`${code}/`)).length, 'attempt'),
     lectures: lecs.length ? plural(lecs.length, 'lecture') : '',
-    lexicon: plural(app.content.lexicon.length, 'entry').replace('entrys', 'entries'),
-    learn: plural(app.mechById.size, 'mechanism'),
+    lexicon: `${plural(app.content.lexicon.length, 'entry').replace('entrys', 'entries')}, ${plural(app.mechById.size, 'mechanism')}`,
     resolve: open ? `${open} open` : 'nothing open',
     files: store.writeFailed ? 'storage refused: save now' : un + ud ? `${un + ud} not in a file` : P.savedAt ? 'all saved' : '',
   };

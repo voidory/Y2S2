@@ -245,6 +245,8 @@ sub, sup { font-size: .68em; line-height: 0; }
 .lg .sec { text-align: right; }
 .errsum { font-family: var(--display); font-size: var(--t5); font-stretch: 88%; font-weight: 300; line-height: 1.25; margin: var(--sp5) 0 var(--sp3); max-width: 30ch; }
 .errsum b { font-weight: 700; }
+.sx .lg { margin-top: var(--sp6); scroll-margin-top: var(--sp3); }  /* the log as Stats' last section (11 Dec) */
+.sx .lg .errsum { font-size: var(--t4); max-width: none; margin-top: var(--sp3); }
 .errsum button { font-weight: 600; text-decoration: underline; text-decoration-color: var(--hair); text-decoration-thickness: 2px; text-underline-offset: .14em; }
 .errsum button[aria-pressed="true"] { background: var(--ink); color: var(--bone); text-decoration: none; }
 
@@ -669,6 +671,7 @@ details.help[open] summary { margin-bottom: var(--sp2); }
 .lxr > button:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .lxr-n b { font-weight: 600; }
 .lxr-n small { display: block; font-size: 13px; color: var(--grey); margin-top: 2px; }
+.lxr-n small.lxr-m { color: var(--ink); }  /* where you are with its mechanism (the mechanism filter) */
 .lxr-s { overflow-x: auto; }
 .lxr-t, .lxr-p { font-family: var(--mono); font-size: 12px; color: var(--grey); white-space: nowrap; }
 .lxl .lx { border-top: 0; border-bottom: 1px solid var(--hair); }
@@ -3538,7 +3541,7 @@ const dock = $('dock');
 const tabs = $('tabs');
 // Loaded content, replaced by loadContent (pages read app.content, never a copy).
 const app = { bundled: [], content: { modules: [], items: [], lexicon: [], molecules: {}, schemes: {}, issues: [] }, lexById: new Map(), mechById: new Map(), allItems: [] };
-const ui = { page: 'practice', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, chunk: '' }, lexFocus: null, lexOpen: null };
+const ui = { page: 'practice', hover: null, rows: {}, logFilter: null, statsCode: null, lex: { topic: '', q: '', differs: false, mech: false, chunk: '' }, lexFocus: null, lexOpen: null };
 // Set by main.js and home.js, so that modules loaded earlier can call them without an import cycle.
 const hooks = { route: () => {}, homeSpec: () => null };
 // One interval at a time (the session clock); the router stops it.
@@ -3600,8 +3603,9 @@ function math(s) {
 // A reaction drawn as a mechanism: steps drawn at build time (RDKit structures, curved arrows placed from atom
 // coordinates; tools/mechsvg.py), then the products. The arrows are hand-written data, so each mechanism names its basis.
 // Curved-arrow mechanisms (tools/mechsvg.py): a list, each with its title, steps, end species and basis.
-function mechHTML(list) {
-  return (list || []).map(M => `<section class="mech"><h3>${M.title} <a class="link mech-learn" href="#/learn/${esc(M.id)}">learn it step by step</a></h3><div class="mech-row">${M.steps.map((st, i) => `<figure class="mech-step">${st.svg}<figcaption><b>${i + 1}</b>${st.label && st.label !== M.steps[i - 1]?.label ? `<i class="mech-lab">${st.label}</i>` : ''} ${st.say}</figcaption></figure>`).join('<span class="mech-to" aria-hidden="true">→</span>')}${M.endSvg?.length ? `<span class="mech-to" aria-hidden="true">→</span><figure class="mech-step mech-end"><span class="mech-mols">${M.endSvg.join('<span class="plus">+</span>')}</span>${M.endSay ? `<figcaption>${M.endSay}</figcaption>` : ''}</figure>` : ''}</div>
+// note(M), if given, adds a short line after the link (the lexicon shows where you are with each mechanism).
+function mechHTML(list, note) {
+  return (list || []).map(M => `<section class="mech"><h3>${M.title} <a class="link mech-learn" href="#/learn/${esc(M.id)}">learn it step by step</a>${note ? ` <span class="sm">${note(M)}</span>` : ''}</h3><div class="mech-row">${M.steps.map((st, i) => `<figure class="mech-step">${st.svg}<figcaption><b>${i + 1}</b>${st.label && st.label !== M.steps[i - 1]?.label ? `<i class="mech-lab">${st.label}</i>` : ''} ${st.say}</figcaption></figure>`).join('<span class="mech-to" aria-hidden="true">→</span>')}${M.endSvg?.length ? `<span class="mech-to" aria-hidden="true">→</span><figure class="mech-step mech-end"><span class="mech-mols">${M.endSvg.join('<span class="plus">+</span>')}</span>${M.endSay ? `<figcaption>${M.endSay}</figcaption>` : ''}</figure>` : ''}</div>
     <p class="mech-basis">${M.basis}</p></section>`).join('');
 }
 // The lexicon entries of a chunk that have a reaction to draw.
@@ -3763,17 +3767,20 @@ const when = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', mont
 
 // The course is the top switch: each course shows only its own pages (Atlas, lectures, learn and the lexicon are
 // organic; Forms is physical), in that course's order. Practice, stats and log are in both, filtered to the course.
-const PAGES = ['practice', 'atlas', 'forms', 'lectures', 'learn', 'lexicon', 'stats', 'log'];
+const PAGES = ['practice', 'atlas', 'forms', 'lectures', 'learn', 'lexicon', 'stats'];  // #/log: Stats (main.js)
 const PAGE_MODULE = { atlas: 'CM2031', forms: 'CM2041', learn: 'CM2031', lexicon: 'CM2031' };
 const lectureModules = () => { const s = new Set((globalThis.__Y2S2_LECTURES__?.lectures || []).map(L => L.module)); return s.size ? s : new Set(['CM2031']); };
 const pageModule = p => (p === 'lectures' ? (lectureModules().size === 1 ? [...lectureModules()][0] : null) : PAGE_MODULE[p] || null);
 // Which course an open problem belongs to: the held-out policy is the programme's; CM2041's carry its prefix.
 const issueModule = i => (i.id === 'rule-heldout' ? null : /^cm2041/i.test(i.id) ? 'CM2041' : 'CM2031');
 const issuesFor = code => (app.content.issues || []).filter(i => { const m = issueModule(i); return !m || m === code; });
+// 11 Dec (user: fewer tabs): one page per thing you come for. Practice; the course's map (Atlas or Forms); lectures;
+// the lexicon, which also indexes the mechanisms to learn (#/learn opens it filtered); stats, which ends with the log
+// of every attempt (#/log opens it there). Learn walkthroughs (#/learn/<id>) stay as sub-pages.
 function pagesFor(code) {
-  const own = ['atlas', 'forms', 'lectures', 'learn', 'lexicon'].filter(p => (p === 'lectures' ? lectureModules().has(code) : PAGE_MODULE[p] === code));
-  const main = ['practice', ...own, 'stats', 'log'];
-  const tabs = ['practice', ...own.slice(0, 2), 'stats', ...(own.length < 2 ? ['log'] : []), 'more'];
+  const own = ['atlas', 'forms', 'lectures', 'lexicon'].filter(p => (p === 'lectures' ? lectureModules().has(code) : PAGE_MODULE[p] === code));
+  const main = ['practice', ...own, 'stats'];
+  const tabs = ['practice', ...own.slice(0, 2), 'stats', 'more'];
   const more = [...main, 'resolve', 'files'].filter(p => !tabs.includes(p));
   return { main, tabs, more };
 }
@@ -3791,7 +3798,7 @@ const courseHTML = (code, cls) => `<p class="${cls}" role="tablist" aria-label="
 function nav() {
   const code = currentModule()?.code;
   const P = pagesFor(code);
-  const cur = { session: 'practice', chunk: 'practice' }[ui.page] || ui.page;
+  const cur = { session: 'practice', chunk: 'practice', learn: 'lexicon' }[ui.page] || ui.page;  // a walkthrough sits under the lexicon
   const tabOf = P.tabs.includes(cur) ? cur : P.more.includes(cur) ? 'more' : 'practice';
   const n = findings(code).flags.length, un = store.unsaved(), ud = store.unsavedDecisions();
   const open = issuesFor(code).filter(i => issueState(i, store.progress.decisions) === 'open').length;
@@ -4385,10 +4392,102 @@ document.addEventListener('focusin', e => { if (ui.page !== 'practice') return; 
 
 return { renderHome, homeActions, homeKey };
 })();
+__m.log = (() => {
+// Log (every attempt, by day, with error classes and slips; shown on Stats) and Files (progress, errors.csv, content packs).
+
+const { slipInfo, slipState } = __m.slips;
+const { ERRORS, STAGES, itemGens } = __m.model;
+const { download, errorsCSV, readFile, store } = __m.store;
+const { WORD, app, currentModule, dock, esc, fmtTime, hooks, idOf, isTriage, loadContent, nameOf, peek, plural, read, rich, shownM, stage, toast, ui } = __m.core;
+const { resetSession } = __m.session;
+
+// The lexicon entry an attempt was on (organic drills), so its row can show the reaction on hover.
+const entryOf = a => { const it = a.item && app.allItems.find(i => i.id === a.item); const e = (it?.entry && app.lexById.get(it.entry)) || (a.ref && app.lexById.get(a.ref)); return e?.r ? e : null; };
+// Since 11 Dec the log is the last section of Stats (one page for everything read from your attempts); #/log opens it there.
+function logHTML() {
+  // this course's attempts only (the course switch is at the top)
+  const code = currentModule()?.code;
+  const all = store.progress.attempts.filter(a => !code || String(a.chunk).startsWith(`${code}/`)).sort((a, b) => b.t - a.t);
+  const done = all.filter(a => !isTriage(a)), tri = all.filter(isTriage);
+  const shown = ui.logFilter ? done.filter(a => a.err === ui.logFilter) : done;
+  const dayKey = t => new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const days = new Map();
+  const slot = a => { const d = dayKey(a.t); if (!days.has(d)) days.set(d, { d, latest: a.t, rows: [], tri: [] }); return days.get(d); };
+  shown.forEach(a => slot(a).rows.push(a));
+  if (!ui.logFilter) tri.forEach(a => slot(a).tri.push(a));
+  const lost = done.filter(a => a.score < 1).length;
+  const n = e => done.filter(a => a.err === e).length;
+  const slips = Object.values(slipState(store.progress.attempts, itemGens(app.content))).filter(x => slipInfo(x.key)).sort((a, b) => b.open - a.open || b.last - a.last);
+  const src = a => (a.kind === 'atlas' || a.kind === 'map' ? 'atlas' : a.src === 'forms' ? 'forms' : a.kind === 'triage' ? 'triage' : 'practice');
+  const row = a => { const v = ui.rows[idOf(a.chunk)]?.v; return `<li style="--m:${shownM(v).toFixed(3)}">
+    <span class="tm">${new Date(a.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span><a class="cd" href="#/chunk/${esc(a.chunk)}">${esc(idOf(a.chunk))}</a>
+    <span class="nm">${entryOf(a) ? peek(entryOf(a).id, esc(nameOf(a.chunk))) : esc(nameOf(a.chunk))}</span><span class="sc">${Math.round(a.score * (a.marks ?? 1) * 10) / 10} of ${a.marks ?? 1}</span>
+    <span class="er">${a.err ? `<b>${esc(a.err)}</b>` : ''}${a.slip && slipInfo(a.slip) ? ` <small>${rich(slipInfo(a.slip).label)}</small>` : ''}</span><span class="src">${src(a)}${a.stage != null ? ` · ${STAGES[a.stage]}` : ''}</span><span class="sec">${fmtTime(a.secs || 0)}</span></li>`; };
+  const triRow = list => {
+    const right = list.filter(a => a.score >= 1).length, mean = list.reduce((t, a) => t + (a.secs || 0), 0) / list.length;
+    return `<li class="tri"><span class="tm"></span><span class="cd"></span><span class="nm">Naming (triage)</span><span class="sc">${right} of ${list.length}</span><span class="er"></span><span class="src">no mastery</span><span class="sec">${mean.toFixed(1)} s</span></li>`;
+  };
+  const body = `<section class="lg" id="log"><h2 class="sh">Every attempt <span class="ph">${plural(all.length, `${WORD[code] || ''} attempt`.trim())}, newest first</span></h2>${!all.length ? `<p class="errsum">No ${esc(WORD[code] || code || '')} attempts yet. Each attempt you log appears here, newest first.</p>` : `
+    <p class="errsum">${lost} of ${done.length} attempts lost marks: ${ERRORS.map(e => `<button type="button" data-a="l-f" data-e="${e}" aria-pressed="${ui.logFilter === e}"><b>${n(e)}</b> ${e}</button>`).join(', ')}.</p>
+    ${slips.length && !ui.logFilter ? `<h3 class="day">Slips</h3><ol>${slips.map(x => { const info = slipInfo(x.key); return `<li><span class="tm">${x.open ? (x.repeat ? 'again' : 'open') : 'closed'}</span><span class="cd">${[...x.chunks].map(k => esc(idOf(k))).join(' ')}</span><span class="nm" style="white-space:normal">${rich(info.label)}</span><span class="sc">${x.n}×</span><span class="er"></span><span class="src"></span><span class="sec"></span></li>`; }).join('')}</ol>` : ''}
+    ${[...days.values()].sort((a, b) => b.latest - a.latest).map(day => `<h3 class="day">${esc(day.d)}</h3><ol>${day.rows.map(row).join('')}${day.tri.length ? triRow(day.tri) : ''}</ol>`).join('') || `<p class="say">No attempts with ${esc(ui.logFilter)} errors.</p>`}`}</section>`;
+  const side = `<h2>The error log</h2><p>Every ${esc(WORD[code] || '')} attempt from every view: ${code === 'CM2031' ? 'practice, naming, Atlas and learn' : code === 'CM2041' ? 'practice, naming and Forms' : 'practice, naming, Atlas and Forms'}. Click an error class to filter. errors.csv has both courses.</p>
+    <p class="hd2">Rule</p><p>No repeat errors. A class that appears twice in a row on a chunk pulls that chunk forward in the scheduler. A slip opens when a wrong number is put down to it, and closes after two right answers in a row at the independent or timed stage.</p>
+    <p><a class="link" href="#/log">Go to the log</a> · <button type="button" class="link" data-a="errors-csv">Download errors.csv</button></p>`;
+  return { body, side };
+}
+
+/* =========================== Files =========================== */
+
+function renderFiles() {
+  const p = store.progress;
+  stage.innerHTML = `<div class="pg"><h1>Files</h1>
+    <p class="lede">Progress is kept in this browser. Save a progress file to keep a copy or to move to another device. Loading one merges it with what is here, so nothing is overwritten.</p>
+    <h2 class="h2">Progress</h2><div class="acts"><button type="button" class="act-w go" data-a="save">Save progress</button><button type="button" class="act-w" data-a="load-progress">Load progress</button></div>
+    <h2 class="h2">Error log</h2><p>Every attempt that lost marks, from every view, with its error class: one row each.</p><div class="acts"><button type="button" class="act-w" data-a="errors-csv">Download errors.csv</button></div>
+    <h2 class="h2">Content packs</h2><p>Packs you load stay in this browser only, so past-paper items never have to be published with the site.</p>
+    <ol class="tbl">${app.bundled.map(b => `<li><span>${esc(b.name)}</span><span class="n">built in, ${plural(b.items.length, 'item')}</span><span></span></li>`).join('')}
+      ${store.packs.map(b => `<li><span>${esc(b.name)}</span><span class="n">${plural(b.items.length, 'item')}</span><button type="button" class="link" data-a="remove-pack" data-name="${esc(b.name)}">remove</button></li>`).join('')}</ol>
+    <div class="acts"><button type="button" class="act-w" data-a="load-pack">Load content pack</button></div>
+    <h2 class="h2">Start over</h2><p>Deletes every attempt stored in this browser. Save your progress first if you might want it back.</p><div class="acts"><button type="button" class="act-w" data-a="reset">Delete stored progress</button></div></div>`;
+  read.innerHTML = `<h2>Stored here</h2><dl><dt>attempts</dt><dd>${p.attempts.length}</dd><dt>not in a file</dt><dd>${store.unsaved()}</dd><dt>last saved</dt><dd>${p.savedAt ? esc(new Date(p.savedAt).toLocaleString('en-GB')) : 'never'}</dd>
+    <dt>storage</dt><dd>${store.persistent ? 'working' : 'blocked: lasts until this tab closes'}</dd><dt>packs</dt><dd>${app.bundled.length + store.packs.length}</dd></dl>`;
+  dock.innerHTML = `<div class="ticket"><p class="sent">${store.unsaved() > 0 ? `${plural(store.unsaved(), 'attempt')} not yet in a file.` : 'Everything is saved to a file.'}</p><button type="button" class="start ink" data-a="save">Save progress</button></div>`;
+}
+
+const picker = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json', hidden: true });
+document.body.append(picker);
+function pickFile(onFile) {
+  picker.value = '';
+  picker.onchange = async () => { const f = picker.files[0]; if (!f) return; try { await onFile(f, await readFile(f)); } catch (err) { toast(err.message); } };
+  picker.click();
+}
+const logActions = {
+  // refilter the log section in place, so the page keeps its scroll position
+  'l-f': el => { ui.logFilter = ui.logFilter === el.dataset.e ? null : el.dataset.e; const s = document.getElementById('log'); if (s) s.outerHTML = logHTML().body; },
+  'errors-csv': () => {
+    const csv = errorsCSV(store.progress.attempts, nameOf);
+    download(`errors-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv');
+    toast(`Saved ${plural(csv.trim().split('\n').length - 1, 'error row')}.`);
+  },
+  save: () => { store.exportProgress(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); hooks.route(); },
+  'load-progress': () => pickFile((f, obj) => { const n = store.importProgress(obj); toast(`Loaded ${f.name}: ${plural(n, 'new attempt')} merged.`); hooks.route(); }),
+  'load-pack': () => pickFile(async (f, obj) => { store.addPack(obj); await loadContent(); toast(`Loaded ${obj.name || f.name}.`); hooks.route(); }),
+  'remove-pack': async el => { store.removePack(el.dataset.name); await loadContent(); toast(`Removed ${el.dataset.name}.`); hooks.route(); },
+  reset: () => {
+    if (!confirm(`Delete all ${store.progress.attempts.length} stored attempts from this browser?`)) return;
+    store.clearProgress(); resetSession(); toast('Stored progress deleted.'); hooks.route();
+  },
+};
+
+return { logHTML, renderFiles, logActions };
+})();
 __m.stats = (() => {
-// Stats: the pattern findings (detect.js) with their fixes, and mastery against the run-up to each assessment.
+// Stats: the pattern findings (detect.js) with their fixes, mastery against the run-up to each assessment, the
+// scheduler's calibration, and the log of every attempt (log.js) as the last section.
 
 const { slipInfo } = __m.slips;
+const { logHTML } = __m.log;
 const { CALIBRATION_MIN, PARAMS, calibration, rank } = __m.model;
 const { store } = __m.store;
 const { app, asName, assessments, chunkSchemes, currentModule, detectPrefs, dock, dot, esc, findings, idOf, mastText, modOf, nameOf, nav, noContent, openMenu, pct, read, rich, say, schemeHTML, setDetect, shownM, stage, ui, when, WORD } = __m.core;
@@ -4398,11 +4497,13 @@ function renderStats() {
   const code = currentModule().code;
   const F = findings(code), p = detectPrefs();
   ui.statsCode = code;
-  stage.innerHTML = `<div class="sx">${findingsHTML(F, p)}${runupHTML(F, code)}${calibrationHTML()}</div>`;
+  const log = logHTML();   // the log is this page's last section (11 Dec): patterns, run-up, calibration, then every attempt
+  stage.innerHTML = `<div class="sx">${findingsHTML(F, p)}${runupHTML(F, code)}${calibrationHTML()}${log.body}</div>`;
   read.innerHTML = `<h2>How it decides</h2>
     <p>Nothing is looked for until the log holds <b>${p.minTotal}</b> attempts (${F.total} now). After that, each pattern compares two kinds of attempt on one chunk and needs <b>${p.minSide}</b> on each side.</p>
     <ol class="dets">${F.status.map(s => `<li class="${!F.active ? 'off' : s.count ? 'on' : ''}"><b>${esc(s.name)}</b><span class="st">${!F.active ? 'warming up' : s.count ? `${s.count} found` : 'watching'}</span><small>needs ${esc(s.needs)}</small></li>`).join('')}</ol>
-    <p class="hd2">How sure</p><p class="sm">Each pattern is a proxy, chosen by Claude's judgement from general findings on scaffolding, spacing and overconfidence; none is checked against your marks yet. After each mock, the patterns that predicted lost marks stay and the rest are dropped. "Not useful" is recorded for the same check.</p>`;
+    <p class="hd2">How sure</p><p class="sm">Each pattern is a proxy, chosen by Claude's judgement from general findings on scaffolding, spacing and overconfidence; none is checked against your marks yet. After each mock, the patterns that predicted lost marks stay and the rest are dropped. "Not useful" is recorded for the same check.</p>
+    <div class="side-log">${log.side}</div>`;
   const topF = F.flags[0];
   dock.innerHTML = `<div class="ticket"><p class="sent">Look for patterns after <span class="w" data-a="st-min" aria-haspopup="menu">${p.minTotal}</span> attempts, with <span class="w" data-a="st-side" aria-haspopup="menu">${p.minSide}</span> on each side.</p>
     ${topF ? `<button type="button" class="start" data-a="fix" data-key="${esc(topF.key)}"><span class="tri"></span>${esc(topF.fix.label)} · ${topF.chunks.map(idOf).join(', ')}</button>` : `<button type="button" class="start" data-a="start-default"><span class="tri"></span>Start practice</button>`}</div>`;
@@ -4482,98 +4583,183 @@ function pairHTML(keys) {
 
 return { renderStats, statsActions };
 })();
-__m.log = (() => {
-// Log (every attempt, by day, with error classes and slips) and Files (progress, errors.csv, content packs).
+__m.learn = (() => {
+// Learn: step through a mechanism, then predict its steps yourself, more of them each time (backward fading).
+// A run starts as a worked example (every arrow and its reason shown). Each run after that hides the arrows of the
+// last k steps: you draw them on paper, show them one by one, read why, and mark yourself. A run where every hidden
+// step was right hides one more step next time; a run under half right hides one fewer. Runs with hidden steps are
+// logged as guided attempts (kind "learn", ref = the mechanism), so the scheduler and the log see them.
 
-const { slipInfo, slipState } = __m.slips;
-const { ERRORS, STAGES, itemGens } = __m.model;
-const { download, errorsCSV, readFile, store } = __m.store;
-const { WORD, app, currentModule, dock, esc, fmtTime, hooks, idOf, isTriage, loadContent, nameOf, peek, plural, read, rich, shownM, stage, toast, ui } = __m.core;
-const { resetSession } = __m.session;
+const { store } = __m.store;
+const { KC, app, chunkOf, dock, esc, nav, plural, read, stage, ui, uid } = __m.core;
 
-// The lexicon entry an attempt was on (organic drills), so its row can show the reaction on hover.
-const entryOf = a => { const it = a.item && app.allItems.find(i => i.id === a.item); const e = (it?.entry && app.lexById.get(it.entry)) || (a.ref && app.lexById.get(a.ref)); return e?.r ? e : null; };
-function renderLog() {
-  // this course's attempts only (the course switch is at the top)
-  const code = currentModule()?.code;
-  const all = store.progress.attempts.filter(a => !code || String(a.chunk).startsWith(`${code}/`)).sort((a, b) => b.t - a.t);
-  const done = all.filter(a => !isTriage(a)), tri = all.filter(isTriage);
-  const shown = ui.logFilter ? done.filter(a => a.err === ui.logFilter) : done;
-  const dayKey = t => new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  const days = new Map();
-  const slot = a => { const d = dayKey(a.t); if (!days.has(d)) days.set(d, { d, latest: a.t, rows: [], tri: [] }); return days.get(d); };
-  shown.forEach(a => slot(a).rows.push(a));
-  if (!ui.logFilter) tri.forEach(a => slot(a).tri.push(a));
-  const lost = done.filter(a => a.score < 1).length;
-  const n = e => done.filter(a => a.err === e).length;
-  const slips = Object.values(slipState(store.progress.attempts, itemGens(app.content))).filter(x => slipInfo(x.key)).sort((a, b) => b.open - a.open || b.last - a.last);
-  const src = a => (a.kind === 'atlas' || a.kind === 'map' ? 'atlas' : a.src === 'forms' ? 'forms' : a.kind === 'triage' ? 'triage' : 'practice');
-  const row = a => { const v = ui.rows[idOf(a.chunk)]?.v; return `<li style="--m:${shownM(v).toFixed(3)}">
-    <span class="tm">${new Date(a.t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span><a class="cd" href="#/chunk/${esc(a.chunk)}">${esc(idOf(a.chunk))}</a>
-    <span class="nm">${entryOf(a) ? peek(entryOf(a).id, esc(nameOf(a.chunk))) : esc(nameOf(a.chunk))}</span><span class="sc">${Math.round(a.score * (a.marks ?? 1) * 10) / 10} of ${a.marks ?? 1}</span>
-    <span class="er">${a.err ? `<b>${esc(a.err)}</b>` : ''}${a.slip && slipInfo(a.slip) ? ` <small>${rich(slipInfo(a.slip).label)}</small>` : ''}</span><span class="src">${src(a)}${a.stage != null ? ` · ${STAGES[a.stage]}` : ''}</span><span class="sec">${fmtTime(a.secs || 0)}</span></li>`; };
-  const triRow = list => {
-    const right = list.filter(a => a.score >= 1).length, mean = list.reduce((t, a) => t + (a.secs || 0), 0) / list.length;
-    return `<li class="tri"><span class="tm"></span><span class="cd"></span><span class="nm">Naming (triage)</span><span class="sc">${right} of ${list.length}</span><span class="er"></span><span class="src">no mastery</span><span class="sec">${mean.toFixed(1)} s</span></li>`;
-  };
-  stage.innerHTML = `<div class="lg">${!all.length ? `<p class="errsum">No ${esc(WORD[code] || code || '')} attempts yet. Each attempt you log appears here, newest first.</p>` : `
-    <p class="errsum">${lost} of ${done.length} attempts lost marks: ${ERRORS.map(e => `<button type="button" data-a="l-f" data-e="${e}" aria-pressed="${ui.logFilter === e}"><b>${n(e)}</b> ${e}</button>`).join(', ')}.</p>
-    ${slips.length && !ui.logFilter ? `<h3 class="day">Slips</h3><ol>${slips.map(x => { const info = slipInfo(x.key); return `<li><span class="tm">${x.open ? (x.repeat ? 'again' : 'open') : 'closed'}</span><span class="cd">${[...x.chunks].map(k => esc(idOf(k))).join(' ')}</span><span class="nm" style="white-space:normal">${rich(info.label)}</span><span class="sc">${x.n}×</span><span class="er"></span><span class="src"></span><span class="sec"></span></li>`; }).join('')}</ol>` : ''}
-    ${[...days.values()].sort((a, b) => b.latest - a.latest).map(day => `<h3 class="day">${esc(day.d)}</h3><ol>${day.rows.map(row).join('')}${day.tri.length ? triRow(day.tri) : ''}</ol>`).join('') || `<p class="say">No attempts with ${esc(ui.logFilter)} errors.</p>`}`}</div>`;
-  read.innerHTML = `<h2>The error log</h2><p>Every ${esc(WORD[code] || '')} attempt from every view: ${code === 'CM2031' ? 'practice, naming, Atlas and learn' : code === 'CM2041' ? 'practice, naming and Forms' : 'practice, naming, Atlas and Forms'}. Click an error class to filter. errors.csv has both courses.</p>
-    <p class="hd2">Rule</p><p>No repeat errors. A class that appears twice in a row on a chunk pulls that chunk forward in the scheduler. A slip opens when a wrong number is put down to it, and closes after two right answers in a row at the independent or timed stage.</p>
-    <p><button type="button" class="link" data-a="errors-csv">Download errors.csv</button></p><p class="sm">Patterns read from this log are on <a class="link" href="#/stats">Stats</a>.</p>`;
-  const un = store.unsaved();
-  dock.innerHTML = `<div class="ticket"><p class="sent">${plural(all.length, `${WORD[code] || ''} attempt`.trim())}${un > 0 ? `, ${un} not yet in a file` : ', all saved to a file'}.</p><button type="button" class="start ink" data-a="save">Save progress</button></div>`;
+// Every mechanism with the chunk it belongs to, in chunk order (CM2031 index order), and its drill if it has one.
+function mechList() {
+  const out = [], seen = new Set();
+  for (const mod of app.content.modules) for (const ch of mod.chunks) {
+    const key = `${mod.code}/${ch.id}`;
+    const Ms = [...app.content.lexicon.filter(e => e.chunk === key).flatMap(e => e.mech || []), ...(ch.mechs || [])];
+    for (const M of Ms) {
+      if (seen.has(M.id)) continue;
+      seen.add(M.id);
+      out.push({ M, key, chunk: ch, drill: app.allItems.find(i => i.id === `mx-${M.id}`) });
+    }
+  }
+  return out;
+}
+const runsOf = id => store.progress.attempts.filter(a => a.kind === 'learn' && a.ref === id).sort((a, b) => a.t - b.t);
+const watchedSet = () => new Set(store.prefs.learnWatched || []);
+// How many trailing steps the next run hides.
+function fadeOf(id, n) {
+  const runs = runsOf(id), last = runs[runs.length - 1];
+  if (!last) return watchedSet().has(id) ? 1 : 0;
+  const k = last.fade || 1;
+  return Math.max(1, Math.min(n, last.score >= 1 ? k + 1 : last.score < 0.5 ? k - 1 : k));
+}
+function statusOf(id, n) {
+  const runs = runsOf(id), last = runs[runs.length - 1];
+  if (!last) return watchedSet().has(id) ? 'watched' : 'not started';
+  if ((last.fade || 1) >= n && last.score >= 1) return `all ${plural(n, 'step')} predicted`;
+  return `predicting ${last.fade || 1} of ${n}, last run ${Math.round(last.score * 100)}%`;
+}
+const done = (id, n) => { const r = runsOf(id), l = r[r.length - 1]; return !!l && (l.fade || 1) >= n && l.score >= 1; };
+
+// L: the walkthrough in progress (null on the index).
+let L = null;
+const MARK = { had: 1, part: 0.5, miss: 0 };
+const MARK_WORD = { had: 'had it', part: 'partly', miss: 'missed it' };
+
+function renderLearn(id) {
+  if (!id) { L = null; return; }   // #/learn alone is redirected to the lexicon's mechanism filter (main.js)
+  if (!L || L.M.id !== id) {
+    const row = mechList().find(r => r.M.id === id);
+    if (!row) { stage.innerHTML = `<div class="pg"><h1>Mechanism not found</h1><p class="lede">There is no mechanism called ${esc(id)} in the loaded content. <a href="#/learn">All mechanisms</a></p></div>`; read.innerHTML = ''; dock.innerHTML = ''; return; }
+    L = newRun(row, fadeOf(id, row.M.steps.length));
+  }
+  paint();
+}
+function newRun(row, k) {
+  return { ...row, n: row.M.steps.length, k, i: 0, shown: 0, why: false, hint: false, marks: [], start: Date.now(), end: false };
+}
+const hidden = i => i >= L.n - L.k;        // this step's arrows are for you to predict
+const arrowsOf = i => (L.M.steps[i].svg.match(/<g class="ar">/g) || []).length;
+
+// The index of every mechanism is a filter of the lexicon since 11 Dec (lexicon.js): 85 of the 87 mechanisms hang on
+// a lexicon entry, so the reaction and its arrows are one thing to look up. These are what it shows of learn.
+const learnStatus = (id, n) => statusOf(id, n);
+const learnDone = (id, n) => done(id, n);
+// The next mechanism to work on: one started and not finished, else the first not finished (chunk order).
+const nextMech = () => { const rows = mechList(); return rows.find(r => runsOf(r.M.id).length && !done(r.M.id, r.M.steps.length)) || rows.find(r => !done(r.M.id, r.M.steps.length)) || null; };
+const LEARN_HOW = `<p>Watch first: every arrow is shown with the reason for it. Then predict: the arrows of the last step are hidden, you draw them on paper, show them one at a time, read why, and say whether you had it.</p>
+    <p>A run where you had every hidden step hides one more step next time; a run under half right hides one fewer. When you can draw them all, the drill (start and end drawn, nothing else) is the test.</p>
+    <p class="sm">Why this order: for a beginner, studying worked examples beats solving from cold, and taking the steps away one at a time from the end works well (worked-example and fading research, Sweller; Renkl and Atkinson). Once you can do it, the worked version stops helping, so it fades out on its own.</p>
+    <p class="sm">Runs with hidden steps are logged as guided attempts on the mechanism's chunk. Watching is not logged.</p>`;
+
+// A step drawn large: the SVG scaled up, with its arrow groups shown or hidden.
+function bigSvg(svg) {
+  return svg.replace(/<svg class="mol"([^>]*?) width="([\d.]+)" height="([\d.]+)"/, (m, pre, w, h) => `<svg class="mol"${pre} style="width:${(w * 1.55).toFixed(0)}px" data-h="${h}"`);
+}
+function thumbs() {
+  return `<ol class="lrn-strip" aria-label="Steps">${L.M.steps.map((s, j) => {
+    const past = j < L.i || L.end, cur = j === L.i && !L.end;
+    const m = L.marks[j];
+    return `<li class="${cur ? 'cur' : past ? 'past' : 'fut'}"><button type="button" data-a="lw-go" data-i="${j}"${past || cur ? '' : ' disabled'} aria-label="Step ${j + 1}">${past || cur ? s.svg : '<span class="q">?</span>'}<b>${j + 1}</b>${m ? `<i class="mk ${m}">${MARK_WORD[m]}</i>` : hidden(j) ? '<i class="mk">yours</i>' : ''}</button></li>`;
+  }).join('')}<li class="${L.end ? 'cur' : 'fut'}"><span class="endt">${L.end ? L.M.endSvg.join('') : '<span class="q">end</span>'}</span></li></ol>`;
 }
 
-/* =========================== Files =========================== */
-
-function renderFiles() {
-  const p = store.progress;
-  stage.innerHTML = `<div class="pg"><h1>Files</h1>
-    <p class="lede">Progress is kept in this browser. Save a progress file to keep a copy or to move to another device. Loading one merges it with what is here, so nothing is overwritten.</p>
-    <h2 class="h2">Progress</h2><div class="acts"><button type="button" class="act-w go" data-a="save">Save progress</button><button type="button" class="act-w" data-a="load-progress">Load progress</button></div>
-    <h2 class="h2">Error log</h2><p>Every attempt that lost marks, from every view, with its error class: one row each.</p><div class="acts"><button type="button" class="act-w" data-a="errors-csv">Download errors.csv</button></div>
-    <h2 class="h2">Content packs</h2><p>Packs you load stay in this browser only, so past-paper items never have to be published with the site.</p>
-    <ol class="tbl">${app.bundled.map(b => `<li><span>${esc(b.name)}</span><span class="n">built in, ${plural(b.items.length, 'item')}</span><span></span></li>`).join('')}
-      ${store.packs.map(b => `<li><span>${esc(b.name)}</span><span class="n">${plural(b.items.length, 'item')}</span><button type="button" class="link" data-a="remove-pack" data-name="${esc(b.name)}">remove</button></li>`).join('')}</ol>
-    <div class="acts"><button type="button" class="act-w" data-a="load-pack">Load content pack</button></div>
-    <h2 class="h2">Start over</h2><p>Deletes every attempt stored in this browser. Save your progress first if you might want it back.</p><div class="acts"><button type="button" class="act-w" data-a="reset">Delete stored progress</button></div></div>`;
-  read.innerHTML = `<h2>Stored here</h2><dl><dt>attempts</dt><dd>${p.attempts.length}</dd><dt>not in a file</dt><dd>${store.unsaved()}</dd><dt>last saved</dt><dd>${p.savedAt ? esc(new Date(p.savedAt).toLocaleString('en-GB')) : 'never'}</dd>
-    <dt>storage</dt><dd>${store.persistent ? 'working' : 'blocked: lasts until this tab closes'}</dd><dt>packs</dt><dd>${app.bundled.length + store.packs.length}</dd></dl>`;
-  dock.innerHTML = `<div class="ticket"><p class="sent">${store.unsaved() > 0 ? `${plural(store.unsaved(), 'attempt')} not yet in a file.` : 'Everything is saved to a file.'}</p><button type="button" class="start ink" data-a="save">Save progress</button></div>`;
+function paint() {
+  const { M, n, k } = L;
+  const head = `<div class="lrn-head"><a class="code" href="#/chunk/${esc(L.key)}">${esc(L.chunk.id)}</a><h1>${M.title}</h1>
+    <p class="fa">${plural(n, 'step')} · ${k ? `you predict ${k === n ? 'every step' : `the last ${plural(k, 'step')}`}` : 'watch: every arrow shown'} · <a href="#/learn">all mechanisms</a></p></div>`;
+  if (L.end) return paintEnd(head);
+  const st = M.steps[L.i], hid = hidden(L.i), A = arrowsOf(L.i);
+  const all = !hid || L.shown >= A;
+  const why = !hid || L.why;
+  const lab = st.label ? `<i class="mech-lab">${st.label}</i> ` : '';
+  const prompt = hid && !all ? `<p class="lrn-do">Draw ${A > 1 ? `the ${A} arrows` : 'the arrow'} on paper: which electron pair moves, and where to? Then say why, out loud or in a line. ${L.shown ? `${L.shown} of ${A} shown.` : ''}</p>${st.label && !L.hint ? '<p><button type="button" class="link" data-a="lw-hint">hint: name the step</button></p>' : L.hint ? `<p class="sm">The step: ${lab}</p>` : ''}`
+    : hid && !why ? '<p class="lrn-do">Before reading the reason: say why this step happens here, in your own words.</p>' : '';
+  stage.innerHTML = `<div class="pg wide lrn">${head}${thumbs()}
+    <figure class="lrn-fig"><b class="lrn-k">${L.i + 1}</b>${bigSvg(st.svg)}</figure>
+    ${prompt}${why ? `<p class="lrn-why">${all ? lab : ''}${st.say}</p>` : ''}
+    ${hid && all && why && !L.marks[L.i] ? `<p class="lrn-mark" role="group" aria-label="How did your arrows compare?">Your arrows: <button type="button" data-a="lw-mark" data-m="had">had it ${KC('1')}</button><button type="button" data-a="lw-mark" data-m="part">partly ${KC('2')}</button><button type="button" data-a="lw-mark" data-m="miss">missed it ${KC('3')}</button></p>` : ''}</div>`;
+  // Arrows: shown up to L.shown on a hidden step, all on a worked one.
+  stage.querySelectorAll('.lrn-fig .ar').forEach((g, j) => g.classList.toggle('off', hid && j >= L.shown));
+  stage.querySelectorAll('.lrn-strip li.cur .ar').forEach((g, j) => g.classList.toggle('off', hid && (j >= L.shown)));
+  read.innerHTML = `<h2>Source</h2><p class="sm">${M.basis}</p>${M.note ? `<p class="sm">${M.note}</p>` : ''}
+    <p class="hd2">Keys</p><p class="sm">${KC('Space')} next · ${KC('←')} ${KC('→')} steps · ${KC('1')} ${KC('2')} ${KC('3')} mark a hidden step</p>
+    <p class="hd2">Fade</p><p class="sm">Change how many steps you predict this run: <button type="button" class="link" data-a="lw-fade" data-d="-1"${k <= 0 ? ' disabled' : ''}>fewer</button> · <button type="button" class="link" data-a="lw-fade" data-d="1"${k >= n ? ' disabled' : ''}>more</button>. It restarts the run.</p>`;
+  document.body.dataset.read = '';
+  const act = hid && !all ? [`Show ${A > 1 ? `arrow ${L.shown + 1} of ${A}` : 'the arrow'}`, 'lw-arrow']
+    : hid && !why ? ['Show why', 'lw-why']
+      : hid && !L.marks[L.i] ? null
+        : [L.i + 1 < n ? 'Next step' : 'The end', 'lw-next'];
+  dock.innerHTML = `<div class="ticket"><p class="sent">${hid ? (all ? (why ? (L.marks[L.i] ? 'Marked.' : 'Did your arrows match?') : 'Say why first.') : 'Your turn: draw it, then show.') : 'Watch this step and its reason.'}</p>
+    ${L.i > 0 ? '<button type="button" class="quiet" data-a="lw-back">back</button>' : ''}${act ? `<button type="button" class="start" data-a="${act[1]}">${act[0]} ${KC('Space')}</button>` : ''}</div>`;
 }
 
-const picker = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json', hidden: true });
-document.body.append(picker);
-function pickFile(onFile) {
-  picker.value = '';
-  picker.onchange = async () => { const f = picker.files[0]; if (!f) return; try { await onFile(f, await readFile(f)); } catch (err) { toast(err.message); } };
-  picker.click();
+function paintEnd(head) {
+  const { M, k } = L;
+  const marked = L.marks.filter(Boolean);
+  const sc = marked.length ? marked.reduce((s, m) => s + MARK[m], 0) / marked.length : null;
+  const nextK = sc == null ? Math.min(L.n, 1) : Math.max(1, Math.min(L.n, sc >= 1 ? k + 1 : sc < 0.5 ? k - 1 : k));
+  stage.innerHTML = `<div class="pg wide lrn">${head}${thumbs()}
+    <figure class="lrn-fig lrn-endf"><span class="mech-mols">${M.endSvg.join('<span class="plus">+</span>')}</span></figure>
+    ${M.endSay ? `<p class="lrn-why">${M.endSay}</p>` : ''}
+    <p class="lrn-sum">${sc == null ? 'Watched. Next time the last step is yours to predict.'
+      : `You predicted ${plural(marked.length, 'step')}: ${Math.round(sc * 100)}%. ${nextK > k ? `Next run hides ${plural(nextK, 'step')}.` : nextK < k ? `Next run hides ${plural(nextK, 'step')}, one fewer.` : `Next run hides the same ${plural(nextK, 'step')}.`}`}
+      ${sc != null && k >= L.n && sc >= 1 ? ' You drew every arrow: try the drill, with only the start and end drawn.' : ''}</p></div>`;
+  read.innerHTML = `<h2>Source</h2><p class="sm">${M.basis}</p>`;
+  dock.innerHTML = `<div class="ticket"><p class="sent">${sc == null ? 'That was the worked version.' : 'Logged as a guided attempt.'}</p><a class="quiet" href="#/learn">all mechanisms</a>
+    ${L.drill ? `<button type="button" class="quiet" data-a="practice-item" data-key="${esc(L.key)}" data-item="${esc(L.drill.id)}">drill it</button>` : ''}<button type="button" class="start" data-a="lw-again">Again ${KC('Space')}</button></div>`;
 }
-const logActions = {
-  'l-f': el => { ui.logFilter = ui.logFilter === el.dataset.e ? null : el.dataset.e; renderLog(); },
-  'errors-csv': () => {
-    const csv = errorsCSV(store.progress.attempts, nameOf);
-    download(`errors-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv');
-    toast(`Saved ${plural(csv.trim().split('\n').length - 1, 'error row')}.`);
-  },
-  save: () => { store.exportProgress(); toast(`Saved ${plural(store.progress.attempts.length, 'attempt')} to a file.`); hooks.route(); },
-  'load-progress': () => pickFile((f, obj) => { const n = store.importProgress(obj); toast(`Loaded ${f.name}: ${plural(n, 'new attempt')} merged.`); hooks.route(); }),
-  'load-pack': () => pickFile(async (f, obj) => { store.addPack(obj); await loadContent(); toast(`Loaded ${obj.name || f.name}.`); hooks.route(); }),
-  'remove-pack': async el => { store.removePack(el.dataset.name); await loadContent(); toast(`Removed ${el.dataset.name}.`); hooks.route(); },
-  reset: () => {
-    if (!confirm(`Delete all ${store.progress.attempts.length} stored attempts from this browser?`)) return;
-    store.clearProgress(); resetSession(); toast('Stored progress deleted.'); hooks.route();
-  },
+
+function finish() {
+  L.end = true;
+  const marked = L.marks.filter(Boolean);
+  if (L.k > 0 && marked.length) {
+    const sc = marked.reduce((s, m) => s + MARK[m], 0) / marked.length;
+    store.addAttempt({ id: uid(), t: Date.now(), kind: 'learn', src: 'learn', ref: L.M.id, chunk: L.key, item: L.drill?.id || null, stage: 1,
+      score: Math.round(sc * 1000) / 1000, marks: marked.length, fade: L.k, steps: L.marks.map(m => m || null), secs: Math.round((Date.now() - L.start) / 1000), err: null });
+    nav();
+  } else if (L.k === 0) {
+    store.setPref('learnWatched', [...watchedSet().add(L.M.id)]);
+  }
+  paint();
+}
+
+const primary = () => stage.querySelector('.lrn') && dock.querySelector('.start');
+const learnActions = {
+  'lw-arrow': () => { L.shown++; paint(); },
+  'lw-why': () => { L.why = true; paint(); },
+  'lw-hint': () => { L.hint = true; paint(); },
+  'lw-mark': el => { L.marks[L.i] = el.dataset.m; paint(); },
+  'lw-next': () => { if (L.i + 1 < L.n) { L.i++; L.shown = 0; L.why = false; L.hint = false; paint(); } else finish(); },
+  'lw-back': () => { if (L.i > 0) { L.i--; L.shown = arrowsOf(L.i); L.why = true; paint(); } },
+  'lw-go': el => { const j = +el.dataset.i; if (j <= L.i || L.end) { L.end = false; L.i = j; L.shown = arrowsOf(j); L.why = true; paint(); } },
+  'lw-again': () => { L = newRun(L, fadeOf(L.M.id, L.n)); paint(); },
+  'lw-fade': el => { L = newRun(L, Math.max(0, Math.min(L.n, L.k + +el.dataset.d))); paint(); },
 };
+function learnKey(e, typing) {
+  if (typing || !L) return false;
+  const hid = !L.end && hidden(L.i);
+  if (e.key === ' ' || e.key === 'Enter') { const b = primary(); if (b) { e.preventDefault(); b.click(); } return true; }
+  // In a walkthrough 1–3 are the marks (never page keys), even when there is nothing to mark.
+  if (['1', '2', '3'].includes(e.key)) { if (hid && stage.querySelector('.lrn-mark')) learnActions['lw-mark']({ dataset: { m: ['had', 'part', 'miss'][+e.key - 1] } }); return true; }
+  if (e.key === 'ArrowLeft') { learnActions['lw-back'](); return true; }
+  if (e.key === 'ArrowRight') { const b = dock.querySelector('[data-a="lw-next"]'); if (b) b.click(); return true; }
+  return false;
+}
+// The index has no walkthrough, so its keys fall through to the global ones.
+const inWalk = () => !!L && ui.page === 'learn' && /^#\/learn\/./.test(location.hash);
 
-return { renderLog, renderFiles, logActions };
+return { mechList, fadeOf, renderLearn, learnStatus, learnDone, nextMech, LEARN_HOW, learnActions, learnKey, inWalk };
 })();
 __m.lexicon = (() => {
-// Lexicon: the CM2031 reagent lookup, filtered by topic, chunk, search and course-vs-textbook.
+// Lexicon: the CM2031 reagent lookup, filtered by topic, chunk, search, course-vs-textbook and (since 11 Dec, when it
+// took over the learn index) mechanisms to learn: each row says where you are with its mechanism, and the filter's
+// dock starts the next one. #/learn opens the lexicon with that filter on (main.js).
 
+const { learnDone, learnStatus, LEARN_HOW, mechList, nextMech } = __m.learn;
 const { $, app, beyondHTML, checkHTML, chunkOf, differsHTML, dock, esc, go, mechHTML, nameOf, neqBadge, plural, read, schemeHTML, stage, taughtHTML, ui } = __m.core;
 
 const entries = n => `${n} ${n === 1 ? 'entry' : 'entries'}`;
@@ -4586,8 +4772,13 @@ function renderLexicon() {
     <label class="search"><span class="vh">Search the lexicon</span><input id="lex-q" type="search" placeholder="NaBH4, Michael, epoxide" value="${esc(f.q)}" autocomplete="off" spellcheck="false"></label>
     <p class="hd2">Topic</p><p class="picks"><button type="button" data-a="lex-topic" data-topic="" aria-pressed="${!f.topic}">all</button>${topics.map(t => `<button type="button" data-a="lex-topic" data-topic="${esc(t)}" aria-pressed="${f.topic === t}">${esc(t.replace('-', '–'))}</button>`).join('')}</p>
     <p class="picks"><button type="button" data-a="lex-differs" aria-pressed="${f.differs}">≠ only where course and textbook differ (${L.filter(e => e.differs).length})</button></p>
-    ${f.chunk ? `<p class="sm">Chunk: ${esc(nameOf(f.chunk))}. <button type="button" class="link" data-a="lex-chunk" data-key="">Show every chunk</button></p>` : ''}`;
-  dock.innerHTML = '<div class="ticket"><p class="sent">Lookup, not study: each entry links to its drills.</p><button type="button" class="start ink" data-a="start-default"><span class="tri"></span>Start practice</button></div>';
+    <p class="picks"><button type="button" data-a="lex-mech" aria-pressed="${f.mech}">only entries with a mechanism to learn (${app.mechById.size} mechanisms)</button></p>
+    ${f.chunk ? `<p class="sm">Chunk: ${esc(nameOf(f.chunk))}. <button type="button" class="link" data-a="lex-chunk" data-key="">Show every chunk</button></p>` : ''}
+    ${f.mech ? `<p class="hd2">Learning a mechanism</p>${LEARN_HOW}` : ''}`;
+  const next = f.mech && nextMech();
+  dock.innerHTML = next ? `<div class="ticket"><p class="sent">Next: ${next.M.title}.</p><a class="start" href="#/learn/${esc(next.M.id)}"><span class="tri"></span>Learn it</a></div>`
+    : f.mech ? '<div class="ticket"><p class="sent">Every mechanism predicted in full. The drills are the test now.</p><a class="start" href="#/practice">Practice</a></div>'
+    : '<div class="ticket"><p class="sent">Lookup, not study: each entry links to its drills and its mechanism.</p><button type="button" class="start ink" data-a="start-default"><span class="tri"></span>Start practice</button></div>';
   paintLexList();
   if (ui.lexFocus) {
     ui.lexOpen = ui.lexFocus; ui.lexFocus = null;
@@ -4597,16 +4788,29 @@ function renderLexicon() {
 }
 function paintLexList() {
   const f = ui.lex, q = f.q.trim().toLowerCase();
-  const shown = app.content.lexicon.filter(e => (!f.topic || e.topic === f.topic) && (!f.chunk || e.chunk === f.chunk) && (!f.differs || e.differs) && (!q || e.text.includes(q)));
+  const shown = app.content.lexicon.filter(e => (!f.topic || e.topic === f.topic) && (!f.chunk || e.chunk === f.chunk) && (!f.differs || e.differs) && (!f.mech || e.mech?.length) && (!q || e.text.includes(q)));
+  // the few mechanisms on no lexicon entry (a chunk's own), listed after the entries so the filter shows every one
+  const loose = f.mech && !f.topic && !f.differs ? mechList().filter(r => !app.content.lexicon.some(e => e.mech?.some(M => M.id === r.M.id)) && (!f.chunk || r.key === f.chunk) && (!q || r.M.title.toLowerCase().includes(q))) : [];
   const count = $('lex-count'), list = $('lex-list');
   if (!count || !list) return;
-  count.textContent = shown.length === app.content.lexicon.length ? entries(shown.length) : `${shown.length} of ${entries(app.content.lexicon.length)}`;
-  list.innerHTML = shown.length ? `<ol class="lxl">${shown.map(e => (e.id === ui.lexOpen ? lexEntryHTML(e) : lexRowHTML(e))).join('')}</ol>` : '<p class="lede">Nothing matches. Try a reagent, a reaction name or a functional group.</p>';
+  count.textContent = (shown.length === app.content.lexicon.length ? entries(shown.length) : `${shown.length} of ${entries(app.content.lexicon.length)}`) + (loose.length ? `, and ${loose.length} ${loose.length === 1 ? 'mechanism' : 'mechanisms'} on no entry` : '');
+  list.innerHTML = shown.length || loose.length ? `${shown.length ? `<ol class="lxl">${shown.map(e => (e.id === ui.lexOpen ? lexEntryHTML(e) : lexRowHTML(e))).join('')}</ol>` : ''}
+    ${loose.length ? `<h2 class="h2">Mechanisms on no entry</h2><ol class="lrn-l">${loose.map(r => { const n = r.M.steps.length; return `<li><a href="#/learn/${esc(r.M.id)}"><span class="lrn-t">${r.M.title}</span><span class="lrn-n">${esc(r.chunk.id)} · ${plural(n, 'step')}</span><span class="lrn-s${learnDone(r.M.id, n) ? ' ok' : ''}">${esc(learnStatus(r.M.id, n))}</span></a></li>`; }).join('')}</ol>` : ''}`
+    : '<p class="lede">Nothing matches. Try a reagent, a reaction name or a functional group.</p>';
 }
+// Where you are with an entry's mechanisms, in a few words (rows, with the filter on), and with each one (the open entry).
+function mechWord(e) {
+  const Ms = e.mech || [];
+  if (!Ms.length) return '';
+  if (Ms.length === 1) { const n = Ms[0].steps.length; return `mechanism: ${learnStatus(Ms[0].id, n)}`; }
+  const d = Ms.filter(M => learnDone(M.id, M.steps.length)).length;
+  return `${Ms.length} mechanisms${d ? `, ${d} predicted in full` : ''}`;
+}
+const mechNote = M => esc(learnStatus(M.id, M.steps.length));
 // One line per entry: name and change, the example reaction drawn small, topic and papers. Opens in place.
 function lexRowHTML(e) {
   return `<li class="lxr" id="lx-${esc(e.id)}"><button type="button" data-a="lex-open" data-entry="${esc(e.id)}" aria-expanded="false">
-    <span class="lxr-n"><b>${e.nameHTML || esc(e.name)}</b>${e.differs ? ' <span class="neq" title="Course and textbook differ">≠</span>' : ''}${e.mech ? ' <span class="sm">mechanism</span>' : ''}<small>${e.change}</small></span>
+    <span class="lxr-n"><b>${e.nameHTML || esc(e.name)}</b>${e.differs ? ' <span class="neq" title="Course and textbook differ">≠</span>' : ''}${e.mech?.length && !ui.lex.mech ? ` <span class="sm">${e.mech.length > 1 ? `${e.mech.length} mechanisms` : 'mechanism'}</span>` : ''}<small>${e.change}</small>${ui.lex.mech && e.mech?.length ? `<small class="lxr-m">${esc(mechWord(e))}</small>` : ''}</span>
     <span class="lxr-s thumb">${e.r ? schemeHTML(e) : '<span class="sm">explain-type: no single reaction</span>'}</span>
     <span class="lxr-t">${esc(e.topic.replace('-', '–'))}</span><span class="lxr-p" title="Seen in ${e.seen?.length || 0} audited question parts">${e.seen?.length || 0}×</span></button></li>`;
 }
@@ -4617,7 +4821,7 @@ function lexEntryHTML(e) {
   return `<li class="lx open" id="lx-${esc(e.id)}">
     <header class="lx-head"><h2>${e.nameHTML || esc(e.name)}</h2>${neqBadge(e)}<button type="button" class="link lx-close" data-a="lex-open" data-entry="${esc(e.id)}" aria-expanded="true">close</button></header>
     <p class="lx-meta">${esc(e.topic.replace('-', '–'))} · ${esc(e.family)}${chunk ? ` · <a href="#/chunk/${esc(e.chunk)}">${esc(chunk.name)}</a>` : ''}</p>
-    ${e.r ? schemeHTML(e) : ''}${mechHTML(e.mech)}
+    ${e.r ? schemeHTML(e) : ''}${mechHTML(e.mech, mechNote)}
     <dl class="lx-body"><div><dt>Reagent</dt><dd>${e.reagent}</dd></div><div><dt>Change</dt><dd>${e.change}</dd></div><div><dt>Rule</dt><dd>${e.rule}</dd></div>
       ${e.key ? `<div><dt>Keys</dt><dd>${e.key}</dd></div>` : ''}${e.seen?.length ? `<div><dt>Seen in</dt><dd>${e.seen.map(esc).join(', ')}</dd></div>` : ''}</dl>
     ${taughtHTML(e)}${beyondHTML(e)}${differsHTML(e)}${checkHTML(e)}
@@ -4628,9 +4832,10 @@ function lexEntryHTML(e) {
 const lexiconActions = {
   'lex-topic': el => { ui.lex.topic = el.dataset.topic; renderLexicon(); },
   'lex-differs': () => { ui.lex.differs = !ui.lex.differs; renderLexicon(); },
-  'lex-chunk': (el, e) => { e?.preventDefault(); ui.lex = { topic: '', q: '', differs: false, chunk: el.dataset.key || '' }; go('lexicon'); },
+  'lex-mech': () => { ui.lex.mech = !ui.lex.mech; renderLexicon(); },
+  'lex-chunk': (el, e) => { e?.preventDefault(); ui.lex = { topic: '', q: '', differs: false, mech: false, chunk: el.dataset.key || '' }; go('lexicon'); },
   'lex-open': el => { const id = el.dataset.entry; ui.lexOpen = ui.lexOpen === id ? null : id; paintLexList(); $(`lx-${id}`)?.querySelector('button')?.focus({ preventScroll: true }); },
-  'lex-show': (el, e) => { e?.preventDefault(); ui.lex = { topic: '', q: '', differs: false, chunk: '' }; ui.lexFocus = el.dataset.entry; go('lexicon'); },
+  'lex-show': (el, e) => { e?.preventDefault(); ui.lex = { topic: '', q: '', differs: false, mech: false, chunk: '' }; ui.lexFocus = el.dataset.entry; go('lexicon'); },
 };
 
 document.addEventListener('input', e => {
@@ -4795,188 +5000,6 @@ document.addEventListener('change', e => {
 });
 
 return { renderResolve, resolveActions };
-})();
-__m.learn = (() => {
-// Learn: step through a mechanism, then predict its steps yourself, more of them each time (backward fading).
-// A run starts as a worked example (every arrow and its reason shown). Each run after that hides the arrows of the
-// last k steps: you draw them on paper, show them one by one, read why, and mark yourself. A run where every hidden
-// step was right hides one more step next time; a run under half right hides one fewer. Runs with hidden steps are
-// logged as guided attempts (kind "learn", ref = the mechanism), so the scheduler and the log see them.
-
-const { store } = __m.store;
-const { KC, app, chunkOf, dock, esc, nav, plural, read, stage, ui, uid } = __m.core;
-
-// Every mechanism with the chunk it belongs to, in chunk order (CM2031 index order), and its drill if it has one.
-function mechList() {
-  const out = [], seen = new Set();
-  for (const mod of app.content.modules) for (const ch of mod.chunks) {
-    const key = `${mod.code}/${ch.id}`;
-    const Ms = [...app.content.lexicon.filter(e => e.chunk === key).flatMap(e => e.mech || []), ...(ch.mechs || [])];
-    for (const M of Ms) {
-      if (seen.has(M.id)) continue;
-      seen.add(M.id);
-      out.push({ M, key, chunk: ch, drill: app.allItems.find(i => i.id === `mx-${M.id}`) });
-    }
-  }
-  return out;
-}
-const runsOf = id => store.progress.attempts.filter(a => a.kind === 'learn' && a.ref === id).sort((a, b) => a.t - b.t);
-const watchedSet = () => new Set(store.prefs.learnWatched || []);
-// How many trailing steps the next run hides.
-function fadeOf(id, n) {
-  const runs = runsOf(id), last = runs[runs.length - 1];
-  if (!last) return watchedSet().has(id) ? 1 : 0;
-  const k = last.fade || 1;
-  return Math.max(1, Math.min(n, last.score >= 1 ? k + 1 : last.score < 0.5 ? k - 1 : k));
-}
-function statusOf(id, n) {
-  const runs = runsOf(id), last = runs[runs.length - 1];
-  if (!last) return watchedSet().has(id) ? 'watched' : 'not started';
-  if ((last.fade || 1) >= n && last.score >= 1) return `all ${plural(n, 'step')} predicted`;
-  return `predicting ${last.fade || 1} of ${n}, last run ${Math.round(last.score * 100)}%`;
-}
-const done = (id, n) => { const r = runsOf(id), l = r[r.length - 1]; return !!l && (l.fade || 1) >= n && l.score >= 1; };
-
-// L: the walkthrough in progress (null on the index).
-let L = null;
-const MARK = { had: 1, part: 0.5, miss: 0 };
-const MARK_WORD = { had: 'had it', part: 'partly', miss: 'missed it' };
-
-function renderLearn(id) {
-  if (!id) { L = null; renderIndex(); return; }
-  if (!L || L.M.id !== id) {
-    const row = mechList().find(r => r.M.id === id);
-    if (!row) { stage.innerHTML = `<div class="pg"><h1>Mechanism not found</h1><p class="lede">There is no mechanism called ${esc(id)} in the loaded content. <a href="#/learn">All mechanisms</a></p></div>`; read.innerHTML = ''; dock.innerHTML = ''; return; }
-    L = newRun(row, fadeOf(id, row.M.steps.length));
-  }
-  paint();
-}
-function newRun(row, k) {
-  return { ...row, n: row.M.steps.length, k, i: 0, shown: 0, why: false, hint: false, marks: [], start: Date.now(), end: false };
-}
-const hidden = i => i >= L.n - L.k;        // this step's arrows are for you to predict
-const arrowsOf = i => (L.M.steps[i].svg.match(/<g class="ar">/g) || []).length;
-
-function renderIndex() {
-  const rows = mechList();
-  if (!rows.length) { stage.innerHTML = '<div class="pg"><h1>Learn</h1><p class="lede">No mechanisms in the loaded content.</p></div>'; read.innerHTML = ''; dock.innerHTML = ''; return; }
-  const byChunk = [];
-  for (const r of rows) { const g = byChunk[byChunk.length - 1]; if (g && g.key === r.key) g.rows.push(r); else byChunk.push({ key: r.key, chunk: r.chunk, rows: [r] }); }
-  stage.innerHTML = `<div class="pg wide"><h1>Learn</h1>
-    <p class="lede">Every curved-arrow mechanism in the app, step by step. The first time through, you watch. After that, you draw the arrows of the last steps yourself before they are shown, and each good run hides one more step.</p>
-    ${byChunk.map(g => `<h2 class="h2"><a href="#/chunk/${esc(g.key)}">${esc(g.chunk.id)}</a> ${esc(g.chunk.name)}</h2><ol class="lrn-l">${g.rows.map(r => {
-      const n = r.M.steps.length, ok = done(r.M.id, n);
-      return `<li><a href="#/learn/${esc(r.M.id)}"><span class="lrn-t">${r.M.title}</span><span class="lrn-n">${plural(n, 'step')}</span><span class="lrn-s${ok ? ' ok' : ''}">${esc(statusOf(r.M.id, n))}</span></a></li>`;
-    }).join('')}</ol>`).join('')}</div>`;
-  read.innerHTML = `<h2>How this works</h2>
-    <p>Watch first: every arrow is shown with the reason for it. Then predict: the arrows of the last step are hidden, you draw them on paper, show them one at a time, read why, and say whether you had it.</p>
-    <p>A run where you had every hidden step hides one more step next time; a run under half right hides one fewer. When you can draw them all, the drill (start and end drawn, nothing else) is the test.</p>
-    <p class="sm">Why this order: for a beginner, studying worked examples beats solving from cold, and taking the steps away one at a time from the end works well (worked-example and fading research, Sweller; Renkl and Atkinson). Once you can do it, the worked version stops helping, so it fades out on its own.</p>
-    <p class="sm">Runs with hidden steps are logged as guided attempts on the mechanism's chunk. Watching is not logged.</p>`;
-  document.body.dataset.read = '';
-  const next = rows.find(r => runsOf(r.M.id).length && !done(r.M.id, r.M.steps.length)) || rows.find(r => !done(r.M.id, r.M.steps.length));
-  dock.innerHTML = next ? `<div class="ticket"><p class="sent">Next: ${next.M.title}.</p><a class="start" href="#/learn/${esc(next.M.id)}"><span class="tri"></span>Start</a></div>`
-    : '<div class="ticket"><p class="sent">Every mechanism predicted in full. The drills are the test now.</p><a class="start" href="#/practice">Practice</a></div>';
-}
-
-// A step drawn large: the SVG scaled up, with its arrow groups shown or hidden.
-function bigSvg(svg) {
-  return svg.replace(/<svg class="mol"([^>]*?) width="([\d.]+)" height="([\d.]+)"/, (m, pre, w, h) => `<svg class="mol"${pre} style="width:${(w * 1.55).toFixed(0)}px" data-h="${h}"`);
-}
-function thumbs() {
-  return `<ol class="lrn-strip" aria-label="Steps">${L.M.steps.map((s, j) => {
-    const past = j < L.i || L.end, cur = j === L.i && !L.end;
-    const m = L.marks[j];
-    return `<li class="${cur ? 'cur' : past ? 'past' : 'fut'}"><button type="button" data-a="lw-go" data-i="${j}"${past || cur ? '' : ' disabled'} aria-label="Step ${j + 1}">${past || cur ? s.svg : '<span class="q">?</span>'}<b>${j + 1}</b>${m ? `<i class="mk ${m}">${MARK_WORD[m]}</i>` : hidden(j) ? '<i class="mk">yours</i>' : ''}</button></li>`;
-  }).join('')}<li class="${L.end ? 'cur' : 'fut'}"><span class="endt">${L.end ? L.M.endSvg.join('') : '<span class="q">end</span>'}</span></li></ol>`;
-}
-
-function paint() {
-  const { M, n, k } = L;
-  const head = `<div class="lrn-head"><a class="code" href="#/chunk/${esc(L.key)}">${esc(L.chunk.id)}</a><h1>${M.title}</h1>
-    <p class="fa">${plural(n, 'step')} · ${k ? `you predict ${k === n ? 'every step' : `the last ${plural(k, 'step')}`}` : 'watch: every arrow shown'} · <a href="#/learn">all mechanisms</a></p></div>`;
-  if (L.end) return paintEnd(head);
-  const st = M.steps[L.i], hid = hidden(L.i), A = arrowsOf(L.i);
-  const all = !hid || L.shown >= A;
-  const why = !hid || L.why;
-  const lab = st.label ? `<i class="mech-lab">${st.label}</i> ` : '';
-  const prompt = hid && !all ? `<p class="lrn-do">Draw ${A > 1 ? `the ${A} arrows` : 'the arrow'} on paper: which electron pair moves, and where to? Then say why, out loud or in a line. ${L.shown ? `${L.shown} of ${A} shown.` : ''}</p>${st.label && !L.hint ? '<p><button type="button" class="link" data-a="lw-hint">hint: name the step</button></p>' : L.hint ? `<p class="sm">The step: ${lab}</p>` : ''}`
-    : hid && !why ? '<p class="lrn-do">Before reading the reason: say why this step happens here, in your own words.</p>' : '';
-  stage.innerHTML = `<div class="pg wide lrn">${head}${thumbs()}
-    <figure class="lrn-fig"><b class="lrn-k">${L.i + 1}</b>${bigSvg(st.svg)}</figure>
-    ${prompt}${why ? `<p class="lrn-why">${all ? lab : ''}${st.say}</p>` : ''}
-    ${hid && all && why && !L.marks[L.i] ? `<p class="lrn-mark" role="group" aria-label="How did your arrows compare?">Your arrows: <button type="button" data-a="lw-mark" data-m="had">had it ${KC('1')}</button><button type="button" data-a="lw-mark" data-m="part">partly ${KC('2')}</button><button type="button" data-a="lw-mark" data-m="miss">missed it ${KC('3')}</button></p>` : ''}</div>`;
-  // Arrows: shown up to L.shown on a hidden step, all on a worked one.
-  stage.querySelectorAll('.lrn-fig .ar').forEach((g, j) => g.classList.toggle('off', hid && j >= L.shown));
-  stage.querySelectorAll('.lrn-strip li.cur .ar').forEach((g, j) => g.classList.toggle('off', hid && (j >= L.shown)));
-  read.innerHTML = `<h2>Source</h2><p class="sm">${M.basis}</p>${M.note ? `<p class="sm">${M.note}</p>` : ''}
-    <p class="hd2">Keys</p><p class="sm">${KC('Space')} next · ${KC('←')} ${KC('→')} steps · ${KC('1')} ${KC('2')} ${KC('3')} mark a hidden step</p>
-    <p class="hd2">Fade</p><p class="sm">Change how many steps you predict this run: <button type="button" class="link" data-a="lw-fade" data-d="-1"${k <= 0 ? ' disabled' : ''}>fewer</button> · <button type="button" class="link" data-a="lw-fade" data-d="1"${k >= n ? ' disabled' : ''}>more</button>. It restarts the run.</p>`;
-  document.body.dataset.read = '';
-  const act = hid && !all ? [`Show ${A > 1 ? `arrow ${L.shown + 1} of ${A}` : 'the arrow'}`, 'lw-arrow']
-    : hid && !why ? ['Show why', 'lw-why']
-      : hid && !L.marks[L.i] ? null
-        : [L.i + 1 < n ? 'Next step' : 'The end', 'lw-next'];
-  dock.innerHTML = `<div class="ticket"><p class="sent">${hid ? (all ? (why ? (L.marks[L.i] ? 'Marked.' : 'Did your arrows match?') : 'Say why first.') : 'Your turn: draw it, then show.') : 'Watch this step and its reason.'}</p>
-    ${L.i > 0 ? '<button type="button" class="quiet" data-a="lw-back">back</button>' : ''}${act ? `<button type="button" class="start" data-a="${act[1]}">${act[0]} ${KC('Space')}</button>` : ''}</div>`;
-}
-
-function paintEnd(head) {
-  const { M, k } = L;
-  const marked = L.marks.filter(Boolean);
-  const sc = marked.length ? marked.reduce((s, m) => s + MARK[m], 0) / marked.length : null;
-  const nextK = sc == null ? Math.min(L.n, 1) : Math.max(1, Math.min(L.n, sc >= 1 ? k + 1 : sc < 0.5 ? k - 1 : k));
-  stage.innerHTML = `<div class="pg wide lrn">${head}${thumbs()}
-    <figure class="lrn-fig lrn-endf"><span class="mech-mols">${M.endSvg.join('<span class="plus">+</span>')}</span></figure>
-    ${M.endSay ? `<p class="lrn-why">${M.endSay}</p>` : ''}
-    <p class="lrn-sum">${sc == null ? 'Watched. Next time the last step is yours to predict.'
-      : `You predicted ${plural(marked.length, 'step')}: ${Math.round(sc * 100)}%. ${nextK > k ? `Next run hides ${plural(nextK, 'step')}.` : nextK < k ? `Next run hides ${plural(nextK, 'step')}, one fewer.` : `Next run hides the same ${plural(nextK, 'step')}.`}`}
-      ${sc != null && k >= L.n && sc >= 1 ? ' You drew every arrow: try the drill, with only the start and end drawn.' : ''}</p></div>`;
-  read.innerHTML = `<h2>Source</h2><p class="sm">${M.basis}</p>`;
-  dock.innerHTML = `<div class="ticket"><p class="sent">${sc == null ? 'That was the worked version.' : 'Logged as a guided attempt.'}</p><a class="quiet" href="#/learn">all mechanisms</a>
-    ${L.drill ? `<button type="button" class="quiet" data-a="practice-item" data-key="${esc(L.key)}" data-item="${esc(L.drill.id)}">drill it</button>` : ''}<button type="button" class="start" data-a="lw-again">Again ${KC('Space')}</button></div>`;
-}
-
-function finish() {
-  L.end = true;
-  const marked = L.marks.filter(Boolean);
-  if (L.k > 0 && marked.length) {
-    const sc = marked.reduce((s, m) => s + MARK[m], 0) / marked.length;
-    store.addAttempt({ id: uid(), t: Date.now(), kind: 'learn', src: 'learn', ref: L.M.id, chunk: L.key, item: L.drill?.id || null, stage: 1,
-      score: Math.round(sc * 1000) / 1000, marks: marked.length, fade: L.k, steps: L.marks.map(m => m || null), secs: Math.round((Date.now() - L.start) / 1000), err: null });
-    nav();
-  } else if (L.k === 0) {
-    store.setPref('learnWatched', [...watchedSet().add(L.M.id)]);
-  }
-  paint();
-}
-
-const primary = () => stage.querySelector('.lrn') && dock.querySelector('.start');
-const learnActions = {
-  'lw-arrow': () => { L.shown++; paint(); },
-  'lw-why': () => { L.why = true; paint(); },
-  'lw-hint': () => { L.hint = true; paint(); },
-  'lw-mark': el => { L.marks[L.i] = el.dataset.m; paint(); },
-  'lw-next': () => { if (L.i + 1 < L.n) { L.i++; L.shown = 0; L.why = false; L.hint = false; paint(); } else finish(); },
-  'lw-back': () => { if (L.i > 0) { L.i--; L.shown = arrowsOf(L.i); L.why = true; paint(); } },
-  'lw-go': el => { const j = +el.dataset.i; if (j <= L.i || L.end) { L.end = false; L.i = j; L.shown = arrowsOf(j); L.why = true; paint(); } },
-  'lw-again': () => { L = newRun(L, fadeOf(L.M.id, L.n)); paint(); },
-  'lw-fade': el => { L = newRun(L, Math.max(0, Math.min(L.n, L.k + +el.dataset.d))); paint(); },
-};
-function learnKey(e, typing) {
-  if (typing || !L) return false;
-  const hid = !L.end && hidden(L.i);
-  if (e.key === ' ' || e.key === 'Enter') { const b = primary(); if (b) { e.preventDefault(); b.click(); } return true; }
-  // In a walkthrough 1–3 are the marks (never page keys), even when there is nothing to mark.
-  if (['1', '2', '3'].includes(e.key)) { if (hid && stage.querySelector('.lrn-mark')) learnActions['lw-mark']({ dataset: { m: ['had', 'part', 'miss'][+e.key - 1] } }); return true; }
-  if (e.key === 'ArrowLeft') { learnActions['lw-back'](); return true; }
-  if (e.key === 'ArrowRight') { const b = dock.querySelector('[data-a="lw-next"]'); if (b) b.click(); return true; }
-  return false;
-}
-// The index has no walkthrough, so its keys fall through to the global ones.
-const inWalk = () => !!L && ui.page === 'learn' && /^#\/learn\/./.test(location.hash);
-
-return { mechList, fadeOf, renderLearn, learnActions, learnKey, inWalk };
 })();
 __m.lecture = (() => {
 // Lectures: Claude's summary of a lecture, organised by idea (not slide order), every claim citing its slides.
@@ -6539,13 +6562,11 @@ const { issueState, store } = __m.store;
 const { WORD, app, currentModule, dock, issuesFor, pagesFor, plural, read, stage } = __m.core;
 
 const ROWS = {
-  log: 'Every attempt, with its error class',
-  lectures: 'Summaries that cite the slides; the short reels',
-  learn: 'Mechanisms, arrow by arrow',
-  lexicon: 'Reagents and what they do',
+  lectures: 'Outlines of each lecture that cite the slides',
+  lexicon: 'Reagents, what they do, and their mechanisms arrow by arrow',
   resolve: 'Open decisions that hold questions out of practice',
   files: 'Save or load progress; content packs',
-  atlas: 'The reactions as a map', forms: 'Conditions and equations', stats: 'Patterns and the run-up',
+  atlas: 'The reactions as a map', forms: 'Conditions and equations', stats: 'Patterns, the run-up and every attempt',
 };
 
 function renderMore() {
@@ -6555,10 +6576,8 @@ function renderMore() {
   const open = issuesFor(code).filter(i => issueState(i, P.decisions) === 'open').length;
   const lecs = (globalThis.__Y2S2_LECTURES__?.lectures || []).filter(L => L.module === code);
   const note = {
-    log: plural(P.attempts.filter(a => String(a.chunk).startsWith(`${code}/`)).length, 'attempt'),
     lectures: lecs.length ? plural(lecs.length, 'lecture') : '',
-    lexicon: plural(app.content.lexicon.length, 'entry').replace('entrys', 'entries'),
-    learn: plural(app.mechById.size, 'mechanism'),
+    lexicon: `${plural(app.content.lexicon.length, 'entry').replace('entrys', 'entries')}, ${plural(app.mechById.size, 'mechanism')}`,
     resolve: open ? `${open} open` : 'nothing open',
     files: store.writeFailed ? 'storage refused: save now' : un + ud ? `${un + ud} not in a file` : P.savedAt ? 'all saved' : '',
   };
@@ -6579,7 +6598,7 @@ const { PAGES, app, closeMenu, currentModule, go, hooks, loadContent, menuOpen, 
 const { renderSession, sessionKey, sessionActions } = __m.session;
 const { homeKey, renderHome, homeActions } = __m.home;
 const { renderStats, statsActions } = __m.stats;
-const { renderFiles, renderLog, logActions } = __m.log;
+const { renderFiles, logActions } = __m.log;
 const { renderLexicon, lexiconActions } = __m.lexicon;
 const { renderChunk, chunkActions } = __m.chunk;
 const { renderResolve, resolveActions } = __m.resolve;
@@ -6594,11 +6613,12 @@ const { renderMore } = __m.more;
 function up() {
   const p = location.hash.replace(/^#\/?/, '').split('/');
   if (ui.page === 'lectures' && p[2]) return `lectures/${p[1]}`;
-  if (['lectures', 'learn'].includes(ui.page) && p[1]) return ui.page;
+  if (ui.page === 'lectures' && p[1]) return 'lectures';
+  if (ui.page === 'learn' && p[1]) return 'learn';   // the lexicon, filtered to mechanisms (route)
   return pagesFor(currentModule()?.code).more.includes(ui.page) ? 'more' : 'practice';
 }
 // The course switch: pages both courses have stay put (now showing the other course); a course's own page goes to practice.
-const BOTH = ['practice', 'stats', 'log', 'resolve', 'files', 'more'];
+const BOTH = ['practice', 'stats', 'resolve', 'files', 'more'];
 const switchCourse = code => { setCourse(code); if (BOTH.includes(ui.page)) route(); else go('practice'); };
 hooks.switchCourse = switchCourse;
 const pageKey = k => pagesFor(currentModule()?.code).main[k - 1];
@@ -6628,6 +6648,11 @@ const ALIAS = { '': 'practice', lattice: 'practice', chunks: 'practice', practis
 function route() {
   closeMenu(); stopTimer(); leaveLecture(); leaveReel();
   const parts = location.hash.replace(/^#\/?/, '').split('/');
+  // Pages folded into others on 11 Dec keep their links: #/log is the last section of Stats, #/learn (the index)
+  // is the lexicon filtered to entries with a mechanism. The address becomes the page's own.
+  const toLog = parts[0] === 'log';
+  if (toLog) { history.replaceState(null, '', '#/stats'); parts.splice(0, parts.length, 'stats'); }
+  if (parts[0] === 'learn' && !parts[1]) { ui.lex = { topic: '', q: '', differs: false, mech: true, chunk: '' }; ui.lexOpen = null; history.replaceState(null, '', '#/lexicon'); parts.splice(0, parts.length, 'lexicon'); }
   const r = ALIAS[parts[0]] ?? parts[0];
   const known = [...PAGES, 'session', 'chunk', 'lexicon', 'files', 'resolve', 'learn', 'lectures', 'more'];
   ui.page = known.includes(r) ? r : 'practice';
@@ -6656,8 +6681,9 @@ function route() {
     if (ui.page === 'lectures' && parts[2] === 'at' && parts[3] && hooks.outline) { hooks.outline.pending = decodeURIComponent(parts[3]); history.replaceState(null, '', `#/lectures/${parts[1]}`); route(); return; }
     if (ui.page === 'lectures') { renderLecture(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
     if (ui.page === 'learn') { renderLearn(parts[1] ? decodeURIComponent(parts[1]) : ''); return; }
-    if (ui.page === 'log' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });
-    ({ practice: renderHome, session: renderSession, stats: renderStats, log: renderLog, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve, more: renderMore }[ui.page])();
+    if (ui.page === 'stats' && !Object.keys(ui.rows).length && currentModule()) rank(app.content, store.progress.attempts, Date.now()).list.forEach(r2 => { ui.rows[r2.chunk.id] ??= r2; });  // the log's rows weigh names by mastery
+    ({ practice: renderHome, session: renderSession, stats: renderStats, lexicon: renderLexicon, files: renderFiles, resolve: renderResolve, more: renderMore }[ui.page])();
+    if (toLog) document.getElementById('log')?.scrollIntoView({ block: 'start' });
   };
   // Swap the page. Behind the View Transitions API this cross-fades + slides; a missing API or reduced-motion
   // falls straight through to the plain render so navigation is never blocked or queued behind an animation.

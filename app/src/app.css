@@ -139,6 +139,8 @@ sub, sup { font-size: .68em; line-height: 0; }
 .lg .sec { text-align: right; }
 .errsum { font-family: var(--display); font-size: var(--t5); font-stretch: 88%; font-weight: 300; line-height: 1.25; margin: var(--sp5) 0 var(--sp3); max-width: 30ch; }
 .errsum b { font-weight: 700; }
+.sx .lg { margin-top: var(--sp6); scroll-margin-top: var(--sp3); }  /* the log as Stats' last section (11 Dec) */
+.sx .lg .errsum { font-size: var(--t4); max-width: none; margin-top: var(--sp3); }
 .errsum button { font-weight: 600; text-decoration: underline; text-decoration-color: var(--hair); text-decoration-thickness: 2px; text-underline-offset: .14em; }
 .errsum button[aria-pressed="true"] { background: var(--ink); color: var(--bone); text-decoration: none; }
 
@@ -563,6 +565,7 @@ details.help[open] summary { margin-bottom: var(--sp2); }
 .lxr > button:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .lxr-n b { font-weight: 600; }
 .lxr-n small { display: block; font-size: 13px; color: var(--grey); margin-top: 2px; }
+.lxr-n small.lxr-m { color: var(--ink); }  /* where you are with its mechanism (the mechanism filter) */
 .lxr-s { overflow-x: auto; }
 .lxr-t, .lxr-p { font-family: var(--mono); font-size: 12px; color: var(--grey); white-space: nowrap; }
 .lxl .lx { border-top: 0; border-bottom: 1px solid var(--hair); }

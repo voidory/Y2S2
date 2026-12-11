@@ -1,4 +1,4 @@
-// Log (every attempt, by day, with error classes and slips) and Files (progress, errors.csv, content packs).
+// Log (every attempt, by day, with error classes and slips; shown on Stats) and Files (progress, errors.csv, content packs).
 
 import { slipInfo, slipState } from './slips.js';
 import { ERRORS, STAGES, itemGens } from './model.js';
@@ -8,7 +8,8 @@ import { resetSession } from './session.js';
 
 // The lexicon entry an attempt was on (organic drills), so its row can show the reaction on hover.
 const entryOf = a => { const it = a.item && app.allItems.find(i => i.id === a.item); const e = (it?.entry && app.lexById.get(it.entry)) || (a.ref && app.lexById.get(a.ref)); return e?.r ? e : null; };
-export function renderLog() {
+// Since 11 Dec the log is the last section of Stats (one page for everything read from your attempts); #/log opens it there.
+export function logHTML() {
   // this course's attempts only (the course switch is at the top)
   const code = currentModule()?.code;
   const all = store.progress.attempts.filter(a => !code || String(a.chunk).startsWith(`${code}/`)).sort((a, b) => b.t - a.t);
@@ -31,15 +32,14 @@ export function renderLog() {
     const right = list.filter(a => a.score >= 1).length, mean = list.reduce((t, a) => t + (a.secs || 0), 0) / list.length;
     return `<li class="tri"><span class="tm"></span><span class="cd"></span><span class="nm">Naming (triage)</span><span class="sc">${right} of ${list.length}</span><span class="er"></span><span class="src">no mastery</span><span class="sec">${mean.toFixed(1)} s</span></li>`;
   };
-  stage.innerHTML = `<div class="lg">${!all.length ? `<p class="errsum">No ${esc(WORD[code] || code || '')} attempts yet. Each attempt you log appears here, newest first.</p>` : `
+  const body = `<section class="lg" id="log"><h2 class="sh">Every attempt <span class="ph">${plural(all.length, `${WORD[code] || ''} attempt`.trim())}, newest first</span></h2>${!all.length ? `<p class="errsum">No ${esc(WORD[code] || code || '')} attempts yet. Each attempt you log appears here, newest first.</p>` : `
     <p class="errsum">${lost} of ${done.length} attempts lost marks: ${ERRORS.map(e => `<button type="button" data-a="l-f" data-e="${e}" aria-pressed="${ui.logFilter === e}"><b>${n(e)}</b> ${e}</button>`).join(', ')}.</p>
     ${slips.length && !ui.logFilter ? `<h3 class="day">Slips</h3><ol>${slips.map(x => { const info = slipInfo(x.key); return `<li><span class="tm">${x.open ? (x.repeat ? 'again' : 'open') : 'closed'}</span><span class="cd">${[...x.chunks].map(k => esc(idOf(k))).join(' ')}</span><span class="nm" style="white-space:normal">${rich(info.label)}</span><span class="sc">${x.n}×</span><span class="er"></span><span class="src"></span><span class="sec"></span></li>`; }).join('')}</ol>` : ''}
-    ${[...days.values()].sort((a, b) => b.latest - a.latest).map(day => `<h3 class="day">${esc(day.d)}</h3><ol>${day.rows.map(row).join('')}${day.tri.length ? triRow(day.tri) : ''}</ol>`).join('') || `<p class="say">No attempts with ${esc(ui.logFilter)} errors.</p>`}`}</div>`;
-  read.innerHTML = `<h2>The error log</h2><p>Every ${esc(WORD[code] || '')} attempt from every view: ${code === 'CM2031' ? 'practice, naming, Atlas and learn' : code === 'CM2041' ? 'practice, naming and Forms' : 'practice, naming, Atlas and Forms'}. Click an error class to filter. errors.csv has both courses.</p>
+    ${[...days.values()].sort((a, b) => b.latest - a.latest).map(day => `<h3 class="day">${esc(day.d)}</h3><ol>${day.rows.map(row).join('')}${day.tri.length ? triRow(day.tri) : ''}</ol>`).join('') || `<p class="say">No attempts with ${esc(ui.logFilter)} errors.</p>`}`}</section>`;
+  const side = `<h2>The error log</h2><p>Every ${esc(WORD[code] || '')} attempt from every view: ${code === 'CM2031' ? 'practice, naming, Atlas and learn' : code === 'CM2041' ? 'practice, naming and Forms' : 'practice, naming, Atlas and Forms'}. Click an error class to filter. errors.csv has both courses.</p>
     <p class="hd2">Rule</p><p>No repeat errors. A class that appears twice in a row on a chunk pulls that chunk forward in the scheduler. A slip opens when a wrong number is put down to it, and closes after two right answers in a row at the independent or timed stage.</p>
-    <p><button type="button" class="link" data-a="errors-csv">Download errors.csv</button></p><p class="sm">Patterns read from this log are on <a class="link" href="#/stats">Stats</a>.</p>`;
-  const un = store.unsaved();
-  dock.innerHTML = `<div class="ticket"><p class="sent">${plural(all.length, `${WORD[code] || ''} attempt`.trim())}${un > 0 ? `, ${un} not yet in a file` : ', all saved to a file'}.</p><button type="button" class="start ink" data-a="save">Save progress</button></div>`;
+    <p><a class="link" href="#/log">Go to the log</a> · <button type="button" class="link" data-a="errors-csv">Download errors.csv</button></p>`;
+  return { body, side };
 }
 
 /* =========================== Files =========================== */
@@ -68,7 +68,8 @@ function pickFile(onFile) {
   picker.click();
 }
 export const logActions = {
-  'l-f': el => { ui.logFilter = ui.logFilter === el.dataset.e ? null : el.dataset.e; renderLog(); },
+  // refilter the log section in place, so the page keeps its scroll position
+  'l-f': el => { ui.logFilter = ui.logFilter === el.dataset.e ? null : el.dataset.e; const s = document.getElementById('log'); if (s) s.outerHTML = logHTML().body; },
   'errors-csv': () => {
     const csv = errorsCSV(store.progress.attempts, nameOf);
     download(`errors-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv');
